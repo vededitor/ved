@@ -12,6 +12,11 @@ def declarations(module='acpthread'):
             receiver=(m[1].split()[-1].lstrip('&') if m[1] else m[2])
             symbol=(receiver+'.' if receiver else '')+m[3]
             found[symbol]=str(path.relative_to(ROOT))
+        # Bodyless Rust trait declarations map to either adapter methods or
+        # V interface signatures; verify the latter as real declarations too.
+        for interface in re.finditer(r'^(?:pub\s+)?interface\s+(\w+)\s*\{([^}]+)\}',path.read_text(),re.M):
+            for method in re.finditer(r'^\s*(\w+)\(',interface[2],re.M):
+                found[interface[1]+'.'+method[1]]=str(path.relative_to(ROOT))
     return found
 
 def check(module, map_name, inventory_name):
@@ -34,12 +39,17 @@ def check(module, map_name, inventory_name):
         print(f'{module}: missing translated symbols:',', '.join(missing));return False
     total=sum(f['status']!='excluded_test' for f in source_map['functions'])
     excluded=sum(f['status']=='excluded_test' for f in source_map['functions'])
-    print(f'{module}: {total} production function mappings present; {excluded} test helpers excluded.')
+    declarations_count=sum(f.get('declaration_only',False) for f in inventory['functions'])
+    if declarations_count:
+        print(f'{module}: {total-declarations_count} production function mappings and {declarations_count} interface declarations present; {excluded} test helpers excluded.')
+    else:
+        print(f'{module}: {total} production function mappings present; {excluded} test helpers excluded.')
     return True
 
 if __name__=='__main__':
     results=[
         check('acpthread','translation_map.json','source_inventory.json'),
         check('conversation','conversation_translation_map.json','conversation_source_inventory.json'),
+        check('workspace','workspace_translation_map.json','workspace_source_inventory.json'),
     ]
     sys.exit(0 if all(results) else 1)

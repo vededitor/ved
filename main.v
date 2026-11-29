@@ -3,6 +3,7 @@ module main
 
 import acpthread
 import conversation
+import workspace
 
 fn main() {
 	$if !ownership ? {
@@ -27,4 +28,17 @@ fn main() {
 	layout := view.render(mut window, mut ui_context)
 	println('Conversation view: ${view.title(&ui_context)}; layout: ${layout.kind}; queued selection: ${view.has_pending_selections()}')
 	println('Pending host operations: ${ui_context.effects.len}')
+	mut workspace_context := workspace.WorkspaceContext{}
+	mut workspace_window := workspace.Window{
+		id:     42
+		bounds: workspace.Bounds{ width: 1200, height: 800 }
+	}
+	mut workspace_view := workspace.Workspace.new(none, workspace.Project{
+		id:        11
+		worktrees: [workspace.Worktree{ id: 12, root_name: 'zed.v', abs_path: '/example/zed.v' }]
+	}, workspace.AppState{}, mut workspace_window, mut workspace_context)
+	workspace_view.refresh_window_state(mut workspace_window, mut workspace_context)
+	workspace_layout := workspace_view.render(mut workspace_window, mut workspace_context)
+	println('Workspace title: ${workspace_window.title}; layout: ${workspace_layout.kind}; panes: ${workspace_view.panes.len}')
+	println('Pending workspace host operations: ${workspace_context.effects.len}')
 }

@@ -1,0 +1,3816 @@
+{
+  "source_file": "crates/workspace/src/workspace.rs",
+  "source_prefix_comment_lines": 544,
+  "preserved_production_comment_lines": 544,
+  "excluded_test_comment_lines": [],
+  "comments": [
+    {
+      "source_line": 179,
+      "text": "/// Which optional window-title variables are actually referenced by the active",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 180,
+      "text": "/// template. Used to skip expensive lookups when the template doesn't need them.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 234,
+      "text": "// Unknown placeholders collapse like missing values so imported and",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 235,
+      "text": "// native templates follow the same rendering rules.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 245,
+      "text": "// Keep this placeholder scan in sync with the importer in",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 246,
+      "text": "// settings/src/vscode_import.rs.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 337,
+      "text": "// `active_buffer` is used to resolve build task's name against language-specific tasks.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 363,
+      "text": "/// Opens a file or directory.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 367,
+      "text": "/// When true, opens in a new window. When false, adds to the current",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 368,
+      "text": "/// window as a new workspace (multi-workspace). When omitted, uses",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 369,
+      "text": "/// `default_open_behavior`.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 389,
+      "text": "/// Activates the next pane in the workspace.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 391,
+      "text": "/// Activates the previous pane in the workspace.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 393,
+      "text": "/// Activates the last pane in the workspace.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 395,
+      "text": "/// Moves focus to the next major region of the window (editor, open",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 396,
+      "text": "/// panels, status bar), cycling and wrapping around. Intended as a",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 397,
+      "text": "/// discoverable, screen-reader-friendly way to navigate the window.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 399,
+      "text": "/// Moves focus to the previous major region of the window. See",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 400,
+      "text": "/// [`FocusNextPart`].",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 402,
+      "text": "/// Switches to the next window.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 404,
+      "text": "/// Switches to the previous window.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 406,
+      "text": "/// Adds a folder to the current project.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 408,
+      "text": "/// Clears all bookmarks in the project.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 410,
+      "text": "/// Clears all notifications.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 412,
+      "text": "/// Clears all navigation history, including forward/backward navigation, recently opened files, and recently closed tabs. **This action is irreversible**.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 414,
+      "text": "/// Closes the active dock.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 416,
+      "text": "/// Closes all docks.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 418,
+      "text": "/// Toggles all docks.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 420,
+      "text": "/// Closes the current window.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 422,
+      "text": "/// Closes the current project.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 424,
+      "text": "/// Opens the feedback dialog.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 426,
+      "text": "/// Follows the next collaborator in the session.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 428,
+      "text": "/// Moves the focused panel to the next position.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 430,
+      "text": "/// Creates a new file.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 432,
+      "text": "/// Creates a new file in a vertical split.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 434,
+      "text": "/// Creates a new file in a horizontal split.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 436,
+      "text": "/// Opens a new search.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 438,
+      "text": "/// Opens a new window.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 440,
+      "text": "/// Opens multiple files.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 442,
+      "text": "/// Opens the current location in terminal.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 444,
+      "text": "/// Opens the component preview.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 446,
+      "text": "/// Reopens the most recently dismissed picker in the current window.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 448,
+      "text": "/// Resets the active dock to its default size.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 450,
+      "text": "/// Resets all open docks to their default sizes.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 452,
+      "text": "/// Resets all panes in the center group to equal sizes, preserving the split layout.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 454,
+      "text": "/// Reloads the application",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 456,
+      "text": "/// Formats and saves the current file, regardless of the format_on_save setting.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 458,
+      "text": "/// Saves the current file with a new name.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 460,
+      "text": "/// Saves without formatting.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 462,
+      "text": "/// Shuts down all debug adapters.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 464,
+      "text": "/// Suppresses the current notification.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 466,
+      "text": "/// Toggles the bottom dock.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 468,
+      "text": "/// Toggles centered layout mode.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 470,
+      "text": "/// Toggles edit prediction feature globally for all files.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 472,
+      "text": "/// Toggles the left dock.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 474,
+      "text": "/// Toggles the right dock.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 476,
+      "text": "/// Toggles zoom on the active pane.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 478,
+      "text": "/// Toggles maximizing the active editor pane within the center area,",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 479,
+      "text": "/// hiding other split panes but leaving docks/panels unaffected.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 481,
+      "text": "/// Toggles read-only mode for the active item (if supported by that item).",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 483,
+      "text": "/// Zooms in on the active pane.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 485,
+      "text": "/// Zooms out of the active pane.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 487,
+      "text": "/// If any worktrees are in restricted mode, shows a modal with possible actions.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 488,
+      "text": "/// If the modal is shown already, closes it without trusting any worktree.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 490,
+      "text": "/// Clears all trusted worktrees, placing them in restricted mode on next open.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 491,
+      "text": "/// Requires restart to take effect on already opened projects.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 492,
+      "text": "/// Also forgets which worktrees were chosen to stay in restricted mode.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 494,
+      "text": "/// Stops following a collaborator.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 496,
+      "text": "/// Restores the banner.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 498,
+      "text": "/// Toggles expansion of the selected item.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 503,
+      "text": "/// Activates a specific pane by its index.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 508,
+      "text": "/// Moves an item to a specific pane by index.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 525,
+      "text": "/// Moves an item to a pane in the specified direction.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 538,
+      "text": "/// Creates a new file in a split of the desired direction.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 548,
+      "text": "/// Saves all open files in the workspace.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 557,
+      "text": "/// Saves the current file with the specified options.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 566,
+      "text": "/// Moves Focus to the central panes in the workspace.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 571,
+      "text": "///  Closes all items and panes in the workspace.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 580,
+      "text": "/// Closes all inactive tabs and panes in the workspace.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 589,
+      "text": "/// Closes the active item across all panes.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 600,
+      "text": "/// Sends a sequence of keystrokes to the active element.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 608,
+      "text": "/// Toggles the project symbols search.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 614,
+      "text": "/// Toggles the file finder interface.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 625,
+      "text": "/// Opens a new terminal in the center.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 630,
+      "text": "/// If true, creates a local terminal even in remote projects.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 635,
+      "text": "/// Opens a new terminal.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 640,
+      "text": "/// If true, creates a local terminal even in remote projects.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 645,
+      "text": "/// Increases size of a currently focused dock by a given amount of pixels.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 650,
+      "text": "/// For 0px parameter, uses UI font size value.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 655,
+      "text": "/// Decreases size of a currently focused dock by a given amount of pixels.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 660,
+      "text": "/// For 0px parameter, uses UI font size value.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 665,
+      "text": "/// Increases size of all currently visible docks uniformly, by a given amount of pixels.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 670,
+      "text": "/// For 0px parameter, uses UI font size value.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 675,
+      "text": "/// Decreases size of all currently visible docks uniformly, by a given amount of pixels.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 680,
+      "text": "/// For 0px parameter, uses UI font size value.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 688,
+      "text": "/// Activates the pane to the left.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 690,
+      "text": "/// Activates the pane to the right.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 692,
+      "text": "/// Activates the pane above.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 694,
+      "text": "/// Activates the pane below.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 696,
+      "text": "/// Swaps the current pane with the one to the left.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 698,
+      "text": "/// Swaps the current pane with the one to the right.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 700,
+      "text": "/// Swaps the current pane with the one above.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 702,
+      "text": "/// Swaps the current pane with the one below.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 704,
+      "text": "// Swaps the current pane with the first available adjacent pane (searching in order: below, above, right, left) and activates that pane.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 706,
+      "text": "/// Move the current pane to be at the far left.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 708,
+      "text": "/// Move the current pane to be at the far right.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 710,
+      "text": "/// Move the current pane to be at the very top.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 712,
+      "text": "/// Move the current pane to be at the very bottom.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 719,
+      "text": "/// Quit the program entirely.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 721,
+      "text": "/// Close a window.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 723,
+      "text": "/// Replace the workspace in an existing window.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 760,
+      "text": "/// Opens a permalink for the selected file on its Git hosting provider.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 771,
+      "text": "/// Copies a permalink for the selected file on its Git hosting provider.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 837,
+      "text": "/// Opens a new terminal with the specified working directory.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 843,
+      "text": "/// If true, creates a local terminal even in remote projects.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1230,
+      "text": "/// Registers a [ProjectItem] for the app. When opening a file, all the registered",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1231,
+      "text": "/// items will get a chance to open the file, starting from the project item that",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1232,
+      "text": "/// was added last.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1406,
+      "text": "/// Tracks worktree creation progress for the workspace.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1407,
+      "text": "/// Read by the title bar to show a loading indicator on the worktree button.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1414,
+      "text": "/// Captured workspace state used when switching between worktrees.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1415,
+      "text": "/// Stores the layout and open files so they can be restored in the new workspace.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1586,
+      "text": "/// Controls which types of items should be made visible in the project panel",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1587,
+      "text": "/// when opened.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1590,
+      "text": "/// Make all opened items visible (both files and directories).",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1592,
+      "text": "/// Don't make any opened items visible.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1594,
+      "text": "/// Only make opened files visible, not directories.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1596,
+      "text": "/// Only make opened directories visible, not files.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1614,
+      "text": "// Valid local paths or SSH project to serialize",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1616,
+      "text": "// No valid location found to serialize",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1647,
+      "text": "/// Collects everything project-related for a certain window opened.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1648,
+      "text": "/// In some way, is a counterpart of a window, as the [`WindowHandle`] could be downcast into `Workspace`.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1649,
+      "text": "///",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1650,
+      "text": "/// A `Workspace` usually consists of 1 or more projects, a central pane group, 3 docks and a status bar.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1651,
+      "text": "/// The `Workspace` owns everybody's state and serves as a default, \"global context\",",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1652,
+      "text": "/// that can be used to register a global action to be triggered from any place in the window.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1684,
+      "text": "/// The `(window_title_format, window_title_separator)` pair last applied to",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1685,
+      "text": "/// the window, used to skip title recomputation when unrelated settings",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1686,
+      "text": "/// change.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1720,
+      "text": "/// Shared with the parent `MultiWorkspace` and any sibling workspaces: holds",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1721,
+      "text": "/// the id of the single workspace currently presented in this OS window.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1722,
+      "text": "/// `MultiWorkspace` is the only writer; workspaces only read it to decide",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1723,
+      "text": "/// whether they may write the shared window's title and edited indicator. We",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1724,
+      "text": "/// use this instead of going through the `multi_workspace` field to avoid",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1725,
+      "text": "/// reading it as we might end up in a double lease otherwise.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1771,
+      "text": "/// Open the workspace in a new window.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1773,
+      "text": "/// Add to the window's multi workspace without activating it (used during deserialization).",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1775,
+      "text": "/// Add to the window's multi workspace and activate it.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1791,
+      "text": "// Do not persist auto trusted worktrees",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2014,
+      "text": "// All leader updates are enqueued and then processed in a single task, so",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2015,
+      "text": "// that each asynchronous operation can be run in order.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2078,
+      "text": "// Settings can only affect the title through these two values,",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2079,
+      "text": "// so skip the recomputation when they are unchanged.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2201,
+      "text": "// This data will be incorrect, but it will be overwritten by the time it needs to be used.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2273,
+      "text": "// Get project paths for all of the abs_paths",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2311,
+      "text": "// We did not find a worktree with a given path, but that's whatever.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2358,
+      "text": "// Call init callback to add items before window renders",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2388,
+      "text": "// Reopening an existing workspace - restore its saved bounds",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2393,
+      "text": "// New or empty workspace - use the last known window bounds",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2396,
+      "text": "// New window - let GPUI's default_bounds() handle cascading",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2400,
+      "text": "// Use the serialized workspace to construct the new window",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2421,
+      "text": "// Call init callback to add items before window renders",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2443,
+      "text": "// Check if this is an empty workspace (no paths to open)",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2444,
+      "text": "// An empty workspace is one where project_paths is empty",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2446,
+      "text": "// Check if serialized workspace has paths before it's moved",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2472,
+      "text": "// Restore default dock state for empty workspaces",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2473,
+      "text": "// Only restore if:",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2474,
+      "text": "// 1. This is an empty workspace (no paths), AND",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2475,
+      "text": "// 2. The serialized workspace either doesn't exist or has no paths",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2517,
+      "text": "// Auto-show the security modal if the project has restricted worktrees",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2564,
+      "text": "// `zoomed_position` is kept in sync with individual panel zoom state",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2565,
+      "text": "// by the dock code in `Dock::new` and `Dock::add_panel`.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2626,
+      "text": "/// Returns which dock currently has focus, or `None` if focus is in the",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2627,
+      "text": "/// center pane or elsewhere. Does NOT fall back to any global state.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2657,
+      "text": "/// Captures the current workspace state for restoring after a worktree switch.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2658,
+      "text": "/// This includes dock layout, open file paths, and the active file path.",
+      "v_files": [
+        "workspace/core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3338,
+      "text": "// Retrieve the weak item handle from the history.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3341,
+      "text": "// If the item is still present in this pane, then activate it.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3361,
+      "text": "// If the item is no longer present in this pane, then retrieve its",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3362,
+      "text": "// path info in order to reopen it.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3376,
+      "text": "// If the item was no longer present, then load it again from its previous path, first try the local path",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3410,
+      "text": "// Fall back to opening by abs path, in case an external file was opened and closed,",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3411,
+      "text": "// and its worktree is now dropped",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3550,
+      "text": "// TODO: If `on_prompt_for_open_path` is set, we should always use it",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3551,
+      "text": "// rather than gating on `use_system_path_prompts`. This would let tests",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3552,
+      "text": "// inject a mock without also having to disable the setting.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3669,
+      "text": "/// Call the given callback with a workspace whose project is local or remote via WSL (allowing host access).",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3670,
+      "text": "///",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3671,
+      "text": "/// If the given workspace has a local project, then it will be passed",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3672,
+      "text": "/// to the callback. Otherwise, a new empty window will be created.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3709,
+      "text": "/// Call the given callback with a workspace whose project is local or remote via WSL (allowing host access).",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3710,
+      "text": "///",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3711,
+      "text": "/// If the given workspace has a local project, then it will be passed",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3712,
+      "text": "/// to the callback. Otherwise, a new empty window will be created.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3780,
+      "text": "//This can only get called when the window's project connection has been lost",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3781,
+      "text": "//so we don't need to prompt the user for anything and instead just close the window",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3909,
+      "text": "// Hot-exit silently writes dirty buffers to the DB; only allow it",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3910,
+      "text": "// if the workspace will be reachable again, either via session",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3911,
+      "text": "// restore or by reopening its folder paths. Otherwise prompt, so",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3912,
+      "text": "// we don't orphan the buffers.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3936,
+      "text": "// If we're not quitting, but closing, we remove the workspace from",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3937,
+      "text": "// the current session.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3999,
+      "text": "// limit to 100 keystrokes to avoid infinite recursion.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4015,
+      "text": "// dispatch_keystroke may cause the focus to change.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4016,
+      "text": "// draw's side effect is to schedule the FocusChanged events in the current flush effect cycle",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4017,
+      "text": "// And we need that to happen before the next keystroke to keep vim mode happy...",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4018,
+      "text": "// (Note that the tests always do this implicitly, so you must manually test with something like:",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4019,
+      "text": "//   \"bindings\": { \"g z\": [\"workspace::SendKeystrokes\", \": j <enter> u\"]}",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4020,
+      "text": "// )",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4146,
+      "text": "// replace_current_window: bool,",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4210,
+      "text": "// Sort the paths to ensure we add worktrees for parents before their children.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4270,
+      "text": "// Opening a directory should not race to update the active entry.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4271,
+      "text": "// We'll select/reveal a deterministic final entry after all paths finish opening.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4295,
+      "text": "// Determine the winner using the fake/abstract FS metadata, not `Path::is_dir`.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4311,
+      "text": "// Compute the winner entry id on the foreground thread and emit once, after all",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4312,
+      "text": "// paths finish opening. This avoids races between concurrently-opening paths",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4313,
+      "text": "// (directories in particular) and makes the resulting project panel selection",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4314,
+      "text": "// deterministic.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4418,
+      "text": "// TODO: use `abs_path` or `root_dir`",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4516,
+      "text": "// Prefer an exact downcast so that we return the active item itself when",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4517,
+      "text": "// its concrete type matches, preserving entity identity for callers that",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4518,
+      "text": "// compare `entity_id`s. Fall back to `act_as` so that wrapper items (e.g.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4519,
+      "text": "// diff views) resolve to the inner view they expose.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4606,
+      "text": "/// Closes the active item, along with every other item for the same file,",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4607,
+      "text": "/// across all panes.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4608,
+      "text": "///",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4609,
+      "text": "/// Items are matched across panes by `single_file_project_path`, so only",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4610,
+      "text": "/// items that stand for a single file are closed together.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4611,
+      "text": "/// Any other item, such as a multibuffer, whose project path is just the",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4612,
+      "text": "/// file under its cursor, is closed on its own in the active pane.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4643,
+      "text": "/// Closes all items with the given project path across all panes.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4839,
+      "text": "/// Saves the positions of currently open docks.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4840,
+      "text": "///",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4841,
+      "text": "/// Updates `last_open_dock_positions` with positions of all currently open",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4842,
+      "text": "/// docks, to later be restored by the 'Toggle All Docks' action.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4850,
+      "text": "/// Toggles all docks between open and closed states.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4851,
+      "text": "///",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4852,
+      "text": "/// If any docks are open, closes all and remembers their positions. If all",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4853,
+      "text": "/// docks are closed, restores the last remembered dock configuration.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4869,
+      "text": "/// Reopens docks from the most recently remembered configuration.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4870,
+      "text": "///",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4871,
+      "text": "/// Opens all docks whose positions are stored in `last_open_dock_positions`",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4872,
+      "text": "/// and clears the stored positions.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4886,
+      "text": "/// Transfer focus to the panel of the given type.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4896,
+      "text": "/// Focus the panel of the given type if it isn't already focused. If it is",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4897,
+      "text": "/// already focused, then transfer focus back to the workspace center.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4898,
+      "text": "/// When the `close_panel_on_toggle` setting is enabled, also closes the",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4899,
+      "text": "/// panel when transferring focus back to the center.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4958,
+      "text": "/// Focus or unfocus the given panel type, depending on the given callback.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5004,
+      "text": "/// Open the panel of the given type",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5016,
+      "text": "/// Open the panel of the given type, dismissing any zoomed items that",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5017,
+      "text": "/// would obscure it (e.g. a zoomed terminal).",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5043,
+      "text": "// If a dock panel is zoomed, focus it instead of the center pane.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5044,
+      "text": "// Otherwise, focusing the center pane triggers dismiss_zoomed_items_to_reveal",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5045,
+      "text": "// which closes the zoomed dock.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5070,
+      "text": "// If a center pane is zoomed, unzoom it.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5077,
+      "text": "// If another dock is zoomed, hide it.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5249,
+      "text": "/// Passing `None` for `pane` uses the default destination and honors",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5250,
+      "text": "/// `reveal_if_open`. Passing a pane explicitly limits reuse and opening to",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5251,
+      "text": "/// that pane.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5359,
+      "text": "/// Opens a URL or file path, intelligently routing to the appropriate handler:",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5360,
+      "text": "///",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5361,
+      "text": "/// - `http://` and `https://` URLs are opened in the system's default browser",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5362,
+      "text": "/// - `file://` URIs are opened as files in the editor",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5363,
+      "text": "/// - Paths without a URL scheme are treated as file paths:",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5364,
+      "text": "///   - Absolute paths are opened directly",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5365,
+      "text": "///   - Relative paths are first resolved against `base_path` (if provided),",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5366,
+      "text": "///     then against visible project worktrees",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5367,
+      "text": "/// - Other URI schemes (e.g., `mailto:`, `vscode:`) are passed to the system handler",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5368,
+      "text": "///",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5369,
+      "text": "/// # Arguments",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5370,
+      "text": "/// * `url_or_path` - The URL or file path to open",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5371,
+      "text": "/// * `base_path` - Optional base directory for resolving relative paths (e.g., the",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5372,
+      "text": "///   directory containing a markdown file). If not provided, relative paths are",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5373,
+      "text": "///   resolved against project worktrees.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5374,
+      "text": "///",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5375,
+      "text": "/// This method provides a unified way to handle links that may be either URLs",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5376,
+      "text": "/// or file paths, such as those found in markdown documents, terminal output,",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5377,
+      "text": "/// or LSP responses.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5414,
+      "text": "// Not a valid URL - treat as a file path",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5419,
+      "text": "// If it's an absolute path, open it directly",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5426,
+      "text": "// Try to resolve relative path against base_path first",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5442,
+      "text": "// Try to resolve against project worktrees",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5462,
+      "text": "// Couldn't resolve as a file path - try opening as URL anyway",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5463,
+      "text": "// (the OS might be able to handle it)",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5652,
+      "text": "/// Passing `None` for `pane` uses the active pane as the default destination",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5653,
+      "text": "/// and honors `reveal_if_open`. Passing a pane explicitly limits reuse and",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5654,
+      "text": "/// opening to that pane.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5699,
+      "text": "// switching to a different item, so unpreview old active item",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6043,
+      "text": "// We're in the center, so we first try to go to a different pane,",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6044,
+      "text": "// otherwise try to go to a dock.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6140,
+      "text": "// Defer this to avoid a panic when the dock's active panel is already on the stack.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6277,
+      "text": "// This is explicitly hoisted out of the following check for pane identity as",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6278,
+      "text": "// terminal panel panes are not registered as a center panes.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6290,
+      "text": "// If this pane is in a dock, preserve that dock when dismissing zoomed items.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6291,
+      "text": "// This prevents the dock from closing when focus events fire during window activation.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6292,
+      "text": "// We also preserve any dock whose active panel itself has focus — this covers",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6293,
+      "text": "// panels like AgentPanel that don't implement `pane()` but can still be zoomed.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6351,
+      "text": "// Skip if focus returned to this item",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6640,
+      "text": "// A zoomed panel renders outside its dock.",
+      "v_files": [
+        "workspace/items_source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6841,
+      "text": "// if they are active in another project, follow there.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6859,
+      "text": "// if you're already following, find the right pane and focus it.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6866,
+      "text": "// Otherwise, follow.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6920,
+      "text": "// Infer the active repository only from singleton items.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6921,
+      "text": "// A multibuffer's active path represents the cursor's location within",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6922,
+      "text": "// an aggregate view, so we assume it's not the user's intent to switch",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6923,
+      "text": "// repositories.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6952,
+      "text": "/// Whether this workspace may write the platform window's title and edited",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6953,
+      "text": "/// indicator.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6954,
+      "text": "///",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6955,
+      "text": "/// In a multi-workspace window several workspaces share one platform",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6956,
+      "text": "/// window, so only the active one is allowed to write that chrome —",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6957,
+      "text": "/// otherwise a background workspace's project/item events would clobber the",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6958,
+      "text": "/// active workspace's title. `MultiWorkspace` publishes the active",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6959,
+      "text": "/// workspace's id into the shared `active_workspace_id` cell, which we",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6960,
+      "text": "/// simply compare against our own id. A workspace with no shared cell (e.g.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6961,
+      "text": "/// a plain test window) owns its window unconditionally.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6976,
+      "text": "/// Whether the active window-title template references `${branch}`, and so",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6977,
+      "text": "/// can be affected by Git repository events.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7001,
+      "text": "// Keep the normal title when a custom template resolves entirely to",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7002,
+      "text": "// empty or unknown placeholders.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7138,
+      "text": "/// Re-applies this workspace's title and edited indicator to the platform",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7139,
+      "text": "/// window, bypassing the change-detection caches.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7140,
+      "text": "///",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7141,
+      "text": "/// Several workspaces can share a single platform window (a multi-workspace",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7142,
+      "text": "/// window). The `last_window_title`/`window_edited` caches assume the",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7143,
+      "text": "/// window's title and edited state reflect *this* workspace, but after the",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7144,
+      "text": "/// active workspace changes those values may have been set by a different",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7145,
+      "text": "/// workspace. Clearing the caches forces the values to be re-applied so the",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7146,
+      "text": "/// window reflects the newly-active workspace.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7147,
+      "text": "///",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7148,
+      "text": "/// This is only ever invoked for the workspace that just became active, so",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7149,
+      "text": "/// it writes directly rather than going through `update_window_title` /",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7150,
+      "text": "/// `update_window_edited`, whose change-detection caches would otherwise",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7151,
+      "text": "/// suppress the write when this workspace's computed title/edited state",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7152,
+      "text": "/// matches what *it* last set (even though the shared window currently",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7153,
+      "text": "/// shows a different workspace's state).",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7226,
+      "text": "// RPC handlers",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7606,
+      "text": "// If this update only applies to for followers in the current project,",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7607,
+      "text": "// then skip it unless this project is shared. If it applies to all",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7608,
+      "text": "// followers, regardless of project, then set `project_id` to none,",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7609,
+      "text": "// indicating that it goes to all followers.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 7748,
+      "text": "// When window is deactivated, flush any deferred saves since focus has left the window",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 7864,
+      "text": "/// Bypass the serialization throttles and write workspace and item state",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 7865,
+      "text": "/// to the DB immediately. Returns a task the caller can await to ensure the",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 7866,
+      "text": "/// writes complete before the process exits.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 8110,
+      "text": "// Save dock state for empty non-local workspaces",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 8166,
+      "text": "// We use into_iter() here so that the references to the items are moved into",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 8167,
+      "text": "// the tasks and not kept alive while we're sleeping.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 8211,
+      "text": "// Traverse the splits tree and add to things",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 8248,
+      "text": "// Remove old panes from workspace panes list",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 8279,
+      "text": "// Swap workspace center group",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 8375,
+      "text": "// Clean up all the items that have _not_ been loaded. Our ItemIds aren't stable. That means",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 8376,
+      "text": "// after loading the items, we might have different items and in order to avoid",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 8377,
+      "text": "// the database filling up, we delete items that haven't been loaded now.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 8378,
+      "text": "//",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 8379,
+      "text": "// The items that have been loaded, have been saved after they've been added to the workspace.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 8400,
+      "text": "// Serialize ourself to make sure our timestamps and any pane / item changes are replicated",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 8403,
+      "text": "// Ensure that we mark the window as edited if we did load dirty items",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 8428,
+      "text": "// A coarse \"there is a live debug session\" flag (running, stepping,",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 8429,
+      "text": "// or stopped at a breakpoint) used to gate debugger controls like",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 8430,
+      "text": "// step/pause/stop. Distinct from `debugger_running`, which is only",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 8431,
+      "text": "// true while the program is actually executing.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 8461,
+      "text": "/// Multiworkspace uses this to add workspace action handling to itself",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 8935,
+      "text": "/// Toggles a modal of type `V`. If a modal of the same type is currently active,",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 8936,
+      "text": "/// it will be hidden. If a different modal is active, it will be replaced with the new one.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 8937,
+      "text": "/// If no modal is active, the new modal will be shown.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 8938,
+      "text": "///",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 8939,
+      "text": "/// If closing the current modal fails (e.g., due to `on_before_dismiss` returning",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 8940,
+      "text": "/// `DismissDecision::Dismiss(false)` or `DismissDecision::Pending`), the new modal",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 8941,
+      "text": "/// will not be shown.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 8962,
+      "text": "// When triggered from within another modal (e.g. the command palette), that",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 8963,
+      "text": "// modal's dismissal is asynchronous, so defer the reveal until it has closed;",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 8964,
+      "text": "// otherwise a modal would still be active and the reveal would be a no-op.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9061,
+      "text": "// Expose each open dock as a landmark region so assistive technology",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9062,
+      "text": "// can navigate to it, and so region navigation announces it. While a",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9063,
+      "text": "// screen reader is active the wrapper is also the focus target for",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9064,
+      "text": "// region navigation (it carries the landmark role and label), so",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9065,
+      "text": "// focusing it announces the region instead of falling back to the whole",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9066,
+      "text": "// window. We only make it focusable in that case so it never adds a",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9067,
+      "text": "// hitbox or intercepts mouse focus for other users.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9091,
+      "text": "// Apply sizing only when the dock is open. When closed the dock is still",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9092,
+      "text": "// included in the element tree so its focus handle remains mounted — without",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9093,
+      "text": "// this, toggle_panel_focus cannot focus the panel when the dock is closed.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9118,
+      "text": "// Allow the fixed-width dock to shrink when there isn't",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9119,
+      "text": "// enough space (e.g. when the sidebar is open). The",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9120,
+      "text": "// stored size is preserved so the dock expands back",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9121,
+      "text": "// when space becomes available.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9139,
+      "text": "/// Returns the currently-visible major window regions (\"parts\"), in a stable",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9140,
+      "text": "/// cyclic order: title bar, left dock, editor, right dock, bottom dock,",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9141,
+      "text": "/// status bar. Closed docks are skipped. Used by",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9142,
+      "text": "/// [`FocusNextPart`]/[`FocusPreviousPart`] so keyboard and screen-reader",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9143,
+      "text": "/// users can move between regions without a mouse.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9145,
+      "text": "// The interactive focus target inside an open dock: the active panel, or",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9146,
+      "text": "// the dock itself as a fallback. This is what region navigation focuses",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9147,
+      "text": "// when no screen reader is active (preserving the previous behavior).",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9163,
+      "text": "// The title bar is an ARIA toolbar, so region navigation lands on",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9164,
+      "text": "// its first control rather than the toolbar container.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9190,
+      "text": "// The status bar is an ARIA toolbar, so region navigation lands on its",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9191,
+      "text": "// first control rather than the toolbar container.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9198,
+      "text": "/// Moves focus to the next (or previous) visible window region. See",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9199,
+      "text": "/// [`FocusNextPart`].",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9216,
+      "text": "// The ARIA toolbar pattern requires focus to rest on the first",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9217,
+      "text": "// control, not the container. Focusing the tab-group container",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9218,
+      "text": "// and advancing descends into its first control; if the toolbar",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9219,
+      "text": "// has no focusable control, restore focus to the container so",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9220,
+      "text": "// navigation doesn't escape into an unrelated region.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9232,
+      "text": "// Only redirect to the (otherwise non-focusable) wrapper when a",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9233,
+      "text": "// screen reader is active, so it is announced as a landmark.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9234,
+      "text": "// Without a screen reader, focus the interactive content so",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9235,
+      "text": "// sighted keyboard users land somewhere usable, unchanged from",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9236,
+      "text": "// before this feature existed.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9247,
+      "text": "/// Moves focus between the interactive controls within the title bar",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9248,
+      "text": "/// toolbar in response to arrow keys. Navigation is clamped to the title",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9249,
+      "text": "/// bar so arrows move between items and stop at the ends (ARIA toolbar",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9250,
+      "text": "/// semantics); Tab is still used to leave the toolbar.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9266,
+      "text": "// If Tab navigation wandered out of the toolbar, restore the previous",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9267,
+      "text": "// item so the ends of the toolbar act as stops rather than exits.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9274,
+      "text": "/// Renders the center pane group wrapped in a `Main` landmark so assistive",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9275,
+      "text": "/// technology recognizes the editor as the main region and can navigate to",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9276,
+      "text": "/// it. While a screen reader is active the wrapper is also the focus target",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9277,
+      "text": "/// for region navigation (it carries the landmark role and label), so",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9278,
+      "text": "/// focusing it announces \"Editor\" instead of falling back to the whole",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9279,
+      "text": "/// window. We only make it focusable in that case so it never adds a hitbox",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9280,
+      "text": "/// or intercepts mouse focus for other users.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9621,
+      "text": "// Keep the default untitled-window text instead of showing a blank title.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9684,
+      "text": "/// Workspace-local view of a remote participant's location.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9708,
+      "text": "/// Workspace-local view of a remote collaborator's state.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9709,
+      "text": "/// This is the subset of `call::RemoteParticipant` that workspace needs.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9869,
+      "text": "// We only want to open file paths here. If one of the items",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9870,
+      "text": "// here is a directory, it was already opened further above",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9871,
+      "text": "// with a `find_or_create_worktree`.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9913,
+      "text": "/// A focusable major window region used by region navigation",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9914,
+      "text": "/// ([`FocusNextPart`]/[`FocusPreviousPart`]).",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9916,
+      "text": "/// The region's container/ancestor handle. For landmark regions this is the",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9917,
+      "text": "/// wrapper that carries the landmark role + label (and is only focusable",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9918,
+      "text": "/// while a screen reader is active); for toolbars it is the toolbar",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9919,
+      "text": "/// container.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9925,
+      "text": "/// An ARIA toolbar (title bar, status bar). Region navigation focuses the",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9926,
+      "text": "/// container and descends to its first control, which is usable for",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9927,
+      "text": "/// everyone, so this is not gated on assistive technology.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9929,
+      "text": "/// A landmark region (a dock or the editor). The wrapper carries the",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9930,
+      "text": "/// landmark role + label, so when a screen reader is active we focus it so",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9931,
+      "text": "/// it is announced. Otherwise we focus the interactive `content` so sighted",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9932,
+      "text": "/// keyboard users land on something usable, exactly as before - and the",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9933,
+      "text": "/// wrapper is left non-focusable so it never affects mouse focus.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9952,
+      "text": "/// Whether focus currently lies within this region. Checks both the wrapper",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9953,
+      "text": "/// (focused/ancestor when a screen reader is active) and, for landmarks, the",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9954,
+      "text": "/// interactive content (focused when a screen reader is not active, since",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9955,
+      "text": "/// the wrapper isn't in the focus tree then).",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9967,
+      "text": "/// Focus handles for the landmark region wrappers (the docks and the editor).",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9968,
+      "text": "/// Region navigation ([`FocusNextPart`]/[`FocusPreviousPart`]) focuses these so",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9969,
+      "text": "/// it lands on the wrapper that actually carries the landmark role and label",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9970,
+      "text": "/// (e.g. `Main`/\"Editor\", `Complementary`/\"Left dock\"). Without them, region",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9971,
+      "text": "/// navigation would focus an inner element that has no accessibility node, and",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 9972,
+      "text": "/// assistive technology would fall back to announcing the whole window.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 10165,
+      "text": "// Expose the title bar as an ARIA toolbar so region navigation",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 10166,
+      "text": "// (FocusNextPart) can reach the top bar's controls and assistive",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 10167,
+      "text": "// technology announces it as a toolbar. The contained controls form",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 10168,
+      "text": "// a tab group: region navigation lands on the first control (per",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 10169,
+      "text": "// the ARIA toolbar pattern), Tab steps through them, and arrow keys",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 10170,
+      "text": "// move between them once focus is inside.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 10910,
+      "text": "// Resolve linked worktree paths to their main repo paths so",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 10911,
+      "text": "// stale keys from previous sessions get normalized and deduped.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11002,
+      "text": "/// Opens the channel notes for the current call.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11003,
+      "text": "///",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11004,
+      "text": "/// Use `collab_panel::OpenSelectedChannelNotes` to open the channel notes for the selected",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11005,
+      "text": "/// channel in the collab panel.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11006,
+      "text": "///",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11007,
+      "text": "/// If you want to open a specific channel, use `zed::OpenZedUrl` with a channel notes URL -",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11008,
+      "text": "/// can be copied via \"Copy link to section\" in the context menu of the channel notes",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11009,
+      "text": "/// buffer. These URLs look like `https://zed.dev/channel/channel-name-CHANNEL_ID/notes`.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11011,
+      "text": "/// Mutes your microphone.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11013,
+      "text": "/// Deafens yourself (mute both microphone and speakers).",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11015,
+      "text": "/// Leaves the current call.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11017,
+      "text": "/// Shares the current project with collaborators.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11019,
+      "text": "/// Shares your screen with collaborators.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11021,
+      "text": "/// Copies the current room name and session id for debugging purposes.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11026,
+      "text": "/// Opens the channel notes for a specific channel by its ID.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11037,
+      "text": "/// Opens the Zed log file.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11039,
+      "text": "/// Reveals the Zed log file in the system file manager.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11104,
+      "text": "// this loop will terminate within client::CONNECTION_TIMEOUT seconds.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11143,
+      "text": "// If you are the first to join a channel, see if you should share your project.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11193,
+      "text": "// Pinned tabs are the leading tabs of a pane, so the pinned count has to",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11194,
+      "text": "// shrink along with every pinned item that is dropped here. Otherwise a",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11195,
+      "text": "// tab that was not pinned would take the dropped item's slot and come",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11196,
+      "text": "// back pinned on the next restore.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11244,
+      "text": "// join channel succeeded, and opened a window",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11249,
+      "text": "// find an existing workspace to focus and show call controls",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11252,
+      "text": "// no open workspaces, make one to show the error in (blergh)",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11325,
+      "text": "// return ok, we showed the error to the user.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11334,
+      "text": "// find an existing workspace to focus and show call controls",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11389,
+      "text": "// The WSL username is not consistently populated in the workspace location, so ignore it for now.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11421,
+      "text": "// SSH arguments can override the host and user.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11422,
+      "text": "// Normalize the args to make None == Some(vec![]) for comparison.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11504,
+      "text": "/// `ssh://` URL paths arrive unconverted, because each remote has its own path style. Every",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11505,
+      "text": "/// candidate converts its own copy, so the caller's paths reach a fresh connection unchanged.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11625,
+      "text": "/// Controls whether to reuse an existing workspace whose worktrees contain the",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11626,
+      "text": "/// given paths, and how broadly to match.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11629,
+      "text": "/// Always open a new workspace. No matching against existing worktrees.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11631,
+      "text": "/// Match paths against existing worktree roots and files within them.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11634,
+      "text": "/// Match files and directories inside existing worktrees, excluding the",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11635,
+      "text": "/// worktree roots themselves.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11637,
+      "text": "/// Match paths against existing worktrees including subdirectories, and",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11638,
+      "text": "/// fall back to a workspace on the requested host if none match, preferring",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11639,
+      "text": "/// the focused window and its active workspace.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11648,
+      "text": "/// Whether to add unmatched directories to the existing window's sidebar",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11649,
+      "text": "/// rather than opening a new window. Defaults to true, matching the default",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11650,
+      "text": "/// `cli_default_open_behavior` setting.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11684,
+      "text": "/// The result of opening a workspace via [`open_paths`], [`Workspace::new_local`],",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11685,
+      "text": "/// or [`Workspace::open_workspace_for_paths`].",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11692,
+      "text": "/// Opens a workspace by its database ID, used for restoring empty workspaces with unsaved content.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11789,
+      "text": "// Restore items from the serialized workspace",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11829,
+      "text": "// Fallback: if no workspace contains the paths and all paths are files,",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11830,
+      "text": "// prefer an existing local workspace window (active window first).",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11847,
+      "text": "// Fallback for directories: when no flag is specified and no existing",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11848,
+      "text": "// workspace matched, check the user's setting to decide whether to add",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11849,
+      "text": "// the directory as a new workspace in the active window's MultiWorkspace",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11850,
+      "text": "// or open a new window.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11851,
+      "text": "// Skip when requesting_window is already set: the caller (e.g.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11852,
+      "text": "// open_workspace_for_paths reusing an empty window) already chose the",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11853,
+      "text": "// target window, so we must not open the sidebar as a side-effect.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11881,
+      "text": "// Opening the sidebar is also what pins the",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11882,
+      "text": "// workspace we are about to navigate away from,",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 11883,
+      "text": "// so pin it here to keep it in this window.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 12368,
+      "text": "// We set the active workspace above, so this is the correct workspace.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 12374,
+      "text": "// If we couldn't follow the given user, follow the host instead.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 12402,
+      "text": "// If multiple windows have unsaved changes, and need a save prompt,",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 12403,
+      "text": "// prompt in the active window before switching to a different window.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 12442,
+      "text": "// If the user cancels any save prompt, then keep the app open.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 12475,
+      "text": "// Flush all pending workspace serialization before quitting so that",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 12476,
+      "text": "// session_id/window_id are up-to-date in the database.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 12519,
+      "text": "// Re-activate the workspace the user actually had focused so it is the",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 12520,
+      "text": "// one serialized (and restored on next launch) as active, rather than",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 12521,
+      "text": "// whichever happened to be last.",
+      "v_files": [
+        "workspace/persistence_comments.v"
+      ]
+    },
+    {
+      "source_line": 12593,
+      "text": "/// Add client-side decorations (rounded corners, shadows, resize handling) when",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 12594,
+      "text": "/// appropriate.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 12895,
+      "text": "// Close item from previous pane",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 12902,
+      "text": "// This automatically removes duplicate items in the pane",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 12926,
+      "text": "// Tab was closed during drag",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 12931,
+      "text": "// Close item from previous pane",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 12937,
+      "text": "// This automatically removes duplicate items in the pane",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 13108,
+      "text": "/// Reads a panel's pixel size from its legacy KVP format and deletes the legacy",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 13109,
+      "text": "/// key. This migration path only runs once per panel per workspace.",
+      "v_files": [
+        "workspace/root_comments.v"
+      ]
+    }
+  ]
+}

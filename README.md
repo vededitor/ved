@@ -1,6 +1,6 @@
 # Zed source files in V
 
-Ownership-checked V translations of the production code in **Zed's two largest non-test Rust source files by on-disk byte size**. The source files are split into the `acpthread` and `conversation` modules.
+Ownership-checked V translations of the production code in **Zed's three largest non-test Rust source files by on-disk byte size**. The source files are split into the `acpthread`, `conversation`, and `workspace` modules.
 
 [top50.txt](top50.txt) records the 50 largest eligible Rust files, including byte sizes, line counts, and the pinned source revision. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed > top50.txt`.
 
@@ -14,7 +14,9 @@ The test module, three test-only content inspection helpers, and `send_raw` unde
 
 The second source is [`crates/agent_ui/src/conversation_view.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_ui/src/conversation_view.rs): **883,145 bytes and 22,512 lines**. Its production prefix is **169,343 bytes and 4,459 lines**, with **140 production functions** and three excluded test-only helpers. The `conversation` module translates conversation registration and permission selection, server startup and authentication, thread events, request elicitations, UI render decisions, notifications, Markdown path resolution, and plan labels. See [conversation provenance](docs/conversation_upstream.json), [inventory](docs/conversation_source_inventory.json), and [translation map](docs/conversation_translation_map.json).
 
-Run `python3 scripts/check_translation.py` to verify both complete function inventories against the V declarations. This checks source coverage; it is not a behavioral test suite.
+The third source is [`crates/workspace/src/workspace.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/workspace/src/workspace.rs): **817,102 bytes and 21,569 lines**. Its production prefix is **493,795 bytes and 13,158 lines**, containing **393 function bodies**, **30 interface declarations**, and five excluded test-only helpers. The `workspace` module translates workspace creation, file and pane operations, navigation history, docking, collaboration/following, serialization, restoration, remote opening, shutdown, window titles, accessibility, rendering decisions, and window decorations. All **544 production-prefix comment entries** are preserved in indexed V comment ledgers, with explanations beside the translated logic. See [workspace provenance](docs/workspace_upstream.json), [inventory](docs/workspace_source_inventory.json), [translation map](docs/workspace_translation_map.json), and [adapter/continuation guide](docs/workspace_adapters.md).
+
+Run `python3 scripts/check_translation.py` to verify all three complete function inventories against the V declarations. It distinguishes Rust trait signatures from function bodies, including semicolons inside array return types. This checks source coverage; it is not a behavioral test suite.
 
 ## Build
 
@@ -27,9 +29,9 @@ V_COMPILER=/absolute/path/to/v ./scripts/build.sh
 ./build/zed_acp_thread
 ```
 
-The script checks both whole modules, builds `libacpthread.so` and `libconversation.so`, and builds a transcript/conversation example with **`-ownership -enable-globals`**. The executable rejects compilation without ownership checking. Globals are the atomic content-version and Markdown-identity counters.
+The script checks all three whole modules, builds `libacpthread.so`, `libconversation.so`, and `libworkspace.so`, and builds a transcript/conversation/workspace example with **`-ownership -enable-globals`**. The executable rejects compilation without ownership checking. Globals are the atomic content-version and Markdown-identity counters.
 
-The conversation library and executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds.
+The conversation and workspace libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds.
 
 To bootstrap the pinned compiler:
 
@@ -70,6 +72,20 @@ make
 | `code_spans.v` | Worktree snapshots, path candidates and resolution cache |
 | `support.v` | Host effects, event context and external selection payloads |
 
+## Workspace code layout
+
+| Files in `workspace/` | Responsibility |
+| --- | --- |
+| `core*.v`, `registry.v` | Construction, title templates, actions, registries, providers, initial local opening, dock sizes |
+| `items*.v`, `paths.v` | Navigation histories, save/close sequences, typed item/project contracts, path opening and asynchronous completions |
+| `panes.v`, `panels.v`, `move_helpers.v` | Pane splitting and movement, panel activation, zoom, focus, item transfer and cloning |
+| `persistence*.v`, `restore.v` | Serialized pane/dock/workspace records, saved bounds, restoration, actions, quit preparation and write completion |
+| `open*.v`, `store.v` | Window matching and reuse, local/remote projects, room/channel joining, retained open continuations, collaboration routing |
+| `follow*.v` | Participant locations, follower view construction, deduplication, ordered updates, agent following and screens |
+| `window_state.v`, `ui_actions.v`, `ui_focus.v`, `render.v` | Title/edited ownership, modals, trust decisions, region navigation, resizing and typed element trees |
+| `window_decorations.v`, `window_helpers.v`, `support.v` | Platform decoration decisions, resize hit testing, open-item continuation, legacy migrations and host context |
+| `*_comments.v`, `items_source_comments.v` | Complete source-indexed production-comment preservation |
+
 ## Ownership and integration boundaries
 
 Owned Rust strings/collections become owning V values. Read-only methods borrow through reference receivers; updates use `mut`. Retained independent snapshots are explicitly cloned. Enum payloads become tagged structs, and `Patch[T]` retains ACP's omitted/null/value distinction. GPUI entities and oneshot channels use shared heap handles with identity and cancellation state. No `unsafe` blocks suppress ownership errors.
@@ -85,6 +101,9 @@ The support files expose the remaining integration work:
 - Conversation rendering produces a typed `UiElement` tree retaining conditional children, styles and callback data. A GPUI-compatible host must render it and route actions through `dispatch_ui_action`.
 - `ViewContext.effects` records calls into external modules; the host supplies connection, authentication, terminal-login, form-validation, draft-persistence and notification completions. Task identities prevent stale completions from changing replacement work.
 - `ThreadView`, message editors, workspaces, project paths and queue internals belong to other source files. Their data contracts and visible calls are placeholders; the host supplies their state and operation results. `dispatch_thread_event` delivers an ACP event to both translated conversation subscriptions.
+- Workspace entity identities become `u64` handles with owned snapshots. A `WorkspaceContext` retains workspaces and windows while asynchronous operations wait; completed requests resume the existing workspace and preserve each original result position.
+- Workspace filesystem, database, project, call transport, item-specific behavior and GPUI APIs use typed external snapshots and `HostEffect` requests. The translated registries, window-matching routines, save/close logic, navigation and collaboration functions call one another directly. Missing external completions stay pending or return explicit errors.
+- Workspace rendering produces an `Element` tree with styles, landmarks and callback identifiers. `handle_render_event`, focus-navigation functions, decoration callbacks and modal/trust completion functions retain the corresponding source decisions. A graphical host must render the tree and deliver those events.
 
 A successful ownership compile does not prove equivalence to Zed's full GUI or asynchronous runtime. Pending tasks are never represented as completed remote operations.
 
@@ -92,4 +111,4 @@ See [validation results](docs/validation.md) for the completed build and source-
 
 ## Attribution
 
-Derived from Zed, copyright its contributors, under **GPL-3.0-or-later**, as specified by `crates/acp_thread/Cargo.toml` and `crates/agent_ui/Cargo.toml`. This modified V derivative is not an upstream Zed release. See [LICENSE](LICENSE).
+Derived from Zed, copyright its contributors, under **GPL-3.0-or-later**, as specified by `crates/acp_thread/Cargo.toml`, `crates/agent_ui/Cargo.toml`, and `crates/workspace/Cargo.toml`. This modified V derivative is not an upstream Zed release. See [LICENSE](LICENSE).
