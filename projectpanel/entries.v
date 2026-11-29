@@ -155,6 +155,22 @@ pub fn create_new_git_entry(parent &Entry, git_summary GitSummary, new_entry_kin
 	return Entry{ id: new_entry_id, kind: new_entry_kind, path: join_path(parent.path, '\x00'), inode: 0, mtime: parent.mtime, size: parent.size, is_ignored: parent.is_ignored, is_hidden: parent.is_hidden, is_external: false, is_private: false, is_always_included: parent.is_always_included, canonical_path: parent.canonical_path, char_bag: parent.char_bag, is_fifo: parent.is_fifo, git_summary: git_summary }
 }
 
+// The display label owns its string. Keeping this derivation in a borrowed
+// helper avoids aliasing an entry path or replacing an outer-scope owner from
+// inside the optional ancestor branches.
+fn folded_directory_name(entry &Entry, tree &WorktreeSnapshot, state &State) string {
+	if ancestors := state.ancestors_snapshot(entry.id) {
+		if ancestors.ancestors.len > 0 {
+			if outer := tree.entry_for_id(ancestors.ancestors.last()) {
+				parent := parent_path(outer.path.clone()) or { '' }
+				if parent == '' { return entry.path.clone() }
+				return entry.path[parent.len + 1..]
+			}
+		}
+	}
+	return filename(entry.path.clone())
+}
+
 // The background closure is source-local work. It runs on owned immutable
 // snapshots, then its generation is explicitly committed on the UI owner.
 pub fn derive_visible_state(old &State, project &ProjectSnapshot, settings ProjectPanelSettings, pending ?TemporaryUnfoldedPendingState, host &NativeHost) !State {
@@ -252,19 +268,7 @@ pub fn derive_visible_state(old &State, project &ProjectSnapshot, settings Proje
 				depth = path_ancestors(entry.path).len - 1
 				chars = name.runes().len
 			} else {
-				mut name := filename(entry.path)
-				if ancestors := state.ancestors_snapshot(entry.id) {
-					if ancestors.ancestors.len > 0 {
-						if outer := tree.entry_for_id(ancestors.ancestors.last()) {
-							parent := parent_path(outer.path) or { '' }
-							name = if parent == '' {
-								entry.path
-							} else {
-								entry.path[parent.len + 1..]
-							}
-						}
-					}
-				}
+				name := folded_directory_name(&entry, &tree, &state)
 				depth = path_components(name.clone()).len
 				chars = name.runes().len
 			}

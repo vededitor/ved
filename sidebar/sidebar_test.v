@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module sidebar
 
+import sync.arc
+
 // Native fixtures are explicit test inputs, never production fallbacks.
 fn fixture_call(call NativeCall) !NativeReply {
 	return match call.operation {
@@ -181,11 +183,11 @@ fn test_empty_draft_filter_and_refilled_interaction_time() {
 	ws := s.workspace_snapshot(20) or { panic('workspace') }
 	s.world.workspaces[20] = WorkspaceSnapshot{ ...ws, panel: PanelSnapshot{ id: 30, active_thread_id: 3 } }
 	s.update_entries()
-	assert s.snapshot().contents.entries[1].thread_row.metadata.thread_id == 3
-	assert s.snapshot().contents.entries[1].thread_row.draft == ?DraftKind(.empty)
+	assert s.snapshot().contents.entries[1].thread_row.get().metadata.thread_id == 3
+	assert s.snapshot().contents.entries[1].thread_row.get().draft == ?DraftKind(.empty)
 	s.state.pending_thread_activation = 2
 	s.update_entries()
-	assert !s.snapshot().contents.entries.any(it.kind == .thread_row && it.thread_row.metadata.thread_id == 3)
+	assert !s.snapshot().contents.entries.any(it.kind == .thread_row && it.thread_row.get().metadata.thread_id == 3)
 	s.state.pending_thread_activation = none
 	s.update_entries()
 	s.world.drafts = [DraftSnapshot{ thread_id: 3, workspace: 20, label: 'Typed prompt', has_user_content: true }]
@@ -357,7 +359,7 @@ fn test_native_menu_callbacks_use_captured_metadata_and_release_with_frames() {
 	mut s := fixture_sidebar()
 	s.update_entries()
 	row := s.entry_snapshot(1) or { panic('row') }
-	element := s.render_thread(1, row.thread_row.clone(), false, false) or { panic(err) }
+	element := s.render_thread(1, row.thread(), false, false) or { panic(err) }
 	frame := s.frame(element)
 	rename := action_for(&s, .rename)
 	s.world.threads[1].title = 'Changed externally'
@@ -418,7 +420,7 @@ fn test_hovered_remote_rows_keep_session_and_group_callbacks_intact() {
 	s.update_entries()
 	s.state.hovered_thread_index = 1
 	row := s.entry_snapshot(1) or { panic('row') }
-	frame := s.frame(s.render_thread(1, row.thread_row.clone(), false, false) or { panic(err) })
+	frame := s.frame(s.render_thread(1, row.thread(), false, false) or { panic(err) })
 	assert frame.root.kind == 'RightClickMenu'
 	mut archives := 0
 	for _, binding in s.bindings {
@@ -446,7 +448,7 @@ fn test_window_retained_markdown_menu_outlives_weak_sidebar_callbacks() {
 	mut s := fixture_sidebar()
 	s.update_entries()
 	row := s.entry_snapshot(1) or { panic('row') }
-	frame := s.frame(s.render_thread(1, row.thread_row.clone(), false, false) or { panic(err) })
+	frame := s.frame(s.render_thread(1, row.thread(), false, false) or { panic(err) })
 	popup := s.retain_native_menu(frame.root.children[1].clone())
 	markdown := action_for(&s, .open_markdown)
 	rename := action_for(&s, .rename)
@@ -510,4 +512,153 @@ fn test_menu_open_uses_current_reorder_state_and_rolls_back_failed_captures() {
 	assert failed.entity_references == refs
 	failed.release_frame(frame2.id)
 	failed.shutdown()
+}
+
+// Ownership regressions observe allocation identity and native destruction,
+// including the ordinary scope-exit path without an explicit shutdown call.
+fn shared_thread_row_survivor() arc.Arc[ThreadEntry] {
+	row := list_entry_from_thread(ThreadEntry{
+		metadata: ThreadMetadata{ thread_id: 91, title: 'Retained row' }
+	})
+	copy := row.clone()
+	assert arc.ptr_eq(&row.thread_row, &copy.thread_row)
+	assert row.thread_row.strong_count() == 2
+	assert copy.thread().metadata.thread_id == 91
+	return copy.thread_row.clone()
+}
+
+fn expired_thread_row() arc.Weak[ThreadEntry] {
+	row := list_entry_from_thread(ThreadEntry{})
+	return row.thread_row.downgrade()
+}
+
+fn test_thread_rows_translate_arc_sharing_and_borrowing() {
+	retained := shared_thread_row_survivor()
+	assert retained.strong_count() == 1
+	assert retained.get().metadata.display_title() == 'Retained row'
+	weak := expired_thread_row()
+	assert weak.upgrade() == none
+}
+
+struct LifecycleRecord {
+	kind EffectKind
+	id   u64
+}
+
+fn sidebar_resources_leaving_scope(events chan LifecycleRecord, explicit_shutdown bool) (arc.Weak[SidebarLifetime], u64) {
+	mut s := new_sidebar(World{}, NativeAdapters{
+		lifecycle: fn [events] (effect Effect) {
+			events <- LifecycleRecord{ effect.kind, effect.id }
+		}
+	})
+	s.retain_entity(900)
+	s.retain_entity(900)
+	s.release_entity(900)
+	subscription := s.subscribe(900, .workspace_panel, 0)
+	s.dispatch_event(subscription, SidebarEvent{ kind: .focus_in })
+	binding := s.bind(ActionBinding{ kind: .notify })
+	s.dispatch_binding(binding, InputEvent{})
+	task := s.begin_task(Continuation{ kind: .native_detached, held_entities: [u64(901)] })
+	request := s.request(task, NativeCall{ operation: .create_worktree })
+	weak := s.downgrade()
+	if explicit_shutdown { s.shutdown() }
+	return weak, request
+}
+
+fn test_sidebar_drop_releases_native_resources_and_invalidates_weak_captures() {
+	for explicit_shutdown in [false, true] {
+		events := chan LifecycleRecord{ cap: 128 }
+		weak, pending_request := sidebar_resources_leaving_scope(events, explicit_shutdown)
+		assert weak.upgrade() == none
+		mut references := map[u64]int{}
+		mut subscriptions := map[u64]int{}
+		mut cancelled := map[u64]int{}
+		for events.len > 0 {
+			event := <-events
+			match event.kind {
+				.retain_entity { references[event.id]++ }
+				.release_entity { references[event.id]-- }
+				.subscribe { subscriptions[event.id]++ }
+				.unsubscribe { subscriptions[event.id]-- }
+				.cancel_request { cancelled[event.id]++ }
+				else {}
+			}
+		}
+		assert u64(900) in references && u64(901) in references
+		for _, count in references { assert count == 0 }
+		assert subscriptions.len == 8
+		for _, count in subscriptions { assert count == 0 }
+		assert cancelled[pending_request] == 1
+		// The initialization channel request also belongs to the runtime.
+		assert cancelled.len == 2
+		for _, count in cancelled { assert count == 1 }
+	}
+}
+
+fn test_completed_request_disarms_drop_cancellation() {
+	events := chan LifecycleRecord{ cap: 128 }
+	mut s := new_sidebar(World{}, NativeAdapters{
+		lifecycle: fn [events] (effect Effect) {
+			events <- LifecycleRecord{ effect.kind, effect.id }
+		}
+	})
+	request := request_for(&s, .channels_with_threads)
+	s.complete_request(request.id, NativeReply{ ok: true }) or { panic(err) }
+	s.shutdown()
+	for events.len > 0 {
+		event := <-events
+		assert event.kind != .cancel_request || event.id != request.id
+	}
+}
+
+fn native_thread_row_outliving_sidebar(events chan LifecycleRecord) arc.Arc[ThreadEntry] {
+	adapters := fixture_adapters()
+	mut s := new_sidebar(fixture_world(), NativeAdapters{
+		...adapters
+		lifecycle: fn [events] (effect Effect) {
+			events <- LifecycleRecord{ effect.kind, effect.id }
+		}
+	})
+	s.update_entries()
+	row := s.entry_snapshot(1) or { panic('thread row') }
+	assert row.kind == .thread_row
+	return row.thread_row.clone()
+}
+
+fn test_shared_thread_row_keeps_native_workspace_alive_after_sidebar_drop() {
+	events := chan LifecycleRecord{ cap: 256 }
+	mut row := native_thread_row_outliving_sidebar(events)
+	assert row.get().workspace.open_id() == ?u64(20)
+	mut balance := 0
+	for events.len > 0 {
+		event := <-events
+		if event.id == 20 {
+			if event.kind == .retain_entity { balance++ }
+			if event.kind == .release_entity { balance-- }
+		}
+	}
+	assert balance == 1
+	mut other := row.clone()
+	row.drop()
+	assert other.get().workspace.open_id() == ?u64(20)
+	assert events.len == 0
+	other.drop()
+	assert events.len == 1
+	last := <-events
+	assert last.kind == .release_entity && last.id == 20
+}
+
+fn archive_capture_leaving_scope() arc.Weak[ThreadEntry] {
+	row := list_entry_from_thread(ThreadEntry{ metadata: ThreadMetadata{ thread_id: 99 } })
+	capture := ThreadToArchive{ entry: SharedThreadEntry{ value: row.thread_row.clone() } }
+	if retained := capture.entry_snapshot() {
+		assert retained.get().metadata.thread_id == 99
+		assert arc.ptr_eq(&row.thread_row, &retained.value)
+	}
+	return row.thread_row.downgrade()
+}
+
+fn test_optional_archive_capture_releases_shared_row_on_scope_exit() {
+	weak := archive_capture_leaving_scope()
+	assert weak.upgrade() == none
 }

@@ -84,7 +84,7 @@ V_COMPILER=/absolute/path/to/v ./scripts/build.sh
 
 The script checks all twenty-eight whole modules, builds a shared library for each module (including `libprojectpanel.so`, `libsidebar.so`, `libmultibuffer.so`, `libworktree.so`, `libsettingsui.so`, and `libworkspacepersistence.so`), and builds a combined example with **`-ownership -enable-globals`**. The executable and ownership-sensitive constructors reject compilation without ownership checking. Globals retain atomic identity/version counters, the process-wide quit guard, and the native terminal final-release queue. The example uses production operations only; the earlier project-search self-test invocation has been replaced with glob splitting and Unicode smart-case output.
 
-The conversation, workspace, LSP, Git-panel, editor-element, agent-panel, Git-store, settings-page, outline-panel, editor-core, GPUI-window, native-agent, ACP-v1, dev-container, Zed-application, workspace-pane, ACP-v2, Git-graph, agent-thread, Markdown, project-search, Project Panel, Sidebar, MultiBuffer, worktree, settings-UI, and workspace-persistence libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds. The AgentPanel, Git-store, settings-page, outline-panel, editor-core, GPUI-window, native-agent, ACP-v1, dev-container, Zed-application, workspace-pane, ACP-v2, Git-graph, agent-thread, Markdown, project-search, Project Panel, Sidebar, MultiBuffer, worktree, settings-UI, and workspace-persistence libraries and combined executable also use `-no-parallel` to avoid the pinned compiler's parallel ownership-helper generation path. For the combined project, apply the [compiler allocator patch](scripts/toolchain/v-prealloc-map-rehash.patch) and [serial instance-check scheduling patch](scripts/toolchain/v-serial-instance-check.patch), then use the explicit ownership-enabled bootstrap below. The automatic cached ownership compiler uses `-prealloc`, whose reallocation implementation can overread a map's old allocation when the compiler visits this larger source graph. The patch allocates zeroed replacement metadata directly; it changes no ownership checks or map-entry logic.
+The conversation, workspace, LSP, Git-panel, editor-element, agent-panel, Git-store, settings-page, outline-panel, editor-core, GPUI-window, native-agent, ACP-v1, dev-container, Zed-application, workspace-pane, ACP-v2, Git-graph, agent-thread, Markdown, project-search, Project Panel, Sidebar, MultiBuffer, worktree, settings-UI, and workspace-persistence libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds. The AgentPanel, Git-store, settings-page, outline-panel, editor-core, GPUI-window, native-agent, ACP-v1, dev-container, Zed-application, workspace-pane, ACP-v2, Git-graph, agent-thread, Markdown, project-search, Project Panel, Sidebar, MultiBuffer, worktree, settings-UI, and workspace-persistence libraries and combined executable also use `-no-parallel` to avoid the pinned compiler's parallel ownership-helper generation path. For the combined project, apply the [compiler allocator patch](scripts/toolchain/v-prealloc-map-rehash.patch), [serial instance-check scheduling patch](scripts/toolchain/v-serial-instance-check.patch), and [Drop-receiver borrow-scope patch](scripts/toolchain/v-drop-receiver-borrows.patch), then use the explicit ownership-enabled bootstrap below. The automatic cached ownership compiler uses `-prealloc`, whose reallocation implementation can overread a map's old allocation when the compiler visits this larger source graph. The patch allocates zeroed replacement metadata directly; it changes no ownership checks or map-entry logic.
 
 ### Project Panel, Sidebar and MultiBuffer regression suites
 
@@ -95,6 +95,28 @@ V_COMPILER=/absolute/path/to/v ./scripts/test_multibuffer.sh
 ```
 
 These runners compile regression executables directly with `-ownership -enable-globals -nocache -no-parallel`. They exercise the translated production behavior with explicit native fixtures. Source inventories and indexed comment ledgers are audited separately; external Rust test modules and guarded test-support functions remain excluded. The [batch validation record](docs/ranks_23_25_27_validation.md) records the pinned compiler, source digests, native build and regression results, and combined application validation.
+
+The ownership follow-up for ranks 23, 25 and 27 uses V's `sync.arc.Arc` and
+`sync.arc.Weak` for shared resources and weak captures, `Drop` for scope cleanup,
+and `&^a` / `[^a]` for borrowed state and iterators. Sidebar thread rows and
+Project Panel selection captures share immutable allocations. MultiBuffer
+strong handles move by value and must be cloned explicitly to retain another
+owner. Native IDs remain routing labels; they do not replace V ownership.
+See the [ownership mapping and validation](docs/ranks_23_25_27_ownership.md)
+for host lifecycle contracts and API changes.
+
+The compiler rejection checks verify that invalid moves and escaping borrows
+are rejected at the public API boundary:
+
+```sh
+V_COMPILER=/absolute/path/to/v_ownership_serial python3 scripts/check_ownership.py
+V_COMPILER=/absolute/path/to/v_ownership_serial ./scripts/test_ownership_asan.sh
+```
+
+The sanitizer runner compiles all three modules' regression suites with
+`-ownership -gc none` and AddressSanitizer. It checks invalid memory accesses
+and double frees; native lifetime assertions count final releases separately.
+Select another compatible C compiler with `OWNERSHIP_CC=clang` if needed.
 
 ### Agent thread, Markdown and project search regression suites
 
@@ -169,10 +191,19 @@ sh cmd/tools/vc_compat.sh vc/v.c cc -DCUSTOM_DEFINE_v1_fallback -std=c99 -w -o v
 ./v2 -no-parallel -nocache -o v -gc none cmd/v
 git apply --unidiff-zero /absolute/path/to/zed.v/scripts/toolchain/v-prealloc-map-rehash.patch
 git apply --unidiff-zero /absolute/path/to/zed.v/scripts/toolchain/v-serial-instance-check.patch
+git apply /absolute/path/to/zed.v/scripts/toolchain/v-drop-receiver-borrows.patch
 ./v -d ownership -gc none -prealloc -nocache -no-parallel -o v_ownership_serial cmd/v
 ```
 
 Then set `V_COMPILER=/your/path/v/v_ownership_serial` when running `scripts/build.sh`. The allocator flags apply to the compiler process, and every translated module still compiles with `-ownership`. The standalone settings library also builds with the unpatched compiler. A bootstrap with explicit `-no-prealloc` avoids the faulty allocator path, but its combined build was terminated with exit 137 in this workspace; the allocator patch retains the more efficient preallocated compiler runtime. The scheduling patch makes `-no-parallel` finish the same generic-instance checks before transformation, avoiding overlap between their retained trees. It preserves all generic, library-instance and ownership checks and propagates child failures. See the [compiler bootstrap record](docs/ranks_20_22_24_compiler_bootstrap.json).
+
+The third patch backports V's upstream
+[`c23cc1e84`](https://github.com/vlang/v/commit/c23cc1e8421aef547fe555768709e7408c9e2eea)
+ownership check and its regression tests. It prevents a borrowed reference
+returned through a `Drop` owner, including `Arc.get()`, from escaping that
+owner's scope. The original compiler pin accepted this invalid program. Apply
+the patch before rebuilding an existing ownership compiler, and run
+`python3 scripts/check_ownership.py` with that compiler to verify the guard.
 
 The production bootstrap stages above omit the Makefile's test-bearing cache target. The restoration record for ranks 26, 28 and 30 is [recorded separately](docs/ranks_26_28_30_compiler_bootstrap.json).
 

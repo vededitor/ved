@@ -76,6 +76,185 @@ fn fixture_context() PanelContext {
 	return cx
 }
 
+__global (
+	ownership_retains int
+	ownership_releases int
+	ownership_subscriptions int
+	ownership_unsubscribes int
+	ownership_cancellations int
+	ownership_watched_request u64
+	ownership_watched_capture u64
+	ownership_request_cancelled bool
+	ownership_capture_released_early bool
+)
+
+fn fixture_lifecycle(effect NativeEffect) {
+	if effect.kind == .cancel_request && effect.id == ownership_watched_request {
+		ownership_request_cancelled = true
+	}
+	if effect.kind == .release && effect.id == ownership_watched_capture
+		&& ownership_watched_capture != 0 && !ownership_request_cancelled {
+		ownership_capture_released_early = true
+	}
+	match effect.kind {
+		.retain { ownership_retains++ }
+		.release { ownership_releases++ }
+		.subscribe { ownership_subscriptions++ }
+		.unsubscribe { ownership_unsubscribes++ }
+		.cancel_request { ownership_cancellations++ }
+		else {}
+	}
+}
+
+fn reset_lifecycle_counts() {
+	ownership_retains = 0
+	ownership_releases = 0
+	ownership_subscriptions = 0
+	ownership_unsubscribes = 0
+	ownership_cancellations = 0
+	ownership_watched_request = 0
+	ownership_watched_capture = 0
+	ownership_request_cancelled = false
+	ownership_capture_released_early = false
+}
+
+fn test_native_cancellation_keeps_captured_resources_alive_until_cancel_returns() {
+	reset_lifecycle_counts()
+	mut cx := fixture_context()
+	cx.host.lifecycle = fixture_lifecycle
+	id := cx.request(NativeRequest{ kind: .open_path, retained_ids: [u64(900001)] })
+	ownership_watched_request = id
+	ownership_watched_capture = 900001
+	cx.cancel_request(id)
+	assert ownership_request_cancelled
+	assert !ownership_capture_released_early
+	assert ownership_retains == 1 && ownership_releases == 1
+	assert cx.live_requests.len == 0 && cx.refs.len == 0
+	cx.cancel_request(id)
+	assert ownership_cancellations == 1 && ownership_releases == 1
+}
+
+fn fixture_drop_panel(mut cx PanelContext, explicit_release bool) WeakPanel {
+	mut panel := project_panel_new(100, 200, mut cx) or { panic(err) }
+	weak := panel.downgrade()
+	panel.start_native('detached', NativeRequest{ kind: .open_path, path: 'pending.txt' }, mut cx)
+	if explicit_release { panel.release(mut cx) }
+	return weak
+}
+
+fn fixture_drop_context_and_panel() WeakPanel {
+	mut cx := fixture_context()
+	cx.host.lifecycle = fixture_lifecycle
+	return fixture_drop_panel(mut cx, false)
+}
+
+fn fixture_panel_outliving_context() ProjectPanel {
+	mut cx := fixture_context()
+	cx.host.lifecycle = fixture_lifecycle
+	mut panel := project_panel_new(100, 200, mut cx) or { panic(err) }
+	panel.start_native('detached', NativeRequest{ kind: .open_path, path: 'pending.txt' }, mut cx)
+	return panel
+}
+
+fn fixture_drop_panel_after_context() WeakPanel {
+	panel := fixture_panel_outliving_context()
+	return panel.downgrade()
+}
+
+fn test_scope_drop_runs_native_cleanup_and_expires_weak_callbacks_without_release() {
+	reset_lifecycle_counts()
+	mut cx := fixture_context()
+	cx.host.lifecycle = fixture_lifecycle
+	weak := fixture_drop_panel(mut cx, false)
+	assert !weak.is_alive()
+	assert ownership_retains == ownership_releases
+	assert ownership_subscriptions == ownership_unsubscribes
+	assert ownership_cancellations > 0
+	releases := ownership_releases
+	cancellations := ownership_cancellations
+	assert cx.drain_effects().any(it.kind == .cancel_request)
+	assert cx.refs.len == 0 && cx.live_requests.len == 0
+	assert ownership_releases == releases && ownership_cancellations == cancellations
+	assert cx.drain_effects().len == 0
+}
+
+fn test_native_cleanup_survives_context_scope_exit_without_a_drain() {
+	reset_lifecycle_counts()
+	weak := fixture_drop_context_and_panel()
+	assert !weak.is_alive()
+	assert ownership_retains == ownership_releases
+	assert ownership_subscriptions == ownership_unsubscribes
+	assert ownership_cancellations > 0
+}
+
+fn test_native_cleanup_owns_its_bridge_after_context_is_already_destroyed() {
+	reset_lifecycle_counts()
+	weak := fixture_drop_panel_after_context()
+	assert !weak.is_alive()
+	assert ownership_retains == ownership_releases
+	assert ownership_subscriptions == ownership_unsubscribes
+	assert ownership_cancellations > 0
+}
+
+fn test_explicit_release_and_scope_drop_release_each_resource_once() {
+	reset_lifecycle_counts()
+	mut cx := fixture_context()
+	cx.host.lifecycle = fixture_lifecycle
+	weak := fixture_drop_panel(mut cx, true)
+	assert !weak.is_alive()
+	assert ownership_retains == ownership_releases
+	assert ownership_subscriptions == ownership_unsubscribes
+	assert cx.live_requests.len == 0 && cx.refs.len == 0
+	releases := ownership_releases
+	cx.collect_cleanup()
+	assert ownership_releases == releases
+}
+
+fn test_frame_scope_drop_releases_its_strong_panel_capture() {
+	reset_lifecycle_counts()
+	mut cx := fixture_context()
+	cx.host.lifecycle = fixture_lifecycle
+	mut panel := project_panel_new(100, 200, mut cx) or { panic(err) }
+	flush(mut panel, mut cx)
+	weak := panel.downgrade()
+	{
+		frame := panel.render(mut cx) or { panic(err) }
+		assert frame.retained_ids.len > 0
+		panel.release(mut cx)
+		assert weak.is_alive()
+		assert ownership_releases < ownership_retains
+	}
+	assert !weak.is_alive()
+	assert ownership_retains == ownership_releases
+	panel.collect_released(mut cx)
+	assert !panel.alive && cx.refs.len == 0
+}
+
+fn test_expired_callback_cannot_target_a_new_panel_with_reused_numeric_id() {
+	mut cx := fixture_context()
+	mut first := project_panel_new(100, 200, mut cx) or { panic(err) }
+	id := first.id
+	callback := Callback{ kind: .action, weak_panel: first.downgrade(), action: 'ToggleHideHidden' }
+	first.release(mut cx)
+	cx.next_id = id
+	mut second := project_panel_new(100, 200, mut cx) or { panic(err) }
+	assert second.id == id
+	before := cx.effects.len
+	second.invoke_callback(callback, UiEvent{}, mut cx)
+	assert cx.effects.len == before
+	second.release(mut cx)
+}
+
+fn test_marked_selection_captures_share_storage_and_return_independent_drag_values() {
+	selections := shared_selections([SelectedEntry{10, 1}, SelectedEntry{10, 2}])
+	other := selections.clone()
+	assert selections.shares_storage(&other)
+	mut drag_values := selections.snapshot()
+	drag_values.delete(0)
+	assert drag_values == [SelectedEntry{10, 2}]
+	assert other.snapshot() == [SelectedEntry{10, 1}, SelectedEntry{10, 2}]
+}
+
 fn flush(mut panel ProjectPanel, mut cx PanelContext) {
 	assert panel.flush_visible_entries(mut cx)
 }
@@ -263,7 +442,7 @@ fn test_drag_scroll_source_stops_after_first_adjustment_and_hover_requires_same_
 	cx.now_ms += 1000
 	panel.advance(mut cx)
 	assert panel.scroll_handle.offset.y == 8
-	callback := Callback{ kind: .row_drag_selection, weak_panel: panel.id, entry_id: 3, selection: SelectedEntry{10, 3}, path: 'a/b' }
+	callback := Callback{ kind: .row_drag_selection, weak_panel: panel.downgrade(), entry_id: 3, selection: SelectedEntry{10, 3}, path: 'a/b' }
 	panel.invoke_callback(callback, UiEvent{ position: Point{10, 10}, bounds: Bounds{ width: 100, height: 100 }, selections: DraggedSelection{ active_selection: SelectedEntry{10, 5} } }, mut cx)
 	panel.drag_target_entry = DragTarget{ background: true }
 	cx.now_ms += 600
@@ -280,7 +459,7 @@ fn test_render_frame_retains_panel_and_two_next_frames_precede_sticky_adjustment
 	flush(mut panel, mut cx)
 	mut frame := panel.render(mut cx) or { panic(err) }
 	assert frame.root.id == 'project-panel'
-	callback := Callback{ kind: .row_click, weak_panel: panel.id, entry_id: 3, selection: SelectedEntry{10, 3}, is_sticky: true }
+	callback := Callback{ kind: .row_click, weak_panel: panel.downgrade(), entry_id: 3, selection: SelectedEntry{10, 3}, is_sticky: true }
 	panel.invoke_callback(callback, UiEvent{}, mut cx)
 	first := cx.drain_requests().filter(it.kind == .next_frame)
 	assert first.len == 1

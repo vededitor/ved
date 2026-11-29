@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module multibuffer
 
+import sync.arc
+
 pub enum NativeOperation {
 	edit
 	edit_before
@@ -20,19 +22,68 @@ pub enum HandleKind {
 	multibuffer
 }
 
-pub struct StrongHandle {
+// Native entities are shared owners, not copyable numeric leases. Moving a handle
+// transfers its Arc; clone() acquires another owner and scope exit releases it.
+pub struct StrongHandle implements Owned, IClone, Drop {
 pub:
 	id         u64
 	generation u64
 	kind       HandleKind
-	lease_id   u64
+mut:
+	resource arc.Arc[NativeResource]
 }
 
-pub struct WeakHandle {
+pub struct WeakHandle implements IClone {
 pub:
 	id         u64
 	generation u64
 	kind       HandleKind
+mut:
+	resource   ?arc.Weak[NativeResource]
+}
+
+// The adapter owns exactly one native retain per live Arc allocation. The final
+// V owner invokes its release callback even on an error return or scope exit.
+struct NativeResource implements Drop {
+	id         u64
+	kind       HandleKind
+	on_release ?fn (u64, HandleKind)
+}
+
+// Reached through generic Arc payload destruction. Keep the adapter callback
+// reachable when the pinned compiler prunes otherwise private functions.
+@[markused]
+fn (mut resource NativeResource) drop() {
+	if release := resource.on_release { release(resource.id, resource.kind) }
+}
+
+pub fn (handle &StrongHandle) clone() StrongHandle {
+	return StrongHandle{ id: handle.id, generation: handle.generation, kind: handle.kind, resource: handle.resource.clone() }
+}
+
+pub fn (mut handle StrongHandle) drop() { handle.resource.drop() }
+
+pub fn (handle &StrongHandle) strong_count() u64 { return handle.resource.strong_count() }
+
+pub fn (handle &WeakHandle) clone() WeakHandle {
+	if resource := handle.resource {
+		return WeakHandle{ id: handle.id, generation: handle.generation, kind: handle.kind, resource: resource.clone() }
+	}
+	return WeakHandle{}
+}
+
+pub fn (handle &WeakHandle) upgrade() ?StrongHandle {
+	weak := handle.resource or { return none }
+	resource := weak.upgrade()?
+	return StrongHandle{ id: handle.id, generation: handle.generation, kind: handle.kind, resource: resource }
+}
+
+// Checking liveness is a scoped borrow of a temporary strong owner. Release it
+// explicitly so no optional-return temporary can extend the native lifetime.
+pub fn (handle &WeakHandle) is_alive() bool {
+	mut strong := handle.upgrade() or { return false }
+	defer { strong.drop() }
+	return true
 }
 
 pub struct AnchoredEdit implements IClone {
@@ -83,11 +134,11 @@ pub:
 
 pub type NativeAdapter = fn (NativeRequest) !NativeReply
 
-pub struct Observer {
+pub struct Observer implements IClone {
 pub:
 	id          u64
 	owner       WeakHandle
-	target      StrongHandle
+	target      WeakHandle
 	diff        bool
 	inverted    bool
 	main_buffer ?WeakHandle
@@ -108,17 +159,28 @@ pub mut:
 	redo_stack        []u64
 }
 
-pub struct BufferState {
+pub struct BufferState implements Owned {
 pub:
 	buffer        StrongHandle
 	subscriptions [2]u64
 }
 
-pub struct DiffState {
+pub struct DiffState implements Owned {
 pub:
 	diff         StrongHandle
 	main_buffer  ?StrongHandle
 	subscription u64
+}
+
+// Membership-checked references borrow map entries without cloning native owners.
+fn borrow_buffer_state[^a](states &^a map[u64]BufferState, id u64) ?&^a BufferState {
+	if id !in states { return none }
+	return unsafe { &states[id] }
+}
+
+fn borrow_diff_state[^a](states &^a map[u64]DiffState, id u64) ?&^a DiffState {
+	if id !in states { return none }
+	return unsafe { &states[id] }
 }
 
 pub struct Runtime implements Owned {
@@ -131,10 +193,10 @@ pub mut:
 	requests                 []NativeRequest
 	observers                map[u64]Observer
 	topics                   map[u64]Subscription
-	references               map[string]int
-	active_leases            map[u64]string
-	generations              map[string]u64
-	live_owners              map[u64]bool
+	native_retain            ?fn (u64, HandleKind)
+	native_release           ?fn (u64, HandleKind)
+	cancel_native_wait       ?fn (u64)
+	weak_handles             map[string]WeakHandle
 	completed_requests       map[u64]bool
 	next_id                  u64 = 1
 	excerpt_context_provider ?fn (&Runtime) int
@@ -158,6 +220,7 @@ mut:
 fn handle_key(id u64, kind HandleKind) string { return '${int(kind)}:${id}' }
 
 fn (mut cx Runtime) alloc_id() u64 {
+	cx.prune_expired()
 	id := cx.next_id
 	cx.next_id++
 	return id
@@ -165,50 +228,73 @@ fn (mut cx Runtime) alloc_id() u64 {
 
 pub fn (mut cx Runtime) retain(id u64, kind HandleKind) StrongHandle {
 	key := handle_key(id, kind)
-	generation := cx.generations[key] or { u64(1) }
-	cx.generations[key] = generation
-	cx.references[key] = (cx.references[key] or { 0 }) + 1
-	lease := cx.alloc_id()
-	cx.active_leases[lease] = key.clone()
-	return StrongHandle{ id: id, generation: generation, kind: kind, lease_id: lease }
-}
-
-pub fn (handle StrongHandle) downgrade() WeakHandle {
-	return WeakHandle{ id: handle.id, generation: handle.generation, kind: handle.kind }
-}
-
-pub fn (mut cx Runtime) upgrade(handle WeakHandle) ?StrongHandle {
-	key := handle_key(handle.id, handle.kind)
-	if (cx.generations[key] or { u64(0) }) != handle.generation || (cx.references[key] or { 0 }) <= 0 {
-		return none
+	if key in cx.weak_handles {
+		weak := unsafe { &cx.weak_handles[key] }
+		if handle := weak.upgrade() { return handle }
 	}
-	return cx.retain(handle.id, handle.kind)
+	generation := cx.alloc_id()
+	if retain := cx.native_retain { retain(id, kind) }
+	handle := StrongHandle{
+		id: id
+		generation: generation
+		kind: kind
+		resource: arc.new(NativeResource{ id: id, kind: kind, on_release: cx.native_release })
+	}
+	cx.weak_handles[key] = handle.downgrade()
+	return handle
 }
 
+pub fn (handle &StrongHandle) downgrade() WeakHandle {
+	return WeakHandle{ id: handle.id, generation: handle.generation, kind: handle.kind, resource: handle.resource.downgrade() }
+}
+
+pub fn (mut cx Runtime) upgrade(handle &WeakHandle) ?StrongHandle {
+	return handle.upgrade()
+}
+
+// An eager release consumes the handle. A second release is a use-after-move
+// error in V; ordinary scope destruction needs no explicit Runtime call.
 pub fn (mut cx Runtime) release(handle StrongHandle) {
-	key := handle_key(handle.id, handle.kind)
-	if (cx.generations[key] or { u64(0) }) != handle.generation { return }
-	if (cx.active_leases[handle.lease_id] or { '' }) != key { return }
-	cx.active_leases.delete(handle.lease_id)
-	count := cx.references[key] or { 0 }
-	if count <= 1 {
-		cx.references.delete(key)
-		cx.generations[key] = handle.generation + 1
-	} else {
-		cx.references[key] = count - 1
+	mut owned := handle
+	owned.drop()
+}
+
+pub fn (cx &Runtime) owner_alive(handle &WeakHandle) bool {
+	return handle.kind == .multibuffer && handle.is_alive()
+}
+
+// Observer bookkeeping owns only weak references. Pruning never decides when a
+// native resource dies: Arc destruction already did that at the owner's scope.
+fn (cx &Runtime) observer_alive(id u64) bool {
+	if id !in cx.observers { return false }
+	observer := unsafe { &cx.observers[id] }
+	return observer.owner.is_alive() && observer.target.is_alive()
+}
+
+fn (cx &Runtime) topic_alive(id u64) bool {
+	if id !in cx.topics { return false }
+	topic := unsafe { &cx.topics[id] }
+	return topic.owner.is_alive()
+}
+
+pub fn (mut cx Runtime) prune_expired() {
+	for id in cx.observers.keys() {
+		if !cx.observer_alive(id) { cx.observers.delete(id) }
+	}
+	for id in cx.topics.keys() {
+		if !cx.topic_alive(id) { cx.topics.delete(id) }
+	}
+	for key in cx.weak_handles.keys() {
+		if !cx.weak_handles[key].is_alive() { cx.weak_handles.delete(key) }
 	}
 }
 
-pub fn (cx &Runtime) owner_alive(handle WeakHandle) bool {
-	return (cx.live_owners[handle.id] or { false }) && (cx.generations[handle_key(handle.id, .multibuffer)] or { u64(0) }) == handle.generation
-}
-
-pub fn (cx &Runtime) buffer_snapshot(id u64) ?&BufferSnapshot {
+pub fn (cx &^a Runtime) buffer_snapshot[^a](id u64) ?&^a BufferSnapshot {
 	if id !in cx.buffer_snapshots { return none }
 	return unsafe { &cx.buffer_snapshots[id] }
 }
 
-pub fn (cx &Runtime) diff_snapshot(id u64) ?&BufferDiffSnapshot {
+pub fn (cx &^a Runtime) diff_snapshot[^a](id u64) ?&^a BufferDiffSnapshot {
 	if id !in cx.diff_snapshots { return none }
 	return unsafe { &cx.diff_snapshots[id] }
 }
@@ -240,13 +326,13 @@ pub fn excerpt_context_lines(cx &Runtime) int {
 	return 2
 }
 
-fn (buffer &MultiBuffer) weak(cx &Runtime) WeakHandle {
-	return WeakHandle{ id: buffer.id, generation: cx.generations[handle_key(buffer.id, .multibuffer)] or { u64(0) }, kind: .multibuffer }
+fn (buffer &MultiBuffer) weak(_ &Runtime) WeakHandle {
+	return buffer.owner_handle.downgrade()
 }
 
-fn (mut cx Runtime) observe(owner WeakHandle, target StrongHandle, is_diff bool, inverted bool, main_buffer ?WeakHandle) u64 {
+fn (mut cx Runtime) observe(owner &WeakHandle, target &StrongHandle, is_diff bool, inverted bool, main_buffer ?WeakHandle) u64 {
 	id := cx.alloc_id()
-	cx.observers[id] = Observer{ id: id, owner: owner, target: target, diff: is_diff, inverted: inverted, main_buffer: main_buffer }
+	cx.observers[id] = Observer{ id: id, owner: owner.clone(), target: target.downgrade(), diff: is_diff, inverted: inverted, main_buffer: main_buffer }
 	return id
 }
 
@@ -264,7 +350,6 @@ pub fn new_multibuffer_with_snapshot(capability Capability, snapshot MultiBuffer
 	}
 	id := cx.alloc_id()
 	owner_handle := cx.retain(id, .multibuffer)
-	cx.live_owners[id] = true
 	return MultiBuffer{ id: id, owner_handle: owner_handle, capability_value: capability, snapshot_state: snapshot.clone() }
 }
 
@@ -324,10 +409,10 @@ pub fn (mut buffer MultiBuffer) set_excerpts_for_path(path PathKey, id u64, rang
 	if id !in buffer.buffers {
 		handle := cx.retain(id, .buffer)
 		owner := buffer.weak(&cx)
-		observe := cx.observe(owner, handle, false, false, none)
-		subscribe := cx.observe(owner, handle, false, false, none)
+		observe := cx.observe(&owner, &handle, false, false, none)
+		subscribe := cx.observe(&owner, &handle, false, false, none)
 		buffer.buffers[id] = BufferState{ buffer: handle, subscriptions: [observe, subscribe]! }
-		request := NativeRequest{ id: cx.alloc_id(), operation: .record_changes, buffer_id: id, owner: owner }
+		request := NativeRequest{ id: cx.alloc_id(), operation: .record_changes, buffer_id: id, owner: owner.clone() }
 		cx.invoke(request)!
 	}
 	edits := sync_diff_transforms(mut buffer.snapshot_state, [TextEdit{ old: OffsetRange{ end: old_len }, new: OffsetRange{ end: new_len } }], DiffChangeKind{})
@@ -337,46 +422,53 @@ pub fn (mut buffer MultiBuffer) set_excerpts_for_path(path PathKey, id u64, rang
 
 pub fn (buffer &MultiBuffer) clone_buffer(mut cx Runtime) !MultiBuffer {
 	mut result := new_multibuffer_with_snapshot(buffer.capability_value, buffer.snapshot_state.clone(), mut cx)
-	result.singleton = buffer.singleton
-	result.history = buffer.history.clone()
-	result.changed_buffers = buffer.changed_buffers.clone()
-	if title := buffer.title_value { result.title_value = title.clone() }
-	for id, state in buffer.buffers {
-		handle := cx.retain(state.buffer.id, .buffer)
-		owner := result.weak(&cx)
-		request := NativeRequest{ id: cx.alloc_id(), operation: .record_changes, buffer_id: id, owner: owner }
-		cx.invoke(request) or {
-			cx.release(handle)
-			result.release(mut cx)
-			return err
-		}
-		observe := cx.observe(owner, handle, false, false, none)
-		subscribe := cx.observe(owner, handle, false, false, none)
-		result.buffers[id] = BufferState{ buffer: handle, subscriptions: [observe, subscribe]! }
-	}
-	for id, state in buffer.diffs {
-		result.diffs[id] = new_diff_state(state.diff.id, result.weak(&cx), none, mut cx)
+	buffer.populate_clone(mut result, mut cx) or {
+		drop_owned(result)
+		return err
 	}
 	return result
 }
 
+fn (buffer &MultiBuffer) populate_clone(mut result MultiBuffer, mut cx Runtime) ! {
+	result.singleton = buffer.singleton
+	result.history = buffer.history.clone()
+	result.changed_buffers = buffer.changed_buffers.clone()
+	if title := buffer.title_value { result.title_value = title.clone() }
+	for id in buffer.buffers.keys() {
+		state := borrow_buffer_state(&buffer.buffers, id) or { continue }
+		handle := cx.retain(state.buffer.id, .buffer)
+		owner := result.weak(&cx)
+		request := NativeRequest{ id: cx.alloc_id(), operation: .record_changes, buffer_id: id, owner: owner.clone() }
+		cx.invoke(request) or {
+			cx.release(handle)
+			return err
+		}
+		observe := cx.observe(&owner, &handle, false, false, none)
+		subscribe := cx.observe(&owner, &handle, false, false, none)
+		result.buffers[id] = BufferState{ buffer: handle, subscriptions: [observe, subscribe]! }
+	}
+	for id in buffer.diffs.keys() {
+		state := borrow_diff_state(&buffer.diffs, id) or { continue }
+		result.diffs[id] = new_diff_state(state.diff.id, result.weak(&cx), none, mut cx)
+	}
+}
+
 pub fn (mut buffer MultiBuffer) release(mut cx Runtime) {
 	if buffer.released { return }
-	buffer.released = true
-	for _, state in buffer.buffers {
-		for id in state.subscriptions { cx.observers.delete(id) }
-		cx.release(state.buffer)
+	for id in buffer.buffers.keys() {
+		state := borrow_buffer_state(&buffer.buffers, id) or { continue }
+		for subscription in state.subscriptions { cx.observers.delete(subscription) }
 	}
-	for _, state in buffer.diffs {
+	for id in buffer.diffs.keys() {
+		state := borrow_diff_state(&buffer.diffs, id) or { continue }
 		cx.observers.delete(state.subscription)
-		cx.release(state.diff)
-		if main := state.main_buffer { cx.release(main) }
 	}
-	for id, topic in cx.topics { if topic.owner.id == buffer.id { cx.topics.delete(id) } }
+	for id in cx.topics.keys() { if cx.topics[id].owner.id == buffer.id { cx.topics.delete(id) } }
+	buffer.released = true
 	buffer.buffers.clear()
 	buffer.diffs.clear()
-	cx.live_owners.delete(buffer.id)
-	cx.release(buffer.owner_handle)
+	buffer.owner_handle.drop()
+	cx.prune_expired()
 }
 
 pub fn (mut buffer MultiBuffer) set_group_interval(interval_ns i64, mut cx Runtime) ! {
@@ -399,7 +491,7 @@ pub fn (mut buffer MultiBuffer) snapshot(mut cx Runtime) MultiBufferSnapshot {
 	return buffer.snapshot_state.clone()
 }
 
-pub fn (buffer &MultiBuffer) read() &MultiBufferSnapshot { return &buffer.snapshot_state }
+pub fn (buffer &^a MultiBuffer) read[^a]() &^a MultiBufferSnapshot { return &buffer.snapshot_state }
 
 pub fn (mut buffer MultiBuffer) read_synced(mut cx Runtime) &MultiBufferSnapshot {
 	buffer.sync(mut cx)
@@ -426,9 +518,10 @@ pub fn (mut buffer MultiBuffer) subscribe(mut cx Runtime) u64 {
 }
 
 pub fn (mut cx Runtime) consume_edits(id u64) []TextEdit {
-	saved := cx.topics[id] or { return []TextEdit{} }
+	if id !in cx.topics { return []TextEdit{} }
+	saved := cx.topics[id].clone()
 	out := saved.pending.clone()
-	cx.topics[id] = Subscription{ id: saved.id, owner: saved.owner }
+	cx.topics[id] = Subscription{ id: saved.id, owner: saved.owner.clone() }
 	return out
 }
 
@@ -436,11 +529,12 @@ fn (buffer &MultiBuffer) publish(edits []TextEdit, mut cx Runtime) {
 	if edits.len == 0 { return }
 	ids := cx.topics.keys()
 	for id in ids {
-		saved := cx.topics[id] or { continue }
+		if id !in cx.topics { continue }
+		saved := cx.topics[id].clone()
 		if saved.owner.id != buffer.id { continue }
 		mut pending := saved.pending.clone()
 		pending << edits
-		cx.topics[id] = Subscription{ id: id, owner: saved.owner, pending: pending }
+		cx.topics[id] = Subscription{ id: id, owner: saved.owner.clone(), pending: pending }
 	}
 }
 
@@ -461,7 +555,7 @@ pub fn (buffer &MultiBuffer) all_buffers_iter(mut cx Runtime) []StrongHandle {
 	ids.sort()
 	mut out := []StrongHandle{}
 	for id in ids {
-		state := buffer.buffers[id] or { continue }
+		state := borrow_buffer_state(&buffer.buffers, id) or { continue }
 		out << cx.retain(state.buffer.id, .buffer)
 	}
 	return out
@@ -472,13 +566,13 @@ pub fn (buffer &MultiBuffer) all_buffers(mut cx Runtime) []StrongHandle {
 }
 
 pub fn (buffer &MultiBuffer) buffer(id u64, mut cx Runtime) ?StrongHandle {
-	state := buffer.buffers[id] or { return none }
+	state := borrow_buffer_state(&buffer.buffers, id) or { return none }
 	return cx.retain(state.buffer.id, .buffer)
 }
 
 // Excerpt::buffer returns a retained native entity, matching Entity::clone.
 pub fn (excerpt &Excerpt) buffer(multi &MultiBuffer, mut cx Runtime) StrongHandle {
-	state := multi.buffers[excerpt.buffer_id] or { panic('buffer entity not found for excerpt') }
+	state := borrow_buffer_state(&multi.buffers, excerpt.buffer_id) or { panic('buffer entity not found for excerpt') }
 	return cx.retain(state.buffer.id, .buffer)
 }
 
@@ -486,7 +580,7 @@ pub fn (buffer &MultiBuffer) for_each_buffer(callback fn (&StrongHandle)) {
 	mut ids := buffer.buffers.keys()
 	ids.sort()
 	for id in ids {
-		state := buffer.buffers[id] or { continue }
+		state := borrow_buffer_state(&buffer.buffers, id) or { continue }
 		callback(&state.buffer)
 	}
 }
@@ -564,23 +658,24 @@ pub fn (mut buffer MultiBuffer) record_buffer_change(id u64) {
 }
 
 pub fn (mut buffer MultiBuffer) observe_buffer_change(subscription_id u64, event ?BufferEvent, mut cx Runtime) {
-	observer := cx.observers[subscription_id] or { return }
-	if observer.owner.id != buffer.id || !cx.owner_alive(observer.owner) { return }
+	if subscription_id !in cx.observers { return }
+	observer := cx.observers[subscription_id].clone()
+	if observer.owner.id != buffer.id || !cx.owner_alive(&observer.owner) { return }
 	buffer.record_buffer_change(observer.target.id)
 	cx.notify(buffer.id)
 	if value := event { buffer.on_buffer_event(observer.target.id, value, mut cx) }
 }
 
-pub fn (buffer &MultiBuffer) point_to_buffer_offset(offset int) ?BufferPosition {
+pub fn (buffer &MultiBuffer) point_to_buffer_offset(offset int) ?OwnedBufferPosition {
 	value := buffer.snapshot_state.point_to_buffer_offset(offset)?
-	if value.buffer_id !in buffer.buffers { return none }
-	return value
+	state := borrow_buffer_state(&buffer.buffers, value.buffer_id)?
+	return OwnedBufferPosition{ buffer: state.buffer.clone(), buffer_id: value.buffer_id, offset: value.offset }
 }
 
-pub fn (buffer &MultiBuffer) point_to_buffer_point(point Point) ?BufferPoint {
+pub fn (buffer &MultiBuffer) point_to_buffer_point(point Point) ?OwnedBufferPoint {
 	value := buffer.snapshot_state.point_to_buffer_point(point)?
-	if value.buffer_id !in buffer.buffers { return none }
-	return value
+	state := borrow_buffer_state(&buffer.buffers, value.buffer_id)?
+	return OwnedBufferPoint{ buffer: state.buffer.clone(), buffer_id: value.buffer_id, point: value.point }
 }
 
 pub fn (buffer &MultiBuffer) buffer_point_to_anchor(id u64, point Point, cx &Runtime) ?Anchor {
@@ -598,25 +693,26 @@ pub fn (buffer &MultiBuffer) buffer_point_to_anchor(id u64, point Point, cx &Run
 	return found
 }
 
-pub fn (buffer &MultiBuffer) text_anchor_for_position(offset int) ?BufferAnchor {
+pub fn (buffer &MultiBuffer) text_anchor_for_position(offset int) ?OwnedBufferAnchor {
 	anchor := buffer.snapshot_state.anchor_before(offset)
-	if anchor.kind != .normal || anchor.text_anchor.buffer_id !in buffer.buffers { return none }
-	return BufferAnchor{ buffer_id: anchor.text_anchor.buffer_id, anchor: anchor.text_anchor }
+	if anchor.kind != .normal { return none }
+	state := borrow_buffer_state(&buffer.buffers, anchor.text_anchor.buffer_id)?
+	return OwnedBufferAnchor{ buffer: state.buffer.clone(), buffer_id: anchor.text_anchor.buffer_id, anchor: anchor.text_anchor }
 }
 
 pub struct AnchorWait implements Owned {
-pub:
+pub mut:
 	requests   []u64
 	error_text ?string
 mut:
-	retained []StrongHandle
+	retained []NativeAnchorWait
 	finished bool
 }
 
 pub fn (buffer &MultiBuffer) wait_for_anchors(anchors []Anchor, mut cx Runtime) !AnchorWait {
 	mut requests := []u64{}
+	mut retained := []NativeAnchorWait{}
 	mut failure := ?string(none)
-	mut retained := []StrongHandle{}
 	for anchor in anchors {
 		if anchor.kind != .normal { continue }
 		id := anchor.text_anchor.buffer_id
@@ -625,31 +721,64 @@ pub fn (buffer &MultiBuffer) wait_for_anchors(anchors []Anchor, mut cx Runtime) 
 			break
 		}
 		request_id := cx.alloc_id()
-		retained << cx.retain(id, .buffer)
+		retained << NativeAnchorWait{ id: request_id, buffer: cx.retain(id, .buffer), cancel_native: cx.cancel_native_wait }
+		requests << request_id
 		cx.invoke(NativeRequest{ id: request_id, operation: .wait_for_anchors, buffer_id: id, anchors: [anchor.text_anchor] }) or {
-			for handle in retained { cx.release(handle) }
+			// Construction has not transferred these owners to AnchorWait yet.
+			// Destroy the partial request list on this error edge as well.
+			drop_owned(retained)
+			drop_owned(requests)
+			drop_owned(failure)
 			return err
 		}
-		requests << request_id
 	}
-	return AnchorWait{ requests: requests, error_text: failure, retained: retained }
+	return AnchorWait{ requests: requests, retained: retained, error_text: failure }
+}
+
+// Each async request owns its captured entity and cancellation callback. The
+// enclosing aggregate and its array receive V's ordinary recursive destruction.
+struct NativeAnchorWait implements Drop {
+	id            u64
+	cancel_native ?fn (u64)
+mut:
+	buffer    StrongHandle
+	completed bool
+}
+
+fn (mut request NativeAnchorWait) drop() {
+	if !request.completed {
+		request.completed = true
+		if cancel := request.cancel_native { cancel(request.id) }
+	}
+	request.buffer.drop()
+}
+
+fn (wait &AnchorWait) failure() ?string {
+	if message := wait.error_text { return message.clone() }
+	return none
 }
 
 pub fn (mut wait AnchorWait) poll(mut cx Runtime) !bool {
-	borrowed := &wait
-	if message := borrowed.error_text {
-		text := message.clone()
+	if message := wait.failure() {
 		wait.cancel(mut cx)
-		return error(text)
+		return error(message)
 	}
-	for id in wait.requests { if !(cx.completed_requests[id] or { false }) { return false } }
-	wait.cancel(mut cx)
+	// Cancellation drops captures, but cannot make an unfinished native request
+	// complete. Keep checking the request IDs even after the guards are gone.
+	for id in wait.requests {
+		if !(cx.completed_requests[id] or { false }) { return false }
+	}
+	for mut request in wait.retained { request.completed = true }
+	wait.finished = true
+	wait.retained.clear()
 	return true
 }
 
 pub fn (mut wait AnchorWait) cancel(mut cx Runtime) {
 	if wait.finished { return }
 	wait.finished = true
-	for handle in wait.retained { cx.release(handle) }
+	for mut request in wait.retained {
+		request.completed = cx.completed_requests[request.id] or { false }
+	}
 	wait.retained.clear()
 }

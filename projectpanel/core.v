@@ -19,22 +19,20 @@ pub fn (panel &ProjectPanel) workspace_file_history_callback(cx &PanelContext) ?
 	if !cx.window.panel_contains_focus || panel.selected_entry_project_path(cx) == none {
 		return none
 	}
-	return Callback{ kind: .workspace_file_history, weak_panel: panel.id }
+	return Callback{ kind: .workspace_file_history, weak_panel: panel.downgrade() }
 }
 
 pub fn project_panel_new(project_id u64, workspace_id u64, mut cx PanelContext) !ProjectPanel {
+	cx.collect_cleanup()
 	project := cx.project_snapshot(project_id) or { return error('project does not exist') }
 	if cx.workspace_snapshot(workspace_id) == none { return error('workspace has been released') }
 	mut panel := ProjectPanel{ id: cx.allocate_id(), project: project_id, fs: project.fs_id, workspace: workspace_id, focus_handle: cx.allocate_id(), filename_editor: cx.allocate_id(), scroll_handle: ScrollHandle{ id: cx.allocate_id() }, last_reported_update: cx.now_ms, undo_manager: cx.allocate_id(), observed_settings: cx.settings }
-	for id in [panel.id, project_id, project.fs_id, panel.focus_handle, panel.filename_editor,
-		panel.scroll_handle.id, panel.undo_manager] {
-		cx.retain(id)
-	}
-	for topic in ['focus', 'git_store', 'project', 'filename_editor', 'file_icons', 'settings_store',
-		'panel_events'] {
-		subscription := cx.allocate_id()
-		panel.subscriptions << subscription
-		cx.emit(NativeEffect{ kind: .subscribe, id: subscription, other_id: panel.id, message: topic })
+	topics := ['focus', 'git_store', 'project', 'filename_editor', 'file_icons', 'settings_store',
+		'panel_events']
+	for _ in topics { panel.subscriptions << cx.allocate_id() }
+	panel.own_native_resources(mut cx)
+	for index, topic in topics {
+		cx.emit(NativeEffect{ kind: .subscribe, id: panel.subscriptions[index], other_id: panel.id, message: topic })
 	}
 	panel.update_visible_entries(none, false, false, mut cx)
 	return panel
@@ -245,6 +243,8 @@ pub fn (panel &ProjectPanel) timer_snapshot(id u64) ?TimerTask {
 }
 
 pub fn (mut panel ProjectPanel) advance(mut cx PanelContext) {
+	cx.collect_cleanup()
+	panel.collect_released(mut cx)
 	if !panel.alive { return }
 	for id in panel.timers.keys() {
 		task := panel.timer_snapshot(id) or { continue }
@@ -301,6 +301,7 @@ pub fn (mut panel ProjectPanel) advance(mut cx PanelContext) {
 		retained := operation.retained_ids.clone()
 		panel.finish_operation(mut operation, mut cx)
 		if id !in panel.operations {
+			panel.forget_operation(id)
 			for held in retained { cx.release_id(held) }
 		}
 	}
@@ -309,30 +310,18 @@ pub fn (mut panel ProjectPanel) advance(mut cx PanelContext) {
 pub fn (mut panel ProjectPanel) release(mut cx PanelContext) {
 	if !panel.alive || panel.owner_released { return }
 	panel.owner_released = true
-	cx.release_id(panel.id)
+	panel.lifetime = none
 	panel.collect_released(mut cx)
 }
 
 pub fn (mut panel ProjectPanel) collect_released(mut cx PanelContext) {
-	if !panel.alive || !panel.owner_released || cx.refs[panel.id] > 0 { return }
-	for id in panel.operations.keys() {
-		if operation := panel.operation_snapshot(id) {
-			for request in operation.waiting { cx.cancel_request(request) }
-			for held in operation.retained_ids { cx.release_id(held) }
-		}
-	}
+	cx.collect_cleanup()
+	if !panel.alive || !panel.owner_released || panel.downgrade().is_alive() { return }
 	panel.operations.clear()
 	panel.timers.clear()
 	panel.pending_visibility = none
-	panel.drop_context_menu(mut cx)
-	for subscription in panel.subscriptions {
-		cx.emit(NativeEffect{ kind: .unsubscribe, id: subscription })
-	}
+	panel.context_menu = none
 	panel.subscriptions.clear()
-	for id in [panel.project, panel.fs, panel.focus_handle, panel.filename_editor,
-		panel.scroll_handle.id, panel.undo_manager] {
-		cx.release_id(id)
-	}
 	panel.alive = false
 }
 

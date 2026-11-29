@@ -16,14 +16,15 @@ pub fn (s &Sidebar) mru_entries_for_switcher() ![]SwitcherEntry {
 	mut label := ?string(none)
 	mut key := ?ProjectGroupKey(none)
 	mut entries := []SwitcherEntry{}
-	for entry in s.state.contents.entries {
+	for entry_index in 0 .. s.state.contents.entries.len {
+		entry := &s.state.contents.entries[entry_index]
 		if entry.kind == .project_header {
 			label = entry.header.label.clone()
 			key = entry.header.key.clone()
 			continue
 		}
 		if entry.kind == .thread_row {
-			thread_row := entry.thread_row
+			thread_row := entry.thread_row.get()
 			if thread_row.draft == ?DraftKind(.empty) { continue }
 			if thread_row.workspace.open == none {
 				header := clone_group(&key) or { continue }

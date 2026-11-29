@@ -168,7 +168,7 @@ pub fn (panel &ProjectPanel) preload_initial_entry_icons(mut cx PanelContext) {
 	if icons.len > 0 { cx.emit(NativeEffect{ kind: .preload_icons, id: panel.id, paths: icons }) }
 }
 
-pub fn (panel &ProjectPanel) render_entry(entry_id u64, details EntryDetails, marked_selections []SelectedEntry, cx &PanelContext) !Element {
+pub fn (panel &ProjectPanel) render_entry(entry_id u64, details EntryDetails, marked_selections SharedSelections, cx &PanelContext) !Element {
 	settings := cx.settings
 	is_sticky := details.sticky != none
 	show_editor := details.is_editing && !details.is_processing
@@ -255,14 +255,14 @@ pub fn (panel &ProjectPanel) render_entry(entry_id u64, details EntryDetails, ma
 		if settings.drag_and_drop {
 			for kind in [CallbackKind.row_drag_external, .row_drop_external, .row_drag_selection,
 				.row_drop_selection, .start_drag, .external_drag_payload] {
-				row.callbacks << Callback{ kind: kind, weak_panel: panel.id, entry_id: entry_id, selection: selection, path: details.path, is_file: details.kind == .file, folded_target: panel.folded_drag_snapshot(), marked_selections: marked_selections.clone(), details: details.clone() }
+				row.callbacks << Callback{ kind: kind, weak_panel: panel.downgrade(), entry_id: entry_id, selection: selection, path: details.path, is_file: details.kind == .file, folded_target: panel.folded_drag_snapshot(), marked_selections: marked_selections.clone(), details: details.clone() }
 			}
 		}
 	}
 	mut sticky_index := 0
 	if sticky := details.sticky { sticky_index = sticky.sticky_index }
 	for kind in [CallbackKind.row_mouse_down, .row_click, .row_aux_click] {
-		row.callbacks << Callback{ kind: kind, weak_panel: panel.id, entry_id: entry_id, selection: selection, is_file: details.kind == .file, is_sticky: is_sticky, show_editor: show_editor, sticky_index: sticky_index }
+		row.callbacks << Callback{ kind: kind, weak_panel: panel.downgrade(), entry_id: entry_id, selection: selection, is_file: details.kind == .file, is_sticky: is_sticky, show_editor: show_editor, sticky_index: sticky_index }
 	}
 	mut item := Element{
 		kind:       'ListItem'
@@ -367,7 +367,7 @@ pub fn (panel &ProjectPanel) render_entry(entry_id u64, details EntryDetails, ma
 		}
 		item.children << text
 	}
-	item.callbacks << Callback{ kind: .row_context_menu, weak_panel: panel.id, entry_id: entry_id, selection: selection }
+	item.callbacks << Callback{ kind: .row_context_menu, weak_panel: panel.downgrade(), entry_id: entry_id, selection: selection }
 	row.children << item
 	if validation.kind != .none {
 		row.children << Element{
@@ -447,7 +447,7 @@ pub fn (panel &ProjectPanel) render_folder_elements(ancestors FoldedAncestors, e
 			target := FoldedDirectoryDragTarget{entry_id, index, false}
 			for kind in [CallbackKind.component_drag, .component_drop_selection,
 				.component_drop_external] {
-				element.callbacks << Callback{ kind: kind, weak_panel: panel.id, entry_id: entry_id, target_entry_id: target_id, folded_target: target, is_file: is_file }
+				element.callbacks << Callback{ kind: kind, weak_panel: panel.downgrade(), entry_id: entry_id, target_entry_id: target_id, folded_target: target, is_file: is_file }
 			}
 			if current := drag_target {
 				if current.entry_id == entry_id && current.index == index {
@@ -455,7 +455,7 @@ pub fn (panel &ProjectPanel) render_folder_elements(ancestors FoldedAncestors, e
 				}
 			}
 		}
-		element.callbacks << Callback{ kind: .component_mouse_down, weak_panel: panel.id, entry_id: entry_id, index: index }
+		element.callbacks << Callback{ kind: .component_mouse_down, weak_panel: panel.downgrade(), entry_id: entry_id, index: index }
 		mut label := label_element(component, filename_color)
 		if bold && !is_file { label.styles << 'semibold' }
 		if index == ancestors.active_index() && is_active_or_marked { label.styles << 'underline' }
@@ -477,7 +477,7 @@ pub fn (panel &ProjectPanel) render_entry_path_separator(entry_id u64, index int
 	if !is_sticky && drag_enabled {
 		target := FoldedDirectoryDragTarget{entry_id, delimiter_index, true}
 		for kind in [CallbackKind.component_drop_selection, .component_drag, .component_drop_external] {
-			result.callbacks << Callback{ kind: kind, weak_panel: panel.id, entry_id: entry_id, target_entry_id: target_id, folded_target: target, is_file: is_file }
+			result.callbacks << Callback{ kind: kind, weak_panel: panel.downgrade(), entry_id: entry_id, target_entry_id: target_id, folded_target: target, is_file: is_file }
 		}
 	}
 	return result.clone()

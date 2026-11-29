@@ -2,6 +2,8 @@
 // Modified V translation of Zed sidebar.rs at the commit in docs/sidebar_upstream.json.
 module sidebar
 
+import sync.arc
+
 pub enum EntryKind {
 	project_header
 	thread_row
@@ -186,8 +188,11 @@ pub fn (m &TerminalThreadMetadata) folder_paths() []string {
 }
 
 pub struct ThreadEntryWorkspace implements IClone {
+	// Rust Entity<Workspace>: clones share a retained native resource. The ID
+	// is only an input/dispatch key; published rows own this lease.
+	native_lease ?arc.Arc[NativeLease]
 pub:
-	// Open holds a retained external Entity ID; closed owns exact paths and group.
+	// Open is a native routing ID; closed owns exact paths and group.
 	open              ?u64
 	folder_paths      []string
 	project_group_key ProjectGroupKey
@@ -214,9 +219,9 @@ pub fn (a &ActiveEntry) is_active_terminal(id u64) bool {
 
 pub fn (a &ActiveEntry) matches_entry(entry &ListEntry) bool {
 	if a.kind == .thread_row && entry.kind == .thread_row {
-		if a.thread_id == entry.thread_row.metadata.thread_id { return true }
+		if a.thread_id == entry.thread_row.get().metadata.thread_id { return true }
 		if sid := a.session_snapshot() {
-			if other := entry.thread_row.metadata.session_snapshot() { return sid == other }
+			if other := entry.thread_row.get().metadata.session_snapshot() { return sid == other }
 		}
 	}
 	return a.kind == .terminal && entry.kind == .terminal && a.terminal_id == entry.terminal.metadata.terminal_id
@@ -286,12 +291,12 @@ pub struct ListEntry implements IClone {
 pub:
 	kind       EntryKind
 	header     ProjectHeader
-	thread_row ThreadEntry
+	thread_row arc.Arc[ThreadEntry] = arc.new(ThreadEntry{})
 	terminal   TerminalEntry
 }
 
 pub fn list_entry_from_thread(thread_row ThreadEntry) ListEntry {
-	return ListEntry{ kind: .thread_row, thread_row: thread_row }
+	return ListEntry{ kind: .thread_row, thread_row: arc.new(thread_row) }
 }
 
 pub fn list_entry_from_terminal(terminal TerminalEntry) ListEntry {
@@ -313,7 +318,7 @@ pub:
 pub fn rename_target_from_entry(entry &ListEntry) ?RenameEntry {
 	return match entry.kind {
 		.thread_row {
-			RenameEntry{RenameTarget{.thread_row, entry.thread_row.metadata.thread_id}, entry.thread_row.metadata.display_title()}
+			RenameEntry{RenameTarget{.thread_row, entry.thread_row.get().metadata.thread_id}, entry.thread_row.get().metadata.display_title()}
 		}
 		.terminal {
 			RenameEntry{RenameTarget{.terminal, entry.terminal.metadata.terminal_id}, entry.terminal.metadata.editable_title()}
@@ -333,7 +338,7 @@ pub:
 pub fn activatable_entry_from_list_entry(entry &ListEntry) ?ActivatableEntry {
 	return match entry.kind {
 		.thread_row {
-			ActivatableEntry{ kind: .thread_row, metadata: entry.thread_row.metadata.clone() }
+			ActivatableEntry{ kind: .thread_row, metadata: entry.thread_row.get().metadata.clone() }
 		}
 		.terminal {
 			ActivatableEntry{ kind: .terminal, terminal_metadata: entry.terminal.metadata.clone(), workspace: entry.terminal.workspace.clone() }

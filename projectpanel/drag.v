@@ -163,7 +163,7 @@ pub fn (mut panel ProjectPanel) drop_external_files(paths []string, entry_id u64
 			panel.fs,
 		]
 	}
-	for held in operation.retained_ids { cx.retain(held) }
+	panel.retain_operation(operation.id, operation.retained_ids.clone(), mut cx)
 	for path in paths {
 		name := native_filename(path.clone(), if cx.window.platform_windows {
 			.windows
@@ -285,7 +285,7 @@ pub fn (mut panel ProjectPanel) download_from_remote(mut cx PanelContext) {
 	}
 	if operation.paths.len == 0 { return }
 	operation.retained_ids = [panel.fs]
-	cx.retain(panel.fs)
+	panel.retain_operation(operation.id, operation.retained_ids.clone(), mut cx)
 	panel.continue_native(mut operation, NativeRequest{ kind: .prompt_paths, message: 'Download', is_dir: true, flag: false }, mut cx)
 }
 

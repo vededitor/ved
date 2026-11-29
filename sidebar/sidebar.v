@@ -217,7 +217,7 @@ pub:
 
 pub fn (mut s Sidebar) dispatch_event(subscription_id u64, event SidebarEvent) {
 	binding := s.subscription_snapshot(subscription_id) or { return }
-	if !s.alive || binding.owner != s.owner || binding.generation != s.generation { return }
+	if !binding.view_is_alive() || binding.owner != s.owner || binding.generation != s.generation { return }
 	match event.kind {
 		.active_workspace_changed {
 			s.sync_active_entry_from_active_workspace()
@@ -376,13 +376,14 @@ pub fn (mut s Sidebar) update_entries() {
 
 pub fn (s &Sidebar) entry_shapes() []EntryShape {
 	mut result := []EntryShape{}
-	for entry in s.state.contents.entries {
+	for entry_index in 0 .. s.state.contents.entries.len {
+		entry := &s.state.contents.entries[entry_index]
 		match entry.kind {
 			.project_header {
 				result << EntryShape{ kind: .project_header, key: entry.header.key.clone(), has_threads: entry.header.has_threads, is_collapsed: s.is_group_collapsed(&entry.header.key) }
 			}
 			.thread_row {
-				result << EntryShape{ kind: .thread_row, id: entry.thread_row.metadata.thread_id }
+				result << EntryShape{ kind: .thread_row, id: entry.thread_row.get().metadata.thread_id }
 			}
 			.terminal {
 				result << EntryShape{ kind: .terminal, id: entry.terminal.metadata.terminal_id }
@@ -408,10 +409,11 @@ pub fn (mut s Sidebar) apply_list_state_diff(previous []EntryShape) {
 pub fn (mut s Sidebar) refresh_refilled_draft_times() {
 	mut next := map[u64]DraftKind{}
 	mut refilled := []u64{}
-	for entry in s.state.contents.entries {
+	for index in 0 .. s.state.contents.entries.len {
+		entry := &s.state.contents.entries[index]
 		if entry.kind != .thread_row { continue }
-		kind := entry.thread_row.draft_kind() or { continue }
-		id := entry.thread_row.metadata.thread_id
+		kind := entry.thread_row.get().draft_kind() or { continue }
+		id := entry.thread_row.get().metadata.thread_id
 		if kind == .with_content {
 			if old := s.state.draft_kinds[id] {
 				if old == .empty { refilled << id }
@@ -441,7 +443,8 @@ pub fn (mut s Sidebar) refresh_draft_editor_observations() {
 
 pub fn (mut s Sidebar) select_first_entry() {
 	s.state.selection = none
-	for i, entry in s.state.contents.entries {
+	for i in 0 .. s.state.contents.entries.len {
+		entry := &s.state.contents.entries[i]
 		if entry.kind != .project_header {
 			s.state.selection = i
 			return

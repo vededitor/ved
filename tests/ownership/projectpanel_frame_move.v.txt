@@ -1,0 +1,12 @@
+// expect: use of moved value: `frame`
+module main
+
+import projectpanel
+
+fn consume(frame projectpanel.RenderFrame) {}
+
+fn main() {
+	frame := projectpanel.RenderFrame{}
+	consume(frame)
+	consume(frame)
+}

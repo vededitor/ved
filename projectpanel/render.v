@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module projectpanel
 
+import sync.arc
+
 pub fn (panel &ProjectPanel) find_active_indent_guide(indent_guides []IndentGuideLayout, cx &PanelContext) ?int {
 	located := panel.selected_entry(cx) or { return none }
 	mut entry := located.entry.clone()
@@ -61,6 +63,7 @@ pub fn (panel &ProjectPanel) render_sticky_entries(child StickyProjectPanelCandi
 		if !found { break }
 	}
 	parents.reverse_in_place()
+	marked_selections := shared_selections(panel.marked_entries.clone())
 	for index, entry in parents {
 		mut status := GitSummary{}
 		if cx.settings.git_status {
@@ -72,7 +75,7 @@ pub fn (panel &ProjectPanel) render_sticky_entries(child StickyProjectPanelCandi
 			}
 		}
 		details := panel.details_for_entry(&entry, tree.id, tree.root_name, rows.index, status, StickyDetails{index}, cx)!
-		mut row := panel.render_entry(entry.id, details, panel.marked_entries.clone(), cx)!
+		mut row := panel.render_entry(entry.id, details, marked_selections.clone(), cx)!
 		if index + 1 == parents.len {
 			row.children << Element{
 				kind:       'Div'
@@ -134,7 +137,9 @@ pub fn (mut panel ProjectPanel) render(mut cx PanelContext) !RenderFrame {
 	if !cx.active_drag { panel.clear_drag_state(mut cx) }
 	project := panel.project_snapshot(&cx) or { return error('project unavailable') }
 	settings := cx.settings
-	mut frame := RenderFrame{ id: cx.allocate_id() }
+	frame_id := cx.allocate_id()
+	mut retained_ids := []u64{}
+	mut rendered_root := Element{}
 	if panel.state.visible_entries.len > 0 {
 		mut root := Element{
 			kind:       'HFlex'
@@ -151,12 +156,12 @@ pub fn (mut panel ProjectPanel) render(mut cx PanelContext) !RenderFrame {
 		}
 		if settings.drag_and_drop {
 			for kind in [CallbackKind.panel_drag_move, .panel_mouse_exit, .panel_file_drop_exit] {
-				root.callbacks << Callback{ kind: kind, weak_panel: panel.id }
+				root.callbacks << Callback{ kind: kind, weak_panel: panel.downgrade() }
 			}
 		}
-		root.callbacks << Callback{ kind: .modifiers_changed, weak_panel: panel.id }
+		root.callbacks << Callback{ kind: .modifiers_changed, weak_panel: panel.downgrade() }
 		for action in panel.rendered_actions(&cx) {
-			root.callbacks << Callback{ kind: .action, weak_panel: panel.id, action: action }
+			root.callbacks << Callback{ kind: .action, weak_panel: panel.downgrade(), action: action }
 		}
 		count := panel.iter_visible_entries().len
 		range := IndexRange{int_min(cx.window.visible_start, count), int_min(cx.window.visible_end, count)}
@@ -180,16 +185,17 @@ pub fn (mut panel ProjectPanel) render(mut cx PanelContext) !RenderFrame {
 				list.properties['width_from_item'] = width.str()
 			}
 		}
+		marked_selections := shared_selections(panel.marked_entries.clone())
 		for item in panel.for_each_visible_entry(range, &cx)! {
-			list.children << panel.render_entry(item.id, item.details, panel.marked_entries.clone(), &cx)!
+			list.children << panel.render_entry(item.id, item.details, marked_selections.clone(), &cx)!
 			if settings.drag_and_drop {
-				frame.retained_ids << panel.id
+				retained_ids << panel.id
 			}
 		}
 		if settings.show_indent_guides {
 			list.properties['indent_guides'] = 'panel'
 			list.properties['indent_size'] = settings.indent_size.str()
-			list.callbacks << Callback{ kind: .indent_click, weak_panel: panel.id }
+			list.callbacks << Callback{ kind: .indent_click, weak_panel: panel.downgrade() }
 		}
 		show_sticky := settings.sticky_scroll && panel.scroll_handle.max_offset.y > 0 && panel.scroll_handle.offset.y < 0
 		if show_sticky {
@@ -224,10 +230,10 @@ pub fn (mut panel ProjectPanel) render(mut cx PanelContext) !RenderFrame {
 		}
 		for kind in [CallbackKind.blank_scroll, .blank_drag_external, .blank_drag_selection,
 			.blank_drop_external, .blank_drop_selection, .blank_click, .blank_context_menu] {
-			blank.callbacks << Callback{ kind: kind, weak_panel: panel.id }
+			blank.callbacks << Callback{ kind: kind, weak_panel: panel.downgrade() }
 		}
 		if !project.read_only {
-			blank.callbacks << Callback{ kind: .blank_double_click, weak_panel: panel.id }
+			blank.callbacks << Callback{ kind: .blank_double_click, weak_panel: panel.downgrade() }
 		}
 		root.children << Element{
 			kind:     'VFlex'
@@ -276,7 +282,7 @@ pub fn (mut panel ProjectPanel) render(mut cx PanelContext) !RenderFrame {
 					callbacks:  if item.separator || item.disabled {
 						[]Callback{}
 					} else {
-						[Callback{ kind: .action, weak_panel: panel.id, action: item.action }]
+						[Callback{ kind: .action, weak_panel: panel.downgrade(), action: item.action }]
 					}
 				}
 			}
@@ -288,7 +294,7 @@ pub fn (mut panel ProjectPanel) render(mut cx PanelContext) !RenderFrame {
 				children:   [anchored]
 			}
 		}
-		frame.root = root
+		rendered_root = root
 	} else {
 		mut root := Element{
 			kind:     'VFlex'
@@ -301,18 +307,22 @@ pub fn (mut panel ProjectPanel) render(mut cx PanelContext) !RenderFrame {
 				properties: {
 					'key_binding': 'workspace.Open'
 				}
-				callbacks:  [Callback{ kind: .open_project, weak_panel: panel.id },
-					Callback{ kind: .clone_repository, weak_panel: panel.id }]
+				callbacks:  [Callback{ kind: .open_project, weak_panel: panel.downgrade() },
+					Callback{ kind: .clone_repository, weak_panel: panel.downgrade() }]
 			}]
 		}
 		if project.local && settings.drag_and_drop {
 			root.properties['drag_over_external_background'] = 'drop_target_background'
-			root.callbacks << Callback{ kind: .empty_drop, weak_panel: panel.id }
+			root.callbacks << Callback{ kind: .empty_drop, weak_panel: panel.downgrade() }
 		}
-		frame.root = root
+		rendered_root = root
 	}
 	// Retain only after all fallible adapter calls succeeded, so a rejected
 	// render cannot leak the strong handles captured by external-drag callbacks.
-	for id in frame.retained_ids { cx.retain(id) }
-	return frame
+	mut owners := []arc.Arc[PanelLifetime]{}
+	for _ in retained_ids {
+		owner := panel.keep_alive() or { return error('panel has been released') }
+		owners << owner
+	}
+	return RenderFrame{ id: frame_id, root: rendered_root, retained_ids: retained_ids, panel_owners: owners }
 }

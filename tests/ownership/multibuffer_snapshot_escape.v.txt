@@ -1,0 +1,14 @@
+// expect: cannot return a reference to local storage
+module main
+
+import multibuffer
+
+fn escaped_snapshot() &multibuffer.MultiBufferSnapshot {
+	mut runtime := multibuffer.Runtime{}
+	buffer := multibuffer.new_multibuffer(.read_write, mut runtime)
+	return buffer.read()
+}
+
+fn main() {
+	println(escaped_snapshot().len())
+}

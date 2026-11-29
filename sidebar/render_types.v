@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module sidebar
 
+import sync.arc
+
 // These are GPUI/UI widget construction records, not rendered native widgets.
 // A host renders the tree and dispatches event binding IDs into dispatch_binding.
 pub struct Node implements IClone {
@@ -97,6 +99,7 @@ pub:
 	id                  u64
 	owner               u64
 	generation          u64
+	view                ?arc.Weak[SidebarLifetime]
 	kind                ActionKind
 	index               int
 	workspace           u64
@@ -169,7 +172,7 @@ fn (mut s Sidebar) bind(input ActionBinding) u64 {
 	mut held := input.held_entities.clone()
 	if input.workspace != 0 && input.workspace !in held { held << input.workspace }
 	if input.row.kind == .thread_row {
-		if ws := input.row.thread_row.workspace.open_id() {
+		if ws := input.row.thread_row.get().workspace.open_id() {
 			if ws !in held { held << ws }
 		}
 	}
@@ -186,7 +189,7 @@ fn (mut s Sidebar) bind(input ActionBinding) u64 {
 	independent := input.kind in [.create_worktree, .open_project_new_window, .activate_menu_workspace,
 		.close_menu_workspace, .switch_worktree, .move_project_up, .move_project_down, .remove_project,
 		.open_markdown, .open_worktree_submenu]
-	s.bindings[id] = ActionBinding{ ...captured, id: id, owner: s.owner, generation: s.generation, held_entities: held, independent_sidebar: independent }
+	s.bindings[id] = ActionBinding{ ...captured, id: id, owner: s.owner, generation: s.generation, view: s.downgrade(), held_entities: held, independent_sidebar: independent }
 	return id
 }
 
@@ -205,6 +208,8 @@ pub fn (mut s Sidebar) release_frame(id u64) {
 	}
 	s.frames.delete(id)
 	s.external_frames.delete(id)
+	s.frame_leases[id].drop()
+	s.frame_leases.delete(id)
 	s.effects << Effect{ kind: .release_frame, id: id }
 }
 
@@ -221,6 +226,7 @@ pub fn (mut s Sidebar) frame(root Node) RenderFrame {
 		s.binding_references[binding] = (s.binding_references[binding] or { 0 }) + 1
 	}
 	s.frames[id] = ids
+	s.frame_leases[id] = NativeLease{ callback: s.adapters.lifecycle, kind: .release_frame, id: id }
 	return RenderFrame{id, root}
 }
 
@@ -239,7 +245,7 @@ fn (mut s Sidebar) release_bindings_created_after(before []u64) {
 pub fn (mut s Sidebar) dispatch_binding(id u64, event InputEvent) {
 	binding := s.binding_snapshot(id) or { return }
 	if binding.owner != s.owner { return }
-	if !binding.independent_sidebar && (!s.alive || binding.generation != s.generation) { return }
+	if !binding.independent_sidebar && (!binding.view_is_alive() || binding.generation != s.generation) { return }
 	match binding.kind {
 		.select_next { s.select_next() }
 		.select_previous { s.select_previous() }
@@ -292,7 +298,7 @@ pub fn (mut s Sidebar) dispatch_binding(id u64, event InputEvent) {
 		.archive_thread {
 			if sid := binding.session_snapshot() { s.archive_thread(sid) }
 		}
-		.remove_draft { s.remove_draft(binding.thread_id, binding.row.thread_row.workspace) }
+		.remove_draft { s.remove_draft(binding.thread_id, binding.row.thread_row.get().workspace) }
 		.close_terminal {
 			s.close_terminal(binding.row.terminal.metadata, binding.row.terminal.workspace)
 		}
@@ -372,11 +378,11 @@ pub fn (mut s Sidebar) dispatch_binding(id u64, event InputEvent) {
 		}
 		.regenerate_title {
 			if sid := binding.session_snapshot() {
-				s.regenerate_thread_title(sid, binding.thread_id, binding.row.thread_row.metadata.folder_paths(), binding.row.thread_row.workspace.open)
+				s.regenerate_thread_title(sid, binding.thread_id, binding.row.thread_row.get().metadata.folder_paths(), binding.row.thread_row.get().workspace.open)
 			}
 		}
 		.open_markdown {
-			if ws_id := binding.row.thread_row.workspace.open_id() {
+			if ws_id := binding.row.thread_row.get().workspace.open_id() {
 				if ws := s.workspace_snapshot(ws_id + 0) {
 					if panel := ws.panel_snapshot() {
 						reply := s.invoke(NativeCall{ operation: .open_thread_as_markdown, workspace: ws_id, panel: panel.id, thread_id: binding.thread_id }) or { return }
@@ -387,7 +393,7 @@ pub fn (mut s Sidebar) dispatch_binding(id u64, event InputEvent) {
 			if binding.is_zed_thread {
 				if ws := binding.active_id() {
 					if sid := binding.session_snapshot() {
-						s.open_closed_native_thread_as_markdown(sid, binding.row.thread_row.metadata.display_title(), ws)
+						s.open_closed_native_thread_as_markdown(sid, binding.row.thread_row.get().metadata.display_title(), ws)
 					}
 				}
 			}

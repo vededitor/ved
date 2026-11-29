@@ -206,10 +206,10 @@ fn test_runtime_release_invalidates_weak_owner_and_subscriptions() {
 	mut buffer := new_multibuffer_with_snapshot(.read_write, core_snapshot(['x']), mut runtime)
 	weak := buffer.weak(&runtime)
 	subscription := buffer.subscribe(mut runtime)
-	assert runtime.owner_alive(weak) && subscription in runtime.topics
+	assert runtime.owner_alive(&weak) && subscription in runtime.topics
 	buffer.release(mut runtime)
-	assert !runtime.owner_alive(weak) && subscription !in runtime.topics
-	assert runtime.upgrade(weak) == none
+	assert !runtime.owner_alive(&weak) && subscription !in runtime.topics
+	assert runtime.upgrade(&weak) == none
 }
 
 fn test_owned_constructor_preserves_immutable_snapshot_option_fields() {
@@ -302,29 +302,29 @@ fn test_sync_refreshes_anchors_and_publishes_native_buffer_edit_coordinates() {
 	buffer.release(mut runtime)
 }
 
-fn test_retained_getter_lease_survives_owner_and_cannot_release_twice() {
+fn test_retained_getter_arc_survives_owner_until_last_drop() {
 	mut runtime := Runtime{}
 	mut buffer := fixture_multibuffer(mut runtime)
 	handle := buffer.buffer(1, mut runtime) or { panic('handle') }
 	weak := handle.downgrade()
 	buffer.release(mut runtime)
-	upgraded := runtime.upgrade(weak) or { panic('retained buffer should survive owner') }
+	upgraded := runtime.upgrade(&weak) or { panic('retained buffer should survive owner') }
 	runtime.release(handle)
-	runtime.release(handle)
-	assert (runtime.references[handle_key(1, .buffer)] or { 0 }) == 1
+	assert upgraded.strong_count() == 1
 	runtime.release(upgraded)
-	assert runtime.upgrade(weak) == none
+	assert runtime.upgrade(&weak) == none
 }
 
 fn test_anchor_wait_retains_until_completion_and_preserves_failure_option() {
 	mut runtime := Runtime{ native: native_request_fixture }
 	mut buffer := fixture_multibuffer(mut runtime)
 	anchor := buffer.read().anchor_before(2)
+	weak := buffer.buffers[1].buffer.downgrade()
 	mut wait := buffer.wait_for_anchors([anchor], mut runtime) or { panic(err) }
 	buffer.release(mut runtime)
-	assert (runtime.references[handle_key(1, .buffer)] or { 0 }) == 1
+	assert weak.is_alive()
 	assert wait.poll(mut runtime) or { panic(err) }
-	assert (runtime.references[handle_key(1, .buffer)] or { 0 }) == 0
+	assert weak.upgrade() == none
 	assert wait.poll(mut runtime) or { panic(err) }
 }
 

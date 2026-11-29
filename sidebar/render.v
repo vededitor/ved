@@ -26,7 +26,7 @@ fn (mut s Sidebar) render_list_entry_impl(index int) !Node {
 			}
 			rendered = s.render_project_header(index, false, entry.header, selected)!
 		}
-		.thread_row { rendered = s.render_thread(index, entry.thread_row, active, selected)! }
+		.thread_row { rendered = s.render_thread(index, entry.thread_row.get(), active, selected)! }
 		.terminal { rendered = s.render_terminal(index, entry.terminal, active, selected)! }
 	}
 	if index > 0 && entry.kind == .project_header {
@@ -532,7 +532,7 @@ pub fn (mut s Sidebar) render_rename_title_editor() Node {
 	}
 }
 
-pub fn (mut s Sidebar) render_thread(index int, thread_row ThreadEntry, active bool, focused bool) !Node {
+pub fn (mut s Sidebar) render_thread(index int, thread_row &ThreadEntry, active bool, focused bool) !Node {
 	before := s.bindings.keys()
 	result := s.render_thread_impl(index, thread_row, active, focused) or {
 		s.release_bindings_created_after(before)
@@ -541,7 +541,7 @@ pub fn (mut s Sidebar) render_thread(index int, thread_row ThreadEntry, active b
 	return result
 }
 
-fn (mut s Sidebar) render_thread_impl(index int, thread_row ThreadEntry, active bool, focused bool) !Node {
+fn (mut s Sidebar) render_thread_impl(index int, thread_row &ThreadEntry, active bool, focused bool) !Node {
 	row := list_entry_from_thread(thread_row.clone())
 	title := thread_row.metadata.display_title()
 	hovered := s.state.hovered_thread_index == ?int(index)

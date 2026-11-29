@@ -1,0 +1,229 @@
+{
+  "target_commit": "c57335a484a6c0fff319f8c949aab73ea2cfa1dc",
+  "base_commit": "4d6c4253c21840dc8d63dc1e17c79fd3e119b99f",
+  "upstream_zed_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "commit": "7fc0a72b4dedc8855ccb539f41831ba0ecb49a76",
+    "version": "V 0.5.2 7fc0a72",
+    "binary_sha256": "3c86582f46c97a621b308034d994c8c5dadcdb23421c7994888f5996ec096954",
+    "patches": {
+      "scripts/toolchain/v-drop-receiver-borrows.patch": "48b65f15653d5bccfda09935adf183b1975f6bcd3bedbb5b7d97fbd94d6f65dc",
+      "scripts/toolchain/v-prealloc-map-rehash.patch": "fe331569a25bb7a316fe4feea0ed5b33d8f2a2eaa6f4f5e223dcc498f79c2ba5",
+      "scripts/toolchain/v-serial-instance-check.patch": "023f1515a665232be8b8157178d1453877190eed063d977b05c69e29f7288653"
+    },
+    "ownership_checker_backport": "c23cc1e8421aef547fe555768709e7408c9e2eea"
+  },
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "native_regressions": {
+    "tests": {
+      "projectpanel": 24,
+      "sidebar": 25,
+      "multibuffer": 53
+    },
+    "total": 102,
+    "original_tests": 80,
+    "added_tests": 22,
+    "exit_code": 0
+  },
+  "address_sanitizer": {
+    "test_counts": {
+      "projectpanel": 24,
+      "sidebar": 25,
+      "multibuffer": 53
+    },
+    "total": 102,
+    "exit_code": 0,
+    "extra_flags": [
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-fsanitize=address -fno-omit-frame-pointer -g",
+      "-ldflags",
+      "-fsanitize=address"
+    ],
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "leak_detection": false,
+    "log_hashes": {
+      "projectpanel": {
+        "build/ownership-validation/projectpanel-asan-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/ownership-validation/projectpanel-asan-run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sidebar": {
+        "build/ownership-validation/sidebar-asan-agent-build.log": "e369ba0ac4e0ed0725af4175bfc8080736fad996e6b6f3da326c6f6a49869cab",
+        "build/ownership-validation/sidebar-asan-agent-run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "multibuffer": {
+        "build/ownership-validation/multibuffer-core-asan-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/ownership-validation/multibuffer-core-asan-run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/ownership-validation/multibuffer-metadata-asan-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/ownership-validation/multibuffer-metadata-asan-run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/ownership-validation/multibuffer-ownership-asan-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "build/ownership-validation/multibuffer-ownership-asan-run.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "compiler_rejections": {
+    "count": 7,
+    "exit_code": 0,
+    "fixtures": [
+      "tests/ownership/arc_borrow_escape.v.txt",
+      "tests/ownership/multibuffer_cursor_escape.v.txt",
+      "tests/ownership/multibuffer_handle_move.v.txt",
+      "tests/ownership/multibuffer_snapshot_escape.v.txt",
+      "tests/ownership/projectpanel_frame_move.v.txt",
+      "tests/ownership/projectpanel_state_escape.v.txt",
+      "tests/ownership/sidebar_row_escape.v.txt"
+    ],
+    "log_sha256": "7d98167027d69bc02e5b2f80994ddc32c1f45b94c584611f8502ca9870128cd0"
+  },
+  "coverage": {
+    "all_source_inventories": 29,
+    "exit_code": 0,
+    "target_production_bodies": 815,
+    "target_interface_declarations": 8,
+    "target_comments": 696,
+    "log_sha256": "48683888f6bc31163c44a256e6185a0ce02b4a0a86f4186a15c57ed0828cd4c7"
+  },
+  "libraries": [
+    {
+      "module": "projectpanel",
+      "command": [
+        "/workspace/scratch/19d808dd41de/v-toolchain/v_ownership_safe",
+        "-ownership",
+        "-enable-globals",
+        "-nocache",
+        "-no-parallel",
+        "-shared",
+        "-o",
+        "build/libprojectpanel.so",
+        "projectpanel"
+      ],
+      "exit_code": 0,
+      "seconds": 4.368
+    },
+    {
+      "module": "sidebar",
+      "command": [
+        "/workspace/scratch/19d808dd41de/v-toolchain/v_ownership_safe",
+        "-ownership",
+        "-enable-globals",
+        "-nocache",
+        "-no-parallel",
+        "-shared",
+        "-o",
+        "build/libsidebar.so",
+        "sidebar"
+      ],
+      "exit_code": 0,
+      "seconds": 7.241
+    },
+    {
+      "module": "multibuffer",
+      "command": [
+        "/workspace/scratch/19d808dd41de/v-toolchain/v_ownership_safe",
+        "-ownership",
+        "-enable-globals",
+        "-nocache",
+        "-no-parallel",
+        "-shared",
+        "-o",
+        "build/libmultibuffer.so",
+        "multibuffer"
+      ],
+      "exit_code": 0,
+      "seconds": 8.387
+    }
+  ],
+  "combined_build_attempts": [
+    {
+      "exit_code": 137,
+      "compiler_diagnostics": false,
+      "termination_reason": "Not independently determined; retried without concurrent compiler jobs."
+    },
+    {
+      "command": [
+        "/workspace/scratch/19d808dd41de/v-toolchain/v_ownership_safe",
+        "-ownership",
+        "-enable-globals",
+        "-nocache",
+        "-no-parallel",
+        "-show-timings",
+        "-o",
+        "build/zed_acp_thread",
+        "."
+      ],
+      "exit_code": 0,
+      "seconds": 150.367,
+      "max_rss_kib": 6526412,
+      "other_compiler_jobs_running": false,
+      "example_exit_code": 0,
+      "build_log_sha256": "70765489e1d0d87055bd3585af1b5d8c8d64db357f7c54222d70cf579c2834fd",
+      "example_log_sha256": "17bebf95f22e2403185a18acf32b33b8958d436367d70afcbdb70376a7b4c7ad",
+      "example_output": "workspacepane: 2 distinct navigation locations; 36 pane action definitions; native requests 0\nACP v2: acp-v2, markdown, subagents=true, active sessions=0\ngitgraph: 0 commits, 0 lanes, 0 completed lines; 8 actions\nproject_panel: 7 subscriptions; 1 native task pending before release; 0 pending after cleanup\nSidebar width 420 → 320; 1 native request pending before release; 0 pending after shutdown\nmultibuffer: one\ntwo, row 1, offset 4\nworktree: 1 indexed root, scan 1, 0 files\nsettings UI: 15 pages, 457 settings, 562 search documents, 8634 candidates, 131 registered field renderers\nworkspace persistence: 45 migrations; 2 ordered paths; 1 recent group; newest workspace 5; restored bounds 1280.0x801.0\nAgent thread: title pending=true; native title requests=1\nMarkdown: parser requests=1; parsing=true; escaped=hello \\*V\\*\nProject search: 2 include patterns; Unicode smart case=true\nACP v1: 9 client request handlers; 2 sorted initial config options; transport version 1\nZed application: 16 action types; 14 global handlers; 1 empty editor; window options pending: true\nDev container: /workspaces/zed.v; editor: v; metadata fields: 1; ID: 9f9c2445e4ae6c1b\nGPUI window: focus=true; dirty=true; arena=3\nSettings catalogue: 15 pages; language pages: 2\nEditor core: 3 lines; selections: 1; rendered editor: 1\nNative agent: 1 session; 1 model; slash command: explain; session: native-13\n## User\n\nShow the translated thread model.\n\n## Assistant\n\nThe transcript, streaming text, metadata, plans, permissions and tool-call state are V code.\n\n\nExternal GUI, protocol transport, project persistence and terminal backends require adapters.\nConversation view: Loading…; layout: v_flex; queued selection: true\nPending host operations: 7\nThread view: local-example; entries: 2; layout: v_flex\nPending thread host operations: 13\nWorkspace title: zed.v — Zed; layout: column; panes: 1\nPending workspace host operations: 10\nLSP store: local; buffers: 1; formatting pending: true\nPending LSP host requests: 2\nGit panel: 1 changed file(s); layout: column; suggested commit: Update main.v\nPending Git panel host operations: 14\nAgent panel: Zed Agent; layout: with_rem_size; retained threads: 0\nPending agent panel host operations: 21\nEditor element: ready=true; visible rows: 0..1; paint commands: 8\nPending editor host operations: 311\nGit store: repositories: 1; RPC handlers: 58; active repository: 1\nPending Git store host requests: 0\nOutline panel: ready=true; entries: 0; actions: 26\nPending outline host requests: 0; effects: 11\n"
+    }
+  ],
+  "module_source_sha256": {
+    "projectpanel/actions.v": "445a8e89c8c82c9e1197878454518cc6503549065cdf72484660953112cd5e25",
+    "projectpanel/actions_generated.v": "54218b1feb867e094e4eb13cb68bd97a18ab640ffaa4900d07d4c605e3ab8149",
+    "projectpanel/core.v": "7791c4f57ad2b2cf83b3ee46689551e28ec00e950b0a354201f290c94c6a2e95",
+    "projectpanel/drag.v": "243d02fe80990b31a94ea936e78976e9e56356a7beec013bf42fee4e93bc306d",
+    "projectpanel/editing.v": "0ab01173a1faf2bfd6f35fd1b05cc05d1806111ebf9b28d604c56c7c45c1f798",
+    "projectpanel/entries.v": "140231f837ee6101bbda48614d0b042c1c335cc7bc852cf31d6350f264431a3e",
+    "projectpanel/example.v": "3e0aa1497e88fbd1e2bb5c62019539fa2805e03a104b93b895066e9525c5da16",
+    "projectpanel/menus.v": "ba552c516afb362fc39606edc43f10d5335e46e1a1eff8f5ca30502b886e6bfa",
+    "projectpanel/navigation.v": "4ea51e0e4a6215a816463dd36156073641b949d29fecea0b6d008581f4848fd4",
+    "projectpanel/ownership.v": "858cc903e7deef086256a8659a732c92d36648cd2f912f5163d2819e94911793",
+    "projectpanel/project_panel_test.v": "c1894d7d8554c5dea4c3fc3de754f2807d70b4ca785c0f9c4a10f802d3228781",
+    "projectpanel/removal.v": "b89cd7a63902225fcbb0110ef491a422939afd6c28becf3d134045a3306d7f35",
+    "projectpanel/render.v": "ca5f889dceac4b484f0be58f3a496130039b2d879db7d043b9cd31fab6159712",
+    "projectpanel/render_callbacks.v": "8af509597089e27728bcda585bbdc8c63b2dbc2f449cac3e75c501b8711d4f39",
+    "projectpanel/render_entries.v": "fce156b80a95c5b71eeff68ed76975f8f52fd17d88961fa85ea6e936b052e7c3",
+    "projectpanel/source_comments.v": "0241e782ea6fd6cc7f7a4c4d13ac52c2a21f9792fa70fa2d19d457092cf61770",
+    "projectpanel/support.v": "d8735b5851d69af91c30c2af280c780c547d853061dbf1e85c3077ff4b9a256d",
+    "projectpanel/types.v": "f9781a9543467aa5eb244bbe9e25c42cc1a0c484754df849e8e8c4c554bcc30f",
+    "projectpanel/ui_types.v": "929231f27782b9607d5d2dbc2b6ea683410bf0f1f82b35e1c7ee8d5f927e0d69",
+    "sidebar/actions.v": "d6bb43210e72b7380f4e8bc496892657655cf7e563e632dea24821c9db562ec4",
+    "sidebar/adapters.v": "3d7170c68dcf31d3d60b91ef273c83a1aafca331b7c47af05b70af9ba1812c21",
+    "sidebar/archive.v": "5c360f92cd5d0998dac4c10c68aeba47ffa41ff58b1d6ed53779d3d6fb238607",
+    "sidebar/debug.v": "9aec721510579f02f1ee0ebc2956c455f799f5c6f9669c2f74cd0528aea7a2f1",
+    "sidebar/helpers.v": "85bd68adc5f8cd722069dd1b65552f0eabc04413fcd2eb1ff88e1b7e83bbcca1",
+    "sidebar/ownership.v": "f634a0d27a79d987ba28129462ede277930e4d9131be6b3bc729c5fbf205028a",
+    "sidebar/rebuild.v": "9881d996fa665f106fa583990ca0f2e5cb4d53337403aa9a20100399b93a7487",
+    "sidebar/render.v": "28d9a118c2666914ef0bf08fbb3469251cdd99098f1d27f18ef6b0848cb35af1",
+    "sidebar/render_types.v": "6f1dced422a59367e4f6f14e967fd5a06b8fe1e40fd5d86342f1233f4523de49",
+    "sidebar/sidebar.v": "c3ddf4864781ca3d2c9a38322e28eacc95654cb8f56850ed4639356938185acc",
+    "sidebar/sidebar_test.v": "eb609b19e177d82ad85a0615bb5fe0ac8f71d0635f7c9030262fef5542f3eaea",
+    "sidebar/snapshots.v": "915c28a1bfdd7fcac5f57e1b8941bf7a3a03a55d82f34fa3ba6427aa6f127b32",
+    "sidebar/source_comments.v": "a62bd199a682bf32b0964b801da6146226d5f99cf893d020694d10da45e45218",
+    "sidebar/switcher.v": "15338413ec42f9c02427897154289832c3e555eb9b3abcd86379943eeb602f82",
+    "sidebar/tasks.v": "43215987cf5ad8aaba1858aeae0a4912c34e7ed9feb3ab09e25a87a4521c5435",
+    "sidebar/types.v": "bcb87eec8b90ea692d6592424e7896aff3186ffc7a04ea26b23a8c04bdb6ec41",
+    "sidebar/view.v": "7701051f6a228f6b1215fcf169568170eaafe647ef565c94ed1c3c72c7ce3f93",
+    "multibuffer/anchors.v": "3bd5e899b3d1262db697eecbb63324505b307ec8c971f50e1e11f2d0159ef2f0",
+    "multibuffer/chunks.v": "4573b16a97db967430fd425fb3afd121733b999a2d7ccddd9ed3a65ac555ebae",
+    "multibuffer/core_test.v": "e2fc26a477414c039c6bd319a3b8b34aaf19619251fdebacefa7de40cd420692",
+    "multibuffer/cursor.v": "957e54d5406bb1744d81fe6e538ebaa2f6fe3243060336d1bab255a73b747521",
+    "multibuffer/diff_transforms.v": "652e03a4ebfc51e1571833c71c8918677f70e888473d139fa40127240efa9683",
+    "multibuffer/diffs.v": "114ae5aa99755b1a7aac475e66d3bfe2a1099c1bba39da9cb325cb881fbc01d2",
+    "multibuffer/dimensions.v": "a09708de0ffe23d6488ba878f28a9030bfcb405bc4405bfee374377b5b83af1a",
+    "multibuffer/edits.v": "1684cf689b8909e39dd67a8b2e73b6ccb98775e97d4e7cca8d097b5c4619eca1",
+    "multibuffer/metadata.v": "df5a646fbef8473d48910b349e387f65599fa1f0a69f9918d6b5497ad23d8d38",
+    "multibuffer/metadata_test.v": "eb1e87dd60363c43f2046496312ed85829b0c517d0b4ee6420f4b41693450eeb",
+    "multibuffer/metadata_types.v": "a7b5deb4ad2a765337d5e6a125310cf43c14e7f44d769f2d1ea3eee22bb0bfb8",
+    "multibuffer/ownership_test.v": "ed82c530fa77771e02183ae28faffcbda3798658153f473582506fb30fa5a1a9",
+    "multibuffer/ranges.v": "b6ec67ea07daffc71f0e0deb50b27b998a4a7421eda3a4daf918e69a6f70aefb",
+    "multibuffer/runtime.v": "d47dbaefabd4573fa1c997d50a1cf6c48ad7660757715d044f2b455e5552fb6e",
+    "multibuffer/source_comments.v": "95bb59c6adf2f067fe67646890389e72ff04e5d256e2179619e8caf0c450c57d",
+    "multibuffer/text.v": "854e59c979f96afe8d38e8b3bce50660c01ab4dfacfdd2212981ace4c43199ff",
+    "multibuffer/types.v": "a05dc9a4bd555e292073c2ef42babca9f13219f8bf4e4d8606cf031685b8969c"
+  },
+  "all_production_v_file_count": 726,
+  "all_production_source_fingerprint": "3e831f5843cbc87017974d68e00cea7e57c1ae1ca316ccec5a6e4f2ae9432376"
+}

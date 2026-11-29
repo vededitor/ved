@@ -1,0 +1,11 @@
+// expect: use of moved value: `handle`
+module main
+
+import multibuffer
+
+fn main() {
+	mut runtime := multibuffer.Runtime{}
+	handle := runtime.retain(1, .buffer)
+	runtime.release(handle)
+	println(handle.id)
+}

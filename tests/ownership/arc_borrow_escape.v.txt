@@ -1,0 +1,17 @@
+// expect: cannot return a reference to local storage
+module main
+
+import sync.arc
+
+struct Config {
+	name string
+}
+
+fn escaped_arc() &Config {
+	owner := arc.new(Config{ name: 'owned'.to_owned() })
+	return owner.get()
+}
+
+fn main() {
+	println(escaped_arc().name)
+}

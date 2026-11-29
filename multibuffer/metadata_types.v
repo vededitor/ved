@@ -107,9 +107,9 @@ pub enum ControlFlow {
 	break_
 }
 
-pub struct BufferLine {
+pub struct BufferLine[^a] {
 pub:
-	buffer &BufferSnapshot = unsafe { nil }
+	buffer &^a BufferSnapshot
 	range  PointRange
 }
 
@@ -282,9 +282,9 @@ pub:
 	selection    Selection
 }
 
-pub struct ExcerptContaining {
+pub struct ExcerptContaining[^a] {
 pub:
-	buffer &BufferSnapshot = unsafe { nil }
+	buffer &^a BufferSnapshot
 	range  ExcerptRange
 }
 
@@ -359,17 +359,17 @@ fn accept_bracket(_ &BufferSnapshot, _ OffsetRange, _ OffsetRange) bool { return
 
 // A line iterator borrows its immutable snapshot and retains its cursor position.
 // It visits no later rows until next() is requested, including across diff regions.
-pub struct IndentRow {
+pub struct IndentRow[^a] {
 pub:
 	row    int
 	indent LineIndent
-	buffer &BufferSnapshot = unsafe { nil }
+	buffer &^a BufferSnapshot
 }
 
-pub struct LineIndentIterator {
+pub struct LineIndentIterator[^a] {
 pub mut:
-	snapshot          &MultiBufferSnapshot = unsafe { nil }
-	cursor            MultiBufferCursor
+	snapshot          &^a MultiBufferSnapshot
+	cursor            MultiBufferCursor[^a]
 	start_row         int
 	reversed          bool
 	filter            fn (&BufferSnapshot) bool = accept_buffer
@@ -413,9 +413,9 @@ pub:
 
 // Async yield_now becomes a resumable task. At each 100th inspected row poll()
 // returns pending; the executor must schedule the next poll, or drop to cancel.
-pub struct EnclosingIndentTask implements Owned {
+pub struct EnclosingIndentTask[^a] implements Owned {
 pub mut:
-	snapshot      &MultiBufferSnapshot = unsafe { nil }
+	snapshot      &^a MultiBufferSnapshot
 	phase         EnclosingIndentPhase
 	target_row    int
 	target_indent LineIndent
@@ -423,15 +423,15 @@ pub mut:
 	start         int
 	end           int
 	accessed_rows int
-	iterator      LineIndentIterator
+	iterator      LineIndentIterator[^a]
 	above         ?IndentCandidate
 	below         ?IndentCandidate
 	start_indent  ?IndentCandidate
-	pending_row   ?IndentRow
+	pending_row   ?IndentRow[^a]
 	result        ?EnclosingIndentResult
 }
 
-struct MetadataPosition {
-	buffer &BufferSnapshot = unsafe { nil }
+struct MetadataPosition[^a] {
+	buffer &^a BufferSnapshot
 	offset int
 }

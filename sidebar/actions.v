@@ -52,7 +52,8 @@ pub fn (mut s Sidebar) cancel() {
 pub fn (mut s Sidebar) focus_sidebar_filter() {
 	s.state.selection = none
 	if s.state.view == .archive {
-		s.world.window = NativeWindow{ ...s.world.window, archive_has_selection: false }
+		window := s.world.window.clone()
+		s.world.window = NativeWindow{ ...window, archive_has_selection: false }
 		s.focus(.archive_filter)
 	} else {
 		s.focus(.filter)
@@ -237,10 +238,10 @@ pub fn (mut s Sidebar) activate_list_row(entry ListEntry, retain bool, clear_sel
 	match entry.kind {
 		.project_header { s.toggle_collapse(entry.header.key) }
 		.thread_row {
-			if id := entry.thread_row.workspace.open_id() {
-				s.activate_thread(entry.thread_row.metadata, id, retain)
+			if id := entry.thread_row.get().workspace.open_id() {
+				s.activate_thread(entry.thread_row.get().metadata, id, retain)
 			} else {
-				s.open_workspace_and_activate_thread(entry.thread_row.metadata, entry.thread_row.workspace.folder_paths, entry.thread_row.workspace.project_group_key)
+				s.open_workspace_and_activate_thread(entry.thread_row.get().metadata, entry.thread_row.get().workspace.folder_paths, entry.thread_row.get().workspace.project_group_key)
 			}
 		}
 		.terminal {
@@ -495,12 +496,12 @@ pub fn (mut s Sidebar) archive_selected_thread() {
 	entry := s.entry_snapshot(index) or { return }
 	match entry.kind {
 		.thread_row {
-			if entry.thread_row.status in [.running, .waiting_for_confirmation, .unconfirmed] {
+			if entry.thread_row.get().status in [.running, .waiting_for_confirmation, .unconfirmed] {
 				return
 			}
-			if entry.thread_row.draft != none {
-				s.remove_draft(entry.thread_row.metadata.thread_id, entry.thread_row.workspace)
-			} else if sid := entry.thread_row.metadata.session_snapshot() {
+			if entry.thread_row.get().draft != none {
+				s.remove_draft(entry.thread_row.get().metadata.thread_id, entry.thread_row.get().workspace)
+			} else if sid := entry.thread_row.get().metadata.session_snapshot() {
 				s.archive_thread(sid)
 			}
 		}
@@ -676,7 +677,10 @@ pub fn (mut s Sidebar) on_previous_project() { s.cycle_project_impl(false) }
 
 pub fn (mut s Sidebar) cycle_thread_impl(forward bool) {
 	mut indices := []int{}
-	for i, entry in s.state.contents.entries { if entry.kind != .project_header { indices << i } }
+	for i in 0 .. s.state.contents.entries.len {
+		entry := &s.state.contents.entries[i]
+		if entry.kind != .project_header { indices << i }
+	}
 	if indices.len == 0 { return }
 	mut current := ?int(none)
 	if active := s.active_entry_snapshot() {

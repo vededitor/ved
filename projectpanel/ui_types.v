@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module projectpanel
 
+import sync.arc
+
+
 pub struct EntryIcons implements IClone {
 pub:
 	chevron ?string
@@ -46,7 +49,7 @@ pub enum CallbackKind {
 pub struct Callback implements IClone {
 pub:
 	kind              CallbackKind
-	weak_panel        u64
+	weak_panel        WeakPanel
 	action            string
 	selection         SelectedEntry
 	entry_id          u64
@@ -58,7 +61,7 @@ pub:
 	is_sticky         bool
 	show_editor       bool
 	sticky_index      int
-	marked_selections []SelectedEntry
+	marked_selections SharedSelections
 	details           ?EntryDetails
 }
 
@@ -100,6 +103,8 @@ pub mut:
 }
 
 pub struct RenderFrame implements Owned {
+mut:
+	panel_owners []arc.Arc[PanelLifetime]
 pub mut:
 	id           u64
 	root         Element
@@ -126,7 +131,8 @@ pub:
 
 pub fn (mut frame RenderFrame) release(mut cx PanelContext) {
 	if !frame.alive { return }
-	for id in frame.retained_ids { cx.release_id(id) }
+	frame.panel_owners.clear()
+	cx.collect_cleanup()
 	frame.retained_ids.clear()
 	frame.root = Element{}
 	frame.alive = false

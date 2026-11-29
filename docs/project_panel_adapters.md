@@ -10,6 +10,7 @@ The module builds with V ownership checking and as a native shared library. Its 
 
 | File | Executable responsibility |
 | --- | --- |
+| `ownership.v` | Arc/Weak panel and render captures, shared selection ownership, borrowed state, synchronous native destruction and foreground cleanup reconciliation |
 | `types.v`, `support.v` | Owned authorities, immutable sibling snapshots, path and selection helpers, diagnostic and Git summaries, typed native requests and replies, stable sorting |
 | `entries.v` | Visible-tree derivation, folded ancestors, empty-directory detection, filtering, width candidate selection, diagnostic aggregation, lookup and selection sets |
 | `navigation.v` | Selection movement, diagnostic/Git/directory searches, expansion and collapse, reveal, folding and scroll calculations |
@@ -23,17 +24,32 @@ The module builds with V ownership checking and as a native shared library. Its 
 
 ## Canonical state and references
 
-Create one `PanelContext` per integration context and one `ProjectPanel` per live panel. Both implement `Owned`; `NativeHost` and `RenderFrame` are owned as well. A panel is never copied to implement a callback. `State`, entries, project/worktree/workspace snapshots, elements, requests and captured operation records implement `IClone`. Clones are explicit when ownership crosses a task or render boundary.
+Create one `PanelContext` per integration context and one `ProjectPanel` per live panel. Both implement V's `Owned` marker. `ProjectPanel` has a single `arc.Arc[PanelLifetime]` owner; render captures clone that Arc, and callback captures contain `arc.Weak[PanelLifetime]`. `State`, entries, project/worktree/workspace snapshots, elements, requests and operation records own their strings/arrays/maps through V's recursive ownership inference. Independent snapshots use explicit cloning.
 
-Use borrowed getters such as `edit_snapshot`, `selection_snapshot`, `context_menu_snapshot`, `clipboard_snapshot`, `pending_visibility_snapshot`, `ancestors_snapshot` and `state_snapshot`. They read the canonical object without consuming its optional fields. This matters with the pinned compiler: destructuring an owned optional directly from a mutable receiver can transfer its contents. Changing a returned snapshot does not change the owner; write a replacement explicitly when a source mutation is intended.
+The ownership translation is concrete:
 
-The integration assigns stable, context-unique `u64` handles to native entities and resources. Map native handle kinds into this namespace rather than reusing unrelated native IDs with the same integer. Seed `PanelContext.next_id` above all supplied handles, or reserve a disjoint allocation range. A project's stable entry IDs remain stable through its snapshots; `new_entry_id` is the source's maximum-ID editing sentinel.
+| Rust ownership | V ownership |
+| --- | --- |
+| A panel entity retained by an external-drag render closure | A `RenderFrame` stores strong `arc.Arc[PanelLifetime]` owners; scope exit drops them |
+| Weak panel captures in listeners and callbacks | `WeakPanel` owns an `arc.Weak[PanelLifetime]`; invocation upgrades it and checks allocation identity with `arc.ptr_eq` |
+| `Arc<[SelectedEntry]>` shared by rendered rows | `SharedSelections` contains `arc.Arc[[]SelectedEntry]`; all rows clone the same Arc and drag results receive an independent array |
+| Shared native project, filesystem, editor, focus, scroll and undo ownership | The Arc-owned `PanelLifetime` retains their native resources and releases them in its V `drop()` |
+| Subscriptions, pending requests and longer asynchronous capture scopes | The lifetime owns their teardown records; its destructor unsubscribes, cancels requests and releases captures |
+| `&State` | `read_state[^a]() &^a State` borrows the canonical state; `state_snapshot()` returns an independent owned copy |
 
-Construction retains the panel, project, filesystem, editor, focus, scroll and undo handles. Workspace references are weak and checked against `WorkspaceSnapshot.alive`. Native requests retain their declared `retained_ids`. Longer asynchronous scopes retain their captured worktree/filesystem handles in `Operation.retained_ids` across prompts and successive requests.
+Use the snapshot getters when a value must survive a panel mutation. `edit_snapshot`, `context_menu_snapshot`, `clipboard_snapshot`, `pending_visibility_snapshot`, `ancestors_snapshot` and `state_snapshot` borrow their receiver and clone only the returned data. Reading an owned optional through a mutable receiver can transfer its payload in the pinned compiler, so the lifetime accessors also perform optional inspection through immutable receiver methods.
 
-`panel.release(mut cx)` releases the original panel owner. External-drag callbacks in a successful render frame hold strong panel references, matching the source's captured entity, so final panel cleanup waits for those frames. Use `frame.release_with_panel(mut panel, mut cx)` to release a frame and collect an already-released owner. Plain `frame.release(mut cx)` must be followed by `panel.collect_released(mut cx)` when appropriate. All release operations are idempotent.
+The integration assigns stable, context-unique `u64` labels to native entities and resources. Map native handle kinds into this namespace rather than reusing unrelated native IDs with the same integer. Seed `PanelContext.next_id` above all supplied handles, or reserve a disjoint allocation range. `PanelContext.refs` records native retention for diagnostics; it does not decide whether a V panel is alive. A stale callback cannot become live by reusing a numeric panel ID because its weak reference names the original Arc allocation. Workspace snapshots remain a native adapter projection: the host must mark a workspace unavailable when its native weak entity expires.
 
-Final cleanup cancels outstanding requests, removes their undelivered queue entries and replies, releases asynchronous captures, drops visibility/timer state, dismisses the menu, unsubscribes listeners and releases native handles. A late completion cannot recreate an operation. A failed render acquires no frame references. Successful frame references are acquired only after every fallible render adapter has returned.
+Install `NativeHost.lifecycle fn (NativeEffect)` **before creating panels**. This synchronous native bridge executes `retain`, `release`, `subscribe`, `unsubscribe` and `cancel_request`. The lifetime owns a copy of the bridge, so destruction never borrows a `PanelContext`. The bridge must retain any state it needs independently and support the thread on which its last owner is dropped. The default is a no-op for headless use with no external resource registry. Production adapters must implement actual native lifecycle operations. `cancel_request` must stop the request from accessing its captures before returning; V releases those captured handles afterwards.
+
+Lifecycle entries in `PanelContext.effects` are an audit of bridge calls and must not be executed again. `drain_effects()` collects destructor bookkeeping and transfers queued effects; request draining, reply delivery and panel advancement also collect that bookkeeping automatically. Teardown is delivered synchronously even if both the panel and its context leave scope without an effect drain. The shared cleanup mailbox survives either owner and only reconciles the context's request/ref registries; it is not the native destruction mechanism.
+
+`panel.release(mut cx)` drops the panel's strong owner explicitly. Frames that captured the panel keep its lifetime alive until their final Arc is dropped. `frame.release_with_panel(mut panel, mut cx)` remains a convenience for prompt bookkeeping; allowing a frame to leave scope also releases its strong captures. `collect_released` clears a retained local panel projection after its final owner is gone. All explicit release operations are idempotent, and subsequent automatic field destruction does not release a resource twice.
+
+Final destruction cancels native requests, releases their retained captures, unsubscribes listeners and releases native resources, including menu and multi-request operation scopes. The foreground pump then removes undelivered requests and replies. A late reply is rejected, and no callback can upgrade the expired weak owner. A failed render acquires no strong panel captures. Successful frame captures are acquired only after every fallible render adapter has returned.
+
+The pinned compiler omits cleanup for some helper-returned optional `Arc` temporaries. Successful temporary upgrades are therefore explicitly scoped with `defer { owner.drop() }`. This retains V's real Arc/Weak reference counting and prevents a liveness check from accidentally extending the lifetime. The resource destructor owns its collection state through another Arc, whose ordinary recursive cleanup releases the stored arrays, maps and mutex. The outer panel/frame also use recursive ownership cleanup so all their other fields are destroyed.
 
 ## Snapshot contract
 
@@ -102,7 +118,7 @@ The 41 generated actions retain their Rust names and namespace. `Delete`, `Trash
 project_panel: 7 subscriptions; 1 native task pending before release; 0 pending after cleanup
 ```
 
-Use the pinned V revision `7fc0a72b4dedc8855ccb539f41831ba0ecb49a76` with the repository's two compiler patches. Both checking and native compilation require `-ownership -enable-globals -nocache -no-parallel`. The test script compiles each `_test.v` directly and runs the native executable; it does not use the `v test` driver.
+Use the pinned V revision `7fc0a72b4dedc8855ccb539f41831ba0ecb49a76` with the compiler patches recorded in `docs/toolchain.json`, including the upstream Drop-receiver borrow-scope fix. Both checking and native compilation require `-ownership -enable-globals -nocache -no-parallel`. The test script compiles each `_test.v` directly and runs the native executable; it does not use the `v test` driver.
 
 ```sh
 python3 scripts/record_project_panel_translation.py /path/to/exact/project_panel.rs
@@ -111,4 +127,8 @@ python3 scripts/record_project_panel_translation.py /path/to/exact/project_panel
 V_COMPILER="$V_COMPILER" bash scripts/test_projectpanel.sh
 ```
 
-The 16 focused regression cases exercise stale visibility generations and deep snapshots; ancestor diagnostics versus file badges and severity bounds; folded/disjoint selections; ordered transfer replies and partial failures; trash prompts and successful-only undo; validation and pending create results; context-menu focus and sticky geometry; hover target/cursor cleanup; frame retention and the two-frame continuation; removal prompt truncation; relative/native path behavior and collision state; rename parent-directory ordering; vanished-worktree iteration and render rollback; native open-error prompt classification; duplicate external paths with retained scopes and cancellation; and settings-file/action-renderer capture semantics. Native fixtures remain confined to the test file. The completed native build and validation record are in `project_panel_validation.json`.
+The original 16 focused regression cases exercise stale visibility generations and deep snapshots; ancestor diagnostics versus file badges and severity bounds; folded/disjoint selections; ordered transfer replies and partial failures; trash prompts and successful-only undo; validation and pending create results; context-menu focus and sticky geometry; hover target/cursor cleanup; frame retention and the two-frame continuation; removal prompt truncation; relative/native path behavior and collision state; rename parent-directory ordering; vanished-worktree iteration and render rollback; native open-error prompt classification; duplicate external paths with retained scopes and cancellation; and settings-file/action-renderer capture semantics. Native fixtures remain confined to the test file. The completed native build and validation record are in `project_panel_validation.json`.
+
+Eight additional ownership regressions check native destruction on panel scope exit, destruction when both context and panel leave scope without a drain, destruction after the context has already disappeared, explicit release followed by automatic destruction, final render-frame capture release, rejection of a stale callback after numeric ID reuse, shared selection storage with independent drag output, and native cancellation before captured-resource release. All 24 cases run as native ownership-enabled executables. The scope tests count actual synchronous lifecycle bridge calls; they do not infer destruction from manual cleanup bookkeeping.
+
+The focused suite also passes AddressSanitizer with `-gc none` and leak detection disabled. This validates automatic destruction without relying on the collector to mask invalid accesses. The folded-directory display-name helper borrows its inputs and returns an owned string, keeping entry paths valid across label calculation and subsequent traversal.
