@@ -12,6 +12,7 @@ import lspstore
 import settingspage
 import outlinepanel
 import editorcore
+import nativeagent
 
 fn main() {
 	$if !ownership ? {
@@ -28,6 +29,27 @@ fn main() {
 	core_editor := editorcore.Editor.for_buffer(editorcore.BufferSnapshot{ id: 12, text: 'fn main() {\n}\n', language: 'V' }, none, mut core_window, mut core_context)
 	core_element := core_editor.render(&core_context)
 	println('Editor core: ${core_editor.buffer.max_point().row + 1} lines; selections: ${core_editor.selections.len}; rendered editor: ${core_element.editor_id}')
+	native_model := nativeagent.LanguageModel{ id: 'example', provider_id: 'local', name: 'Local example' }
+	mut native_context := nativeagent.NativeContext{
+		catalog_host:  nativeagent.CatalogHost{
+			projects: {
+				u64(14): nativeagent.Project{ id: 14 }
+			}
+		}
+		protocol_host: nativeagent.ProtocolHost{
+			providers:              [nativeagent.ModelProvider{
+				id:            'local'
+				name:          'Local'
+				authenticated: true
+				models:        [native_model.clone()]
+			}]
+			registry_default_model: native_model.clone()
+		}
+	}
+	mut native_agent := nativeagent.NativeAgent.new_agent(nativeagent.ThreadStore{}, nativeagent.Templates{}, 14, mut native_context)
+	native_session := native_agent.new_session(14, mut native_context) or { panic(err) }
+	native_command := nativeagent.Command.parse([nativeagent.ContentBlock{ kind: .text, text: '/:explain local context' }]) or { panic('Invalid example slash command') }
+	println('Native agent: ${native_agent.sessions.len} session; ${native_agent.models.models.len} model; slash command: ${native_command.prompt_name}; session: ${native_session.session_id}')
 	mut cx := acpthread.App{}
 	mut demo := acpthread.new_acp_thread(none, 'Ownership-checked ACP thread', none,
 		acpthread.AgentConnection{}, acpthread.Project{}, acpthread.ActionLog{},

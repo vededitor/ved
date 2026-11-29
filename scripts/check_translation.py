@@ -212,6 +212,24 @@ def check_outlinepanel_comments():
     print('outlinepanel: all 31 production comments and the 18-action macro preserved.')
     return True
 
+def check_native_agent_comments():
+    """Include both production sections around the rank-14 inline test module."""
+    inventory=json.loads((ROOT/'docs/native_agent_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'docs/native_agent_comment_preservation.json').read_text())
+    expected=[(c['line'],c['text']) for c in inventory['comments']]
+    actual=[(c['source_line'],c['text']) for c in ledger['comments']]
+    if len(expected)!=342 or expected!=actual:
+        print('nativeagent: expected all 342 production comments');return False
+    suffix={f['rust_name'] for f in inventory['functions'] if f['source_line']>10956}
+    if suffix!={'mcp_message_content_to_acp_content_block','mcp_annotations_to_acp'}:
+        print('nativeagent: missing production functions after the inline test module');return False
+    for comment in ledger['comments']:
+        block='// agent.rs:'+str(comment['source_line'])+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
+        if not any(block in (ROOT/path).read_text() for path in comment['v_files']):
+            print('nativeagent: missing comment at source line',comment['source_line']);return False
+    print('nativeagent: all 342 production comments preserved, including the production suffix.')
+    return True
+
 if __name__=='__main__':
     results=[
         check('acpthread','translation_map.json','source_inventory.json'),
@@ -235,5 +253,7 @@ if __name__=='__main__':
         check_outlinepanel_comments(),
         check('editorcore','editor_translation_map.json','editor_source_inventory.json',expected_production_count=517),
         check_editor_comments(),
+        check('nativeagent','native_agent_translation_map.json','native_agent_source_inventory.json',expected_production_count=145),
+        check_native_agent_comments(),
     ]
     sys.exit(0 if all(results) else 1)

@@ -1,0 +1,350 @@
+{
+  "source": "crates/agent/src/agent.rs",
+  "functions": [
+    {
+      "source_line": 387,
+      "end_line": 392,
+      "rust_owner": "impl Session",
+      "rust_name": "draft_prompt",
+      "status": "translated",
+      "v_symbols": [
+        "Session.draft_prompt"
+      ],
+      "v_file": "nativeagent/execution_sessions.v"
+    },
+    {
+      "source_line": 394,
+      "end_line": 398,
+      "rust_owner": "impl Session",
+      "rust_name": "draft_prompt_revision",
+      "status": "translated",
+      "v_symbols": [
+        "Session.draft_prompt_revision"
+      ],
+      "v_file": "nativeagent/execution_sessions.v"
+    },
+    {
+      "source_line": 400,
+      "end_line": 410,
+      "rust_owner": "impl Session",
+      "rust_name": "can_skip_save_while_streaming",
+      "status": "translated",
+      "v_symbols": [
+        "Session.can_skip_save_while_streaming"
+      ],
+      "v_file": "nativeagent/execution_sessions.v"
+    },
+    {
+      "source_line": 835,
+      "end_line": 863,
+      "rust_owner": "impl NativeAgent",
+      "rust_name": "new_session",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.new_session"
+      ],
+      "v_file": "nativeagent/execution_sessions.v"
+    },
+    {
+      "source_line": 865,
+      "end_line": 1013,
+      "rust_owner": "impl NativeAgent",
+      "rust_name": "register_session",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.register_session",
+        "NativeAgent.handle_acp_action_event"
+      ],
+      "v_file": "nativeagent/execution_sessions.v"
+    },
+    {
+      "source_line": 1015,
+      "end_line": 1028,
+      "rust_owner": "impl NativeAgent",
+      "rust_name": "cancel_session",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.cancel_session",
+        "NativeAgent.request_cancel_session"
+      ],
+      "v_file": "nativeagent/execution_sessions.v"
+    },
+    {
+      "source_line": 1490,
+      "end_line": 1513,
+      "rust_owner": "impl NativeAgent",
+      "rust_name": "handle_thread_title_updated",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.handle_thread_title_updated",
+        "NativeAgent.poll_deferred_titles"
+      ],
+      "v_file": "nativeagent/execution_sessions.v",
+      "notes": "Captures weak thread/ACP identities and reads the latest title only when the scheduled continuation runs."
+    },
+    {
+      "source_line": 1515,
+      "end_line": 1530,
+      "rust_owner": "impl NativeAgent",
+      "rust_name": "handle_thread_token_usage_updated",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.handle_thread_token_usage_updated"
+      ],
+      "v_file": "nativeagent/execution_sessions.v"
+    },
+    {
+      "source_line": 1781,
+      "end_line": 1819,
+      "rust_owner": "impl NativeAgent",
+      "rust_name": "load_thread",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.load_thread",
+        "NativeAgent.poll_load_thread"
+      ],
+      "v_file": "nativeagent/execution_sessions.v",
+      "notes": "External database callbacks resume local project lookup, native thread reconstruction and summary-model selection."
+    },
+    {
+      "source_line": 1821,
+      "end_line": 1908,
+      "rust_owner": "impl NativeAgent",
+      "rust_name": "open_thread",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.open_thread",
+        "NativeAgent.poll_open_thread",
+        "NativeAgent.release_continuation_retention"
+      ],
+      "v_file": "nativeagent/execution_sessions.v",
+      "notes": "Shares pending load tasks, guards stale ACP release identities, replays asynchronously and restores persisted subagent outcomes."
+    },
+    {
+      "source_line": 1910,
+      "end_line": 1933,
+      "rust_owner": "impl NativeAgent",
+      "rust_name": "thread_summary",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.thread_summary",
+        "NativeAgent.poll_thread_summary",
+        "NativeAgent.release_continuation_retention"
+      ],
+      "v_file": "nativeagent/execution_sessions.v"
+    },
+    {
+      "source_line": 1935,
+      "end_line": 1968,
+      "rust_owner": "impl NativeAgent",
+      "rust_name": "release_session",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.release_session",
+        "NativeAgent.release_pending_local_actions"
+      ],
+      "v_file": "nativeagent/execution_sessions.v",
+      "notes": "Identity-guarded release retains the final draft, waits for outstanding ACP strong owners, detaches save work, closes pending permission senders and cancels elicitation responders before removing the session."
+    },
+    {
+      "source_line": 1970,
+      "end_line": 1980,
+      "rust_owner": "impl NativeAgent",
+      "rust_name": "save_thread",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.save_thread"
+      ],
+      "v_file": "nativeagent/execution_persistence.v"
+    },
+    {
+      "source_line": 1982,
+      "end_line": 2007,
+      "rust_owner": "impl NativeAgent",
+      "rust_name": "enqueue_save",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.enqueue_save"
+      ],
+      "v_file": "nativeagent/execution_persistence.v"
+    },
+    {
+      "source_line": 2009,
+      "end_line": 2042,
+      "rust_owner": "impl NativeAgent",
+      "rust_name": "run_save_worker",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.run_save_worker"
+      ],
+      "v_file": "nativeagent/execution_persistence.v",
+      "notes": "One captured serialized snapshot in flight plus a replaceable pending snapshot; detached workers drain after release and store reload follows every attempted write."
+    },
+    {
+      "source_line": 2044,
+      "end_line": 2071,
+      "rust_owner": "impl NativeAgent",
+      "rust_name": "thread_save_payload",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.thread_save_payload"
+      ],
+      "v_file": "nativeagent/execution_persistence.v"
+    },
+    {
+      "source_line": 2073,
+      "end_line": 2105,
+      "rust_owner": "impl NativeAgent",
+      "rust_name": "flush_threads_on_quit",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.flush_threads_on_quit",
+        "NativeAgent.poll_quit_flush"
+      ],
+      "v_file": "nativeagent/execution_persistence.v",
+      "notes": "Database connection begins before snapshots. All ready writes are dispatched before awaiting any single write."
+    },
+    {
+      "source_line": 2107,
+      "end_line": 2117,
+      "rust_owner": "impl NativeAgent",
+      "rust_name": "mark_execution_history_prepared",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.mark_execution_history_prepared"
+      ],
+      "v_file": "nativeagent/execution_preparation.v"
+    },
+    {
+      "source_line": 2119,
+      "end_line": 2131,
+      "rust_owner": "impl NativeAgent",
+      "rust_name": "set_execution_retry_action",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.set_execution_retry_action"
+      ],
+      "v_file": "nativeagent/execution_preparation.v"
+    },
+    {
+      "source_line": 2133,
+      "end_line": 2247,
+      "rust_owner": "impl NativeAgent",
+      "rust_name": "send_mcp_prompt",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.send_mcp_prompt",
+        "NativeAgent.poll_preparation",
+        "NativeAgent.prepare_mcp_prompt",
+        "NativeAgent.push_thread_user_with_path"
+      ],
+      "v_file": "nativeagent/execution_preparation.v"
+    },
+    {
+      "source_line": 2249,
+      "end_line": 2283,
+      "rust_owner": "impl NativeAgent",
+      "rust_name": "send_compact_command",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.send_compact_command"
+      ],
+      "v_file": "nativeagent/execution_preparation.v"
+    },
+    {
+      "source_line": 2285,
+      "end_line": 2400,
+      "rust_owner": "impl NativeAgent",
+      "rust_name": "send_skill_invocation",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.send_skill_invocation",
+        "NativeAgent.poll_preparation",
+        "NativeAgent.prepare_skill_envelope",
+        "NativeAgent.push_thread_user_with_path"
+      ],
+      "v_file": "nativeagent/execution_preparation.v",
+      "notes": "Embedded body or translated catalog resolver, external envelope renderer, Unicode slash-prefix trimming, sibling display row and single combined provider message."
+    },
+    {
+      "source_line": 2464,
+      "end_line": 2480,
+      "rust_owner": "impl NativeAgentConnection",
+      "rust_name": "send_and_wait_for_completion",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgentConnection.send_and_wait_for_completion",
+        "NativeAgent.poll_completion_waits"
+      ],
+      "v_file": "nativeagent/execution_drivers.v",
+      "notes": "ACP submit_receipt has a separate typed accepted/cancelled/error gate from the raw native receipt; only accepted delivery proceeds to shared native completion. The thin in-memory ACP adapter is explicitly opt-in."
+    },
+    {
+      "source_line": 2482,
+      "end_line": 2658,
+      "rust_owner": "impl NativeAgentConnection",
+      "rust_name": "submit_native",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgentConnection.submit_native",
+        "NativeAgent.poll_native_submissions",
+        "NativeAgent.accept_native_submission",
+        "NativeAgent.fail_submission",
+        "failed_native_submission",
+        "NativeAgent.prepare_local_turn"
+      ],
+      "v_file": "nativeagent/execution_drivers.v",
+      "notes": "Watch-generation cancellation is subscribed before receipt polling. Pending submissions recheck the current driver after every await and retain completions after an accepted driver even if ACP Running fails."
+    },
+    {
+      "source_line": 2660,
+      "end_line": 2775,
+      "rust_owner": "impl NativeAgentConnection",
+      "rust_name": "drive_execution",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.drive_execution",
+        "NativeAgent.finish_native_execution",
+        "NativeAgent.cancel_native_preparation",
+        "NativeAgent.cancel_local_actions"
+      ],
+      "v_file": "nativeagent/execution_drivers.v",
+      "notes": "Cancellation is biased, tool cleanup detached, model-started cancellation drains before Idle, and completion belongs to the retained driver."
+    },
+    {
+      "source_line": 2777,
+      "end_line": 2798,
+      "rust_owner": "impl NativeAgentConnection",
+      "rust_name": "run_turn",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgentConnection.run_turn",
+        "NativeAgent.start_execution_stream"
+      ],
+      "v_file": "nativeagent/execution_preparation.v"
+    },
+    {
+      "source_line": 2800,
+      "end_line": 2962,
+      "rust_owner": "impl NativeAgentConnection",
+      "rust_name": "handle_thread_events",
+      "status": "translated",
+      "v_symbols": [
+        "NativeAgent.handle_thread_events",
+        "NativeAgent.poll_thread_stream",
+        "NativeAgent.forward_thread_event",
+        "NativeAgent.finish_thread_stream",
+        "NativeAgent.complete_authorization",
+        "NativeAgent.complete_elicitation"
+      ],
+      "v_file": "nativeagent/execution_events.v",
+      "notes": "Resumable stream bridge processes every production event variant, detached permission/elicitation responders, Stop, stream failures and EOF."
+    }
+  ],
+  "translation_model": {
+    "ownership": "Owning V IClone snapshots plus stable entity IDs and explicit strong-retention counters. No unsafe blocks.",
+    "asynchrony": "NativeAgent.poll_execution advances typed continuations; complete_execution_request and handle_thread_events resume external operations. Tasks share NativeContext.tasks.",
+    "external_boundaries": "ExecutionHost requests are limited to unavailable Thread, ACP, database, MCP and envelope APIs; skill body reads use the translated catalog resolver.",
+    "tests": "Skipped as requested."
+  }
+}

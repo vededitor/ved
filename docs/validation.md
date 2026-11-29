@@ -1,5 +1,11 @@
 # Validation
 
+## Fourteenth source: native agent
+
+The rank-14 translation adds `nativeagent`, covering **143 production function bodies**, **two trait declarations**, and all **342 production comments**. Both production sections around the inline test module are included. One test-only helper and the test modules are excluded. The whole-module native shared library and the combined twelve-module executable compile with `-ownership`; the combined example runs with exit status **0**. All thirteen source inventories and their applicable comment checks pass. **No tests were written, ported, or run for rank 14.**
+
+The [fourteenth-source validation record](native_agent_validation.md) records source and compiler identities, compilation commands, source-review corrections, and adapter limits. The concurrent rank-11 outline-panel commit was preserved. This checkout covers ranks **1–12 and 14**, and `top50.txt` retains its existing 100 entries unchanged. Earlier records below describe their original work and do not represent new test runs.
+
 ## Eleventh source: outline panel
 
 The rank-11 translation adds `outlinepanel`, covering all **143 production function entries**, the **18-action registration macro**, and all **31 production comments**. The trailing inline Rust test module is excluded according to `top50.txt`. All twelve source inventories and their applicable comment checks pass. The outline module passes its whole-module ownership check and native shared-library build with no diagnostics. The combined eleven-module executable builds and runs successfully with `-ownership`, with no compiler errors or warnings. **All 52 focused outline-panel tests pass across five directly compiled suites.**

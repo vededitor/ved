@@ -1,0 +1,2399 @@
+{
+  "source": "crates/agent/src/agent.rs",
+  "comments": [
+    {
+      "source_line": 155,
+      "text": "/// Emitted whenever the set of skill loading issues for a project changes.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 156,
+      "text": "/// The `issues` field is the full replacement list; subscribers should treat",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 157,
+      "text": "/// it as a snapshot rather than appending. An empty `issues` list means all",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 158,
+      "text": "/// previously-reported issues have been resolved.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 191,
+      "text": "/// Returns the set of MCP prompt names that must be server-qualified",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 192,
+      "text": "/// (`/<server>.<name>`) to stay unambiguous in the slash-command popup: names",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 193,
+      "text": "/// shared by more than one MCP prompt, or names colliding with a reserved",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 194,
+      "text": "/// built-in command (e.g. `/compact`). A built-in always wins an unqualified",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 195,
+      "text": "/// invocation, so colliding MCP prompts are only reachable when prefixed.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 221,
+      "text": "/// A thread snapshot captured for persistence. Building it clones the thread's",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 222,
+      "text": "/// messages (cheap `Arc` clones) so the background save can serialize without",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 223,
+      "text": "/// racing the foreground mutation of the live thread.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 229,
+      "text": "/// Holds both the internal Thread and the AcpThread for a session",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 231,
+      "text": "/// The internal thread that processes messages",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 233,
+      "text": "/// The ACP thread that handles protocol communication",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 238,
+      "text": "/// Latest snapshot to persist. Overwritten in place on every save request;",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 239,
+      "text": "/// the single save worker drains it, coalescing bursts into one write.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 292,
+      "text": "// Skill scope qualifiers (`/:<name>` and",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 293,
+      "text": "// `/<worktree>:<name>`) use a colon separator that can't",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 294,
+      "text": "// collide with MCP's `/<server>.<name>` grammar. The popup",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 295,
+      "text": "// inserts a qualified form for every skill so picking the",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 296,
+      "text": "// global row unambiguously runs the global skill even when",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 297,
+      "text": "// a same-named project-local one exists.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 309,
+      "text": "// MCP prompts and skills both register slash commands. MCP",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 310,
+      "text": "// prompts are checked first — if a user has both an MCP prompt",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 311,
+      "text": "// and a skill with the same name, the MCP prompt wins (matching",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 312,
+      "text": "// the order they appear in the catalog).",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 341,
+      "text": "// Unqualified skill match (`/skill-name` with no scope",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 342,
+      "text": "// prefix and no MCP server prefix). Slash commands work",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 343,
+      "text": "// for *all* skills regardless of `disable_model_invocation`",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 344,
+      "text": "// — that flag only hides the skill from the model's catalog.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 345,
+      "text": "// The user explicitly typed the name, so they get to invoke",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 346,
+      "text": "// it.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 347,
+      "text": "//",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 348,
+      "text": "// Inlined rather than calling `apply_skill_overrides` so",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 349,
+      "text": "// we don't clone the entire skill list on every prompt",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 350,
+      "text": "// (including prompts like `/help` that aren't skills at",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 351,
+      "text": "// all). The resolution rule matches the override-applied",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 352,
+      "text": "// view: among skills with the matching name, pick the one",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 353,
+      "text": "// with the highest source precedence, so the slash command",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 354,
+      "text": "// picks the same entry the model sees in its catalog.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 355,
+      "text": "// Ties (e.g. two project-local skills from different",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 356,
+      "text": "// worktrees) resolve to the first in iteration order to",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 357,
+      "text": "// match `apply_skill_overrides`.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 401,
+      "text": "// Streaming notifies the thread once per chunk, but `to_db` doesn't",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 402,
+      "text": "// include the streaming message, so those notifies have nothing new to save.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 418,
+      "text": "/// Access language model by ID",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 420,
+      "text": "/// Cached list for returning language model information",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 524,
+      "text": "/// Implemented by the UI layer to provide the ability for agent tools to create",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 525,
+      "text": "/// sibling threads that appear in the agent panel.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 526,
+      "text": "///",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 527,
+      "text": "/// `agent_ui::AgentPanel` installs an implementation of this trait on the",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 528,
+      "text": "/// `NativeAgent` when it sets up a connection. Tools in a native-agent thread",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 529,
+      "text": "/// then discover and use the host via `NativeThreadEnvironment`. The UI side",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 530,
+      "text": "/// is responsible for keeping the installed host current; a host whose",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 531,
+      "text": "/// backing UI has been torn down will fail its first request with a clear",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 532,
+      "text": "/// error rather than being detected up front.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 544,
+      "text": "/// Session ID -> Session mapping",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 548,
+      "text": "/// Project-specific state keyed by project EntityId",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 550,
+      "text": "/// Shared templates for all threads",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 552,
+      "text": "/// Cached model information",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 554,
+      "text": "/// Handler installed by the UI for `create_thread` / `list_agents_and_models` tools.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 558,
+      "text": "/// Tracks the lifecycle of global skills directory observation. We",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 559,
+      "text": "/// don't eagerly watch (or even check for) `~/.agents/skills/` at",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 560,
+      "text": "/// startup; users who never engage with the agent panel pay zero",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 561,
+      "text": "/// filesystem cost. The watch is kicked off lazily by",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 562,
+      "text": "/// [`Self::ensure_skills_scan_started`], which is called from the",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 563,
+      "text": "/// three agent-panel interaction points: input box focus, slash",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 564,
+      "text": "/// autocomplete, and conversation submit.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 570,
+      "text": "/// No scan or watch is active. A user-interaction trigger will kick",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 571,
+      "text": "/// off a fresh scan.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 574,
+      "text": "/// A one-shot scan task is in flight. It checks whether",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 575,
+      "text": "/// `~/.agents/skills/` exists; if so, transitions to `Watching`,",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 576,
+      "text": "/// otherwise back to `Idle`.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 578,
+      "text": "/// A watch task is observing `~/.agents/skills/`. It transitions",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 579,
+      "text": "/// back to `Idle` if the watched directory itself is removed.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 712,
+      "text": "// Flush thread content on quit so an in-flight async save",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 713,
+      "text": "// can't leave a thread orphaned (\"no thread found with ID\").",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 715,
+      "text": "// A project can be here without a session, so closing sessions",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 716,
+      "text": "// doesn't remove every project's skills from the index.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 744,
+      "text": "/// Kicks off a one-time scan of the global skills directory if one",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 745,
+      "text": "/// isn't already in progress and a watch isn't already active.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 746,
+      "text": "///",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 747,
+      "text": "/// Idempotent and cheap: returns immediately if a scan or watch is",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 748,
+      "text": "/// already running. The expected callers are user-interaction events",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 749,
+      "text": "/// from the agent panel (input focus, slash autocomplete, conversation",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 750,
+      "text": "/// submit); firing this from any of them is equivalent and safe to",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 751,
+      "text": "/// repeat.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 752,
+      "text": "///",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 753,
+      "text": "/// The scan itself runs detached on the foreground executor. If",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 754,
+      "text": "/// `~/.agents/skills/` exists it transitions state to",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 755,
+      "text": "/// [`SkillsState::Watching`] and starts a recursive watch;",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 756,
+      "text": "/// otherwise it transitions back to [`SkillsState::Idle`] so the",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 757,
+      "text": "/// next trigger retries (covering the case where the user creates",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 758,
+      "text": "/// the directory after the first scan).",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 769,
+      "text": "/// Remote projects get their global skills from the remote server instead.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 781,
+      "text": "// Skills directory doesn't exist; revert state so the next",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 782,
+      "text": "// user trigger retries.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 789,
+      "text": "// Skills directory exists. Start a watch and trigger a refresh",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 790,
+      "text": "// of every project's context so the freshly-discovered skills",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 791,
+      "text": "// get loaded.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 818,
+      "text": "// Drop back to Idle so the next user trigger retries the scan",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 819,
+      "text": "// and rediscovers the directory if it's recreated.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 878,
+      "text": "// A native subagent's title is the label its parent gave it.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 928,
+      "text": "// The resolver closure reads `state.skills` at invocation",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 929,
+      "text": "// time, so skills added or removed by the SKILL.md watcher",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 930,
+      "text": "// after the thread is constructed are still visible to the",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 931,
+      "text": "// model — without this, the catalog and tool would drift out",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 932,
+      "text": "// of sync until the session was reopened.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1075,
+      "text": "// When the user trusts a worktree (or revokes trust), project-local",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1076,
+      "text": "// skills become eligible (or ineligible) for loading. Trigger a",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1077,
+      "text": "// refresh so the catalog and slash-command list update without a",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1078,
+      "text": "// restart. This is unconditional — a `Trusted` event for any",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1079,
+      "text": "// worktree under any project is cheap to handle and keeps the",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1080,
+      "text": "// logic straightforward.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1153,
+      "text": "// Only emit SkillLoadingIssuesUpdated when the issue list",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1154,
+      "text": "// actually changed. Refreshes happen frequently (prompt-store",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1155,
+      "text": "// updates, rules-file edits, worktree events, trust-state",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1156,
+      "text": "// changes), and re-emitting an unchanged list causes the UI",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1157,
+      "text": "// to redisplay issues the user has already dismissed.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1158,
+      "text": "// Transitions from non-empty to empty still count as a change,",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1159,
+      "text": "// so subscribers continue to receive an empty list to clear",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1160,
+      "text": "// previously-displayed issues when they get resolved.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1170,
+      "text": "// Only push the new `ProjectContext` through if it",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1171,
+      "text": "// differs from the current one. The system prompt is",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1172,
+      "text": "// re-rendered from this on every turn, so an unchanged",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1173,
+      "text": "// `ProjectContext` means a byte-identical system prompt",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1174,
+      "text": "// and a continued hit on the model API's prompt cache.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1175,
+      "text": "// Refreshes fire on many events that don't actually",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1176,
+      "text": "// change what the model sees (e.g. a SKILL.md body edit",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1177,
+      "text": "// that leaves the catalog — name, description, location",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1178,
+      "text": "// — untouched), so this check matters in practice.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1194,
+      "text": "// Skills appear in the slash-command list, so a change in",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1195,
+      "text": "// the loaded skills needs to be pushed out to active sessions.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1196,
+      "text": "// This runs unconditionally because MCP prompts (also part of",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1197,
+      "text": "// the available commands) can change without affecting the",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1198,
+      "text": "// skill error list.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1220,
+      "text": "// Load global skills",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1236,
+      "text": "// Load project-local skills, but only from worktrees the user has",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1237,
+      "text": "// trusted. Skills in `.agents/skills/` ship with the project; a",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1238,
+      "text": "// freshly cloned untrusted repo can carry hostile descriptions or",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1239,
+      "text": "// bodies, so we keep them out of the catalog and the slash-command",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1240,
+      "text": "// list until trust is granted. The subscription in",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1241,
+      "text": "// `register_project_with_initial_context` triggers a context",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1242,
+      "text": "// refresh when a worktree's trust state changes, so newly trusted",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1243,
+      "text": "// worktrees pick up their skills without restarting.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1356,
+      "text": "// TODO: show error message",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1357,
+      "text": "// if let Some(rules_error) = rules_error {",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1358,
+      "text": "//     this.update(cx, |_, cx| cx.emit(rules_error)).ok();",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1359,
+      "text": "// }",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1364,
+      "text": "// Load and combine skills. `combine_skills` deliberately",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1365,
+      "text": "// does NOT deduplicate — the autocomplete popup needs to",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1366,
+      "text": "// see every entry so users can disambiguate same-named",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1367,
+      "text": "// global vs. project-local skills via the source label.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1368,
+      "text": "// Project-overrides-global is applied below, only for the",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1369,
+      "text": "// model-facing catalog.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1387,
+      "text": "// Apply project-overrides-global before catalog selection",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1388,
+      "text": "// so the model sees at most one entry per name. The full",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1389,
+      "text": "// `skills` list is still stored on `ProjectState` and used",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1390,
+      "text": "// by the autocomplete popup.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1393,
+      "text": "// Enforce the catalog size budget here so that skills which",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1394,
+      "text": "// don't fit produce an issue in the UI rather than being",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1395,
+      "text": "// silently swallowed by ProjectContext.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1461,
+      "text": "// Note that Cline supports `.clinerules` being a directory, but that is not currently",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1462,
+      "text": "// supported. This doesn't seem to occur often in GitHub repositories.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1478,
+      "text": "// Build a string from the rope on a background thread.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1543,
+      "text": "// Only visible worktrees change these paths. Opening a file outside",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1544,
+      "text": "// the project adds and removes an invisible worktree, which the",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1545,
+      "text": "// context doesn't include.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1690,
+      "text": "// Each workspace has its own agent, so one with only remote projects",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1691,
+      "text": "// leaves this machine's global skills to the others.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1734,
+      "text": "// Reserve the built-in command name so a same-named MCP prompt is",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1735,
+      "text": "// force-prefixed (`/<server>.compact`) and stays reachable: an",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1736,
+      "text": "// unqualified `/compact` always routes to the native command.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1768,
+      "text": "// skip >1 argument commands since we don't support them yet",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2044,
+      "text": "/// Builds everything needed to persist a session's thread content,",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2045,
+      "text": "/// capturing the current draft prompt from the ACP thread. Returns `None`",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2046,
+      "text": "/// if the thread is empty or its project state is gone.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2073,
+      "text": "/// Commits every non-empty thread's content on shutdown so the async",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2074,
+      "text": "/// `save_thread` losing the race can't leave metadata without content.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2091,
+      "text": "// All quit observers share `gpui::SHUTDOWN_TIMEOUT`, so run the",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2092,
+      "text": "// saves concurrently instead of one at a time.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2231,
+      "text": "// Resume if MCP prompt did not end with a user message",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2249,
+      "text": "/// Run a summary-based context compaction in response to the built-in",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2250,
+      "text": "/// `/compact` slash command.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2285,
+      "text": "/// Activate a skill in response to a `/skill-name` slash command. The",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2286,
+      "text": "/// skill body is wrapped in the same `<skill_content>` envelope the",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2287,
+      "text": "/// model-driven `skill` tool uses, so the conversation looks the same",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2288,
+      "text": "/// regardless of who initiated the load. Any text the user typed after",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2289,
+      "text": "/// the command on the same line — plus any additional content blocks",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2290,
+      "text": "/// they attached (file mentions, etc.) — is appended to the same user",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2291,
+      "text": "/// message after the skill envelope, so the model sees the skill",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2292,
+      "text": "/// instructions followed by the user's request.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2326,
+      "text": "// Build the model-context message: skill envelope first, then",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2327,
+      "text": "// anything the user wrote after the slash command. The first",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2328,
+      "text": "// text block has its leading `/cmd` stripped so the literal",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2329,
+      "text": "// command name isn't echoed into the model's context, but any",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2330,
+      "text": "// text the user typed after it on the same line is preserved",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2331,
+      "text": "// verbatim and appended after the envelope.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2332,
+      "text": "//",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2333,
+      "text": "// Read the body on demand here — bodies live on disk between",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2334,
+      "text": "// materializations to keep memory cost O(total frontmatter)",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2335,
+      "text": "// rather than O(total file size).",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2359,
+      "text": "// UI: show the rendered envelope as a sibling user message so",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2360,
+      "text": "// the user can see what context was loaded for the skill. The",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2361,
+      "text": "// user's own typed message is already rendered by the normal",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2362,
+      "text": "// prompt flow, so we don't push it to the UI again here.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2374,
+      "text": "// Model context: a single user message containing the skill",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2375,
+      "text": "// envelope followed by the user's appended content.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2403,
+      "text": "/// Wrapper struct that implements the AgentConnection trait",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2416,
+      "text": "/// Forwards to [`NativeAgent::ensure_skills_scan_started`]. The",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2417,
+      "text": "/// agent panel calls this from its three user-interaction trigger",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2418,
+      "text": "/// points (input box focus, slash-autocomplete invocation, and",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2419,
+      "text": "/// conversation submit) so that the skills directory is observed",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2420,
+      "text": "/// only when the user is actually engaging with the panel.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2496,
+      "text": "// Subscribe before spawning so cancellation also fences receipts that",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2497,
+      "text": "// have not yet been polled. A later submission gets a fresh subscription.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2511,
+      "text": "// Recheck after each wait: another queued submission may have accepted",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2512,
+      "text": "// a successor while this one was waiting for the previous driver.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2583,
+      "text": "// The receipt needs a retained rewind target, but a command",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2584,
+      "text": "// must not enter provider history until preparation succeeds.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2689,
+      "text": "// Tools may ignore cancellation. Their native cleanup must not",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2690,
+      "text": "// delay the bridge's Stop event or the next accepted prompt.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2693,
+      "text": "// Drain cancellation updates (including compaction terminalization)",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2694,
+      "text": "// before publishing Idle or allowing another submission to insert.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2753,
+      "text": "// Save a subagent's outcome on its thread too, so reopening it shows the latest",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2754,
+      "text": "// run, including a retry from the subagent's own view. When the parent's tool",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2755,
+      "text": "// call drives the run, `NativeSubagentHandle::send` replaces this with its verdict.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2807,
+      "text": "// Handle response stream and forward to session.acp_thread",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2904,
+      "text": "// Resolve the tool's pending request so it",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2905,
+      "text": "// doesn't hang waiting on a form that will",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2906,
+      "text": "// never render.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2968,
+      "text": "/// MCP server prefix from `/<server>.<prompt>` syntax. Mutually",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2969,
+      "text": "/// exclusive with `skill_scope` — the two grammars use different",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2970,
+      "text": "/// delimiters (`.` for MCP, `:` for skill scopes) so they can't",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2971,
+      "text": "/// collide.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2973,
+      "text": "/// Skill scope qualifier from `/<scope>:<name>` syntax, where",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2974,
+      "text": "/// `<scope>` is either the literal `global` or a worktree root",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2975,
+      "text": "/// name. The `:` separator namespaces these against MCP server",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2976,
+      "text": "/// prefixes (which use `.`) so an MCP server literally named",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2977,
+      "text": "/// `global` or named after a worktree still parses unambiguously.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2998,
+      "text": "// Skill scope qualifier: `/<scope>:<name>`. Checked before the",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2999,
+      "text": "// MCP `.` grammar because `:` and `.` are different delimiters",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3000,
+      "text": "// — the two namespaces can't collide. Skill names are",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3001,
+      "text": "// restricted to `[a-z0-9-]+` (no colons), so the LAST `:` is",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3002,
+      "text": "// always the scope/name boundary; using `rsplit_once` lets",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3003,
+      "text": "// scope labels (e.g. a worktree root name) themselves contain",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3004,
+      "text": "// colons without breaking the parse.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3005,
+      "text": "//",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3006,
+      "text": "// An empty scope (`/:<name>`) is the qualified form for a",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3007,
+      "text": "// global skill — see `SkillSource::scope_prefix`. The name",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3008,
+      "text": "// must be non-empty for the colon to be meaningful.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3038,
+      "text": "/// Strip a leading `/cmd` slash command from the start of a text block,",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3039,
+      "text": "/// returning whatever text comes after it. Mirrors the parsing in",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3040,
+      "text": "/// [`Command::parse`]: leading whitespace is ignored when locating the `/`,",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3041,
+      "text": "/// then everything up to (and including) the first whitespace inside the",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3042,
+      "text": "/// stripped text is dropped. The remainder is preserved verbatim — including",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3043,
+      "text": "/// any embedded newlines — because users may format their continuation",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3044,
+      "text": "/// intentionally.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3045,
+      "text": "///",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3046,
+      "text": "/// If the input doesn't begin with `/`, it is returned unchanged so callers",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3047,
+      "text": "/// degrade gracefully rather than silently mangling unrelated text.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3346,
+      "text": "// No auth for in-process",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3636,
+      "text": "// An MCP prompt, skill, or compaction may still be preparing before",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3637,
+      "text": "// the model turn starts, so cancel it before truncating.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3800,
+      "text": "// On Seatbelt-style sandboxes (macOS) there's no tmpfs overlay, so to",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3801,
+      "text": "// give the command a writable temp area we point `$TMPDIR`/`$TMP`/",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3802,
+      "text": "// `$TEMP` at a per-thread directory inside the sandbox's writable",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3803,
+      "text": "// scope. Doing this even when sandboxing is disabled keeps `$TMPDIR`",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3804,
+      "text": "// stable so the model can't infer sandbox state from it.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3805,
+      "text": "//",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3806,
+      "text": "// Only do this for local projects. For remote projects the temp",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3807,
+      "text": "// directory would be created on the client, but the terminal runs on",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3808,
+      "text": "// the remote host, so pointing `$TMPDIR` (and the sandbox writable",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3809,
+      "text": "// scope) at a client-side path would leak client environment into the",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3810,
+      "text": "// remote terminal and reference a directory that doesn't exist there.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3811,
+      "text": "//",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3812,
+      "text": "// Linux and Windows are excluded: the bwrap sandbox on Linux mounts a",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3813,
+      "text": "// fresh, writable `tmpfs` over `/tmp`, and the Windows sandbox gives",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3814,
+      "text": "// each command its own writable `%TEMP%`, so the environment looks like",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3815,
+      "text": "// a normal filesystem with no special `$TMPDIR` (which would only make",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3816,
+      "text": "// the sandbox more obviously Zed-specific).",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3832,
+      "text": "// Canonicalize so the path matches what the sandbox",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3833,
+      "text": "// resolves symlinks to (e.g. `/var` -> `/private/var` on",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3834,
+      "text": "// macOS). `$TMPDIR` and the writable-scope entry below must",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3835,
+      "text": "// agree, and they must agree with the path the kernel",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3836,
+      "text": "// actually checks.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3844,
+      "text": "// The command's `$TMPDIR` must live inside the sandbox's",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3845,
+      "text": "// writable scope. The per-thread temp directory is owned",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3846,
+      "text": "// here (not in the terminal tool that assembles the rest",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3847,
+      "text": "// of the writable set), so add it whenever the command is",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3848,
+      "text": "// sandboxed.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4033,
+      "text": "// Let the run report its own idle state first, so this run's outcome",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4034,
+      "text": "// reported below comes after it.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4103,
+      "text": "// The run's own idle state only says how the model stopped. Report the verdict",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4104,
+      "text": "// the parent's tool call gets, so the subagent's cards agree with it.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4189,
+      "text": "/// Build the catalog the model sees in its system prompt: filter out hidden",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4190,
+      "text": "/// (`disable_model_invocation`) skills, then drop the rest if they would push",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4191,
+      "text": "/// the catalog past the description budget.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4192,
+      "text": "///",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4193,
+      "text": "/// Returns `SkillSummary` values rather than full `Skill`s so that the",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4194,
+      "text": "/// (potentially ~100KB) skill bodies aren't cloned just to be discarded by",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4195,
+      "text": "/// `ProjectContext::new`, which only needs the summary fields.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4214,
+      "text": "// Once any model-invocable skill overflows the budget, stop",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4215,
+      "text": "// packing entirely so the cutoff is deterministic by sort order",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4216,
+      "text": "// rather than dependent on which skills happen to be small",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4217,
+      "text": "// enough to fit in the remaining space.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4260,
+      "text": "/// Build a closure that, when called, reads the latest `state.skills`",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4261,
+      "text": "/// for the given project from the `NativeAgent` and applies",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4262,
+      "text": "/// project-overrides-global so the `SkillTool` resolves a name to the",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4263,
+      "text": "/// same entry the model sees in its catalog. Run at invocation time",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4264,
+      "text": "/// (not thread-build time) so skill changes after thread construction",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4265,
+      "text": "/// become visible without re-registering the tool.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4314,
+      "text": "// Retries can retain skills after their worktree leaves the catalog.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4350,
+      "text": "/// Collect successfully-loaded global and project-local skills into a",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4351,
+      "text": "/// single list, preserving every entry — even when two skills share a",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4352,
+      "text": "/// name. The autocomplete popup shows the full list with origin labels",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4353,
+      "text": "/// so users can tell same-named skills apart; override resolution",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4354,
+      "text": "/// (project-local wins over global) happens later via",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4355,
+      "text": "/// [`apply_skill_overrides`] at the boundaries where the model",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4356,
+      "text": "/// interacts with skills (system-prompt catalog, `SkillTool` lookup,",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4357,
+      "text": "/// slash-command invocation).",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4358,
+      "text": "///",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4359,
+      "text": "/// Global versions of skills will be before the local versions",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4364,
+      "text": "// Built-in skills go first (lowest priority) so that global and",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4365,
+      "text": "// project-local skills with the same name shadow them.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4378,
+      "text": "/// Emit a warning for each name collision between skills. Called once",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4379,
+      "text": "/// per skill load (not per query), so the log isn't spammed by repeated",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4380,
+      "text": "/// catalog rebuilds.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4410,
+      "text": "/// Project-local skills override same-named global skills. Returns a",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4411,
+      "text": "/// new list with at most one entry per name. Two skills of the same",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4412,
+      "text": "/// source colliding (e.g. two globals or two project-locals) keep the",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4413,
+      "text": "/// first one to match the historical behavior.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4414,
+      "text": "///",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4415,
+      "text": "/// This is the projection of `state.skills` used by everything the",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4416,
+      "text": "/// model interacts with: the system-prompt catalog, the `SkillTool`'s",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4417,
+      "text": "/// name resolver, and slash-command invocation. The autocomplete popup",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4418,
+      "text": "/// deliberately does *not* go through this — it shows the full list so",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4419,
+      "text": "/// users can see what's shadowed.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4422,
+      "text": "// Borrow names from the input slice so the dedup index doesn't",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4423,
+      "text": "// need to allocate a `String` per skill. The borrow is valid for",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4424,
+      "text": "// the body of the function because `skills` outlives `indices`.",
+      "v_files": [
+        "nativeagent/source_comments.v"
+      ]
+    }
+  ]
+}
