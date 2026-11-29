@@ -61,11 +61,13 @@ fn appearance_variant_member(settings &SettingsContent, path string, tag string,
 // instead use as_mut, so editing them cannot create an absent icon selection.
 fn appearance_write_theme_member(mut settings SettingsContent, value ?Value, path string, tag string, member string, create_default bool) {
 	selected := value or { return }
-	mut current := settings.read(path) or {
+	mut current := Value{}
+	if existing := settings.read(path) {
+		current = existing
+	} else {
 		if !create_default { return }
-		inserted := appearance_default_theme()
-		settings.write(path, inserted.clone())
-		inserted
+		current = appearance_default_theme()
+		settings.write(path, current.clone())
 	}
 	if current.variant_name() != tag { return }
 	current.fields[member] = selected.clone()
@@ -79,9 +81,12 @@ fn appearance_write_theme_mode(mut settings SettingsContent, value ?Value, path 
 		settings.write(path, none)
 		return
 	}
-	mut current := settings.read(path) or {
-		settings.write(path, default_selection.clone())
-		default_selection.clone()
+	mut current := Value{}
+	if existing := settings.read(path) {
+		current = existing
+	} else {
+		current = default_selection.clone()
+		settings.write(path, current.clone())
 	}
 	match selected.variant_name() {
 		'Static' {

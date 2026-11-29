@@ -1,0 +1,124 @@
+{
+  "compiler_commit": "7fc0a72b4dedc8855ccb539f41831ba0ecb49a76",
+  "tests_run": false,
+  "note": "Run the production bootstrap stages directly; the Makefile all target also invokes cache_basic_modules_test.v, which is excluded per user instruction.",
+  "phases": [
+    {
+      "name": "dependencies",
+      "command": [
+        "make",
+        "latest_vc",
+        "latest_tcc"
+      ],
+      "exit": 0,
+      "seconds": 15.08,
+      "log_bytes": 0
+    },
+    {
+      "name": "bootstrap_c",
+      "command": [
+        "sh",
+        "cmd/tools/vc_compat.sh",
+        "vc/v.c",
+        "cc",
+        "-DCUSTOM_DEFINE_v1_fallback",
+        "-std=c99",
+        "-w",
+        "-o",
+        "v1",
+        "--",
+        "-lm",
+        "-lpthread"
+      ],
+      "exit": 0,
+      "seconds": 65.04,
+      "log_bytes": 0
+    },
+    {
+      "name": "stage_two",
+      "command": [
+        "./v1",
+        "-no-parallel",
+        "-nocache",
+        "-o",
+        "v2",
+        "-gc",
+        "none",
+        "cmd/v"
+      ],
+      "exit": 0,
+      "seconds": 40.48,
+      "log_bytes": 0
+    },
+    {
+      "name": "ordinary_compiler",
+      "command": [
+        "./v2",
+        "-no-parallel",
+        "-nocache",
+        "-o",
+        "v",
+        "-gc",
+        "none",
+        "cmd/v"
+      ],
+      "exit": 0,
+      "seconds": 44.99,
+      "log_bytes": 0
+    },
+    {
+      "name": "map_patch",
+      "command": [
+        "git",
+        "apply",
+        "--unidiff-zero",
+        "/workspace/scratch/274e2c6428f8/zed.v/scripts/toolchain/v-prealloc-map-rehash.patch"
+      ],
+      "exit": 0,
+      "seconds": 0.0,
+      "log_bytes": 0
+    },
+    {
+      "name": "serial_patch",
+      "command": [
+        "git",
+        "apply",
+        "--unidiff-zero",
+        "/workspace/scratch/274e2c6428f8/zed.v/scripts/toolchain/v-serial-instance-check.patch"
+      ],
+      "exit": 0,
+      "seconds": 0.01,
+      "log_bytes": 0
+    },
+    {
+      "name": "ownership_compiler",
+      "command": [
+        "./v",
+        "-d",
+        "ownership",
+        "-gc",
+        "none",
+        "-prealloc",
+        "-nocache",
+        "-no-parallel",
+        "-o",
+        "v_ownership_serial",
+        "cmd/v"
+      ],
+      "exit": 0,
+      "seconds": 45.26,
+      "log_bytes": 0
+    }
+  ],
+  "ordinary_compiler_sha256": "f64cb60ef19afc801261a90302cf3a37b992e54495b7eb493f49ef8886dfd8c5",
+  "ownership_compiler_sha256": "136a7113d13cf49bd6fd9dc28615b9868ff7828de4414be90307022302e306d0",
+  "patches": {
+    "scripts/toolchain/v-prealloc-map-rehash.patch": "fe331569a25bb7a316fe4feea0ed5b33d8f2a2eaa6f4f5e223dcc498f79c2ba5",
+    "scripts/toolchain/v-serial-instance-check.patch": "023f1515a665232be8b8157178d1453877190eed063d977b05c69e29f7288653"
+  },
+  "source_tree": "e6da51c0ea8c38e219bb8db062cd63d58d7672c6",
+  "compiler_version": "V 0.5.2 7fc0a72",
+  "bootstrap_vc_commit": "75f717d77d72af41f4dc7f9c19ced00bb7c3a345",
+  "tcc_commit": "60d606e37e6afe1ac5801fd88c55036a56b7caae",
+  "patch_scope": "Restored the two pre-existing allocator and scheduling patches; no changes to ownership rules or omitted compiler checks."
+}

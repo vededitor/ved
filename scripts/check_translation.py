@@ -43,7 +43,7 @@ def check(module, map_name, inventory_name, expected_production_count=None, labe
     if expected_production_count is not None and total != expected_production_count:
         print(f'{display}: expected {expected_production_count} production entries, found {total}')
         return False
-    declarations_count=sum(f.get('declaration_only',False) for f in inventory['functions'])
+    declarations_count=sum(f.get('declaration_only',False) and not f.get('test_only',False) for f in inventory['functions'])
     if declarations_count:
         print(f'{display}: {total-declarations_count} production function mappings and {declarations_count} interface declarations present; {excluded} test helpers excluded.')
     else:
@@ -318,7 +318,7 @@ def check_zed_app_comments_and_actions():
     print('zedapp: all 89 production comments and 17 action declarations preserved.')
     return True
 
-def check_ranked_comments_and_macros(module, prefix, source_name, comment_count, last_line, minimum_macros=0):
+def check_ranked_comments_and_macros(module, prefix, source_name, comment_count, last_line, minimum_macros=0, production_sections=None):
     """Check the next parallel ports' exact source ledgers without running tests."""
     inventory=json.loads((ROOT/'docs'/f'{prefix}_source_inventory.json').read_text())
     ledger=json.loads((ROOT/'docs'/f'{prefix}_comment_preservation.json').read_text())
@@ -327,7 +327,8 @@ def check_ranked_comments_and_macros(module, prefix, source_name, comment_count,
     actual=[(c['source_line'],c['text']) for c in ledger['comments']]
     if len(expected)!=comment_count or expected!=actual:
         print(f'{module}: expected all {comment_count} source comments in order');return False
-    if inventory['production_sections']!=[{'start_line':1,'end_line':last_line}]:
+    expected_sections=production_sections if production_sections is not None else [{'start_line':1,'end_line':last_line}]
+    if inventory['production_sections']!=expected_sections:
         print(f'{module}: incorrect production boundary');return False
     for comment in ledger['comments']:
         marker=comment.get('marker',f"{source_name}:{comment['source_line']}")
@@ -425,5 +426,11 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('sidebar','sidebar','sidebar.rs',260,8692,minimum_macros=2),
         check('multibuffer','multi_buffer_translation_map.json','multi_buffer_source_inventory.json',expected_production_count=421),
         check_ranked_comments_and_macros('multibuffer','multi_buffer','multi_buffer.rs',187,8564),
+        check('worktree','worktree_translation_map.json','worktree_source_inventory.json',expected_production_count=304),
+        check_ranked_comments_and_macros('worktree','worktree','worktree.rs',450,7915),
+        check('settingsui','settings_ui_translation_map.json','settings_ui_source_inventory.json',expected_production_count=144),
+        check_ranked_comments_and_macros('settingsui','settings_ui','settings_ui.rs',189,5448,minimum_macros=2,production_sections=[{'start_line':1,'end_line':5448},{'start_line':7796,'end_line':7796}]),
+        check('workspacepersistence','workspace_persistence_translation_map.json','workspace_persistence_source_inventory.json',expected_production_count=92),
+        check_ranked_comments_and_macros('workspacepersistence','workspace_persistence','persistence.rs',97,3044,minimum_macros=90),
     ]
     sys.exit(0 if all(results) else 1)

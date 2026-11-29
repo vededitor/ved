@@ -1,0 +1,127 @@
+{
+  "source": "crates/worktree/src/worktree.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "worktree",
+  "rank": 26,
+  "recorded_at_utc": "2026-11-29T16:56:37.619743+00:00",
+  "format": {
+    "compiler": "V 0.5.2 7fc0a72 (ordinary formatter)",
+    "command": "v fmt -w worktree",
+    "status": "passed"
+  },
+  "ownership_check": {
+    "compiler": "V 0.5.2; repository allocator and serial instance-check patches",
+    "compiler_commit": "7fc0a72b4dedc8855ccb539f41831ba0ecb49a76",
+    "compiler_sha256": "136a7113d13cf49bd6fd9dc28615b9868ff7828de4414be90307022302e306d0",
+    "command": [
+      "/workspace/scratch/274e2c6428f8/toolchains/v/v_ownership_serial",
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-message-limit",
+      "1000",
+      "-shared",
+      "-o",
+      "build/libworktree.so",
+      "worktree"
+    ],
+    "exit_code": 0,
+    "diagnostics": {
+      "error": 0,
+      "warning": 0,
+      "notice": 0
+    },
+    "scope": "Ownership checking and native compilation of the complete module and its imported dependencies."
+  },
+  "source_coverage": {
+    "source_sha256": "255cf2536074853b86fb2bde3b31abc9dfb35697a9676de57c0a65727059e274",
+    "source_bytes": 315980,
+    "source_lines": 8482,
+    "production_sections": [
+      {
+        "start_line": 1,
+        "end_line": 7915
+      }
+    ],
+    "production_bytes": 294495,
+    "production_bodies": 304,
+    "excluded_test_entries": 14,
+    "comments": 450,
+    "source_macros": 0,
+    "post_test_production_check": "included; no additional production suffix",
+    "status": "passed"
+  },
+  "semantic_review": [
+    "Separate forced-refresh queue; persistent directory and ignore-job continuations; real advance(now_ms) progress timing and foreground priority.",
+    "Native component order, Windows sanitization boundary, POSIX backslashes, conversion fallback, external symlink predecessor lookup, raw child cursor bias.",
+    "Transient repository discovery preservation; cleared global ignores on restart; source-equivalent gitignore builder line loop and owning matchers.",
+    "Real NativeOwner clones for snapshots/matchers/root handles/filesystem/client exports; fresh native retain tokens and explicit task/watcher/reader/callback ownership.",
+    "Shared File Arc lifetime with context identity, queued/in-flight final release, no resurrection during destructor callbacks, value equality excluding owner bookkeeping.",
+    "Independent background/native future captures after entity drop; exact weak-to-strong upgrade points; captured pre-await settings/root paths; consuming task result API.",
+    "Remote detached observer drain; actual callback ACK; protocol repository status chunking; parent/child cancellation and closed-context teardown.",
+    "The imported combined build required four explicit string clones at root-name, byte-load, Git metadata and ignore-stack call sites; the final native build includes them."
+  ],
+  "native_build": {
+    "status": "passed",
+    "artifact": "build/libworktree.so",
+    "artifact_sha256": "23469b4aadc9a006ef3c921a18e778859661b62ee9026d68bf02022024007a4d",
+    "artifact_bytes": 878696,
+    "exit_code": 0,
+    "duration_seconds": 12.11,
+    "peak_rss_kib": 973228,
+    "diagnostics": {
+      "error": 0,
+      "warning": 0,
+      "notice": 0
+    },
+    "input_manifest_sha256": "517b55453fcb53d8caafd2e7cbbadf73979a9e35f4fdf0bcf47679e9b97d7cc4",
+    "input_files": 69,
+    "unchanged_at_final_validation": true,
+    "full_record": "docs/ranks_26_28_30_build.json"
+  },
+  "tests": "No tests or test-only helpers translated, created, or run.",
+  "runtime_validation": "Native filesystem/watcher/codec/matcher/RPC adapters were not installed or exercised; ownership/source audits do not assert end-to-end native behavior.",
+  "v_file_count": 23,
+  "v_files_sha256": {
+    "worktree/continuations.v": "35d6b753021b9a711a63cc187a95e0c2c6388dff9eab71d77f64e53457be9921",
+    "worktree/debug.v": "2c9bb4a19ebbb7d218d4fe05f13e72b7f4719795bf1bffe9dbc875881ff5ff8a",
+    "worktree/decoding.v": "c8479b2b09320515627d6b69998133d83570ff5f49b84004e528f67d67919082",
+    "worktree/entry.v": "2105a21efa88d27f3a4e0a6cba00ca46dc0aff398f512f4a399d3ef74d746e40",
+    "worktree/file.v": "a1a78e2224372dfeed8cee7f15f44aeebced28050f877613851f0e1f1615ad46",
+    "worktree/file_lifetime.v": "ade2f0b2b89507e1b46f70aaf61b020305ee2f335844d88bad27be37f8c677c6",
+    "worktree/git_discovery.v": "9ef82c7b35dd7218adb9d580e9a5976f9d990d57d7a3892a9bc14d1713cf7fd5",
+    "worktree/model.v": "40bbe4ddde0c15ac7ef3ab7de807bcc28930550f21fb4e49e7210b352c98b5c5",
+    "worktree/native.v": "5efa9a7f2784081d0b8931576265533aedf3f80228966eafb9d68ef424c179a7",
+    "worktree/native_paths.v": "f27550a48a7e88bbea5cdc2198889c8e9a780dbd49668b7399ffdc0d271108da",
+    "worktree/observation.v": "da1f0796bd724fb3b1443505c798108c0f33de52724c5ec3f3831515c042eed8",
+    "worktree/operations.v": "6399f1c21bdb206ac71963b235d1d3c49c9a70f160bd8eae56292cb2392d7c49",
+    "worktree/runtime.v": "cd9966b41c80dc74e06edd531f55e00d2feaa42b8787030aea69f1fb590774fa",
+    "worktree/runtime_types.v": "2f31b3b9ac5f75a074fb634a09cfcc607d7c63651003c3d8a186b209dbca1d62",
+    "worktree/scanner.v": "24edf4799f5b7a07970dd0de24b296f23ada288af4d42b9e4497c701f1e3e5d3",
+    "worktree/scanner_directory.v": "cc9ec24eee21ce5108da32ed8a7e5118c2593529d8a0747d8b9cb367e82e7535",
+    "worktree/scanner_events.v": "3e6b125490eff9c3234a7c7f4d72997d044e19875e06771e2382e71a46f9dc92",
+    "worktree/scanner_ignore.v": "3e17ec8db60b2292b8663d47d14204c079a6c08aacd2871b3401a9c3721ebcdd",
+    "worktree/scanner_state.v": "f6dfa3040176e95d7e2312b9647dc848fdfb43889211226c6a30f4054e9545c6",
+    "worktree/snapshot.v": "f1f2ca55176a664d3ccd362fb8a8c18df9e5bdc3e4b32371c858a7bce6be24cb",
+    "worktree/source_comments.v": "20ff5048bfadc1df704e00675779f73f6995a657976009d3b30e14364ee04632",
+    "worktree/traversal.v": "96a2a66622e3949308c190c7e0eb40fbe07707b6910c8df77d23d6a78a449bd1",
+    "worktree/types.v": "dbc946b009ef59904d5d9d5073402b185a1f157a2b0cd5bb5188c26976c7274a"
+  },
+  "preliminary_declaration_check": {
+    "compiler": "V 0.5.2 7fc0a72; restored allocator and serial generic-check patches",
+    "command": "v_ownership_serial -ownership -enable-globals -nocache -no-parallel -message-limit 1000 -check -shared worktree",
+    "exit_code": 0,
+    "errors": 0,
+    "warnings": 0,
+    "notices": 0,
+    "diagnostics": "empty"
+  },
+  "combined_build": {
+    "status": "passed",
+    "production_example_exit_code": 0,
+    "record": "docs/ranks_26_28_30_build.json",
+    "repository_production_v_hash_manifest_sha256": "88054d9010ad1486056aa651a817b65a08a462038ca3396b050f9e23601a30f3"
+  },
+  "final_recorded_at_utc": "2026-11-29T17:08:21.411590+00:00"
+}

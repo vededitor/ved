@@ -1,0 +1,3187 @@
+{
+  "source": "crates/workspace/src/persistence.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "workspacepersistence",
+  "functions": [
+    {
+      "source_line": 64,
+      "end_line": 68,
+      "rust_owner": "free",
+      "rust_name": "parse_timestamp",
+      "status": "translated",
+      "v_symbols": [
+        "parse_timestamp"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 70,
+      "end_line": 76,
+      "rust_owner": "free",
+      "rust_name": "contains_wsl_path",
+      "status": "translated",
+      "v_symbols": [
+        "contains_wsl_path",
+        "relative_unix_path",
+        "native_path_components",
+        "native_path_compare",
+        "native_path_identity_key",
+        "path_to_string_lossy"
+      ],
+      "v_files": [
+        "workspacepersistence/paths.v"
+      ]
+    },
+    {
+      "source_line": 82,
+      "end_line": 92,
+      "rust_owner": "impl sqlez::bindable::Bind for SerializedAxis",
+      "rust_name": "bind",
+      "status": "translated",
+      "v_symbols": [
+        "SerializedAxis.bind"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 96,
+      "end_line": 110,
+      "rust_owner": "impl sqlez::bindable::Column for SerializedAxis",
+      "rust_name": "column",
+      "status": "translated",
+      "v_symbols": [
+        "serialized_axis_column"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 117,
+      "end_line": 119,
+      "rust_owner": "impl StaticColumnCount for SerializedWindowBounds",
+      "rust_name": "column_count",
+      "status": "translated",
+      "v_symbols": [
+        "serialized_window_bounds_column_count"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 123,
+      "end_line": 162,
+      "rust_owner": "impl Bind for SerializedWindowBounds",
+      "rust_name": "bind",
+      "status": "translated",
+      "v_symbols": [
+        "SerializedWindowBounds.bind"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 166,
+      "end_line": 183,
+      "rust_owner": "impl Column for SerializedWindowBounds",
+      "rust_name": "column",
+      "status": "translated",
+      "v_symbols": [
+        "serialized_window_bounds_column",
+        "rust_round_i32"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 188,
+      "end_line": 197,
+      "rust_owner": "free",
+      "rust_name": "read_default_window_bounds",
+      "status": "translated",
+      "v_symbols": [
+        "read_default_window_bounds"
+      ],
+      "v_files": [
+        "workspacepersistence/json_io.v"
+      ]
+    },
+    {
+      "source_line": 199,
+      "end_line": 209,
+      "rust_owner": "free",
+      "rust_name": "write_default_window_bounds",
+      "status": "translated",
+      "v_symbols": [
+        "write_default_window_bounds",
+        "dock_json",
+        "docks_json",
+        "decode_dock",
+        "decode_docks"
+      ],
+      "v_files": [
+        "workspacepersistence/json_io.v"
+      ]
+    },
+    {
+      "source_line": 234,
+      "end_line": 267,
+      "rust_owner": "impl From<WindowBounds> for WindowBoundsJson",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "window_bounds_to_json"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 271,
+      "end_line": 301,
+      "rust_owner": "impl From<WindowBoundsJson> for WindowBounds",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "window_bounds_from_json"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 304,
+      "end_line": 312,
+      "rust_owner": "free",
+      "rust_name": "read_multi_workspace_state",
+      "status": "translated",
+      "v_symbols": [
+        "read_multi_workspace_state"
+      ],
+      "v_files": [
+        "workspacepersistence/json_io.v"
+      ]
+    },
+    {
+      "source_line": 314,
+      "end_line": 325,
+      "rust_owner": "free",
+      "rust_name": "write_multi_workspace_state",
+      "status": "translated",
+      "v_symbols": [
+        "write_multi_workspace_state"
+      ],
+      "v_files": [
+        "workspacepersistence/json_io.v"
+      ]
+    },
+    {
+      "source_line": 327,
+      "end_line": 374,
+      "rust_owner": "free",
+      "rust_name": "read_serialized_multi_workspaces",
+      "status": "translated",
+      "v_symbols": [
+        "read_serialized_multi_workspaces",
+        "flexes_json",
+        "decode_flexes"
+      ],
+      "v_files": [
+        "workspacepersistence/json_io.v"
+      ]
+    },
+    {
+      "source_line": 378,
+      "end_line": 382,
+      "rust_owner": "free",
+      "rust_name": "read_default_dock_state",
+      "status": "translated",
+      "v_symbols": [
+        "read_default_dock_state"
+      ],
+      "v_files": [
+        "workspacepersistence/json_io.v"
+      ]
+    },
+    {
+      "source_line": 384,
+      "end_line": 392,
+      "rust_owner": "free",
+      "rust_name": "write_default_dock_state",
+      "status": "translated",
+      "v_symbols": [
+        "write_default_dock_state",
+        "remote_json",
+        "decode_remote_json",
+        "location_json",
+        "decode_location_json",
+        "multi_workspace_state_json",
+        "decode_multi_workspace_state"
+      ],
+      "v_files": [
+        "workspacepersistence/json_io.v"
+      ]
+    },
+    {
+      "source_line": 401,
+      "end_line": 404,
+      "rust_owner": "impl sqlez::bindable::StaticColumnCount for Bookmark",
+      "rust_name": "column_count",
+      "status": "translated",
+      "v_symbols": [
+        "bookmark_column_count"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 408,
+      "end_line": 415,
+      "rust_owner": "impl sqlez::bindable::Bind for Bookmark",
+      "rust_name": "bind",
+      "status": "translated",
+      "v_symbols": [
+        "Bookmark.bind"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 419,
+      "end_line": 428,
+      "rust_owner": "impl Column for Bookmark",
+      "rust_name": "column",
+      "status": "translated",
+      "v_symbols": [
+        "bookmark_column"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 444,
+      "end_line": 446,
+      "rust_owner": "impl From<BreakpointState> for BreakpointStateWrapper<'static>",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "breakpoint_state_from"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 450,
+      "end_line": 452,
+      "rust_owner": "impl StaticColumnCount for BreakpointStateWrapper<'_>",
+      "rust_name": "column_count",
+      "status": "translated",
+      "v_symbols": [
+        "breakpoint_state_column_count"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 456,
+      "end_line": 458,
+      "rust_owner": "impl Bind for BreakpointStateWrapper<'_>",
+      "rust_name": "bind",
+      "status": "translated",
+      "v_symbols": [
+        "BreakpointStateWrapper.bind"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 462,
+      "end_line": 470,
+      "rust_owner": "impl Column for BreakpointStateWrapper<'_>",
+      "rust_name": "column",
+      "status": "translated",
+      "v_symbols": [
+        "breakpoint_state_column"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 474,
+      "end_line": 477,
+      "rust_owner": "impl sqlez::bindable::StaticColumnCount for Breakpoint",
+      "rust_name": "column_count",
+      "status": "translated",
+      "v_symbols": [
+        "breakpoint_column_count"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 481,
+      "end_line": 494,
+      "rust_owner": "impl sqlez::bindable::Bind for Breakpoint",
+      "rust_name": "bind",
+      "status": "translated",
+      "v_symbols": [
+        "Breakpoint.bind"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 498,
+      "end_line": 518,
+      "rust_owner": "impl Column for Breakpoint",
+      "rust_name": "column",
+      "status": "translated",
+      "v_symbols": [
+        "breakpoint_column"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 526,
+      "end_line": 533,
+      "rust_owner": "impl sqlez::bindable::Bind for SerializedPixels",
+      "rust_name": "bind",
+      "status": "translated",
+      "v_symbols": [
+        "SerializedPixels.bind"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 539,
+      "end_line": 541,
+      "rust_owner": "impl StaticColumnCount for PathListColumns",
+      "rust_name": "column_count",
+      "status": "translated",
+      "v_symbols": [
+        "path_list_column_count"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 545,
+      "end_line": 552,
+      "rust_owner": "impl Column for PathListColumns",
+      "rust_name": "column",
+      "status": "translated",
+      "v_symbols": [
+        "path_list_column",
+        "optional_path_list_column",
+        "optional_window_bounds_column",
+        "dock_column",
+        "docks_column",
+        "docks_bindings",
+        "parse_uuid",
+        "uuid_binding",
+        "uuid_column",
+        "utc_now"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 1139,
+      "end_line": 1144,
+      "rust_owner": "impl Domain for WorkspaceDb",
+      "rust_name": "should_allow_migration_change",
+      "status": "translated",
+      "v_symbols": [
+        "should_allow_migration_change",
+        "WorkspaceDb.log",
+        "sql_int",
+        "sql_bool",
+        "sql_text",
+        "sql_optional_text",
+        "sql_optional_u64",
+        "sql_optional_i64",
+        "sql_optional_u16",
+        "sql_optional_bool",
+        "SqlRow.value",
+        "SqlRow.text",
+        "SqlRow.path",
+        "SqlRow.integer",
+        "SqlRow.boolean",
+        "SqlRow.optional_text",
+        "SqlRow.optional_integer",
+        "SqlRow.optional_u64",
+        "SqlRow.optional_u16",
+        "SqlRow.optional_bool",
+        "SqlRow.optional_blob",
+        "Statement.bind"
+      ],
+      "v_files": [
+        "workspacepersistence/database.v"
+      ]
+    },
+    {
+      "source_line": 1150,
+      "end_line": 1158,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "workspace_for_roots",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.workspace_for_roots"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1160,
+      "end_line": 1162,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "has_workspace_for_roots",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.has_workspace_for_roots"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1164,
+      "end_line": 1170,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "remote_workspace_for_roots",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.remote_workspace_for_roots"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1172,
+      "end_line": 1290,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "workspace_for_roots_internal",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.workspace_for_roots_internal"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1292,
+      "end_line": 1391,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "workspace_for_id",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.workspace_for_id",
+        "WorkspaceDb.workspace_from_row"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1393,
+      "end_line": 1404,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "recent_navigation_history",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.recent_navigation_history"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1406,
+      "end_line": 1439,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "bookmarks",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.bookmarks"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1441,
+      "end_line": 1485,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "breakpoints",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.breakpoints"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1487,
+      "end_line": 1558,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "user_toolchains",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.user_toolchains"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1560,
+      "end_line": 1757,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "save_workspace",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.save_workspace",
+        "save_workspace_transaction",
+        "save_workspace_contents"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "source_line": 1759,
+      "end_line": 1765,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "get_or_create_remote_connection",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.get_or_create_remote_connection"
+      ],
+      "v_files": [
+        "workspacepersistence/remote.v"
+      ]
+    },
+    {
+      "source_line": 1767,
+      "end_line": 1821,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "get_or_create_remote_connection_internal",
+      "status": "translated",
+      "v_symbols": [
+        "get_or_create_remote_connection_internal"
+      ],
+      "v_files": [
+        "workspacepersistence/remote.v"
+      ]
+    },
+    {
+      "source_line": 1823,
+      "end_line": 1885,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "get_or_create_remote_connection_query",
+      "status": "translated",
+      "v_symbols": [
+        "get_or_create_remote_connection_query"
+      ],
+      "v_files": [
+        "workspacepersistence/remote.v"
+      ]
+    },
+    {
+      "source_line": 1888,
+      "end_line": 1890,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "next_id",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.next_id"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "source_line": 1893,
+      "end_line": 1931,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "recent_workspaces",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.recent_workspaces"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1934,
+      "end_line": 1941,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "recent_workspaces_query",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.recent_workspaces_query"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1944,
+      "end_line": 1969,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "session_workspaces",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.session_workspaces"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1972,
+      "end_line": 1977,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "session_workspaces_query",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.session_workspaces_query"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1981,
+      "end_line": 1985,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "breakpoints_for_file",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.breakpoints_for_file"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1989,
+      "end_line": 1992,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "clear_breakpoints",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.clear_breakpoints"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1995,
+      "end_line": 2022,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "remote_connections",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.remote_connections"
+      ],
+      "v_files": [
+        "workspacepersistence/remote.v"
+      ]
+    },
+    {
+      "source_line": 2024,
+      "end_line": 2047,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "remote_connection",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.remote_connection",
+        "remote_connection_row"
+      ],
+      "v_files": [
+        "workspacepersistence/remote.v"
+      ]
+    },
+    {
+      "source_line": 2049,
+      "end_line": 2084,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "remote_connection_from_row",
+      "status": "translated",
+      "v_symbols": [
+        "remote_connection_from_row"
+      ],
+      "v_files": [
+        "workspacepersistence/remote.v"
+      ]
+    },
+    {
+      "source_line": 2087,
+      "end_line": 2090,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "delete_workspace_by_id",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.delete_workspace_by_id"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "source_line": 2093,
+      "end_line": 2106,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "all_paths_exist_with_a_directory",
+      "status": "translated",
+      "v_symbols": [
+        "all_paths_exist_with_a_directory",
+        "PathCheckTask.advance",
+        "PathCheckTask.cancel"
+      ],
+      "v_files": [
+        "workspacepersistence/filesystem.v"
+      ]
+    },
+    {
+      "source_line": 2108,
+      "end_line": 2159,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "recent_project_workspaces_ungrouped",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.recent_project_workspaces_ungrouped"
+      ],
+      "v_files": [
+        "workspacepersistence/history.v"
+      ]
+    },
+    {
+      "source_line": 2161,
+      "end_line": 2168,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "recent_project_workspaces",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.recent_project_workspaces"
+      ],
+      "v_files": [
+        "workspacepersistence/history.v"
+      ]
+    },
+    {
+      "source_line": 2170,
+      "end_line": 2220,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "delete_recent_workspace_group",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.delete_recent_workspace_group"
+      ],
+      "v_files": [
+        "workspacepersistence/history.v"
+      ]
+    },
+    {
+      "source_line": 2222,
+      "end_line": 2276,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "garbage_collect_workspaces",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.garbage_collect_workspaces"
+      ],
+      "v_files": [
+        "workspacepersistence/history.v"
+      ]
+    },
+    {
+      "source_line": 2278,
+      "end_line": 2280,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "last_workspace",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.last_workspace"
+      ],
+      "v_files": [
+        "workspacepersistence/history.v"
+      ]
+    },
+    {
+      "source_line": 2282,
+      "end_line": 2331,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "last_session_workspace_locations",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.last_session_workspace_locations",
+        "HistoryTask.advance",
+        "HistoryTask.advance_recent_entry",
+        "HistoryTask.advance_session_entry",
+        "HistoryTask.next_entry",
+        "HistoryTask.fail",
+        "HistoryTask.finish",
+        "HistoryTask.finish_entries",
+        "HistoryTask.cancel"
+      ],
+      "v_files": [
+        "workspacepersistence/history.v"
+      ]
+    },
+    {
+      "source_line": 2333,
+      "end_line": 2345,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "get_center_pane_group",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.get_center_pane_group"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 2347,
+      "end_line": 2420,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "get_pane_group",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.get_pane_group"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 2422,
+      "end_line": 2473,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "save_pane_group",
+      "status": "translated",
+      "v_symbols": [
+        "save_pane_group"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "source_line": 2475,
+      "end_line": 2497,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "save_pane",
+      "status": "translated",
+      "v_symbols": [
+        "save_pane"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "source_line": 2499,
+      "end_line": 2505,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "get_items",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.get_items"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 2507,
+      "end_line": 2521,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "save_items",
+      "status": "translated",
+      "v_symbols": [
+        "save_items"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "source_line": 2524,
+      "end_line": 2528,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "update_timestamp",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.update_timestamp"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "source_line": 2533,
+      "end_line": 2537,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "set_timestamp_for_tests",
+      "status": "excluded_test",
+      "reason": "#[cfg(test)] on enclosing query! macro",
+      "v_symbols": [],
+      "v_files": []
+    },
+    {
+      "source_line": 2541,
+      "end_line": 2551,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "set_window_open_status",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.set_window_open_status"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "source_line": 2555,
+      "end_line": 2559,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "native_window_state",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.native_window_state"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 2563,
+      "end_line": 2567,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "set_centered_layout",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.set_centered_layout"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "source_line": 2571,
+      "end_line": 2575,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "set_session_binding",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.set_session_binding"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "source_line": 2578,
+      "end_line": 2614,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "toolchains",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.toolchains",
+        "load_toolchains"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "source_line": 2616,
+      "end_line": 2651,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "set_toolchain",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.set_toolchain",
+        "write_toolchain"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "source_line": 2653,
+      "end_line": 2717,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "save_trusted_worktrees",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.save_trusted_worktrees",
+        "TrustSaveTask.advance"
+      ],
+      "v_files": [
+        "workspacepersistence/trust.v"
+      ]
+    },
+    {
+      "source_line": 2719,
+      "end_line": 2733,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "fetch_trusted_worktrees",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.fetch_trusted_worktrees"
+      ],
+      "v_files": [
+        "workspacepersistence/trust.v"
+      ]
+    },
+    {
+      "source_line": 2736,
+      "end_line": 2739,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "trusted_worktrees",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.trusted_worktrees"
+      ],
+      "v_files": [
+        "workspacepersistence/trust.v"
+      ]
+    },
+    {
+      "source_line": 2743,
+      "end_line": 2745,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "clear_trusted_worktrees",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.clear_trusted_worktrees"
+      ],
+      "v_files": [
+        "workspacepersistence/trust.v"
+      ]
+    },
+    {
+      "source_line": 2748,
+      "end_line": 2763,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "has_undecided_restricted_worktrees",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.has_undecided_restricted_worktrees"
+      ],
+      "v_files": [
+        "workspacepersistence/trust.v"
+      ]
+    },
+    {
+      "source_line": 2765,
+      "end_line": 2789,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "keep_worktrees_restricted",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.keep_worktrees_restricted",
+        "keep_restricted_transaction",
+        "keep_restricted_contents"
+      ],
+      "v_files": [
+        "workspacepersistence/trust.v"
+      ]
+    },
+    {
+      "source_line": 2792,
+      "end_line": 2794,
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "clear_restricted_worktrees",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.clear_restricted_worktrees"
+      ],
+      "v_files": [
+        "workspacepersistence/trust.v"
+      ]
+    },
+    {
+      "source_line": 2805,
+      "end_line": 2840,
+      "rust_owner": "free",
+      "rust_name": "remote_identity_columns",
+      "status": "translated",
+      "v_symbols": [
+        "remote_identity_columns"
+      ],
+      "v_files": [
+        "workspacepersistence/remote.v"
+      ]
+    },
+    {
+      "source_line": 2842,
+      "end_line": 2874,
+      "rust_owner": "free",
+      "rust_name": "remote_identity_from_columns",
+      "status": "translated",
+      "v_symbols": [
+        "remote_identity_from_columns",
+        "identity_bindings",
+        "same_identity",
+        "location_identity",
+        "is_ip_address",
+        "normalize_ssh_host"
+      ],
+      "v_files": [
+        "workspacepersistence/remote.v"
+      ]
+    },
+    {
+      "source_line": 2876,
+      "end_line": 2887,
+      "rust_owner": "free",
+      "rust_name": "is_worktree_kept_restricted",
+      "status": "translated",
+      "v_symbols": [
+        "is_worktree_kept_restricted"
+      ],
+      "v_files": [
+        "workspacepersistence/trust.v"
+      ]
+    },
+    {
+      "source_line": 2900,
+      "end_line": 2906,
+      "rust_owner": "impl RecentWorkspace",
+      "rust_name": "project_group_key",
+      "status": "translated",
+      "v_symbols": [
+        "RecentWorkspace.project_group_key"
+      ],
+      "v_files": [
+        "workspacepersistence/history.v"
+      ]
+    },
+    {
+      "source_line": 2908,
+      "end_line": 2916,
+      "rust_owner": "impl RecentWorkspace",
+      "rust_name": "effective_path_style",
+      "status": "translated",
+      "v_symbols": [
+        "RecentWorkspace.effective_path_style",
+        "encoded_part",
+        "remote_identity_key",
+        "workspace_identity_key"
+      ],
+      "v_files": [
+        "workspacepersistence/history.v"
+      ]
+    },
+    {
+      "source_line": 2919,
+      "end_line": 2932,
+      "rust_owner": "free",
+      "rust_name": "local_workspace_identity",
+      "status": "translated",
+      "v_symbols": [
+        "local_workspace_identity"
+      ],
+      "v_files": [
+        "workspacepersistence/filesystem.v"
+      ]
+    },
+    {
+      "source_line": 2934,
+      "end_line": 2968,
+      "rust_owner": "free",
+      "rust_name": "resolve_local_workspace_identity",
+      "status": "translated",
+      "v_symbols": [
+        "resolve_local_workspace_identity",
+        "IdentityTask.advance",
+        "IdentityTask.apply_identity_fallback",
+        "IdentityTask.cancel"
+      ],
+      "v_files": [
+        "workspacepersistence/filesystem.v"
+      ]
+    },
+    {
+      "source_line": 2970,
+      "end_line": 2997,
+      "rust_owner": "free",
+      "rust_name": "dedupe_recent_workspaces",
+      "status": "translated",
+      "v_symbols": [
+        "dedupe_recent_workspaces"
+      ],
+      "v_files": [
+        "workspacepersistence/history.v"
+      ]
+    },
+    {
+      "source_line": 2999,
+      "end_line": 3028,
+      "rust_owner": "free",
+      "rust_name": "delete_unloaded_items",
+      "status": "translated",
+      "v_symbols": [
+        "delete_unloaded_items",
+        "DeleteItemsTask.advance",
+        "DeleteItemsTask.cancel",
+        "sql_path"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "source_line": 3030,
+      "end_line": 3035,
+      "rust_owner": "free",
+      "rust_name": "serialize_path_style",
+      "status": "translated",
+      "v_symbols": [
+        "serialize_path_style"
+      ],
+      "v_files": [
+        "workspacepersistence/types.v"
+      ]
+    },
+    {
+      "source_line": 3037,
+      "end_line": 3043,
+      "rust_owner": "free",
+      "rust_name": "deserialize_path_style",
+      "status": "translated",
+      "v_symbols": [
+        "deserialize_path_style",
+        "UtcTimestamp.is_after",
+        "UtcTimestamp.at_least_seconds_before"
+      ],
+      "v_files": [
+        "workspacepersistence/types.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 71,
+      "rust_name": "cfg!",
+      "status": "translated",
+      "v_symbols": [
+        "contains_wsl_path",
+        "relative_unix_path",
+        "native_path_components",
+        "native_path_compare",
+        "native_path_identity_key",
+        "path_to_string_lossy"
+      ],
+      "v_files": [
+        "workspacepersistence/paths.v"
+      ]
+    },
+    {
+      "source_line": 105,
+      "rust_name": "anyhow::bail!",
+      "status": "translated",
+      "v_symbols": [
+        "serialized_axis_column"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 179,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "serialized_window_bounds_column",
+        "rust_round_i32"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 344,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "read_serialized_multi_workspaces",
+        "flexes_json",
+        "decode_flexes"
+      ],
+      "v_files": [
+        "workspacepersistence/json_io.v"
+      ]
+    },
+    {
+      "source_line": 422,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "bookmark_column"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 468,
+      "rust_name": "anyhow::bail!",
+      "status": "translated",
+      "v_symbols": [
+        "breakpoint_state_column"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 501,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "breakpoint_column"
+      ],
+      "v_files": [
+        "workspacepersistence/columns.v"
+      ]
+    },
+    {
+      "source_line": 558,
+      "rust_name": "stringify!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_name"
+      ],
+      "v_files": [
+        "workspacepersistence/database.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 561,
+      "end_line": 617,
+      "v_symbol": "sql_561",
+      "sql": "CREATE TABLE workspaces(\n    workspace_id INTEGER PRIMARY KEY,\n    workspace_location BLOB UNIQUE,\n    dock_visible INTEGER,                                                      \n    dock_anchor TEXT,                                                      \n    dock_pane INTEGER,                                                       \n    left_sidebar_open INTEGER,           \n    timestamp TEXT DEFAULT CURRENT_TIMESTAMP NOT NULL,\n    FOREIGN KEY(dock_pane) REFERENCES panes(pane_id)\n) STRICT;\n\nCREATE TABLE pane_groups(\n    group_id INTEGER PRIMARY KEY,\n    workspace_id INTEGER NOT NULL,\n    parent_group_id INTEGER,                                           \n    position INTEGER,                                           \n    axis TEXT NOT NULL,                                   \n    FOREIGN KEY(workspace_id) REFERENCES workspaces(workspace_id)\n    ON DELETE CASCADE\n    ON UPDATE CASCADE,\n    FOREIGN KEY(parent_group_id) REFERENCES pane_groups(group_id) ON DELETE CASCADE\n) STRICT;\n\nCREATE TABLE panes(\n    pane_id INTEGER PRIMARY KEY,\n    workspace_id INTEGER NOT NULL,\n    active INTEGER NOT NULL,           \n    FOREIGN KEY(workspace_id) REFERENCES workspaces(workspace_id)\n    ON DELETE CASCADE\n    ON UPDATE CASCADE\n) STRICT;\n\nCREATE TABLE center_panes(\n    pane_id INTEGER PRIMARY KEY,\n    parent_group_id INTEGER,                                       \n    position INTEGER,                                       \n    FOREIGN KEY(pane_id) REFERENCES panes(pane_id)\n    ON DELETE CASCADE,\n    FOREIGN KEY(parent_group_id) REFERENCES pane_groups(group_id) ON DELETE CASCADE\n) STRICT;\n\nCREATE TABLE items(\n    item_id INTEGER NOT NULL,                                                     \n    workspace_id INTEGER NOT NULL,\n    pane_id INTEGER NOT NULL,\n    kind TEXT NOT NULL,\n    position INTEGER NOT NULL,\n    active INTEGER NOT NULL,\n    FOREIGN KEY(workspace_id) REFERENCES workspaces(workspace_id)\n    ON DELETE CASCADE\n    ON UPDATE CASCADE,\n    FOREIGN KEY(pane_id) REFERENCES panes(pane_id)\n    ON DELETE CASCADE,\n    PRIMARY KEY(item_id, workspace_id)\n) STRICT;",
+      "sha256": "9e84f949d98ed1c2775bc054f091e2fe465137d74af9cd2300bebc26b92d24b2",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_561"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 618,
+      "end_line": 625,
+      "v_symbol": "sql_618",
+      "sql": "ALTER TABLE workspaces ADD COLUMN window_state TEXT;\nALTER TABLE workspaces ADD COLUMN window_x REAL;\nALTER TABLE workspaces ADD COLUMN window_y REAL;\nALTER TABLE workspaces ADD COLUMN window_width REAL;\nALTER TABLE workspaces ADD COLUMN window_height REAL;\nALTER TABLE workspaces ADD COLUMN display BLOB;",
+      "sha256": "5b38981637622b24d63e598f646708b699b0f7e13f860b332477856b18a12ca6",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_618"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 627,
+      "end_line": 646,
+      "v_symbol": "sql_627",
+      "sql": "CREATE TABLE workspaces_2(\n    workspace_id INTEGER PRIMARY KEY,\n    workspace_location BLOB UNIQUE,\n    dock_visible INTEGER,                                                      \n    dock_anchor TEXT,                                                      \n    dock_pane INTEGER,                                                       \n    left_sidebar_open INTEGER,           \n    timestamp TEXT DEFAULT CURRENT_TIMESTAMP NOT NULL,\n    window_state TEXT,\n    window_x REAL,\n    window_y REAL,\n    window_width REAL,\n    window_height REAL,\n    display BLOB\n) STRICT;\nINSERT INTO workspaces_2 SELECT * FROM workspaces;\nDROP TABLE workspaces;\nALTER TABLE workspaces_2 RENAME TO workspaces;",
+      "sha256": "2de82ba962f48c4c4749c0f770e55a25d63aacd002a35a4c368b3bd55b840f4d",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_627"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 648,
+      "end_line": 655,
+      "v_symbol": "sql_648",
+      "sql": "ALTER TABLE workspaces ADD COLUMN left_dock_visible INTEGER;       \nALTER TABLE workspaces ADD COLUMN left_dock_active_panel TEXT;\nALTER TABLE workspaces ADD COLUMN right_dock_visible INTEGER;       \nALTER TABLE workspaces ADD COLUMN right_dock_active_panel TEXT;\nALTER TABLE workspaces ADD COLUMN bottom_dock_visible INTEGER;       \nALTER TABLE workspaces ADD COLUMN bottom_dock_active_panel TEXT;",
+      "sha256": "11104eebf9284e23eafb7b218fa10b16964947cd4eb0c0071049f0adcdea10da",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_648"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 657,
+      "end_line": 661,
+      "v_symbol": "sql_657",
+      "sql": "ALTER TABLE workspaces ADD COLUMN left_dock_zoom INTEGER;       \nALTER TABLE workspaces ADD COLUMN right_dock_zoom INTEGER;       \nALTER TABLE workspaces ADD COLUMN bottom_dock_zoom INTEGER;",
+      "sha256": "8d843302fc094f2a9988dd04a8640d17f1e654c2e1ed89f9c3ed11b106613319",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_657"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 663,
+      "end_line": 665,
+      "v_symbol": "sql_663",
+      "sql": "ALTER TABLE pane_groups ADD COLUMN flexes TEXT;",
+      "sha256": "5c5c0a8d9029f93a1b53e13a0665af71c794b9b032539254259d3db760309a56",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_663"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 669,
+      "end_line": 671,
+      "v_symbol": "sql_669",
+      "sql": "ALTER TABLE workspaces ADD COLUMN fullscreen INTEGER;",
+      "sha256": "918909bab33dee09ce1a16548f35f55d785d04021f2d246c9799c184fd8736df",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_669"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 673,
+      "end_line": 675,
+      "v_symbol": "sql_673",
+      "sql": "ALTER TABLE items ADD COLUMN preview INTEGER;",
+      "sha256": "ed8a6e4d4c3d5ab549baffddea03341906f9e289a5bd5f617cdac3f4bf595f46",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_673"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 677,
+      "end_line": 679,
+      "v_symbol": "sql_677",
+      "sql": "ALTER TABLE workspaces ADD COLUMN centered_layout INTEGER;",
+      "sha256": "4d550d22873732f4e18f2ffeec563cd448831b49fa785477f8a07b7905d9ac9c",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_677"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 680,
+      "end_line": 688,
+      "v_symbol": "sql_680",
+      "sql": "CREATE TABLE remote_projects (\n    remote_project_id INTEGER NOT NULL UNIQUE,\n    path TEXT,\n    dev_server_name TEXT\n);\nALTER TABLE workspaces ADD COLUMN remote_project_id INTEGER;\nALTER TABLE workspaces RENAME COLUMN workspace_location TO local_paths;",
+      "sha256": "be9661955bbd792e12b57299ce782d5ae0b866aeae897744db7f9ade64a78cdb",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_680"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 689,
+      "end_line": 698,
+      "v_symbol": "sql_689",
+      "sql": "DROP TABLE remote_projects;\nCREATE TABLE dev_server_projects (\n    id INTEGER NOT NULL UNIQUE,\n    path TEXT,\n    dev_server_name TEXT\n);\nALTER TABLE workspaces DROP COLUMN remote_project_id;\nALTER TABLE workspaces ADD COLUMN dev_server_project_id INTEGER;",
+      "sha256": "d7c69e39011eca1b70558f865b1933d0863ac7031fc4a0d8b87ee6cdb001339c",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_689"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 699,
+      "end_line": 701,
+      "v_symbol": "sql_699",
+      "sql": "ALTER TABLE workspaces ADD COLUMN local_paths_order BLOB;",
+      "sha256": "881d188b8e8472eb7a88220d684f891a5458a4e6f2955b6379754ccf92574e18",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_699"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 702,
+      "end_line": 704,
+      "v_symbol": "sql_702",
+      "sql": "ALTER TABLE workspaces ADD COLUMN session_id TEXT DEFAULT NULL;",
+      "sha256": "2e830ccd99efae82875dc7beec666ab05d1040a577a400074f5c63fc44494f43",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_702"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 705,
+      "end_line": 707,
+      "v_symbol": "sql_705",
+      "sql": "ALTER TABLE workspaces ADD COLUMN window_id INTEGER DEFAULT NULL;",
+      "sha256": "f7e7af8f2aa88a8a236d753c172f25cd33a203ca3b56561e7e8106f0fac69326",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_705"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 708,
+      "end_line": 710,
+      "v_symbol": "sql_708",
+      "sql": "ALTER TABLE panes ADD COLUMN pinned_count INTEGER DEFAULT 0;",
+      "sha256": "c26762a638ccad8ad4974aa74c167bac56a67c46327b6d2ed6184c408cd8f6c4",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_708"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 711,
+      "end_line": 720,
+      "v_symbol": "sql_711",
+      "sql": "CREATE TABLE ssh_projects (\n    id INTEGER PRIMARY KEY,\n    host TEXT NOT NULL,\n    port INTEGER,\n    path TEXT NOT NULL,\n    user TEXT\n);\nALTER TABLE workspaces ADD COLUMN ssh_project_id INTEGER REFERENCES ssh_projects(id) ON DELETE CASCADE;",
+      "sha256": "21a3cdb5a823aea5265407fc4e9b5b391d305a27575f5f9f4d9a427dab9c227a",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_711"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 721,
+      "end_line": 723,
+      "v_symbol": "sql_721",
+      "sql": "ALTER TABLE ssh_projects RENAME COLUMN path TO paths;",
+      "sha256": "a450fe6f2283c7046438387074788847387826b0c9c6c6108c2c4c6e18c32b87",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_721"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 724,
+      "end_line": 733,
+      "v_symbol": "sql_724",
+      "sql": "CREATE TABLE toolchains (\n    workspace_id INTEGER,\n    worktree_id INTEGER,\n    language_name TEXT NOT NULL,\n    name TEXT NOT NULL,\n    path TEXT NOT NULL,\n    PRIMARY KEY (workspace_id, worktree_id, language_name)\n);",
+      "sha256": "1fe8f6d6a92fe27b4c5b26971871fcb69fc86621468efb58e1d132be14e7fed9",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_724"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 734,
+      "end_line": 736,
+      "v_symbol": "sql_734",
+      "sql": "ALTER TABLE toolchains ADD COLUMN raw_json TEXT DEFAULT \"{}\";",
+      "sha256": "908ae08b3ea1a1795950960ae419922607695d42e299d0beaec01b9fb1b653ac",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_734"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 737,
+      "end_line": 748,
+      "v_symbol": "sql_737",
+      "sql": "CREATE TABLE breakpoints (\n    workspace_id INTEGER NOT NULL,\n    path TEXT NOT NULL,\n    breakpoint_location INTEGER NOT NULL,\n    kind INTEGER NOT NULL,\n    log_message TEXT,\n    FOREIGN KEY(workspace_id) REFERENCES workspaces(workspace_id)\n    ON DELETE CASCADE\n    ON UPDATE CASCADE\n);",
+      "sha256": "5db71a752364e053290e5b0fab30d2e881fc05af43746e4a73474578bca79a69",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_737"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 749,
+      "end_line": 753,
+      "v_symbol": "sql_749",
+      "sql": "ALTER TABLE workspaces ADD COLUMN local_paths_array TEXT;\nCREATE UNIQUE INDEX local_paths_array_uq ON workspaces(local_paths_array);\nALTER TABLE workspaces ADD COLUMN local_paths_order_array TEXT;",
+      "sha256": "6b62ba8c0dfc27e7808e9146dc9676beb85193cf0516316fd46c088d05067fb3",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_749"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 754,
+      "end_line": 756,
+      "v_symbol": "sql_754",
+      "sql": "ALTER TABLE breakpoints ADD COLUMN state INTEGER DEFAULT(0) NOT NULL",
+      "sha256": "67acfdc30cdb9f34ebf411c5ad1b26919128454fc743247722ae731cdcb44c1f",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_754"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 757,
+      "end_line": 759,
+      "v_symbol": "sql_757",
+      "sql": "ALTER TABLE breakpoints DROP COLUMN kind",
+      "sha256": "630f1f9fd47e89a8e550e7b0407a9d4ba334f34d3f2e17a62a5b06429171f323",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_757"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 760,
+      "end_line": 760,
+      "v_symbol": "sql_760",
+      "sql": "ALTER TABLE toolchains ADD COLUMN relative_worktree_path TEXT DEFAULT \"\" NOT NULL",
+      "sha256": "bc30c31b4a7743e182aa390f35b7a9813fdb8f2511bafd841eba03dec66e6bd0",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_760"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 761,
+      "end_line": 764,
+      "v_symbol": "sql_761",
+      "sql": "ALTER TABLE breakpoints ADD COLUMN condition TEXT;\nALTER TABLE breakpoints ADD COLUMN hit_condition TEXT;",
+      "sha256": "c15bb982de5a912f929c5c86a8fe2f030fb0c694eea418fc02c921baec44372c",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_761"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 765,
+      "end_line": 778,
+      "v_symbol": "sql_765",
+      "sql": "CREATE TABLE toolchains2 (\n            workspace_id INTEGER,\n            worktree_id INTEGER,\n            language_name TEXT NOT NULL,\n            name TEXT NOT NULL,\n            path TEXT NOT NULL,\n            raw_json TEXT NOT NULL,\n            relative_worktree_path TEXT NOT NULL,\n            PRIMARY KEY (workspace_id, worktree_id, language_name, relative_worktree_path)) STRICT;\n            INSERT INTO toolchains2\n                SELECT * FROM toolchains;\n            DROP TABLE toolchains;\n            ALTER TABLE toolchains2 RENAME TO toolchains;",
+      "sha256": "4ad6e6e84cc4aa2b8546e22a1ebb523577330ea16732917f6afac07b3df6249b",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_765"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 779,
+      "end_line": 887,
+      "v_symbol": "sql_779",
+      "sql": "CREATE TABLE ssh_connections (\n    id INTEGER PRIMARY KEY,\n    host TEXT NOT NULL,\n    port INTEGER,\n    user TEXT\n);\n\nINSERT INTO ssh_connections (host, port, user)\nSELECT DISTINCT host, port, user\nFROM ssh_projects;\n\nCREATE TABLE workspaces_2(\n    workspace_id INTEGER PRIMARY KEY,\n    paths TEXT,\n    paths_order TEXT,\n    ssh_connection_id INTEGER REFERENCES ssh_connections(id),\n    timestamp TEXT DEFAULT CURRENT_TIMESTAMP NOT NULL,\n    window_state TEXT,\n    window_x REAL,\n    window_y REAL,\n    window_width REAL,\n    window_height REAL,\n    display BLOB,\n    left_dock_visible INTEGER,\n    left_dock_active_panel TEXT,\n    right_dock_visible INTEGER,\n    right_dock_active_panel TEXT,\n    bottom_dock_visible INTEGER,\n    bottom_dock_active_panel TEXT,\n    left_dock_zoom INTEGER,\n    right_dock_zoom INTEGER,\n    bottom_dock_zoom INTEGER,\n    fullscreen INTEGER,\n    centered_layout INTEGER,\n    session_id TEXT,\n    window_id INTEGER\n) STRICT;\n\nINSERT\nINTO workspaces_2\nSELECT\n    workspaces.workspace_id,\n    CASE\n        WHEN ssh_projects.id IS NOT NULL THEN ssh_projects.paths\n        ELSE\n            CASE\n                WHEN workspaces.local_paths_array IS NULL OR workspaces.local_paths_array = \"\" THEN\n                    NULL\n                ELSE\n                    replace(workspaces.local_paths_array, ',', CHAR(10))\n            END\n    END as paths,\n\n    CASE\n        WHEN ssh_projects.id IS NOT NULL THEN \"\"\n        ELSE workspaces.local_paths_order_array\n    END as paths_order,\n\n    CASE\n        WHEN ssh_projects.id IS NOT NULL THEN (\n            SELECT ssh_connections.id\n            FROM ssh_connections\n            WHERE\n                ssh_connections.host IS ssh_projects.host AND\n                ssh_connections.port IS ssh_projects.port AND\n                ssh_connections.user IS ssh_projects.user\n        )\n        ELSE NULL\n    END as ssh_connection_id,\n\n    workspaces.timestamp,\n    workspaces.window_state,\n    workspaces.window_x,\n    workspaces.window_y,\n    workspaces.window_width,\n    workspaces.window_height,\n    workspaces.display,\n    workspaces.left_dock_visible,\n    workspaces.left_dock_active_panel,\n    workspaces.right_dock_visible,\n    workspaces.right_dock_active_panel,\n    workspaces.bottom_dock_visible,\n    workspaces.bottom_dock_active_panel,\n    workspaces.left_dock_zoom,\n    workspaces.right_dock_zoom,\n    workspaces.bottom_dock_zoom,\n    workspaces.fullscreen,\n    workspaces.centered_layout,\n    workspaces.session_id,\n    workspaces.window_id\nFROM\n    workspaces LEFT JOIN\n    ssh_projects ON\n    workspaces.ssh_project_id = ssh_projects.id;\n\nDELETE FROM workspaces_2\nWHERE workspace_id NOT IN (\n    SELECT MAX(workspace_id)\n    FROM workspaces_2\n    GROUP BY ssh_connection_id, paths\n);\n\nDROP TABLE ssh_projects;\nDROP TABLE workspaces;\nALTER TABLE workspaces_2 RENAME TO workspaces;\n\nCREATE UNIQUE INDEX ix_workspaces_location ON workspaces(ssh_connection_id, paths);",
+      "sha256": "fb5cb8610d452b27159c6a900b092c98964d4627bb716ee9a0d7385ea55c2a9d",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_779"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 889,
+      "end_line": 902,
+      "v_symbol": "sql_889",
+      "sql": "UPDATE workspaces\nSET paths = CASE\n    WHEN substr(paths, 1, 2) = '[' || '\"' AND substr(paths, -2, 2) = '\"' || ']' THEN\n        replace(\n            substr(paths, 3, length(paths) - 4),\n            '\"' || ',' || '\"',\n            CHAR(10)\n        )\n    ELSE\n        replace(paths, ',', CHAR(10))\nEND\nWHERE paths IS NOT NULL",
+      "sha256": "8d03b6cb57fa07ebd3a17607fed72d356ee44259af7075ba831e7456cdf32d16",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_889"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 903,
+      "end_line": 984,
+      "v_symbol": "sql_903",
+      "sql": "CREATE TABLE remote_connections(\n    id INTEGER PRIMARY KEY,\n    kind TEXT NOT NULL,\n    host TEXT,\n    port INTEGER,\n    user TEXT,\n    distro TEXT\n);\n\nCREATE TABLE workspaces_2(\n    workspace_id INTEGER PRIMARY KEY,\n    paths TEXT,\n    paths_order TEXT,\n    remote_connection_id INTEGER REFERENCES remote_connections(id),\n    timestamp TEXT DEFAULT CURRENT_TIMESTAMP NOT NULL,\n    window_state TEXT,\n    window_x REAL,\n    window_y REAL,\n    window_width REAL,\n    window_height REAL,\n    display BLOB,\n    left_dock_visible INTEGER,\n    left_dock_active_panel TEXT,\n    right_dock_visible INTEGER,\n    right_dock_active_panel TEXT,\n    bottom_dock_visible INTEGER,\n    bottom_dock_active_panel TEXT,\n    left_dock_zoom INTEGER,\n    right_dock_zoom INTEGER,\n    bottom_dock_zoom INTEGER,\n    fullscreen INTEGER,\n    centered_layout INTEGER,\n    session_id TEXT,\n    window_id INTEGER\n) STRICT;\n\nINSERT INTO remote_connections\nSELECT\n    id,\n    \"ssh\" as kind,\n    host,\n    port,\n    user,\n    NULL as distro\nFROM ssh_connections;\n\nINSERT\nINTO workspaces_2\nSELECT\n    workspace_id,\n    paths,\n    paths_order,\n    ssh_connection_id as remote_connection_id,\n    timestamp,\n    window_state,\n    window_x,\n    window_y,\n    window_width,\n    window_height,\n    display,\n    left_dock_visible,\n    left_dock_active_panel,\n    right_dock_visible,\n    right_dock_active_panel,\n    bottom_dock_visible,\n    bottom_dock_active_panel,\n    left_dock_zoom,\n    right_dock_zoom,\n    bottom_dock_zoom,\n    fullscreen,\n    centered_layout,\n    session_id,\n    window_id\nFROM\n    workspaces;\n\nDROP TABLE workspaces;\nALTER TABLE workspaces_2 RENAME TO workspaces;\n\nCREATE UNIQUE INDEX ix_workspaces_location ON workspaces(remote_connection_id, paths);",
+      "sha256": "1445921b3da306883dc41baf714b59afb052df76212251f6c6477b2b3bc15b2a",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_903"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 985,
+      "end_line": 996,
+      "v_symbol": "sql_985",
+      "sql": "CREATE TABLE user_toolchains (\n            remote_connection_id INTEGER,\n            workspace_id INTEGER NOT NULL,\n            worktree_id INTEGER NOT NULL,\n            relative_worktree_path TEXT NOT NULL,\n            language_name TEXT NOT NULL,\n            name TEXT NOT NULL,\n            path TEXT NOT NULL,\n            raw_json TEXT NOT NULL,\n\n            PRIMARY KEY (workspace_id, worktree_id, relative_worktree_path, language_name, name, path, raw_json)\n        ) STRICT;",
+      "sha256": "e0c6e97f9327dc8eadfb4d3f186fb0dca55c0977d0015228c04b3734bef63559",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_985"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 997,
+      "end_line": 999,
+      "v_symbol": "sql_997",
+      "sql": "DROP TABLE ssh_connections;",
+      "sha256": "e18707b53306818be5731148ef8f32f0c036fa8680d09216ae396fe8ef346f2d",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_997"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 1000,
+      "end_line": 1003,
+      "v_symbol": "sql_1000",
+      "sql": "ALTER TABLE remote_connections ADD COLUMN name TEXT;\nALTER TABLE remote_connections ADD COLUMN container_id TEXT;",
+      "sha256": "a7785cfa6edf9d314de0997fa9a256640769bf53b70e4a9494a8c9d43861427d",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_1000"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 1004,
+      "end_line": 1011,
+      "v_symbol": "sql_1004",
+      "sql": "CREATE TABLE IF NOT EXISTS trusted_worktrees (\n    trust_id INTEGER PRIMARY KEY AUTOINCREMENT,\n    absolute_path TEXT,\n    user_name TEXT,\n    host_name TEXT\n) STRICT;",
+      "sha256": "22f30b04a49f1ae4ab555aa521e7786985349594ad19fff088af0aab76f12a63",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_1004"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 1012,
+      "end_line": 1029,
+      "v_symbol": "sql_1012",
+      "sql": "CREATE TABLE toolchains2 (\n            workspace_id INTEGER,\n            worktree_root_path TEXT NOT NULL,\n            language_name TEXT NOT NULL,\n            name TEXT NOT NULL,\n            path TEXT NOT NULL,\n            raw_json TEXT NOT NULL,\n            relative_worktree_path TEXT NOT NULL,\n            PRIMARY KEY (workspace_id, worktree_root_path, language_name, relative_worktree_path)) STRICT;\n            INSERT OR REPLACE INTO toolchains2\n\n\n\n\n                SELECT toolchains.workspace_id, paths, language_name, name, path, raw_json, relative_worktree_path FROM toolchains INNER JOIN workspaces ON toolchains.workspace_id = workspaces.workspace_id AND instr(paths, '\\n') = 0;\n            DROP TABLE toolchains;\n            ALTER TABLE toolchains2 RENAME TO toolchains;",
+      "sha256": "9f8d1a94bcdaea1e99379a4858a603c25e488f57af12cfbb4bc2f4ff2ed9aa5b",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_1012"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 1030,
+      "end_line": 1049,
+      "v_symbol": "sql_1030",
+      "sql": "CREATE TABLE user_toolchains2 (\n            remote_connection_id INTEGER,\n            workspace_id INTEGER NOT NULL,\n            worktree_root_path TEXT NOT NULL,\n            relative_worktree_path TEXT NOT NULL,\n            language_name TEXT NOT NULL,\n            name TEXT NOT NULL,\n            path TEXT NOT NULL,\n            raw_json TEXT NOT NULL,\n\n            PRIMARY KEY (workspace_id, worktree_root_path, relative_worktree_path, language_name, name, path, raw_json)) STRICT;\n            INSERT OR REPLACE INTO user_toolchains2\n\n\n\n\n                SELECT user_toolchains.remote_connection_id, user_toolchains.workspace_id, paths, relative_worktree_path, language_name, name, path, raw_json  FROM user_toolchains INNER JOIN workspaces ON user_toolchains.workspace_id = workspaces.workspace_id AND instr(paths, '\\n') = 0;\n            DROP TABLE user_toolchains;\n            ALTER TABLE user_toolchains2 RENAME TO user_toolchains;",
+      "sha256": "4ca0f2d516d0e128161c7057abacd160d5da187377d55030ae92359f19c873ee",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_1030"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 1050,
+      "end_line": 1052,
+      "v_symbol": "sql_1050",
+      "sql": "ALTER TABLE remote_connections ADD COLUMN use_podman BOOLEAN;",
+      "sha256": "f0e13f9ebb91b7516748fe0c0f0050df17680a9cf945a3ebee0146ddbea8f6c2",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_1050"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 1053,
+      "end_line": 1055,
+      "v_symbol": "sql_1053",
+      "sql": "ALTER TABLE remote_connections ADD COLUMN remote_env TEXT;",
+      "sha256": "2e96f65a2366e9cd5d439d0f497bdfba0a85ce9db610d0d10adfdb901e1a4dc1",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_1053"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 1056,
+      "end_line": 1065,
+      "v_symbol": "sql_1056",
+      "sql": "CREATE TABLE bookmarks (\n    workspace_id INTEGER NOT NULL,\n    path TEXT NOT NULL,\n    row INTEGER NOT NULL,\n    FOREIGN KEY(workspace_id) REFERENCES workspaces(workspace_id)\n    ON DELETE CASCADE\n    ON UPDATE CASCADE\n);",
+      "sha256": "6a5eb07c36607b7be1718acea9c6a661675edf19119321b7532384647365bdf8",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_1056"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 1066,
+      "end_line": 1069,
+      "v_symbol": "sql_1066",
+      "sql": "ALTER TABLE workspaces ADD COLUMN identity_paths TEXT;\nALTER TABLE workspaces ADD COLUMN identity_paths_order TEXT;",
+      "sha256": "71626c2dac1e2c84809268e8f08493160e7ef51c522d9eb6a61863e28385126c",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_1066"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 1070,
+      "end_line": 1072,
+      "v_symbol": "sql_1070",
+      "sql": "ALTER TABLE bookmarks ADD COLUMN label TEXT NOT NULL DEFAULT \"\";",
+      "sha256": "6ad799bde13b1f7198e23f2d950f0ad25788265ae23bbb2170f756e265bb1011",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_1070"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 1073,
+      "end_line": 1083,
+      "v_symbol": "sql_1073",
+      "sql": "CREATE TABLE recent_navigation_history (\n    workspace_id INTEGER NOT NULL,\n    path BLOB NOT NULL,\n    position INTEGER NOT NULL,\n    PRIMARY KEY (workspace_id, path),\n    FOREIGN KEY(workspace_id) REFERENCES workspaces(workspace_id)\n    ON DELETE CASCADE\n    ON UPDATE CASCADE\n) STRICT;",
+      "sha256": "9f7ac77a30f833a548e47be153aabb3da839127cc3c9891bb0e469e2c47c3002",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_1073"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 1084,
+      "end_line": 1086,
+      "v_symbol": "sql_1084",
+      "sql": "ALTER TABLE workspaces ADD COLUMN native_window_state BLOB;",
+      "sha256": "548c3102a165d6bc8a3d817c6acfb2e1b78d3b37430d497c4b7a115a76e845ac",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_1084"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 1087,
+      "end_line": 1089,
+      "v_symbol": "sql_1087",
+      "sql": "ALTER TABLE workspaces ADD COLUMN path_style TEXT;",
+      "sha256": "2892b61f84d04cadf3ba5f63900c0c86ab2e2e469fe83877c8f604c86f908ff4",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_1087"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 1090,
+      "end_line": 1099,
+      "v_symbol": "sql_1090",
+      "sql": "CREATE TABLE restricted_worktrees (\n    absolute_path BLOB NOT NULL,\n    connection_kind TEXT,\n    host TEXT,\n    user TEXT,\n    port INTEGER\n) STRICT;\nCREATE INDEX restricted_worktrees_absolute_path ON restricted_worktrees(absolute_path);",
+      "sha256": "70a221ee4b0b7d29efe2cacfbee66639dc7b182bbbe5e51628f3d6acd105c059",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_1090"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "migration",
+      "source_line": 1100,
+      "end_line": 1136,
+      "v_symbol": "sql_1100",
+      "sql": "CREATE TABLE trusted_worktrees_2 (\n    trust_id INTEGER PRIMARY KEY AUTOINCREMENT,\n    absolute_path TEXT,\n    connection_kind TEXT,\n    host TEXT,\n    user TEXT,\n    port INTEGER\n) STRICT;\n\nINSERT INTO trusted_worktrees_2 (absolute_path)\nSELECT absolute_path\nFROM trusted_worktrees\nWHERE user_name IS NULL AND host_name IS NULL;\n\nINSERT INTO trusted_worktrees_2 (absolute_path, connection_kind, host, user, port)\nSELECT DISTINCT\n    trusted.absolute_path,\n    connections.kind,\n    trusted.host_name,\n    connections.user,\n    connections.port\nFROM trusted_worktrees AS trusted\nJOIN remote_connections AS connections ON\n    (connections.kind = \"ssh\"\n        AND connections.host = trusted.host_name\n        AND connections.user IS trusted.user_name)\n    OR (connections.kind = \"wsl\"\n        AND connections.distro = trusted.host_name\n        AND connections.user IS trusted.user_name)\n    OR (connections.kind = \"docker\"\n        AND connections.container_id = trusted.host_name\n        AND connections.name IS trusted.user_name);\n\nDROP TABLE trusted_worktrees;\nALTER TABLE trusted_worktrees_2 RENAME TO trusted_worktrees;",
+      "sha256": "4e7e7a990e84c057a43089b72c63fd7c0ba777772d3bee30af9839351dc8de88",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "workspace_database_migrations",
+        "sql_1100"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "source_line": 1147,
+      "rust_name": "db::static_connection!",
+      "status": "translated",
+      "v_symbols": [
+        "register_workspace_database",
+        "workspace_database_name",
+        "workspace_database_migrations"
+      ],
+      "v_files": [
+        "workspacepersistence/database.v",
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1210,
+      "end_line": 1240,
+      "v_symbol": "sql_1210",
+      "sql": "SELECT\n    workspace_id,\n    paths,\n    paths_order,\n    identity_paths,\n    identity_paths_order,\n    window_state,\n    window_x,\n    window_y,\n    window_width,\n    window_height,\n    display,\n    centered_layout,\n    left_dock_visible,\n    left_dock_active_panel,\n    left_dock_zoom,\n    right_dock_visible,\n    right_dock_active_panel,\n    right_dock_zoom,\n    bottom_dock_visible,\n    bottom_dock_active_panel,\n    bottom_dock_zoom,\n    window_id,\n    path_style\nFROM workspaces\nWHERE\n    paths IS ? AND\n    remote_connection_id IS ?\nLIMIT 1",
+      "sha256": "af10d31c89f7b6c40c007f763da434f22ef256f51692ec460cfdc0d254b07423",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1210"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1318,
+      "end_line": 1345,
+      "v_symbol": "sql_1318",
+      "sql": "SELECT\n    paths,\n    paths_order,\n    identity_paths,\n    identity_paths_order,\n    window_state,\n    window_x,\n    window_y,\n    window_width,\n    window_height,\n    display,\n    centered_layout,\n    left_dock_visible,\n    left_dock_active_panel,\n    left_dock_zoom,\n    right_dock_visible,\n    right_dock_active_panel,\n    right_dock_zoom,\n    bottom_dock_visible,\n    bottom_dock_active_panel,\n    bottom_dock_zoom,\n    window_id,\n    remote_connection_id,\n    path_style\nFROM workspaces\nWHERE workspace_id = ?",
+      "sha256": "1f7dfebf05b4f4a6f20bb028bda101ad384cbf827d581bbafe87762796e12605",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1318"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1394,
+      "end_line": 1399,
+      "v_symbol": "sql_1394",
+      "sql": "SELECT path\nFROM recent_navigation_history\nWHERE workspace_id = ?\nORDER BY position",
+      "sha256": "939a509bc5f89c00cff45bf72d32865b2d787a9df1b3dcd4173d420b294f6bbc",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1394"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1408,
+      "end_line": 1413,
+      "v_symbol": "sql_1408",
+      "sql": "SELECT path, row, label\nFROM bookmarks\nWHERE workspace_id = ?\nORDER BY path, row",
+      "sha256": "9ebf94187864ee202b1e273071115163fe2137ef6a9dd053c5f7b02617fe1639",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1408"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "source_line": 1419,
+      "rust_name": "log::debug!",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.bookmarks"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1435,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.bookmarks"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1443,
+      "end_line": 1447,
+      "v_symbol": "sql_1443",
+      "sql": "SELECT path, breakpoint_location, log_message, condition, hit_condition, state\nFROM breakpoints\nWHERE workspace_id = ?",
+      "sha256": "9b5952f2ec2bc83e198ea96059e4d49bed38dd83a2d6ddc42f5fd83c559dd493",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1443"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "source_line": 1453,
+      "rust_name": "log::debug!",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.breakpoints"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1471,
+      "rust_name": "log::info!",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.breakpoints"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1481,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.breakpoints"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1495,
+      "end_line": 1501,
+      "v_symbol": "sql_1495",
+      "sql": "SELECT workspace_id, worktree_root_path, relative_worktree_path,\nlanguage_name, name, path, raw_json\nFROM user_toolchains WHERE remote_connection_id IS ?1 AND (\n      workspace_id IN (0, ?2)\n)",
+      "sha256": "d1477c91a2f676a0b8d1f370d5f0b0e2a3ec15b95b96512e09f6fab5938ac8cd",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1495"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "source_line": 1520,
+      "rust_name": "debug_assert_eq!",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.user_toolchains"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1521,
+      "rust_name": "debug_assert_eq!",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.user_toolchains"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1524,
+      "rust_name": "debug_assert_eq!",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.user_toolchains"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1525,
+      "rust_name": "debug_assert_eq!",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.user_toolchains"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 1564,
+      "rust_name": "log::debug!",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.save_workspace",
+        "save_workspace_transaction",
+        "save_workspace_contents"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1578,
+      "end_line": 1580,
+      "v_symbol": "sql_1578",
+      "sql": "DELETE FROM pane_groups WHERE workspace_id = ?1;\nDELETE FROM panes WHERE workspace_id = ?1;",
+      "sha256": "1731dd6209a03acf954d9cb1482cf5b2f6929f7bd92ca6087f373f1d4a492080",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1578"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1584,
+      "end_line": 1586,
+      "v_symbol": "sql_1584",
+      "sql": "DELETE FROM bookmarks WHERE workspace_id = ?1;",
+      "sha256": "946408d2620e1cfca77a770803aa542a2f66a5dfd9965a0e91b671525cf6b565",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1584"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1591,
+      "end_line": 1594,
+      "v_symbol": "sql_1591",
+      "sql": "INSERT INTO bookmarks (workspace_id, path, row, label)\nVALUES (?1, ?2, ?3, ?4);",
+      "sha256": "f307ec44ee141af0c42256fbf3745596b492d1db187c107e0f9b80490bde9884",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1591"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1599,
+      "end_line": 1601,
+      "v_symbol": "sql_1599",
+      "sql": "DELETE FROM breakpoints WHERE workspace_id = ?1;",
+      "sha256": "7c66ab1f63bee2526293a10802996a9e8fc0354ec12ed255b667a9edc7df8854",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1599"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1607,
+      "end_line": 1609,
+      "v_symbol": "sql_1607",
+      "sql": "INSERT INTO breakpoints (workspace_id, path, breakpoint_location,  log_message, condition, hit_condition, state)\nVALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7);",
+      "sha256": "ab7a18bfa99fc6f19daaa9d7222e018c01db436218bbbbc38630016e3b5c245c",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1607"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "source_line": 1621,
+      "rust_name": "log::debug!",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.save_workspace",
+        "save_workspace_transaction",
+        "save_workspace_contents"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "source_line": 1624,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.save_workspace",
+        "save_workspace_transaction",
+        "save_workspace_contents"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1632,
+      "end_line": 1634,
+      "v_symbol": "sql_1632",
+      "sql": "DELETE FROM user_toolchains WHERE workspace_id = ?1;",
+      "sha256": "10654ec1f954f0b365bdf3bf98d52cbc278619ad07da4d60c57f20aad2330a3a",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1632"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1639,
+      "end_line": 1639,
+      "v_symbol": "sql_1639",
+      "sql": "INSERT OR REPLACE INTO user_toolchains(remote_connection_id, workspace_id, worktree_root_path, relative_worktree_path, language_name, name, path, raw_json) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
+      "sha256": "a2b52c53a10e5eb0a4669ef11379524e207ae9eb17306a60e1299be5f0aba438",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1639"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "source_line": 1648,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.save_workspace",
+        "save_workspace_transaction",
+        "save_workspace_contents"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1658,
+      "end_line": 1665,
+      "v_symbol": "sql_1658",
+      "sql": "DELETE\nFROM workspaces\nWHERE\n    workspace_id != ?1 AND\n    paths IS ?2 AND\n    remote_connection_id IS ?3",
+      "sha256": "27ad8c8ffc9bd36e3ca5d92c8e94ae9543e229e654031738554ae7ea8bbdf0a8",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1658"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1674,
+      "end_line": 1717,
+      "v_symbol": "sql_1674",
+      "sql": "INSERT INTO workspaces(\n    workspace_id,\n    paths,\n    paths_order,\n    identity_paths,\n    identity_paths_order,\n    remote_connection_id,\n    left_dock_visible,\n    left_dock_active_panel,\n    left_dock_zoom,\n    right_dock_visible,\n    right_dock_active_panel,\n    right_dock_zoom,\n    bottom_dock_visible,\n    bottom_dock_active_panel,\n    bottom_dock_zoom,\n    session_id,\n    window_id,\n    path_style,\n    timestamp\n)\nVALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, CURRENT_TIMESTAMP)\nON CONFLICT DO\nUPDATE SET\n    paths = ?2,\n    paths_order = ?3,\n    identity_paths = ?4,\n    identity_paths_order = ?5,\n    remote_connection_id = ?6,\n    left_dock_visible = ?7,\n    left_dock_active_panel = ?8,\n    left_dock_zoom = ?9,\n    right_dock_visible = ?10,\n    right_dock_active_panel = ?11,\n    right_dock_zoom = ?12,\n    bottom_dock_visible = ?13,\n    bottom_dock_active_panel = ?14,\n    bottom_dock_zoom = ?15,\n    session_id = ?16,\n    window_id = ?17,\n    path_style = ?18,\n    timestamp = CURRENT_TIMESTAMP",
+      "sha256": "8f037c635d2e3f4bea0a71282388ed0f547ec299586dff0cc98c10e6a94e1a66",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1674"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1734,
+      "end_line": 1736,
+      "v_symbol": "sql_1734",
+      "sql": "DELETE FROM recent_navigation_history WHERE workspace_id = ?;",
+      "sha256": "ba1f58cfa0485f23dc0e0d08d064b58c9b7ab28d200f1c0f4f4cfbd3eab787b6",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1734"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1739,
+      "end_line": 1742,
+      "v_symbol": "sql_1739",
+      "sql": "INSERT INTO recent_navigation_history(workspace_id, path, position)\nVALUES (?, ?, ?);",
+      "sha256": "b9bbad4132546a7de36156f72e6e7a07f2d34f07b807103d6a04eb28aa9bf7a8",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1739"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1835,
+      "end_line": 1847,
+      "v_symbol": "sql_1835",
+      "sql": "SELECT id\nFROM remote_connections\nWHERE\n    kind IS ? AND\n    host IS ? AND\n    port IS ? AND\n    user IS ? AND\n    distro IS ? AND\n    name IS ? AND\n    container_id IS ?\nLIMIT 1",
+      "sha256": "c0f2ca26e6d51e73aac87f582290ac9ebbcbd55fc3341437193bf4b86f8a57df",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1835"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1858,
+      "end_line": 1871,
+      "v_symbol": "sql_1858",
+      "sql": "INSERT INTO remote_connections (\n    kind,\n    host,\n    port,\n    user,\n    distro,\n    name,\n    container_id,\n    use_podman,\n    remote_env\n    ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)\nRETURNING id",
+      "sha256": "255d40428c052540d72270b6b41639435f510f296d7a8f67a9e777147c4c6947",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1858"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "query_macro",
+      "source_line": 1887,
+      "end_line": 1891,
+      "rust_name": "query!",
+      "v_symbol": "query_sql_next_id",
+      "sql": "INSERT INTO workspaces DEFAULT VALUES RETURNING workspace_id",
+      "sha256": "bd070fc920305a75636ae41675b813abd5b84acf21505b028116c06cb5a39551",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.next_id",
+        "query_sql_next_id"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v",
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "kind": "query_macro",
+      "source_line": 1933,
+      "end_line": 1942,
+      "rust_name": "query!",
+      "v_symbol": "query_sql_recent_workspaces_query",
+      "sql": "SELECT workspace_id, paths, paths_order, identity_paths, identity_paths_order, remote_connection_id, session_id, path_style, timestamp\nFROM workspaces\nWHERE\n    paths IS NOT NULL OR\n    remote_connection_id IS NOT NULL\nORDER BY timestamp DESC",
+      "sha256": "ffb75f89c95000d21850e7a05e7f56b90f9941007dfb4665276d76923c280bda",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.recent_workspaces_query",
+        "query_sql_recent_workspaces_query"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v",
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "query_macro",
+      "source_line": 1971,
+      "end_line": 1978,
+      "rust_name": "query!",
+      "v_symbol": "query_sql_session_workspaces_query",
+      "sql": "SELECT workspace_id, paths, paths_order, window_id, remote_connection_id\nFROM workspaces\nWHERE session_id = ?1\nORDER BY timestamp DESC",
+      "sha256": "cb9b6a26c229db286d1a93ce09d464360770007d4c13822e3dc12e0aaf13ec7e",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.session_workspaces_query",
+        "query_sql_session_workspaces_query"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v",
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "query_macro",
+      "source_line": 1980,
+      "end_line": 1986,
+      "rust_name": "query!",
+      "v_symbol": "query_sql_breakpoints_for_file",
+      "sql": "SELECT breakpoint_location\nFROM breakpoints\nWHERE  workspace_id= ?1 AND path = ?2",
+      "sha256": "9fdf915ff207b2cf4c8ed45728f9b5090692ea6f228f9cfd64459745cc8c0ea5",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.breakpoints_for_file",
+        "query_sql_breakpoints_for_file"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v",
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "query_macro",
+      "source_line": 1988,
+      "end_line": 1993,
+      "rust_name": "query!",
+      "v_symbol": "query_sql_clear_breakpoints",
+      "sql": "DELETE FROM breakpoints\nWHERE file_path = ?2",
+      "sha256": "bf75256cbf523ae2feae766bde779272f3a27c164016a9bcfada6e94338bfc2f",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.clear_breakpoints",
+        "query_sql_clear_breakpoints"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v",
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 1996,
+      "end_line": 2001,
+      "v_symbol": "sql_1996",
+      "sql": "SELECT\n    id, kind, host, port, user, distro, container_id, name, use_podman, remote_env\nFROM\n    remote_connections",
+      "sha256": "76958d8f66fd216ffe1e088928ec68ad353ecf51e409ef077bee62bff92e83ac",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_1996"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 2029,
+      "end_line": 2033,
+      "v_symbol": "sql_2029",
+      "sql": "SELECT kind, host, port, user, distro, container_id, name, use_podman, remote_env\nFROM remote_connections\nWHERE id = ?",
+      "sha256": "66153c40b44ce35a9ecd814f21ca45429a7c9aa7a2184c4626a38057f3496da8",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_2029"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "query_macro",
+      "source_line": 2086,
+      "end_line": 2091,
+      "rust_name": "query!",
+      "v_symbol": "query_sql_delete_workspace_by_id",
+      "sql": "DELETE FROM workspaces\nWHERE workspace_id IS ?",
+      "sha256": "feec1d882a6863df348749ed594658b092558f199eff673e312d3135466d2c77",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.delete_workspace_by_id",
+        "query_sql_delete_workspace_by_id"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v",
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "source_line": 2341,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.get_center_pane_group"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 2361,
+      "end_line": 2389,
+      "v_symbol": "sql_2361",
+      "sql": "SELECT group_id, axis, pane_id, active, pinned_count, flexes\n    FROM (SELECT\n            group_id,\n            axis,\n            NULL as pane_id,\n            NULL as active,\n            NULL as pinned_count,\n            position,\n            parent_group_id,\n            workspace_id,\n            flexes\n          FROM pane_groups\n        UNION\n          SELECT\n            NULL,\n            NULL,\n            center_panes.pane_id,\n            panes.active as active,\n            pinned_count,\n            position,\n            parent_group_id,\n            panes.workspace_id as workspace_id,\n            NULL\n          FROM center_panes\n          JOIN panes ON center_panes.pane_id = panes.pane_id)\n    WHERE parent_group_id IS ? AND workspace_id = ?\n    ORDER BY position",
+      "sha256": "f54fafb1f01809c92adf9d6096b82cebab2393d36f02730f54935b6853a850a4",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_2361"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "source_line": 2392,
+      "rust_name": "maybe!",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.get_pane_group"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 2410,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.get_pane_group"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v"
+      ]
+    },
+    {
+      "source_line": 2429,
+      "rust_name": "log::debug!",
+      "status": "translated",
+      "v_symbols": [
+        "save_pane_group"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "source_line": 2441,
+      "rust_name": "serde_json::json!",
+      "status": "translated",
+      "v_symbols": [
+        "save_pane_group"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 2443,
+      "end_line": 2453,
+      "v_symbol": "sql_2443",
+      "sql": "INSERT INTO pane_groups(\n    workspace_id,\n    parent_group_id,\n    position,\n    axis,\n    flexes\n)\nVALUES (?, ?, ?, ?, ?)\nRETURNING group_id",
+      "sha256": "2e6cb45d3faa27f31151d64941e3d93c324a5892c4c6ce4e2e4f4493e2eb6565",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_2443"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 2481,
+      "end_line": 2485,
+      "v_symbol": "sql_2481",
+      "sql": "INSERT INTO panes(workspace_id, active, pinned_count)\nVALUES (?, ?, ?)\nRETURNING pane_id",
+      "sha256": "34eb4e2f23a51e224f0d84f1435516276ef499fd43088333a75c28e03ac81a01",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_2481"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 2489,
+      "end_line": 2492,
+      "v_symbol": "sql_2489",
+      "sql": "INSERT INTO center_panes(pane_id, parent_group_id, position)\nVALUES (?, ?, ?)",
+      "sha256": "cbcb037b60cab459a17fa00b7d0a665258b9e441a3d6b444d3b5e49814a62724",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_2489"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 2500,
+      "end_line": 2504,
+      "v_symbol": "sql_2500",
+      "sql": "SELECT kind, item_id, active, preview FROM items\nWHERE pane_id = ?\n    ORDER BY position",
+      "sha256": "42b3ac922f696644aa19a2b336dd70a4ac98cdbdd141b56809cac9a16b69b1b1",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_2500"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 2513,
+      "end_line": 2515,
+      "v_symbol": "sql_2513",
+      "sql": "INSERT INTO items(workspace_id, pane_id, position, kind, item_id, active, preview) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      "sha256": "6078c7a09f964979d05cc41d0154bcb59ef9427a5b707d0f87f0e73d02dd48c6",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_2513"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "query_macro",
+      "source_line": 2523,
+      "end_line": 2529,
+      "rust_name": "query!",
+      "v_symbol": "query_sql_update_timestamp",
+      "sql": "UPDATE workspaces\nSET timestamp = CURRENT_TIMESTAMP\nWHERE workspace_id = ?",
+      "sha256": "4c38a5c65473a9c38cbcfee168e25153c1f97657bc5ba7f0a9ddf300ab2c8c0c",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.update_timestamp",
+        "query_sql_update_timestamp"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v",
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "kind": "query_macro",
+      "source_line": 2540,
+      "end_line": 2552,
+      "rust_name": "query!",
+      "v_symbol": "query_sql_set_window_open_status",
+      "sql": "UPDATE workspaces\nSET window_state = ?2,\n    window_x = ?3,\n    window_y = ?4,\n    window_width = ?5,\n    window_height = ?6,\n    display = ?7,\n    native_window_state = ?8\nWHERE workspace_id = ?1",
+      "sha256": "e05b70015ffdc7d55beadd5781f30e0181dd6977e5a4f54854466fabc265a7be",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.set_window_open_status",
+        "query_sql_set_window_open_status"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v",
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "kind": "query_macro",
+      "source_line": 2554,
+      "end_line": 2560,
+      "rust_name": "query!",
+      "v_symbol": "query_sql_native_window_state",
+      "sql": "SELECT display, native_window_state\nFROM workspaces\nWHERE workspace_id = ?",
+      "sha256": "c8e508a7bde90ae0f1c193c489c65a5b681f6d754cb9a013db09ec4dbc9a73c1",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.native_window_state",
+        "query_sql_native_window_state"
+      ],
+      "v_files": [
+        "workspacepersistence/read.v",
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "query_macro",
+      "source_line": 2562,
+      "end_line": 2568,
+      "rust_name": "query!",
+      "v_symbol": "query_sql_set_centered_layout",
+      "sql": "UPDATE workspaces\nSET centered_layout = ?2\nWHERE workspace_id = ?1",
+      "sha256": "827eef7f935b31b9c85576d91f9017dd3101bb0da34878428e298887ed957e2b",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.set_centered_layout",
+        "query_sql_set_centered_layout"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v",
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "kind": "query_macro",
+      "source_line": 2570,
+      "end_line": 2576,
+      "rust_name": "query!",
+      "v_symbol": "query_sql_set_session_binding",
+      "sql": "UPDATE workspaces\nSET session_id = ?2, window_id = ?3\nWHERE workspace_id = ?1",
+      "sha256": "33d11979665fb69c885d615cdb3db438970d7ef8ad5befd9101be1d4eeb8ac55",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.set_session_binding",
+        "query_sql_set_session_binding"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v",
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 2584,
+      "end_line": 2589,
+      "v_symbol": "sql_2584",
+      "sql": "SELECT\n    name, path, worktree_root_path, relative_worktree_path, language_name, raw_json\nFROM toolchains\nWHERE workspace_id = ?",
+      "sha256": "6dddb028b4254b879a57e818731127b036abc952cbec72da5afbb59c0d993635",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_2584"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "source_line": 2623,
+      "rust_name": "log::debug!",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.set_toolchain",
+        "write_toolchain"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 2629,
+      "end_line": 2636,
+      "v_symbol": "sql_2629",
+      "sql": "INSERT INTO toolchains(workspace_id, worktree_root_path, relative_worktree_path, language_name, name, path, raw_json) VALUES (?, ?, ?, ?, ?,  ?, ?)\nON CONFLICT DO\nUPDATE SET\n    name = ?5,\n    path = ?6,\n    raw_json = ?7",
+      "sha256": "62529593b4097dff0c0783b13fdc6133e5a3884c3fd0e6bf48c23c1633b9a529",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_2629"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "source_line": 2693,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.save_trusted_worktrees",
+        "TrustSaveTask.advance"
+      ],
+      "v_files": [
+        "workspacepersistence/trust.v"
+      ]
+    },
+    {
+      "kind": "query_macro",
+      "source_line": 2735,
+      "end_line": 2740,
+      "rust_name": "query!",
+      "v_symbol": "query_sql_trusted_worktrees",
+      "sql": "SELECT absolute_path, connection_kind, host, user, port\nFROM trusted_worktrees",
+      "sha256": "b0d15fea355dff8f4ec902015c7d9c78f6216b1b631ce6ec657e394237eae5e2",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.trusted_worktrees",
+        "query_sql_trusted_worktrees"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v",
+        "workspacepersistence/trust.v"
+      ]
+    },
+    {
+      "kind": "query_macro",
+      "source_line": 2742,
+      "end_line": 2746,
+      "rust_name": "query!",
+      "v_symbol": "query_sql_clear_trusted_worktrees",
+      "sql": "DELETE FROM trusted_worktrees",
+      "sha256": "1db51232789d2b30cfbca53b0bf6022732965ab4e3956b12b59f666fc65403a5",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.clear_trusted_worktrees",
+        "query_sql_clear_trusted_worktrees"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v",
+        "workspacepersistence/trust.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 2776,
+      "end_line": 2779,
+      "v_symbol": "sql_2776",
+      "sql": "INSERT INTO restricted_worktrees(absolute_path, connection_kind, host, user, port)\nVALUES (?, ?, ?, ?, ?)",
+      "sha256": "85acf63c6eb3da87d1596da5096bdb2334f66aac8a82194a497e774129370e25",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_2776"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "kind": "query_macro",
+      "source_line": 2791,
+      "end_line": 2795,
+      "rust_name": "query!",
+      "v_symbol": "query_sql_clear_restricted_worktrees",
+      "sql": "DELETE FROM restricted_worktrees",
+      "sha256": "e49ab14168b94dcace0632491b8c91ddff9b1d5ff064a4d0de2f4c77ff300d7c",
+      "status": "translated",
+      "v_symbols": [
+        "WorkspaceDb.clear_restricted_worktrees",
+        "query_sql_clear_restricted_worktrees"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v",
+        "workspacepersistence/trust.v"
+      ]
+    },
+    {
+      "kind": "sql_macro",
+      "source_line": 2881,
+      "end_line": 2885,
+      "v_symbol": "sql_2881",
+      "sql": "SELECT absolute_path\nFROM restricted_worktrees\nWHERE absolute_path = ? AND connection_kind IS ? AND host IS ? AND user IS ? AND port IS ?",
+      "sha256": "6632e57417daf645f925439e6be5496d430af670c4946d0fb4abdecc9fa6a1e1",
+      "rust_name": "sql!",
+      "status": "translated",
+      "v_symbols": [
+        "sql_2881"
+      ],
+      "v_files": [
+        "workspacepersistence/sql.v"
+      ]
+    },
+    {
+      "source_line": 3014,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "delete_unloaded_items",
+        "DeleteItemsTask.advance",
+        "DeleteItemsTask.cancel",
+        "sql_path"
+      ],
+      "v_files": [
+        "workspacepersistence/write.v"
+      ]
+    }
+  ],
+  "excluded_test_support_branches": [
+    {
+      "start_line": 1801,
+      "end_line": 1806
+    },
+    {
+      "start_line": 2835,
+      "end_line": 2838
+    },
+    {
+      "start_line": 2851,
+      "end_line": 2855
+    }
+  ],
+  "ownership_adaptations": {
+    "connection": "Connection and KeyValueStore own explicit NativeLease tokens; every queued write clones an owning connection/store lease.",
+    "queued_write_closures": "WriteJob owns all captures. WorkspaceDb.run_next_write executes the original V body on the native DB executor; dropping a TaskHandle does not cancel an already queued write.",
+    "filesystem_awaits": "HistoryTask and IdentityTask retain owned source values across each metadata await and across the parallel discovery join. FsContext requests hold real filesystem leases until replies are consumed.",
+    "weak_references": "This source contains no WeakEntity or Weak captures. No numeric identity is treated as a native owner.",
+    "Arc_Cow": "Immutable path/string/toolchain/pane snapshots are IClone-owned values. Cow borrowed breakpoint-state binding stays borrowed for its synchronous call; decoded state becomes an owned value.",
+    "external_data": "SQLite rows, metadata, repository identity paths and KVP values require actual native adapter results; absent adapters fail explicitly."
+  }
+}

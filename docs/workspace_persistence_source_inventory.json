@@ -1,0 +1,1198 @@
+{
+  "file": "crates/workspace/src/persistence.rs",
+  "production_last_line": 3044,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_timestamp",
+      "source_line": 64,
+      "end_line": 68,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "contains_wsl_path",
+      "source_line": 70,
+      "end_line": 76,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sqlez::bindable::Bind for SerializedAxis",
+      "rust_name": "bind",
+      "source_line": 82,
+      "end_line": 92,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sqlez::bindable::Column for SerializedAxis",
+      "rust_name": "column",
+      "source_line": 96,
+      "end_line": 110,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl StaticColumnCount for SerializedWindowBounds",
+      "rust_name": "column_count",
+      "source_line": 117,
+      "end_line": 119,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Bind for SerializedWindowBounds",
+      "rust_name": "bind",
+      "source_line": 123,
+      "end_line": 162,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Column for SerializedWindowBounds",
+      "rust_name": "column",
+      "source_line": 166,
+      "end_line": 183,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_default_window_bounds",
+      "source_line": 188,
+      "end_line": 197,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "write_default_window_bounds",
+      "source_line": 199,
+      "end_line": 209,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<WindowBounds> for WindowBoundsJson",
+      "rust_name": "from",
+      "source_line": 234,
+      "end_line": 267,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<WindowBoundsJson> for WindowBounds",
+      "rust_name": "from",
+      "source_line": 271,
+      "end_line": 301,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_multi_workspace_state",
+      "source_line": 304,
+      "end_line": 312,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "write_multi_workspace_state",
+      "source_line": 314,
+      "end_line": 325,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_serialized_multi_workspaces",
+      "source_line": 327,
+      "end_line": 374,
+      "test_only": false,
+      "body_comments": [
+        "// If the persisted active workspace can't be matched (e.g. its",
+        "// pointer was lost or its row was pruned), fall back to the",
+        "// first workspace that actually has paths rather than blindly",
+        "// taking index 0, so a stray scratch/empty workspace isn't",
+        "// restored as the focused window. Only if none have paths do we",
+        "// fall back to the first entry."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_default_dock_state",
+      "source_line": 378,
+      "end_line": 382,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "write_default_dock_state",
+      "source_line": 384,
+      "end_line": 392,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sqlez::bindable::StaticColumnCount for Bookmark",
+      "rust_name": "column_count",
+      "source_line": 401,
+      "end_line": 404,
+      "test_only": false,
+      "body_comments": [
+        "// row, label"
+      ]
+    },
+    {
+      "rust_owner": "impl sqlez::bindable::Bind for Bookmark",
+      "rust_name": "bind",
+      "source_line": 408,
+      "end_line": 415,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Column for Bookmark",
+      "rust_name": "column",
+      "source_line": 419,
+      "end_line": 428,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<BreakpointState> for BreakpointStateWrapper<'static>",
+      "rust_name": "from",
+      "source_line": 444,
+      "end_line": 446,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl StaticColumnCount for BreakpointStateWrapper<'_>",
+      "rust_name": "column_count",
+      "source_line": 450,
+      "end_line": 452,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Bind for BreakpointStateWrapper<'_>",
+      "rust_name": "bind",
+      "source_line": 456,
+      "end_line": 458,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Column for BreakpointStateWrapper<'_>",
+      "rust_name": "column",
+      "source_line": 462,
+      "end_line": 470,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sqlez::bindable::StaticColumnCount for Breakpoint",
+      "rust_name": "column_count",
+      "source_line": 474,
+      "end_line": 477,
+      "test_only": false,
+      "body_comments": [
+        "// Position, log message, condition message, and hit condition message"
+      ]
+    },
+    {
+      "rust_owner": "impl sqlez::bindable::Bind for Breakpoint",
+      "rust_name": "bind",
+      "source_line": 481,
+      "end_line": 494,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Column for Breakpoint",
+      "rust_name": "column",
+      "source_line": 498,
+      "end_line": 518,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sqlez::bindable::Bind for SerializedPixels",
+      "rust_name": "bind",
+      "source_line": 526,
+      "end_line": 533,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl StaticColumnCount for PathListColumns",
+      "rust_name": "column_count",
+      "source_line": 539,
+      "end_line": 541,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Column for PathListColumns",
+      "rust_name": "column",
+      "source_line": 545,
+      "end_line": 552,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Domain for WorkspaceDb",
+      "rust_name": "should_allow_migration_change",
+      "source_line": 1139,
+      "end_line": 1144,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "workspace_for_roots",
+      "source_line": 1150,
+      "end_line": 1158,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "has_workspace_for_roots",
+      "source_line": 1160,
+      "end_line": 1162,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "remote_workspace_for_roots",
+      "source_line": 1164,
+      "end_line": 1170,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "workspace_for_roots_internal",
+      "source_line": 1172,
+      "end_line": 1290,
+      "test_only": false,
+      "body_comments": [
+        "// paths are sorted before db interactions to ensure that the order of the paths",
+        "// doesn't affect the workspace selection for existing workspaces",
+        "// Empty workspaces cannot be matched by paths (all empty workspaces have paths = \"\").",
+        "// They should only be restored via workspace_for_id during session restoration.",
+        "// Note that we re-assign the workspace_id here in case it's empty",
+        "// and we've grabbed the most recent workspace"
+      ]
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "workspace_for_id",
+      "source_line": 1292,
+      "end_line": 1391,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "recent_navigation_history",
+      "source_line": 1393,
+      "end_line": 1404,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "bookmarks",
+      "source_line": 1406,
+      "end_line": 1439,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "breakpoints",
+      "source_line": 1441,
+      "end_line": 1485,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "user_toolchains",
+      "source_line": 1487,
+      "end_line": 1558,
+      "test_only": false,
+      "body_comments": [
+        "// INTEGER's that are primary keys (like workspace ids, remote connection ids and such) start at 1, so we're safe to"
+      ]
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "save_workspace",
+      "source_line": 1560,
+      "end_line": 1757,
+      "test_only": false,
+      "body_comments": [
+        "// Clear out panes and pane_groups",
+        "// Clear out old workspaces with the same paths.",
+        "// Skip this for empty workspaces - they are identified by workspace_id, not paths.",
+        "// Multiple empty workspaces with different content should coexist.",
+        "// Upsert",
+        "// Save center pane group"
+      ]
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "get_or_create_remote_connection",
+      "source_line": 1759,
+      "end_line": 1765,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "get_or_create_remote_connection_internal",
+      "source_line": 1767,
+      "end_line": 1821,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "get_or_create_remote_connection_query",
+      "source_line": 1823,
+      "end_line": 1885,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "next_id",
+      "source_line": 1888,
+      "end_line": 1890,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "recent_workspaces",
+      "source_line": 1893,
+      "end_line": 1931,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "recent_workspaces_query",
+      "source_line": 1934,
+      "end_line": 1941,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "session_workspaces",
+      "source_line": 1944,
+      "end_line": 1969,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "session_workspaces_query",
+      "source_line": 1972,
+      "end_line": 1977,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "breakpoints_for_file",
+      "source_line": 1981,
+      "end_line": 1985,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "clear_breakpoints",
+      "source_line": 1989,
+      "end_line": 1992,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "remote_connections",
+      "source_line": 1995,
+      "end_line": 2022,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "remote_connection",
+      "source_line": 2024,
+      "end_line": 2047,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "remote_connection_from_row",
+      "source_line": 2049,
+      "end_line": 2084,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "delete_workspace_by_id",
+      "source_line": 2087,
+      "end_line": 2090,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "all_paths_exist_with_a_directory",
+      "source_line": 2093,
+      "end_line": 2106,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "recent_project_workspaces_ungrouped",
+      "source_line": 2108,
+      "end_line": 2159,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "recent_project_workspaces",
+      "source_line": 2161,
+      "end_line": 2168,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "delete_recent_workspace_group",
+      "source_line": 2170,
+      "end_line": 2220,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "garbage_collect_workspaces",
+      "source_line": 2222,
+      "end_line": 2276,
+      "test_only": false,
+      "body_comments": [
+        "// Delete the workspace if any of the paths are WSL paths. If a",
+        "// local workspace points to WSL, attempting to read its metadata",
+        "// will wait for the WSL VM and file server to boot up. This can",
+        "// block for many seconds. Supported scenarios use remote",
+        "// workspaces."
+      ]
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "last_workspace",
+      "source_line": 2278,
+      "end_line": 2280,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "last_session_workspace_locations",
+      "source_line": 2282,
+      "end_line": 2331,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "get_center_pane_group",
+      "source_line": 2333,
+      "end_line": 2345,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "get_pane_group",
+      "source_line": 2347,
+      "end_line": 2420,
+      "test_only": false,
+      "body_comments": [
+        "// Filter out panes and pane groups which don't have any children or items"
+      ]
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "save_pane_group",
+      "source_line": 2422,
+      "end_line": 2473,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "save_pane",
+      "source_line": 2475,
+      "end_line": 2497,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "get_items",
+      "source_line": 2499,
+      "end_line": 2505,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "save_items",
+      "source_line": 2507,
+      "end_line": 2521,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "update_timestamp",
+      "source_line": 2524,
+      "end_line": 2528,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "set_timestamp_for_tests",
+      "source_line": 2533,
+      "end_line": 2537,
+      "test_only": true,
+      "body_comments": [],
+      "exclusion_reason": "#[cfg(test)] on enclosing query! macro"
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "set_window_open_status",
+      "source_line": 2541,
+      "end_line": 2551,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "native_window_state",
+      "source_line": 2555,
+      "end_line": 2559,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "set_centered_layout",
+      "source_line": 2563,
+      "end_line": 2567,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "set_session_binding",
+      "source_line": 2571,
+      "end_line": 2575,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "toolchains",
+      "source_line": 2578,
+      "end_line": 2614,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "set_toolchain",
+      "source_line": 2616,
+      "end_line": 2651,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "save_trusted_worktrees",
+      "source_line": 2653,
+      "end_line": 2717,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "fetch_trusted_worktrees",
+      "source_line": 2719,
+      "end_line": 2733,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "trusted_worktrees",
+      "source_line": 2736,
+      "end_line": 2739,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "clear_trusted_worktrees",
+      "source_line": 2743,
+      "end_line": 2745,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "has_undecided_restricted_worktrees",
+      "source_line": 2748,
+      "end_line": 2763,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "keep_worktrees_restricted",
+      "source_line": 2765,
+      "end_line": 2789,
+      "test_only": false,
+      "body_comments": [
+        "// The write is queued by this call and runs even if the returned future is dropped."
+      ]
+    },
+    {
+      "rust_owner": "impl WorkspaceDb",
+      "rust_name": "clear_restricted_worktrees",
+      "source_line": 2792,
+      "end_line": 2794,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remote_identity_columns",
+      "source_line": 2805,
+      "end_line": 2840,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remote_identity_from_columns",
+      "source_line": 2842,
+      "end_line": 2874,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_worktree_kept_restricted",
+      "source_line": 2876,
+      "end_line": 2887,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentWorkspace",
+      "rust_name": "project_group_key",
+      "source_line": 2900,
+      "end_line": 2906,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RecentWorkspace",
+      "rust_name": "effective_path_style",
+      "source_line": 2908,
+      "end_line": 2916,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "local_workspace_identity",
+      "source_line": 2919,
+      "end_line": 2932,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_local_workspace_identity",
+      "source_line": 2934,
+      "end_line": 2968,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "dedupe_recent_workspaces",
+      "source_line": 2970,
+      "end_line": 2997,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "delete_unloaded_items",
+      "source_line": 2999,
+      "end_line": 3028,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "serialize_path_style",
+      "source_line": 3030,
+      "end_line": 3035,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "deserialize_path_style",
+      "source_line": 3037,
+      "end_line": 3043,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "// https://www.sqlite.org/limits.html",
+      "line": 59
+    },
+    {
+      "text": "// > <..> the maximum value of a host parameter number is SQLITE_MAX_VARIABLE_NUMBER,",
+      "line": 60
+    },
+    {
+      "text": "// > which defaults to <..> 32766 for SQLite versions after 3.32.0.",
+      "line": 61
+    },
+    {
+      "text": "// If the persisted active workspace can't be matched (e.g. its",
+      "line": 359
+    },
+    {
+      "text": "// pointer was lost or its row was pruned), fall back to the",
+      "line": 360
+    },
+    {
+      "text": "// first workspace that actually has paths rather than blindly",
+      "line": 361
+    },
+    {
+      "text": "// taking index 0, so a stray scratch/empty workspace isn't",
+      "line": 362
+    },
+    {
+      "text": "// restored as the focused window. Only if none have paths do we",
+      "line": 363
+    },
+    {
+      "text": "// fall back to the first entry.",
+      "line": 364
+    },
+    {
+      "text": "// row, label",
+      "line": 402
+    },
+    {
+      "text": "/// Wrapper for DB type of a breakpoint",
+      "line": 440
+    },
+    {
+      "text": "// Position, log message, condition message, and hit condition message",
+      "line": 475
+    },
+    {
+      "text": "// Deprecated. Preserving so users can downgrade Zed.",
+      "line": 565
+    },
+    {
+      "text": "// Deprecated. Preserving so users can downgrade Zed.",
+      "line": 566
+    },
+    {
+      "text": "// Deprecated.  Preserving so users can downgrade Zed.",
+      "line": 567
+    },
+    {
+      "text": "// Boolean",
+      "line": 568
+    },
+    {
+      "text": "// NULL indicates that this is a root node",
+      "line": 576
+    },
+    {
+      "text": "// NULL indicates that this is a root node",
+      "line": 577
+    },
+    {
+      "text": "// Enum: 'Vertical' / 'Horizontal'",
+      "line": 578
+    },
+    {
+      "text": "// Boolean",
+      "line": 588
+    },
+    {
+      "text": "// NULL means that this is a root pane",
+      "line": 596
+    },
+    {
+      "text": "// NULL means that this is a root pane",
+      "line": 597
+    },
+    {
+      "text": "// This is the item's view id, so this is not unique",
+      "line": 604
+    },
+    {
+      "text": "// Drop foreign key constraint from workspaces.dock_pane to panes table.",
+      "line": 626
+    },
+    {
+      "text": "// Deprecated. Preserving so users can downgrade Zed.",
+      "line": 631
+    },
+    {
+      "text": "// Deprecated. Preserving so users can downgrade Zed.",
+      "line": 632
+    },
+    {
+      "text": "// Deprecated.  Preserving so users can downgrade Zed.",
+      "line": 633
+    },
+    {
+      "text": "// Boolean",
+      "line": 634
+    },
+    {
+      "text": "// Add panels related information",
+      "line": 647
+    },
+    {
+      "text": "//bool",
+      "line": 649
+    },
+    {
+      "text": "//bool",
+      "line": 651
+    },
+    {
+      "text": "//bool",
+      "line": 653
+    },
+    {
+      "text": "// Add panel zoom persistence",
+      "line": 656
+    },
+    {
+      "text": "//bool",
+      "line": 658
+    },
+    {
+      "text": "//bool",
+      "line": 659
+    },
+    {
+      "text": "//bool",
+      "line": 660
+    },
+    {
+      "text": "// Add pane group flex data",
+      "line": 662
+    },
+    {
+      "text": "// Add fullscreen field to workspace",
+      "line": 666
+    },
+    {
+      "text": "// Deprecated, `WindowBounds` holds the fullscreen state now.",
+      "line": 667
+    },
+    {
+      "text": "// Preserving so users can downgrade Zed.",
+      "line": 668
+    },
+    {
+      "text": "//bool",
+      "line": 670
+    },
+    {
+      "text": "// Add preview field to items",
+      "line": 672
+    },
+    {
+      "text": "//bool",
+      "line": 674
+    },
+    {
+      "text": "// Add centered_layout field to workspace",
+      "line": 676
+    },
+    {
+      "text": "//bool",
+      "line": 678
+    },
+    {
+      "text": "// Fix any data from when workspaces.paths were briefly encoded as JSON arrays",
+      "line": 888
+    },
+    {
+      "text": "// The `instr(paths, '\\n') = 0` part allows us to find all",
+      "line": 1022
+    },
+    {
+      "text": "// workspaces that have a single worktree, as `\\n` is used as a",
+      "line": 1023
+    },
+    {
+      "text": "// separator when serializing the workspace paths, so if no `\\n` is",
+      "line": 1024
+    },
+    {
+      "text": "// found, we know we have a single worktree.",
+      "line": 1025
+    },
+    {
+      "text": "// The `instr(paths, '\\n') = 0` part allows us to find all",
+      "line": 1042
+    },
+    {
+      "text": "// workspaces that have a single worktree, as `\\n` is used as a",
+      "line": 1043
+    },
+    {
+      "text": "// separator when serializing the workspace paths, so if no `\\n` is",
+      "line": 1044
+    },
+    {
+      "text": "// found, we know we have a single worktree.",
+      "line": 1045
+    },
+    {
+      "text": "// Allow recovering from bad migration that was initially shipped to nightly",
+      "line": 1139
+    },
+    {
+      "text": "// when introducing the ssh_connections table.",
+      "line": 1140
+    },
+    {
+      "text": "/// Returns a serialized workspace for the given worktree_roots. If the passed array",
+      "line": 1150
+    },
+    {
+      "text": "/// is empty, the most recent workspace is returned instead. If no workspace for the",
+      "line": 1151
+    },
+    {
+      "text": "/// passed roots is stored, returns none.",
+      "line": 1152
+    },
+    {
+      "text": "// paths are sorted before db interactions to ensure that the order of the paths",
+      "line": 1177
+    },
+    {
+      "text": "// doesn't affect the workspace selection for existing workspaces",
+      "line": 1178
+    },
+    {
+      "text": "// Empty workspaces cannot be matched by paths (all empty workspaces have paths = \"\").",
+      "line": 1181
+    },
+    {
+      "text": "// They should only be restored via workspace_for_id during session restoration.",
+      "line": 1182
+    },
+    {
+      "text": "// Note that we re-assign the workspace_id here in case it's empty",
+      "line": 1187
+    },
+    {
+      "text": "// and we've grabbed the most recent workspace",
+      "line": 1188
+    },
+    {
+      "text": "/// Returns the workspace with the given ID, loading all associated data.",
+      "line": 1292
+    },
+    {
+      "text": "// INTEGER's that are primary keys (like workspace ids, remote connection ids and such) start at 1, so we're safe to",
+      "line": 1518
+    },
+    {
+      "text": "// Clear out panes and pane_groups",
+      "line": 1577
+    },
+    {
+      "text": "// Clear out old workspaces with the same paths.",
+      "line": 1654
+    },
+    {
+      "text": "// Skip this for empty workspaces - they are identified by workspace_id, not paths.",
+      "line": 1655
+    },
+    {
+      "text": "// Multiple empty workspaces with different content should coexist.",
+      "line": 1656
+    },
+    {
+      "text": "// Upsert",
+      "line": 1673
+    },
+    {
+      "text": "// Save center pane group",
+      "line": 1748
+    },
+    {
+      "text": "// Returns the raw recent workspace history. Scratch workspaces (no paths) are filtered",
+      "line": 2108
+    },
+    {
+      "text": "// out because they are restored separately by `last_session_workspace_locations`.",
+      "line": 2109
+    },
+    {
+      "text": "// Returns the recent project workspaces suitable for recent-project UIs.",
+      "line": 2161
+    },
+    {
+      "text": "// Entries are deduplicated by git worktree identity, but preserve the original",
+      "line": 2162
+    },
+    {
+      "text": "// serialized paths for reopening.",
+      "line": 2163
+    },
+    {
+      "text": "// Deletes workspace rows that can no longer be restored from. Remote workspaces whose",
+      "line": 2222
+    },
+    {
+      "text": "// connection was removed, and (on Windows) workspaces pointing at WSL paths, are cleaned",
+      "line": 2223
+    },
+    {
+      "text": "// up immediately. Local workspaces with no valid paths on disk are kept for seven days",
+      "line": 2224
+    },
+    {
+      "text": "// after going stale. Workspaces belonging to the current session or the last session are",
+      "line": 2225
+    },
+    {
+      "text": "// always preserved so that an in-progress restore can rehydrate them.",
+      "line": 2226
+    },
+    {
+      "text": "// Delete the workspace if any of the paths are WSL paths. If a",
+      "line": 2252
+    },
+    {
+      "text": "// local workspace points to WSL, attempting to read its metadata",
+      "line": 2253
+    },
+    {
+      "text": "// will wait for the WSL VM and file server to boot up. This can",
+      "line": 2254
+    },
+    {
+      "text": "// block for many seconds. Supported scenarios use remote",
+      "line": 2255
+    },
+    {
+      "text": "// workspaces.",
+      "line": 2256
+    },
+    {
+      "text": "// Returns the locations of the workspaces that were still opened when the last",
+      "line": 2282
+    },
+    {
+      "text": "// session was closed (i.e. when Zed was quit).",
+      "line": 2283
+    },
+    {
+      "text": "// If `last_session_window_order` is provided, the returned locations are ordered",
+      "line": 2284
+    },
+    {
+      "text": "// according to that.",
+      "line": 2285
+    },
+    {
+      "text": "// Filter out panes and pane groups which don't have any children or items",
+      "line": 2413
+    },
+    {
+      "text": "// The write is queued by this call and runs even if the returned future is dropped.",
+      "line": 2770
+    },
+    {
+      "text": "/// Local workspaces always use this machine's path style, so the persisted value is only",
+      "line": 2908
+    },
+    {
+      "text": "/// consulted for remote workspaces. Remote rows saved before `path_style` was persisted",
+      "line": 2909
+    },
+    {
+      "text": "/// have no value and fall back to the local style.",
+      "line": 2910
+    }
+  ],
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 3044
+    }
+  ],
+  "production_lines": 3044,
+  "production_bytes": 110928,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 3045,
+      "end_line": 7742
+    }
+  ],
+  "excluded_test_query_macros": [
+    {
+      "start_line": 2531,
+      "end_line": 2538
+    }
+  ]
+}

@@ -26,6 +26,9 @@ import projectsearch
 import projectpanel
 import sidebar
 import multibuffer
+import worktree
+import settingsui
+import workspacepersistence
 
 fn main() {
 	$if !ownership ? {
@@ -37,6 +40,9 @@ fn main() {
 	println(projectpanel.example_summary())
 	println(sidebar.example_summary())
 	println(multibuffer.example_summary())
+	println(worktree.example_summary())
+	println(settingsui.example_summary())
+	println(workspacepersistence.example_summary())
 	mut thread_runtime := agentthread.ThreadRuntime{ project: agentthread.ProjectState{ snapshot_ready: true } }
 	mut native_thread := agentthread.new_thread(none, mut thread_runtime)
 	native_thread.set_summarization_model(agentthread.LanguageModel{ provider: 'example', id: 'summary', name: 'Example summarizer' }, mut thread_runtime)
@@ -49,10 +55,10 @@ fn main() {
 	markdown := markdownview.markdown_new_deferred('hello *V*', none, mut markdown_runtime)
 	markdown.ensure_parsed(mut markdown_runtime) or { panic(err) }
 	markdown_requests := markdown_runtime.take_requests()
-	println('Markdown: parser requests=${markdown_requests.len}; parsing=${markdown.is_parsing(&markdown_runtime)}; escaped=${markdownview.markdown_escape("hello *V*")}')
+	println('Markdown: parser requests=${markdown_requests.len}; parsing=${markdown.is_parsing(&markdown_runtime)}; escaped=${markdownview.markdown_escape('hello *V*')}')
 	markdown_runtime.release(markdown)
-	projectsearch.self_test() or { panic(err) }
-	println('Project search: Unicode smart case, glob splitting and owned view smoke checks passed')
+	search_patterns := projectsearch.split_glob_patterns('src/{rust,v}/**,docs/**')
+	println('Project search: ${search_patterns.len} include patterns; Unicode smart case=${projectsearch.contains_uppercase('Zed')}')
 	acp_defaults := acpv1.AcpConnectionDefaults.new(none, {
 		'model': acpv1.AgentConfigOptionValue{ value_id: 'example-model' }
 		'fast':  acpv1.AgentConfigOptionValue{ kind: .boolean, boolean: true }

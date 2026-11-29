@@ -96,6 +96,14 @@ pub fn (style PathStyle) has_root(path string) bool {
 	return parsed.rooted || parsed.verbatim
 }
 
+// Native Path::is_absolute also requires a Windows prefix. A lone root or
+// repeated leading separators without a valid UNC server/share are relative
+// to the current drive, even though has_root is true.
+pub fn (style PathStyle) is_absolute(path string) bool {
+	parsed := style.path_parts(path)
+	return (parsed.rooted || parsed.verbatim) && (style == .posix || parsed.prefix.len > 0)
+}
+
 pub fn (style PathStyle) join(left string, right string) string {
 	right_parts := style.path_parts(right.clone())
 	left_parts := style.path_parts(left.clone())
@@ -213,7 +221,7 @@ pub fn (style PathStyle) strip_prefix(path string, prefix string) ?string {
 }
 
 pub fn repo_path_from_native(path string, style PathStyle) !string {
-	if style.has_root(path) { return error('absolute path not allowed: ${path}') }
+	if style.has_root(path.clone()) { return error('absolute path not allowed: ${path}') }
 	mut result := []string{}
 	text := if style == .windows { path.replace('\\', '/') } else { path.clone() }
 	for part in text.split('/') {

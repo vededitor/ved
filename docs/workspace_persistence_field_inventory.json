@@ -1,0 +1,114 @@
+{
+  "source": "crates/workspace/src/persistence.rs",
+  "models": [
+    {
+      "rust": "SerializedAxis(gpui::Axis)",
+      "v": "SerializedAxis.value / Axis",
+      "columns": 1
+    },
+    {
+      "rust": "SerializedWindowBounds(WindowBounds)",
+      "v": "SerializedWindowBounds.value / WindowBounds.state,bounds",
+      "columns": 5
+    },
+    {
+      "rust": "WindowBoundsJson::{Windowed,Maximized,Fullscreen}",
+      "v": "WindowBoundsJson.state,x,y,width,height",
+      "codec": "Externally tagged enum, signed rounded i32 coordinates"
+    },
+    {
+      "rust": "Bookmark",
+      "v": "Bookmark",
+      "fields": [
+        "row",
+        "label"
+      ],
+      "columns": 2
+    },
+    {
+      "rust": "Breakpoint",
+      "v": "Breakpoint",
+      "fields": [
+        "position",
+        "message",
+        "condition",
+        "hit_condition",
+        "state"
+      ],
+      "columns": 5
+    },
+    {
+      "rust": "BreakpointStateWrapper(Cow<BreakpointState>)",
+      "v": "BreakpointStateWrapper.value",
+      "codec": "Borrowed scalar bind / owned decoded state",
+      "columns": 1
+    },
+    {
+      "rust": "SerializedPixels(gpui::Pixels)",
+      "v": "SerializedPixels.value",
+      "codec": "Saturating f32-to-u32 then i32 cast",
+      "columns": 1
+    },
+    {
+      "rust": "PathListColumns(SerializedPathList)",
+      "v": "PathListColumns.value",
+      "columns": 2
+    },
+    {
+      "rust": "WorkspaceDb(ThreadSafeConnection)",
+      "v": "WorkspaceDb.connection / writes / write_results",
+      "ownership": "Real NativeConnection and NativeLease; owned queued closures"
+    },
+    {
+      "rust": "RemoteIdentityColumns tuple",
+      "v": "RemoteIdentityColumns",
+      "fields": [
+        "kind",
+        "host",
+        "user",
+        "port"
+      ],
+      "columns": 4
+    },
+    {
+      "rust": "RecentWorkspace",
+      "v": "RecentWorkspace",
+      "fields": [
+        "workspace_id",
+        "location",
+        "paths",
+        "identity_paths",
+        "path_style",
+        "timestamp"
+      ],
+      "timestamp": "UtcTimestamp.seconds,nanoseconds"
+    }
+  ],
+  "reused_workspace_dtos": [
+    "WorkspaceId",
+    "SerializedItem",
+    "Bounds"
+  ],
+  "source_imported_models_retained_locally": [
+    "SerializedWorkspace",
+    "SerializedWorkspaceLocation",
+    "SerializedPaneGroup",
+    "SerializedPane",
+    "DockStructure",
+    "DockData",
+    "SessionWorkspace",
+    "MultiWorkspaceState",
+    "SerializedMultiWorkspace",
+    "SerializedProjectGroup",
+    "RemoteConnectionOptions",
+    "RemoteConnectionIdentity",
+    "Toolchain",
+    "ToolchainScope"
+  ],
+  "source_constants": {
+    "MAX_QUERY_PLACEHOLDERS": "max_query_placeholders = 32000",
+    "DEFAULT_WINDOW_BOUNDS_KEY": "default_window_bounds_key = 'default_window_bounds'",
+    "DEFAULT_DOCK_STATE_KEY": "default_dock_state_key = 'default_dock_state'",
+    "WorkspaceDb::NAME": "workspace_database_name() = 'WorkspaceDb'"
+  }
+}

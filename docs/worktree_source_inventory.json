@@ -1,0 +1,4660 @@
+{
+  "file": "crates/worktree/src/worktree.rs",
+  "production_last_line": 8482,
+  "functions": [
+    {
+      "rust_owner": "impl fmt::Debug for LoadedBinaryFile",
+      "rust_name": "fmt",
+      "source_line": 133,
+      "end_line": 138,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkDirectory",
+      "rust_name": "path_key",
+      "source_line": 229,
+      "end_line": 234,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WorkDirectory",
+      "rust_name": "directory_contains",
+      "source_line": 242,
+      "end_line": 247,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Default for WorkDirectory",
+      "rust_name": "default",
+      "source_line": 251,
+      "end_line": 255,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemovedEntries",
+      "rust_name": "is_empty",
+      "source_line": 314,
+      "end_line": 316,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemovedEntries",
+      "rust_name": "insert",
+      "source_line": 318,
+      "end_line": 320,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemovedEntries",
+      "rust_name": "take_by_path",
+      "source_line": 322,
+      "end_line": 326,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemovedEntries",
+      "rust_name": "take_by_inode",
+      "source_line": 328,
+      "end_line": 332,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemovedEntries",
+      "rust_name": "rotate",
+      "source_line": 334,
+      "end_line": 340,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemovedEntriesGeneration",
+      "rust_name": "is_empty",
+      "source_line": 344,
+      "end_line": 346,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemovedEntriesGeneration",
+      "rust_name": "insert",
+      "source_line": 348,
+      "end_line": 360,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemovedEntriesGeneration",
+      "rust_name": "take_by_path",
+      "source_line": 362,
+      "end_line": 373,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemovedEntriesGeneration",
+      "rust_name": "take_by_inode",
+      "source_line": 375,
+      "end_line": 383,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::Item for LocalRepositoryEntry",
+      "rust_name": "summary",
+      "source_line": 423,
+      "end_line": 428,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeyedItem for LocalRepositoryEntry",
+      "rust_name": "key",
+      "source_line": 434,
+      "end_line": 436,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Deref for LocalRepositoryEntry",
+      "rust_name": "deref",
+      "source_line": 442,
+      "end_line": 444,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Deref for LocalSnapshot",
+      "rust_name": "deref",
+      "source_line": 450,
+      "end_line": 452,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DerefMut for LocalSnapshot",
+      "rust_name": "deref_mut",
+      "source_line": 456,
+      "end_line": 458,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "local",
+      "source_line": 496,
+      "end_line": 626,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "remote",
+      "source_line": 628,
+      "end_line": 790,
+      "test_only": false,
+      "body_comments": [
+        "// Apply updates to a separate snapshot in a background task, then",
+        "// send them to a foreground task which updates the model.",
+        "// On the foreground task, update to the latest snapshot and notify",
+        "// any update observer of all updates that led to that snapshot.",
+        "// The watch channel delivers an initial signal before",
+        "// any real updates arrive. Skip these spurious wakeups.",
+        "// Replace the snapshot, keeping the previous one around so we can",
+        "// resolve the paths of removed entries (the new snapshot no longer",
+        "// contains them, and the wire format only carries their ids).",
+        "// Remote updates don't distinguish creation from",
+        "// modification, so report `AddedOrUpdated`."
+      ]
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "as_local",
+      "source_line": 792,
+      "end_line": 798,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "as_remote",
+      "source_line": 800,
+      "end_line": 806,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "as_local_mut",
+      "source_line": 808,
+      "end_line": 814,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "as_remote_mut",
+      "source_line": 816,
+      "end_line": 822,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "is_local",
+      "source_line": 824,
+      "end_line": 826,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "is_remote",
+      "source_line": 828,
+      "end_line": 830,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "settings_location",
+      "source_line": 832,
+      "end_line": 837,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "snapshot",
+      "source_line": 839,
+      "end_line": 844,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "scan_id",
+      "source_line": 846,
+      "end_line": 851,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "metadata_proto",
+      "source_line": 853,
+      "end_line": 864,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "completed_scan_id",
+      "source_line": 866,
+      "end_line": 871,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "is_visible",
+      "source_line": 873,
+      "end_line": 878,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "replica_id",
+      "source_line": 880,
+      "end_line": 885,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "abs_path",
+      "source_line": 887,
+      "end_line": 892,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "root_file",
+      "source_line": 894,
+      "end_line": 897,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "observe_updates",
+      "source_line": 899,
+      "end_line": 908,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "stop_observing_updates",
+      "source_line": 910,
+      "end_line": 919,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "wait_for_snapshot",
+      "source_line": 921,
+      "end_line": 929,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "has_update_observer",
+      "source_line": 932,
+      "end_line": 937,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "load_file",
+      "source_line": 939,
+      "end_line": 946,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "load_binary_file",
+      "source_line": 948,
+      "end_line": 959,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "write_file",
+      "source_line": 961,
+      "end_line": 978,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "create_entry",
+      "source_line": 980,
+      "end_line": 1021,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "trash_entry",
+      "source_line": 1023,
+      "end_line": 1046,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "delete_entry",
+      "source_line": 1048,
+      "end_line": 1073,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "restore_entry",
+      "source_line": 1075,
+      "end_line": 1084,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "get_children_ids_recursive",
+      "source_line": 1086,
+      "end_line": 1092,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "copy_external_entries",
+      "source_line": 1094,
+      "end_line": 1105,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "expand_entry",
+      "source_line": 1107,
+      "end_line": 1131,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "expand_all_for_entry",
+      "source_line": 1133,
+      "end_line": 1157,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "handle_create_entry",
+      "source_line": 1159,
+      "end_line": 1186,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "handle_trash_entry",
+      "source_line": 1188,
+      "end_line": 1207,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "handle_delete_entry",
+      "source_line": 1209,
+      "end_line": 1237,
+      "test_only": false,
+      "body_comments": [
+        "// While the `use_trash` field is deprecated but not removed, we",
+        "// still need to support either trashing or deleting the file.",
+        "// Otherwise, if an older client sends the `DeleteProjectEntry {",
+        "// use_trash: true }` rather than the newer `TrashProjectEntry`, and",
+        "// the flag was ignored, we'd permanently delete a file that was",
+        "// actually meant to be trashed."
+      ]
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "handle_restore_entry",
+      "source_line": 1239,
+      "end_line": 1257,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "handle_expand_entry",
+      "source_line": 1259,
+      "end_line": 1273,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "handle_expand_all_for_entry",
+      "source_line": 1275,
+      "end_line": 1289,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "is_single_file",
+      "source_line": 1291,
+      "end_line": 1293,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Worktree",
+      "rust_name": "full_path",
+      "source_line": 1295,
+      "end_line": 1324,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "fs",
+      "source_line": 1328,
+      "end_line": 1330,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "is_path_private",
+      "source_line": 1332,
+      "end_line": 1334,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "fs_is_case_sensitive",
+      "source_line": 1336,
+      "end_line": 1338,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "restart_background_scanners",
+      "source_line": 1340,
+      "end_line": 1361,
+      "test_only": false,
+      "body_comments": [
+        "// Cleans up old always included entries to ensure they get updated properly. Otherwise,",
+        "// nested always included entries may not get updated and will result in out-of-date info."
+      ]
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "start_background_scanner",
+      "source_line": 1363,
+      "end_line": 1459,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "set_snapshot",
+      "source_line": 1461,
+      "end_line": 1530,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "changed_repos",
+      "source_line": 1532,
+      "end_line": 1640,
+      "test_only": false,
+      "body_comments": [
+        "// A change to a repository's git state is signaled by bumping",
+        "// `git_dir_scan_id`, and the diff below detects it via `!=`. If the",
+        "// value ever regresses (e.g. a rescan re-inserting the repository",
+        "// with a fresh scan id of 0), a bump from the same cycle is wiped",
+        "// out and the corresponding git update is silently lost."
+      ]
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "clone",
+      "source_line": 1635,
+      "end_line": 1637,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "scan_complete",
+      "source_line": 1642,
+      "end_line": 1654,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "wait_for_snapshot",
+      "source_line": 1656,
+      "end_line": 1676,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "snapshot",
+      "source_line": 1678,
+      "end_line": 1680,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "settings",
+      "source_line": 1682,
+      "end_line": 1684,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "load_binary_file",
+      "source_line": 1686,
+      "end_line": 1730,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "load_file",
+      "source_line": 1733,
+      "end_line": 1795,
+      "test_only": false,
+      "body_comments": [
+        "// WARN: Temporary workaround for #27283.",
+        "//       We are not efficient with our memory usage per file, and use in excess of 64GB for a 10GB file",
+        "//       Therefore, as a temporary workaround to prevent system freezes, we just bail before opening a file",
+        "//       if it is too large",
+        "//       5GB seems to be more reasonable, peaking at ~16GB, while 6GB jumps up to >24GB which seems like a",
+        "//       reasonable limit",
+        "// 6GB"
+      ]
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "lowest_ancestor",
+      "source_line": 1797,
+      "end_line": 1808,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "create_entry",
+      "source_line": 1810,
+      "end_line": 1869,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "write_file",
+      "source_line": 1871,
+      "end_line": 1946,
+      "test_only": false,
+      "body_comments": [
+        "// For UTF-8, use the optimized `fs.save` which writes Rope chunks directly to disk",
+        "// without allocating a contiguous string.",
+        "// For legacy encodings (e.g. Shift-JIS), we fall back to converting the entire Rope",
+        "// to a String/Bytes in memory before writing.",
+        "//",
+        "// Note: This is inefficient for very large files compared to the streaming approach above,",
+        "// but supporting streaming writes for arbitrary encodings would require a significant",
+        "// refactor of the `fs` crate to expose a Writer interface."
+      ]
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "trash_entry",
+      "source_line": 1948,
+      "end_line": 1976,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "delete_entry",
+      "source_line": 1978,
+      "end_line": 2006,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "restore_entry",
+      "source_line": 2008,
+      "end_line": 2033,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "copy_external_entries",
+      "source_line": 2035,
+      "end_line": 2119,
+      "test_only": false,
+      "body_comments": [
+        "// Do not allow copying the same file to itself."
+      ]
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "expand_entry",
+      "source_line": 2121,
+      "end_line": 2132,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "expand_all_for_entry",
+      "source_line": 2134,
+      "end_line": 2145,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "refresh_entries_for_paths",
+      "source_line": 2147,
+      "end_line": 2156,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "manually_refresh_entries_for_paths",
+      "source_line": 2159,
+      "end_line": 2164,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "add_path_prefix_to_scan",
+      "source_line": 2166,
+      "end_line": 2175,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "refresh_entry",
+      "source_line": 2177,
+      "end_line": 2204,
+      "test_only": false,
+      "body_comments": [
+        "// todo(lw): Hot foreground spawn"
+      ]
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "observe_updates",
+      "source_line": 2206,
+      "end_line": 2257,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "share_private_files",
+      "source_line": 2259,
+      "end_line": 2262,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "update_abs_path_and_refresh",
+      "source_line": 2264,
+      "end_line": 2280,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "set_defer_watch",
+      "source_line": 2282,
+      "end_line": 2285,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalWorktree",
+      "rust_name": "repositories",
+      "source_line": 2288,
+      "end_line": 2293,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteWorktree",
+      "rust_name": "project_id",
+      "source_line": 2297,
+      "end_line": 2299,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteWorktree",
+      "rust_name": "client",
+      "source_line": 2301,
+      "end_line": 2303,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteWorktree",
+      "rust_name": "disconnected_from_host",
+      "source_line": 2305,
+      "end_line": 2309,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteWorktree",
+      "rust_name": "update_from_remote",
+      "source_line": 2311,
+      "end_line": 2317,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteWorktree",
+      "rust_name": "observe_updates",
+      "source_line": 2319,
+      "end_line": 2354,
+      "test_only": false,
+      "body_comments": [
+        "// SSH projects use a special project ID of 0, and we need to",
+        "// remap it to the correct one here."
+      ]
+    },
+    {
+      "rust_owner": "impl RemoteWorktree",
+      "rust_name": "observed_snapshot",
+      "source_line": 2356,
+      "end_line": 2358,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteWorktree",
+      "rust_name": "wait_for_snapshot",
+      "source_line": 2360,
+      "end_line": 2382,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteWorktree",
+      "rust_name": "insert_entry",
+      "source_line": 2384,
+      "end_line": 2401,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteWorktree",
+      "rust_name": "trash_entry",
+      "source_line": 2403,
+      "end_line": 2432,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteWorktree",
+      "rust_name": "delete_entry",
+      "source_line": 2434,
+      "end_line": 2460,
+      "test_only": false,
+      "body_comments": [
+        "// The `use_trash` field is being deprecated but it's still required",
+        "// in the message, hence the `#[allow(deprecated)]` attribute."
+      ]
+    },
+    {
+      "rust_owner": "impl RemoteWorktree",
+      "rust_name": "restore_entry",
+      "source_line": 2462,
+      "end_line": 2486,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteWorktree",
+      "rust_name": "copy_external_entries",
+      "source_line": 2488,
+      "end_line": 2551,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "new",
+      "source_line": 2555,
+      "end_line": 2580,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "id",
+      "source_line": 2582,
+      "end_line": 2584,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "abs_path",
+      "source_line": 2586,
+      "end_line": 2600,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "root_repo_common_dir",
+      "source_line": 2602,
+      "end_line": 2606,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "root_repo_is_linked_worktree",
+      "source_line": 2608,
+      "end_line": 2610,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "root_repo_work_directory",
+      "source_line": 2612,
+      "end_line": 2616,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "root_repo_source_common_dir",
+      "source_line": 2618,
+      "end_line": 2622,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "build_initial_update",
+      "source_line": 2624,
+      "end_line": 2649,
+      "test_only": false,
+      "body_comments": [
+        "// Sent in separate messages."
+      ]
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "work_directory_abs_path",
+      "source_line": 2651,
+      "end_line": 2656,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "absolutize",
+      "source_line": 2658,
+      "end_line": 2671,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "contains_entry",
+      "source_line": 2673,
+      "end_line": 2675,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "insert_entry",
+      "source_line": 2677,
+      "end_line": 2696,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "delete_entry",
+      "source_line": 2698,
+      "end_line": 2717,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "update_abs_path",
+      "source_line": 2719,
+      "end_line": 2729,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "apply_remote_update",
+      "source_line": 2731,
+      "end_line": 2805,
+      "test_only": false,
+      "body_comments": [
+        "// A `None` from a completed scan is a real repo removal, whereas a `None`",
+        "// mid-scan may just mean the sender hasn't registered the root repo yet."
+      ]
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "entry_count",
+      "source_line": 2807,
+      "end_line": 2809,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "visible_entry_count",
+      "source_line": 2811,
+      "end_line": 2813,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "dir_count",
+      "source_line": 2815,
+      "end_line": 2818,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "visible_dir_count",
+      "source_line": 2820,
+      "end_line": 2823,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "file_count",
+      "source_line": 2825,
+      "end_line": 2827,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "visible_file_count",
+      "source_line": 2829,
+      "end_line": 2831,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "deferred_scan_dir_count",
+      "source_line": 2833,
+      "end_line": 2835,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "traverse_from_offset",
+      "source_line": 2837,
+      "end_line": 2861,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "traverse_from_path",
+      "source_line": 2863,
+      "end_line": 2871,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "files",
+      "source_line": 2873,
+      "end_line": 2875,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "directories",
+      "source_line": 2877,
+      "end_line": 2879,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "entries",
+      "source_line": 2881,
+      "end_line": 2883,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "paths",
+      "source_line": 2885,
+      "end_line": 2890,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "child_entries",
+      "source_line": 2892,
+      "end_line": 2899,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "child_entries_with_options",
+      "source_line": 2901,
+      "end_line": 2919,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "root_entry",
+      "source_line": 2921,
+      "end_line": 2923,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "root_dir",
+      "source_line": 2925,
+      "end_line": 2931,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "root_name",
+      "source_line": 2933,
+      "end_line": 2935,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "root_name_str",
+      "source_line": 2937,
+      "end_line": 2939,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "scan_id",
+      "source_line": 2941,
+      "end_line": 2943,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "entry_for_path",
+      "source_line": 2945,
+      "end_line": 2948,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "is_path_ignored",
+      "source_line": 2950,
+      "end_line": 2959,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "resolve_relative_path",
+      "source_line": 2961,
+      "end_line": 2989,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "entry_for_id",
+      "source_line": 2991,
+      "end_line": 2994,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Snapshot",
+      "rust_name": "path_style",
+      "source_line": 2996,
+      "end_line": 2998,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalSnapshot",
+      "rust_name": "relative_path_for_external_abs_path",
+      "source_line": 3002,
+      "end_line": 3022,
+      "test_only": false,
+      "body_comments": [
+        "// Keys are nested, so the nearest smaller key can be under a sibling",
+        "// directory. No key lies between it and `query`, so no ancestor of",
+        "// `query` below their common ancestor is a key. Retry from there."
+      ]
+    },
+    {
+      "rust_owner": "impl LocalSnapshot",
+      "rust_name": "local_repo_for_work_directory_path",
+      "source_line": 3024,
+      "end_line": 3029,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalSnapshot",
+      "rust_name": "build_update",
+      "source_line": 3031,
+      "end_line": 3071,
+      "test_only": false,
+      "body_comments": [
+        "// TODO - optimize, knowing that removed_entries are sorted.",
+        "// Sent in separate messages."
+      ]
+    },
+    {
+      "rust_owner": "impl LocalSnapshot",
+      "rust_name": "insert_entry",
+      "source_line": 3073,
+      "end_line": 3115,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalSnapshot",
+      "rust_name": "ancestor_inodes_for_path",
+      "source_line": 3117,
+      "end_line": 3125,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalSnapshot",
+      "rust_name": "ignore_stack_for_abs_path",
+      "source_line": 3127,
+      "end_line": 3199,
+      "test_only": false,
+      "body_comments": [
+        "// Collect the `info/exclude` rules of every containing repository, not just",
+        "// the innermost one: a nested repository's files are still governed by the",
+        "// exclude rules of the outer repository that contains it.",
+        "// Stop at the repository containing the worktree root, but not at",
+        "// ones nested below it, where its rules still apply."
+      ]
+    },
+    {
+      "rust_owner": "impl LocalSnapshot",
+      "rust_name": "expanded_entries",
+      "source_line": 3202,
+      "end_line": 3219,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalSnapshot",
+      "rust_name": "check_invariants",
+      "source_line": 3222,
+      "end_line": 3299,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalSnapshot",
+      "rust_name": "entries_without_ids",
+      "source_line": 3302,
+      "end_line": 3311,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BackgroundScannerState",
+      "rust_name": "enqueue_scan_dir",
+      "source_line": 3315,
+      "end_line": 3342,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BackgroundScannerState",
+      "rust_name": "reuse_entry_id",
+      "source_line": 3344,
+      "end_line": 3351,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BackgroundScannerState",
+      "rust_name": "entry_id_for",
+      "source_line": 3353,
+      "end_line": 3361,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BackgroundScannerState",
+      "rust_name": "reused_entry_id",
+      "source_line": 3363,
+      "end_line": 3395,
+      "test_only": false,
+      "body_comments": [
+        "// An excluded symlink can share this inode without representing a rename",
+        "// If an entry with the same inode was removed from the worktree during this scan,",
+        "// then it *might* represent the same file or directory. But the OS might also have",
+        "// re-used the inode for a completely different file or directory.",
+        "//",
+        "// Conditionally reuse the old entry's id:",
+        "// * if the mtime is the same, the file was probably been renamed.",
+        "// * if the path is the same, the file may just have been updated"
+      ]
+    },
+    {
+      "rust_owner": "impl BackgroundScannerState",
+      "rust_name": "insert_entry",
+      "source_line": 3397,
+      "end_line": 3408,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BackgroundScannerState",
+      "rust_name": "populate_dir",
+      "source_line": 3410,
+      "end_line": 3473,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BackgroundScannerState",
+      "rust_name": "remove_path_from_snapshot_and_unwatch",
+      "source_line": 3475,
+      "end_line": 3494,
+      "test_only": false,
+      "body_comments": [
+        "// When the caller preserves repository watches, the removal must not",
+        "// prune git repositories: either the subtree is about to be re-scanned,",
+        "// or its entries are being unloaded by depth deferral while the",
+        "// repositories stay active. Pruning here would transiently drop and",
+        "// then re-create them with fresh `RepositoryId`s."
+      ]
+    },
+    {
+      "rust_owner": "impl BackgroundScannerState",
+      "rust_name": "unwatch_path",
+      "source_line": 3496,
+      "end_line": 3530,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BackgroundScannerState",
+      "rust_name": "remove_path_from_snapshot",
+      "source_line": 3532,
+      "end_line": 3602,
+      "test_only": false,
+      "body_comments": [
+        "// Only prune git repositories when the entries are being genuinely",
+        "// removed. During a recursive refresh (e.g. a watcher-forced rescan),",
+        "// the subtree is removed and immediately re-scanned; dropping the",
+        "// repositories here would make them flap, causing the GitStore to",
+        "// tear them down and re-create them with fresh `RepositoryId`s. Stale",
+        "// repositories are instead reaped authoritatively (against the actual",
+        "// filesystem) in `update_git_repositories`."
+      ]
+    },
+    {
+      "rust_owner": "impl BackgroundScannerState",
+      "rust_name": "insert_git_repository",
+      "source_line": 3604,
+      "end_line": 3647,
+      "test_only": false,
+      "body_comments": [
+        "// Guard against repositories inside the repository metadata",
+        "// `dot_git_path.parent().is_none()` means `.git` directory is the opened worktree itself,",
+        "// no files inside that directory are tracked by git, so no need to build the repo around it"
+      ]
+    },
+    {
+      "rust_owner": "impl BackgroundScannerState",
+      "rust_name": "insert_git_repository_for_path",
+      "source_line": 3649,
+      "end_line": 3757,
+      "test_only": false,
+      "body_comments": [
+        "// A repository can be re-inserted when its `.git` entry is re-discovered, e.g.",
+        "// during a watcher-forced rescan. Carry the existing `git_dir_scan_id` forward",
+        "// in that case: the snapshot diff detects git changes by comparing scan ids, so",
+        "// resetting the id would wipe out a bump made earlier in the same scan cycle,",
+        "// silently dropping the corresponding git update. Deliberately don't bump the",
+        "// id here either: re-insertion is snapshot bookkeeping, not evidence that git",
+        "// state changed. It also happens on non-lossy paths (explicit refreshes,",
+        "// path-prefix scans) where we know nothing in `.git` changed, and a bump would",
+        "// trigger a spurious full reload of the repository's git state. Only",
+        "// `update_git_repositories` claims that git state changed, by stamping the",
+        "// current scan id."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "watch_git_dir_subdirectories",
+      "source_line": 3760,
+      "end_line": 3779,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "watch_delta_source_inputs",
+      "source_line": 3781,
+      "end_line": 3809,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "watch_dir_tree",
+      "source_line": 3811,
+      "end_line": 3837,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_dot_git",
+      "source_line": 3839,
+      "end_line": 3856,
+      "test_only": false,
+      "body_comments": [
+        "// If we're in a bare repository, we are not inside a `.git` folder. In a",
+        "// bare repository, the root folder contains what would normally be in the",
+        "// `.git` folder, so `HEAD` and `config` must be files: source directories",
+        "// can contain entries with those names (`head` matches `HEAD` on",
+        "// case-insensitive filesystems).",
+        "//",
+        "// `HEAD` may be a symlink (`core.preferSymlinkRefs`) that dangles once its",
+        "// ref only lives in `packed-refs`; Git resolves it by name, so a broken",
+        "// link still counts."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_file_or_symlink",
+      "source_line": 3858,
+      "end_line": 3861,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_gitignore",
+      "source_line": 3863,
+      "end_line": 3866,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_gitignore_with_root",
+      "source_line": 3868,
+      "end_line": 3879,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Deref for Worktree",
+      "rust_name": "deref",
+      "source_line": 3884,
+      "end_line": 3889,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Deref for LocalWorktree",
+      "rust_name": "deref",
+      "source_line": 3895,
+      "end_line": 3897,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Deref for RemoteWorktree",
+      "rust_name": "deref",
+      "source_line": 3903,
+      "end_line": 3905,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl fmt::Debug for LocalWorktree",
+      "rust_name": "fmt",
+      "source_line": 3909,
+      "end_line": 3911,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl fmt::Debug for Snapshot",
+      "rust_name": "fmt",
+      "source_line": 3915,
+      "end_line": 3939,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl fmt::Debug for Snapshot",
+      "rust_name": "fmt",
+      "source_line": 3920,
+      "end_line": 3924,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl fmt::Debug for Snapshot",
+      "rust_name": "fmt",
+      "source_line": 3928,
+      "end_line": 3930,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for File",
+      "rust_name": "as_local",
+      "source_line": 3953,
+      "end_line": 3955,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for File",
+      "rust_name": "disk_state",
+      "source_line": 3957,
+      "end_line": 3959,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for File",
+      "rust_name": "path",
+      "source_line": 3961,
+      "end_line": 3963,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for File",
+      "rust_name": "full_path",
+      "source_line": 3965,
+      "end_line": 3967,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for File",
+      "rust_name": "file_system_abs_path",
+      "source_line": 3969,
+      "end_line": 3971,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for File",
+      "rust_name": "file_name",
+      "source_line": 3973,
+      "end_line": 3979,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for File",
+      "rust_name": "worktree_id",
+      "source_line": 3981,
+      "end_line": 3983,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for File",
+      "rust_name": "to_proto",
+      "source_line": 3985,
+      "end_line": 3995,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for File",
+      "rust_name": "is_private",
+      "source_line": 3997,
+      "end_line": 3999,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for File",
+      "rust_name": "path_style",
+      "source_line": 4001,
+      "end_line": 4003,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for File",
+      "rust_name": "can_open",
+      "source_line": 4005,
+      "end_line": 4007,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::LocalFile for File",
+      "rust_name": "abs_path",
+      "source_line": 4011,
+      "end_line": 4013,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::LocalFile for File",
+      "rust_name": "load",
+      "source_line": 4015,
+      "end_line": 4020,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::LocalFile for File",
+      "rust_name": "load_bytes",
+      "source_line": 4022,
+      "end_line": 4027,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl File",
+      "rust_name": "for_entry",
+      "source_line": 4031,
+      "end_line": 4047,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl File",
+      "rust_name": "from_proto",
+      "source_line": 4049,
+      "end_line": 4083,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl File",
+      "rust_name": "from_dyn",
+      "source_line": 4085,
+      "end_line": 4091,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl File",
+      "rust_name": "worktree_id",
+      "source_line": 4093,
+      "end_line": 4095,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl File",
+      "rust_name": "project_entry_id",
+      "source_line": 4097,
+      "end_line": 4102,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<S: Summary> Summary for PathSummary<S>",
+      "rust_name": "zero",
+      "source_line": 4204,
+      "end_line": 4209,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<S: Summary> Summary for PathSummary<S>",
+      "rust_name": "add_summary",
+      "source_line": 4211,
+      "end_line": 4214,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a, S: Summary> sum_tree::Dimension<'a, PathSummary<S>> for PathProgress<'a>",
+      "rust_name": "zero",
+      "source_line": 4218,
+      "end_line": 4222,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a, S: Summary> sum_tree::Dimension<'a, PathSummary<S>> for PathProgress<'a>",
+      "rust_name": "add_summary",
+      "source_line": 4224,
+      "end_line": 4230,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, PathSummary<GitSummary>> for GitSummary",
+      "rust_name": "zero",
+      "source_line": 4234,
+      "end_line": 4236,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, PathSummary<GitSummary>> for GitSummary",
+      "rust_name": "add_summary",
+      "source_line": 4238,
+      "end_line": 4240,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a>\n    sum_tree::SeekTarget<'a, PathSummary<GitSummary>, Dimensions<TraversalProgress<'a>, GitSummary>>\n    for PathTarget<'_>",
+      "rust_name": "cmp",
+      "source_line": 4247,
+      "end_line": 4253,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a, S: Summary> sum_tree::Dimension<'a, PathSummary<S>> for PathKey",
+      "rust_name": "zero",
+      "source_line": 4257,
+      "end_line": 4259,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a, S: Summary> sum_tree::Dimension<'a, PathSummary<S>> for PathKey",
+      "rust_name": "add_summary",
+      "source_line": 4261,
+      "end_line": 4263,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a, S: Summary> sum_tree::Dimension<'a, PathSummary<S>> for TraversalProgress<'a>",
+      "rust_name": "zero",
+      "source_line": 4267,
+      "end_line": 4269,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a, S: Summary> sum_tree::Dimension<'a, PathSummary<S>> for TraversalProgress<'a>",
+      "rust_name": "add_summary",
+      "source_line": 4271,
+      "end_line": 4273,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Entry",
+      "rust_name": "new",
+      "source_line": 4277,
+      "end_line": 4305,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Entry",
+      "rust_name": "is_created",
+      "source_line": 4307,
+      "end_line": 4309,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Entry",
+      "rust_name": "is_dir",
+      "source_line": 4311,
+      "end_line": 4313,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Entry",
+      "rust_name": "is_file",
+      "source_line": 4315,
+      "end_line": 4317,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EntryKind",
+      "rust_name": "is_dir",
+      "source_line": 4321,
+      "end_line": 4326,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EntryKind",
+      "rust_name": "is_unloaded",
+      "source_line": 4328,
+      "end_line": 4330,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EntryKind",
+      "rust_name": "is_file",
+      "source_line": 4332,
+      "end_line": 4334,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::Item for Entry",
+      "rust_name": "summary",
+      "source_line": 4340,
+      "end_line": 4369,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::KeyedItem for Entry",
+      "rust_name": "key",
+      "source_line": 4375,
+      "end_line": 4377,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Default for EntrySummary",
+      "rust_name": "default",
+      "source_line": 4391,
+      "end_line": 4400,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::ContextLessSummary for EntrySummary",
+      "rust_name": "zero",
+      "source_line": 4404,
+      "end_line": 4406,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::ContextLessSummary for EntrySummary",
+      "rust_name": "add_summary",
+      "source_line": 4408,
+      "end_line": 4415,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::Item for PathEntry",
+      "rust_name": "summary",
+      "source_line": 4428,
+      "end_line": 4430,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::KeyedItem for PathEntry",
+      "rust_name": "key",
+      "source_line": 4436,
+      "end_line": 4438,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::ContextLessSummary for PathEntrySummary",
+      "rust_name": "zero",
+      "source_line": 4447,
+      "end_line": 4449,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::ContextLessSummary for PathEntrySummary",
+      "rust_name": "add_summary",
+      "source_line": 4451,
+      "end_line": 4453,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, PathEntrySummary> for ProjectEntryId",
+      "rust_name": "zero",
+      "source_line": 4457,
+      "end_line": 4459,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, PathEntrySummary> for ProjectEntryId",
+      "rust_name": "add_summary",
+      "source_line": 4461,
+      "end_line": 4463,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Default for PathKey",
+      "rust_name": "default",
+      "source_line": 4470,
+      "end_line": 4472,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, EntrySummary> for PathKey",
+      "rust_name": "zero",
+      "source_line": 4476,
+      "end_line": 4478,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, EntrySummary> for PathKey",
+      "rust_name": "add_summary",
+      "source_line": 4480,
+      "end_line": 4482,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "run",
+      "source_line": 4513,
+      "end_line": 4793,
+      "test_only": false,
+      "body_comments": [
+        "// If the worktree root does not contain a git repository, then find",
+        "// the git repository in an ancestor directory. Find any gitignore files",
+        "// in ancestor directories.",
+        "// Perform an initial scan of the directory.",
+        "// Process any any FS events that occurred while performing the initial scan.",
+        "// For these events, update events cannot be as precise, because we didn't",
+        "// have the previous state loaded yet.",
+        "// With a deferred watch the initial scan ran with `NullWatcher`, so the Delta source inputs were not watched.",
+        "// Watch them now and read them again, as they may have changed in between.",
+        "// Continue processing events until the worktree is dropped.",
+        "// Process any path refresh requests from the worktree. Prioritize",
+        "// these before handling changes reported by the filesystem."
+      ]
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "process_scan_request",
+      "source_line": 4795,
+      "end_line": 4862,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "normalized_events_for_worktree",
+      "source_line": 4864,
+      "end_line": 4923,
+      "test_only": false,
+      "body_comments": [
+        "// If the symlink's real target is outside this worktree, the original path",
+        "// isn't visible to the worktree. Keep only the remapped symlink events."
+      ]
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "report_root_moved_or_deleted",
+      "source_line": 4925,
+      "end_line": 4974,
+      "test_only": false,
+      "body_comments": [
+        "// For single-file worktrees, if we can't canonicalize and the file handle",
+        "// fallback also failed, the file is gone - close the worktree"
+      ]
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "process_events",
+      "source_line": 4976,
+      "end_line": 5351,
+      "test_only": false,
+      "body_comments": [
+        "// Check for events inside .git directories, so that we know which repositories need their git state reloaded.",
+        "//",
+        "// Certain directories may have FS changes, but do not lead to git data changes that Zed cares about.",
+        "// Ignore these, to avoid Zed unnecessarily rescanning git metadata.",
+        "// On Windows, creating or deleting a file directly inside `.git`",
+        "// updates the directory's last-write time, so the watcher reports a",
+        "// bare `.git` Changed event alongside the file's own event. When the",
+        "// file event is filtered out (e.g. git's transient `index.lock`), the",
+        "// bare event carries no information either, so acting on it would",
+        "// turn every ignored lock file into a git rescan. Since a rescan's",
+        "// own `git diff` can take `index.lock`, that feeds back into an",
+        "// infinite loop of rescans. So bare `.git` events are deferred here",
+        "// and only rescanned when nothing in the batch explains them; a",
+        "// standalone bare event (macOS coalescing) still triggers a rescan.",
+        "// New directories can appear under the `refs` tree at any time, e.g. when a",
+        "// remote is added or a branch name contains slashes. On platforms where the",
+        "// native watcher is non-recursive they need their own watches, or subsequent",
+        "// ref updates inside them would go unnoticed. The subtree is walked because",
+        "// nested directories may have been created before this watch took effect.",
+        "// A rescan event means the watcher lost sync and events under the",
+        "// rescanned path were dropped, possibly including events inside `.git`",
+        "// directories. Reload the git state of every repository with a git",
+        "// directory under the rescanned path, since changes there may have",
+        "// gone unseen.",
+        "// TODO: this strips the root case-sensitively, so on a case-insensitive",
+        "// volume an event whose casing differs from the canonical root is",
+        "// dropped. Once `fs` exposes per-volume case-sensitivity (e.g. on the",
+        "// `Fs` trait, with a per-volume cache + `FakeFs` support), fold this",
+        "// comparison on case-insensitive volumes."
+      ]
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "skip_ix",
+      "source_line": 4993,
+      "end_line": 5001,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "update_global_gitignore",
+      "source_line": 5353,
+      "end_line": 5377,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "forcibly_load_paths",
+      "source_line": 5379,
+      "end_line": 5418,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "scan_dirs",
+      "source_line": 5420,
+      "end_line": 5489,
+      "test_only": false,
+      "body_comments": [
+        "// Process any path refresh requests before moving on to process",
+        "// the scan queue, so that user operations are prioritized.",
+        "// Send periodic progress updates to the worktree. Use an atomic counter",
+        "// to ensure that only one of the workers sends a progress update after",
+        "// the update interval elapses.",
+        "// Recursively load directories from the file system."
+      ]
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "send_status_update",
+      "source_line": 5491,
+      "end_line": 5522,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "scan_dir",
+      "source_line": 5524,
+      "end_line": 5828,
+      "test_only": false,
+      "body_comments": [
+        "// Watch before reading so a child created after enumeration still",
+        "// produces an event.",
+        "//",
+        "// For external entries, watch the canonical (resolved) path so OS-level",
+        "// FS events on the real filesystem location are observed. The same",
+        "// canonical path is stored in both `external_canonical_to_relative`",
+        "// (for translating canonical-path FS events back to worktree-relative",
+        "// paths) and `watched_dir_abs_paths_by_entry_id` (used by `remove_path`",
+        "// to know which abs path to unwatch), so both cleanup paths agree on",
+        "// the path the watcher was actually registered on.",
+        "// Deletion cleanup needs the canonical path even if enumeration fails.",
+        "// Siblings sorted by name are in `RelPath` order, which leaves little",
+        "// sorting for `populate_dir` to do while it holds the lock.",
+        "// Ensure that .git and .gitignore are processed first.",
+        "// Other workers take ids at the same time, so taking one per child as",
+        "// it's read would interleave this directory's ids with theirs.",
+        "// Contiguous ids let `populate_dir` insert into `entries_by_id` in",
+        "// one place.",
+        "// `job.path` was checked above, so only the child can match.",
+        "// lazily canonicalize the root path in order to determine if",
+        "// symlinks point outside of the worktree.",
+        "// Avoid recursing until crash in the case of a recursive symlink",
+        "// Ids are only reused from removed entries and from children loaded",
+        "// earlier. The initial scan has neither, so it skips the lookups.",
+        "// Identify any subdirectories that should not be scanned."
+      ]
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "reload_entries_for_paths",
+      "source_line": 5830,
+      "end_line": 6005,
+      "test_only": false,
+      "body_comments": [
+        "// grab metadata for all requested paths",
+        "// If we're on a case-insensitive filesystem (default on macOS), we want",
+        "// to only ignore metadata for non-symlink files if their absolute-path matches",
+        "// the canonical-path.",
+        "// Because if not, this might be a case-only-renaming (`mv test.txt TEST.TXT`)",
+        "// and we want to ignore the metadata for the old path (`test.txt`) so it's",
+        "// treated as removed.",
+        "// Remove any entries for paths that no longer exist or are being recursively",
+        "// refreshed. Do this before adding any new entries, so that renames can be",
+        "// detected regardless of the order of the paths."
+      ]
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "remove_repo_path",
+      "source_line": 6007,
+      "end_line": 6018,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "update_ignore_statuses_for_paths",
+      "source_line": 6020,
+      "end_line": 6067,
+      "test_only": false,
+      "body_comments": [
+        "// Process any path refresh requests before moving on to process",
+        "// the queue of ignore statuses.",
+        "// Recursively process directories whose ignores have changed."
+      ]
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "ignores_needing_update",
+      "source_line": 6069,
+      "end_line": 6160,
+      "test_only": false,
+      "body_comments": [
+        "// First pass: collect updates and drop stale entries without awaiting.",
+        "// Load gitignores asynchronously (outside the lock)",
+        "// Second pass: apply updates."
+      ]
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "order_ignores",
+      "source_line": 6162,
+      "end_line": 6183,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "update_ignore_status",
+      "source_line": 6185,
+      "end_line": 6318,
+      "test_only": false,
+      "body_comments": [
+        "// Scan any unloaded directories that became scannable: no longer",
+        "// ignored, or newly inside a repository that exempts them from",
+        "// the scan depth limit."
+      ]
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "refresh_source_common_dirs",
+      "source_line": 6320,
+      "end_line": 6354,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "update_git_repositories",
+      "source_line": 6356,
+      "end_line": 6488,
+      "test_only": false,
+      "body_comments": [
+        "// Several repositories can share a git directory: a linked worktree's",
+        "// commondir is the main checkout's `.git`, so a ref update there must",
+        "// refresh every repository that reads from it.",
+        "// A `.git` path outside the worktree root is not",
+        "// ours to register. This happens legitimately when",
+        "// `.git` is a gitfile pointing outside the worktree",
+        "// (linked worktrees and submodules), and also when",
+        "// a rescan of a linked worktree's commondir arrives",
+        "// after the worktree's repository has already been",
+        "// unregistered.",
+        "// Remove any git repositories whose .git entry no longer exists.",
+        "// Only drop a repository when we can positively confirm that its git",
+        "// directory is gone. `metadata` returns `Ok(None)` for a confirmed",
+        "// absence, but `Err(_)` for a transient failure (which can happen",
+        "// under heavy filesystem churn). Treating an error as a deletion",
+        "// makes the repository flap out of and back into the snapshot,",
+        "// causing the GitStore to repeatedly tear it down and re-create it",
+        "// with a fresh `RepositoryId`. So preserve the repository unless the",
+        "// `.git` entry is confirmed absent."
+      ]
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "progress_timer",
+      "source_line": 6490,
+      "end_line": 6501,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "is_path_private",
+      "source_line": 6503,
+      "end_line": 6505,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "should_scan_directory",
+      "source_line": 6507,
+      "end_line": 6533,
+      "test_only": false,
+      "body_comments": [
+        "// If we've ever scanned it, keep scanning"
+      ]
+    },
+    {
+      "rust_owner": "impl BackgroundScanner",
+      "rust_name": "next_scan_request",
+      "source_line": 6535,
+      "end_line": 6542,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "discover_ancestor_git_repo",
+      "source_line": 6545,
+      "end_line": 6622,
+      "test_only": false,
+      "body_comments": [
+        "// Unless $HOME is itself the worktree root, don't consider it as a",
+        "// containing git repository---expensive and likely unwanted.",
+        "// Check whether the directory or file called `.git` exists (in the",
+        "// case of worktrees it's a file.)",
+        "// We canonicalize, since the FS events use the canonicalized path.",
+        "// We associate the external git repo with our root folder and",
+        "// also mark where in the git repo the root folder is located."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "merge_event_roots",
+      "source_line": 6624,
+      "end_line": 6651,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_diff",
+      "source_line": 6653,
+      "end_line": 6760,
+      "test_only": false,
+      "body_comments": [
+        "// Identify which paths have changed. Use the known set of changed",
+        "// parent paths to optimize the search.",
+        "// If the worktree was not fully initialized when this event was generated,",
+        "// we can't know whether this entry was added during the scan or whether",
+        "// it was merely updated."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_beyond_scan_depth",
+      "source_line": 6762,
+      "end_line": 6764,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "swap_to_front",
+      "source_line": 6766,
+      "end_line": 6774,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "char_bag_for_path",
+      "source_line": 6776,
+      "end_line": 6780,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait WorktreeModelHandle",
+      "rust_name": "flush_fs_events",
+      "source_line": 6801,
+      "end_line": 6804,
+      "test_only": true,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait WorktreeModelHandle",
+      "rust_name": "flush_fs_events_in_root_git_repository",
+      "source_line": 6807,
+      "end_line": 6810,
+      "test_only": true,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl WorktreeModelHandle for Entity<Worktree>",
+      "rust_name": "flush_fs_events",
+      "source_line": 6821,
+      "end_line": 6894,
+      "test_only": true,
+      "body_comments": [
+        "// Subscribe to events BEFORE creating the file to avoid race condition",
+        "// where events fire before subscription is set up",
+        "// Check if condition is already met before waiting for events",
+        "// Use select to avoid blocking indefinitely if events are delayed",
+        "// Check if condition is already met before waiting for events",
+        "// Use select to avoid blocking indefinitely if events are delayed"
+      ]
+    },
+    {
+      "rust_owner": "impl WorktreeModelHandle for Entity<Worktree>",
+      "rust_name": "flush_fs_events_in_root_git_repository",
+      "source_line": 6903,
+      "end_line": 6986,
+      "test_only": true,
+      "body_comments": [
+        "// let repository = tree.repositories.first().unwrap();",
+        "// Subscribe to events BEFORE creating the file to avoid race condition",
+        "// where events fire before subscription is set up",
+        "// Use select to avoid blocking indefinitely if events are delayed",
+        "// Use select to avoid blocking indefinitely if events are delayed"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "retouch_sentinel",
+      "source_line": 6998,
+      "end_line": 7008,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "retouch_and_remove_sentinel",
+      "source_line": 7011,
+      "end_line": 7022,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TraversalProgress<'_>",
+      "rust_name": "count",
+      "source_line": 7034,
+      "end_line": 7044,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, EntrySummary> for TraversalProgress<'a>",
+      "rust_name": "zero",
+      "source_line": 7048,
+      "end_line": 7050,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> sum_tree::Dimension<'a, EntrySummary> for TraversalProgress<'a>",
+      "rust_name": "add_summary",
+      "source_line": 7052,
+      "end_line": 7058,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Default for TraversalProgress<'_>",
+      "rust_name": "default",
+      "source_line": 7062,
+      "end_line": 7070,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> Traversal<'a>",
+      "rust_name": "new",
+      "source_line": 7083,
+      "end_line": 7103,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> Traversal<'a>",
+      "rust_name": "advance",
+      "source_line": 7105,
+      "end_line": 7107,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> Traversal<'a>",
+      "rust_name": "advance_by",
+      "source_line": 7109,
+      "end_line": 7119,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> Traversal<'a>",
+      "rust_name": "advance_to_sibling",
+      "source_line": 7121,
+      "end_line": 7134,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> Traversal<'a>",
+      "rust_name": "back_to_parent",
+      "source_line": 7136,
+      "end_line": 7142,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> Traversal<'a>",
+      "rust_name": "entry",
+      "source_line": 7144,
+      "end_line": 7146,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> Traversal<'a>",
+      "rust_name": "snapshot",
+      "source_line": 7148,
+      "end_line": 7150,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> Traversal<'a>",
+      "rust_name": "start_offset",
+      "source_line": 7152,
+      "end_line": 7156,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> Traversal<'a>",
+      "rust_name": "end_offset",
+      "source_line": 7158,
+      "end_line": 7162,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> Iterator for Traversal<'a>",
+      "rust_name": "next",
+      "source_line": 7168,
+      "end_line": 7175,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PathTarget<'_>",
+      "rust_name": "cmp_path",
+      "source_line": 7185,
+      "end_line": 7196,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a, S: Summary> SeekTarget<'a, PathSummary<S>, PathProgress<'a>> for PathTarget<'_>",
+      "rust_name": "cmp",
+      "source_line": 7200,
+      "end_line": 7202,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a, S: Summary> SeekTarget<'a, PathSummary<S>, TraversalProgress<'a>> for PathTarget<'_>",
+      "rust_name": "cmp",
+      "source_line": 7206,
+      "end_line": 7208,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> TraversalTarget<'a>",
+      "rust_name": "path",
+      "source_line": 7223,
+      "end_line": 7225,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> TraversalTarget<'a>",
+      "rust_name": "successor",
+      "source_line": 7227,
+      "end_line": 7229,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> TraversalTarget<'a>",
+      "rust_name": "cmp_progress",
+      "source_line": 7231,
+      "end_line": 7244,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> SeekTarget<'a, EntrySummary, TraversalProgress<'a>> for TraversalTarget<'_>",
+      "rust_name": "cmp",
+      "source_line": 7248,
+      "end_line": 7250,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> SeekTarget<'a, PathSummary<sum_tree::NoSummary>, TraversalProgress<'a>>\n    for TraversalTarget<'_>",
+      "rust_name": "cmp",
+      "source_line": 7256,
+      "end_line": 7258,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> Iterator for ChildEntriesIter<'a>",
+      "rust_name": "next",
+      "source_line": 7275,
+      "end_line": 7283,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> From<&'a Entry> for proto::Entry",
+      "rust_name": "from",
+      "source_line": 7287,
+      "end_line": 7305,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TryFrom<(&CharBag, &PathMatcher, proto::Entry)> for Entry",
+      "rust_name": "try_from",
+      "source_line": 7311,
+      "end_line": 7346,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectEntryId",
+      "rust_name": "new",
+      "source_line": 7356,
+      "end_line": 7358,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectEntryId",
+      "rust_name": "from_proto",
+      "source_line": 7360,
+      "end_line": 7362,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectEntryId",
+      "rust_name": "to_proto",
+      "source_line": 7364,
+      "end_line": 7366,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectEntryId",
+      "rust_name": "from_usize",
+      "source_line": 7368,
+      "end_line": 7370,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectEntryId",
+      "rust_name": "to_usize",
+      "source_line": 7372,
+      "end_line": 7374,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CreatedEntry",
+      "rust_name": "into_included",
+      "source_line": 7379,
+      "end_line": 7384,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_gitfile",
+      "source_line": 7387,
+      "end_line": 7392,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_gitfile_path",
+      "source_line": 7394,
+      "end_line": 7403,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_commondir_path",
+      "source_line": 7405,
+      "end_line": 7412,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "discover_root_repo_common_dir",
+      "source_line": 7414,
+      "end_line": 7418,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_submodule_git_dir",
+      "source_line": 7420,
+      "end_line": 7440,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "discover_delta_source_common_dir",
+      "source_line": 7442,
+      "end_line": 7449,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_delta_source_common_dir",
+      "source_line": 7451,
+      "end_line": 7484,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "discover_root_repo_metadata",
+      "source_line": 7493,
+      "end_line": 7508,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "discover_confirmed_root_repo_metadata",
+      "source_line": 7510,
+      "end_line": 7518,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_root_repo_metadata",
+      "source_line": 7520,
+      "end_line": 7560,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "discover_root_git_paths",
+      "source_line": 7562,
+      "end_line": 7572,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "delta_source_input_changed",
+      "source_line": 7577,
+      "end_line": 7608,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "source_common_dir_after_failed_discovery",
+      "source_line": 7610,
+      "end_line": 7621,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "discover_delta_source_change",
+      "source_line": 7628,
+      "end_line": 7649,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "may_be_delta_clone",
+      "source_line": 7651,
+      "end_line": 7654,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_delta_clone",
+      "source_line": 7656,
+      "end_line": 7662,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "alternate_source_common_dir",
+      "source_line": 7664,
+      "end_line": 7672,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "canonicalize_existing_prefix",
+      "source_line": 7674,
+      "end_line": 7686,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "load_bytes_if_exists",
+      "source_line": 7688,
+      "end_line": 7706,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "discover_git_paths",
+      "source_line": 7708,
+      "end_line": 7739,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl fs::Watcher for NullWatcher",
+      "rust_name": "add",
+      "source_line": 7744,
+      "end_line": 7746,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl fs::Watcher for NullWatcher",
+      "rust_name": "remove",
+      "source_line": 7748,
+      "end_line": 7750,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "decode_file_text_to_rope",
+      "source_line": 7755,
+      "end_line": 7798,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "stream_utf8_into_rope",
+      "source_line": 7800,
+      "end_line": 7883,
+      "test_only": false,
+      "body_comments": [
+        "// Fill a whole block before decoding, so that each `Rope::push` gets a",
+        "// slice large enough to build its chunks in parallel.",
+        "// Decode as much of `pending` as forms complete UTF-8.",
+        "// A multi-byte character straddling the block boundary; the rest of",
+        "// it arrives with the next block.",
+        "// Genuinely not UTF-8, or truncated at EOF: fall back.",
+        "// Hold back a trailing carriage return until we know what follows it.",
+        "// ISO-2022-JP and friends are valid UTF-8 but carry escape sequences, so",
+        "// they need the full-file encoding detector rather than this fast path.",
+        "// `LineEnding::detect` only inspects the first 1000 bytes, so the first",
+        "// block gives the same answer the whole file would.",
+        "// At EOF everything should have been consumed. Anything left over is a",
+        "// truncated multi-byte sequence, which means this is not valid UTF-8."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "push_normalized",
+      "source_line": 7885,
+      "end_line": 7914,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// How often the background scanner verifies that the worktree root still",
+      "line": 86
+    },
+    {
+      "text": "/// exists at its recorded path. Native watchers report the root itself being",
+      "line": 87
+    },
+    {
+      "text": "/// renamed or deleted, but not a rename of one of its ancestors, which leaves",
+      "line": 88
+    },
+    {
+      "text": "/// the watcher silently attached to a path that no longer exists.",
+      "line": 89
+    },
+    {
+      "text": "/// A set of local or remote files that are being opened as part of a project.",
+      "line": 92
+    },
+    {
+      "text": "/// Responsible for tracking related FS (for local)/collab (for remote) events and corresponding updates.",
+      "line": 93
+    },
+    {
+      "text": "/// Stores git repositories data and the diagnostics for the file(s).",
+      "line": 94
+    },
+    {
+      "text": "///",
+      "line": 95
+    },
+    {
+      "text": "/// Has an absolute path, and may be set to be visible in Zed UI or not.",
+      "line": 96
+    },
+    {
+      "text": "/// May correspond to a directory or a single file.",
+      "line": 97
+    },
+    {
+      "text": "/// Possible examples:",
+      "line": 98
+    },
+    {
+      "text": "/// * a drag and dropped file — may be added as an invisible, \"ephemeral\" entry to the current worktree",
+      "line": 99
+    },
+    {
+      "text": "/// * a directory opened in Zed — may be added as a visible entry to the current worktree",
+      "line": 100
+    },
+    {
+      "text": "///",
+      "line": 101
+    },
+    {
+      "text": "/// Uses [`Entry`] to track the state of each file/directory, can look up absolute paths for entries.",
+      "line": 102
+    },
+    {
+      "text": "/// An entry, created in the worktree.",
+      "line": 108
+    },
+    {
+      "text": "/// Got created and indexed by the worktree, receiving a corresponding entry.",
+      "line": 111
+    },
+    {
+      "text": "/// Got created, but not indexed due to falling under exclusion filters.",
+      "line": 113
+    },
+    {
+      "text": "/// The absolute path of the worktree root.",
+      "line": 187
+    },
+    {
+      "text": "/// A number that increases every time the worktree begins scanning",
+      "line": 199
+    },
+    {
+      "text": "/// a set of paths from the filesystem. This scanning could be caused",
+      "line": 200
+    },
+    {
+      "text": "/// by some operation performed on the worktree, such as reading or",
+      "line": 201
+    },
+    {
+      "text": "/// writing a file, or by an event reported by the filesystem.",
+      "line": 202
+    },
+    {
+      "text": "/// The latest scan id that has completed, and whose preceding scans",
+      "line": 205
+    },
+    {
+      "text": "/// have all completed. The current `scan_id` could be more than one",
+      "line": 206
+    },
+    {
+      "text": "/// greater than the `completed_scan_id` if operations are performed",
+      "line": 207
+    },
+    {
+      "text": "/// on the worktree while it is processing a file-system event.",
+      "line": 208
+    },
+    {
+      "text": "/// This path corresponds to the 'content path' of a repository in relation",
+      "line": 212
+    },
+    {
+      "text": "/// to Zed's project root.",
+      "line": 213
+    },
+    {
+      "text": "/// In the majority of the cases, this is the folder that contains the .git folder.",
+      "line": 214
+    },
+    {
+      "text": "/// But if a sub-folder of a git repository is opened, this corresponds to the",
+      "line": 215
+    },
+    {
+      "text": "/// project root and the .git folder is located in a parent directory.",
+      "line": 216
+    },
+    {
+      "text": "/// Returns true if the given path is a child of the work directory.",
+      "line": 236
+    },
+    {
+      "text": "///",
+      "line": 237
+    },
+    {
+      "text": "/// Note that the path may not be a member of this repository, if there",
+      "line": 238
+    },
+    {
+      "text": "/// is a repository in a directory between these two paths",
+      "line": 239
+    },
+    {
+      "text": "/// external .git folder in a parent folder of the project root.",
+      "line": 240
+    },
+    {
+      "text": "/// Exclude files for all git repositories in the worktree, indexed by their absolute path.",
+      "line": 262
+    },
+    {
+      "text": "/// The boolean indicates whether the gitignore needs to be updated.",
+      "line": 263
+    },
+    {
+      "text": "/// All of the gitignore files in the worktree, indexed by their absolute path.",
+      "line": 265
+    },
+    {
+      "text": "/// The boolean indicates whether the gitignore needs to be updated.",
+      "line": 266
+    },
+    {
+      "text": "/// All of the git repositories in the worktree, indexed by the project entry",
+      "line": 268
+    },
+    {
+      "text": "/// id of their parent directory.",
+      "line": 269
+    },
+    {
+      "text": "/// The file handle of the worktree root",
+      "line": 271
+    },
+    {
+      "text": "/// (so we can find it after it's been moved)",
+      "line": 272
+    },
+    {
+      "text": "/// Maps canonical absolute paths of externally watched symlinked directories",
+      "line": 274
+    },
+    {
+      "text": "/// to their relative paths within the worktree, used to translate FSEvents",
+      "line": 275
+    },
+    {
+      "text": "/// canonical-path events back to worktree-relative paths.",
+      "line": 276
+    },
+    {
+      "text": "/// The entries that were removed from the snapshot as part of the current",
+      "line": 293
+    },
+    {
+      "text": "/// update. Their entry ids may be re-used if the same inode is discovered",
+      "line": 294
+    },
+    {
+      "text": "/// at a new path, or if the given path is re-created after being deleted.",
+      "line": 295
+    },
+    {
+      "text": "///",
+      "line": 296
+    },
+    {
+      "text": "/// Symlink aliases inside the worktree share their inode (and usually mtime)",
+      "line": 297
+    },
+    {
+      "text": "/// with the symlink target, so an inode may correspond to several entries.",
+      "line": 298
+    },
+    {
+      "text": "/// The path index allows an exact match to take precedence over the",
+      "line": 299
+    },
+    {
+      "text": "/// inode-based rename heuristics in that case.",
+      "line": 300
+    },
+    {
+      "text": "/// Absolute path to the original .git entry that caused us to create this repository.",
+      "line": 398
+    },
+    {
+      "text": "///",
+      "line": 399
+    },
+    {
+      "text": "/// This is normally a directory, but may be a \"gitfile\" that points to a directory elsewhere",
+      "line": 400
+    },
+    {
+      "text": "/// (whose path we then store in `repository_dir_abs_path`).",
+      "line": 401
+    },
+    {
+      "text": "/// Absolute path to the \"commondir\" for this repository.",
+      "line": 403
+    },
+    {
+      "text": "///",
+      "line": 404
+    },
+    {
+      "text": "/// This is always a directory. For a normal repository, this is the same as",
+      "line": 405
+    },
+    {
+      "text": "/// `dot_git_abs_path`. For a linked worktree, this is the main repo's `.git`",
+      "line": 406
+    },
+    {
+      "text": "/// directory (resolved from the worktree's `commondir` file). For a submodule,",
+      "line": 407
+    },
+    {
+      "text": "/// this equals `repository_dir_abs_path` (submodules don't have a `commondir`",
+      "line": 408
+    },
+    {
+      "text": "/// file).",
+      "line": 409
+    },
+    {
+      "text": "/// Absolute path to the directory holding the repository's state.",
+      "line": 411
+    },
+    {
+      "text": "///",
+      "line": 412
+    },
+    {
+      "text": "/// For a normal repository, this is a directory and coincides with `dot_git_abs_path` and",
+      "line": 413
+    },
+    {
+      "text": "/// `common_dir_abs_path`. For a submodule or worktree, this is some subdirectory of the",
+      "line": 414
+    },
+    {
+      "text": "/// commondir like `/project/.git/modules/foo`.",
+      "line": 415
+    },
+    {
+      "text": "/// The worktree root itself has been deleted (for single-file worktrees)",
+      "line": 489
+    },
+    {
+      "text": "// Apply updates to a separate snapshot in a background task, then",
+      "line": 680
+    },
+    {
+      "text": "// send them to a foreground task which updates the model.",
+      "line": 681
+    },
+    {
+      "text": "// On the foreground task, update to the latest snapshot and notify",
+      "line": 697
+    },
+    {
+      "text": "// any update observer of all updates that led to that snapshot.",
+      "line": 698
+    },
+    {
+      "text": "// The watch channel delivers an initial signal before",
+      "line": 704
+    },
+    {
+      "text": "// any real updates arrive. Skip these spurious wakeups.",
+      "line": 705
+    },
+    {
+      "text": "// Replace the snapshot, keeping the previous one around so we can",
+      "line": 721
+    },
+    {
+      "text": "// resolve the paths of removed entries (the new snapshot no longer",
+      "line": 722
+    },
+    {
+      "text": "// contains them, and the wire format only carries their ids).",
+      "line": 723
+    },
+    {
+      "text": "// Remote updates don't distinguish creation from",
+      "line": 737
+    },
+    {
+      "text": "// modification, so report `AddedOrUpdated`.",
+      "line": 738
+    },
+    {
+      "text": "// While the `use_trash` field is deprecated but not removed, we",
+      "line": 1215
+    },
+    {
+      "text": "// still need to support either trashing or deleting the file.",
+      "line": 1216
+    },
+    {
+      "text": "// Otherwise, if an older client sends the `DeleteProjectEntry {",
+      "line": 1217
+    },
+    {
+      "text": "// use_trash: true }` rather than the newer `TrashProjectEntry`, and",
+      "line": 1218
+    },
+    {
+      "text": "// the flag was ignored, we'd permanently delete a file that was",
+      "line": 1219
+    },
+    {
+      "text": "// actually meant to be trashed.",
+      "line": 1220
+    },
+    {
+      "text": "/// For visible worktrees, returns the path with the worktree name as the first component.",
+      "line": 1295
+    },
+    {
+      "text": "/// Otherwise, returns an absolute path.",
+      "line": 1296
+    },
+    {
+      "text": "// Cleans up old always included entries to ensure they get updated properly. Otherwise,",
+      "line": 1358
+    },
+    {
+      "text": "// nested always included entries may not get updated and will result in out-of-date info.",
+      "line": 1359
+    },
+    {
+      "text": "// A change to a repository's git state is signaled by bumping",
+      "line": 1562
+    },
+    {
+      "text": "// `git_dir_scan_id`, and the diff below detects it via `!=`. If the",
+      "line": 1563
+    },
+    {
+      "text": "// value ever regresses (e.g. a rescan re-inserting the repository",
+      "line": 1564
+    },
+    {
+      "text": "// with a fresh scan id of 0), a bump from the same cycle is wiped",
+      "line": 1565
+    },
+    {
+      "text": "// out and the corresponding git update is silently lost.",
+      "line": 1566
+    },
+    {
+      "text": "// WARN: Temporary workaround for #27283.",
+      "line": 1742
+    },
+    {
+      "text": "//       We are not efficient with our memory usage per file, and use in excess of 64GB for a 10GB file",
+      "line": 1743
+    },
+    {
+      "text": "//       Therefore, as a temporary workaround to prevent system freezes, we just bail before opening a file",
+      "line": 1744
+    },
+    {
+      "text": "//       if it is too large",
+      "line": 1745
+    },
+    {
+      "text": "//       5GB seems to be more reasonable, peaking at ~16GB, while 6GB jumps up to >24GB which seems like a",
+      "line": 1746
+    },
+    {
+      "text": "//       reasonable limit",
+      "line": 1747
+    },
+    {
+      "text": "// 6GB",
+      "line": 1748
+    },
+    {
+      "text": "/// Find the lowest path in the worktree's datastructures that is an ancestor",
+      "line": 1797
+    },
+    {
+      "text": "// For UTF-8, use the optimized `fs.save` which writes Rope chunks directly to disk",
+      "line": 1888
+    },
+    {
+      "text": "// without allocating a contiguous string.",
+      "line": 1889
+    },
+    {
+      "text": "// For legacy encodings (e.g. Shift-JIS), we fall back to converting the entire Rope",
+      "line": 1894
+    },
+    {
+      "text": "// to a String/Bytes in memory before writing.",
+      "line": 1895
+    },
+    {
+      "text": "//",
+      "line": 1896
+    },
+    {
+      "text": "// Note: This is inefficient for very large files compared to the streaming approach above,",
+      "line": 1897
+    },
+    {
+      "text": "// but supporting streaming writes for arbitrary encodings would require a significant",
+      "line": 1898
+    },
+    {
+      "text": "// refactor of the `fs` crate to expose a Writer interface.",
+      "line": 1899
+    },
+    {
+      "text": "// Do not allow copying the same file to itself.",
+      "line": 2051
+    },
+    {
+      "text": "// todo(lw): Hot foreground spawn",
+      "line": 2193
+    },
+    {
+      "text": "// SSH projects use a special project ID of 0, and we need to",
+      "line": 2332
+    },
+    {
+      "text": "// remap it to the correct one here.",
+      "line": 2333
+    },
+    {
+      "text": "// The `use_trash` field is being deprecated but it's still required",
+      "line": 2438
+    },
+    {
+      "text": "// in the message, hence the `#[allow(deprecated)]` attribute.",
+      "line": 2439
+    },
+    {
+      "text": "// TODO:",
+      "line": 2586
+    },
+    {
+      "text": "// Consider the following:",
+      "line": 2587
+    },
+    {
+      "text": "//",
+      "line": 2588
+    },
+    {
+      "text": "// ```rust",
+      "line": 2589
+    },
+    {
+      "text": "// let abs_path: Arc<Path> = snapshot.abs_path(); // e.g. \"C:\\Users\\user\\Desktop\\project\"",
+      "line": 2590
+    },
+    {
+      "text": "// let some_non_trimmed_path = Path::new(\"\\\\\\\\?\\\\C:\\\\Users\\\\user\\\\Desktop\\\\project\\\\main.rs\");",
+      "line": 2591
+    },
+    {
+      "text": "// // The caller perform some actions here:",
+      "line": 2592
+    },
+    {
+      "text": "// some_non_trimmed_path.strip_prefix(abs_path);  // This fails",
+      "line": 2593
+    },
+    {
+      "text": "// some_non_trimmed_path.starts_with(abs_path);   // This fails too",
+      "line": 2594
+    },
+    {
+      "text": "// ```",
+      "line": 2595
+    },
+    {
+      "text": "//",
+      "line": 2596
+    },
+    {
+      "text": "// This is definitely a bug, but it's not clear if we should handle it here or not.",
+      "line": 2597
+    },
+    {
+      "text": "// Sent in separate messages.",
+      "line": 2645
+    },
+    {
+      "text": "// A `None` from a completed scan is a real repo removal, whereas a `None`",
+      "line": 2784
+    },
+    {
+      "text": "// mid-scan may just mean the sender hasn't registered the root repo yet.",
+      "line": 2785
+    },
+    {
+      "text": "/// Returns `None` for a single file worktree, or `Some(self.abs_path())` if",
+      "line": 2925
+    },
+    {
+      "text": "/// it is a directory.",
+      "line": 2926
+    },
+    {
+      "text": "/// Whether `path` is gitignored, or lies inside a gitignored directory.",
+      "line": 2950
+    },
+    {
+      "text": "///",
+      "line": 2951
+    },
+    {
+      "text": "/// The contents of ignored directories aren't scanned until explicitly",
+      "line": 2952
+    },
+    {
+      "text": "/// expanded, so when `path` has no entry this falls back to the ignore",
+      "line": 2953
+    },
+    {
+      "text": "/// status of its nearest scanned ancestor.",
+      "line": 2954
+    },
+    {
+      "text": "/// Resolves a path to an executable using the following heuristics:",
+      "line": 2961
+    },
+    {
+      "text": "///",
+      "line": 2962
+    },
+    {
+      "text": "/// 1. If the path starts with `~`, it is expanded to the user's home directory.",
+      "line": 2963
+    },
+    {
+      "text": "/// 2. If the path is relative and contains more than one component,",
+      "line": 2964
+    },
+    {
+      "text": "///    it is joined to the worktree root path.",
+      "line": 2965
+    },
+    {
+      "text": "/// 3. If the path is relative and exists in the worktree",
+      "line": 2966
+    },
+    {
+      "text": "///    (even if falls under an exclusion filter),",
+      "line": 2967
+    },
+    {
+      "text": "///    it is joined to the worktree root path.",
+      "line": 2968
+    },
+    {
+      "text": "/// 4. Otherwise the path is returned unmodified.",
+      "line": 2969
+    },
+    {
+      "text": "///",
+      "line": 2970
+    },
+    {
+      "text": "/// Relative paths that do not exist in the worktree may",
+      "line": 2971
+    },
+    {
+      "text": "/// still be found using the `PATH` environment variable.",
+      "line": 2972
+    },
+    {
+      "text": "/// Maps an absolute path inside a scanned external (symlinked) directory,",
+      "line": 3002
+    },
+    {
+      "text": "/// given by its canonical form, to its path within this worktree.",
+      "line": 3003
+    },
+    {
+      "text": "// Keys are nested, so the nearest smaller key can be under a sibling",
+      "line": 3015
+    },
+    {
+      "text": "// directory. No key lies between it and `query`, so no ancestor of",
+      "line": 3016
+    },
+    {
+      "text": "// `query` below their common ancestor is a key. Retry from there.",
+      "line": 3017
+    },
+    {
+      "text": "// TODO - optimize, knowing that removed_entries are sorted.",
+      "line": 3051
+    },
+    {
+      "text": "// Sent in separate messages.",
+      "line": 3067
+    },
+    {
+      "text": "// Collect the `info/exclude` rules of every containing repository, not just",
+      "line": 3145
+    },
+    {
+      "text": "// the innermost one: a nested repository's files are still governed by the",
+      "line": 3146
+    },
+    {
+      "text": "// exclude rules of the outer repository that contains it.",
+      "line": 3147
+    },
+    {
+      "text": "// Stop at the repository containing the worktree root, but not at",
+      "line": 3161
+    },
+    {
+      "text": "// ones nested below it, where its rules still apply.",
+      "line": 3162
+    },
+    {
+      "text": "// An excluded symlink can share this inode without representing a rename",
+      "line": 3375
+    },
+    {
+      "text": "// If an entry with the same inode was removed from the worktree during this scan,",
+      "line": 3382
+    },
+    {
+      "text": "// then it *might* represent the same file or directory. But the OS might also have",
+      "line": 3383
+    },
+    {
+      "text": "// re-used the inode for a completely different file or directory.",
+      "line": 3384
+    },
+    {
+      "text": "//",
+      "line": 3385
+    },
+    {
+      "text": "// Conditionally reuse the old entry's id:",
+      "line": 3386
+    },
+    {
+      "text": "// * if the mtime is the same, the file was probably been renamed.",
+      "line": 3387
+    },
+    {
+      "text": "// * if the path is the same, the file may just have been updated",
+      "line": 3388
+    },
+    {
+      "text": "// When the caller preserves repository watches, the removal must not",
+      "line": 3481
+    },
+    {
+      "text": "// prune git repositories: either the subtree is about to be re-scanned,",
+      "line": 3482
+    },
+    {
+      "text": "// or its entries are being unloaded by depth deferral while the",
+      "line": 3483
+    },
+    {
+      "text": "// repositories stay active. Pruning here would transiently drop and",
+      "line": 3484
+    },
+    {
+      "text": "// then re-create them with fresh `RepositoryId`s.",
+      "line": 3485
+    },
+    {
+      "text": "// Only prune git repositories when the entries are being genuinely",
+      "line": 3585
+    },
+    {
+      "text": "// removed. During a recursive refresh (e.g. a watcher-forced rescan),",
+      "line": 3586
+    },
+    {
+      "text": "// the subtree is removed and immediately re-scanned; dropping the",
+      "line": 3587
+    },
+    {
+      "text": "// repositories here would make them flap, causing the GitStore to",
+      "line": 3588
+    },
+    {
+      "text": "// tear them down and re-create them with fresh `RepositoryId`s. Stale",
+      "line": 3589
+    },
+    {
+      "text": "// repositories are instead reaped authoritatively (against the actual",
+      "line": 3590
+    },
+    {
+      "text": "// filesystem) in `update_git_repositories`.",
+      "line": 3591
+    },
+    {
+      "text": "// Guard against repositories inside the repository metadata",
+      "line": 3612
+    },
+    {
+      "text": "// `dot_git_path.parent().is_none()` means `.git` directory is the opened worktree itself,",
+      "line": 3626
+    },
+    {
+      "text": "// no files inside that directory are tracked by git, so no need to build the repo around it",
+      "line": 3627
+    },
+    {
+      "text": "// A repository can be re-inserted when its `.git` entry is re-discovered, e.g.",
+      "line": 3723
+    },
+    {
+      "text": "// during a watcher-forced rescan. Carry the existing `git_dir_scan_id` forward",
+      "line": 3724
+    },
+    {
+      "text": "// in that case: the snapshot diff detects git changes by comparing scan ids, so",
+      "line": 3725
+    },
+    {
+      "text": "// resetting the id would wipe out a bump made earlier in the same scan cycle,",
+      "line": 3726
+    },
+    {
+      "text": "// silently dropping the corresponding git update. Deliberately don't bump the",
+      "line": 3727
+    },
+    {
+      "text": "// id here either: re-insertion is snapshot bookkeeping, not evidence that git",
+      "line": 3728
+    },
+    {
+      "text": "// state changed. It also happens on non-lossy paths (explicit refreshes,",
+      "line": 3729
+    },
+    {
+      "text": "// path-prefix scans) where we know nothing in `.git` changed, and a bump would",
+      "line": 3730
+    },
+    {
+      "text": "// trigger a spurious full reload of the repository's git state. Only",
+      "line": 3731
+    },
+    {
+      "text": "// `update_git_repositories` claims that git state changed, by stamping the",
+      "line": 3732
+    },
+    {
+      "text": "// current scan id.",
+      "line": 3733
+    },
+    {
+      "text": "/// Watches the directories inside a git directory that git writes ref updates to.",
+      "line": 3760
+    },
+    {
+      "text": "///",
+      "line": 3761
+    },
+    {
+      "text": "/// On Linux and FreeBSD the native file watcher is non-recursive, so a watch on the git",
+      "line": 3762
+    },
+    {
+      "text": "/// directory itself does not report changes to files nested below it, such as the loose",
+      "line": 3763
+    },
+    {
+      "text": "/// refs that git updates on commit, fetch, and branch operations. Watch the `refs` tree",
+      "line": 3764
+    },
+    {
+      "text": "/// (its directories are watched individually because branch names may contain slashes)",
+      "line": 3765
+    },
+    {
+      "text": "/// and, for repositories using the reftable backend, the `reftable` directory. On",
+      "line": 3766
+    },
+    {
+      "text": "/// platforms with recursive watchers these calls are deduplicated against the existing",
+      "line": 3767
+    },
+    {
+      "text": "/// recursive registration, making them effectively free.",
+      "line": 3768
+    },
+    {
+      "text": "/// Watches a directory and all of its descendant directories.",
+      "line": 3811
+    },
+    {
+      "text": "///",
+      "line": 3812
+    },
+    {
+      "text": "/// Each directory is watched before its children are enumerated, so that a child",
+      "line": 3813
+    },
+    {
+      "text": "/// created concurrently is either seen by the enumeration or reported by the watch.",
+      "line": 3814
+    },
+    {
+      "text": "// If we're in a bare repository, we are not inside a `.git` folder. In a",
+      "line": 3846
+    },
+    {
+      "text": "// bare repository, the root folder contains what would normally be in the",
+      "line": 3847
+    },
+    {
+      "text": "// `.git` folder, so `HEAD` and `config` must be files: source directories",
+      "line": 3848
+    },
+    {
+      "text": "// can contain entries with those names (`head` matches `HEAD` on",
+      "line": 3849
+    },
+    {
+      "text": "// case-insensitive filesystems).",
+      "line": 3850
+    },
+    {
+      "text": "//",
+      "line": 3851
+    },
+    {
+      "text": "// `HEAD` may be a symlink (`core.preferSymlinkRefs`) that dangles once its",
+      "line": 3852
+    },
+    {
+      "text": "// ref only lives in `packed-refs`; Git resolves it by name, so a broken",
+      "line": 3853
+    },
+    {
+      "text": "// link still counts.",
+      "line": 3854
+    },
+    {
+      "text": "/// Whether the path is a file or a symlink, without resolving the link.",
+      "line": 3858
+    },
+    {
+      "text": "/// Returns the last component of this handle's absolute path. If this handle refers to the root",
+      "line": 3973
+    },
+    {
+      "text": "/// of its worktree, then this method will return the name of the worktree itself.",
+      "line": 3974
+    },
+    {
+      "text": "/// Whether this entry is ignored by Git.",
+      "line": 4114
+    },
+    {
+      "text": "///",
+      "line": 4115
+    },
+    {
+      "text": "/// We only scan ignored entries once the directory is expanded and",
+      "line": 4116
+    },
+    {
+      "text": "/// exclude them from searches.",
+      "line": 4117
+    },
+    {
+      "text": "/// Whether this entry is hidden or inside hidden directory.",
+      "line": 4120
+    },
+    {
+      "text": "///",
+      "line": 4121
+    },
+    {
+      "text": "/// We only scan hidden entries once the directory is expanded.",
+      "line": 4122
+    },
+    {
+      "text": "/// Whether this entry is always included in searches.",
+      "line": 4125
+    },
+    {
+      "text": "///",
+      "line": 4126
+    },
+    {
+      "text": "/// This is used for entries that are always included in searches, even",
+      "line": 4127
+    },
+    {
+      "text": "/// if they are ignored by git. Overridden by file_scan_exclusions.",
+      "line": 4128
+    },
+    {
+      "text": "/// Whether this entry's canonical path is outside of the worktree.",
+      "line": 4131
+    },
+    {
+      "text": "/// This means the entry is only accessible from the worktree root via a",
+      "line": 4132
+    },
+    {
+      "text": "/// symlink.",
+      "line": 4133
+    },
+    {
+      "text": "///",
+      "line": 4134
+    },
+    {
+      "text": "/// We only scan entries outside of the worktree once the symlinked",
+      "line": 4135
+    },
+    {
+      "text": "/// directory is expanded.",
+      "line": 4136
+    },
+    {
+      "text": "/// Whether this entry is considered to be a `.env` file.",
+      "line": 4139
+    },
+    {
+      "text": "/// The entry's size on disk, in bytes.",
+      "line": 4141
+    },
+    {
+      "text": "/// A filesystem entry was was created.",
+      "line": 4157
+    },
+    {
+      "text": "/// A filesystem entry was removed.",
+      "line": 4159
+    },
+    {
+      "text": "/// A filesystem entry was updated.",
+      "line": 4161
+    },
+    {
+      "text": "/// A filesystem entry was either updated or added. We don't know",
+      "line": 4163
+    },
+    {
+      "text": "/// whether or not it already existed, because the path had not",
+      "line": 4164
+    },
+    {
+      "text": "/// been loaded before the event.",
+      "line": 4165
+    },
+    {
+      "text": "/// A filesystem entry was found during the initial scan of the worktree.",
+      "line": 4167
+    },
+    {
+      "text": "/// ID of the repository's working directory.",
+      "line": 4173
+    },
+    {
+      "text": "///",
+      "line": 4174
+    },
+    {
+      "text": "/// For a repo that's above the worktree root, this is the ID of the worktree root, and hence not unique.",
+      "line": 4175
+    },
+    {
+      "text": "/// It's included here to aid the GitStore in detecting when a repository's working directory is renamed.",
+      "line": 4176
+    },
+    {
+      "text": "/// For a normal git repository checkout, the absolute path to the .git directory.",
+      "line": 4180
+    },
+    {
+      "text": "/// For a worktree, the absolute path to the worktree's subdirectory inside the .git directory.",
+      "line": 4181
+    },
+    {
+      "text": "/// Whether this is a single-file worktree (root is a file, not a directory).",
+      "line": 4499
+    },
+    {
+      "text": "/// Used to determine if we should give up after repeated canonicalization failures.",
+      "line": 4500
+    },
+    {
+      "text": "// If the worktree root does not contain a git repository, then find",
+      "line": 4522
+    },
+    {
+      "text": "// the git repository in an ancestor directory. Find any gitignore files",
+      "line": 4523
+    },
+    {
+      "text": "// in ancestor directories.",
+      "line": 4524
+    },
+    {
+      "text": "// Perform an initial scan of the directory.",
+      "line": 4634
+    },
+    {
+      "text": "// Process any any FS events that occurred while performing the initial scan.",
+      "line": 4686
+    },
+    {
+      "text": "// For these events, update events cannot be as precise, because we didn't",
+      "line": 4687
+    },
+    {
+      "text": "// have the previous state loaded yet.",
+      "line": 4688
+    },
+    {
+      "text": "// With a deferred watch the initial scan ran with `NullWatcher`, so the Delta source inputs were not watched.",
+      "line": 4710
+    },
+    {
+      "text": "// Watch them now and read them again, as they may have changed in between.",
+      "line": 4711
+    },
+    {
+      "text": "// Continue processing events until the worktree is dropped.",
+      "line": 4716
+    },
+    {
+      "text": "// Process any path refresh requests from the worktree. Prioritize",
+      "line": 4725
+    },
+    {
+      "text": "// these before handling changes reported by the filesystem.",
+      "line": 4726
+    },
+    {
+      "text": "// If the symlink's real target is outside this worktree, the original path",
+      "line": 4897
+    },
+    {
+      "text": "// isn't visible to the worktree. Keep only the remapped symlink events.",
+      "line": 4898
+    },
+    {
+      "text": "/// Called when the worktree root can no longer be canonicalized. Uses the",
+      "line": 4925
+    },
+    {
+      "text": "/// open handle on the root to find where it moved to, and reports the new",
+      "line": 4926
+    },
+    {
+      "text": "/// location (or, for single-file worktrees, the deletion) to the worktree.",
+      "line": 4927
+    },
+    {
+      "text": "// For single-file worktrees, if we can't canonicalize and the file handle",
+      "line": 4962
+    },
+    {
+      "text": "// fallback also failed, the file is gone - close the worktree",
+      "line": 4963
+    },
+    {
+      "text": "// Check for events inside .git directories, so that we know which repositories need their git state reloaded.",
+      "line": 5003
+    },
+    {
+      "text": "//",
+      "line": 5004
+    },
+    {
+      "text": "// Certain directories may have FS changes, but do not lead to git data changes that Zed cares about.",
+      "line": 5005
+    },
+    {
+      "text": "// Ignore these, to avoid Zed unnecessarily rescanning git metadata.",
+      "line": 5006
+    },
+    {
+      "text": "// On Windows, creating or deleting a file directly inside `.git`",
+      "line": 5026
+    },
+    {
+      "text": "// updates the directory's last-write time, so the watcher reports a",
+      "line": 5027
+    },
+    {
+      "text": "// bare `.git` Changed event alongside the file's own event. When the",
+      "line": 5028
+    },
+    {
+      "text": "// file event is filtered out (e.g. git's transient `index.lock`), the",
+      "line": 5029
+    },
+    {
+      "text": "// bare event carries no information either, so acting on it would",
+      "line": 5030
+    },
+    {
+      "text": "// turn every ignored lock file into a git rescan. Since a rescan's",
+      "line": 5031
+    },
+    {
+      "text": "// own `git diff` can take `index.lock`, that feeds back into an",
+      "line": 5032
+    },
+    {
+      "text": "// infinite loop of rescans. So bare `.git` events are deferred here",
+      "line": 5033
+    },
+    {
+      "text": "// and only rescanned when nothing in the batch explains them; a",
+      "line": 5034
+    },
+    {
+      "text": "// standalone bare event (macOS coalescing) still triggers a rescan.",
+      "line": 5035
+    },
+    {
+      "text": "// New directories can appear under the `refs` tree at any time, e.g. when a",
+      "line": 5114
+    },
+    {
+      "text": "// remote is added or a branch name contains slashes. On platforms where the",
+      "line": 5115
+    },
+    {
+      "text": "// native watcher is non-recursive they need their own watches, or subsequent",
+      "line": 5116
+    },
+    {
+      "text": "// ref updates inside them would go unnoticed. The subtree is walked because",
+      "line": 5117
+    },
+    {
+      "text": "// nested directories may have been created before this watch took effect.",
+      "line": 5118
+    },
+    {
+      "text": "// A rescan event means the watcher lost sync and events under the",
+      "line": 5133
+    },
+    {
+      "text": "// rescanned path were dropped, possibly including events inside `.git`",
+      "line": 5134
+    },
+    {
+      "text": "// directories. Reload the git state of every repository with a git",
+      "line": 5135
+    },
+    {
+      "text": "// directory under the rescanned path, since changes there may have",
+      "line": 5136
+    },
+    {
+      "text": "// gone unseen.",
+      "line": 5137
+    },
+    {
+      "text": "// TODO: this strips the root case-sensitively, so on a case-insensitive",
+      "line": 5216
+    },
+    {
+      "text": "// volume an event whose casing differs from the canonical root is",
+      "line": 5217
+    },
+    {
+      "text": "// dropped. Once `fs` exposes per-volume case-sensitivity (e.g. on the",
+      "line": 5218
+    },
+    {
+      "text": "// `Fs` trait, with a per-volume cache + `FakeFs` support), fold this",
+      "line": 5219
+    },
+    {
+      "text": "// comparison on case-insensitive volumes.",
+      "line": 5220
+    },
+    {
+      "text": "// Process any path refresh requests before moving on to process",
+      "line": 5444
+    },
+    {
+      "text": "// the scan queue, so that user operations are prioritized.",
+      "line": 5445
+    },
+    {
+      "text": "// Send periodic progress updates to the worktree. Use an atomic counter",
+      "line": 5453
+    },
+    {
+      "text": "// to ensure that only one of the workers sends a progress update after",
+      "line": 5454
+    },
+    {
+      "text": "// the update interval elapses.",
+      "line": 5455
+    },
+    {
+      "text": "// Recursively load directories from the file system.",
+      "line": 5475
+    },
+    {
+      "text": "// Watch before reading so a child created after enumeration still",
+      "line": 5546
+    },
+    {
+      "text": "// produces an event.",
+      "line": 5547
+    },
+    {
+      "text": "//",
+      "line": 5548
+    },
+    {
+      "text": "// For external entries, watch the canonical (resolved) path so OS-level",
+      "line": 5549
+    },
+    {
+      "text": "// FS events on the real filesystem location are observed. The same",
+      "line": 5550
+    },
+    {
+      "text": "// canonical path is stored in both `external_canonical_to_relative`",
+      "line": 5551
+    },
+    {
+      "text": "// (for translating canonical-path FS events back to worktree-relative",
+      "line": 5552
+    },
+    {
+      "text": "// paths) and `watched_dir_abs_paths_by_entry_id` (used by `remove_path`",
+      "line": 5553
+    },
+    {
+      "text": "// to know which abs path to unwatch), so both cleanup paths agree on",
+      "line": 5554
+    },
+    {
+      "text": "// the path the watcher was actually registered on.",
+      "line": 5555
+    },
+    {
+      "text": "// Deletion cleanup needs the canonical path even if enumeration fails.",
+      "line": 5572
+    },
+    {
+      "text": "// Siblings sorted by name are in `RelPath` order, which leaves little",
+      "line": 5607
+    },
+    {
+      "text": "// sorting for `populate_dir` to do while it holds the lock.",
+      "line": 5608
+    },
+    {
+      "text": "// Ensure that .git and .gitignore are processed first.",
+      "line": 5610
+    },
+    {
+      "text": "// Other workers take ids at the same time, so taking one per child as",
+      "line": 5621
+    },
+    {
+      "text": "// it's read would interleave this directory's ids with theirs.",
+      "line": 5622
+    },
+    {
+      "text": "// Contiguous ids let `populate_dir` insert into `entries_by_id` in",
+      "line": 5623
+    },
+    {
+      "text": "// one place.",
+      "line": 5624
+    },
+    {
+      "text": "// `job.path` was checked above, so only the child can match.",
+      "line": 5668
+    },
+    {
+      "text": "// lazily canonicalize the root path in order to determine if",
+      "line": 5711
+    },
+    {
+      "text": "// symlinks point outside of the worktree.",
+      "line": 5712
+    },
+    {
+      "text": "// Avoid recursing until crash in the case of a recursive symlink",
+      "line": 5747
+    },
+    {
+      "text": "// Ids are only reused from removed entries and from children loaded",
+      "line": 5789
+    },
+    {
+      "text": "// earlier. The initial scan has neither, so it skips the lookups.",
+      "line": 5790
+    },
+    {
+      "text": "// Identify any subdirectories that should not be scanned.",
+      "line": 5793
+    },
+    {
+      "text": "/// All list arguments should be sorted before calling this function",
+      "line": 5830
+    },
+    {
+      "text": "// grab metadata for all requested paths",
+      "line": 5839
+    },
+    {
+      "text": "// If we're on a case-insensitive filesystem (default on macOS), we want",
+      "line": 5848
+    },
+    {
+      "text": "// to only ignore metadata for non-symlink files if their absolute-path matches",
+      "line": 5849
+    },
+    {
+      "text": "// the canonical-path.",
+      "line": 5850
+    },
+    {
+      "text": "// Because if not, this might be a case-only-renaming (`mv test.txt TEST.TXT`)",
+      "line": 5851
+    },
+    {
+      "text": "// and we want to ignore the metadata for the old path (`test.txt`) so it's",
+      "line": 5852
+    },
+    {
+      "text": "// treated as removed.",
+      "line": 5853
+    },
+    {
+      "text": "// Remove any entries for paths that no longer exist or are being recursively",
+      "line": 5881
+    },
+    {
+      "text": "// refreshed. Do this before adding any new entries, so that renames can be",
+      "line": 5882
+    },
+    {
+      "text": "// detected regardless of the order of the paths.",
+      "line": 5883
+    },
+    {
+      "text": "// Process any path refresh requests before moving on to process",
+      "line": 6047
+    },
+    {
+      "text": "// the queue of ignore statuses.",
+      "line": 6048
+    },
+    {
+      "text": "// Recursively process directories whose ignores have changed.",
+      "line": 6056
+    },
+    {
+      "text": "// First pass: collect updates and drop stale entries without awaiting.",
+      "line": 6073
+    },
+    {
+      "text": "// Load gitignores asynchronously (outside the lock)",
+      "line": 6134
+    },
+    {
+      "text": "// Second pass: apply updates.",
+      "line": 6145
+    },
+    {
+      "text": "// Scan any unloaded directories that became scannable: no longer",
+      "line": 6249
+    },
+    {
+      "text": "// ignored, or newly inside a repository that exempts them from",
+      "line": 6250
+    },
+    {
+      "text": "// the scan depth limit.",
+      "line": 6251
+    },
+    {
+      "text": "// Several repositories can share a git directory: a linked worktree's",
+      "line": 6362
+    },
+    {
+      "text": "// commondir is the main checkout's `.git`, so a ref update there must",
+      "line": 6363
+    },
+    {
+      "text": "// refresh every repository that reads from it.",
+      "line": 6364
+    },
+    {
+      "text": "// A `.git` path outside the worktree root is not",
+      "line": 6384
+    },
+    {
+      "text": "// ours to register. This happens legitimately when",
+      "line": 6385
+    },
+    {
+      "text": "// `.git` is a gitfile pointing outside the worktree",
+      "line": 6386
+    },
+    {
+      "text": "// (linked worktrees and submodules), and also when",
+      "line": 6387
+    },
+    {
+      "text": "// a rescan of a linked worktree's commondir arrives",
+      "line": 6388
+    },
+    {
+      "text": "// after the worktree's repository has already been",
+      "line": 6389
+    },
+    {
+      "text": "// unregistered.",
+      "line": 6390
+    },
+    {
+      "text": "// Remove any git repositories whose .git entry no longer exists.",
+      "line": 6443
+    },
+    {
+      "text": "// Only drop a repository when we can positively confirm that its git",
+      "line": 6458
+    },
+    {
+      "text": "// directory is gone. `metadata` returns `Ok(None)` for a confirmed",
+      "line": 6459
+    },
+    {
+      "text": "// absence, but `Err(_)` for a transient failure (which can happen",
+      "line": 6460
+    },
+    {
+      "text": "// under heavy filesystem churn). Treating an error as a deletion",
+      "line": 6461
+    },
+    {
+      "text": "// makes the repository flap out of and back into the snapshot,",
+      "line": 6462
+    },
+    {
+      "text": "// causing the GitStore to repeatedly tear it down and re-create it",
+      "line": 6463
+    },
+    {
+      "text": "// with a fresh `RepositoryId`. So preserve the repository unless the",
+      "line": 6464
+    },
+    {
+      "text": "// `.git` entry is confirmed absent.",
+      "line": 6465
+    },
+    {
+      "text": "// If we've ever scanned it, keep scanning",
+      "line": 6524
+    },
+    {
+      "text": "// Unless $HOME is itself the worktree root, don't consider it as a",
+      "line": 6558
+    },
+    {
+      "text": "// containing git repository---expensive and likely unwanted.",
+      "line": 6559
+    },
+    {
+      "text": "// Check whether the directory or file called `.git` exists (in the",
+      "line": 6569
+    },
+    {
+      "text": "// case of worktrees it's a file.)",
+      "line": 6570
+    },
+    {
+      "text": "// We canonicalize, since the FS events use the canonicalized path.",
+      "line": 6577
+    },
+    {
+      "text": "// We associate the external git repo with our root folder and",
+      "line": 6602
+    },
+    {
+      "text": "// also mark where in the git repo the root folder is located.",
+      "line": 6603
+    },
+    {
+      "text": "// Identify which paths have changed. Use the known set of changed",
+      "line": 6662
+    },
+    {
+      "text": "// parent paths to optimize the search.",
+      "line": 6663
+    },
+    {
+      "text": "// If the worktree was not fully initialized when this event was generated,",
+      "line": 6700
+    },
+    {
+      "text": "// we can't know whether this entry was added during the scan or whether",
+      "line": 6701
+    },
+    {
+      "text": "// it was merely updated.",
+      "line": 6702
+    },
+    {
+      "text": "// When the worktree's FS event stream sometimes delivers \"redundant\" events for FS changes that",
+      "line": 6814
+    },
+    {
+      "text": "// occurred before the worktree was constructed. These events can cause the worktree to perform",
+      "line": 6815
+    },
+    {
+      "text": "// extra directory scans, and emit extra scan-state notifications.",
+      "line": 6816
+    },
+    {
+      "text": "//",
+      "line": 6817
+    },
+    {
+      "text": "// This function mutates the worktree's directory and waits for those mutations to be picked up,",
+      "line": 6818
+    },
+    {
+      "text": "// to ensure that all redundant FS events have already been processed.",
+      "line": 6819
+    },
+    {
+      "text": "// Subscribe to events BEFORE creating the file to avoid race condition",
+      "line": 6834
+    },
+    {
+      "text": "// where events fire before subscription is set up",
+      "line": 6835
+    },
+    {
+      "text": "// Check if condition is already met before waiting for events",
+      "line": 6842
+    },
+    {
+      "text": "// Use select to avoid blocking indefinitely if events are delayed",
+      "line": 6850
+    },
+    {
+      "text": "// Check if condition is already met before waiting for events",
+      "line": 6868
+    },
+    {
+      "text": "// Use select to avoid blocking indefinitely if events are delayed",
+      "line": 6876
+    },
+    {
+      "text": "// This function is similar to flush_fs_events, except that it waits for events to be flushed in",
+      "line": 6896
+    },
+    {
+      "text": "// the .git folder of the root repository.",
+      "line": 6897
+    },
+    {
+      "text": "// The reason for its existence is that a repository's .git folder might live *outside* of the",
+      "line": 6898
+    },
+    {
+      "text": "// worktree and thus its FS events might go through a different path.",
+      "line": 6899
+    },
+    {
+      "text": "// In order to flush those, we need to create artificial events in the .git folder and wait",
+      "line": 6900
+    },
+    {
+      "text": "// for the repository to be reloaded.",
+      "line": 6901
+    },
+    {
+      "text": "// let repository = tree.repositories.first().unwrap();",
+      "line": 6926
+    },
+    {
+      "text": "// Subscribe to events BEFORE creating the file to avoid race condition",
+      "line": 6942
+    },
+    {
+      "text": "// where events fire before subscription is set up",
+      "line": 6943
+    },
+    {
+      "text": "// Use select to avoid blocking indefinitely if events are delayed",
+      "line": 6950
+    },
+    {
+      "text": "// Use select to avoid blocking indefinitely if events are delayed",
+      "line": 6968
+    },
+    {
+      "text": "// On macOS an FS event can rarely be dropped while notify's shared FSEventStream",
+      "line": 6992
+    },
+    {
+      "text": "// is being swapped out by a concurrent watch/unwatch: events already queued for",
+      "line": 6993
+    },
+    {
+      "text": "// the old stream's callback are discarded when it is stopped. A dropped sentinel",
+      "line": 6994
+    },
+    {
+      "text": "// event would park the test forever, so touch the sentinel again to emit a fresh",
+      "line": 6995
+    },
+    {
+      "text": "// event on the current stream.",
+      "line": 6996
+    },
+    {
+      "text": "/// Returns true if `git_dir` is a Git submodule's git directory.",
+      "line": 7420
+    },
+    {
+      "text": "///",
+      "line": 7421
+    },
+    {
+      "text": "/// Submodules store their git directory inside the superproject at",
+      "line": 7422
+    },
+    {
+      "text": "/// `<superproject>/.git/modules/<name>`. Unlike a linked worktree, a submodule",
+      "line": 7423
+    },
+    {
+      "text": "/// is an independent project whose identity is its own working directory, so its",
+      "line": 7424
+    },
+    {
+      "text": "/// path must not be resolved to the superproject's `.git/modules/...` directory",
+      "line": 7425
+    },
+    {
+      "text": "/// (from which the working directory cannot be derived).",
+      "line": 7426
+    },
+    {
+      "text": "/// Reads and decodes a file straight into a [`Rope`].",
+      "line": 7755
+    },
+    {
+      "text": "/// The returned rope has already had its line endings normalized, the",
+      "line": 7756
+    },
+    {
+      "text": "/// [`LineEnding`] detected before normalizing is returned alongside it.",
+      "line": 7757
+    },
+    {
+      "text": "/// Streams a presumed-UTF-8 file into a [`Rope`], normalizing line endings as it",
+      "line": 7800
+    },
+    {
+      "text": "/// goes.",
+      "line": 7801
+    },
+    {
+      "text": "///",
+      "line": 7802
+    },
+    {
+      "text": "/// Returns `None` if the file turns out not to be plain UTF-8, in which case the",
+      "line": 7803
+    },
+    {
+      "text": "/// caller re-reads it and decodes it the slow way. `prefix` is the portion of",
+      "line": 7804
+    },
+    {
+      "text": "/// the file already consumed from `file` for encoding detection.",
+      "line": 7805
+    },
+    {
+      "text": "// Fill a whole block before decoding, so that each `Rope::push` gets a",
+      "line": 7821
+    },
+    {
+      "text": "// slice large enough to build its chunks in parallel.",
+      "line": 7822
+    },
+    {
+      "text": "// Decode as much of `pending` as forms complete UTF-8.",
+      "line": 7834
+    },
+    {
+      "text": "// A multi-byte character straddling the block boundary; the rest of",
+      "line": 7837
+    },
+    {
+      "text": "// it arrives with the next block.",
+      "line": 7838
+    },
+    {
+      "text": "// Genuinely not UTF-8, or truncated at EOF: fall back.",
+      "line": 7840
+    },
+    {
+      "text": "// Hold back a trailing carriage return until we know what follows it.",
+      "line": 7844
+    },
+    {
+      "text": "// ISO-2022-JP and friends are valid UTF-8 but carry escape sequences, so",
+      "line": 7854
+    },
+    {
+      "text": "// they need the full-file encoding detector rather than this fast path.",
+      "line": 7855
+    },
+    {
+      "text": "// `LineEnding::detect` only inspects the first 1000 bytes, so the first",
+      "line": 7860
+    },
+    {
+      "text": "// block gives the same answer the whole file would.",
+      "line": 7861
+    },
+    {
+      "text": "// At EOF everything should have been consumed. Anything left over is a",
+      "line": 7876
+    },
+    {
+      "text": "// truncated multi-byte sequence, which means this is not valid UTF-8.",
+      "line": 7877
+    },
+    {
+      "text": "/// Appends `text` to `rope`, rewriting CRLF and lone CR as LF, matching",
+      "line": 7885
+    },
+    {
+      "text": "/// [`LineEnding::normalize`]. `scratch` is reused across calls.",
+      "line": 7886
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 7915
+    }
+  ],
+  "production_lines": 7915,
+  "production_bytes": 294495,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 7916,
+      "end_line": 8482
+    }
+  ]
+}

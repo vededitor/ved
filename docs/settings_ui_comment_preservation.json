@@ -1,0 +1,1517 @@
+{
+  "source": "crates/settings_ui/src/settings_ui.rs",
+  "comments": [
+    {
+      "source_line": 81,
+      "text": "/// Minimizes the settings UI window.",
+      "marker": "settings_ui.rs:81",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 83,
+      "text": "/// Toggles focus between the navbar and the main content.",
+      "marker": "settings_ui.rs:83",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 85,
+      "text": "/// Expands the navigation entry.",
+      "marker": "settings_ui.rs:85",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 87,
+      "text": "/// Collapses the navigation entry.",
+      "marker": "settings_ui.rs:87",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 89,
+      "text": "/// Focuses the next file in the file list.",
+      "marker": "settings_ui.rs:89",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 91,
+      "text": "/// Focuses the previous file in the file list.",
+      "marker": "settings_ui.rs:91",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 93,
+      "text": "/// Opens an editor for the current file",
+      "marker": "settings_ui.rs:93",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 95,
+      "text": "/// Focuses the previous root navigation entry.",
+      "marker": "settings_ui.rs:95",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 97,
+      "text": "/// Focuses the next root navigation entry.",
+      "marker": "settings_ui.rs:97",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 99,
+      "text": "/// Focuses the first navigation entry.",
+      "marker": "settings_ui.rs:99",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 101,
+      "text": "/// Focuses the last navigation entry.",
+      "marker": "settings_ui.rs:101",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 103,
+      "text": "/// Focuses and opens the next navigation entry without moving focus to content.",
+      "marker": "settings_ui.rs:103",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 105,
+      "text": "/// Focuses and opens the previous navigation entry without moving focus to content.",
+      "marker": "settings_ui.rs:105",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 117,
+      "text": "/// Tells us whether the setting is overridden by the currently selected",
+      "marker": "settings_ui.rs:117",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 118,
+      "text": "/// organization's settings. Takes the organization configuration and the",
+      "marker": "settings_ui.rs:118",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 119,
+      "text": "/// resolved settings value, and returns `Some(...)` if the organization",
+      "marker": "settings_ui.rs:119",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 120,
+      "text": "/// overrides the setting, otherwise `None`.",
+      "marker": "settings_ui.rs:120",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 123,
+      "text": "/// A json-path-like string that gives a unique-ish string that identifies",
+      "marker": "settings_ui.rs:123",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 124,
+      "text": "/// where in the JSON the setting is defined.",
+      "marker": "settings_ui.rs:124",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 125,
+      "text": "///",
+      "marker": "settings_ui.rs:125",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 126,
+      "text": "/// The syntax is `jq`-like, but modified slightly to be URL-safe (and",
+      "marker": "settings_ui.rs:126",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 127,
+      "text": "/// without the leading dot), e.g. `foo.bar`.",
+      "marker": "settings_ui.rs:127",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 128,
+      "text": "///",
+      "marker": "settings_ui.rs:128",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 129,
+      "text": "/// They are URL-safe (this is important since links are the main use-case",
+      "marker": "settings_ui.rs:129",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 130,
+      "text": "/// for these paths).",
+      "marker": "settings_ui.rs:130",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 131,
+      "text": "///",
+      "marker": "settings_ui.rs:131",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 132,
+      "text": "/// There are a couple of special cases:",
+      "marker": "settings_ui.rs:132",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 133,
+      "text": "/// - discrimminants are represented with a trailing `$`, for example",
+      "marker": "settings_ui.rs:133",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 134,
+      "text": "/// `terminal.working_directory$`. This is to distinguish the discrimminant",
+      "marker": "settings_ui.rs:134",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 135,
+      "text": "/// setting (i.e. the setting that changes whether the value is a string or",
+      "marker": "settings_ui.rs:135",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 136,
+      "text": "/// an object) from the setting in the case that it is a string.",
+      "marker": "settings_ui.rs:136",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 137,
+      "text": "/// - language-specific settings begin `languages.$(language)`. Links",
+      "marker": "settings_ui.rs:137",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 138,
+      "text": "/// targeting these settings should take the form `languages/Rust/...`, for",
+      "marker": "settings_ui.rs:138",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 139,
+      "text": "/// example, but are not currently supported.",
+      "marker": "settings_ui.rs:139",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 149,
+      "text": "// manual impl because derive puts a Copy bound on T, which is inaccurate in our case",
+      "marker": "settings_ui.rs:149",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 152,
+      "text": "/// Helper for unimplemented settings, used in combination with `SettingField::unimplemented`",
+      "marker": "settings_ui.rs:152",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 153,
+      "text": "/// to keep the setting around in the UI with valid pick and write implementations, but don't actually try to render it.",
+      "marker": "settings_ui.rs:153",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 154,
+      "text": "/// TODO(settings_ui): In non-dev builds (`#[cfg(not(debug_assertions))]`) make this render as edit-in-json",
+      "marker": "settings_ui.rs:154",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 165,
+      "text": "/// Helper for settings with types that are not yet implemented.",
+      "marker": "settings_ui.rs:165",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 180,
+      "text": "// Returns the file this value was set in and true, or File::Default and false to indicate it was not found in any file (missing default)",
+      "marker": "settings_ui.rs:180",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 259,
+      "text": "// todo(settings_ui): Don't log err",
+      "marker": "settings_ui.rs:259",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 683,
+      "text": "// please semicolon stay on next line",
+      "marker": "settings_ui.rs:683",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 783,
+      "text": "/// Assumes a settings GUI window is already open",
+      "marker": "settings_ui.rs:783",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 874,
+      "text": "// We have to defer this to get the workspace off the stack.",
+      "marker": "settings_ui.rs:874",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 911,
+      "text": "// Do not make the settings window thinner than this,",
+      "marker": "settings_ui.rs:911",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 912,
+      "text": "// otherwise, the space used to display the actual content",
+      "marker": "settings_ui.rs:912",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 913,
+      "text": "// gets so small that certain sections grow too tall due",
+      "marker": "settings_ui.rs:913",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 914,
+      "text": "// to intense text wrapping.",
+      "marker": "settings_ui.rs:914",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 936,
+      "text": "/// The current sub page path that is selected.",
+      "marker": "settings_ui.rs:936",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 937,
+      "text": "/// If this is empty the selected page is rendered,",
+      "marker": "settings_ui.rs:937",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 938,
+      "text": "/// otherwise the last sub page gets rendered.",
+      "marker": "settings_ui.rs:938",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 939,
+      "text": "///",
+      "marker": "settings_ui.rs:939",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 940,
+      "text": "/// Global so that `pick` and `write` callbacks can access it",
+      "marker": "settings_ui.rs:940",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 941,
+      "text": "/// and use it to dynamically render sub pages (e.g. for language settings)",
+      "marker": "settings_ui.rs:941",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 967,
+      "text": "/// Cached settings file buffers to avoid repeated disk I/O on each settings change",
+      "marker": "settings_ui.rs:967",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 969,
+      "text": "/// Index into navbar_entries",
+      "marker": "settings_ui.rs:969",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 973,
+      "text": "/// [page_index][page_item_index] will be false",
+      "marker": "settings_ui.rs:973",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 974,
+      "text": "/// when the item is filtered out either by searches",
+      "marker": "settings_ui.rs:974",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 975,
+      "text": "/// or by the current file",
+      "marker": "settings_ui.rs:975",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 992,
+      "text": "/// Cached configuration views per provider, created lazily.",
+      "marker": "settings_ui.rs:992",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 995,
+      "text": "/// The provider whose configuration sub-page is currently open, if any.",
+      "marker": "settings_ui.rs:995",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 997,
+      "text": "/// Directory path of the skill whose share link was most recently copied,",
+      "marker": "settings_ui.rs:997",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 998,
+      "text": "/// used to show a transient \"copied\" checkmark on its share button.",
+      "marker": "settings_ui.rs:998",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1000,
+      "text": "/// State for the active \"add OpenAI/Anthropic-compatible provider\" form sub-page, if open.",
+      "marker": "settings_ui.rs:1000",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1002,
+      "text": "/// Stable focus handle for the LLM \"Add Provider\" button, so it can show a",
+      "marker": "settings_ui.rs:1002",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1003,
+      "text": "/// focus ring when the page auto-focuses it on open (which happens via mouse,",
+      "marker": "settings_ui.rs:1003",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1004,
+      "text": "/// where `focus_visible` styling would otherwise be suppressed).",
+      "marker": "settings_ui.rs:1004",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1006,
+      "text": "/// State for the active \"add/edit custom MCP server\" form sub-page, if open.",
+      "marker": "settings_ui.rs:1006",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1008,
+      "text": "/// Stable focus handle for the MCP \"Add Server\" button, so it can show a",
+      "marker": "settings_ui.rs:1008",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1009,
+      "text": "/// focus ring when the page auto-focuses it on open (which happens via mouse,",
+      "marker": "settings_ui.rs:1009",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1010,
+      "text": "/// where `focus_visible` styling would otherwise be suppressed).",
+      "marker": "settings_ui.rs:1010",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1012,
+      "text": "/// State for the active \"add/edit custom external agent\" form sub-page, if open.",
+      "marker": "settings_ui.rs:1012",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1014,
+      "text": "/// Stable focus handle for the external agents \"Add Agent\" button, so it can",
+      "marker": "settings_ui.rs:1014",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1015,
+      "text": "/// show a focus ring when the page auto-focuses it on open (which happens via",
+      "marker": "settings_ui.rs:1015",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1016,
+      "text": "/// mouse, where `focus_visible` styling would otherwise be suppressed).",
+      "marker": "settings_ui.rs:1016",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1409,
+      "text": "/// Shared layout for both JSON-backed and non-JSON-backed setting items.",
+      "marker": "settings_ui.rs:1409",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1410,
+      "text": "///",
+      "marker": "settings_ui.rs:1410",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1411,
+      "text": "/// Renders title + description on the left, control on the right, with",
+      "marker": "settings_ui.rs:1411",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1412,
+      "text": "/// optional reset button and copy-link icon.",
+      "marker": "settings_ui.rs:1412",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1424,
+      "text": "// Note: the row itself is intentionally not exposed as a labeled group.",
+      "marker": "settings_ui.rs:1424",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1425,
+      "text": "// Each control names and describes itself (via the setting title and",
+      "marker": "settings_ui.rs:1425",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1426,
+      "text": "// description), so adding a group with the same label here would make",
+      "marker": "settings_ui.rs:1426",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1427,
+      "text": "// screen readers announce the setting name twice.",
+      "marker": "settings_ui.rs:1427",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1687,
+      "text": "/// See [`SettingField.json_path`]",
+      "marker": "settings_ui.rs:1687",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1689,
+      "text": "/// Whether or not the settings in this sub page are configurable in settings.json",
+      "marker": "settings_ui.rs:1689",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1690,
+      "text": "/// Removes the \"Edit in settings.json\" button from the page.",
+      "marker": "settings_ui.rs:1690",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1731,
+      "text": "// Uses all settings.",
+      "marker": "settings_ui.rs:1731",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1732,
+      "text": "// Has a special name, and special set of settings",
+      "marker": "settings_ui.rs:1732",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1733,
+      "text": "// Uses a special name, and the user settings",
+      "marker": "settings_ui.rs:1733",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1823,
+      "text": "// Whenever settings are changed, it's possible that the changed",
+      "marker": "settings_ui.rs:1823",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1824,
+      "text": "// settings affects the rendering of the `SettingsWindow`, like is",
+      "marker": "settings_ui.rs:1824",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1825,
+      "text": "// the case with `ui_font_size`. When that happens, we need to",
+      "marker": "settings_ui.rs:1825",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1826,
+      "text": "// instruct the `ListState` to re-measure the list items, as the",
+      "marker": "settings_ui.rs:1826",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1827,
+      "text": "// list item heights may have changed depending on the new font",
+      "marker": "settings_ui.rs:1827",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1828,
+      "text": "// size.",
+      "marker": "settings_ui.rs:1828",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1958,
+      "text": "// We defer on the settings window (via `handle`) rather than using",
+      "marker": "settings_ui.rs:1958",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1959,
+      "text": "// the workspace's window from observe_new. When window.defer() runs",
+      "marker": "settings_ui.rs:1959",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1960,
+      "text": "// its callback, it calls handle.update() which temporarily removes",
+      "marker": "settings_ui.rs:1960",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1961,
+      "text": "// that window from cx.windows. If we deferred on the workspace's",
+      "marker": "settings_ui.rs:1961",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1962,
+      "text": "// window, then when fetch_files() tries to read ALL workspaces from",
+      "marker": "settings_ui.rs:1962",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1963,
+      "text": "// the store (including the newly created one), it would fail with",
+      "marker": "settings_ui.rs:1963",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1964,
+      "text": "// \"window not found\" because that workspace's window would be",
+      "marker": "settings_ui.rs:1964",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1965,
+      "text": "// temporarily removed from cx.windows for the duration of our callback.",
+      "marker": "settings_ui.rs:1965",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2087,
+      "text": "// We can only toggle root entries",
+      "marker": "settings_ui.rs:2087",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2435,
+      "text": "// PERF: We are currently searching all items even in project files",
+      "marker": "settings_ui.rs:2435",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2436,
+      "text": "// where many settings are filtered out, using the logic in filter_matches_to_file",
+      "marker": "settings_ui.rs:2436",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2437,
+      "text": "// we could only search relevant items based on the current file",
+      "marker": "settings_ui.rs:2437",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2541,
+      "text": "// Include the page title and a trailing spacer for scrolling final sections to the top.",
+      "marker": "settings_ui.rs:2541",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2556,
+      "text": "// PERF: doesn't have to be rebuilt, can just be filled with true. pages is constant once it is built",
+      "marker": "settings_ui.rs:2556",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2664,
+      "text": "// Navigating to another page dismisses the transient \"copied share",
+      "marker": "settings_ui.rs:2664",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2665,
+      "text": "// link\" checkmark shown on a Skills page row.",
+      "marker": "settings_ui.rs:2665",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2677,
+      "text": "// We only need to reset visible items when updating matches",
+      "marker": "settings_ui.rs:2677",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2678,
+      "text": "// and selecting a new page",
+      "marker": "settings_ui.rs:2678",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2774,
+      "text": "/// Changes the current settings file like [`Self::change_file`], but keeps",
+      "marker": "settings_ui.rs:2774",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2775,
+      "text": "/// the currently open sub-page stack when every sub-page in it is",
+      "marker": "settings_ui.rs:2775",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2776,
+      "text": "/// available in the new file's scope (e.g. switching a Skills sub-page",
+      "marker": "settings_ui.rs:2776",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2777,
+      "text": "/// between the user scope and a project scope).",
+      "marker": "settings_ui.rs:2777",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2805,
+      "text": "// The previously selected page may be filtered out in the new",
+      "marker": "settings_ui.rs:2805",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2806,
+      "text": "// scope (e.g. after deep-linking into a sub-page). Re-anchor",
+      "marker": "settings_ui.rs:2806",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2807,
+      "text": "// the navbar to the page containing the open sub-page, which",
+      "marker": "settings_ui.rs:2807",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2808,
+      "text": "// is visible because its sub-page link supports this scope.",
+      "marker": "settings_ui.rs:2808",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3003,
+      "text": "// TODO:",
+      "marker": "settings_ui.rs:3003",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3004,
+      "text": "//  Reconsider this after preview launch",
+      "marker": "settings_ui.rs:3004",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3005,
+      "text": "// fn file_location_str(&self) -> String {",
+      "marker": "settings_ui.rs:3005",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3006,
+      "text": "//     match &self.current_file {",
+      "marker": "settings_ui.rs:3006",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3007,
+      "text": "//         SettingsUiFile::User => \"settings.json\".to_string(),",
+      "marker": "settings_ui.rs:3007",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3008,
+      "text": "//         SettingsUiFile::Project((worktree_id, path)) => self",
+      "marker": "settings_ui.rs:3008",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3009,
+      "text": "//             .worktree_root_dirs",
+      "marker": "settings_ui.rs:3009",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3010,
+      "text": "//             .get(&worktree_id)",
+      "marker": "settings_ui.rs:3010",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3011,
+      "text": "//             .map(|directory_name| {",
+      "marker": "settings_ui.rs:3011",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3012,
+      "text": "//                 let path_style = PathStyle::local();",
+      "marker": "settings_ui.rs:3012",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3013,
+      "text": "//                 let file_path = path.join(paths::local_settings_file_relative_path());",
+      "marker": "settings_ui.rs:3013",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3014,
+      "text": "//                 format!(",
+      "marker": "settings_ui.rs:3014",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3015,
+      "text": "//                     \"{}{}{}\",",
+      "marker": "settings_ui.rs:3015",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3016,
+      "text": "//                     directory_name,",
+      "marker": "settings_ui.rs:3016",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3017,
+      "text": "//                     path_style.separator(),",
+      "marker": "settings_ui.rs:3017",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3018,
+      "text": "//                     file_path.display(path_style)",
+      "marker": "settings_ui.rs:3018",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3019,
+      "text": "//                 )",
+      "marker": "settings_ui.rs:3019",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3020,
+      "text": "//             })",
+      "marker": "settings_ui.rs:3020",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3021,
+      "text": "//             .expect(\"Current file should always be present in root dir map\"),",
+      "marker": "settings_ui.rs:3021",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3022,
+      "text": "//         SettingsUiFile::Server(file) => file.to_string(),",
+      "marker": "settings_ui.rs:3022",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3023,
+      "text": "//     }",
+      "marker": "settings_ui.rs:3023",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3024,
+      "text": "// }",
+      "marker": "settings_ui.rs:3024",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3384,
+      "text": "// Page scroll handle updates the active item index",
+      "marker": "settings_ui.rs:3384",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3385,
+      "text": "// in it's next paint call after using scroll_handle.scroll_to_top_of_item",
+      "marker": "settings_ui.rs:3385",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3386,
+      "text": "// The call after that updates the offset of the scroll handle. So to",
+      "marker": "settings_ui.rs:3386",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3387,
+      "text": "// ensure the scroll handle doesn't lag behind we need to render three frames",
+      "marker": "settings_ui.rs:3387",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3388,
+      "text": "// back to back.",
+      "marker": "settings_ui.rs:3388",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3485,
+      "text": "// Only offer scopes in which every sub-page in the stack is available.",
+      "marker": "settings_ui.rs:3485",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4034,
+      "text": "// Close the settings window",
+      "marker": "settings_ui.rs:4034",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4047,
+      "text": "// Keep Tab navigation within the sub-page content. Global",
+      "marker": "settings_ui.rs:4047",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4048,
+      "text": "// `focus_next` would otherwise wrap past the last control to",
+      "marker": "settings_ui.rs:4048",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4049,
+      "text": "// the navbar; instead, when focus leaves the content region we",
+      "marker": "settings_ui.rs:4049",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4050,
+      "text": "// wrap back to the first content tab stop.",
+      "marker": "settings_ui.rs:4050",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4062,
+      "text": "// for page header",
+      "marker": "settings_ui.rs:4062",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4082,
+      "text": "// We need to render the next item to ensure it's focus handle is in the element tree",
+      "marker": "settings_ui.rs:4082",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4106,
+      "text": "// for page header",
+      "marker": "settings_ui.rs:4106",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4114,
+      "text": "// We need to render the next item to ensure it's focus handle is in the element tree",
+      "marker": "settings_ui.rs:4114",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4166,
+      "text": "/// This function will create a new settings file if one doesn't exist",
+      "marker": "settings_ui.rs:4166",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4167,
+      "text": "/// if the current file is a project settings with a valid worktree id",
+      "marker": "settings_ui.rs:4167",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4168,
+      "text": "/// We do this because the settings ui allows initializing project settings",
+      "marker": "settings_ui.rs:4168",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4243,
+      "text": "// TODO: move zed::open_local_file() APIs to this crate, and",
+      "marker": "settings_ui.rs:4243",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4244,
+      "text": "// re-implement the \"initial_contents\" behavior",
+      "marker": "settings_ui.rs:4244",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4283,
+      "text": "// Server files are not editable",
+      "marker": "settings_ui.rs:4283",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4316,
+      "text": "// The list's first row is the page title, not a settings item.",
+      "marker": "settings_ui.rs:4316",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4367,
+      "text": "/// Push a dynamically-created sub-page with a custom render function.",
+      "marker": "settings_ui.rs:4367",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4368,
+      "text": "/// This is useful for nested sub-pages that aren't defined in the main pages list.",
+      "marker": "settings_ui.rs:4368",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4404,
+      "text": "/// If the creator is already the active sub-page, the open mode is applied",
+      "marker": "settings_ui.rs:4404",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4405,
+      "text": "/// to the existing form instead",
+      "marker": "settings_ui.rs:4405",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4494,
+      "text": "/// Navigate to a sub-page by its json_path.",
+      "marker": "settings_ui.rs:4494",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4495,
+      "text": "/// Returns true if the sub-page was found and pushed, false otherwise.",
+      "marker": "settings_ui.rs:4495",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4523,
+      "text": "/// Navigate to a setting by its json_path.",
+      "marker": "settings_ui.rs:4523",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4524,
+      "text": "/// Clears the sub-page stack and scrolls to the setting item.",
+      "marker": "settings_ui.rs:4524",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4525,
+      "text": "/// Returns true if the setting was found, false otherwise.",
+      "marker": "settings_ui.rs:4525",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4849,
+      "text": "// todo(settings_ui) error?",
+      "marker": "settings_ui.rs:4849",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5008,
+      "text": "/// Derives a human-readable label for assistive technology from a setting's",
+      "marker": "settings_ui.rs:5008",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5009,
+      "text": "/// JSON path, e.g. `\"buffer_font_size\"` becomes `\"Buffer Font Size\"`.",
+      "marker": "settings_ui.rs:5009",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5060,
+      "text": "// The JSON path uniquely identifies the setting this field edits, making",
+      "marker": "settings_ui.rs:5060",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5061,
+      "text": "// it a stable, collision-free element ID within the page.",
+      "marker": "settings_ui.rs:5061",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5096,
+      "text": "// todo(settings_ui) don't log err",
+      "marker": "settings_ui.rs:5096",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5137,
+      "text": "// todo(settings_ui) don't log err",
+      "marker": "settings_ui.rs:5137",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5179,
+      "text": "// todo(settings_ui) don't log err",
+      "marker": "settings_ui.rs:5179",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5222,
+      "text": "// todo(settings_ui) don't log err",
+      "marker": "settings_ui.rs:5222",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5248,
+      "text": "/// Wires the Expand/Collapse accessibility actions on a picker trigger button to",
+      "marker": "settings_ui.rs:5248",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5249,
+      "text": "/// the popover handle, so assistive technology can open and close the picker",
+      "marker": "settings_ui.rs:5249",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5250,
+      "text": "/// (used by UIA on Windows and AX on macOS; Linux/AT-SPI uses the click action).",
+      "marker": "settings_ui.rs:5250",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5311,
+      "text": "// todo(settings_ui) don't log err",
+      "marker": "settings_ui.rs:5311",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5372,
+      "text": "// todo(settings_ui) don't log err",
+      "marker": "settings_ui.rs:5372",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5433,
+      "text": "// todo(settings_ui) don't log err",
+      "marker": "settings_ui.rs:5433",
+      "v_files": [
+        "settingsui/source_comments.v"
+      ]
+    }
+  ]
+}

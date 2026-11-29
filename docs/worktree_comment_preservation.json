@@ -1,0 +1,2706 @@
+{
+  "source": "crates/worktree/src/worktree.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 86,
+      "marker": "worktree.rs:L86:C001",
+      "text": "/// How often the background scanner verifies that the worktree root still",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 87,
+      "marker": "worktree.rs:L87:C002",
+      "text": "/// exists at its recorded path. Native watchers report the root itself being",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 88,
+      "marker": "worktree.rs:L88:C003",
+      "text": "/// renamed or deleted, but not a rename of one of its ancestors, which leaves",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 89,
+      "marker": "worktree.rs:L89:C004",
+      "text": "/// the watcher silently attached to a path that no longer exists.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 92,
+      "marker": "worktree.rs:L92:C005",
+      "text": "/// A set of local or remote files that are being opened as part of a project.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 93,
+      "marker": "worktree.rs:L93:C006",
+      "text": "/// Responsible for tracking related FS (for local)/collab (for remote) events and corresponding updates.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 94,
+      "marker": "worktree.rs:L94:C007",
+      "text": "/// Stores git repositories data and the diagnostics for the file(s).",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 95,
+      "marker": "worktree.rs:L95:C008",
+      "text": "///",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 96,
+      "marker": "worktree.rs:L96:C009",
+      "text": "/// Has an absolute path, and may be set to be visible in Zed UI or not.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 97,
+      "marker": "worktree.rs:L97:C010",
+      "text": "/// May correspond to a directory or a single file.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 98,
+      "marker": "worktree.rs:L98:C011",
+      "text": "/// Possible examples:",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 99,
+      "marker": "worktree.rs:L99:C012",
+      "text": "/// * a drag and dropped file — may be added as an invisible, \"ephemeral\" entry to the current worktree",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 100,
+      "marker": "worktree.rs:L100:C013",
+      "text": "/// * a directory opened in Zed — may be added as a visible entry to the current worktree",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 101,
+      "marker": "worktree.rs:L101:C014",
+      "text": "///",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 102,
+      "marker": "worktree.rs:L102:C015",
+      "text": "/// Uses [`Entry`] to track the state of each file/directory, can look up absolute paths for entries.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 108,
+      "marker": "worktree.rs:L108:C016",
+      "text": "/// An entry, created in the worktree.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 111,
+      "marker": "worktree.rs:L111:C017",
+      "text": "/// Got created and indexed by the worktree, receiving a corresponding entry.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 113,
+      "marker": "worktree.rs:L113:C018",
+      "text": "/// Got created, but not indexed due to falling under exclusion filters.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 187,
+      "marker": "worktree.rs:L187:C019",
+      "text": "/// The absolute path of the worktree root.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 199,
+      "marker": "worktree.rs:L199:C020",
+      "text": "/// A number that increases every time the worktree begins scanning",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 200,
+      "marker": "worktree.rs:L200:C021",
+      "text": "/// a set of paths from the filesystem. This scanning could be caused",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 201,
+      "marker": "worktree.rs:L201:C022",
+      "text": "/// by some operation performed on the worktree, such as reading or",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 202,
+      "marker": "worktree.rs:L202:C023",
+      "text": "/// writing a file, or by an event reported by the filesystem.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 205,
+      "marker": "worktree.rs:L205:C024",
+      "text": "/// The latest scan id that has completed, and whose preceding scans",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 206,
+      "marker": "worktree.rs:L206:C025",
+      "text": "/// have all completed. The current `scan_id` could be more than one",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 207,
+      "marker": "worktree.rs:L207:C026",
+      "text": "/// greater than the `completed_scan_id` if operations are performed",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 208,
+      "marker": "worktree.rs:L208:C027",
+      "text": "/// on the worktree while it is processing a file-system event.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 212,
+      "marker": "worktree.rs:L212:C028",
+      "text": "/// This path corresponds to the 'content path' of a repository in relation",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 213,
+      "marker": "worktree.rs:L213:C029",
+      "text": "/// to Zed's project root.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 214,
+      "marker": "worktree.rs:L214:C030",
+      "text": "/// In the majority of the cases, this is the folder that contains the .git folder.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 215,
+      "marker": "worktree.rs:L215:C031",
+      "text": "/// But if a sub-folder of a git repository is opened, this corresponds to the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 216,
+      "marker": "worktree.rs:L216:C032",
+      "text": "/// project root and the .git folder is located in a parent directory.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 236,
+      "marker": "worktree.rs:L236:C033",
+      "text": "/// Returns true if the given path is a child of the work directory.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 237,
+      "marker": "worktree.rs:L237:C034",
+      "text": "///",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 238,
+      "marker": "worktree.rs:L238:C035",
+      "text": "/// Note that the path may not be a member of this repository, if there",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 239,
+      "marker": "worktree.rs:L239:C036",
+      "text": "/// is a repository in a directory between these two paths",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 240,
+      "marker": "worktree.rs:L240:C037",
+      "text": "/// external .git folder in a parent folder of the project root.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 262,
+      "marker": "worktree.rs:L262:C038",
+      "text": "/// Exclude files for all git repositories in the worktree, indexed by their absolute path.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 263,
+      "marker": "worktree.rs:L263:C039",
+      "text": "/// The boolean indicates whether the gitignore needs to be updated.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 265,
+      "marker": "worktree.rs:L265:C040",
+      "text": "/// All of the gitignore files in the worktree, indexed by their absolute path.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 266,
+      "marker": "worktree.rs:L266:C041",
+      "text": "/// The boolean indicates whether the gitignore needs to be updated.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 268,
+      "marker": "worktree.rs:L268:C042",
+      "text": "/// All of the git repositories in the worktree, indexed by the project entry",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 269,
+      "marker": "worktree.rs:L269:C043",
+      "text": "/// id of their parent directory.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 271,
+      "marker": "worktree.rs:L271:C044",
+      "text": "/// The file handle of the worktree root",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 272,
+      "marker": "worktree.rs:L272:C045",
+      "text": "/// (so we can find it after it's been moved)",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 274,
+      "marker": "worktree.rs:L274:C046",
+      "text": "/// Maps canonical absolute paths of externally watched symlinked directories",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 275,
+      "marker": "worktree.rs:L275:C047",
+      "text": "/// to their relative paths within the worktree, used to translate FSEvents",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 276,
+      "marker": "worktree.rs:L276:C048",
+      "text": "/// canonical-path events back to worktree-relative paths.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 293,
+      "marker": "worktree.rs:L293:C049",
+      "text": "/// The entries that were removed from the snapshot as part of the current",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 294,
+      "marker": "worktree.rs:L294:C050",
+      "text": "/// update. Their entry ids may be re-used if the same inode is discovered",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 295,
+      "marker": "worktree.rs:L295:C051",
+      "text": "/// at a new path, or if the given path is re-created after being deleted.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 296,
+      "marker": "worktree.rs:L296:C052",
+      "text": "///",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 297,
+      "marker": "worktree.rs:L297:C053",
+      "text": "/// Symlink aliases inside the worktree share their inode (and usually mtime)",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 298,
+      "marker": "worktree.rs:L298:C054",
+      "text": "/// with the symlink target, so an inode may correspond to several entries.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 299,
+      "marker": "worktree.rs:L299:C055",
+      "text": "/// The path index allows an exact match to take precedence over the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 300,
+      "marker": "worktree.rs:L300:C056",
+      "text": "/// inode-based rename heuristics in that case.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 398,
+      "marker": "worktree.rs:L398:C057",
+      "text": "/// Absolute path to the original .git entry that caused us to create this repository.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 399,
+      "marker": "worktree.rs:L399:C058",
+      "text": "///",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 400,
+      "marker": "worktree.rs:L400:C059",
+      "text": "/// This is normally a directory, but may be a \"gitfile\" that points to a directory elsewhere",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 401,
+      "marker": "worktree.rs:L401:C060",
+      "text": "/// (whose path we then store in `repository_dir_abs_path`).",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 403,
+      "marker": "worktree.rs:L403:C061",
+      "text": "/// Absolute path to the \"commondir\" for this repository.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 404,
+      "marker": "worktree.rs:L404:C062",
+      "text": "///",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 405,
+      "marker": "worktree.rs:L405:C063",
+      "text": "/// This is always a directory. For a normal repository, this is the same as",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 406,
+      "marker": "worktree.rs:L406:C064",
+      "text": "/// `dot_git_abs_path`. For a linked worktree, this is the main repo's `.git`",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 407,
+      "marker": "worktree.rs:L407:C065",
+      "text": "/// directory (resolved from the worktree's `commondir` file). For a submodule,",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 408,
+      "marker": "worktree.rs:L408:C066",
+      "text": "/// this equals `repository_dir_abs_path` (submodules don't have a `commondir`",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 409,
+      "marker": "worktree.rs:L409:C067",
+      "text": "/// file).",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 411,
+      "marker": "worktree.rs:L411:C068",
+      "text": "/// Absolute path to the directory holding the repository's state.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 412,
+      "marker": "worktree.rs:L412:C069",
+      "text": "///",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 413,
+      "marker": "worktree.rs:L413:C070",
+      "text": "/// For a normal repository, this is a directory and coincides with `dot_git_abs_path` and",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 414,
+      "marker": "worktree.rs:L414:C071",
+      "text": "/// `common_dir_abs_path`. For a submodule or worktree, this is some subdirectory of the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 415,
+      "marker": "worktree.rs:L415:C072",
+      "text": "/// commondir like `/project/.git/modules/foo`.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 489,
+      "marker": "worktree.rs:L489:C073",
+      "text": "/// The worktree root itself has been deleted (for single-file worktrees)",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 680,
+      "marker": "worktree.rs:L680:C074",
+      "text": "// Apply updates to a separate snapshot in a background task, then",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 681,
+      "marker": "worktree.rs:L681:C075",
+      "text": "// send them to a foreground task which updates the model.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 697,
+      "marker": "worktree.rs:L697:C076",
+      "text": "// On the foreground task, update to the latest snapshot and notify",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 698,
+      "marker": "worktree.rs:L698:C077",
+      "text": "// any update observer of all updates that led to that snapshot.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 704,
+      "marker": "worktree.rs:L704:C078",
+      "text": "// The watch channel delivers an initial signal before",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 705,
+      "marker": "worktree.rs:L705:C079",
+      "text": "// any real updates arrive. Skip these spurious wakeups.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 721,
+      "marker": "worktree.rs:L721:C080",
+      "text": "// Replace the snapshot, keeping the previous one around so we can",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 722,
+      "marker": "worktree.rs:L722:C081",
+      "text": "// resolve the paths of removed entries (the new snapshot no longer",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 723,
+      "marker": "worktree.rs:L723:C082",
+      "text": "// contains them, and the wire format only carries their ids).",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 737,
+      "marker": "worktree.rs:L737:C083",
+      "text": "// Remote updates don't distinguish creation from",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 738,
+      "marker": "worktree.rs:L738:C084",
+      "text": "// modification, so report `AddedOrUpdated`.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1215,
+      "marker": "worktree.rs:L1215:C085",
+      "text": "// While the `use_trash` field is deprecated but not removed, we",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1216,
+      "marker": "worktree.rs:L1216:C086",
+      "text": "// still need to support either trashing or deleting the file.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1217,
+      "marker": "worktree.rs:L1217:C087",
+      "text": "// Otherwise, if an older client sends the `DeleteProjectEntry {",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1218,
+      "marker": "worktree.rs:L1218:C088",
+      "text": "// use_trash: true }` rather than the newer `TrashProjectEntry`, and",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1219,
+      "marker": "worktree.rs:L1219:C089",
+      "text": "// the flag was ignored, we'd permanently delete a file that was",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1220,
+      "marker": "worktree.rs:L1220:C090",
+      "text": "// actually meant to be trashed.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1295,
+      "marker": "worktree.rs:L1295:C091",
+      "text": "/// For visible worktrees, returns the path with the worktree name as the first component.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1296,
+      "marker": "worktree.rs:L1296:C092",
+      "text": "/// Otherwise, returns an absolute path.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1358,
+      "marker": "worktree.rs:L1358:C093",
+      "text": "// Cleans up old always included entries to ensure they get updated properly. Otherwise,",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1359,
+      "marker": "worktree.rs:L1359:C094",
+      "text": "// nested always included entries may not get updated and will result in out-of-date info.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1562,
+      "marker": "worktree.rs:L1562:C095",
+      "text": "// A change to a repository's git state is signaled by bumping",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1563,
+      "marker": "worktree.rs:L1563:C096",
+      "text": "// `git_dir_scan_id`, and the diff below detects it via `!=`. If the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1564,
+      "marker": "worktree.rs:L1564:C097",
+      "text": "// value ever regresses (e.g. a rescan re-inserting the repository",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1565,
+      "marker": "worktree.rs:L1565:C098",
+      "text": "// with a fresh scan id of 0), a bump from the same cycle is wiped",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1566,
+      "marker": "worktree.rs:L1566:C099",
+      "text": "// out and the corresponding git update is silently lost.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1742,
+      "marker": "worktree.rs:L1742:C100",
+      "text": "// WARN: Temporary workaround for #27283.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1743,
+      "marker": "worktree.rs:L1743:C101",
+      "text": "//       We are not efficient with our memory usage per file, and use in excess of 64GB for a 10GB file",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1744,
+      "marker": "worktree.rs:L1744:C102",
+      "text": "//       Therefore, as a temporary workaround to prevent system freezes, we just bail before opening a file",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1745,
+      "marker": "worktree.rs:L1745:C103",
+      "text": "//       if it is too large",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1746,
+      "marker": "worktree.rs:L1746:C104",
+      "text": "//       5GB seems to be more reasonable, peaking at ~16GB, while 6GB jumps up to >24GB which seems like a",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1747,
+      "marker": "worktree.rs:L1747:C105",
+      "text": "//       reasonable limit",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1748,
+      "marker": "worktree.rs:L1748:C106",
+      "text": "// 6GB",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1797,
+      "marker": "worktree.rs:L1797:C107",
+      "text": "/// Find the lowest path in the worktree's datastructures that is an ancestor",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1888,
+      "marker": "worktree.rs:L1888:C108",
+      "text": "// For UTF-8, use the optimized `fs.save` which writes Rope chunks directly to disk",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1889,
+      "marker": "worktree.rs:L1889:C109",
+      "text": "// without allocating a contiguous string.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1894,
+      "marker": "worktree.rs:L1894:C110",
+      "text": "// For legacy encodings (e.g. Shift-JIS), we fall back to converting the entire Rope",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1895,
+      "marker": "worktree.rs:L1895:C111",
+      "text": "// to a String/Bytes in memory before writing.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1896,
+      "marker": "worktree.rs:L1896:C112",
+      "text": "//",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1897,
+      "marker": "worktree.rs:L1897:C113",
+      "text": "// Note: This is inefficient for very large files compared to the streaming approach above,",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1898,
+      "marker": "worktree.rs:L1898:C114",
+      "text": "// but supporting streaming writes for arbitrary encodings would require a significant",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 1899,
+      "marker": "worktree.rs:L1899:C115",
+      "text": "// refactor of the `fs` crate to expose a Writer interface.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2051,
+      "marker": "worktree.rs:L2051:C116",
+      "text": "// Do not allow copying the same file to itself.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2193,
+      "marker": "worktree.rs:L2193:C117",
+      "text": "// todo(lw): Hot foreground spawn",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2332,
+      "marker": "worktree.rs:L2332:C118",
+      "text": "// SSH projects use a special project ID of 0, and we need to",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2333,
+      "marker": "worktree.rs:L2333:C119",
+      "text": "// remap it to the correct one here.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2438,
+      "marker": "worktree.rs:L2438:C120",
+      "text": "// The `use_trash` field is being deprecated but it's still required",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2439,
+      "marker": "worktree.rs:L2439:C121",
+      "text": "// in the message, hence the `#[allow(deprecated)]` attribute.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2586,
+      "marker": "worktree.rs:L2586:C122",
+      "text": "// TODO:",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2587,
+      "marker": "worktree.rs:L2587:C123",
+      "text": "// Consider the following:",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2588,
+      "marker": "worktree.rs:L2588:C124",
+      "text": "//",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2589,
+      "marker": "worktree.rs:L2589:C125",
+      "text": "// ```rust",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2590,
+      "marker": "worktree.rs:L2590:C126",
+      "text": "// let abs_path: Arc<Path> = snapshot.abs_path(); // e.g. \"C:\\Users\\user\\Desktop\\project\"",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2591,
+      "marker": "worktree.rs:L2591:C127",
+      "text": "// let some_non_trimmed_path = Path::new(\"\\\\\\\\?\\\\C:\\\\Users\\\\user\\\\Desktop\\\\project\\\\main.rs\");",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2592,
+      "marker": "worktree.rs:L2592:C128",
+      "text": "// // The caller perform some actions here:",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2593,
+      "marker": "worktree.rs:L2593:C129",
+      "text": "// some_non_trimmed_path.strip_prefix(abs_path);  // This fails",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2594,
+      "marker": "worktree.rs:L2594:C130",
+      "text": "// some_non_trimmed_path.starts_with(abs_path);   // This fails too",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2595,
+      "marker": "worktree.rs:L2595:C131",
+      "text": "// ```",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2596,
+      "marker": "worktree.rs:L2596:C132",
+      "text": "//",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2597,
+      "marker": "worktree.rs:L2597:C133",
+      "text": "// This is definitely a bug, but it's not clear if we should handle it here or not.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2645,
+      "marker": "worktree.rs:L2645:C134",
+      "text": "// Sent in separate messages.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2784,
+      "marker": "worktree.rs:L2784:C135",
+      "text": "// A `None` from a completed scan is a real repo removal, whereas a `None`",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2785,
+      "marker": "worktree.rs:L2785:C136",
+      "text": "// mid-scan may just mean the sender hasn't registered the root repo yet.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2925,
+      "marker": "worktree.rs:L2925:C137",
+      "text": "/// Returns `None` for a single file worktree, or `Some(self.abs_path())` if",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2926,
+      "marker": "worktree.rs:L2926:C138",
+      "text": "/// it is a directory.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2950,
+      "marker": "worktree.rs:L2950:C139",
+      "text": "/// Whether `path` is gitignored, or lies inside a gitignored directory.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2951,
+      "marker": "worktree.rs:L2951:C140",
+      "text": "///",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2952,
+      "marker": "worktree.rs:L2952:C141",
+      "text": "/// The contents of ignored directories aren't scanned until explicitly",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2953,
+      "marker": "worktree.rs:L2953:C142",
+      "text": "/// expanded, so when `path` has no entry this falls back to the ignore",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2954,
+      "marker": "worktree.rs:L2954:C143",
+      "text": "/// status of its nearest scanned ancestor.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2961,
+      "marker": "worktree.rs:L2961:C144",
+      "text": "/// Resolves a path to an executable using the following heuristics:",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2962,
+      "marker": "worktree.rs:L2962:C145",
+      "text": "///",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2963,
+      "marker": "worktree.rs:L2963:C146",
+      "text": "/// 1. If the path starts with `~`, it is expanded to the user's home directory.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2964,
+      "marker": "worktree.rs:L2964:C147",
+      "text": "/// 2. If the path is relative and contains more than one component,",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2965,
+      "marker": "worktree.rs:L2965:C148",
+      "text": "///    it is joined to the worktree root path.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2966,
+      "marker": "worktree.rs:L2966:C149",
+      "text": "/// 3. If the path is relative and exists in the worktree",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2967,
+      "marker": "worktree.rs:L2967:C150",
+      "text": "///    (even if falls under an exclusion filter),",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2968,
+      "marker": "worktree.rs:L2968:C151",
+      "text": "///    it is joined to the worktree root path.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2969,
+      "marker": "worktree.rs:L2969:C152",
+      "text": "/// 4. Otherwise the path is returned unmodified.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2970,
+      "marker": "worktree.rs:L2970:C153",
+      "text": "///",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2971,
+      "marker": "worktree.rs:L2971:C154",
+      "text": "/// Relative paths that do not exist in the worktree may",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 2972,
+      "marker": "worktree.rs:L2972:C155",
+      "text": "/// still be found using the `PATH` environment variable.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3002,
+      "marker": "worktree.rs:L3002:C156",
+      "text": "/// Maps an absolute path inside a scanned external (symlinked) directory,",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3003,
+      "marker": "worktree.rs:L3003:C157",
+      "text": "/// given by its canonical form, to its path within this worktree.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3015,
+      "marker": "worktree.rs:L3015:C158",
+      "text": "// Keys are nested, so the nearest smaller key can be under a sibling",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3016,
+      "marker": "worktree.rs:L3016:C159",
+      "text": "// directory. No key lies between it and `query`, so no ancestor of",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3017,
+      "marker": "worktree.rs:L3017:C160",
+      "text": "// `query` below their common ancestor is a key. Retry from there.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3051,
+      "marker": "worktree.rs:L3051:C161",
+      "text": "// TODO - optimize, knowing that removed_entries are sorted.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3067,
+      "marker": "worktree.rs:L3067:C162",
+      "text": "// Sent in separate messages.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3145,
+      "marker": "worktree.rs:L3145:C163",
+      "text": "// Collect the `info/exclude` rules of every containing repository, not just",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3146,
+      "marker": "worktree.rs:L3146:C164",
+      "text": "// the innermost one: a nested repository's files are still governed by the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3147,
+      "marker": "worktree.rs:L3147:C165",
+      "text": "// exclude rules of the outer repository that contains it.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3161,
+      "marker": "worktree.rs:L3161:C166",
+      "text": "// Stop at the repository containing the worktree root, but not at",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3162,
+      "marker": "worktree.rs:L3162:C167",
+      "text": "// ones nested below it, where its rules still apply.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3375,
+      "marker": "worktree.rs:L3375:C168",
+      "text": "// An excluded symlink can share this inode without representing a rename",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3382,
+      "marker": "worktree.rs:L3382:C169",
+      "text": "// If an entry with the same inode was removed from the worktree during this scan,",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3383,
+      "marker": "worktree.rs:L3383:C170",
+      "text": "// then it *might* represent the same file or directory. But the OS might also have",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3384,
+      "marker": "worktree.rs:L3384:C171",
+      "text": "// re-used the inode for a completely different file or directory.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3385,
+      "marker": "worktree.rs:L3385:C172",
+      "text": "//",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3386,
+      "marker": "worktree.rs:L3386:C173",
+      "text": "// Conditionally reuse the old entry's id:",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3387,
+      "marker": "worktree.rs:L3387:C174",
+      "text": "// * if the mtime is the same, the file was probably been renamed.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3388,
+      "marker": "worktree.rs:L3388:C175",
+      "text": "// * if the path is the same, the file may just have been updated",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3481,
+      "marker": "worktree.rs:L3481:C176",
+      "text": "// When the caller preserves repository watches, the removal must not",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3482,
+      "marker": "worktree.rs:L3482:C177",
+      "text": "// prune git repositories: either the subtree is about to be re-scanned,",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3483,
+      "marker": "worktree.rs:L3483:C178",
+      "text": "// or its entries are being unloaded by depth deferral while the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3484,
+      "marker": "worktree.rs:L3484:C179",
+      "text": "// repositories stay active. Pruning here would transiently drop and",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3485,
+      "marker": "worktree.rs:L3485:C180",
+      "text": "// then re-create them with fresh `RepositoryId`s.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3585,
+      "marker": "worktree.rs:L3585:C181",
+      "text": "// Only prune git repositories when the entries are being genuinely",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3586,
+      "marker": "worktree.rs:L3586:C182",
+      "text": "// removed. During a recursive refresh (e.g. a watcher-forced rescan),",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3587,
+      "marker": "worktree.rs:L3587:C183",
+      "text": "// the subtree is removed and immediately re-scanned; dropping the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3588,
+      "marker": "worktree.rs:L3588:C184",
+      "text": "// repositories here would make them flap, causing the GitStore to",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3589,
+      "marker": "worktree.rs:L3589:C185",
+      "text": "// tear them down and re-create them with fresh `RepositoryId`s. Stale",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3590,
+      "marker": "worktree.rs:L3590:C186",
+      "text": "// repositories are instead reaped authoritatively (against the actual",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3591,
+      "marker": "worktree.rs:L3591:C187",
+      "text": "// filesystem) in `update_git_repositories`.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3612,
+      "marker": "worktree.rs:L3612:C188",
+      "text": "// Guard against repositories inside the repository metadata",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3626,
+      "marker": "worktree.rs:L3626:C189",
+      "text": "// `dot_git_path.parent().is_none()` means `.git` directory is the opened worktree itself,",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3627,
+      "marker": "worktree.rs:L3627:C190",
+      "text": "// no files inside that directory are tracked by git, so no need to build the repo around it",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3723,
+      "marker": "worktree.rs:L3723:C191",
+      "text": "// A repository can be re-inserted when its `.git` entry is re-discovered, e.g.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3724,
+      "marker": "worktree.rs:L3724:C192",
+      "text": "// during a watcher-forced rescan. Carry the existing `git_dir_scan_id` forward",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3725,
+      "marker": "worktree.rs:L3725:C193",
+      "text": "// in that case: the snapshot diff detects git changes by comparing scan ids, so",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3726,
+      "marker": "worktree.rs:L3726:C194",
+      "text": "// resetting the id would wipe out a bump made earlier in the same scan cycle,",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3727,
+      "marker": "worktree.rs:L3727:C195",
+      "text": "// silently dropping the corresponding git update. Deliberately don't bump the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3728,
+      "marker": "worktree.rs:L3728:C196",
+      "text": "// id here either: re-insertion is snapshot bookkeeping, not evidence that git",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3729,
+      "marker": "worktree.rs:L3729:C197",
+      "text": "// state changed. It also happens on non-lossy paths (explicit refreshes,",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3730,
+      "marker": "worktree.rs:L3730:C198",
+      "text": "// path-prefix scans) where we know nothing in `.git` changed, and a bump would",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3731,
+      "marker": "worktree.rs:L3731:C199",
+      "text": "// trigger a spurious full reload of the repository's git state. Only",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3732,
+      "marker": "worktree.rs:L3732:C200",
+      "text": "// `update_git_repositories` claims that git state changed, by stamping the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3733,
+      "marker": "worktree.rs:L3733:C201",
+      "text": "// current scan id.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3760,
+      "marker": "worktree.rs:L3760:C202",
+      "text": "/// Watches the directories inside a git directory that git writes ref updates to.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3761,
+      "marker": "worktree.rs:L3761:C203",
+      "text": "///",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3762,
+      "marker": "worktree.rs:L3762:C204",
+      "text": "/// On Linux and FreeBSD the native file watcher is non-recursive, so a watch on the git",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3763,
+      "marker": "worktree.rs:L3763:C205",
+      "text": "/// directory itself does not report changes to files nested below it, such as the loose",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3764,
+      "marker": "worktree.rs:L3764:C206",
+      "text": "/// refs that git updates on commit, fetch, and branch operations. Watch the `refs` tree",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3765,
+      "marker": "worktree.rs:L3765:C207",
+      "text": "/// (its directories are watched individually because branch names may contain slashes)",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3766,
+      "marker": "worktree.rs:L3766:C208",
+      "text": "/// and, for repositories using the reftable backend, the `reftable` directory. On",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3767,
+      "marker": "worktree.rs:L3767:C209",
+      "text": "/// platforms with recursive watchers these calls are deduplicated against the existing",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3768,
+      "marker": "worktree.rs:L3768:C210",
+      "text": "/// recursive registration, making them effectively free.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3811,
+      "marker": "worktree.rs:L3811:C211",
+      "text": "/// Watches a directory and all of its descendant directories.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3812,
+      "marker": "worktree.rs:L3812:C212",
+      "text": "///",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3813,
+      "marker": "worktree.rs:L3813:C213",
+      "text": "/// Each directory is watched before its children are enumerated, so that a child",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3814,
+      "marker": "worktree.rs:L3814:C214",
+      "text": "/// created concurrently is either seen by the enumeration or reported by the watch.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3846,
+      "marker": "worktree.rs:L3846:C215",
+      "text": "// If we're in a bare repository, we are not inside a `.git` folder. In a",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3847,
+      "marker": "worktree.rs:L3847:C216",
+      "text": "// bare repository, the root folder contains what would normally be in the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3848,
+      "marker": "worktree.rs:L3848:C217",
+      "text": "// `.git` folder, so `HEAD` and `config` must be files: source directories",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3849,
+      "marker": "worktree.rs:L3849:C218",
+      "text": "// can contain entries with those names (`head` matches `HEAD` on",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3850,
+      "marker": "worktree.rs:L3850:C219",
+      "text": "// case-insensitive filesystems).",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3851,
+      "marker": "worktree.rs:L3851:C220",
+      "text": "//",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3852,
+      "marker": "worktree.rs:L3852:C221",
+      "text": "// `HEAD` may be a symlink (`core.preferSymlinkRefs`) that dangles once its",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3853,
+      "marker": "worktree.rs:L3853:C222",
+      "text": "// ref only lives in `packed-refs`; Git resolves it by name, so a broken",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3854,
+      "marker": "worktree.rs:L3854:C223",
+      "text": "// link still counts.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3858,
+      "marker": "worktree.rs:L3858:C224",
+      "text": "/// Whether the path is a file or a symlink, without resolving the link.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3973,
+      "marker": "worktree.rs:L3973:C225",
+      "text": "/// Returns the last component of this handle's absolute path. If this handle refers to the root",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 3974,
+      "marker": "worktree.rs:L3974:C226",
+      "text": "/// of its worktree, then this method will return the name of the worktree itself.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4114,
+      "marker": "worktree.rs:L4114:C227",
+      "text": "/// Whether this entry is ignored by Git.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4115,
+      "marker": "worktree.rs:L4115:C228",
+      "text": "///",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4116,
+      "marker": "worktree.rs:L4116:C229",
+      "text": "/// We only scan ignored entries once the directory is expanded and",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4117,
+      "marker": "worktree.rs:L4117:C230",
+      "text": "/// exclude them from searches.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4120,
+      "marker": "worktree.rs:L4120:C231",
+      "text": "/// Whether this entry is hidden or inside hidden directory.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4121,
+      "marker": "worktree.rs:L4121:C232",
+      "text": "///",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4122,
+      "marker": "worktree.rs:L4122:C233",
+      "text": "/// We only scan hidden entries once the directory is expanded.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4125,
+      "marker": "worktree.rs:L4125:C234",
+      "text": "/// Whether this entry is always included in searches.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4126,
+      "marker": "worktree.rs:L4126:C235",
+      "text": "///",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4127,
+      "marker": "worktree.rs:L4127:C236",
+      "text": "/// This is used for entries that are always included in searches, even",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4128,
+      "marker": "worktree.rs:L4128:C237",
+      "text": "/// if they are ignored by git. Overridden by file_scan_exclusions.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4131,
+      "marker": "worktree.rs:L4131:C238",
+      "text": "/// Whether this entry's canonical path is outside of the worktree.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4132,
+      "marker": "worktree.rs:L4132:C239",
+      "text": "/// This means the entry is only accessible from the worktree root via a",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4133,
+      "marker": "worktree.rs:L4133:C240",
+      "text": "/// symlink.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4134,
+      "marker": "worktree.rs:L4134:C241",
+      "text": "///",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4135,
+      "marker": "worktree.rs:L4135:C242",
+      "text": "/// We only scan entries outside of the worktree once the symlinked",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4136,
+      "marker": "worktree.rs:L4136:C243",
+      "text": "/// directory is expanded.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4139,
+      "marker": "worktree.rs:L4139:C244",
+      "text": "/// Whether this entry is considered to be a `.env` file.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4141,
+      "marker": "worktree.rs:L4141:C245",
+      "text": "/// The entry's size on disk, in bytes.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4157,
+      "marker": "worktree.rs:L4157:C246",
+      "text": "/// A filesystem entry was was created.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4159,
+      "marker": "worktree.rs:L4159:C247",
+      "text": "/// A filesystem entry was removed.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4161,
+      "marker": "worktree.rs:L4161:C248",
+      "text": "/// A filesystem entry was updated.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4163,
+      "marker": "worktree.rs:L4163:C249",
+      "text": "/// A filesystem entry was either updated or added. We don't know",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4164,
+      "marker": "worktree.rs:L4164:C250",
+      "text": "/// whether or not it already existed, because the path had not",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4165,
+      "marker": "worktree.rs:L4165:C251",
+      "text": "/// been loaded before the event.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4167,
+      "marker": "worktree.rs:L4167:C252",
+      "text": "/// A filesystem entry was found during the initial scan of the worktree.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4173,
+      "marker": "worktree.rs:L4173:C253",
+      "text": "/// ID of the repository's working directory.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4174,
+      "marker": "worktree.rs:L4174:C254",
+      "text": "///",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4175,
+      "marker": "worktree.rs:L4175:C255",
+      "text": "/// For a repo that's above the worktree root, this is the ID of the worktree root, and hence not unique.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4176,
+      "marker": "worktree.rs:L4176:C256",
+      "text": "/// It's included here to aid the GitStore in detecting when a repository's working directory is renamed.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4180,
+      "marker": "worktree.rs:L4180:C257",
+      "text": "/// For a normal git repository checkout, the absolute path to the .git directory.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4181,
+      "marker": "worktree.rs:L4181:C258",
+      "text": "/// For a worktree, the absolute path to the worktree's subdirectory inside the .git directory.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4499,
+      "marker": "worktree.rs:L4499:C259",
+      "text": "/// Whether this is a single-file worktree (root is a file, not a directory).",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4500,
+      "marker": "worktree.rs:L4500:C260",
+      "text": "/// Used to determine if we should give up after repeated canonicalization failures.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4522,
+      "marker": "worktree.rs:L4522:C261",
+      "text": "// If the worktree root does not contain a git repository, then find",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4523,
+      "marker": "worktree.rs:L4523:C262",
+      "text": "// the git repository in an ancestor directory. Find any gitignore files",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4524,
+      "marker": "worktree.rs:L4524:C263",
+      "text": "// in ancestor directories.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4634,
+      "marker": "worktree.rs:L4634:C264",
+      "text": "// Perform an initial scan of the directory.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4686,
+      "marker": "worktree.rs:L4686:C265",
+      "text": "// Process any any FS events that occurred while performing the initial scan.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4687,
+      "marker": "worktree.rs:L4687:C266",
+      "text": "// For these events, update events cannot be as precise, because we didn't",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4688,
+      "marker": "worktree.rs:L4688:C267",
+      "text": "// have the previous state loaded yet.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4710,
+      "marker": "worktree.rs:L4710:C268",
+      "text": "// With a deferred watch the initial scan ran with `NullWatcher`, so the Delta source inputs were not watched.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4711,
+      "marker": "worktree.rs:L4711:C269",
+      "text": "// Watch them now and read them again, as they may have changed in between.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4716,
+      "marker": "worktree.rs:L4716:C270",
+      "text": "// Continue processing events until the worktree is dropped.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4725,
+      "marker": "worktree.rs:L4725:C271",
+      "text": "// Process any path refresh requests from the worktree. Prioritize",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4726,
+      "marker": "worktree.rs:L4726:C272",
+      "text": "// these before handling changes reported by the filesystem.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4897,
+      "marker": "worktree.rs:L4897:C273",
+      "text": "// If the symlink's real target is outside this worktree, the original path",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4898,
+      "marker": "worktree.rs:L4898:C274",
+      "text": "// isn't visible to the worktree. Keep only the remapped symlink events.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4925,
+      "marker": "worktree.rs:L4925:C275",
+      "text": "/// Called when the worktree root can no longer be canonicalized. Uses the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4926,
+      "marker": "worktree.rs:L4926:C276",
+      "text": "/// open handle on the root to find where it moved to, and reports the new",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4927,
+      "marker": "worktree.rs:L4927:C277",
+      "text": "/// location (or, for single-file worktrees, the deletion) to the worktree.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4962,
+      "marker": "worktree.rs:L4962:C278",
+      "text": "// For single-file worktrees, if we can't canonicalize and the file handle",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 4963,
+      "marker": "worktree.rs:L4963:C279",
+      "text": "// fallback also failed, the file is gone - close the worktree",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5003,
+      "marker": "worktree.rs:L5003:C280",
+      "text": "// Check for events inside .git directories, so that we know which repositories need their git state reloaded.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5004,
+      "marker": "worktree.rs:L5004:C281",
+      "text": "//",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5005,
+      "marker": "worktree.rs:L5005:C282",
+      "text": "// Certain directories may have FS changes, but do not lead to git data changes that Zed cares about.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5006,
+      "marker": "worktree.rs:L5006:C283",
+      "text": "// Ignore these, to avoid Zed unnecessarily rescanning git metadata.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5026,
+      "marker": "worktree.rs:L5026:C284",
+      "text": "// On Windows, creating or deleting a file directly inside `.git`",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5027,
+      "marker": "worktree.rs:L5027:C285",
+      "text": "// updates the directory's last-write time, so the watcher reports a",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5028,
+      "marker": "worktree.rs:L5028:C286",
+      "text": "// bare `.git` Changed event alongside the file's own event. When the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5029,
+      "marker": "worktree.rs:L5029:C287",
+      "text": "// file event is filtered out (e.g. git's transient `index.lock`), the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5030,
+      "marker": "worktree.rs:L5030:C288",
+      "text": "// bare event carries no information either, so acting on it would",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5031,
+      "marker": "worktree.rs:L5031:C289",
+      "text": "// turn every ignored lock file into a git rescan. Since a rescan's",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5032,
+      "marker": "worktree.rs:L5032:C290",
+      "text": "// own `git diff` can take `index.lock`, that feeds back into an",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5033,
+      "marker": "worktree.rs:L5033:C291",
+      "text": "// infinite loop of rescans. So bare `.git` events are deferred here",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5034,
+      "marker": "worktree.rs:L5034:C292",
+      "text": "// and only rescanned when nothing in the batch explains them; a",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5035,
+      "marker": "worktree.rs:L5035:C293",
+      "text": "// standalone bare event (macOS coalescing) still triggers a rescan.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5114,
+      "marker": "worktree.rs:L5114:C294",
+      "text": "// New directories can appear under the `refs` tree at any time, e.g. when a",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5115,
+      "marker": "worktree.rs:L5115:C295",
+      "text": "// remote is added or a branch name contains slashes. On platforms where the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5116,
+      "marker": "worktree.rs:L5116:C296",
+      "text": "// native watcher is non-recursive they need their own watches, or subsequent",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5117,
+      "marker": "worktree.rs:L5117:C297",
+      "text": "// ref updates inside them would go unnoticed. The subtree is walked because",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5118,
+      "marker": "worktree.rs:L5118:C298",
+      "text": "// nested directories may have been created before this watch took effect.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5133,
+      "marker": "worktree.rs:L5133:C299",
+      "text": "// A rescan event means the watcher lost sync and events under the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5134,
+      "marker": "worktree.rs:L5134:C300",
+      "text": "// rescanned path were dropped, possibly including events inside `.git`",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5135,
+      "marker": "worktree.rs:L5135:C301",
+      "text": "// directories. Reload the git state of every repository with a git",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5136,
+      "marker": "worktree.rs:L5136:C302",
+      "text": "// directory under the rescanned path, since changes there may have",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5137,
+      "marker": "worktree.rs:L5137:C303",
+      "text": "// gone unseen.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5216,
+      "marker": "worktree.rs:L5216:C304",
+      "text": "// TODO: this strips the root case-sensitively, so on a case-insensitive",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5217,
+      "marker": "worktree.rs:L5217:C305",
+      "text": "// volume an event whose casing differs from the canonical root is",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5218,
+      "marker": "worktree.rs:L5218:C306",
+      "text": "// dropped. Once `fs` exposes per-volume case-sensitivity (e.g. on the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5219,
+      "marker": "worktree.rs:L5219:C307",
+      "text": "// `Fs` trait, with a per-volume cache + `FakeFs` support), fold this",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5220,
+      "marker": "worktree.rs:L5220:C308",
+      "text": "// comparison on case-insensitive volumes.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5444,
+      "marker": "worktree.rs:L5444:C309",
+      "text": "// Process any path refresh requests before moving on to process",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5445,
+      "marker": "worktree.rs:L5445:C310",
+      "text": "// the scan queue, so that user operations are prioritized.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5453,
+      "marker": "worktree.rs:L5453:C311",
+      "text": "// Send periodic progress updates to the worktree. Use an atomic counter",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5454,
+      "marker": "worktree.rs:L5454:C312",
+      "text": "// to ensure that only one of the workers sends a progress update after",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5455,
+      "marker": "worktree.rs:L5455:C313",
+      "text": "// the update interval elapses.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5475,
+      "marker": "worktree.rs:L5475:C314",
+      "text": "// Recursively load directories from the file system.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5546,
+      "marker": "worktree.rs:L5546:C315",
+      "text": "// Watch before reading so a child created after enumeration still",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5547,
+      "marker": "worktree.rs:L5547:C316",
+      "text": "// produces an event.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5548,
+      "marker": "worktree.rs:L5548:C317",
+      "text": "//",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5549,
+      "marker": "worktree.rs:L5549:C318",
+      "text": "// For external entries, watch the canonical (resolved) path so OS-level",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5550,
+      "marker": "worktree.rs:L5550:C319",
+      "text": "// FS events on the real filesystem location are observed. The same",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5551,
+      "marker": "worktree.rs:L5551:C320",
+      "text": "// canonical path is stored in both `external_canonical_to_relative`",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5552,
+      "marker": "worktree.rs:L5552:C321",
+      "text": "// (for translating canonical-path FS events back to worktree-relative",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5553,
+      "marker": "worktree.rs:L5553:C322",
+      "text": "// paths) and `watched_dir_abs_paths_by_entry_id` (used by `remove_path`",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5554,
+      "marker": "worktree.rs:L5554:C323",
+      "text": "// to know which abs path to unwatch), so both cleanup paths agree on",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5555,
+      "marker": "worktree.rs:L5555:C324",
+      "text": "// the path the watcher was actually registered on.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5572,
+      "marker": "worktree.rs:L5572:C325",
+      "text": "// Deletion cleanup needs the canonical path even if enumeration fails.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5607,
+      "marker": "worktree.rs:L5607:C326",
+      "text": "// Siblings sorted by name are in `RelPath` order, which leaves little",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5608,
+      "marker": "worktree.rs:L5608:C327",
+      "text": "// sorting for `populate_dir` to do while it holds the lock.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5610,
+      "marker": "worktree.rs:L5610:C328",
+      "text": "// Ensure that .git and .gitignore are processed first.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5621,
+      "marker": "worktree.rs:L5621:C329",
+      "text": "// Other workers take ids at the same time, so taking one per child as",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5622,
+      "marker": "worktree.rs:L5622:C330",
+      "text": "// it's read would interleave this directory's ids with theirs.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5623,
+      "marker": "worktree.rs:L5623:C331",
+      "text": "// Contiguous ids let `populate_dir` insert into `entries_by_id` in",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5624,
+      "marker": "worktree.rs:L5624:C332",
+      "text": "// one place.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5668,
+      "marker": "worktree.rs:L5668:C333",
+      "text": "// `job.path` was checked above, so only the child can match.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5711,
+      "marker": "worktree.rs:L5711:C334",
+      "text": "// lazily canonicalize the root path in order to determine if",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5712,
+      "marker": "worktree.rs:L5712:C335",
+      "text": "// symlinks point outside of the worktree.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5747,
+      "marker": "worktree.rs:L5747:C336",
+      "text": "// Avoid recursing until crash in the case of a recursive symlink",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5789,
+      "marker": "worktree.rs:L5789:C337",
+      "text": "// Ids are only reused from removed entries and from children loaded",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5790,
+      "marker": "worktree.rs:L5790:C338",
+      "text": "// earlier. The initial scan has neither, so it skips the lookups.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5793,
+      "marker": "worktree.rs:L5793:C339",
+      "text": "// Identify any subdirectories that should not be scanned.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5830,
+      "marker": "worktree.rs:L5830:C340",
+      "text": "/// All list arguments should be sorted before calling this function",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5839,
+      "marker": "worktree.rs:L5839:C341",
+      "text": "// grab metadata for all requested paths",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5848,
+      "marker": "worktree.rs:L5848:C342",
+      "text": "// If we're on a case-insensitive filesystem (default on macOS), we want",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5849,
+      "marker": "worktree.rs:L5849:C343",
+      "text": "// to only ignore metadata for non-symlink files if their absolute-path matches",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5850,
+      "marker": "worktree.rs:L5850:C344",
+      "text": "// the canonical-path.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5851,
+      "marker": "worktree.rs:L5851:C345",
+      "text": "// Because if not, this might be a case-only-renaming (`mv test.txt TEST.TXT`)",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5852,
+      "marker": "worktree.rs:L5852:C346",
+      "text": "// and we want to ignore the metadata for the old path (`test.txt`) so it's",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5853,
+      "marker": "worktree.rs:L5853:C347",
+      "text": "// treated as removed.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5881,
+      "marker": "worktree.rs:L5881:C348",
+      "text": "// Remove any entries for paths that no longer exist or are being recursively",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5882,
+      "marker": "worktree.rs:L5882:C349",
+      "text": "// refreshed. Do this before adding any new entries, so that renames can be",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 5883,
+      "marker": "worktree.rs:L5883:C350",
+      "text": "// detected regardless of the order of the paths.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6047,
+      "marker": "worktree.rs:L6047:C351",
+      "text": "// Process any path refresh requests before moving on to process",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6048,
+      "marker": "worktree.rs:L6048:C352",
+      "text": "// the queue of ignore statuses.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6056,
+      "marker": "worktree.rs:L6056:C353",
+      "text": "// Recursively process directories whose ignores have changed.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6073,
+      "marker": "worktree.rs:L6073:C354",
+      "text": "// First pass: collect updates and drop stale entries without awaiting.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6134,
+      "marker": "worktree.rs:L6134:C355",
+      "text": "// Load gitignores asynchronously (outside the lock)",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6145,
+      "marker": "worktree.rs:L6145:C356",
+      "text": "// Second pass: apply updates.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6249,
+      "marker": "worktree.rs:L6249:C357",
+      "text": "// Scan any unloaded directories that became scannable: no longer",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6250,
+      "marker": "worktree.rs:L6250:C358",
+      "text": "// ignored, or newly inside a repository that exempts them from",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6251,
+      "marker": "worktree.rs:L6251:C359",
+      "text": "// the scan depth limit.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6362,
+      "marker": "worktree.rs:L6362:C360",
+      "text": "// Several repositories can share a git directory: a linked worktree's",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6363,
+      "marker": "worktree.rs:L6363:C361",
+      "text": "// commondir is the main checkout's `.git`, so a ref update there must",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6364,
+      "marker": "worktree.rs:L6364:C362",
+      "text": "// refresh every repository that reads from it.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6384,
+      "marker": "worktree.rs:L6384:C363",
+      "text": "// A `.git` path outside the worktree root is not",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6385,
+      "marker": "worktree.rs:L6385:C364",
+      "text": "// ours to register. This happens legitimately when",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6386,
+      "marker": "worktree.rs:L6386:C365",
+      "text": "// `.git` is a gitfile pointing outside the worktree",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6387,
+      "marker": "worktree.rs:L6387:C366",
+      "text": "// (linked worktrees and submodules), and also when",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6388,
+      "marker": "worktree.rs:L6388:C367",
+      "text": "// a rescan of a linked worktree's commondir arrives",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6389,
+      "marker": "worktree.rs:L6389:C368",
+      "text": "// after the worktree's repository has already been",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6390,
+      "marker": "worktree.rs:L6390:C369",
+      "text": "// unregistered.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6443,
+      "marker": "worktree.rs:L6443:C370",
+      "text": "// Remove any git repositories whose .git entry no longer exists.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6458,
+      "marker": "worktree.rs:L6458:C371",
+      "text": "// Only drop a repository when we can positively confirm that its git",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6459,
+      "marker": "worktree.rs:L6459:C372",
+      "text": "// directory is gone. `metadata` returns `Ok(None)` for a confirmed",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6460,
+      "marker": "worktree.rs:L6460:C373",
+      "text": "// absence, but `Err(_)` for a transient failure (which can happen",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6461,
+      "marker": "worktree.rs:L6461:C374",
+      "text": "// under heavy filesystem churn). Treating an error as a deletion",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6462,
+      "marker": "worktree.rs:L6462:C375",
+      "text": "// makes the repository flap out of and back into the snapshot,",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6463,
+      "marker": "worktree.rs:L6463:C376",
+      "text": "// causing the GitStore to repeatedly tear it down and re-create it",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6464,
+      "marker": "worktree.rs:L6464:C377",
+      "text": "// with a fresh `RepositoryId`. So preserve the repository unless the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6465,
+      "marker": "worktree.rs:L6465:C378",
+      "text": "// `.git` entry is confirmed absent.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6524,
+      "marker": "worktree.rs:L6524:C379",
+      "text": "// If we've ever scanned it, keep scanning",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6558,
+      "marker": "worktree.rs:L6558:C380",
+      "text": "// Unless $HOME is itself the worktree root, don't consider it as a",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6559,
+      "marker": "worktree.rs:L6559:C381",
+      "text": "// containing git repository---expensive and likely unwanted.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6569,
+      "marker": "worktree.rs:L6569:C382",
+      "text": "// Check whether the directory or file called `.git` exists (in the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6570,
+      "marker": "worktree.rs:L6570:C383",
+      "text": "// case of worktrees it's a file.)",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6577,
+      "marker": "worktree.rs:L6577:C384",
+      "text": "// We canonicalize, since the FS events use the canonicalized path.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6602,
+      "marker": "worktree.rs:L6602:C385",
+      "text": "// We associate the external git repo with our root folder and",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6603,
+      "marker": "worktree.rs:L6603:C386",
+      "text": "// also mark where in the git repo the root folder is located.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6662,
+      "marker": "worktree.rs:L6662:C387",
+      "text": "// Identify which paths have changed. Use the known set of changed",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6663,
+      "marker": "worktree.rs:L6663:C388",
+      "text": "// parent paths to optimize the search.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6700,
+      "marker": "worktree.rs:L6700:C389",
+      "text": "// If the worktree was not fully initialized when this event was generated,",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6701,
+      "marker": "worktree.rs:L6701:C390",
+      "text": "// we can't know whether this entry was added during the scan or whether",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6702,
+      "marker": "worktree.rs:L6702:C391",
+      "text": "// it was merely updated.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6814,
+      "marker": "worktree.rs:L6814:C392",
+      "text": "// When the worktree's FS event stream sometimes delivers \"redundant\" events for FS changes that",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6815,
+      "marker": "worktree.rs:L6815:C393",
+      "text": "// occurred before the worktree was constructed. These events can cause the worktree to perform",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6816,
+      "marker": "worktree.rs:L6816:C394",
+      "text": "// extra directory scans, and emit extra scan-state notifications.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6817,
+      "marker": "worktree.rs:L6817:C395",
+      "text": "//",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6818,
+      "marker": "worktree.rs:L6818:C396",
+      "text": "// This function mutates the worktree's directory and waits for those mutations to be picked up,",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6819,
+      "marker": "worktree.rs:L6819:C397",
+      "text": "// to ensure that all redundant FS events have already been processed.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6834,
+      "marker": "worktree.rs:L6834:C398",
+      "text": "// Subscribe to events BEFORE creating the file to avoid race condition",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6835,
+      "marker": "worktree.rs:L6835:C399",
+      "text": "// where events fire before subscription is set up",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6842,
+      "marker": "worktree.rs:L6842:C400",
+      "text": "// Check if condition is already met before waiting for events",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6850,
+      "marker": "worktree.rs:L6850:C401",
+      "text": "// Use select to avoid blocking indefinitely if events are delayed",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6868,
+      "marker": "worktree.rs:L6868:C402",
+      "text": "// Check if condition is already met before waiting for events",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6876,
+      "marker": "worktree.rs:L6876:C403",
+      "text": "// Use select to avoid blocking indefinitely if events are delayed",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6896,
+      "marker": "worktree.rs:L6896:C404",
+      "text": "// This function is similar to flush_fs_events, except that it waits for events to be flushed in",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6897,
+      "marker": "worktree.rs:L6897:C405",
+      "text": "// the .git folder of the root repository.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6898,
+      "marker": "worktree.rs:L6898:C406",
+      "text": "// The reason for its existence is that a repository's .git folder might live *outside* of the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6899,
+      "marker": "worktree.rs:L6899:C407",
+      "text": "// worktree and thus its FS events might go through a different path.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6900,
+      "marker": "worktree.rs:L6900:C408",
+      "text": "// In order to flush those, we need to create artificial events in the .git folder and wait",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6901,
+      "marker": "worktree.rs:L6901:C409",
+      "text": "// for the repository to be reloaded.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6926,
+      "marker": "worktree.rs:L6926:C410",
+      "text": "// let repository = tree.repositories.first().unwrap();",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6942,
+      "marker": "worktree.rs:L6942:C411",
+      "text": "// Subscribe to events BEFORE creating the file to avoid race condition",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6943,
+      "marker": "worktree.rs:L6943:C412",
+      "text": "// where events fire before subscription is set up",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6950,
+      "marker": "worktree.rs:L6950:C413",
+      "text": "// Use select to avoid blocking indefinitely if events are delayed",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6968,
+      "marker": "worktree.rs:L6968:C414",
+      "text": "// Use select to avoid blocking indefinitely if events are delayed",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6992,
+      "marker": "worktree.rs:L6992:C415",
+      "text": "// On macOS an FS event can rarely be dropped while notify's shared FSEventStream",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6993,
+      "marker": "worktree.rs:L6993:C416",
+      "text": "// is being swapped out by a concurrent watch/unwatch: events already queued for",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6994,
+      "marker": "worktree.rs:L6994:C417",
+      "text": "// the old stream's callback are discarded when it is stopped. A dropped sentinel",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6995,
+      "marker": "worktree.rs:L6995:C418",
+      "text": "// event would park the test forever, so touch the sentinel again to emit a fresh",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 6996,
+      "marker": "worktree.rs:L6996:C419",
+      "text": "// event on the current stream.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7420,
+      "marker": "worktree.rs:L7420:C420",
+      "text": "/// Returns true if `git_dir` is a Git submodule's git directory.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7421,
+      "marker": "worktree.rs:L7421:C421",
+      "text": "///",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7422,
+      "marker": "worktree.rs:L7422:C422",
+      "text": "/// Submodules store their git directory inside the superproject at",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7423,
+      "marker": "worktree.rs:L7423:C423",
+      "text": "/// `<superproject>/.git/modules/<name>`. Unlike a linked worktree, a submodule",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7424,
+      "marker": "worktree.rs:L7424:C424",
+      "text": "/// is an independent project whose identity is its own working directory, so its",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7425,
+      "marker": "worktree.rs:L7425:C425",
+      "text": "/// path must not be resolved to the superproject's `.git/modules/...` directory",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7426,
+      "marker": "worktree.rs:L7426:C426",
+      "text": "/// (from which the working directory cannot be derived).",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7755,
+      "marker": "worktree.rs:L7755:C427",
+      "text": "/// Reads and decodes a file straight into a [`Rope`].",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7756,
+      "marker": "worktree.rs:L7756:C428",
+      "text": "/// The returned rope has already had its line endings normalized, the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7757,
+      "marker": "worktree.rs:L7757:C429",
+      "text": "/// [`LineEnding`] detected before normalizing is returned alongside it.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7800,
+      "marker": "worktree.rs:L7800:C430",
+      "text": "/// Streams a presumed-UTF-8 file into a [`Rope`], normalizing line endings as it",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7801,
+      "marker": "worktree.rs:L7801:C431",
+      "text": "/// goes.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7802,
+      "marker": "worktree.rs:L7802:C432",
+      "text": "///",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7803,
+      "marker": "worktree.rs:L7803:C433",
+      "text": "/// Returns `None` if the file turns out not to be plain UTF-8, in which case the",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7804,
+      "marker": "worktree.rs:L7804:C434",
+      "text": "/// caller re-reads it and decodes it the slow way. `prefix` is the portion of",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7805,
+      "marker": "worktree.rs:L7805:C435",
+      "text": "/// the file already consumed from `file` for encoding detection.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7821,
+      "marker": "worktree.rs:L7821:C436",
+      "text": "// Fill a whole block before decoding, so that each `Rope::push` gets a",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7822,
+      "marker": "worktree.rs:L7822:C437",
+      "text": "// slice large enough to build its chunks in parallel.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7834,
+      "marker": "worktree.rs:L7834:C438",
+      "text": "// Decode as much of `pending` as forms complete UTF-8.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7837,
+      "marker": "worktree.rs:L7837:C439",
+      "text": "// A multi-byte character straddling the block boundary; the rest of",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7838,
+      "marker": "worktree.rs:L7838:C440",
+      "text": "// it arrives with the next block.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7840,
+      "marker": "worktree.rs:L7840:C441",
+      "text": "// Genuinely not UTF-8, or truncated at EOF: fall back.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7844,
+      "marker": "worktree.rs:L7844:C442",
+      "text": "// Hold back a trailing carriage return until we know what follows it.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7854,
+      "marker": "worktree.rs:L7854:C443",
+      "text": "// ISO-2022-JP and friends are valid UTF-8 but carry escape sequences, so",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7855,
+      "marker": "worktree.rs:L7855:C444",
+      "text": "// they need the full-file encoding detector rather than this fast path.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7860,
+      "marker": "worktree.rs:L7860:C445",
+      "text": "// `LineEnding::detect` only inspects the first 1000 bytes, so the first",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7861,
+      "marker": "worktree.rs:L7861:C446",
+      "text": "// block gives the same answer the whole file would.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7876,
+      "marker": "worktree.rs:L7876:C447",
+      "text": "// At EOF everything should have been consumed. Anything left over is a",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7877,
+      "marker": "worktree.rs:L7877:C448",
+      "text": "// truncated multi-byte sequence, which means this is not valid UTF-8.",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7885,
+      "marker": "worktree.rs:L7885:C449",
+      "text": "/// Appends `text` to `rope`, rewriting CRLF and lone CR as LF, matching",
+      "v_file": "worktree/source_comments.v"
+    },
+    {
+      "source_line": 7886,
+      "marker": "worktree.rs:L7886:C450",
+      "text": "/// [`LineEnding::normalize`]. `scratch` is reused across calls.",
+      "v_file": "worktree/source_comments.v"
+    }
+  ]
+}

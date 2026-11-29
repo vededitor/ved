@@ -1,0 +1,253 @@
+#!/usr/bin/env python3
+"""Record rank-30 production logic/SQL/comments; never translate or execute tests."""
+from pathlib import Path
+import ast
+import hashlib
+import json
+import re
+import sys
+import textwrap
+from source_inventory import inventory, mask_rust
+from check_translation import declarations
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = 'crates/workspace/src/persistence.rs'
+COMMIT = '1ee5d079e0c70319134f3579db345be210b808bb'
+SHA256 = '13b08a61d4fe7dcdada0b7a5264c3d12c3ef53fbb61377dc647dbc013bd96f54'
+FUNCTION = re.compile(r'^(?:pub\s+)?fn\s+(?:\(([^\n]*?)\)\s+)?(?:(\w+)\.)?(\w+)(?:\[[^\n]*?\])?\(', re.M)
+
+
+def write(name, value):
+    (ROOT / 'docs' / name).write_text(json.dumps(value, indent=2, ensure_ascii=False) + '\n')
+
+
+def v_string(text):
+    return "'" + text.replace('\\', '\\\\').replace("'", "\\'").replace('$', '\\$').replace('\n', '\\n').replace('\r', '\\r').replace('\t', '\\t') + "'"
+
+
+def without_comments(text):
+    _, comments = mask_rust(text)
+    chars = list(text)
+    for comment in comments:
+        for index in range(comment['start'], comment['end']):
+            if chars[index] != '\n':
+                chars[index] = ' '
+    return textwrap.dedent(''.join(chars)).strip()
+
+
+def delimiters(code):
+    stack, pairs = [], {}
+    for index, char in enumerate(code):
+        if char in '([{':
+            stack.append((char, index))
+        elif char in ')]}':
+            opening, start = stack.pop()
+            assert '([{'.index(opening) == ')]}'.index(char)
+            pairs[start] = index
+    return pairs
+
+
+def symbol(match):
+    receiver = match[1].split()[-1].lstrip('&') if match[1] else match[2]
+    return (receiver + '.' if receiver else '') + match[3]
+
+
+def record(path, sql_only=False):
+    raw = path.read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == SHA256, 'Expected pinned rank-30 persistence.rs'
+    source = raw.decode()
+    inv = inventory(path, include_production_suffix=True)
+    inv['file'] = SOURCE
+    inv['production_last_line'] = 3044
+    assert inv['production_sections'] == [{'start_line': 1, 'end_line': 3044}]
+    assert len(inv['functions']) == 93 and len(inv['comments']) == 97
+    # The general inventory does not propagate attributes attached to query!.
+    # Determine exclusion from the source wrapper, not a count or name guess.
+    code, _ = mask_rust(source)
+    pairs = delimiters(code)
+    test_query_spans = []
+    for match in re.finditer(r'#\[cfg\(test\)\]\s*query!\s*\{', code):
+        begin = code.index('{', match.start())
+        test_query_spans.append((source.count('\n', 0, match.start()) + 1,
+                                 source.count('\n', 0, pairs[begin]) + 1))
+    for entry in inv['functions']:
+        if any(a <= entry['source_line'] <= b for a, b in test_query_spans):
+            entry['test_only'] = True
+            entry['exclusion_reason'] = '#[cfg(test)] on enclosing query! macro'
+    assert sum(not entry['test_only'] for entry in inv['functions']) == 92
+    inv['excluded_test_query_macros'] = [{'start_line': a, 'end_line': b} for a, b in test_query_spans]
+    write('workspace_persistence_source_inventory.json', inv)
+
+    sql_records = []
+    for match in re.finditer(r'\bsql!\s*([({])', code):
+        line = source.count('\n', 0, match.start()) + 1
+        if line > 3044:
+            continue
+        begin = match.end() - 1
+        end = pairs[begin]
+        value = without_comments(source[begin + 1:end])
+        sql_records.append({'kind': 'migration' if line < 1139 else 'sql_macro',
+                            'source_line': line, 'end_line': source.count('\n', 0, end) + 1,
+                            'v_symbol': f'sql_{line}', 'sql': value,
+                            'sha256': hashlib.sha256(value.encode()).hexdigest()})
+    for match in re.finditer(r'\bquery!\s*\{', code):
+        line = source.count('\n', 0, match.start()) + 1
+        if line > 3044 or any(a <= line <= b for a, b in test_query_spans):
+            continue
+        begin = match.end() - 1
+        end = pairs[begin]
+        function = re.search(r'\bfn\s+(\w+)', code[begin:end])
+        assert function
+        body = code.index('{', begin + function.end())
+        value = without_comments(source[body + 1:pairs[body]])
+        sql_records.append({'kind': 'query_macro', 'source_line': line,
+                            'end_line': source.count('\n', 0, end) + 1,
+                            'rust_name': function[1], 'v_symbol': 'query_sql_' + function[1],
+                            'sql': value, 'sha256': hashlib.sha256(value.encode()).hexdigest()})
+    sql_records.sort(key=lambda item: item['source_line'])
+    migrations = [item for item in sql_records if item['kind'] == 'migration']
+    assert len(migrations) == 45
+    sql_v = ['// SPDX-License-Identifier: GPL-3.0-or-later',
+             '// Copyright Zed Industries, Inc. All source production SQL token text.',
+             '// Generated by scripts/record_workspace_persistence_translation.py.',
+             'module workspacepersistence', '',
+             '// Rust: persistence.rs:560 Domain.MIGRATIONS, in original execution order.',
+             'pub fn workspace_database_migrations() []string {',
+             '\treturn [' + ', '.join(item['v_symbol'] + '()' for item in migrations) + ']', '}', '']
+    for item in sql_records:
+        sql_v += [f"// SQL source: persistence.rs:{item['source_line']} ({item['kind']}).",
+                  f"pub fn {item['v_symbol']}() string {{",
+                  '\treturn ' + v_string(item['sql']), '}', '']
+    sql_file = ROOT / 'workspacepersistence/sql.v'
+    if sql_only or not sql_file.exists():
+        sql_file.write_text('\n'.join(sql_v))
+    else:
+        # Verify the actual formatted V source instead of rewriting it after
+        # v fmt and accidentally recording hashes for a different file version.
+        actual_sql = {}
+        literal = r'''('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")'''
+        for match in re.finditer(r'pub fn (\w+)\(\) string\s*\{\s*return\s+' + literal, sql_file.read_text()):
+            actual_sql[match[1]] = ast.literal_eval(match[2].replace('\\$', '$'))
+        assert all(actual_sql.get(item['v_symbol']) == item['sql'] for item in sql_records), 'Production SQL token text changed'
+    write('workspace_persistence_sql_inventory.json', {
+        'source': SOURCE, 'commit': COMMIT, 'entries': sql_records,
+        'dynamic_sql': [
+            {'source_line': 2696, 'symbol': 'WorkspaceDb.save_trusted_worktrees', 'template': 'INSERT INTO trusted_worktrees(absolute_path, connection_kind, host, user, port)\nVALUES {placeholders};', 'binding_order': ['absolute_path', 'connection_kind', 'host', 'user', 'port'], 'max_parameters': 32000},
+            {'source_line': 3016, 'symbol': 'delete_unloaded_items', 'template': 'DELETE FROM {table} WHERE workspace_id = ? AND item_id NOT IN ({placeholders})', 'binding_order': ['workspace_id', 'alive_items...']},
+        ],
+        'upstream_anomalies_preserved': [
+            {'function': 'breakpoints_for_file', 'detail': 'Source selects only breakpoint_location while decoding a five-column Breakpoint; a real adapter reports missing columns.'},
+            {'function': 'clear_breakpoints', 'detail': 'Source SQL uses file_path and ?2 although the schema has path and the function has one argument. SQL is intentionally preserved; preparation/execution errors propagate.'},
+        ],
+    })
+
+    ledger, comment_source = [], ['// SPDX-License-Identifier: GPL-3.0-or-later',
+                                  '// Copyright Zed Industries, Inc. Original production comments verbatim.',
+                                  'module workspacepersistence', '']
+    for index, comment in enumerate(inv['comments'], 1):
+        marker = f"persistence.rs:L{comment['line']}:C{index:03d}"
+        comment_source += ['// ' + marker, *['// ' + line for line in comment['text'].splitlines()], '']
+        ledger.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker,
+                       'v_files': ['workspacepersistence/source_comments.v']})
+    (ROOT / 'workspacepersistence/source_comments.v').write_text('\n'.join(comment_source))
+    write('workspace_persistence_comment_preservation.json', {'source': SOURCE, 'comments': ledger})
+    if sql_only:
+        print(f'Generated {len(sql_records)} production SQL bodies, 45 migrations and 97 source comments.')
+        return
+
+    by_line = {}
+    for file in (ROOT / 'workspacepersistence').glob('*.v'):
+        if file.name in ('source_comments.v', 'sql.v'):
+            continue
+        value = file.read_text()
+        markers = list(re.finditer(r'^// Rust: persistence.rs:(\d+)[^\n]*', value, re.M))
+        for index, marker in enumerate(markers):
+            body = value[marker.end():markers[index + 1].start() if index + 1 < len(markers) else len(value)]
+            names = [symbol(match) for match in FUNCTION.finditer(body)]
+            if names:
+                by_line.setdefault(int(marker[1]), []).extend(names)
+    found = declarations('workspacepersistence')
+    mapping = []
+    for entry in inv['functions']:
+        row = {key: entry[key] for key in ['source_line', 'end_line', 'rust_owner', 'rust_name']}
+        if entry['test_only']:
+            row.update(status='excluded_test', reason=entry.get('exclusion_reason'), v_symbols=[], v_files=[])
+        else:
+            names = by_line.get(entry['source_line'], [])
+            assert names, ('Missing production body mapping', entry)
+            assert all(name in found for name in names), ('Missing V declarations', names)
+            row.update(status='translated', v_symbols=names, v_files=sorted({found[name] for name in names}))
+        mapping.append(row)
+    macros = []
+    sql_by_line = {entry['source_line']: entry for entry in sql_records}
+    excluded_test_branches = []
+    for cfg in re.finditer(r'#\[cfg\(any\(test, feature = "test-support"\)\)\]', source[:source.index('#[cfg(test)]\nmod tests')]):
+        suffix = source[cfg.end():]
+        if suffix.lstrip().startswith('if '):
+            begin = code.index('{', cfg.end())
+        else:
+            arrow = code.index('=>', cfg.end())
+            begin = code.index('{', arrow)
+        excluded_test_branches.append((source.count('\n', 0, cfg.start()) + 1, source.count('\n', 0, pairs[begin]) + 1))
+    for match in re.finditer(r'(?<!\w)((?:\w+::)*\w+)!\s*[(\[{]', code):
+        line = source.count('\n', 0, match.start()) + 1
+        if line > 3044 or any(a <= line <= b for a, b in test_query_spans + excluded_test_branches):
+            continue
+        item = sql_by_line.get(line)
+        if item:
+            symbols = [item['v_symbol']]
+            if item['kind'] == 'migration':
+                symbols.insert(0, 'workspace_database_migrations')
+            if item['kind'] == 'query_macro':
+                symbols.insert(0, 'WorkspaceDb.' + item['rust_name'])
+            record = dict(item)
+        else:
+            containing = next((entry for entry in mapping if entry['source_line'] <= line <= entry['end_line']), None)
+            if containing:
+                symbols = containing['v_symbols']
+            elif match[1] == 'stringify':
+                symbols = ['workspace_database_name']
+            elif match[1] == 'db::static_connection':
+                symbols = ['register_workspace_database', 'workspace_database_name', 'workspace_database_migrations']
+            else:
+                raise AssertionError(('Unmapped production macro', line, match[1]))
+            record = {'source_line': line}
+        assert all(symbol in found for symbol in symbols), ('Missing macro implementation', line, symbols)
+        record.update(rust_name=match[1] + '!', status='translated', v_symbols=symbols,
+                      v_files=sorted({found[symbol] for symbol in symbols}))
+        macros.append(record)
+    write('workspace_persistence_translation_map.json', {
+        'source': SOURCE, 'commit': COMMIT, 'module': 'workspacepersistence', 'functions': mapping,
+        'macros': macros,
+        'excluded_test_support_branches': [{'start_line': a, 'end_line': b} for a, b in excluded_test_branches],
+        'ownership_adaptations': {
+            'connection': 'Connection and KeyValueStore own explicit NativeLease tokens; every queued write clones an owning connection/store lease.',
+            'queued_write_closures': 'WriteJob owns all captures. WorkspaceDb.run_next_write executes the original V body on the native DB executor; dropping a TaskHandle does not cancel an already queued write.',
+            'filesystem_awaits': 'HistoryTask and IdentityTask retain owned source values across each metadata await and across the parallel discovery join. FsContext requests hold real filesystem leases until replies are consumed.',
+            'weak_references': 'This source contains no WeakEntity or Weak captures. No numeric identity is treated as a native owner.',
+            'Arc_Cow': 'Immutable path/string/toolchain/pane snapshots are IClone-owned values. Cow borrowed breakpoint-state binding stays borrowed for its synchronous call; decoded state becomes an owned value.',
+            'external_data': 'SQLite rows, metadata, repository identity paths and KVP values require actual native adapter results; absent adapters fail explicitly.',
+        },
+    })
+    write('workspace_persistence_upstream.json', {
+        'repository': 'https://github.com/zed-industries/zed', 'commit': COMMIT, 'clone_depth': 1,
+        'rank': 30, 'file': SOURCE, 'bytes': len(raw), 'lines': len(raw.splitlines()), 'sha256': SHA256,
+        'production_sections': inv['production_sections'], 'production_section_lines': inv['production_lines'],
+        'production_section_bytes': inv['production_bytes'], 'production_function_count': 92,
+        'source_comment_count': 97, 'excluded_test_helper_count': 1,
+        'excluded_inline_test_modules': inv['excluded_inline_test_modules'],
+        'excluded_test_query_macros': inv['excluded_test_query_macros'],
+        'sql_migration_count': 45, 'sql_body_count': len(sql_records),
+        'query_macro_count': sum(item['kind'] == 'query_macro' for item in sql_records),
+        'production_macro_count': len(macros),
+        'tests': 'Excluded; none ported, created, or run.',
+        'license': 'GPL-3.0-or-later', 'license_source': 'crates/workspace/Cargo.toml',
+        'example_entrypoint': 'workspacepersistence.example_summary',
+        'v_source_bytes': sum(file.stat().st_size for file in (ROOT / 'workspacepersistence').glob('*.v')),
+        'v_files_sha256': {str(file.relative_to(ROOT)): hashlib.sha256(file.read_bytes()).hexdigest() for file in sorted((ROOT / 'workspacepersistence').glob('*.v'))},
+    })
+    print(f'Recorded 92 production bodies, one source-proven test-only exclusion, {len(sql_records)} SQL bodies and all 97 comments.')
+
+
+if __name__ == '__main__':
+    record(Path(sys.argv[1]), '--sql-only' in sys.argv[2:])

@@ -1,0 +1,781 @@
+{
+  "source": "crates/workspace/src/persistence.rs",
+  "comments": [
+    {
+      "source_line": 59,
+      "text": "// https://www.sqlite.org/limits.html",
+      "marker": "persistence.rs:L59:C001",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 60,
+      "text": "// > <..> the maximum value of a host parameter number is SQLITE_MAX_VARIABLE_NUMBER,",
+      "marker": "persistence.rs:L60:C002",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 61,
+      "text": "// > which defaults to <..> 32766 for SQLite versions after 3.32.0.",
+      "marker": "persistence.rs:L61:C003",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 359,
+      "text": "// If the persisted active workspace can't be matched (e.g. its",
+      "marker": "persistence.rs:L359:C004",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 360,
+      "text": "// pointer was lost or its row was pruned), fall back to the",
+      "marker": "persistence.rs:L360:C005",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 361,
+      "text": "// first workspace that actually has paths rather than blindly",
+      "marker": "persistence.rs:L361:C006",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 362,
+      "text": "// taking index 0, so a stray scratch/empty workspace isn't",
+      "marker": "persistence.rs:L362:C007",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 363,
+      "text": "// restored as the focused window. Only if none have paths do we",
+      "marker": "persistence.rs:L363:C008",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 364,
+      "text": "// fall back to the first entry.",
+      "marker": "persistence.rs:L364:C009",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 402,
+      "text": "// row, label",
+      "marker": "persistence.rs:L402:C010",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 440,
+      "text": "/// Wrapper for DB type of a breakpoint",
+      "marker": "persistence.rs:L440:C011",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 475,
+      "text": "// Position, log message, condition message, and hit condition message",
+      "marker": "persistence.rs:L475:C012",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 565,
+      "text": "// Deprecated. Preserving so users can downgrade Zed.",
+      "marker": "persistence.rs:L565:C013",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 566,
+      "text": "// Deprecated. Preserving so users can downgrade Zed.",
+      "marker": "persistence.rs:L566:C014",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 567,
+      "text": "// Deprecated.  Preserving so users can downgrade Zed.",
+      "marker": "persistence.rs:L567:C015",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 568,
+      "text": "// Boolean",
+      "marker": "persistence.rs:L568:C016",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 576,
+      "text": "// NULL indicates that this is a root node",
+      "marker": "persistence.rs:L576:C017",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 577,
+      "text": "// NULL indicates that this is a root node",
+      "marker": "persistence.rs:L577:C018",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 578,
+      "text": "// Enum: 'Vertical' / 'Horizontal'",
+      "marker": "persistence.rs:L578:C019",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 588,
+      "text": "// Boolean",
+      "marker": "persistence.rs:L588:C020",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 596,
+      "text": "// NULL means that this is a root pane",
+      "marker": "persistence.rs:L596:C021",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 597,
+      "text": "// NULL means that this is a root pane",
+      "marker": "persistence.rs:L597:C022",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 604,
+      "text": "// This is the item's view id, so this is not unique",
+      "marker": "persistence.rs:L604:C023",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 626,
+      "text": "// Drop foreign key constraint from workspaces.dock_pane to panes table.",
+      "marker": "persistence.rs:L626:C024",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 631,
+      "text": "// Deprecated. Preserving so users can downgrade Zed.",
+      "marker": "persistence.rs:L631:C025",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 632,
+      "text": "// Deprecated. Preserving so users can downgrade Zed.",
+      "marker": "persistence.rs:L632:C026",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 633,
+      "text": "// Deprecated.  Preserving so users can downgrade Zed.",
+      "marker": "persistence.rs:L633:C027",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 634,
+      "text": "// Boolean",
+      "marker": "persistence.rs:L634:C028",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 647,
+      "text": "// Add panels related information",
+      "marker": "persistence.rs:L647:C029",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 649,
+      "text": "//bool",
+      "marker": "persistence.rs:L649:C030",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 651,
+      "text": "//bool",
+      "marker": "persistence.rs:L651:C031",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 653,
+      "text": "//bool",
+      "marker": "persistence.rs:L653:C032",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 656,
+      "text": "// Add panel zoom persistence",
+      "marker": "persistence.rs:L656:C033",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 658,
+      "text": "//bool",
+      "marker": "persistence.rs:L658:C034",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 659,
+      "text": "//bool",
+      "marker": "persistence.rs:L659:C035",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 660,
+      "text": "//bool",
+      "marker": "persistence.rs:L660:C036",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 662,
+      "text": "// Add pane group flex data",
+      "marker": "persistence.rs:L662:C037",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 666,
+      "text": "// Add fullscreen field to workspace",
+      "marker": "persistence.rs:L666:C038",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 667,
+      "text": "// Deprecated, `WindowBounds` holds the fullscreen state now.",
+      "marker": "persistence.rs:L667:C039",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 668,
+      "text": "// Preserving so users can downgrade Zed.",
+      "marker": "persistence.rs:L668:C040",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 670,
+      "text": "//bool",
+      "marker": "persistence.rs:L670:C041",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 672,
+      "text": "// Add preview field to items",
+      "marker": "persistence.rs:L672:C042",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 674,
+      "text": "//bool",
+      "marker": "persistence.rs:L674:C043",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 676,
+      "text": "// Add centered_layout field to workspace",
+      "marker": "persistence.rs:L676:C044",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 678,
+      "text": "//bool",
+      "marker": "persistence.rs:L678:C045",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 888,
+      "text": "// Fix any data from when workspaces.paths were briefly encoded as JSON arrays",
+      "marker": "persistence.rs:L888:C046",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1022,
+      "text": "// The `instr(paths, '\\n') = 0` part allows us to find all",
+      "marker": "persistence.rs:L1022:C047",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1023,
+      "text": "// workspaces that have a single worktree, as `\\n` is used as a",
+      "marker": "persistence.rs:L1023:C048",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1024,
+      "text": "// separator when serializing the workspace paths, so if no `\\n` is",
+      "marker": "persistence.rs:L1024:C049",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1025,
+      "text": "// found, we know we have a single worktree.",
+      "marker": "persistence.rs:L1025:C050",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1042,
+      "text": "// The `instr(paths, '\\n') = 0` part allows us to find all",
+      "marker": "persistence.rs:L1042:C051",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1043,
+      "text": "// workspaces that have a single worktree, as `\\n` is used as a",
+      "marker": "persistence.rs:L1043:C052",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1044,
+      "text": "// separator when serializing the workspace paths, so if no `\\n` is",
+      "marker": "persistence.rs:L1044:C053",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1045,
+      "text": "// found, we know we have a single worktree.",
+      "marker": "persistence.rs:L1045:C054",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1139,
+      "text": "// Allow recovering from bad migration that was initially shipped to nightly",
+      "marker": "persistence.rs:L1139:C055",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1140,
+      "text": "// when introducing the ssh_connections table.",
+      "marker": "persistence.rs:L1140:C056",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1150,
+      "text": "/// Returns a serialized workspace for the given worktree_roots. If the passed array",
+      "marker": "persistence.rs:L1150:C057",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1151,
+      "text": "/// is empty, the most recent workspace is returned instead. If no workspace for the",
+      "marker": "persistence.rs:L1151:C058",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1152,
+      "text": "/// passed roots is stored, returns none.",
+      "marker": "persistence.rs:L1152:C059",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1177,
+      "text": "// paths are sorted before db interactions to ensure that the order of the paths",
+      "marker": "persistence.rs:L1177:C060",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1178,
+      "text": "// doesn't affect the workspace selection for existing workspaces",
+      "marker": "persistence.rs:L1178:C061",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1181,
+      "text": "// Empty workspaces cannot be matched by paths (all empty workspaces have paths = \"\").",
+      "marker": "persistence.rs:L1181:C062",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1182,
+      "text": "// They should only be restored via workspace_for_id during session restoration.",
+      "marker": "persistence.rs:L1182:C063",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1187,
+      "text": "// Note that we re-assign the workspace_id here in case it's empty",
+      "marker": "persistence.rs:L1187:C064",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1188,
+      "text": "// and we've grabbed the most recent workspace",
+      "marker": "persistence.rs:L1188:C065",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1292,
+      "text": "/// Returns the workspace with the given ID, loading all associated data.",
+      "marker": "persistence.rs:L1292:C066",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1518,
+      "text": "// INTEGER's that are primary keys (like workspace ids, remote connection ids and such) start at 1, so we're safe to",
+      "marker": "persistence.rs:L1518:C067",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1577,
+      "text": "// Clear out panes and pane_groups",
+      "marker": "persistence.rs:L1577:C068",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1654,
+      "text": "// Clear out old workspaces with the same paths.",
+      "marker": "persistence.rs:L1654:C069",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1655,
+      "text": "// Skip this for empty workspaces - they are identified by workspace_id, not paths.",
+      "marker": "persistence.rs:L1655:C070",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1656,
+      "text": "// Multiple empty workspaces with different content should coexist.",
+      "marker": "persistence.rs:L1656:C071",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1673,
+      "text": "// Upsert",
+      "marker": "persistence.rs:L1673:C072",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1748,
+      "text": "// Save center pane group",
+      "marker": "persistence.rs:L1748:C073",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2108,
+      "text": "// Returns the raw recent workspace history. Scratch workspaces (no paths) are filtered",
+      "marker": "persistence.rs:L2108:C074",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2109,
+      "text": "// out because they are restored separately by `last_session_workspace_locations`.",
+      "marker": "persistence.rs:L2109:C075",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2161,
+      "text": "// Returns the recent project workspaces suitable for recent-project UIs.",
+      "marker": "persistence.rs:L2161:C076",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2162,
+      "text": "// Entries are deduplicated by git worktree identity, but preserve the original",
+      "marker": "persistence.rs:L2162:C077",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2163,
+      "text": "// serialized paths for reopening.",
+      "marker": "persistence.rs:L2163:C078",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2222,
+      "text": "// Deletes workspace rows that can no longer be restored from. Remote workspaces whose",
+      "marker": "persistence.rs:L2222:C079",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2223,
+      "text": "// connection was removed, and (on Windows) workspaces pointing at WSL paths, are cleaned",
+      "marker": "persistence.rs:L2223:C080",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2224,
+      "text": "// up immediately. Local workspaces with no valid paths on disk are kept for seven days",
+      "marker": "persistence.rs:L2224:C081",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2225,
+      "text": "// after going stale. Workspaces belonging to the current session or the last session are",
+      "marker": "persistence.rs:L2225:C082",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2226,
+      "text": "// always preserved so that an in-progress restore can rehydrate them.",
+      "marker": "persistence.rs:L2226:C083",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2252,
+      "text": "// Delete the workspace if any of the paths are WSL paths. If a",
+      "marker": "persistence.rs:L2252:C084",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2253,
+      "text": "// local workspace points to WSL, attempting to read its metadata",
+      "marker": "persistence.rs:L2253:C085",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2254,
+      "text": "// will wait for the WSL VM and file server to boot up. This can",
+      "marker": "persistence.rs:L2254:C086",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2255,
+      "text": "// block for many seconds. Supported scenarios use remote",
+      "marker": "persistence.rs:L2255:C087",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2256,
+      "text": "// workspaces.",
+      "marker": "persistence.rs:L2256:C088",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2282,
+      "text": "// Returns the locations of the workspaces that were still opened when the last",
+      "marker": "persistence.rs:L2282:C089",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2283,
+      "text": "// session was closed (i.e. when Zed was quit).",
+      "marker": "persistence.rs:L2283:C090",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2284,
+      "text": "// If `last_session_window_order` is provided, the returned locations are ordered",
+      "marker": "persistence.rs:L2284:C091",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2285,
+      "text": "// according to that.",
+      "marker": "persistence.rs:L2285:C092",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2413,
+      "text": "// Filter out panes and pane groups which don't have any children or items",
+      "marker": "persistence.rs:L2413:C093",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2770,
+      "text": "// The write is queued by this call and runs even if the returned future is dropped.",
+      "marker": "persistence.rs:L2770:C094",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2908,
+      "text": "/// Local workspaces always use this machine's path style, so the persisted value is only",
+      "marker": "persistence.rs:L2908:C095",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2909,
+      "text": "/// consulted for remote workspaces. Remote rows saved before `path_style` was persisted",
+      "marker": "persistence.rs:L2909:C096",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2910,
+      "text": "/// have no value and fall back to the local style.",
+      "marker": "persistence.rs:L2910:C097",
+      "v_files": [
+        "workspacepersistence/source_comments.v"
+      ]
+    }
+  ]
+}
