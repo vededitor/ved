@@ -46,7 +46,11 @@ pub mut:
 
 pub struct PermissionOptions implements IClone {
 pub mut:
-	options []PermissionOption
+	kind      PermissionOptionsKind
+	options   []PermissionOption
+	choices   []PermissionOptionChoice
+	patterns  []PermissionPattern
+	tool_name string
 }
 
 pub struct AcpRequestPermissionRequest implements IClone {
@@ -304,7 +308,14 @@ pub fn (response &PermissionResponseTask) generic_outcome() ?AcpRequestPermissio
 }
 
 pub fn (options &PermissionOptions) option_for_id(id string) ?PermissionOption {
-	for option in options.options { if option.id == id { return option.clone() } }
+	if options.kind == .flat {
+		for option in options.options { if option.id == id { return option.clone() } }
+	} else {
+		for choice in options.choices {
+			if choice.allow.id == id { return choice.allow.clone() }
+			if choice.deny.id == id { return choice.deny.clone() }
+		}
+	}
 	return none
 }
 

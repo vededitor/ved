@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Inventory only: this does not translate or execute Rust.
-Usage: python scripts/source_inventory.py PATH/TO/acp_thread.rs > inventory.json
+Usage: python scripts/source_inventory.py PATH/TO/source.rs > inventory.json
 """
 from pathlib import Path
 import json, re, sys
@@ -49,8 +49,8 @@ def mask_rust(text):
 
 def inventory(path):
     original=Path(path).read_text()
-    marker='#[cfg(test)]\nmod tests'
-    production=original[:original.index(marker)]
+    marker=re.search(r'^#\[cfg\(test\)\]\s*\n(?:pub(?:\([^)]*\))?\s+)?mod tests\b', original, re.M)
+    production=original[:marker.start()] if marker else original
     code,comments=mask_rust(production)
     stack=[];pairs={}
     for pos,c in enumerate(code):
@@ -61,17 +61,20 @@ def inventory(path):
     for m in re.finditer(r'^impl(?:\s|<)',code,re.M):
         begin=code.index('{',m.end())
         header=production[m.start():begin].strip()
-        impls.append((m.start(),pairs[begin],header))
+        prefix=production[max(0,m.start()-160):m.start()]
+        test_only=bool(re.search(r'#\[cfg\((?:test|any\(test, feature = "test-support"\))\)\]\s*$',prefix))
+        impls.append((m.start(),pairs[begin],header,test_only))
     records=[]
     pattern=r'^\s*(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?fn\s+(\w+)'
     for match in re.finditer(pattern,code,re.M):
         begin=code.index('{',match.end());end=pairs[begin]
-        owner=next((head for a,b,head in reversed(impls) if a<match.start()<b),'free')
+        owner_record=next(((head,test) for a,b,head,test in reversed(impls) if a<match.start()<b),('free',False))
+        owner=owner_record[0]
         name=match[1]
         line=production.count('\n',0,match.start())+1
         while line<=len(production.splitlines()) and not production.splitlines()[line-1].strip():line+=1
         prefix=production[max(0,match.start()-120):match.start()]
-        test_only=bool(re.search(r'#\[cfg\((?:test|any\(test, feature = "test-support"\))\)\]\s*$',prefix))
+        test_only=owner_record[1] or bool(re.search(r'#\[cfg\((?:test|any\(test, feature = "test-support"\))\)\]\s*$',prefix))
         records.append({'rust_owner':owner,'rust_name':name,'source_line':line,'end_line':production.count('\n',0,end)+1,'test_only':test_only,'body_comments':[c['text'] for c in comments if begin<c['start']<end]})
     for c in comments:
         c['line']=production.count('\n',0,c['start'])+1

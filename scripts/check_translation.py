@@ -4,19 +4,26 @@ from pathlib import Path
 import json,re,sys
 ROOT=Path(__file__).resolve().parent.parent
 
-def declarations():
+def declarations(module='acpthread'):
     found={}
     rx=re.compile(r'^(?:pub\s+)?fn\s+(?:\(([^\n]*?)\)\s+)?(?:(\w+)\.)?(\w+)(?:\[[^\n]*?\])?\(',re.M)
-    for path in (ROOT/'acpthread').glob('*.v'):
+    for path in (ROOT/module).glob('*.v'):
         for m in rx.finditer(path.read_text()):
             receiver=(m[1].split()[-1].lstrip('&') if m[1] else m[2])
             symbol=(receiver+'.' if receiver else '')+m[3]
             found[symbol]=str(path.relative_to(ROOT))
     return found
 
-if __name__=='__main__':
-    found=declarations()
-    source_map=json.loads((ROOT/'docs/translation_map.json').read_text())
+def check(module, map_name, inventory_name):
+    found=declarations(module)
+    source_map=json.loads((ROOT/'docs'/map_name).read_text())
+    inventory=json.loads((ROOT/'docs'/inventory_name).read_text())
+    key=lambda item:(item['source_line'],item['rust_owner'],item['rust_name'])
+    expected={key(item) for item in inventory['functions']}
+    mapped=[key(item) for item in source_map['functions']]
+    if expected != set(mapped) or len(mapped) != len(set(mapped)):
+        print(f'{module}: source coverage differs from inventory; missing={expected-set(mapped)}, extra={set(mapped)-expected}')
+        return False
     missing=[]
     for item in source_map['functions']:
         if item['status']=='excluded_test':continue
@@ -24,7 +31,15 @@ if __name__=='__main__':
             if symbol.endswith('{}') or item.get('mapping_kind')=='field':continue
             if symbol not in found:missing.append(symbol)
     if missing:
-        print('Missing translated symbols:',', '.join(missing));sys.exit(1)
+        print(f'{module}: missing translated symbols:',', '.join(missing));return False
     total=sum(f['status']!='excluded_test' for f in source_map['functions'])
     excluded=sum(f['status']=='excluded_test' for f in source_map['functions'])
-    print(f'{total} production function mappings present; {excluded} test helpers excluded.')
+    print(f'{module}: {total} production function mappings present; {excluded} test helpers excluded.')
+    return True
+
+if __name__=='__main__':
+    results=[
+        check('acpthread','translation_map.json','source_inventory.json'),
+        check('conversation','conversation_translation_map.json','conversation_source_inventory.json'),
+    ]
+    sys.exit(0 if all(results) else 1)

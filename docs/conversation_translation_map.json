@@ -1,0 +1,2097 @@
+{
+  "source": "crates/agent_ui/src/conversation_view.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "functions": [
+    {
+      "rust_owner": "impl From<anyhow::Error> for ThreadError",
+      "rust_name": "from",
+      "source_line": 166,
+      "end_line": 168,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "thread_error_from_owned"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl From<&anyhow::Error> for ThreadError",
+      "rust_name": "from",
+      "source_line": 172,
+      "end_line": 257,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "thread_error_from_error"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl ProfileProvider for Entity<agent::Thread>",
+      "rust_name": "profile_id",
+      "source_line": 261,
+      "end_line": 263,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "NativeProfileThread.profile_id"
+      ],
+      "v_file": "conversation/profile_support.v"
+    },
+    {
+      "rust_owner": "impl ProfileProvider for Entity<agent::Thread>",
+      "rust_name": "set_profile",
+      "source_line": 265,
+      "end_line": 270,
+      "test_only": false,
+      "body_comments": [
+        "// Apply the profile and let the thread swap to its default model."
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "NativeProfileThread.set_profile"
+      ],
+      "v_file": "conversation/profile_support.v"
+    },
+    {
+      "rust_owner": "impl ProfileProvider for Entity<agent::Thread>",
+      "rust_name": "profiles_supported",
+      "source_line": 272,
+      "end_line": 276,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "NativeProfileThread.profiles_supported"
+      ],
+      "v_file": "conversation/profile_support.v"
+    },
+    {
+      "rust_owner": "impl ProfileProvider for Entity<agent::Thread>",
+      "rust_name": "model_selected",
+      "source_line": 278,
+      "end_line": 280,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "NativeProfileThread.model_selected"
+      ],
+      "v_file": "conversation/profile_support.v"
+    },
+    {
+      "rust_owner": "impl ProfileProvider for Entity<agent::Thread>",
+      "rust_name": "pick_profile",
+      "source_line": 282,
+      "end_line": 290,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "NativeProfileThread.pick_profile"
+      ],
+      "v_file": "conversation/profile_support.v"
+    },
+    {
+      "rust_owner": "impl ProfileProvider for Entity<agent::Thread>",
+      "rust_name": "is_restricted",
+      "source_line": 292,
+      "end_line": 297,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "NativeProfileThread.is_restricted"
+      ],
+      "v_file": "conversation/profile_support.v"
+    },
+    {
+      "rust_owner": "impl ProfileProvider for Entity<agent::Thread>",
+      "rust_name": "profile_downgraded",
+      "source_line": 299,
+      "end_line": 301,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "NativeProfileThread.profile_downgraded"
+      ],
+      "v_file": "conversation/profile_support.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "register_thread",
+      "source_line": 315,
+      "end_line": 384,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.register_thread",
+        "Conversation.on_thread_event"
+      ],
+      "v_file": "conversation/model.v",
+      "note": "The registered event callback is an explicit host-dispatched method; subscriptions retain their captured session ID."
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "set_permission_choice",
+      "source_line": 386,
+      "end_line": 403,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.set_permission_choice"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "toggle_permission_pattern",
+      "source_line": 405,
+      "end_line": 436,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.toggle_permission_pattern"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "add_permission_request",
+      "source_line": 438,
+      "end_line": 450,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.add_permission_request"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "permission_request",
+      "source_line": 452,
+      "end_line": 462,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.permission_request"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "pending_permission_request_for_session",
+      "source_line": 464,
+      "end_line": 473,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.pending_permission_request_for_session"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "pending_permission_request",
+      "source_line": 475,
+      "end_line": 498,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.pending_permission_request"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "pending_tool_call",
+      "source_line": 500,
+      "end_line": 511,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.pending_tool_call"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "thread",
+      "source_line": 513,
+      "end_line": 515,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.thread"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "subagents_awaiting_permission",
+      "source_line": 517,
+      "end_line": 530,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.subagents_awaiting_permission"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "pending_tool_call_for_session",
+      "source_line": 532,
+      "end_line": 545,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.pending_tool_call_for_session"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "pending_tool_call_count_for_session",
+      "source_line": 547,
+      "end_line": 563,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.pending_tool_call_count_for_session"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "respond_to_elicitation",
+      "source_line": 565,
+      "end_line": 577,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.respond_to_elicitation"
+      ],
+      "v_file": "conversation/model.v",
+      "note": "Option<()> becomes a bool preserving success/absence."
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "authorize_pending_tool_call",
+      "source_line": 579,
+      "end_line": 594,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.authorize_pending_tool_call"
+      ],
+      "v_file": "conversation/model.v",
+      "note": "Option<()> becomes a bool preserving success/absence."
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "authorize_with_granularity",
+      "source_line": 596,
+      "end_line": 611,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.authorize_with_granularity"
+      ],
+      "v_file": "conversation/model.v",
+      "note": "Option<()> becomes a bool preserving success/absence."
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "authorize_tool_call",
+      "source_line": 614,
+      "end_line": 629,
+      "test_only": true,
+      "body_comments": [],
+      "status": "excluded_test",
+      "v_symbols": [],
+      "note": "Upstream cfg(test) helper; tests skipped as requested."
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "authorize_permission_request",
+      "source_line": 631,
+      "end_line": 663,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.authorize_permission_request"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "select_permission_option",
+      "source_line": 665,
+      "end_line": 679,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.select_permission_option"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "cancel_permission_request",
+      "source_line": 681,
+      "end_line": 694,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.cancel_permission_request"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "set_work_dirs",
+      "source_line": 696,
+      "end_line": 702,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.set_work_dirs"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "permission_option_for_action",
+      "source_line": 709,
+      "end_line": 723,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "permission_option_for_action"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_outcome_from_selection",
+      "source_line": 729,
+      "end_line": 764,
+      "test_only": false,
+      "body_comments": [
+        "// When in per-command pattern mode, use the checked patterns.",
+        "// Use the selected granularity choice (\"Always for terminal\" or \"Only this time\")."
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "resolve_outcome_from_selection"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "subagent_sessions_referenced_by_tool_calls",
+      "source_line": 766,
+      "end_line": 776,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "subagent_sessions_referenced_by_tool_calls"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "affects_thread_metadata",
+      "source_line": 778,
+      "end_line": 809,
+      "test_only": false,
+      "body_comments": [
+        "// --"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "affects_thread_metadata"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "has_auth_methods",
+      "source_line": 848,
+      "end_line": 856,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.has_auth_methods"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "supports_logout",
+      "source_line": 858,
+      "end_line": 862,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.supports_logout"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "agent_auth_status",
+      "source_line": 864,
+      "end_line": 868,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.agent_auth_status",
+        "AuthStatusReceiver.snapshot"
+      ],
+      "v_files": [
+        "conversation/server.v",
+        "conversation/server_types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "active_thread",
+      "source_line": 870,
+      "end_line": 875,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.active_thread"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "has_saved_input",
+      "source_line": 877,
+      "end_line": 879,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.has_saved_input"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "pending_tool_call",
+      "source_line": 881,
+      "end_line": 890,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.pending_tool_call"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "root_thread_is_waiting_for_input",
+      "source_line": 892,
+      "end_line": 904,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.root_thread_is_waiting_for_input"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "root_thread",
+      "source_line": 906,
+      "end_line": 909,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.root_thread"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "root_thread_view",
+      "source_line": 911,
+      "end_line": 915,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.root_thread_view"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "thread_view",
+      "source_line": 917,
+      "end_line": 920,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.thread_view"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "as_connected",
+      "source_line": 922,
+      "end_line": 927,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.as_connected"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "as_connected_mut",
+      "source_line": 929,
+      "end_line": 934,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.as_connected_mut"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "updated_at",
+      "source_line": 936,
+      "end_line": 939,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.updated_at"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "navigate_to_thread",
+      "source_line": 941,
+      "end_line": 957,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.navigate_to_thread"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "set_work_dirs",
+      "source_line": 959,
+      "end_line": 965,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.set_work_dirs"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl AuthState",
+      "rust_name": "is_ok",
+      "source_line": 1002,
+      "end_line": 1004,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "AuthState.is_ok"
+      ],
+      "v_files": [
+        "conversation/server_types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::fmt::Display for SessionCloseErrors",
+      "rust_name": "fmt",
+      "source_line": 1024,
+      "end_line": 1030,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "SessionCloseErrors.str"
+      ],
+      "v_files": [
+        "conversation/server_types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConnectedServerState",
+      "rust_name": "active_view",
+      "source_line": 1036,
+      "end_line": 1038,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConnectedServerState.active_view"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConnectedServerState",
+      "rust_name": "has_thread_error",
+      "source_line": 1040,
+      "end_line": 1043,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConnectedServerState.has_thread_error"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConnectedServerState",
+      "rust_name": "navigate_to_thread",
+      "source_line": 1045,
+      "end_line": 1049,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConnectedServerState.navigate_to_thread"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConnectedServerState",
+      "rust_name": "close_all_sessions",
+      "source_line": 1051,
+      "end_line": 1077,
+      "test_only": false,
+      "body_comments": [
+        "// Initiate cleanup before a replacement can rebind the same session IDs."
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "ConnectedServerState.close_all_sessions",
+        "SessionCloseTask.complete_session",
+        "complete_session_close"
+      ],
+      "v_files": [
+        "conversation/server.v",
+        "conversation/server_support.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConnectedServerState",
+      "rust_name": "release_sessions",
+      "source_line": 1079,
+      "end_line": 1085,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConnectedServerState.release_sessions"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "new",
+      "source_line": 1089,
+      "end_line": 1188,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "new_conversation_view",
+        "ConversationView.project_event",
+        "ConversationView.release"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "set_server_state",
+      "source_line": 1190,
+      "end_line": 1221,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.set_server_state"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "request_elicitation_subscription",
+      "source_line": 1223,
+      "end_line": 1234,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "request_elicitation_subscription",
+        "ConversationView.request_elicitation_changed"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "request_elicitation_connection",
+      "source_line": 1236,
+      "end_line": 1238,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.request_elicitation_connection"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "active_thread_renders_request_elicitations",
+      "source_line": 1240,
+      "end_line": 1247,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.active_thread_renders_request_elicitations"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "request_elicitation_connection_for_state",
+      "source_line": 1249,
+      "end_line": 1263,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "request_elicitation_connection_for_state"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "request_elicitation_store",
+      "source_line": 1265,
+      "end_line": 1268,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.request_elicitation_store"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "retry_connection",
+      "source_line": 1270,
+      "end_line": 1277,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.retry_connection"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "reset",
+      "source_line": 1279,
+      "end_line": 1341,
+      "test_only": false,
+      "body_comments": [
+        "// Explicit retries, including after a successful login, must reach the agent",
+        "// even if its last reported snapshot still says signed out."
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.reset"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "initial_state",
+      "source_line": 1343,
+      "end_line": 1600,
+      "test_only": false,
+      "body_comments": [
+        "// The view or its pending startup was replaced."
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "initial_state",
+        "ConversationView.connection_entry_event",
+        "ConversationView.complete_connection",
+        "ConversationView.begin_session_request",
+        "ConversationView.complete_session_start"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "preflight_auth",
+      "source_line": 1602,
+      "end_line": 1679,
+      "test_only": false,
+      "body_comments": [
+        "// The query is shared by all views. A slow agent must not hold up session/new."
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.preflight_auth",
+        "ConversationView.complete_preflight_status",
+        "ConversationView.complete_preflight_auth"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "new_thread_view",
+      "source_line": 1681,
+      "end_line": 1881,
+      "test_only": false,
+      "body_comments": [
+        "// A subagent's edits are also recorded in its parent's action log, so reviewing the",
+        "// root thread covers the whole conversation.",
+        "// Check for config options first",
+        "// Config options take precedence over legacy mode/model selectors",
+        "// Use config options - don't create mode_selector or model_selector",
+        "// Fall back to dedicated mode/model selectors",
+        "// Deferred because this view is only added to `threads` after it is built."
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.new_thread_view",
+        "ThreadView.item_measurement_ready",
+        "ThreadView.complete_initial_entry_sync"
+      ],
+      "v_files": [
+        "conversation/server.v",
+        "conversation/server_support.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "handle_auth_required",
+      "source_line": 1883,
+      "end_line": 1946,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.handle_auth_required"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "handle_load_error",
+      "source_line": 1948,
+      "end_line": 1961,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.handle_load_error"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "handle_agent_servers_updated",
+      "source_line": 1963,
+      "end_line": 1993,
+      "test_only": false,
+      "body_comments": [
+        "// Reattachment after observation loss must not reuse the cached, closed connection.",
+        "// If we're in a LoadError state OR have a thread_error set (which can happen",
+        "// when agent.connect() fails during loading), retry loading the thread.",
+        "// This handles the case where a thread is restored before authentication completes."
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.handle_agent_servers_updated"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "agent_key",
+      "source_line": 1995,
+      "end_line": 1997,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.agent_key"
+      ],
+      "v_file": "conversation/events.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "title_override",
+      "source_line": 1999,
+      "end_line": 2009,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.title_override"
+      ],
+      "v_file": "conversation/events.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "title",
+      "source_line": 2011,
+      "end_line": 2032,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.title"
+      ],
+      "v_file": "conversation/events.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "cancel_generation",
+      "source_line": 2034,
+      "end_line": 2040,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.cancel_generation"
+      ],
+      "v_file": "conversation/events.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "parent_id",
+      "source_line": 2042,
+      "end_line": 2044,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.parent_id"
+      ],
+      "v_file": "conversation/events.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "is_loading",
+      "source_line": 2046,
+      "end_line": 2048,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.is_loading"
+      ],
+      "v_file": "conversation/events.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "send_queued_after_confirmed_idle",
+      "source_line": 2050,
+      "end_line": 2068,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.send_queued_after_confirmed_idle"
+      ],
+      "v_file": "conversation/events.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "handle_thread_event",
+      "source_line": 2070,
+      "end_line": 2480,
+      "test_only": false,
+      "body_comments": [
+        "// The parent's card and permission rows read the association; the notify below",
+        "// redraws them.",
+        "// Skip notifying when a queued message was just auto-sent: the agent",
+        "// is not actually idle and a notification here would fire just before the",
+        "// next turn starts.",
+        "// The connection keeps track of the mode",
+        "// The watch task in ConfigOptionsView handles rebuilding selectors"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.handle_thread_event",
+        "ConversationView.dispatch_thread_event",
+        "stop_error"
+      ],
+      "v_file": "conversation/events.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "schedule_draft_prompt_persist",
+      "source_line": 2482,
+      "end_line": 2508,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.schedule_draft_prompt_persist",
+        "ConversationView.complete_draft_prompt_delay",
+        "ConversationView.complete_draft_prompt_persist"
+      ],
+      "v_file": "conversation/events.v",
+      "note": "External async completion is host-dispatched; task identity guards reject stale callbacks."
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "authenticate",
+      "source_line": 2510,
+      "end_line": 2621,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.authenticate",
+        "ConversationView.complete_terminal_auth_descriptor",
+        "ConversationView.complete_login_result",
+        "ConversationView.complete_authentication",
+        "ConversationView.cancel_auth_task"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "authentication_failed",
+      "source_line": 2623,
+      "end_line": 2652,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.authentication_failed"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "authentication_succeeded",
+      "source_line": 2654,
+      "end_line": 2679,
+      "test_only": false,
+      "body_comments": [
+        "// Rebuilding the view can drop receipt records and unsent input.",
+        "// Refreshing credentials must not act as a retry."
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.authentication_succeeded"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "add_subagent_thread_views",
+      "source_line": 2681,
+      "end_line": 2708,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.add_subagent_thread_views"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "add_subagent_thread_view",
+      "source_line": 2710,
+      "end_line": 2731,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.add_subagent_thread_view"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "load_subagent_session",
+      "source_line": 2733,
+      "end_line": 2789,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.load_subagent_session",
+        "ConversationView.complete_subagent_session"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "spawn_external_agent_login",
+      "source_line": 2791,
+      "end_line": 2916,
+      "test_only": false,
+      "body_comments": [
+        "// Have \"node\" command use Zed's managed Node runtime by default",
+        "// No success patterns specified: wait for the process to exit and check exit code",
+        "// Look for specific output patterns to detect successful login"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "spawn_external_agent_login",
+        "TerminalLoginTask.complete_node_runtime",
+        "TerminalLoginTask.prepare_terminal_login",
+        "TerminalLoginTask.complete_spawn",
+        "TerminalLoginTask.observe_content",
+        "TerminalLoginTask.observe_exit",
+        "TerminalLoginTask.observe_ready_events"
+      ],
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "has_user_submitted_prompt",
+      "source_line": 2918,
+      "end_line": 2928,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.has_user_submitted_prompt"
+      ],
+      "v_file": "conversation/input.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "render_auth_required_state",
+      "source_line": 2930,
+      "end_line": 3034,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.render_auth_required_state",
+        "ConversationView.dispatch_ui_action"
+      ],
+      "v_files": [
+        "conversation/render.v",
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "sync_request_elicitation_states",
+      "source_line": 3036,
+      "end_line": 3079,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.sync_request_elicitation_states"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "render_request_elicitations",
+      "source_line": 3081,
+      "end_line": 3116,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.render_request_elicitations"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "request_elicitation_card_handlers",
+      "source_line": 3118,
+      "end_line": 3194,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "request_elicitation_card_handlers",
+        "ConversationView.dispatch_ui_action"
+      ],
+      "v_files": [
+        "conversation/render.v",
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "update_request_elicitation_form_state",
+      "source_line": 3196,
+      "end_line": 3206,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.update_request_elicitation_form_state"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "notify_request_elicitation_renderers",
+      "source_line": 3208,
+      "end_line": 3213,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.notify_request_elicitation_renderers"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "submit_request_elicitation",
+      "source_line": 3215,
+      "end_line": 3299,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.submit_request_elicitation",
+        "ConversationView.complete_request_elicitation_validation"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "decline_request_elicitation",
+      "source_line": 3301,
+      "end_line": 3312,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.decline_request_elicitation"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "cancel_request_elicitation",
+      "source_line": 3314,
+      "end_line": 3325,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.cancel_request_elicitation"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "dismiss_request_url_elicitation",
+      "source_line": 3327,
+      "end_line": 3339,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.dismiss_request_url_elicitation"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "respond_to_request_elicitation",
+      "source_line": 3341,
+      "end_line": 3354,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.respond_to_request_elicitation"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "cancel_request_elicitations",
+      "source_line": 3356,
+      "end_line": 3361,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.cancel_request_elicitations"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "clear_resolved_request_elicitations",
+      "source_line": 3363,
+      "end_line": 3367,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.clear_resolved_request_elicitations"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "clear_resolved_request_elicitations_for_connection",
+      "source_line": 3369,
+      "end_line": 3381,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.clear_resolved_request_elicitations_for_connection"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "emit_load_error_telemetry",
+      "source_line": 3383,
+      "end_line": 3399,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.emit_load_error_telemetry"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "copy_saved_input_button",
+      "source_line": 3401,
+      "end_line": 3428,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.copy_saved_input_button",
+        "ConversationView.request_copy_saved_input",
+        "ConversationView.complete_copy_saved_input"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "render_load_error",
+      "source_line": 3430,
+      "end_line": 3475,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.render_load_error"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "render_unsupported",
+      "source_line": 3477,
+      "end_line": 3519,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.render_unsupported"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "as_native_connection",
+      "source_line": 3521,
+      "end_line": 3530,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.as_native_connection"
+      ],
+      "v_file": "conversation/input.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "as_native_thread",
+      "source_line": 3532,
+      "end_line": 3535,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.as_native_thread"
+      ],
+      "v_file": "conversation/input.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "render_markdown",
+      "source_line": 3537,
+      "end_line": 3550,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.render_markdown"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "notify_with_sound",
+      "source_line": 3552,
+      "end_line": 3562,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.notify_with_sound"
+      ],
+      "v_files": [
+        "conversation/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "is_visible",
+      "source_line": 3564,
+      "end_line": 3573,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.is_visible"
+      ],
+      "v_files": [
+        "conversation/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "is_visible_in_agent_panel",
+      "source_line": 3575,
+      "end_line": 3587,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.is_visible_in_agent_panel"
+      ],
+      "v_files": [
+        "conversation/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "agent_status_visible",
+      "source_line": 3589,
+      "end_line": 3601,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.agent_status_visible"
+      ],
+      "v_files": [
+        "conversation/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "play_notification_sound",
+      "source_line": 3604,
+      "end_line": 3617,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.play_notification_sound"
+      ],
+      "v_files": [
+        "conversation/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "show_notification",
+      "source_line": 3619,
+      "end_line": 3688,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.show_notification"
+      ],
+      "v_files": [
+        "conversation/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "pop_up",
+      "source_line": 3690,
+      "end_line": 3844,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.pop_up",
+        "ConversationView.complete_notification_open",
+        "ConversationView.handle_notification_event",
+        "ConversationView.complete_notification_activation",
+        "ConversationView.notification_visibility_changed"
+      ],
+      "v_files": [
+        "conversation/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "dismiss_notifications",
+      "source_line": 3846,
+      "end_line": 3858,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.dismiss_notifications"
+      ],
+      "v_files": [
+        "conversation/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "agent_ui_font_size_changed",
+      "source_line": 3860,
+      "end_line": 3869,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.agent_ui_font_size_changed"
+      ],
+      "v_files": [
+        "conversation/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "invalidate_mermaid_caches",
+      "source_line": 3871,
+      "end_line": 3892,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.invalidate_mermaid_caches"
+      ],
+      "v_files": [
+        "conversation/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "insert_dragged_files",
+      "source_line": 3894,
+      "end_line": 3909,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.insert_dragged_files"
+      ],
+      "v_file": "conversation/input.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "has_pending_selections",
+      "source_line": 3911,
+      "end_line": 3913,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.has_pending_selections"
+      ],
+      "v_file": "conversation/input.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "insert_selection",
+      "source_line": 3915,
+      "end_line": 3933,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.insert_selection"
+      ],
+      "v_file": "conversation/input.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "current_model_name",
+      "source_line": 3935,
+      "end_line": 3949,
+      "test_only": false,
+      "body_comments": [
+        "// For native agent (Zed Agent), use the specific model name (e.g., \"Claude 3.5 Sonnet\")",
+        "// For ACP agents, use the agent name (e.g., \"Claude Agent\", \"Gemini CLI\")",
+        "// This provides better clarity about what refused the request",
+        "// ACP agent - use the agent name (e.g., \"Claude Agent\", \"Gemini CLI\")"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.current_model_name"
+      ],
+      "v_file": "conversation/input.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "create_copy_button",
+      "source_line": 3951,
+      "end_line": 3955,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.create_copy_button"
+      ],
+      "v_file": "conversation/input.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "reauthenticate",
+      "source_line": 3957,
+      "end_line": 3970,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.reauthenticate",
+        "ConversationView.complete_deferred_reauthenticate"
+      ],
+      "v_file": "conversation/input.v",
+      "note": "External async completion is host-dispatched; task identity guards reject stale callbacks."
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "logout",
+      "source_line": 3972,
+      "end_line": 4021,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.logout",
+        "ConversationView.complete_logout"
+      ],
+      "v_file": "conversation/input.v",
+      "note": "External async completion is host-dispatched; task identity guards reject stale callbacks."
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "loading_contents_spinner",
+      "source_line": 4024,
+      "end_line": 4030,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "loading_contents_spinner"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "native_available_skills",
+      "source_line": 4032,
+      "end_line": 4048,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "native_available_skills"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "placeholder_text",
+      "source_line": 4050,
+      "end_line": 4064,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "placeholder_text"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Focusable for ConversationView",
+      "rust_name": "focus_handle",
+      "source_line": 4067,
+      "end_line": 4072,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.focus_handle"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "activation_focus_handle",
+      "source_line": 4076,
+      "end_line": 4080,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.activation_focus_handle"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "expand_tool_call",
+      "source_line": 4085,
+      "end_line": 4096,
+      "test_only": true,
+      "body_comments": [],
+      "status": "excluded_test",
+      "v_symbols": [],
+      "note": "Upstream test-support helper omitted as requested."
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "set_updated_at",
+      "source_line": 4099,
+      "end_line": 4107,
+      "test_only": true,
+      "body_comments": [],
+      "status": "excluded_test",
+      "v_symbols": [],
+      "note": "Upstream test-support helper omitted as requested."
+    },
+    {
+      "rust_owner": "impl Render for ConversationView",
+      "rust_name": "render",
+      "source_line": 4111,
+      "end_line": 4225,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.render",
+        "ConversationView.dispatch_ui_action"
+      ],
+      "v_files": [
+        "conversation/render.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "render_agent_markdown",
+      "source_line": 4228,
+      "end_line": 4249,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "render_agent_markdown",
+        "ConversationView.dispatch_ui_action"
+      ],
+      "v_files": [
+        "conversation/render.v",
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "impl AgentCodeSpanResolver",
+      "rust_name": "new",
+      "source_line": 4270,
+      "end_line": 4277,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "new_agent_code_span_resolver"
+      ],
+      "v_files": [
+        "conversation/code_spans.v"
+      ]
+    },
+    {
+      "rust_owner": "impl AgentCodeSpanResolver",
+      "rust_name": "clear_cache",
+      "source_line": 4279,
+      "end_line": 4281,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "AgentCodeSpanResolver.clear_cache"
+      ],
+      "v_files": [
+        "conversation/code_spans.v"
+      ]
+    },
+    {
+      "rust_owner": "impl AgentCodeSpanResolver",
+      "rust_name": "worktree_roots",
+      "source_line": 4283,
+      "end_line": 4297,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "AgentCodeSpanResolver.worktree_roots"
+      ],
+      "v_files": [
+        "conversation/code_spans.v"
+      ]
+    },
+    {
+      "rust_owner": "impl AgentCodeSpanResolver",
+      "rust_name": "try_resolve",
+      "source_line": 4299,
+      "end_line": 4315,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "AgentCodeSpanResolver.try_resolve"
+      ],
+      "v_files": [
+        "conversation/code_spans.v"
+      ]
+    },
+    {
+      "rust_owner": "impl AgentCodeSpanResolver",
+      "rust_name": "resolve_uncached",
+      "source_line": 4317,
+      "end_line": 4361,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "AgentCodeSpanResolver.resolve_uncached"
+      ],
+      "v_files": [
+        "conversation/code_spans.v"
+      ]
+    },
+    {
+      "rust_owner": "impl AgentCodeSpanResolver",
+      "rust_name": "candidate_relative_paths",
+      "source_line": 4363,
+      "end_line": 4395,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "candidate_relative_paths"
+      ],
+      "v_files": [
+        "conversation/code_spans.v"
+      ]
+    },
+    {
+      "rust_owner": "impl AgentCodeSpanResolver",
+      "rust_name": "is_path_like",
+      "source_line": 4397,
+      "end_line": 4416,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "code_span_is_path_like"
+      ],
+      "v_files": [
+        "conversation/code_spans.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "plan_summary_label",
+      "source_line": 4419,
+      "end_line": 4434,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "plan_summary_label"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "plan_label_markdown_style",
+      "source_line": 4436,
+      "end_line": 4458,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "plan_label_markdown_style"
+      ],
+      "v_files": [
+        "conversation/ui.v"
+      ]
+    }
+  ]
+}

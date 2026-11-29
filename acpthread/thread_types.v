@@ -185,6 +185,8 @@ pub mut:
 	activity_generation u64
 	activity_duration   ?i64
 	stop_reason         ?AcpStopReason
+	stop_error_message  ?string
+	stop_error_code     ?string
 	load_error          LoadError
 	commands            []AcpAvailableCommand
 	config_options      []AcpSessionConfigOption

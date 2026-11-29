@@ -2,6 +2,7 @@
 module main
 
 import acpthread
+import conversation
 
 fn main() {
 	$if !ownership ? {
@@ -15,4 +16,15 @@ fn main() {
 	demo.push_assistant_content_block(acpthread.acp_text('The transcript, streaming text, metadata, plans, permissions and tool-call state are V code.'), false, mut cx)
 	println(demo.to_markdown(&cx))
 	println('External GUI, protocol transport, project persistence and terminal backends require adapters.')
+	mut ui_context := conversation.ViewContext{}
+	mut window := conversation.Window{ id: 'conversation-example' }
+	mut view := conversation.new_conversation_view(conversation.ConversationOptions{
+		agent:          conversation.AgentServer{ id: 'Example ACP Agent', name: 'Example ACP Agent' }
+		connection_key: 'example-agent'
+		thread_id:      'conversation-example'
+	}, mut window, mut ui_context)
+	view.insert_selection(conversation.AgentContextSelection{ kind: 'text', text: 'An editor selection retained while the agent connects.' }, mut window, mut ui_context)
+	layout := view.render(mut window, mut ui_context)
+	println('Conversation view: ${view.title(&ui_context)}; layout: ${layout.kind}; queued selection: ${view.has_pending_selections()}')
+	println('Pending host operations: ${ui_context.effects.len}')
 }

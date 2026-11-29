@@ -1,0 +1,276 @@
+{
+  "source_file": "crates/agent_ui/src/conversation_view.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_function_count": 19,
+  "functions": [
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "agent_key",
+      "source_line": 1995,
+      "end_line": 1997,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.agent_key"
+      ],
+      "v_file": "conversation/events.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "title_override",
+      "source_line": 1999,
+      "end_line": 2009,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.title_override"
+      ],
+      "v_file": "conversation/events.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "title",
+      "source_line": 2011,
+      "end_line": 2032,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.title"
+      ],
+      "v_file": "conversation/events.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "cancel_generation",
+      "source_line": 2034,
+      "end_line": 2040,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.cancel_generation"
+      ],
+      "v_file": "conversation/events.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "parent_id",
+      "source_line": 2042,
+      "end_line": 2044,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.parent_id"
+      ],
+      "v_file": "conversation/events.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "is_loading",
+      "source_line": 2046,
+      "end_line": 2048,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.is_loading"
+      ],
+      "v_file": "conversation/events.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "send_queued_after_confirmed_idle",
+      "source_line": 2050,
+      "end_line": 2068,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.send_queued_after_confirmed_idle"
+      ],
+      "v_file": "conversation/events.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "handle_thread_event",
+      "source_line": 2070,
+      "end_line": 2480,
+      "test_only": false,
+      "body_comments": [
+        "// The parent's card and permission rows read the association; the notify below",
+        "// redraws them.",
+        "// Skip notifying when a queued message was just auto-sent: the agent",
+        "// is not actually idle and a notification here would fire just before the",
+        "// next turn starts.",
+        "// The connection keeps track of the mode",
+        "// The watch task in ConfigOptionsView handles rebuilding selectors"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.handle_thread_event",
+        "ConversationView.dispatch_thread_event",
+        "stop_error"
+      ],
+      "v_file": "conversation/events.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "schedule_draft_prompt_persist",
+      "source_line": 2482,
+      "end_line": 2508,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.schedule_draft_prompt_persist",
+        "ConversationView.complete_draft_prompt_delay",
+        "ConversationView.complete_draft_prompt_persist"
+      ],
+      "v_file": "conversation/events.v",
+      "note": "External async completion is host-dispatched; task identity guards reject stale callbacks."
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "has_user_submitted_prompt",
+      "source_line": 2918,
+      "end_line": 2928,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.has_user_submitted_prompt"
+      ],
+      "v_file": "conversation/input.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "as_native_connection",
+      "source_line": 3521,
+      "end_line": 3530,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.as_native_connection"
+      ],
+      "v_file": "conversation/input.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "as_native_thread",
+      "source_line": 3532,
+      "end_line": 3535,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.as_native_thread"
+      ],
+      "v_file": "conversation/input.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "insert_dragged_files",
+      "source_line": 3894,
+      "end_line": 3909,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.insert_dragged_files"
+      ],
+      "v_file": "conversation/input.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "has_pending_selections",
+      "source_line": 3911,
+      "end_line": 3913,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.has_pending_selections"
+      ],
+      "v_file": "conversation/input.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "insert_selection",
+      "source_line": 3915,
+      "end_line": 3933,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.insert_selection"
+      ],
+      "v_file": "conversation/input.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "current_model_name",
+      "source_line": 3935,
+      "end_line": 3949,
+      "test_only": false,
+      "body_comments": [
+        "// For native agent (Zed Agent), use the specific model name (e.g., \"Claude 3.5 Sonnet\")",
+        "// For ACP agents, use the agent name (e.g., \"Claude Agent\", \"Gemini CLI\")",
+        "// This provides better clarity about what refused the request",
+        "// ACP agent - use the agent name (e.g., \"Claude Agent\", \"Gemini CLI\")"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.current_model_name"
+      ],
+      "v_file": "conversation/input.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "create_copy_button",
+      "source_line": 3951,
+      "end_line": 3955,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.create_copy_button"
+      ],
+      "v_file": "conversation/input.v"
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "reauthenticate",
+      "source_line": 3957,
+      "end_line": 3970,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.reauthenticate",
+        "ConversationView.complete_deferred_reauthenticate"
+      ],
+      "v_file": "conversation/input.v",
+      "note": "External async completion is host-dispatched; task identity guards reject stale callbacks."
+    },
+    {
+      "rust_owner": "impl ConversationView",
+      "rust_name": "logout",
+      "source_line": 3972,
+      "end_line": 4021,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "ConversationView.logout",
+        "ConversationView.complete_logout"
+      ],
+      "v_file": "conversation/input.v",
+      "note": "External async completion is host-dispatched; task identity guards reject stale callbacks."
+    }
+  ]
+}

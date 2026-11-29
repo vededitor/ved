@@ -263,6 +263,7 @@ pub mut:
 	phase         ForegroundActivity = .idle
 	stop_reason   ?AcpStopReason
 	error_message string
+	error_code    ?string
 	usage         ?AcpUsage
 	background    ?[]AcpBackgroundWork
 }

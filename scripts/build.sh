@@ -6,4 +6,6 @@ mkdir -p build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 "$V_COMPILER" -ownership -enable-globals -check -shared acpthread
 "$V_COMPILER" -ownership -enable-globals -shared -o build/libacpthread.so acpthread
-"$V_COMPILER" -ownership -enable-globals -o build/zed_acp_thread .
+"$V_COMPILER" -ownership -enable-globals -check -shared conversation
+"$V_COMPILER" -ownership -enable-globals -nocache -shared -o build/libconversation.so conversation
+"$V_COMPILER" -ownership -enable-globals -nocache -o build/zed_acp_thread .

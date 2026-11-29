@@ -1,0 +1,501 @@
+{
+  "source_file": "crates/agent_ui/src/conversation_view.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_range": [
+    120,
+    816
+  ],
+  "production_function_count": 32,
+  "excluded_test_function_count": 1,
+  "functions": [
+    {
+      "rust_owner": "impl From<anyhow::Error> for ThreadError",
+      "rust_name": "from",
+      "source_line": 166,
+      "end_line": 168,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "thread_error_from_owned"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl From<&anyhow::Error> for ThreadError",
+      "rust_name": "from",
+      "source_line": 172,
+      "end_line": 257,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "thread_error_from_error"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl ProfileProvider for Entity<agent::Thread>",
+      "rust_name": "profile_id",
+      "source_line": 261,
+      "end_line": 263,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "NativeProfileThread.profile_id"
+      ],
+      "v_file": "conversation/profile_support.v"
+    },
+    {
+      "rust_owner": "impl ProfileProvider for Entity<agent::Thread>",
+      "rust_name": "set_profile",
+      "source_line": 265,
+      "end_line": 270,
+      "test_only": false,
+      "body_comments": [
+        "// Apply the profile and let the thread swap to its default model."
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "NativeProfileThread.set_profile"
+      ],
+      "v_file": "conversation/profile_support.v"
+    },
+    {
+      "rust_owner": "impl ProfileProvider for Entity<agent::Thread>",
+      "rust_name": "profiles_supported",
+      "source_line": 272,
+      "end_line": 276,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "NativeProfileThread.profiles_supported"
+      ],
+      "v_file": "conversation/profile_support.v"
+    },
+    {
+      "rust_owner": "impl ProfileProvider for Entity<agent::Thread>",
+      "rust_name": "model_selected",
+      "source_line": 278,
+      "end_line": 280,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "NativeProfileThread.model_selected"
+      ],
+      "v_file": "conversation/profile_support.v"
+    },
+    {
+      "rust_owner": "impl ProfileProvider for Entity<agent::Thread>",
+      "rust_name": "pick_profile",
+      "source_line": 282,
+      "end_line": 290,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "NativeProfileThread.pick_profile"
+      ],
+      "v_file": "conversation/profile_support.v"
+    },
+    {
+      "rust_owner": "impl ProfileProvider for Entity<agent::Thread>",
+      "rust_name": "is_restricted",
+      "source_line": 292,
+      "end_line": 297,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "NativeProfileThread.is_restricted"
+      ],
+      "v_file": "conversation/profile_support.v"
+    },
+    {
+      "rust_owner": "impl ProfileProvider for Entity<agent::Thread>",
+      "rust_name": "profile_downgraded",
+      "source_line": 299,
+      "end_line": 301,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "NativeProfileThread.profile_downgraded"
+      ],
+      "v_file": "conversation/profile_support.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "register_thread",
+      "source_line": 315,
+      "end_line": 384,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.register_thread",
+        "Conversation.on_thread_event"
+      ],
+      "v_file": "conversation/model.v",
+      "note": "The registered event callback is an explicit host-dispatched method; subscriptions retain their captured session ID."
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "set_permission_choice",
+      "source_line": 386,
+      "end_line": 403,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.set_permission_choice"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "toggle_permission_pattern",
+      "source_line": 405,
+      "end_line": 436,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.toggle_permission_pattern"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "add_permission_request",
+      "source_line": 438,
+      "end_line": 450,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.add_permission_request"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "permission_request",
+      "source_line": 452,
+      "end_line": 462,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.permission_request"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "pending_permission_request_for_session",
+      "source_line": 464,
+      "end_line": 473,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.pending_permission_request_for_session"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "pending_permission_request",
+      "source_line": 475,
+      "end_line": 498,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.pending_permission_request"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "pending_tool_call",
+      "source_line": 500,
+      "end_line": 511,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.pending_tool_call"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "thread",
+      "source_line": 513,
+      "end_line": 515,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.thread"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "subagents_awaiting_permission",
+      "source_line": 517,
+      "end_line": 530,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.subagents_awaiting_permission"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "pending_tool_call_for_session",
+      "source_line": 532,
+      "end_line": 545,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.pending_tool_call_for_session"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "pending_tool_call_count_for_session",
+      "source_line": 547,
+      "end_line": 563,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.pending_tool_call_count_for_session"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "respond_to_elicitation",
+      "source_line": 565,
+      "end_line": 577,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.respond_to_elicitation"
+      ],
+      "v_file": "conversation/model.v",
+      "note": "Option<()> becomes a bool preserving success/absence."
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "authorize_pending_tool_call",
+      "source_line": 579,
+      "end_line": 594,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.authorize_pending_tool_call"
+      ],
+      "v_file": "conversation/model.v",
+      "note": "Option<()> becomes a bool preserving success/absence."
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "authorize_with_granularity",
+      "source_line": 596,
+      "end_line": 611,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.authorize_with_granularity"
+      ],
+      "v_file": "conversation/model.v",
+      "note": "Option<()> becomes a bool preserving success/absence."
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "authorize_tool_call",
+      "source_line": 614,
+      "end_line": 629,
+      "test_only": true,
+      "body_comments": [],
+      "status": "excluded_test",
+      "v_symbols": [],
+      "note": "Upstream cfg(test) helper; tests skipped as requested."
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "authorize_permission_request",
+      "source_line": 631,
+      "end_line": 663,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.authorize_permission_request"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "select_permission_option",
+      "source_line": 665,
+      "end_line": 679,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.select_permission_option"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "cancel_permission_request",
+      "source_line": 681,
+      "end_line": 694,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.cancel_permission_request"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "impl Conversation",
+      "rust_name": "set_work_dirs",
+      "source_line": 696,
+      "end_line": 702,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "Conversation.set_work_dirs"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "permission_option_for_action",
+      "source_line": 709,
+      "end_line": 723,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "permission_option_for_action"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_outcome_from_selection",
+      "source_line": 729,
+      "end_line": 764,
+      "test_only": false,
+      "body_comments": [
+        "// When in per-command pattern mode, use the checked patterns.",
+        "// Use the selected granularity choice (\"Always for terminal\" or \"Only this time\")."
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "resolve_outcome_from_selection"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "subagent_sessions_referenced_by_tool_calls",
+      "source_line": 766,
+      "end_line": 776,
+      "test_only": false,
+      "body_comments": [],
+      "status": "translated",
+      "v_symbols": [
+        "subagent_sessions_referenced_by_tool_calls"
+      ],
+      "v_file": "conversation/model.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "affects_thread_metadata",
+      "source_line": 778,
+      "end_line": 809,
+      "test_only": false,
+      "body_comments": [
+        "// --"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "affects_thread_metadata"
+      ],
+      "v_file": "conversation/model.v"
+    }
+  ],
+  "comments": [
+    {
+      "text": "// Apply the profile and let the thread swap to its default model.",
+      "line": 267,
+      "v_file": "conversation/profile_support.v",
+      "status": "preserved"
+    },
+    {
+      "text": "/// Returns the first pending tool call request for exactly `session_id`.",
+      "line": 532,
+      "v_file": "conversation/model.v",
+      "status": "preserved"
+    },
+    {
+      "text": "/// Unlike `pending_tool_call`, this does not use the global FIFO pending",
+      "line": 533,
+      "v_file": "conversation/model.v",
+      "status": "preserved"
+    },
+    {
+      "text": "/// request for non-subagent sessions.",
+      "line": 534,
+      "v_file": "conversation/model.v",
+      "status": "preserved"
+    },
+    {
+      "text": "// When in per-command pattern mode, use the checked patterns.",
+      "line": 751,
+      "v_file": "conversation/model.v",
+      "status": "preserved"
+    },
+    {
+      "text": "// Use the selected granularity choice (\"Always for terminal\" or \"Only this time\").",
+      "line": 758,
+      "v_file": "conversation/model.v",
+      "status": "preserved"
+    },
+    {
+      "text": "// --",
+      "line": 792,
+      "v_file": "conversation/model.v",
+      "status": "preserved"
+    }
+  ],
+  "external_support": [
+    "NativeProfileThread snapshots and native profile/persistence HostEffects",
+    "ExternalError typed downcast projections and formatted source chain",
+    "PermissionSelection contract from thread_view.rs",
+    "PermissionOptions dropdown/pattern contracts from acp_thread/connection.rs; backward-compatible flat default"
+  ]
+}

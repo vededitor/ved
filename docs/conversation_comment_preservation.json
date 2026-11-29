@@ -1,0 +1,489 @@
+{
+  "source_file": "crates/agent_ui/src/conversation_view.rs",
+  "source_prefix_comment_lines": 67,
+  "preserved_production_comment_lines": 65,
+  "excluded_test_comment_lines": [
+    {
+      "text": "/// Expands a tool call so its content is visible.",
+      "line": 4085,
+      "reason": "Documentation for excluded visual-test helper expand_tool_call"
+    },
+    {
+      "text": "/// This is primarily useful for visual testing.",
+      "line": 4086,
+      "reason": "Documentation for excluded visual-test helper expand_tool_call"
+    }
+  ],
+  "comments": [
+    {
+      "source_line": 267,
+      "text": "// Apply the profile and let the thread swap to its default model.",
+      "v_files": [
+        "conversation/profile_support.v"
+      ]
+    },
+    {
+      "source_line": 532,
+      "text": "/// Returns the first pending tool call request for exactly `session_id`.",
+      "v_files": [
+        "conversation/model.v"
+      ]
+    },
+    {
+      "source_line": 533,
+      "text": "/// Unlike `pending_tool_call`, this does not use the global FIFO pending",
+      "v_files": [
+        "conversation/model.v"
+      ]
+    },
+    {
+      "source_line": 534,
+      "text": "/// request for non-subagent sessions.",
+      "v_files": [
+        "conversation/model.v"
+      ]
+    },
+    {
+      "source_line": 751,
+      "text": "// When in per-command pattern mode, use the checked patterns.",
+      "v_files": [
+        "conversation/model.v"
+      ]
+    },
+    {
+      "source_line": 758,
+      "text": "// Use the selected granularity choice (\"Always for terminal\" or \"Only this time\").",
+      "v_files": [
+        "conversation/model.v"
+      ]
+    },
+    {
+      "source_line": 792,
+      "text": "// --",
+      "v_files": [
+        "conversation/profile_support.v",
+        "conversation/events.v",
+        "conversation/support.v",
+        "conversation/server.v",
+        "conversation/input.v",
+        "conversation/server_types.v",
+        "conversation/ui.v",
+        "conversation/model.v",
+        "conversation/model_support.v",
+        "conversation/ui_support.v",
+        "conversation/event_support.v",
+        "conversation/code_spans.v",
+        "conversation/notifications.v",
+        "conversation/server_support.v",
+        "conversation/render.v"
+      ]
+    },
+    {
+      "source_line": 836,
+      "text": "/// When settings change, use this to see if the theme has changed (which",
+      "v_files": [
+        "conversation/server_types.v"
+      ]
+    },
+    {
+      "source_line": 837,
+      "text": "/// causes mermaid diagrams to re-render).",
+      "v_files": [
+        "conversation/server_types.v"
+      ]
+    },
+    {
+      "source_line": 840,
+      "text": "/// Cache + worktree snapshot for resolving paths in markdown code spans.",
+      "v_files": [
+        "conversation/server_types.v"
+      ]
+    },
+    {
+      "source_line": 841,
+      "text": "/// Shared with the child [`ThreadView`] when one is constructed.",
+      "v_files": [
+        "conversation/server_types.v"
+      ]
+    },
+    {
+      "source_line": 980,
+      "text": "// current -> Entity",
+      "v_files": [
+        "conversation/server_types.v"
+      ]
+    },
+    {
+      "source_line": 981,
+      "text": "// hashmap of threads, current becomes session_id",
+      "v_files": [
+        "conversation/server_types.v"
+      ]
+    },
+    {
+      "source_line": 1011,
+      "text": "/// Keep the original startup task (including its working directories and initial input)",
+      "v_files": [
+        "conversation/server_types.v"
+      ]
+    },
+    {
+      "source_line": 1012,
+      "text": "/// alive while the sign-in callout occupies the panel.",
+      "v_files": [
+        "conversation/server_types.v"
+      ]
+    },
+    {
+      "source_line": 1055,
+      "text": "// Initiate cleanup before a replacement can rebind the same session IDs.",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 1270,
+      "text": "/// Drops the cached connection for this agent (so the next request spawns a",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 1271,
+      "text": "/// fresh server process) and rebuilds the thread state from scratch.",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 1326,
+      "text": "// Explicit retries, including after a successful login, must reach the agent",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 1327,
+      "text": "// even if its last reported snapshot still says signed out.",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 1434,
+      "text": "// The view or its pending startup was replaced.",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 1619,
+      "text": "// The query is shared by all views. A slow agent must not hold up session/new.",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 1753,
+      "text": "// A subagent's edits are also recorded in its parent's action log, so reviewing the",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 1754,
+      "text": "// root thread covers the whole conversation.",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 1762,
+      "text": "// Check for config options first",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 1763,
+      "text": "// Config options take precedence over legacy mode/model selectors",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 1770,
+      "text": "// Use config options - don't create mode_selector or model_selector",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 1780,
+      "text": "// Fall back to dedicated mode/model selectors",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 1807,
+      "text": "// Deferred because this view is only added to `threads` after it is built.",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 1970,
+      "text": "// Reattachment after observation loss must not reuse the cached, closed connection.",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 1974,
+      "text": "// If we're in a LoadError state OR have a thread_error set (which can happen",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 1975,
+      "text": "// when agent.connect() fails during loading), retry loading the thread.",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 1976,
+      "text": "// This handles the case where a thread is restored before authentication completes.",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 1999,
+      "text": "/// User renames are stored in ThreadMetadataStore.",
+      "v_files": [
+        "conversation/events.v"
+      ]
+    },
+    {
+      "source_line": 2000,
+      "text": "/// Some agents can't set titles directly, so this should be checked",
+      "v_files": [
+        "conversation/events.v"
+      ]
+    },
+    {
+      "source_line": 2001,
+      "text": "/// when rendering the thread's title.",
+      "v_files": [
+        "conversation/events.v"
+      ]
+    },
+    {
+      "source_line": 2176,
+      "text": "// The parent's card and permission rows read the association; the notify below",
+      "v_files": [
+        "conversation/events.v"
+      ]
+    },
+    {
+      "source_line": 2177,
+      "text": "// redraws them.",
+      "v_files": [
+        "conversation/events.v"
+      ]
+    },
+    {
+      "source_line": 2312,
+      "text": "// Skip notifying when a queued message was just auto-sent: the agent",
+      "v_files": [
+        "conversation/events.v"
+      ]
+    },
+    {
+      "source_line": 2313,
+      "text": "// is not actually idle and a notification here would fire just before the",
+      "v_files": [
+        "conversation/events.v"
+      ]
+    },
+    {
+      "source_line": 2314,
+      "text": "// next turn starts.",
+      "v_files": [
+        "conversation/events.v"
+      ]
+    },
+    {
+      "source_line": 2457,
+      "text": "// The connection keeps track of the mode",
+      "v_files": [
+        "conversation/events.v"
+      ]
+    },
+    {
+      "source_line": 2461,
+      "text": "// The watch task in ConfigOptionsView handles rebuilding selectors",
+      "v_files": [
+        "conversation/events.v"
+      ]
+    },
+    {
+      "source_line": 2664,
+      "text": "// Rebuilding the view can drop receipt records and unsent input.",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 2665,
+      "text": "// Refreshing credentials must not act as a retry.",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 2733,
+      "text": "/// Restores a child session that a tool call references but its parent does not",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 2734,
+      "text": "/// own, such as a native subagent from a thread loaded from the database. Children",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 2735,
+      "text": "/// the parent already owns are never loaded: ACP forbids loading subagent sessions.",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 2736,
+      "text": "/// Neither is any session where the subagents RFD applies, since a child referenced",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 2737,
+      "text": "/// there may still be announced, and loading it first would reject the announcement.",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 2807,
+      "text": "// Have \"node\" command use Zed's managed Node runtime by default",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 2845,
+      "text": "// No success patterns specified: wait for the process to exit and check exit code",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 2859,
+      "text": "// Look for specific output patterns to detect successful login",
+      "v_files": [
+        "conversation/server.v"
+      ]
+    },
+    {
+      "source_line": 3685,
+      "text": "// Don't show anything",
+      "v_files": [
+        "conversation/notifications.v"
+      ]
+    },
+    {
+      "source_line": 3915,
+      "text": "/// Inserts the selected text into the message editor or the message being",
+      "v_files": [
+        "conversation/input.v"
+      ]
+    },
+    {
+      "source_line": 3916,
+      "text": "/// edited, if any. Queues the selection until an editor is available.",
+      "v_files": [
+        "conversation/input.v"
+      ]
+    },
+    {
+      "source_line": 3936,
+      "text": "// For native agent (Zed Agent), use the specific model name (e.g., \"Claude 3.5 Sonnet\")",
+      "v_files": [
+        "conversation/input.v"
+      ]
+    },
+    {
+      "source_line": 3937,
+      "text": "// For ACP agents, use the agent name (e.g., \"Claude Agent\", \"Gemini CLI\")",
+      "v_files": [
+        "conversation/input.v"
+      ]
+    },
+    {
+      "source_line": 3938,
+      "text": "// This provides better clarity about what refused the request",
+      "v_files": [
+        "conversation/input.v"
+      ]
+    },
+    {
+      "source_line": 3946,
+      "text": "// ACP agent - use the agent name (e.g., \"Claude Agent\", \"Gemini CLI\")",
+      "v_files": [
+        "conversation/input.v"
+      ]
+    },
+    {
+      "source_line": 4251,
+      "text": "/// Shared, cloneable handle for resolving inline markdown code spans like",
+      "v_files": [
+        "conversation/code_spans.v"
+      ]
+    },
+    {
+      "source_line": 4252,
+      "text": "/// `` `src/main.rs:42` `` to clickable workspace file links.",
+      "v_files": [
+        "conversation/code_spans.v"
+      ]
+    },
+    {
+      "source_line": 4258,
+      "text": "/// Maximum number of memoized code-span resolutions kept in the cache.",
+      "v_files": [
+        "conversation/code_spans.v"
+      ]
+    },
+    {
+      "source_line": 4283,
+      "text": "/// Absolute paths of every current worktree.",
+      "v_files": [
+        "conversation/code_spans.v"
+      ]
+    },
+    {
+      "source_line": 4284,
+      "text": "/// Used by the markdown image resolver, which needs the same set of roots.",
+      "v_files": [
+        "conversation/code_spans.v"
+      ]
+    }
+  ],
+  "comparison": "Comment text checked after whitespace/punctuation normalization to allow V identifier and doc-link spelling."
+}

@@ -301,7 +301,11 @@ pub fn (mut t AcpThread) update_session_state(state AcpStateUpdate, mut cx App) 
 				false
 			}
 			// Reported refusal does not authorize deleting agent-owned history.
-			cx.emit(AcpThreadEvent{ kind: .stopped, activity_generation: t.activity.generation(), activity_duration: t.activity.duration(), stop_reason: state.stop_reason })
+			cx.emit(AcpThreadEvent{ kind: .stopped, activity_generation: t.activity.generation(), activity_duration: t.activity.duration(), stop_reason: state.stop_reason, stop_error_message: if state.error_message.len > 0 {
+				state.error_message.clone()
+			} else {
+				none
+			}, stop_error_code: if code := state.error_code { code.clone() } else { none } })
 		}
 		if t.subagent_association != none && state.stop_reason == ?AcpStopReason(.cancelled) {
 			if t.connection.answers_permission_requests_on_cancel {
