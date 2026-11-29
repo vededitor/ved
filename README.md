@@ -1,6 +1,6 @@
 # Zed source files in V
 
-Ownership-checked V translations of **eleven Zed Rust source files: ranks 1–10 and 12 by on-disk byte size**. The eleven source files are split into ten modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, and `editorcore`. The sixth file, `ThreadView`, extends the existing `conversation` module. Rank 11 has not been translated in this checkout.
+Ownership-checked V translations of the production code in **Zed's twelve largest non-test Rust source files by on-disk byte size**. The twelve source files are split into eleven modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, and `editorcore`. The sixth file, `ThreadView`, extends the existing `conversation` module.
 
 [top50.txt](top50.txt) records the ranked Rust sources, including byte sizes, line counts, and the pinned source revision. The list has been extended to **100 entries** while retaining its original filename. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed --limit 100 > top50.txt`.
 
@@ -30,9 +30,11 @@ The ninth source is [`crates/project/src/git_store.rs` at the same revision](htt
 
 The tenth source is [`crates/settings_ui/src/page_data.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/settings_ui/src/page_data.rs): **544,887 bytes and 11,892 lines**. Its production prefix ends at line **11,847** and occupies **543,049 bytes**. The `settingspage` module translates the complete 15-page catalogue, **124 named functions**, **481 settings**, **14 dynamic groups**, **nine subpage links**, **two action links**, **97 section headers**, and **1,178 anonymous closures**. All **24 production-prefix comments** are retained in indexed V ledgers. Language inheritance, field writes, enum payload transitions, organization policy overrides, defaults, metadata, file scopes, and local rendering/action callbacks execute in V. The trailing test module is excluded, and no tests were written or run for this port. See [settings provenance](docs/page_data_upstream.json), [function map](docs/page_data_translation_map.json), [item and closure inventory](docs/page_data_items.json), [adapter guide](docs/page_data_adapters.md), and [validation record](docs/page_data_validation.md).
 
+The eleventh source is [`crates/outline_panel/src/outline_panel.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/outline_panel/src/outline_panel.rs): **517,342 bytes and 13,497 lines**. Its production prefix ends at line **5,985** and occupies **244,134 bytes**. The `outlinepanel` module translates all **143 production function entries**, the **18-action registration macro**, and all **31 production comments**. It includes filesystem sections and directory folding, nested and overlapping outline collection, excerpt and symbol selection, search context and highlights, fuzzy-result application, asynchronous updates, editor/settings events, persistence, navigation, menus, rendering, and Panel traits. Native editor/GPUI, language-outline, fuzzy-matcher, icon and persistence calls have typed adapter contracts. See [outline-panel provenance](docs/outline_panel_upstream.json), [inventory](docs/outline_panel_source_inventory.json), [translation map](docs/outline_panel_translation_map.json), [adapter guide](docs/outline_panel_adapters.md), and [validation](docs/outline_panel_validation.md).
+
 The twelfth source is [`crates/editor/src/editor.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/editor.rs): **495,956 bytes and 13,476 lines**. The `editorcore` module maps **491 production function bodies**, **26 trait declarations**, and all **349 source comments**. Six test-only helpers and the inline tooltip test instrumentation are excluded. Its editor construction, text editing, transaction/selection history, completion replacement, snippet state, highlighting, buffer events, settings, LSP lifecycle, persistence continuations, gutter calculations, relative line numbers, and prompt UI logic execute in V. Its renderer creates the existing `editorelement.EditorElement`. The buffer adapter uses UTF-8 byte positions and versioned anchors, including undo/redo restoration; external GPUI, project, debugger, parser, filesystem, and database APIs use explicit host contracts. See [editor-core provenance](docs/editor_upstream.json), [function map](docs/editor_translation_map.json), [constructor field map](docs/editor_constructor_fields.json), [adapter guide](docs/editor_adapters.md), and [validation record](docs/editor_validation.md). **No tests were added or run for rank 12.**
 
-Run `python3 scripts/check_translation.py` to verify all eleven complete function inventories against the V declarations and check every LSP, Git panel, ThreadView, editor element, AgentPanel, Git store, settings-page, and editor-core comment against its ledger. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
+Run `python3 scripts/check_translation.py` to verify all twelve complete function inventories against the V declarations and check every LSP, Git panel, ThreadView, editor element, AgentPanel, Git store, settings-page, outline-panel, and editor-core comment against its ledger. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
 
 ## Build
 
@@ -45,9 +47,17 @@ V_COMPILER=/absolute/path/to/v ./scripts/build.sh
 ./build/zed_acp_thread
 ```
 
-The script checks all ten whole modules, builds `libacpthread.so`, `libconversation.so`, `libworkspace.so`, `liblspstore.so`, `libgitpanel.so`, `libeditorelement.so`, `libagentpanel.so`, `libgitstore.so`, `libsettingspage.so`, and `libeditorcore.so`, and builds a combined transcript/conversation/ThreadView/workspace/LSP/Git-panel/editor-element/agent-panel/Git-store/settings-catalogue/editor-core example with **`-ownership -enable-globals`**. The executable, settings catalogue, and Git-panel, editor-element and Git-store constructors reject compilation without ownership checking. Globals are atomic identity, version, prompt, and fetch counters.
+The script checks all eleven whole modules, builds `libacpthread.so`, `libconversation.so`, `libworkspace.so`, `liblspstore.so`, `libgitpanel.so`, `libeditorelement.so`, `libagentpanel.so`, `libgitstore.so`, `libsettingspage.so`, `liboutlinepanel.so`, and `libeditorcore.so`, and builds a combined transcript/conversation/ThreadView/workspace/LSP/Git-panel/editor-element/agent-panel/Git-store/settings-catalogue/outline-panel/editor-core example with **`-ownership -enable-globals`**. The executable, settings catalogue, and Git-panel, editor-element, Git-store and outline-panel constructors reject compilation without ownership checking. Globals are atomic identity, version, prompt, and fetch counters.
 
-The conversation, workspace, LSP, Git-panel, editor-element, agent-panel, Git-store, settings-page, and editor-core libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds. The AgentPanel, Git-store, settings-page, and editor-core libraries and combined executable also use `-no-parallel` to avoid the pinned compiler's parallel ownership-helper generation path. For the combined project, apply the small [compiler allocator patch](scripts/toolchain/v-prealloc-map-rehash.patch) and use the explicit ownership-enabled bootstrap below. The automatic cached ownership compiler uses `-prealloc`, whose reallocation implementation can overread a map's old allocation when the compiler visits this larger source graph. The patch allocates zeroed replacement metadata directly; it changes no ownership checks or map-entry logic.
+The conversation, workspace, LSP, Git-panel, editor-element, agent-panel, Git-store, settings-page, outline-panel, and editor-core libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds. The AgentPanel, Git-store, settings-page, outline-panel and editor-core libraries and combined executable also use `-no-parallel` to avoid the pinned compiler's parallel ownership-helper generation path. For the combined project, apply the small [compiler allocator patch](scripts/toolchain/v-prealloc-map-rehash.patch) and use the explicit ownership-enabled bootstrap below. The automatic cached ownership compiler uses `-prealloc`, whose reallocation implementation can overread a map's old allocation when the compiler visits this larger source graph. The patch allocates zeroed replacement metadata directly; it changes no ownership checks or map-entry logic.
+
+### Outline panel regression suite
+
+```sh
+V_COMPILER=/absolute/path/to/v ./scripts/test_outlinepanel.sh
+```
+
+The runner compiles all five suites directly with `-ownership -enable-globals -nocache -no-parallel`. Regressions exercise overlapping and nested outlines, UTF-8 search context and native anchor biases, retained shared caches, editor/settings events, filesystem generation, fuzzy continuations, selection and folding, persistence, native UI callbacks, icon completion, and cancellation. The combined example constructs and renders an empty outline panel. Native services remain explicit placeholders; requests wait for actual completions. The upstream inline Rust tests are outside the translation scope.
 
 ### Git store regression suite
 
@@ -94,6 +104,31 @@ git apply --unidiff-zero /absolute/path/to/zed.v/scripts/toolchain/v-prealloc-ma
 ```
 
 Then set `V_COMPILER=/your/path/v/v_ownership` when running `scripts/build.sh`. The allocator flags apply to the compiler process, and every translated module still compiles with `-ownership`. The standalone settings library also builds with the unpatched compiler. A bootstrap with explicit `-no-prealloc` avoids the faulty allocator path, but its combined build was terminated with exit 137 in this workspace; the minimal patch retains the more efficient preallocated compiler runtime.
+
+## Editor core code layout
+
+| Files in `editorcore/` | Responsibility |
+| --- | --- |
+| `types.v`, `buffer.v`, `foundation.v`, `history.v` | Shared owned data, UTF-8 buffer/anchor adapter, visibility and selection history |
+| `state_*.v` | Construction, settings accessors, source callbacks, gutters, snippets and context menus |
+| `editing_*.v` | Line and selection edits, indentation, transformations, undo/redo, breakpoints, rename and formatting |
+| `events_*.v` | Blocks, minimap, highlights, buffer/settings events, LSP tasks, metadata, focus and actions |
+| `snapshot.v`, `completion.v`, `semantics.v` | Source-local display calculations, completion edits, label styling and project semantic adapters |
+| `render.v` | EditorElement bridge, erased input handles, subscriptions and prompt controls |
+| `*_comments.v` | All 349 source comments with original line markers |
+
+## Outline panel code layout
+
+| Files in `outlinepanel/` | Responsibility |
+| --- | --- |
+| `panel_core.v`, `panel_types.v`, `runtime.v` | Construction, loading, persistence, workspace actions, owned continuations and cancellation |
+| `navigation.v`, `folding.v`, `path_actions.v` | Selection, editor activation and scrolling, directory/buffer folding, menus and path actions |
+| `models_types.v`, `outline_models.v`, `search_models.v` | Tagged model identity, nested/overlapping outline algorithms, UTF-8 search context and shared highlighting |
+| `contents_*.v`, `generation_*.v` | Filesystem sections, outline requests, search/fuzzy generation, filtering, selection recovery and coalesced updates |
+| `events.v`, `panel_traits.v` | Editor/settings/theme callbacks, lifecycle, docking and settings mutations |
+| `render_*.v`, `ui_types.v` | UI hierarchy, callbacks, native icons, lazy lists, indent guides and rendering descriptors |
+| `support.v`, `snapshots.v` | Explicit native request/effect contracts, captured snapshot projections and shared GitStore types |
+| `source_comments.v` | Complete indexed preservation of all production comments |
 
 ## Git store code layout
 
@@ -262,16 +297,4 @@ See [validation results](docs/validation.md) for current editor build/regression
 
 ## Attribution
 
-Derived from Zed, copyright its contributors, under **GPL-3.0-or-later**, as specified by `crates/acp_thread/Cargo.toml`, `crates/agent_ui/Cargo.toml`, `crates/workspace/Cargo.toml`, `crates/project/Cargo.toml`, `crates/git_ui/Cargo.toml`, `crates/editor/Cargo.toml`, and `crates/settings_ui/Cargo.toml`. This modified V derivative is not an upstream Zed release. See [LICENSE](LICENSE).
-
-## Editor core code layout
-
-| Files in `editorcore/` | Responsibility |
-| --- | --- |
-| `types.v`, `buffer.v`, `foundation.v`, `history.v` | Shared owned data, UTF-8 buffer/anchor adapter, visibility and selection history |
-| `state_*.v` | Construction, settings accessors, source callbacks, gutters, snippets and context menus |
-| `editing_*.v` | Line and selection edits, indentation, transformations, undo/redo, breakpoints, rename and formatting |
-| `events_*.v` | Blocks, minimap, highlights, buffer/settings events, LSP tasks, metadata, focus and actions |
-| `snapshot.v`, `completion.v`, `semantics.v` | Source-local display calculations, completion edits, label styling and project semantic adapters |
-| `render.v` | EditorElement bridge, erased input handles, subscriptions and prompt controls |
-| `*_comments.v` | All 349 source comments with original line markers |
+Derived from Zed, copyright its contributors, under **GPL-3.0-or-later**, as specified by `crates/acp_thread/Cargo.toml`, `crates/agent_ui/Cargo.toml`, `crates/workspace/Cargo.toml`, `crates/project/Cargo.toml`, `crates/git_ui/Cargo.toml`, `crates/editor/Cargo.toml`, `crates/settings_ui/Cargo.toml`, and `crates/outline_panel/Cargo.toml`. This modified V derivative is not an upstream Zed release. See [LICENSE](LICENSE).

@@ -10,6 +10,7 @@ import gitstore
 import workspace
 import lspstore
 import settingspage
+import outlinepanel
 import editorcore
 
 fn main() {
@@ -175,4 +176,14 @@ fn main() {
 	project_git_store.advance(mut git_store_context)
 	println('Git store: repositories: ${project_git_store.repositories.len}; RPC handlers: ${gitstore.GitStore.init().len}; active repository: ${project_git_store.active_repo_id or { 0 }}')
 	println('Pending Git store host requests: ${git_store_context.requests.len}')
+	mut outline_context := outlinepanel.OutlineContext{
+		settings: outlinepanel.OutlinePanelSettings{ button: true, default_width: 240, indent_size: 12 }
+	}
+	mut outline_window := outlinepanel.Window{ id: 81 }
+	outline_workspace := outlinepanel.WorkspaceSnapshot{ id: 82, project_id: 11, fs_id: 12 }
+	outlinepanel.init(mut outline_context)
+	mut outline_panel := outlinepanel.OutlinePanel.new(outline_workspace, none, mut outline_window, mut outline_context)
+	outline_layout := outline_panel.render(mut outline_window, mut outline_context)
+	println('Outline panel: ready=${outline_layout.ready}; entries: ${outline_panel.cached_entries.len}; actions: ${outline_layout.actions.len}')
+	println('Pending outline host requests: ${outline_context.requests.len}; effects: ${outline_context.effects.len}')
 }

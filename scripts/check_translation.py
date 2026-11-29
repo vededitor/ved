@@ -187,6 +187,31 @@ def check_editor_comments():
     print('editorcore: all 349 source comments preserved.')
     return True
 
+def check_outlinepanel_comments():
+    """Verify every eleventh-source comment and the action registration macro."""
+    inventory=json.loads((ROOT/'docs/outline_panel_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'docs/outline_panel_comment_preservation.json').read_text())
+    expected=[(c['line'],c['text']) for c in inventory['comments']]
+    actual=[(c['source_line'],c['text']) for c in ledger['comments']]
+    if len(expected)!=31 or expected!=actual:
+        print('outlinepanel: expected all 31 production comments');return False
+    if ledger['source']!='crates/outline_panel/src/outline_panel.rs':
+        print('outlinepanel: comment ledger identifies a different source');return False
+    for index,comment in enumerate(ledger['comments'],start=1):
+        marker=f"outline_panel.rs:L{comment['source_line']}:C{index:03d}"
+        block='// '+marker+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
+        if comment['marker']!=marker or block not in (ROOT/comment['v_file']).read_text():
+            print('outlinepanel: missing comment',marker);return False
+    mapping=json.loads((ROOT/'docs/outline_panel_translation_map.json').read_text())
+    macros=mapping.get('macros',[])
+    if len(macros)!=1 or macros[0]['rust_name']!='actions!' or macros[0]['source_line']!=65 or macros[0]['action_count']!=18:
+        print('outlinepanel: expected the source action-registration macro');return False
+    found=declarations('outlinepanel')
+    if not all(symbol in found for macro in macros for symbol in macro['v_symbols']):
+        print('outlinepanel: missing translated action-registration macro');return False
+    print('outlinepanel: all 31 production comments and the 18-action macro preserved.')
+    return True
+
 if __name__=='__main__':
     results=[
         check('acpthread','translation_map.json','source_inventory.json'),
@@ -204,9 +229,11 @@ if __name__=='__main__':
         check_editorelement_comments(),
         check('settingspage','page_data_translation_map.json','page_data_source_inventory.json',expected_production_count=124),
         check_page_data_comments(),
-        check('editorcore','editor_translation_map.json','editor_source_inventory.json',expected_production_count=517),
-        check_editor_comments(),
         check('gitstore','git_store_translation_map.json','git_store_source_inventory.json',expected_production_count=386),
         check_gitstore_comments(),
+        check('outlinepanel','outline_panel_translation_map.json','outline_panel_source_inventory.json',expected_production_count=143),
+        check_outlinepanel_comments(),
+        check('editorcore','editor_translation_map.json','editor_source_inventory.json',expected_production_count=517),
+        check_editor_comments(),
     ]
     sys.exit(0 if all(results) else 1)

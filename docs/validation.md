@@ -1,5 +1,11 @@
 # Validation
 
+## Eleventh source: outline panel
+
+The rank-11 translation adds `outlinepanel`, covering all **143 production function entries**, the **18-action registration macro**, and all **31 production comments**. The trailing inline Rust test module is excluded according to `top50.txt`. All twelve source inventories and their applicable comment checks pass. The outline module passes its whole-module ownership check and native shared-library build with no diagnostics. The combined eleven-module executable builds and runs successfully with `-ownership`, with no compiler errors or warnings. **All 52 focused outline-panel tests pass across five directly compiled suites.**
+
+The [eleventh-source validation record](outline_panel_validation.md) records the exact source identities, compiler, build outcomes, test coverage, ownership corrections and native adapter contracts. The concurrently published rank-12 editor core was incorporated and retained. The repository now covers ranks **1–12 in eleven V modules**; earlier records below retain their historical scope.
+
 ## Twelfth source: editor core
 
 The rank-12 translation adds `editorcore`, covering **491 production function bodies**, **26 trait declarations**, **208 constructor fields**, and all **349 source comments**. Six test-only helpers and inline tooltip test instrumentation are excluded. The new whole-module shared library and the combined ten-module executable compile with `-ownership`, and the combined example runs successfully. **No tests were written, ported, or run for rank 12.**
