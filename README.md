@@ -1,6 +1,6 @@
 # Zed source files in V
 
-Ownership-checked V translations of the production code in **Zed's six largest non-test Rust source files by on-disk byte size**. The six source files are split into five modules: `acpthread`, `conversation`, `workspace`, `lspstore`, and `gitpanel`. The sixth file, `ThreadView`, extends the existing `conversation` module.
+Ownership-checked V translations of the production code in **Zed's seven largest non-test Rust source files by on-disk byte size**. The seven source files are split into six modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, and `editorelement`. The sixth file, `ThreadView`, extends the existing `conversation` module.
 
 [top50.txt](top50.txt) records the ranked Rust sources, including byte sizes, line counts, and the pinned source revision. The list has been extended to **100 entries** while retaining its original filename. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed --limit 100 > top50.txt`.
 
@@ -22,7 +22,9 @@ The fifth source is [`crates/git_ui/src/git_panel.rs` at the same revision](http
 
 The sixth source is [`crates/agent_ui/src/conversation_view/thread_view.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_ui/src/conversation_view/thread_view.rs): **666,096 bytes and 16,230 lines**. Its prefix through line **14,888** is **613,498 bytes**. The inventory contains **315 production function entries and seven excluded test-only entries**, for **322 entries** total. The embedded numbered-code tests at lines 578–680, the trailing test module at lines 14,889–16,230, and the separate test-only helper are omitted from the V implementation. All **376 source-prefix comment entries** are preserved in indexed V ledgers. The `conversation` module now also translates thread construction and recovery, submission and queue state, turn tracking, activity and permission controls, plan and compaction rendering, transcript entries and subagent cards, tools and terminal output, sandbox details, thinking and speed controls, errors and notices, feedback, and link-opening continuations. See [ThreadView provenance](docs/thread_view_upstream.json), [inventory](docs/thread_view_source_inventory.json), [translation map](docs/thread_view_translation_map.json), and [adapter guide](docs/thread_view_adapters.md).
 
-Run `python3 scripts/check_translation.py` to verify all six complete function inventories against the V declarations and check every LSP, Git panel, and ThreadView comment against its ledger. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. This checks source coverage; it is not a behavioral test suite.
+The seventh source is [`crates/editor/src/element.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/element.rs): **586,974 bytes and 14,365 lines**. Its production prefix is **473,022 bytes and 11,440 lines**, containing **168 production function entries**. The `editorelement` module translates the element lifecycle, action registration, selection and text layout, UTF-8 hit testing, diagnostics, blocks and gutters, popovers, cursors, minimap and scrollbars, and paint ordering. All **262 production-prefix comments** are preserved in an indexed V ledger, alongside adapted comments in the implementation. Missing GPUI, editor/display-map, native font and sibling-module APIs are explicit typed adapter contracts. See [editor provenance](docs/editor_element_upstream.json), [inventory](docs/editor_element_source_inventory.json), [translation map](docs/editor_element_translation_map.json), and [adapter guide](docs/editor_element_adapters.md).
+
+Run `python3 scripts/check_translation.py` to verify all seven complete function inventories against the V declarations and check every LSP, Git panel, ThreadView, and editor element comment against its ledger. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. This checks source coverage; it is not a behavioral test suite.
 
 ## Build
 
@@ -35,9 +37,19 @@ V_COMPILER=/absolute/path/to/v ./scripts/build.sh
 ./build/zed_acp_thread
 ```
 
-The script checks all five whole modules, builds `libacpthread.so`, `libconversation.so`, `libworkspace.so`, `liblspstore.so`, and `libgitpanel.so`, and builds a transcript/conversation/ThreadView/workspace/LSP/Git-panel example with **`-ownership -enable-globals`**. The executable and Git-panel constructor reject compilation without ownership checking. Globals are atomic identity, version, prompt, and fetch counters.
+The script checks all six whole modules, builds `libacpthread.so`, `libconversation.so`, `libworkspace.so`, `liblspstore.so`, `libgitpanel.so`, and `libeditorelement.so`, and builds a combined transcript/conversation/ThreadView/workspace/LSP/Git-panel/editor-element example with **`-ownership -enable-globals`**. The executable and the Git-panel and editor-element constructors reject compilation without ownership checking. Globals are atomic identity, version, prompt, and fetch counters.
 
-The conversation, workspace, LSP, and Git-panel libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds.
+The conversation, workspace, LSP, Git-panel and editor-element libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds.
+
+### Editor element regression suite
+
+```sh
+./scripts/test_editorelement.sh
+# Or select the compiler explicitly:
+V_COMPILER=/absolute/path/to/v ./scripts/test_editorelement.sh
+```
+
+This directly compiles and runs every editor regression suite with `-ownership -enable-globals -nocache`. The tests cover supplied native measurements, Unicode byte positions, selection and block layout, clipping, scrolling, paint paths, action continuations, frame retries and retained ownership. The combined example renders an empty editor using explicitly supplied fixture font metrics and indicator shapes. A real graphical host must supply native measurements and execute the emitted paint/effect records. The original Rust inline test module remains outside the translation scope.
 
 ### Existing Git panel regression suite
 
@@ -146,6 +158,18 @@ make
 | `support.v`, `branch_support.v` | Explicit external-module snapshots, effect requests and sibling branch-mode placeholders |
 | `source_comments.v`, `*_test.v` | Complete source-comment ledger and focused behavior regressions |
 
+## Editor element code layout
+
+| Files in `editorelement/` | Responsibility |
+| --- | --- |
+| `core.v`, `actions.v`, `action_registrations.v` | Construction, wrapping, measured layout, bounded prepaint guards, action availability, dispatch and key callbacks |
+| `prepaint.v`, `prepaint_support.v`, `element_paint.v`, `paint.v` | Frame orchestration and retries, coherent geometry, paint order, gutters, highlights, native paint continuations |
+| `text_*.v` | UTF-8 line construction, styling, invisible characters, replacement elements, text painting, diagnostic placement and native text contracts |
+| `layout_*.v` | Selection groups, blocks, line numbers, blame, cursors, inline controls, navigation, popovers and deferred UI elements |
+| `geometry_*.v` | Position maps, scrolling, minimap, markers, cursor and highlight paths, retained mouse callbacks |
+| `types.v`, `frame_types.v`, `debug_ranges.v` | Shared values, explicit external snapshots/effects, debug buffer-range clipping and native projection contracts |
+| `source_comments.v`, `*_test.v` | Complete indexed source-comment ledger and focused translation regressions |
+
 ## Ownership and integration boundaries
 
 Owned Rust strings/collections become owning V values. Read-only methods borrow through reference receivers; updates use `mut`. Retained independent snapshots are explicitly cloned. Enum payloads become tagged structs, and `Patch[T]` retains ACP's omitted/null/value distinction. GPUI entities and oneshot channels use shared heap handles with identity and cancellation state. No `unsafe` blocks suppress ownership errors.
@@ -170,11 +194,13 @@ The support files expose the remaining integration work:
 - Git-panel Rust-owned values become owning V records and collections. Read methods borrow through `&GitPanel`, mutations borrow through `mut`, and retained snapshots explicitly clone. Recursive tree ownership is represented by an arena of owned nodes and integer child indices.
 - Git-panel operations use typed `OperationContinuation` records and `complete_*` methods. Dispatching an effect does not complete it. Checkout waits for both HEAD/index jobs before reporting errors; commit stages tracked files before committing; remote operations retain their single-operation lock; streaming and prompts retain cancellation and request identity.
 - `gitpanel/support.v` declares the missing repository, filesystem, editor, GPUI, collaboration, settings and language-model APIs. `branch_support.v` isolates methods from the separate `git_panel/branch_mode.rs` file. The host supplies snapshots and responses, renders `UiElement`, and routes events through `dispatch_ui_action`. See the adapter guide for concrete completion contracts.
+- Editor-element arrays, strings and captured frame snapshots are owning V values in `implements IClone` records. Read helpers borrow; native elements that Rust takes during prepaint/paint are explicitly consumed. Retained actions, mouse listeners and paint completions keep independent snapshots and request identities.
+- `ElementContext` receives native editor/display-map, font, layout, theme and geometry snapshots. Missing shaping, measurement and predicate results emit typed requests and keep the frame pending. Reflow uses fresh snapshots and a five-level recursion guard. Only a complete candidate frame may publish paint commands and listeners; native deferred draws retain their original priorities. See the [editor adapter guide](docs/editor_element_adapters.md) for frame, callback and completion contracts.
 
 A successful ownership compile does not prove equivalence to Zed's full GUI or asynchronous runtime. Pending tasks are never represented as completed remote operations.
 
-See [validation results](docs/validation.md) for build and source-coverage checks and the separately identified prior Git panel regression results. Upstream test suites are excluded. The sixth ThreadView port follows the requested no-tests policy; existing Git panel tests and their prior results are retained.
+See [validation results](docs/validation.md) for current editor build/regression results, source-coverage checks and the separately identified prior port records. Upstream test suites are excluded. The fourth LSP port, its earlier merge, and the sixth ThreadView port were completed without adding or running tests; the seventh-port work adds focused V regressions. Existing Git panel tests and their prior results are retained.
 
 ## Attribution
 
-Derived from Zed, copyright its contributors, under **GPL-3.0-or-later**, as specified by `crates/acp_thread/Cargo.toml`, `crates/agent_ui/Cargo.toml`, `crates/workspace/Cargo.toml`, `crates/project/Cargo.toml`, and `crates/git_ui/Cargo.toml`. This modified V derivative is not an upstream Zed release. See [LICENSE](LICENSE).
+Derived from Zed, copyright its contributors, under **GPL-3.0-or-later**, as specified by `crates/acp_thread/Cargo.toml`, `crates/agent_ui/Cargo.toml`, `crates/workspace/Cargo.toml`, `crates/project/Cargo.toml`, `crates/git_ui/Cargo.toml`, and `crates/editor/Cargo.toml`. This modified V derivative is not an upstream Zed release. See [LICENSE](LICENSE).

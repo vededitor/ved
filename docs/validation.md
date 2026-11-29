@@ -1,5 +1,78 @@
 # Validation
 
+## Seventh source: editor element
+
+Validated on **2026-11-29** with **V 0.5.2 7fc0a72**, pinned at `7fc0a72b4dedc8855ccb539f41831ba0ecb49a76`. The seventh entry in `top50.txt` is `crates/editor/src/element.rs`, at Zed commit `1ee5d079e0c70319134f3579db345be210b808bb`. The complete source has **586,974 bytes and 14,365 lines**; the translated production prefix has **473,022 bytes and 11,440 lines**. Its inventory contains **168 production function entries and 262 comment entries**. The trailing inline Rust test module remains outside the ranking's translation scope.
+
+Before publishing, the working tree was fast-forwarded to the independently completed sixth-port commit [`7510d32435040b72b3df71ccb09387a5896e6282`](https://github.com/vlang/zed.v/commit/7510d32435040b72b3df71ccb09387a5896e6282). That ThreadView implementation and its existing changes were retained. The repository now covers seven ranked source files in six V modules; ThreadView shares `conversation` with the second port. The sections below this seventh-port record preserve earlier validation results in their original scope.
+
+### Ownership compilation and combined execution
+
+Ownership checks and shared-library builds passed for all six modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, and `editorelement`. The five existing modules were checked and built after incorporating the sixth-port commit. After the final editor corrections, these commands completed with exit status 0:
+
+```sh
+v -ownership -enable-globals -nocache -check -shared editorelement
+v -ownership -enable-globals -nocache -shared -o build/libeditorelement.so editorelement
+v -ownership -enable-globals -nocache -o build/zed_acp_thread .
+./build/zed_acp_thread
+```
+
+The editor check and shared-library build produced no diagnostics. The combined executable build emitted existing `conversation`/`workspace` notices about immutable references and unused parameters/helpers, with no errors. The new module contains no `unsafe` blocks, and its constructor rejects compilation without ownership checking. `scripts/build.sh` includes all six module checks and shared-library builds, followed by the combined executable.
+
+One ownership diagnostic attributed the optional `bars` parameter's move in minimap layout to an unrelated, already-unwrapped local in scrollbar painting. Giving that paint snapshot the distinct name `painted_scrollbars` resolved the diagnostic without changing its clones, consumption or control flow. No ownership checks were disabled; the compiler's internal cause was not established.
+
+The final combined example retained the ACP transcript and earlier views and produced these integration lines:
+
+```text
+Conversation view: Loading…; layout: v_flex; queued selection: true
+Pending host operations: 7
+Thread view: local-example; entries: 2; layout: v_flex
+Pending thread host operations: 13
+Workspace title: zed.v — Zed; layout: column; panes: 1
+Pending workspace host operations: 10
+LSP store: local; buffers: 1; formatting pending: true
+Pending LSP host requests: 2
+Git panel: 1 changed file(s); layout: column; suggested commit: Update main.v
+Pending Git panel host operations: 14
+Editor element: ready=true; visible rows: 0..1; paint commands: 8
+Pending editor host operations: 311
+```
+
+The editor example supplies explicit fixture font metrics and tab/space shapes for an empty editor. It executes the translated prepaint/paint lifecycle and emits a complete candidate frame. The effect count includes action/listener registrations and calls to external modules; the example does not run a native GUI or execute those host operations.
+
+### Editor regression results
+
+The final `scripts/test_editorelement.sh` run passed **all 62 tests across five files**. Every test executable was compiled directly with `-ownership -enable-globals -nocache`, then executed successfully. Direct compilation avoids the pinned compiler's bundled test driver's own ownership errors and retains ownership checking for the translated module and each regression executable.
+
+| Suite | Tests | Behaviors covered |
+| --- | ---: | --- |
+| `core_test.v` | 12 | Wrapping and auto-height updates, action gates and continuations, modifier callbacks, parent clipping, complete/pending frames, listener replacement, bounded reflow guards and retained placeholders |
+| `debug_test.v` | 3 | Excerpt/range ordering, buffer filtering, anchor intersection, native projection results, missing versus known-None conversions and retained inputs |
+| `geometry_test.v` | 11 | Scrollbar/minimap geometry and events, position mapping, markers, cursor/highlight paths and subpixel precision |
+| `layout_test.v` | 19 | Selection and cursor layout, gutters, blocks and measurement retries, inline controls, blame, popovers, boundaries and owned snapshots |
+| `text_test.v` | 17 | UTF-8 byte positions, text/replacement layout, whitespace markers, diagnostic ranges and underlines, native measurement contracts, retained samples and partial native paint failure |
+
+The text failure regression supplies the callbacks actually invoked before a native glyph-paint error. It verifies replay/callback order, error logging, absence of uninvoked underline spans and continued point-diagnostic painting. Native drawing is recorded once and replayed in segments; it is not independently rasterized again. Missing callback results keep the candidate frame pending.
+
+Frame regressions verify that missing native measurements do not replace the last complete prepaint geometry, that failed candidate draws are discarded, and that switching to minimap mode clears the previous action and key listeners. Ownership-sensitive tests repeat reads and rendering so valid but unintended moves cannot silently consume retained state.
+
+These are focused V translation regressions. No upstream Rust test suite was ported or run. The existing Git panel regression suite was not rerun during this seventh-port work; its earlier results remain recorded below.
+
+### Coverage, source review and adapter scope
+
+`python3 scripts/check_translation.py` passed all seven source inventories and the LSP, Git panel, ThreadView and editor comment-ledger checks. The editor results were:
+
+```text
+editorelement: 168 production function mappings present; 0 test helpers excluded.
+editorelement: all 262 production-prefix comments preserved.
+```
+
+The checker requires every inventory entry exactly once and verifies each mapped V declaration. Every original editor comment is preserved in `editorelement/source_comments.v` under a source-line/sequence marker; adapted comments also explain the implementation. The staged diff passed `git diff --check`.
+
+Source review covered the 305 action registrations and their conditional gates, prepaint ordering, five-level reflow guard, parent clipping, native font and display-map boundaries, selection ownership, sticky headers, block sizing, scroll and pixel conversion order, line-number success/error continuations, point diagnostics, native underline callbacks, marker jobs and per-frame listener lifetimes. Coverage checks establish declaration/comment completeness; the regressions exercise the supplied snapshots and completions rather than proving full Zed runtime equivalence.
+
+The [editor adapter guide](editor_element_adapters.md) documents the remaining external GPUI, font system, editor/display-map, theme, task, and sibling-module contracts. Typed requests retain missing results as pending. The host must execute or supply these operations and publish only a completed frame, including its deferred drawing priorities and retained listeners. See [provenance](editor_element_upstream.json), [the complete translation map](editor_element_translation_map.json), and [the comment record](editor_element_comment_preservation.json).
+
 ## Sixth source: ThreadView
 
 The sixth translation extends the existing `conversation` module with `crates/agent_ui/src/conversation_view/thread_view.rs` from the depth-one Zed checkout at `1ee5d079e0c70319134f3579db345be210b808bb`. The file contains **666,096 bytes and 16,230 lines**; its prefix through line 14,888 contains **613,498 bytes**. The inventory records **315 production function entries**, **seven excluded test-only entries**, and **376 source-prefix comments**. The embedded test module at lines 578–680, the trailing test module at lines 14,889–16,230, and a separate test-only helper are excluded from the translated logic.

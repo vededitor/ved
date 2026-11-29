@@ -3,6 +3,7 @@ module main
 
 import acpthread
 import conversation
+import editorelement
 import gitpanel
 import workspace
 import lspstore
@@ -102,4 +103,31 @@ fn main() {
 	git_layout := git_panel.render(mut git_context)
 	println('Git panel: ${git_panel.entry_count} changed file(s); layout: ${git_layout.kind}; suggested commit: ${git_panel.suggest_commit_message() or { '' }}')
 	println('Pending Git panel host operations: ${git_context.effects.len}')
+	mut editor_context := editorelement.ElementContext{
+		editor:        editorelement.EditorState{ id: 1, wrap_width: f32(144), style: editorelement.EditorStyle{} }
+		metrics:       editorelement.FontMetrics{ available: true }
+		window_bounds: editorelement.Bounds{ size: editorelement.PixelSize{800, 600} }
+		content_mask:  editorelement.Bounds{ size: editorelement.PixelSize{800, 600} }
+		frame:         editorelement.FrameHost{ empty: true, snapshot: editorelement.FrameSnapshot{ position: editorelement.PositionSnapshot{ line_lengths: [0] }, rows: [editorelement.LayoutRowInfo{ buffer_id: u64(1), buffer_row: 0, wrapped_buffer_row: 0, multibuffer_row: 0 }] } }
+	}
+	editor_context.geometry.settings.show = .never
+	editor_context.geometry.minimap_settings.show = .never
+	editor_context.layout.settings.line_numbers = false
+	// A native host supplies font measurements. These two fixed fixture samples
+	// suffice for the empty editor's tab/space indicator shapes in this example.
+	for text in ['→', '·'] {
+		runs := [editorelement.TextRun{ len: text.len, font_id: 0 }]
+		editor_context.text.shaping_samples << editorelement.ShapingSample{
+			text:      text.clone()
+			font_size: 7
+			runs:      runs.clone()
+			line:      editorelement.ShapedLine{ text: text.clone(), len: text.len, width: 4, font_size: 7, runs: runs.clone(), glyphs: [editorelement.TextGlyph{ index: 0, x: 0, advance: 4 }] }
+		}
+	}
+	mut editor_element := editorelement.EditorElement.new(1, editorelement.EditorStyle{})
+	mut editor_request := editorelement.EditorRequestLayoutState{}
+	mut editor_layout := editor_element.prepaint(editorelement.Bounds{ size: editorelement.PixelSize{160, 60} }, mut editor_request, mut editor_context)
+	editor_element.paint(mut editor_layout, mut editor_context)
+	println('Editor element: ready=${editor_layout.ready}; visible rows: ${editor_layout.visible_display_row_range.start}..${editor_layout.visible_display_row_range.end}; paint commands: ${editor_context.paint_commands.len}')
+	println('Pending editor host operations: ${editor_context.effects.len}')
 }

@@ -1,0 +1,1578 @@
+{
+  "source": "crates/editor/src/element.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 100,
+      "marker": "element.rs:L100:C001",
+      "text": "/// Determines what kinds of highlights should be applied to a lines background.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 291,
+      "marker": "element.rs:L291:C002",
+      "text": "// Keep the cursor attached to the highlight boundary; the",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 292,
+      "marker": "element.rs:L292:C003",
+      "text": "// anchor-bias display position may sit on the far side of a",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 293,
+      "marker": "element.rs:L293:C004",
+      "text": "// boundary inlay the highlight excludes.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 304,
+      "marker": "element.rs:L304:C005",
+      "text": "// vim visual line mode",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 310,
+      "marker": "element.rs:L310:C006",
+      "text": "// any vim visual mode (including line mode)",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 322,
+      "marker": "element.rs:L322:C007",
+      "text": "// updating range.end is a no-op unless you're cursor is",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 323,
+      "marker": "element.rs:L323:C008",
+      "text": "// on the newline containing a multi-buffer divider",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 324,
+      "marker": "element.rs:L324:C009",
+      "text": "// in which case the clip_point may have moved the head up",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 325,
+      "marker": "element.rs:L325:C010",
+      "text": "// an additional row.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 346,
+      "marker": "element.rs:L346:C011",
+      "text": "// We store spacer blocks separately because they paint in a different order",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 347,
+      "marker": "element.rs:L347:C012",
+      "text": "// (spacers -> indent guides -> non-spacers)",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1001,
+      "marker": "element.rs:L1001:C013",
+      "text": "// When following someone, render the local selections in their color.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1032,
+      "marker": "element.rs:L1032:C014",
+      "text": "// Don't re-render the leader's selections, since the local selections",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1033,
+      "marker": "element.rs:L1033:C015",
+      "text": "// match theirs.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1148,
+      "marker": "element.rs:L1148:C016",
+      "text": "// No markers are drawn past the limit, so resolving a position per cursor would be",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1149,
+      "marker": "element.rs:L1149:C017",
+      "text": "// wasted. Resolve only until one turns out to be out of sight.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1279,
+      "marker": "element.rs:L1279:C018",
+      "text": "// Invert the text color for the block cursor. Ensure that the text",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1280,
+      "marker": "element.rs:L1280:C019",
+      "text": "// color is opaque enough to be visible against the background color.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1281,
+      "marker": "element.rs:L1281:C020",
+      "text": "//",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1282,
+      "marker": "element.rs:L1282:C021",
+      "text": "// 0.75 is an arbitrary threshold to determine if the background color is",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1283,
+      "marker": "element.rs:L1283:C022",
+      "text": "// opaque enough to use as a text color.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1284,
+      "marker": "element.rs:L1284:C023",
+      "text": "//",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1285,
+      "marker": "element.rs:L1285:C024",
+      "text": "// TODO: In the future we should ensure themes have a `text_inverse` color.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1533,
+      "marker": "element.rs:L1533:C025",
+      "text": "// If a drag took place after we started dragging the scrollbar,",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1534,
+      "marker": "element.rs:L1534:C026",
+      "text": "// cancel the scrollbar drag.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1543,
+      "marker": "element.rs:L1543:C027",
+      "text": "// Collected lazily and shared by the visibility check and the markers, since finding",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1544,
+      "marker": "element.rs:L1544:C028",
+      "text": "// remote cursors walks every excerpt.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1553,
+      "marker": "element.rs:L1553:C029",
+      "text": "// Git",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1556,
+      "marker": "element.rs:L1556:C030",
+      "text": "// Buffer Search Results",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1559,
+      "marker": "element.rs:L1559:C031",
+      "text": "// Selected Text Occurrences",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1562,
+      "marker": "element.rs:L1562:C032",
+      "text": "// Selected Symbol Occurrences",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1565,
+      "marker": "element.rs:L1565:C033",
+      "text": "// Diagnostics",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1568,
+      "marker": "element.rs:L1568:C034",
+      "text": "// Scrollmanager",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1571,
+      "marker": "element.rs:L1571:C035",
+      "text": "// Cursors out of sight. Kept last, as it is the only check that resolves cursor positions.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1579,
+      "marker": "element.rs:L1579:C036",
+      "text": "// The horizontal scrollbar is usually slightly offset to align nicely with",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1580,
+      "marker": "element.rs:L1580:C037",
+      "text": "// indent guides. However, this offset is not needed if indent guides are",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1581,
+      "marker": "element.rs:L1581:C038",
+      "text": "// disabled for the current editor.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1724,
+      "marker": "element.rs:L1724:C039",
+      "text": "// Required for the drop shadow to be visible",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1896,
+      "marker": "element.rs:L1896:C040",
+      "text": "// Folds contained in a hunk are ignored apart from shrinking visual size",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1897,
+      "marker": "element.rs:L1897:C041",
+      "text": "// If a fold contains any hunks then that fold line is marked as modified",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 1978,
+      "marker": "element.rs:L1978:C042",
+      "text": "// Active diagnostics are all shown in the editor already, no need to display them inline",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 2106,
+      "marker": "element.rs:L2106:C043",
+      "text": "// Don't show code actions in split diff view",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 2559,
+      "marker": "element.rs:L2559:C044",
+      "text": "// If we are at the end of the buffer, ensure that the indent guide extends to the end of the line.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 2564,
+      "marker": "element.rs:L2564:C045",
+      "text": "// If there is a block (e.g. diagnostic) in between the start of the indent guide and the line above,",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 2565,
+      "marker": "element.rs:L2565:C046",
+      "text": "// we want to extend the indent guide to the start of the block.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 2586,
+      "marker": "element.rs:L2586:C047",
+      "text": "// If there is a block (e.g. diagnostic) at the end of an multibuffer excerpt,",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 2587,
+      "marker": "element.rs:L2587:C048",
+      "text": "// we want to ensure that the indent guide stops before the excerpt header.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 2747,
+      "marker": "element.rs:L2747:C049",
+      "text": "// TODO: add edit button on the right side of each row in the context menu",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 3071,
+      "marker": "element.rs:L3071:C050",
+      "text": "// We don't actually know what color is behind this editor.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 3121,
+      "marker": "element.rs:L3121:C051",
+      "text": "/// Merge overlapping ranges by splitting at all range boundaries and blending colors where",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 3122,
+      "marker": "element.rs:L3122:C052",
+      "text": "/// multiple ranges overlap. The result contains non-overlapping ranges ordered from left to right.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 3123,
+      "marker": "element.rs:L3123:C053",
+      "text": "///",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 3124,
+      "marker": "element.rs:L3124:C054",
+      "text": "/// Expects `start.row() == end.row()` for each range.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 3227,
+      "marker": "element.rs:L3227:C055",
+      "text": "// Show the placeholder when the editor is empty",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 3535,
+      "marker": "element.rs:L3535:C056",
+      "text": "// Discover the element's content height, then round up to the nearest multiple of line height.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 3568,
+      "marker": "element.rs:L3568:C057",
+      "text": "// Render inline at end of line (for diagnostic blocks that fit)",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 3594,
+      "marker": "element.rs:L3594:C058",
+      "text": "/// The spacer pattern period must be an even factor of the line height, so",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 3595,
+      "marker": "element.rs:L3595:C059",
+      "text": "/// that two consecutive spacer blocks can render contiguously without an",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 3596,
+      "marker": "element.rs:L3596:C060",
+      "text": "/// obvious break in the pattern.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 3597,
+      "marker": "element.rs:L3597:C061",
+      "text": "///",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 3598,
+      "marker": "element.rs:L3598:C062",
+      "text": "/// Two consecutive spacers can appear when the other side has a diff hunk",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 3599,
+      "marker": "element.rs:L3599:C063",
+      "text": "/// and a custom block next to each other (e.g. merge conflict buttons).",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 3912,
+      "marker": "element.rs:L3912:C064",
+      "text": "// Position the block outside the visible area",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4039,
+      "marker": "element.rs:L4039:C065",
+      "text": "// First layout the menu to get its size - others can be at least this wide.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4094,
+      "marker": "element.rs:L4094:C066",
+      "text": "// Bounds to layout the aside around. When y_flipped, the aside goes either above or to the",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4095,
+      "marker": "element.rs:L4095:C067",
+      "text": "// right, and otherwise it goes below or to the right.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4102,
+      "marker": "element.rs:L4102:C068",
+      "text": "// Like `target_bounds`, but with the max height it could occupy. Choosing an aside position",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4103,
+      "marker": "element.rs:L4103:C069",
+      "text": "// based on this is preferred for layout stability.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4110,
+      "marker": "element.rs:L4110:C070",
+      "text": "// Add spacing around `target_bounds` and `max_target_bounds`.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4180,
+      "marker": "element.rs:L4180:C071",
+      "text": "// Context menu was spawned via a click on a gutter. Ensure it's a bit closer to the",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4181,
+      "marker": "element.rs:L4181:C072",
+      "text": "// indicator than just a plain first column of the text field.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4254,
+      "marker": "element.rs:L4254:C073",
+      "text": "// If the max height won't fit below and there is more space above, put it above the line.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4273,
+      "marker": "element.rs:L4273:C074",
+      "text": "// If the min height doesn't fit within text bounds, instead fit within the window.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4302,
+      "marker": "element.rs:L4302:C075",
+      "text": "// TODO: Use viewport_bounds.width as a max width so that it doesn't get clipped on the left",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4303,
+      "marker": "element.rs:L4303:C076",
+      "text": "// for very narrow windows.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4317,
+      "marker": "element.rs:L4317:C077",
+      "text": "// Snap the right edge of the list to the right edge of the window if its horizontal bounds",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4318,
+      "marker": "element.rs:L4318:C078",
+      "text": "// overflow. Include space for the scrollbar.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4385,
+      "marker": "element.rs:L4385:C079",
+      "text": "// TODO(mgsloan): Once the menu is bounded by viewport width the bound on viewport",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4386,
+      "marker": "element.rs:L4386:C080",
+      "text": "// won't be needed here.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4409,
+      "marker": "element.rs:L4409:C081",
+      "text": "// Prefer to fit on the same side of the line as the menu, then on the other side of",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4410,
+      "marker": "element.rs:L4410:C082",
+      "text": "// the line.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4424,
+      "marker": "element.rs:L4424:C083",
+      "text": "// Prefer choosing a direction using max sizes rather than actual size for stability.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4428,
+      "marker": "element.rs:L4428:C084",
+      "text": "// Fallback: fit max size in window.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4430,
+      "marker": "element.rs:L4430:C085",
+      "text": "// Fallback: fit actual size in window.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4436,
+      "marker": "element.rs:L4436:C086",
+      "text": "// Skip drawing if it doesn't fit anywhere.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4495,
+      "marker": "element.rs:L4495:C087",
+      "text": "// Default size",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4496,
+      "marker": "element.rs:L4496:C088",
+      "text": "// Shrink to half of the editor width",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4497,
+      "marker": "element.rs:L4497:C089",
+      "text": "// Apply minimum width of 20 characters",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4498,
+      "marker": "element.rs:L4498:C090",
+      "text": "// Default size",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4499,
+      "marker": "element.rs:L4499:C091",
+      "text": "// Shrink to half of the editor height",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4500,
+      "marker": "element.rs:L4500:C092",
+      "text": "// Apply minimum height of 4 lines",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4513,
+      "marker": "element.rs:L4513:C093",
+      "text": "// Prefer scrolling below the existing origin to moving a row under the mouse.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4514,
+      "marker": "element.rs:L4514:C094",
+      "text": "// After a resize, leave enough room for at least one row and its padding.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4519,
+      "marker": "element.rs:L4519:C095",
+      "text": "// The content container's limits exclude the popover's one-pixel border.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4528,
+      "marker": "element.rs:L4528:C096",
+      "text": "// Don't show hover popovers when context menu is open to avoid overlap",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4548,
+      "marker": "element.rs:L4548:C097",
+      "text": "// This is safe because we check on layout whether the required row is available",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4554,
+      "marker": "element.rs:L4554:C098",
+      "text": "// Compute Hovered Point",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4698,
+      "marker": "element.rs:L4698:C099",
+      "text": "// Preserve the origin while it fits, but keep expanded or resized hovers reachable.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4716,
+      "marker": "element.rs:L4716:C100",
+      "text": "// try placing above hovered point",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4719,
+      "marker": "element.rs:L4719:C101",
+      "text": "// try placing below hovered point",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4728,
+      "marker": "element.rs:L4728:C102",
+      "text": "// try to place popovers around the context menu",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4741,
+      "marker": "element.rs:L4741:C103",
+      "text": "// left of context menu",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4746,
+      "marker": "element.rs:L4746:C104",
+      "text": "// right of context menu",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4751,
+      "marker": "element.rs:L4751:C105",
+      "text": "// top of context menu",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4756,
+      "marker": "element.rs:L4756:C106",
+      "text": "// bottom of context menu",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4779,
+      "marker": "element.rs:L4779:C107",
+      "text": "// fallback to existing above/below cursor logic",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4780,
+      "marker": "element.rs:L4780:C108",
+      "text": "// this might overlap menu or overflow in rare case",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4811,
+      "marker": "element.rs:L4811:C109",
+      "text": "// Gather the word diffs that intersect the viewport. A hunk stores the",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4812,
+      "marker": "element.rs:L4812:C110",
+      "text": "// word diffs for its entire range, so without this filter a large hunk",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4813,
+      "marker": "element.rs:L4813:C111",
+      "text": "// that is only partially scrolled into view would cost work",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4814,
+      "marker": "element.rs:L4814:C112",
+      "text": "// proportional to its whole size every frame.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4827,
+      "marker": "element.rs:L4827:C113",
+      "text": "// The converter walks each display-map layer with a forward-only cursor,",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4828,
+      "marker": "element.rs:L4828:C114",
+      "text": "// so it must receive ranges in non-decreasing order. Word diffs are",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4829,
+      "marker": "element.rs:L4829:C115",
+      "text": "// disjoint, so sorting by offset yields a monotonic sequence.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4893,
+      "marker": "element.rs:L4893:C116",
+      "text": "// hunk is fully below the viewport",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 4897,
+      "marker": "element.rs:L4897:C117",
+      "text": "// hunk is fully above the viewport",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5001,
+      "marker": "element.rs:L5001:C118",
+      "text": "// Default size",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5002,
+      "marker": "element.rs:L5002:C119",
+      "text": "// Shrink to half of the editor width",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5003,
+      "marker": "element.rs:L5003:C120",
+      "text": "// Apply minimum width of 20 characters",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5004,
+      "marker": "element.rs:L5004:C121",
+      "text": "// Default size",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5005,
+      "marker": "element.rs:L5005:C122",
+      "text": "// Shrink to half of the editor height",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5006,
+      "marker": "element.rs:L5006:C123",
+      "text": "// Apply minimum height of 4 lines",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5065,
+      "marker": "element.rs:L5065:C124",
+      "text": "// try placing above cursor",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5070,
+      "marker": "element.rs:L5070:C125",
+      "text": "// try placing below cursor",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5073,
+      "marker": "element.rs:L5073:C126",
+      "text": "// try surrounding context menu if exists",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5081,
+      "marker": "element.rs:L5081:C127",
+      "text": "// left of context menu",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5086,
+      "marker": "element.rs:L5086:C128",
+      "text": "// right of context menu",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5091,
+      "marker": "element.rs:L5091:C129",
+      "text": "// top of context menu",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5096,
+      "marker": "element.rs:L5096:C130",
+      "text": "// bottom of context menu",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5104,
+      "marker": "element.rs:L5104:C131",
+      "text": "// fallback to existing above/below cursor logic",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5105,
+      "marker": "element.rs:L5105:C132",
+      "text": "// this might overlap menu or overflow in rare case",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5310,
+      "marker": "element.rs:L5310:C133",
+      "text": "// TODO fixed for now, expose them through themes later",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5418,
+      "marker": "element.rs:L5418:C134",
+      "text": "// In singleton buffers, we select corresponding lines on the line number click, so use | -like cursor.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5419,
+      "marker": "element.rs:L5419:C135",
+      "text": "// In multi buffers, we open file at the line number clicked, so use a pointing hand cursor.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5499,
+      "marker": "element.rs:L5499:C136",
+      "text": "// Flatten the background color with the editor color to prevent",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5500,
+      "marker": "element.rs:L5500:C137",
+      "text": "// elements below transparent hunks from showing through",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5612,
+      "marker": "element.rs:L5612:C138",
+      "text": "// If we're in a multibuffer, row range span might include an",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5613,
+      "marker": "element.rs:L5613:C139",
+      "text": "// excerpt header, so if we were to draw the marker straight away,",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5614,
+      "marker": "element.rs:L5614:C140",
+      "text": "// the hunk might include the rows of that header.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5615,
+      "marker": "element.rs:L5615:C141",
+      "text": "// Making the range inclusive doesn't quite cut it, as we rely on the exclusivity for the soft wrap.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5616,
+      "marker": "element.rs:L5616:C142",
+      "text": "// Instead, we simply check whether the range we're dealing with includes",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 5617,
+      "marker": "element.rs:L5617:C143",
+      "text": "// any excerpt headers and if so, we stop painting the diff hunk on the first row of that header.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 6100,
+      "marker": "element.rs:L6100:C144",
+      "text": "// A softer than perfect black",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 6184,
+      "marker": "element.rs:L6184:C145",
+      "text": "// The mouse listeners below keep copies of the layout and never read the markers.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 6219,
+      "marker": "element.rs:L6219:C146",
+      "text": "// Refresh slow scrollbar markers in the background. Below, we",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 6220,
+      "marker": "element.rs:L6220:C147",
+      "text": "// paint whatever markers have already been computed.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 6541,
+      "marker": "element.rs:L6541:C148",
+      "text": "// Don't show diagnostics the user doesn't care about",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 6566,
+      "marker": "element.rs:L6566:C149",
+      "text": "// We want to sort by severity, in order to paint the most severe diagnostics last.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 6830,
+      "marker": "element.rs:L6830:C150",
+      "text": "// Stop hover events from propagating to the",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 6831,
+      "marker": "element.rs:L6831:C151",
+      "text": "// underlying editor if the minimap hitbox is hovered",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 7295,
+      "marker": "element.rs:L7295:C152",
+      "text": "// Match the height and padding of the `ButtonLike` in the other arm.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 7402,
+      "marker": "element.rs:L7402:C153",
+      "text": "// If the last color we used is the same as the one we get for this line, but",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 7403,
+      "marker": "element.rs:L7403:C154",
+      "text": "// the commit SHAs are different, then we try again to get a different color.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 7482,
+      "marker": "element.rs:L7482:C155",
+      "text": "// Byte offset into the logical line used to position invisible markers.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 7483,
+      "marker": "element.rs:L7483:C156",
+      "text": "// Unlike `line`, this is not cleared when we flush `shape_line` for",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 7484,
+      "marker": "element.rs:L7484:C157",
+      "text": "// mid-line inlays/replacements, so marker offsets stay correct in that case.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 7692,
+      "marker": "element.rs:L7692:C158",
+      "text": "// Line wrap pads its contents with fake whitespaces,",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 7693,
+      "marker": "element.rs:L7693:C159",
+      "text": "// avoid printing them",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 7748,
+      "marker": "element.rs:L7748:C160",
+      "text": "/// Takes text runs and non-overlapping left-to-right background ranges with color.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 7749,
+      "marker": "element.rs:L7749:C161",
+      "text": "/// Returns new text runs with adjusted contrast as per background ranges.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 7879,
+      "marker": "element.rs:L7879:C162",
+      "text": "// Center the element vertically within the line.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8199,
+      "marker": "element.rs:L8199:C163",
+      "text": "// Center the marker inside the actual glyph's width so it lines up with",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8200,
+      "marker": "element.rs:L8200:C164",
+      "text": "// proportional fonts instead of assuming a monospace `em_width` cell.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8242,
+      "marker": "element.rs:L8242:C165",
+      "text": "// For a whitespace to be on a boundary, any of the following conditions need to be met:",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8243,
+      "marker": "element.rs:L8243:C166",
+      "text": "// - It is a tab",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8244,
+      "marker": "element.rs:L8244:C167",
+      "text": "// - It is adjacent to an edge (start or end)",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8245,
+      "marker": "element.rs:L8245:C168",
+      "text": "// - It is adjacent to a whitespace (left or right)",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8247,
+      "marker": "element.rs:L8247:C169",
+      "text": "// We'll need to keep track of the last invisible we've seen and then check if we are adjacent to it for some of",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8248,
+      "marker": "element.rs:L8248:C170",
+      "text": "// the above cases.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8249,
+      "marker": "element.rs:L8249:C171",
+      "text": "// Note: We zip in the original `invisibles` to check for tab equality",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8263,
+      "marker": "element.rs:L8263:C172",
+      "text": "// Since we are scanning from the left, we will skip over the first available whitespace that is part",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8264,
+      "marker": "element.rs:L8264:C173",
+      "text": "// of a boundary between non-whitespace segments, so we correct by manually redrawing it if needed.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8266,
+      "marker": "element.rs:L8266:C174",
+      "text": "// Note that we need to make sure that the last one is actually adjacent",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8273,
+      "marker": "element.rs:L8273:C175",
+      "text": "// Manually render anything within a selection",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8383,
+      "marker": "element.rs:L8383:C176",
+      "text": "/// A tab character",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8384,
+      "marker": "element.rs:L8384:C177",
+      "text": "///",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8385,
+      "marker": "element.rs:L8385:C178",
+      "text": "/// A tab character is internally represented by spaces (configured by the user's tab width)",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8386,
+      "marker": "element.rs:L8386:C179",
+      "text": "/// aligned to the nearest column, so it's necessary to store the start and end offset for",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8387,
+      "marker": "element.rs:L8387:C180",
+      "text": "/// adjacency checks.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8392,
+      "marker": "element.rs:L8392:C181",
+      "text": "/// A whitespace character (ASCII space or any other Unicode whitespace).",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8393,
+      "marker": "element.rs:L8393:C182",
+      "text": "///",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8394,
+      "marker": "element.rs:L8394:C183",
+      "text": "/// Storing both offsets correctly accounts for multi-byte whitespace characters",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8395,
+      "marker": "element.rs:L8395:C184",
+      "text": "/// such as U+00A0 NO-BREAK SPACE, keeping adjacency checks correct.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8403,
+      "marker": "element.rs:L8403:C185",
+      "text": "/// Returns the rem size to use when rendering the [`EditorElement`].",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8404,
+      "marker": "element.rs:L8404:C186",
+      "text": "///",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8405,
+      "marker": "element.rs:L8405:C187",
+      "text": "/// This allows UI elements to scale based on the `buffer_font_size`.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8417,
+      "marker": "element.rs:L8417:C188",
+      "text": "// Our default UI font size is 14px on a 16px base scale.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8418,
+      "marker": "element.rs:L8418:C189",
+      "text": "// This means the default UI font size is 0.875rems.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8421,
+      "marker": "element.rs:L8421:C190",
+      "text": "// We then determine the delta between a single rem and the default font",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8422,
+      "marker": "element.rs:L8422:C191",
+      "text": "// size scale.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8425,
+      "marker": "element.rs:L8425:C192",
+      "text": "// Finally, we add this delta to 1rem to get the scale factor that",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8426,
+      "marker": "element.rs:L8426:C193",
+      "text": "// should be used to scale up the UI.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8437,
+      "marker": "element.rs:L8437:C194",
+      "text": "// We currently use single-line and auto-height editors in UI contexts,",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8438,
+      "marker": "element.rs:L8438:C195",
+      "text": "// so we don't want to scale everything with the buffer font size, as it",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8439,
+      "marker": "element.rs:L8439:C196",
+      "text": "// ends up looking off.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8455,
+      "marker": "element.rs:L8455:C197",
+      "text": "// We use prepaint depth to limit the number of times prepaint is",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8456,
+      "marker": "element.rs:L8456:C198",
+      "text": "// called recursively. We need this so that we can update stale",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8457,
+      "marker": "element.rs:L8457:C199",
+      "text": "// data for e.g. block heights in block map.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8462,
+      "marker": "element.rs:L8462:C200",
+      "text": "// In ideal conditions we only need one more subsequent prepaint call for resize to take effect.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8463,
+      "marker": "element.rs:L8463:C201",
+      "text": "// i.e. MAX_PREPAINT_DEPTH = 2, but placing near blocks can expose more lines from below, and",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8464,
+      "marker": "element.rs:L8464:C202",
+      "text": "// we end up querying blocks for those lines too in subsequent renders.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8465,
+      "marker": "element.rs:L8465:C203",
+      "text": "// Setting MAX_PREPAINT_DEPTH = 3, passes all tests. Just to be on the safe side we set it to 5, so",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8466,
+      "marker": "element.rs:L8466:C204",
+      "text": "// that subsequent shrinking does not lead to incorrect block placing.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8703,
+      "marker": "element.rs:L8703:C205",
+      "text": "// Offset the content_bounds from the text_bounds by the gutter margin (which",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8704,
+      "marker": "element.rs:L8704:C206",
+      "text": "// is roughly half a character wide) to make hit testing work more like how we want.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8711,
+      "marker": "element.rs:L8711:C207",
+      "text": "// Calculate how much of the editor is clipped by parent containers (e.g., List).",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8712,
+      "marker": "element.rs:L8712:C208",
+      "text": "// This allows us to only render lines that are actually visible, which is",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8713,
+      "marker": "element.rs:L8713:C209",
+      "text": "// critical for performance when large content-sized editors are inside Lists.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8722,
+      "marker": "element.rs:L8722:C210",
+      "text": "// The max scroll position for the top of the window",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8769,
+      "marker": "element.rs:L8769:C211",
+      "text": "// The scroll position is a fractional point, the whole number of which represents",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8770,
+      "marker": "element.rs:L8770:C212",
+      "text": "// the top of the window in terms of display rows.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8771,
+      "marker": "element.rs:L8771:C213",
+      "text": "// We add clipped_top_in_lines to skip rows that are clipped by parent containers,",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8772,
+      "marker": "element.rs:L8772:C214",
+      "text": "// but we don't modify scroll_position itself since the parent handles positioning.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8785,
+      "marker": "element.rs:L8785:C215",
+      "text": "// note we only get the visual range",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8919,
+      "marker": "element.rs:L8919:C216",
+      "text": "// Add diff review drag selection highlight to text area",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 8967,
+      "marker": "element.rs:L8967:C217",
+      "text": "// Singleton buffers only need the newest selection anchor here.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 9054,
+      "marker": "element.rs:L9054:C218",
+      "text": "// relative rows are based on newest selection, even outside the visible area",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 9219,
+      "marker": "element.rs:L9219:C219",
+      "text": "// Blame is only painted inline for the Inline location, so",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 9220,
+      "marker": "element.rs:L9220:C220",
+      "text": "// reserving scroll room for it in other locations would let",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 9221,
+      "marker": "element.rs:L9221:C221",
+      "text": "// the editor scroll into blank space.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 9555,
+      "marker": "element.rs:L9555:C222",
+      "text": "// Blame overrides inline diagnostics",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10138,
+      "marker": "element.rs:L10138:C223",
+      "text": "// Mask the editor behind sticky scroll headers. Important",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10139,
+      "marker": "element.rs:L10139:C224",
+      "text": "// for transparent backgrounds.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10223,
+      "marker": "element.rs:L10223:C225",
+      "text": "/// Holds information required for layouting the editor scrollbars.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10226,
+      "marker": "element.rs:L10226:C226",
+      "text": "/// The bounds of the editor area (excluding the content offset).",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10228,
+      "marker": "element.rs:L10228:C227",
+      "text": "/// The available range to scroll within the document.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10230,
+      "marker": "element.rs:L10230:C228",
+      "text": "/// The space available for one glyph in the editor.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10395,
+      "marker": "element.rs:L10395:C229",
+      "text": "// The horizontal viewport size differs from the space available for the",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10396,
+      "marker": "element.rs:L10396:C230",
+      "text": "// horizontal scrollbar, so we have to manually stitch it together here.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10412,
+      "marker": "element.rs:L10412:C231",
+      "text": "// We always want a vertical scrollbar track for scrollbar diagnostic visibility.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10449,
+      "marker": "element.rs:L10449:C232",
+      "text": "/// Returns the currently hovered scrollbar axis, if any.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10482,
+      "marker": "element.rs:L10482:C233",
+      "text": "// The length of the track available to the scrollbar thumb. We deliberately",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10483,
+      "marker": "element.rs:L10483:C234",
+      "text": "// exclude the content size here so that the thumb aligns with the content.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10508,
+      "marker": "element.rs:L10508:C235",
+      "text": "// The scrollbar thumb size is calculated as",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10509,
+      "marker": "element.rs:L10509:C236",
+      "text": "// (visible_content/total_content) \u00d7 scrollbar_track_length.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10510,
+      "marker": "element.rs:L10510:C237",
+      "text": "//",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10511,
+      "marker": "element.rs:L10511:C238",
+      "text": "// For the minimap's thumb layout, we leverage this by setting the",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10512,
+      "marker": "element.rs:L10512:C239",
+      "text": "// scrollbar track length to the entire document size (using minimap line",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10513,
+      "marker": "element.rs:L10513:C240",
+      "text": "// height). This creates a thumb that exactly represents the editor",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10514,
+      "marker": "element.rs:L10514:C241",
+      "text": "// viewport scaled to minimap proportions.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10515,
+      "marker": "element.rs:L10515:C242",
+      "text": "//",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10516,
+      "marker": "element.rs:L10516:C243",
+      "text": "// We adjust the thumb position relative to `minimap_scroll_top` to",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10517,
+      "marker": "element.rs:L10517:C244",
+      "text": "// accommodate for the deliberately oversized track.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10518,
+      "marker": "element.rs:L10518:C245",
+      "text": "//",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10519,
+      "marker": "element.rs:L10519:C246",
+      "text": "// This approach ensures that the minimap thumb accurately reflects the",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10520,
+      "marker": "element.rs:L10520:C247",
+      "text": "// editor's current scroll position whilst nicely synchronizing the minimap",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10521,
+      "marker": "element.rs:L10521:C248",
+      "text": "// thumb and scrollbar thumb.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10719,
+      "marker": "element.rs:L10719:C249",
+      "text": "/// The minimum width of the minimap in columns. If the minimap is smaller than this, it will be hidden.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10721,
+      "marker": "element.rs:L10721:C250",
+      "text": "/// The minimap width as a percentage of the editor width.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10723,
+      "marker": "element.rs:L10723:C251",
+      "text": "/// Calculates the scroll top offset the minimap editor has to have based on the",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10724,
+      "marker": "element.rs:L10724:C252",
+      "text": "/// current scroll progress.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10740,
+      "marker": "element.rs:L10740:C253",
+      "text": "/// How far the thumb moves on screen per scrolled editor line.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10741,
+      "marker": "element.rs:L10741:C254",
+      "text": "///",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10742,
+      "marker": "element.rs:L10742:C255",
+      "text": "/// The thumb moves along its oversized track, but the minimap content scrolls underneath",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10743,
+      "marker": "element.rs:L10743:C256",
+      "text": "/// it at the same time (see [`Self::calculate_minimap_top_offset`]), so what we actually",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10744,
+      "marker": "element.rs:L10744:C257",
+      "text": "/// see is the difference of the two. Returns `None` if the thumb can't move at all, e.g.",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10745,
+      "marker": "element.rs:L10745:C258",
+      "text": "/// because the whole document fits into the editor or the thumb covers the entire minimap",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 10746,
+      "marker": "element.rs:L10746:C259",
+      "text": "/// (extremely unlikely, but may happen for very small editors that we currently allow)",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 11151,
+      "marker": "element.rs:L11151:C260",
+      "text": "//Draw background or border quad",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 11369,
+      "marker": "element.rs:L11369:C261",
+      "text": "/// Shared between `prepaint` and `compute_auto_height_layout` to ensure",
+      "v_file": "editorelement/source_comments.v"
+    },
+    {
+      "source_line": 11370,
+      "marker": "element.rs:L11370:C262",
+      "text": "/// both full and auto-height editors compute wrap widths consistently.",
+      "v_file": "editorelement/source_comments.v"
+    }
+  ]
+}

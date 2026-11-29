@@ -19,7 +19,7 @@ def declarations(module='acpthread'):
                 found[interface[1]+'.'+method[1]]=str(path.relative_to(ROOT))
     return found
 
-def check(module, map_name, inventory_name, label=None):
+def check(module, map_name, inventory_name, expected_production_count=None, label=None):
     display=label or module
     found=declarations(module)
     source_map=json.loads((ROOT/'docs'/map_name).read_text())
@@ -40,6 +40,9 @@ def check(module, map_name, inventory_name, label=None):
         print(f'{display}: missing translated symbols:',', '.join(missing));return False
     total=sum(f['status']!='excluded_test' for f in source_map['functions'])
     excluded=sum(f['status']=='excluded_test' for f in source_map['functions'])
+    if expected_production_count is not None and total != expected_production_count:
+        print(f'{display}: expected {expected_production_count} production entries, found {total}')
+        return False
     declarations_count=sum(f.get('declaration_only',False) for f in inventory['functions'])
     if declarations_count:
         print(f'{display}: {total-declarations_count} production function mappings and {declarations_count} interface declarations present; {excluded} test helpers excluded.')
@@ -95,6 +98,27 @@ def check_thread_view_comments():
     print(f'thread_view: all {len(actual)} source-prefix comments preserved.')
     return True
 
+def check_editorelement_comments():
+    """Verify all seventh-source comments using the indexed V ledger markers."""
+    inventory=json.loads((ROOT/'docs/editor_element_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'docs/editor_element_comment_preservation.json').read_text())
+    expected=[(c['line'],c['text']) for c in inventory['comments']]
+    actual=[(c['source_line'],c['text']) for c in ledger['comments']]
+    if len(expected) != 262 or expected != actual:
+        print('editorelement: expected all 262 source comments in the comment ledger');return False
+    if ledger['source'] != 'crates/editor/src/element.rs':
+        print('editorelement: comment ledger identifies a different source');return False
+    for index,comment in enumerate(ledger['comments'],start=1):
+        marker=f"element.rs:L{comment['source_line']}:C{index:03d}"
+        if comment['marker'] != marker:
+            print('editorelement: incorrect comment marker',comment['marker']);return False
+        source=(ROOT/comment['v_file']).read_text()
+        block='// '+marker+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
+        if block not in source:
+            print('editorelement: missing comment',marker);return False
+    print(f'editorelement: all {len(actual)} production-prefix comments preserved.')
+    return True
+
 if __name__=='__main__':
     results=[
         check('acpthread','translation_map.json','source_inventory.json'),
@@ -106,5 +130,7 @@ if __name__=='__main__':
         check_gitpanel_comments(),
         check('conversation','thread_view_translation_map.json','thread_view_source_inventory.json',label='thread_view'),
         check_thread_view_comments(),
+        check('editorelement','editor_element_translation_map.json','editor_element_source_inventory.json',expected_production_count=168),
+        check_editorelement_comments(),
     ]
     sys.exit(0 if all(results) else 1)

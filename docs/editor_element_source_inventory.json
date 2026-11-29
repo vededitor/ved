@@ -1,0 +1,2649 @@
+{
+  "file": "crates/editor/src/element.rs",
+  "production_last_line": 11440,
+  "functions": [
+    {
+      "rust_owner": "impl LineNumberStyle",
+      "rust_name": "new",
+      "source_line": 117,
+      "end_line": 129,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineNumberStyle",
+      "rust_name": "color",
+      "source_line": 131,
+      "end_line": 139,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiagnosticUnderline",
+      "rust_name": "point",
+      "source_line": 179,
+      "end_line": 195,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiagnosticUnderline",
+      "rust_name": "paint",
+      "source_line": 197,
+      "end_line": 207,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiagnosticUnderline",
+      "rust_name": "paint_all",
+      "source_line": 209,
+      "end_line": 264,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SelectionLayout",
+      "rust_name": "new",
+      "source_line": 268,
+      "end_line": 341,
+      "test_only": false,
+      "body_comments": [
+        "// Keep the cursor attached to the highlight boundary; the",
+        "// anchor-bias display position may sit on the far side of a",
+        "// boundary inlay the highlight excludes.",
+        "// vim visual line mode",
+        "// any vim visual mode (including line mode)",
+        "// updating range.end is a no-op unless you're cursor is",
+        "// on the newline containing a multi-buffer divider",
+        "// in which case the clip_point may have moved the head up",
+        "// an additional row."
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "new",
+      "source_line": 369,
+      "end_line": 375,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "set_split_side",
+      "source_line": 377,
+      "end_line": 379,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "register_actions",
+      "source_line": 381,
+      "end_line": 867,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "register_key_listeners",
+      "source_line": 869,
+      "end_line": 905,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_selections",
+      "source_line": 907,
+      "end_line": 1095,
+      "test_only": false,
+      "body_comments": [
+        "// When following someone, render the local selections in their color.",
+        "// Don't re-render the leader's selections, since the local selections",
+        "// match theirs."
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "collect_scrollbar_cursors",
+      "source_line": 1097,
+      "end_line": 1162,
+      "test_only": false,
+      "body_comments": [
+        "// No markers are drawn past the limit, so resolving a position per cursor would be",
+        "// wasted. Resolve only until one turns out to be out of sight."
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_visible_cursors",
+      "source_line": 1164,
+      "end_line": 1412,
+      "test_only": false,
+      "body_comments": [
+        "// Invert the text color for the block cursor. Ensure that the text",
+        "// color is opaque enough to be visible against the background color.",
+        "//",
+        "// 0.75 is an arbitrary threshold to determine if the background color is",
+        "// opaque enough to use as a text color.",
+        "//",
+        "// TODO: In the future we should ensure themes have a `text_inverse` color."
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_navigation_overlays",
+      "source_line": 1414,
+      "end_line": 1467,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_navigation_label",
+      "source_line": 1469,
+      "end_line": 1512,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_scrollbars",
+      "source_line": 1514,
+      "end_line": 1611,
+      "test_only": false,
+      "body_comments": [
+        "// If a drag took place after we started dragging the scrollbar,",
+        "// cancel the scrollbar drag.",
+        "// Collected lazily and shared by the visibility check and the markers, since finding",
+        "// remote cursors walks every excerpt.",
+        "// Git",
+        "// Buffer Search Results",
+        "// Selected Text Occurrences",
+        "// Selected Symbol Occurrences",
+        "// Diagnostics",
+        "// Scrollmanager",
+        "// Cursors out of sight. Kept last, as it is the only check that resolves cursor positions.",
+        "// The horizontal scrollbar is usually slightly offset to align nicely with",
+        "// indent guides. However, this offset is not needed if indent guides are",
+        "// disabled for the current editor."
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_minimap",
+      "source_line": 1613,
+      "end_line": 1753,
+      "test_only": false,
+      "body_comments": [
+        "// Required for the drop shadow to be visible"
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "get_minimap_line_height",
+      "source_line": 1755,
+      "end_line": 1765,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "get_minimap_width",
+      "source_line": 1767,
+      "end_line": 1799,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "prepaint_crease_toggles",
+      "source_line": 1801,
+      "end_line": 1835,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "prepaint_expand_toggles",
+      "source_line": 1837,
+      "end_line": 1848,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "prepaint_crease_trailers",
+      "source_line": 1850,
+      "end_line": 1894,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_gutter_diff_hunks",
+      "source_line": 1896,
+      "end_line": 1931,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_inline_diagnostics",
+      "source_line": 1933,
+      "end_line": 2093,
+      "test_only": false,
+      "body_comments": [
+        "// Active diagnostics are all shown in the editor already, no need to display them inline"
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_inline_code_actions",
+      "source_line": 2095,
+      "end_line": 2162,
+      "test_only": false,
+      "body_comments": [
+        "// Don't show code actions in split diff view"
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_inline_blame",
+      "source_line": 2164,
+      "end_line": 2252,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_blame_popover",
+      "source_line": 2254,
+      "end_line": 2351,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_blame_entries",
+      "source_line": 2353,
+      "end_line": 2423,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_indent_guides",
+      "source_line": 2425,
+      "end_line": 2486,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "depth_zero_indent_guide_padding_for_row",
+      "source_line": 2488,
+      "end_line": 2502,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_wrap_guides",
+      "source_line": 2504,
+      "end_line": 2535,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "calculate_indent_guide_bounds",
+      "source_line": 2537,
+      "end_line": 2606,
+      "test_only": false,
+      "body_comments": [
+        "// If we are at the end of the buffer, ensure that the indent guide extends to the end of the line.",
+        "// If there is a block (e.g. diagnostic) in between the start of the indent guide and the line above,",
+        "// we want to extend the indent guide to the start of the block.",
+        "// If there is a block (e.g. diagnostic) at the end of an multibuffer excerpt,",
+        "// we want to ensure that the indent guide stops before the excerpt header."
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_bookmarks",
+      "source_line": 2608,
+      "end_line": 2632,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_gutter_hover_button",
+      "source_line": 2634,
+      "end_line": 2658,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_breakpoints",
+      "source_line": 2660,
+      "end_line": 2688,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "should_render_diff_review_button",
+      "source_line": 2690,
+      "end_line": 2731,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_run_indicators",
+      "source_line": 2733,
+      "end_line": 2796,
+      "test_only": false,
+      "body_comments": [
+        "// TODO: add edit button on the right side of each row in the context menu"
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_expand_toggles",
+      "source_line": 2798,
+      "end_line": 2887,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_line_numbers",
+      "source_line": 2889,
+      "end_line": 3004,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_crease_toggles",
+      "source_line": 3006,
+      "end_line": 3037,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_crease_trailers",
+      "source_line": 3039,
+      "end_line": 3059,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "bg_segments_per_row",
+      "source_line": 3061,
+      "end_line": 3119,
+      "test_only": false,
+      "body_comments": [
+        "// We don't actually know what color is behind this editor."
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "merge_overlapping_ranges",
+      "source_line": 3121,
+      "end_line": 3211,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_lines",
+      "source_line": 3213,
+      "end_line": 3290,
+      "test_only": false,
+      "body_comments": [
+        "// Show the placeholder when the editor is empty"
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "prepaint_lines",
+      "source_line": 3292,
+      "end_line": 3321,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "render_block",
+      "source_line": 3323,
+      "end_line": 3592,
+      "test_only": false,
+      "body_comments": [
+        "// Discover the element's content height, then round up to the nearest multiple of line height.",
+        "// Render inline at end of line (for diagnostic blocks that fit)"
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "spacer_pattern_period",
+      "source_line": 3594,
+      "end_line": 3613,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "render_spacer_block",
+      "source_line": 3615,
+      "end_line": 3655,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "render_blocks",
+      "source_line": 3657,
+      "end_line": 3887,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_blocks",
+      "source_line": 3889,
+      "end_line": 3941,
+      "test_only": false,
+      "body_comments": [
+        "// Position the block outside the visible area"
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_cursor_popovers",
+      "source_line": 3943,
+      "end_line": 4158,
+      "test_only": false,
+      "body_comments": [
+        "// First layout the menu to get its size - others can be at least this wide.",
+        "// Bounds to layout the aside around. When y_flipped, the aside goes either above or to the",
+        "// right, and otherwise it goes below or to the right.",
+        "// Like `target_bounds`, but with the max height it could occupy. Choosing an aside position",
+        "// based on this is preferred for layout stability.",
+        "// Add spacing around `target_bounds` and `max_target_bounds`."
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_gutter_menu",
+      "source_line": 4160,
+      "end_line": 4226,
+      "test_only": false,
+      "body_comments": [
+        "// Context menu was spawned via a click on a gutter. Ensure it's a bit closer to the",
+        "// indicator than just a plain first column of the text field."
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_popovers_above_or_below_line",
+      "source_line": 4228,
+      "end_line": 4352,
+      "test_only": false,
+      "body_comments": [
+        "// If the max height won't fit below and there is more space above, put it above the line.",
+        "// If the min height doesn't fit within text bounds, instead fit within the window.",
+        "// TODO: Use viewport_bounds.width as a max width so that it doesn't get clipped on the left",
+        "// for very narrow windows.",
+        "// Snap the right edge of the list to the right edge of the window if its horizontal bounds",
+        "// overflow. Include space for the scrollbar."
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_context_menu_aside",
+      "source_line": 4354,
+      "end_line": 4444,
+      "test_only": false,
+      "body_comments": [
+        "// TODO(mgsloan): Once the menu is bounded by viewport width the bound on viewport",
+        "// won't be needed here.",
+        "// Prefer to fit on the same side of the line as the menu, then on the other side of",
+        "// the line.",
+        "// Prefer choosing a direction using max sizes rather than actual size for stability.",
+        "// Fallback: fit max size in window.",
+        "// Fallback: fit actual size in window.",
+        "// Skip drawing if it doesn't fit anywhere."
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "render_context_menu",
+      "source_line": 4446,
+      "end_line": 4457,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "render_context_menu_aside",
+      "source_line": 4459,
+      "end_line": 4472,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_hover_popovers",
+      "source_line": 4474,
+      "end_line": 4794,
+      "test_only": false,
+      "body_comments": [
+        "// Default size",
+        "// Shrink to half of the editor width",
+        "// Apply minimum width of 20 characters",
+        "// Default size",
+        "// Shrink to half of the editor height",
+        "// Apply minimum height of 4 lines",
+        "// Prefer scrolling below the existing origin to moving a row under the mouse.",
+        "// After a resize, leave enough room for at least one row and its padding.",
+        "// The content container's limits exclude the popover's one-pixel border.",
+        "// Don't show hover popovers when context menu is open to avoid overlap",
+        "// This is safe because we check on layout whether the required row is available",
+        "// Compute Hovered Point",
+        "// Preserve the origin while it fits, but keep expanded or resized hovers reachable.",
+        "// try placing above hovered point",
+        "// try placing below hovered point",
+        "// try to place popovers around the context menu",
+        "// left of context menu",
+        "// right of context menu",
+        "// top of context menu",
+        "// bottom of context menu",
+        "// fallback to existing above/below cursor logic",
+        "// this might overlap menu or overflow in rare case"
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "draw_occluder",
+      "source_line": 4588,
+      "end_line": 4601,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "place_popovers_above",
+      "source_line": 4603,
+      "end_line": 4625,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "place_popovers_below",
+      "source_line": 4627,
+      "end_line": 4647,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_word_diff_highlights",
+      "source_line": 4796,
+      "end_line": 4856,
+      "test_only": false,
+      "body_comments": [
+        "// Gather the word diffs that intersect the viewport. A hunk stores the",
+        "// word diffs for its entire range, so without this filter a large hunk",
+        "// that is only partially scrolled into view would cost work",
+        "// proportional to its whole size every frame.",
+        "// The converter walks each display-map layer with a forward-only cursor,",
+        "// so it must receive ranges in non-decreasing order. Word diffs are",
+        "// disjoint, so sorting by offset yields a monotonic sequence."
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_diff_hunk_controls",
+      "source_line": 4858,
+      "end_line": 4977,
+      "test_only": false,
+      "body_comments": [
+        "// hunk is fully below the viewport",
+        "// hunk is fully above the viewport"
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_signature_help",
+      "source_line": 4979,
+      "end_line": 5115,
+      "test_only": false,
+      "body_comments": [
+        "// Default size",
+        "// Shrink to half of the editor width",
+        "// Apply minimum width of 20 characters",
+        "// Default size",
+        "// Shrink to half of the editor height",
+        "// Apply minimum height of 4 lines",
+        "// try placing above cursor",
+        "// try placing below cursor",
+        "// try surrounding context menu if exists",
+        "// left of context menu",
+        "// right of context menu",
+        "// top of context menu",
+        "// bottom of context menu",
+        "// fallback to existing above/below cursor logic",
+        "// this might overlap menu or overflow in rare case"
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_background",
+      "source_line": 5117,
+      "end_line": 5288,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_indent_guides",
+      "source_line": 5290,
+      "end_line": 5372,
+      "test_only": false,
+      "body_comments": [
+        "// TODO fixed for now, expose them through themes later"
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_line_numbers",
+      "source_line": 5374,
+      "end_line": 5427,
+      "test_only": false,
+      "body_comments": [
+        "// In singleton buffers, we select corresponding lines on the line number click, so use | -like cursor.",
+        "// In multi buffers, we open file at the line number clicked, so use a pointing hand cursor."
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_gutter_diff_hunks",
+      "source_line": 5429,
+      "end_line": 5535,
+      "test_only": false,
+      "body_comments": [
+        "// Flatten the background color with the editor color to prevent",
+        "// elements below transparent hunks from showing through"
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "gutter_strip_width",
+      "source_line": 5541,
+      "end_line": 5546,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "deleted_marker_base_width",
+      "source_line": 5548,
+      "end_line": 5565,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "diff_hunk_bounds",
+      "source_line": 5567,
+      "end_line": 5646,
+      "test_only": false,
+      "body_comments": [
+        "// If we're in a multibuffer, row range span might include an",
+        "// excerpt header, so if we were to draw the marker straight away,",
+        "// the hunk might include the rows of that header.",
+        "// Making the range inclusive doesn't quite cut it, as we rely on the exclusivity for the soft wrap.",
+        "// Instead, we simply check whether the range we're dealing with includes",
+        "// any excerpt headers and if so, we stop painting the diff hunk on the first row of that header."
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_gutter_indicators",
+      "source_line": 5648,
+      "end_line": 5681,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_gutter_highlights",
+      "source_line": 5683,
+      "end_line": 5750,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_blamed_display_rows",
+      "source_line": 5752,
+      "end_line": 5765,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "populate_point_diagnostics",
+      "source_line": 5767,
+      "end_line": 5819,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "point_diagnostic_anchor",
+      "source_line": 5821,
+      "end_line": 5839,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "add_point_diagnostic",
+      "source_line": 5841,
+      "end_line": 5854,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "point_diagnostics_in_range",
+      "source_line": 5856,
+      "end_line": 5923,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_text",
+      "source_line": 5925,
+      "end_line": 5998,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_highlights",
+      "source_line": 6000,
+      "end_line": 6046,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_lines",
+      "source_line": 6048,
+      "end_line": 6079,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_lines_background",
+      "source_line": 6081,
+      "end_line": 6091,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_redactions",
+      "source_line": 6093,
+      "end_line": 6116,
+      "test_only": false,
+      "body_comments": [
+        "// A softer than perfect black"
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_navigation_overlays",
+      "source_line": 6118,
+      "end_line": 6130,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_document_colors",
+      "source_line": 6132,
+      "end_line": 6172,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_cursors",
+      "source_line": 6174,
+      "end_line": 6178,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_scrollbars",
+      "source_line": 6180,
+      "end_line": 6403,
+      "test_only": false,
+      "body_comments": [
+        "// The mouse listeners below keep copies of the layout and never read the markers.",
+        "// Refresh slow scrollbar markers in the background. Below, we",
+        "// paint whatever markers have already been computed."
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "collect_fast_scrollbar_markers",
+      "source_line": 6405,
+      "end_line": 6419,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "refresh_slow_scrollbar_markers",
+      "source_line": 6421,
+      "end_line": 6612,
+      "test_only": false,
+      "body_comments": [
+        "// Don't show diagnostics the user doesn't care about",
+        "// We want to sort by severity, in order to paint the most severe diagnostics last."
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_highlighted_range",
+      "source_line": 6614,
+      "end_line": 6688,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_inline_diagnostics",
+      "source_line": 6690,
+      "end_line": 6699,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_inline_blame",
+      "source_line": 6701,
+      "end_line": 6705,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_inline_code_actions",
+      "source_line": 6707,
+      "end_line": 6716,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_diff_hunk_controls",
+      "source_line": 6718,
+      "end_line": 6727,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_minimap",
+      "source_line": 6729,
+      "end_line": 6910,
+      "test_only": false,
+      "body_comments": [
+        "// Stop hover events from propagating to the",
+        "// underlying editor if the minimap hitbox is hovered"
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_spacer_blocks",
+      "source_line": 6912,
+      "end_line": 6925,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_non_spacer_blocks",
+      "source_line": 6927,
+      "end_line": 6944,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_edit_prediction_popover",
+      "source_line": 6946,
+      "end_line": 6955,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "paint_mouse_context_menu",
+      "source_line": 6957,
+      "end_line": 6966,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "shape_line_number",
+      "source_line": 6968,
+      "end_line": 6986,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "diff_hunk_hollow",
+      "source_line": 6988,
+      "end_line": 7000,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "layout_debug_ranges",
+      "source_line": 7003,
+      "end_line": 7052,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Gutter<'_>",
+      "rust_name": "layout_item_skipping_folds",
+      "source_line": 7066,
+      "end_line": 7083,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Gutter<'_>",
+      "rust_name": "layout_item",
+      "source_line": 7085,
+      "end_line": 7111,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Gutter<'_>",
+      "rust_name": "prepaint_button",
+      "source_line": 7113,
+      "end_line": 7142,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "render_breadcrumb_text",
+      "source_line": 7145,
+      "end_line": 7300,
+      "test_only": false,
+      "body_comments": [
+        "// Match the height and padding of the `ButtonLike` in the other arm."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "apply_dirty_filename_style",
+      "source_line": 7302,
+      "end_line": 7343,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "render_inline_blame_entry",
+      "source_line": 7345,
+      "end_line": 7352,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "render_blame_entry_popover",
+      "source_line": 7354,
+      "end_line": 7384,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "render_blame_entry",
+      "source_line": 7386,
+      "end_line": 7429,
+      "test_only": false,
+      "body_comments": [
+        "// If the last color we used is the same as the one we get for this line, but",
+        "// the commit SHAs are different, then we try again to get a different color."
+      ]
+    },
+    {
+      "rust_owner": "impl fmt::Debug for LineFragment",
+      "rust_name": "fmt",
+      "source_line": 7453,
+      "end_line": 7462,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineWithInvisibles",
+      "rust_name": "from_chunks",
+      "source_line": 7466,
+      "end_line": 7732,
+      "test_only": false,
+      "body_comments": [
+        "// Byte offset into the logical line used to position invisible markers.",
+        "// Unlike `line`, this is not cleared when we flush `shape_line` for",
+        "// mid-line inlays/replacements, so marker offsets stay correct in that case.",
+        "// Line wrap pads its contents with fake whitespaces,",
+        "// avoid printing them"
+      ]
+    },
+    {
+      "rust_owner": "impl LineWithInvisibles",
+      "rust_name": "add_point_diagnostic",
+      "source_line": 7734,
+      "end_line": 7746,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineWithInvisibles",
+      "rust_name": "split_runs_by_bg_segments",
+      "source_line": 7748,
+      "end_line": 7822,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineWithInvisibles",
+      "rust_name": "prepaint",
+      "source_line": 7824,
+      "end_line": 7849,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineWithInvisibles",
+      "rust_name": "prepaint_with_custom_offset",
+      "source_line": 7851,
+      "end_line": 7889,
+      "test_only": false,
+      "body_comments": [
+        "// Center the element vertically within the line."
+      ]
+    },
+    {
+      "rust_owner": "impl LineWithInvisibles",
+      "rust_name": "draw",
+      "source_line": 7891,
+      "end_line": 7912,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineWithInvisibles",
+      "rust_name": "draw_with_custom_offset",
+      "source_line": 7914,
+      "end_line": 8123,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineWithInvisibles",
+      "rust_name": "draw_background",
+      "source_line": 8125,
+      "end_line": 8162,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineWithInvisibles",
+      "rust_name": "draw_invisibles",
+      "source_line": 8164,
+      "end_line": 8285,
+      "test_only": false,
+      "body_comments": [
+        "// Center the marker inside the actual glyph's width so it lines up with",
+        "// proportional fonts instead of assuming a monospace `em_width` cell.",
+        "// For a whitespace to be on a boundary, any of the following conditions need to be met:",
+        "// - It is a tab",
+        "// - It is adjacent to an edge (start or end)",
+        "// - It is adjacent to a whitespace (left or right)",
+        "// We'll need to keep track of the last invisible we've seen and then check if we are adjacent to it for some of",
+        "// the above cases.",
+        "// Note: We zip in the original `invisibles` to check for tab equality",
+        "// Since we are scanning from the left, we will skip over the first available whitespace that is part",
+        "// of a boundary between non-whitespace segments, so we correct by manually redrawing it if needed.",
+        "// Note that we need to make sure that the last one is actually adjacent",
+        "// Manually render anything within a selection"
+      ]
+    },
+    {
+      "rust_owner": "impl LineWithInvisibles",
+      "rust_name": "x_for_index",
+      "source_line": 8287,
+      "end_line": 8314,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineWithInvisibles",
+      "rust_name": "index_for_x",
+      "source_line": 8316,
+      "end_line": 8344,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineWithInvisibles",
+      "rust_name": "font_id_for_index",
+      "source_line": 8346,
+      "end_line": 8369,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LineWithInvisibles",
+      "rust_name": "alignment_offset",
+      "source_line": 8371,
+      "end_line": 8378,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "rem_size",
+      "source_line": 8403,
+      "end_line": 8442,
+      "test_only": false,
+      "body_comments": [
+        "// Our default UI font size is 14px on a 16px base scale.",
+        "// This means the default UI font size is 0.875rems.",
+        "// We then determine the delta between a single rem and the default font",
+        "// size scale.",
+        "// Finally, we add this delta to 1rem to get the scale factor that",
+        "// should be used to scale up the UI.",
+        "// We currently use single-line and auto-height editors in UI contexts,",
+        "// so we don't want to scale everything with the buffer font size, as it",
+        "// ends up looking off."
+      ]
+    },
+    {
+      "rust_owner": "impl EditorElement",
+      "rust_name": "editor_with_selections",
+      "source_line": 8444,
+      "end_line": 8450,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorRequestLayoutState",
+      "rust_name": "increment_prepaint_depth",
+      "source_line": 8469,
+      "end_line": 8475,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorRequestLayoutState",
+      "rust_name": "has_remaining_prepaint_depth",
+      "source_line": 8477,
+      "end_line": 8479,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Drop for EditorPrepaintGuard",
+      "rust_name": "drop",
+      "source_line": 8487,
+      "end_line": 8490,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Element for EditorElement",
+      "rust_name": "id",
+      "source_line": 8497,
+      "end_line": 8499,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Element for EditorElement",
+      "rust_name": "source_location",
+      "source_line": 8501,
+      "end_line": 8503,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Element for EditorElement",
+      "rust_name": "request_layout",
+      "source_line": 8505,
+      "end_line": 8578,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Element for EditorElement",
+      "rust_name": "prepaint",
+      "source_line": 8580,
+      "end_line": 10099,
+      "test_only": false,
+      "body_comments": [
+        "// Offset the content_bounds from the text_bounds by the gutter margin (which",
+        "// is roughly half a character wide) to make hit testing work more like how we want.",
+        "// Calculate how much of the editor is clipped by parent containers (e.g., List).",
+        "// This allows us to only render lines that are actually visible, which is",
+        "// critical for performance when large content-sized editors are inside Lists.",
+        "// The max scroll position for the top of the window",
+        "// The scroll position is a fractional point, the whole number of which represents",
+        "// the top of the window in terms of display rows.",
+        "// We add clipped_top_in_lines to skip rows that are clipped by parent containers,",
+        "// but we don't modify scroll_position itself since the parent handles positioning.",
+        "// note we only get the visual range",
+        "// Add diff review drag selection highlight to text area",
+        "// Singleton buffers only need the newest selection anchor here.",
+        "// relative rows are based on newest selection, even outside the visible area",
+        "// Blame is only painted inline for the Inline location, so",
+        "// reserving scroll room for it in other locations would let",
+        "// the editor scroll into blank space.",
+        "// Blame overrides inline diagnostics"
+      ]
+    },
+    {
+      "rust_owner": "impl Element for EditorElement",
+      "rust_name": "paint",
+      "source_line": 10101,
+      "end_line": 10204,
+      "test_only": false,
+      "body_comments": [
+        "// Mask the editor behind sticky scroll headers. Important",
+        "// for transparent backgrounds."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "gutter_bounds",
+      "source_line": 10207,
+      "end_line": 10215,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ScrollbarLayoutInformation",
+      "rust_name": "new",
+      "source_line": 10235,
+      "end_line": 10258,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorLayout",
+      "rust_name": "line_end_overshoot",
+      "source_line": 10310,
+      "end_line": 10312,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Along for ScrollbarAxes",
+      "rust_name": "along",
+      "source_line": 10335,
+      "end_line": 10340,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Along for ScrollbarAxes",
+      "rust_name": "apply_along",
+      "source_line": 10342,
+      "end_line": 10353,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorScrollbars",
+      "rust_name": "from_scrollbar_axes",
+      "source_line": 10370,
+      "end_line": 10438,
+      "test_only": false,
+      "body_comments": [
+        "// The horizontal viewport size differs from the space available for the",
+        "// horizontal scrollbar, so we have to manually stitch it together here.",
+        "// We always want a vertical scrollbar track for scrollbar diagnostic visibility."
+      ]
+    },
+    {
+      "rust_owner": "impl EditorScrollbars",
+      "rust_name": "iter_scrollbars",
+      "source_line": 10440,
+      "end_line": 10447,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditorScrollbars",
+      "rust_name": "get_hovered_axis",
+      "source_line": 10449,
+      "end_line": 10453,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ScrollbarLayout",
+      "rust_name": "new",
+      "source_line": 10471,
+      "end_line": 10497,
+      "test_only": false,
+      "body_comments": [
+        "// The length of the track available to the scrollbar thumb. We deliberately",
+        "// exclude the content size here so that the thumb aligns with the content."
+      ]
+    },
+    {
+      "rust_owner": "impl ScrollbarLayout",
+      "rust_name": "for_minimap",
+      "source_line": 10499,
+      "end_line": 10538,
+      "test_only": false,
+      "body_comments": [
+        "// The scrollbar thumb size is calculated as",
+        "// (visible_content/total_content) × scrollbar_track_length.",
+        "//",
+        "// For the minimap's thumb layout, we leverage this by setting the",
+        "// scrollbar track length to the entire document size (using minimap line",
+        "// height). This creates a thumb that exactly represents the editor",
+        "// viewport scaled to minimap proportions.",
+        "//",
+        "// We adjust the thumb position relative to `minimap_scroll_top` to",
+        "// accommodate for the deliberately oversized track.",
+        "//",
+        "// This approach ensures that the minimap thumb accurately reflects the",
+        "// editor's current scroll position whilst nicely synchronizing the minimap",
+        "// thumb and scrollbar thumb."
+      ]
+    },
+    {
+      "rust_owner": "impl ScrollbarLayout",
+      "rust_name": "new_with_hitbox_and_track_length",
+      "source_line": 10540,
+      "end_line": 10588,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ScrollbarLayout",
+      "rust_name": "with_thumb_state",
+      "source_line": 10590,
+      "end_line": 10599,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ScrollbarLayout",
+      "rust_name": "thumb_bounds",
+      "source_line": 10601,
+      "end_line": 10619,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ScrollbarLayout",
+      "rust_name": "thumb_hovered",
+      "source_line": 10621,
+      "end_line": 10624,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ScrollbarLayout",
+      "rust_name": "marker_quads_for_ranges",
+      "source_line": 10626,
+      "end_line": 10705,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MinimapLayout",
+      "rust_name": "calculate_minimap_top_offset",
+      "source_line": 10723,
+      "end_line": 10738,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MinimapLayout",
+      "rust_name": "thumb_pixels_per_editor_line",
+      "source_line": 10740,
+      "end_line": 10767,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PointForPosition",
+      "rust_name": "as_valid",
+      "source_line": 10805,
+      "end_line": 10811,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PointForPosition",
+      "rust_name": "intersects_selection",
+      "source_line": 10813,
+      "end_line": 10838,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PositionMap",
+      "rust_name": "inlay_hint_glyph_for_position",
+      "source_line": 10842,
+      "end_line": 10860,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PositionMap",
+      "rust_name": "point_for_position",
+      "source_line": 10862,
+      "end_line": 10908,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PositionMap",
+      "rust_name": "point_for_position_on_line",
+      "source_line": 10910,
+      "end_line": 10953,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "layout_line",
+      "source_line": 10967,
+      "end_line": 10997,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CursorLayout",
+      "rust_name": "new",
+      "source_line": 11055,
+      "end_line": 11073,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CursorLayout",
+      "rust_name": "bounds",
+      "source_line": 11075,
+      "end_line": 11092,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CursorLayout",
+      "rust_name": "layout",
+      "source_line": 11094,
+      "end_line": 11132,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CursorLayout",
+      "rust_name": "paint",
+      "source_line": 11134,
+      "end_line": 11177,
+      "test_only": false,
+      "body_comments": [
+        "//Draw background or border quad"
+      ]
+    },
+    {
+      "rust_owner": "impl CursorLayout",
+      "rust_name": "shape",
+      "source_line": 11179,
+      "end_line": 11181,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "cursor_shape_supports_cursor_animation",
+      "source_line": 11184,
+      "end_line": 11186,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HighlightedRange",
+      "rust_name": "paint",
+      "source_line": 11204,
+      "end_line": 11217,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HighlightedRange",
+      "rust_name": "paint_lines",
+      "source_line": 11219,
+      "end_line": 11330,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "register_action",
+      "source_line": 11338,
+      "end_line": 11351,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "register_action_erased",
+      "source_line": 11353,
+      "end_line": 11367,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "calculate_wrap_width",
+      "source_line": 11369,
+      "end_line": 11384,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compute_auto_height_layout",
+      "source_line": 11386,
+      "end_line": 11439,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Determines what kinds of highlights should be applied to a lines background.",
+      "line": 100
+    },
+    {
+      "text": "// Keep the cursor attached to the highlight boundary; the",
+      "line": 291
+    },
+    {
+      "text": "// anchor-bias display position may sit on the far side of a",
+      "line": 292
+    },
+    {
+      "text": "// boundary inlay the highlight excludes.",
+      "line": 293
+    },
+    {
+      "text": "// vim visual line mode",
+      "line": 304
+    },
+    {
+      "text": "// any vim visual mode (including line mode)",
+      "line": 310
+    },
+    {
+      "text": "// updating range.end is a no-op unless you're cursor is",
+      "line": 322
+    },
+    {
+      "text": "// on the newline containing a multi-buffer divider",
+      "line": 323
+    },
+    {
+      "text": "// in which case the clip_point may have moved the head up",
+      "line": 324
+    },
+    {
+      "text": "// an additional row.",
+      "line": 325
+    },
+    {
+      "text": "// We store spacer blocks separately because they paint in a different order",
+      "line": 346
+    },
+    {
+      "text": "// (spacers -> indent guides -> non-spacers)",
+      "line": 347
+    },
+    {
+      "text": "// When following someone, render the local selections in their color.",
+      "line": 1001
+    },
+    {
+      "text": "// Don't re-render the leader's selections, since the local selections",
+      "line": 1032
+    },
+    {
+      "text": "// match theirs.",
+      "line": 1033
+    },
+    {
+      "text": "// No markers are drawn past the limit, so resolving a position per cursor would be",
+      "line": 1148
+    },
+    {
+      "text": "// wasted. Resolve only until one turns out to be out of sight.",
+      "line": 1149
+    },
+    {
+      "text": "// Invert the text color for the block cursor. Ensure that the text",
+      "line": 1279
+    },
+    {
+      "text": "// color is opaque enough to be visible against the background color.",
+      "line": 1280
+    },
+    {
+      "text": "//",
+      "line": 1281
+    },
+    {
+      "text": "// 0.75 is an arbitrary threshold to determine if the background color is",
+      "line": 1282
+    },
+    {
+      "text": "// opaque enough to use as a text color.",
+      "line": 1283
+    },
+    {
+      "text": "//",
+      "line": 1284
+    },
+    {
+      "text": "// TODO: In the future we should ensure themes have a `text_inverse` color.",
+      "line": 1285
+    },
+    {
+      "text": "// If a drag took place after we started dragging the scrollbar,",
+      "line": 1533
+    },
+    {
+      "text": "// cancel the scrollbar drag.",
+      "line": 1534
+    },
+    {
+      "text": "// Collected lazily and shared by the visibility check and the markers, since finding",
+      "line": 1543
+    },
+    {
+      "text": "// remote cursors walks every excerpt.",
+      "line": 1544
+    },
+    {
+      "text": "// Git",
+      "line": 1553
+    },
+    {
+      "text": "// Buffer Search Results",
+      "line": 1556
+    },
+    {
+      "text": "// Selected Text Occurrences",
+      "line": 1559
+    },
+    {
+      "text": "// Selected Symbol Occurrences",
+      "line": 1562
+    },
+    {
+      "text": "// Diagnostics",
+      "line": 1565
+    },
+    {
+      "text": "// Scrollmanager",
+      "line": 1568
+    },
+    {
+      "text": "// Cursors out of sight. Kept last, as it is the only check that resolves cursor positions.",
+      "line": 1571
+    },
+    {
+      "text": "// The horizontal scrollbar is usually slightly offset to align nicely with",
+      "line": 1579
+    },
+    {
+      "text": "// indent guides. However, this offset is not needed if indent guides are",
+      "line": 1580
+    },
+    {
+      "text": "// disabled for the current editor.",
+      "line": 1581
+    },
+    {
+      "text": "// Required for the drop shadow to be visible",
+      "line": 1724
+    },
+    {
+      "text": "// Folds contained in a hunk are ignored apart from shrinking visual size",
+      "line": 1896
+    },
+    {
+      "text": "// If a fold contains any hunks then that fold line is marked as modified",
+      "line": 1897
+    },
+    {
+      "text": "// Active diagnostics are all shown in the editor already, no need to display them inline",
+      "line": 1978
+    },
+    {
+      "text": "// Don't show code actions in split diff view",
+      "line": 2106
+    },
+    {
+      "text": "// If we are at the end of the buffer, ensure that the indent guide extends to the end of the line.",
+      "line": 2559
+    },
+    {
+      "text": "// If there is a block (e.g. diagnostic) in between the start of the indent guide and the line above,",
+      "line": 2564
+    },
+    {
+      "text": "// we want to extend the indent guide to the start of the block.",
+      "line": 2565
+    },
+    {
+      "text": "// If there is a block (e.g. diagnostic) at the end of an multibuffer excerpt,",
+      "line": 2586
+    },
+    {
+      "text": "// we want to ensure that the indent guide stops before the excerpt header.",
+      "line": 2587
+    },
+    {
+      "text": "// TODO: add edit button on the right side of each row in the context menu",
+      "line": 2747
+    },
+    {
+      "text": "// We don't actually know what color is behind this editor.",
+      "line": 3071
+    },
+    {
+      "text": "/// Merge overlapping ranges by splitting at all range boundaries and blending colors where",
+      "line": 3121
+    },
+    {
+      "text": "/// multiple ranges overlap. The result contains non-overlapping ranges ordered from left to right.",
+      "line": 3122
+    },
+    {
+      "text": "///",
+      "line": 3123
+    },
+    {
+      "text": "/// Expects `start.row() == end.row()` for each range.",
+      "line": 3124
+    },
+    {
+      "text": "// Show the placeholder when the editor is empty",
+      "line": 3227
+    },
+    {
+      "text": "// Discover the element's content height, then round up to the nearest multiple of line height.",
+      "line": 3535
+    },
+    {
+      "text": "// Render inline at end of line (for diagnostic blocks that fit)",
+      "line": 3568
+    },
+    {
+      "text": "/// The spacer pattern period must be an even factor of the line height, so",
+      "line": 3594
+    },
+    {
+      "text": "/// that two consecutive spacer blocks can render contiguously without an",
+      "line": 3595
+    },
+    {
+      "text": "/// obvious break in the pattern.",
+      "line": 3596
+    },
+    {
+      "text": "///",
+      "line": 3597
+    },
+    {
+      "text": "/// Two consecutive spacers can appear when the other side has a diff hunk",
+      "line": 3598
+    },
+    {
+      "text": "/// and a custom block next to each other (e.g. merge conflict buttons).",
+      "line": 3599
+    },
+    {
+      "text": "// Position the block outside the visible area",
+      "line": 3912
+    },
+    {
+      "text": "// First layout the menu to get its size - others can be at least this wide.",
+      "line": 4039
+    },
+    {
+      "text": "// Bounds to layout the aside around. When y_flipped, the aside goes either above or to the",
+      "line": 4094
+    },
+    {
+      "text": "// right, and otherwise it goes below or to the right.",
+      "line": 4095
+    },
+    {
+      "text": "// Like `target_bounds`, but with the max height it could occupy. Choosing an aside position",
+      "line": 4102
+    },
+    {
+      "text": "// based on this is preferred for layout stability.",
+      "line": 4103
+    },
+    {
+      "text": "// Add spacing around `target_bounds` and `max_target_bounds`.",
+      "line": 4110
+    },
+    {
+      "text": "// Context menu was spawned via a click on a gutter. Ensure it's a bit closer to the",
+      "line": 4180
+    },
+    {
+      "text": "// indicator than just a plain first column of the text field.",
+      "line": 4181
+    },
+    {
+      "text": "// If the max height won't fit below and there is more space above, put it above the line.",
+      "line": 4254
+    },
+    {
+      "text": "// If the min height doesn't fit within text bounds, instead fit within the window.",
+      "line": 4273
+    },
+    {
+      "text": "// TODO: Use viewport_bounds.width as a max width so that it doesn't get clipped on the left",
+      "line": 4302
+    },
+    {
+      "text": "// for very narrow windows.",
+      "line": 4303
+    },
+    {
+      "text": "// Snap the right edge of the list to the right edge of the window if its horizontal bounds",
+      "line": 4317
+    },
+    {
+      "text": "// overflow. Include space for the scrollbar.",
+      "line": 4318
+    },
+    {
+      "text": "// TODO(mgsloan): Once the menu is bounded by viewport width the bound on viewport",
+      "line": 4385
+    },
+    {
+      "text": "// won't be needed here.",
+      "line": 4386
+    },
+    {
+      "text": "// Prefer to fit on the same side of the line as the menu, then on the other side of",
+      "line": 4409
+    },
+    {
+      "text": "// the line.",
+      "line": 4410
+    },
+    {
+      "text": "// Prefer choosing a direction using max sizes rather than actual size for stability.",
+      "line": 4424
+    },
+    {
+      "text": "// Fallback: fit max size in window.",
+      "line": 4428
+    },
+    {
+      "text": "// Fallback: fit actual size in window.",
+      "line": 4430
+    },
+    {
+      "text": "// Skip drawing if it doesn't fit anywhere.",
+      "line": 4436
+    },
+    {
+      "text": "// Default size",
+      "line": 4495
+    },
+    {
+      "text": "// Shrink to half of the editor width",
+      "line": 4496
+    },
+    {
+      "text": "// Apply minimum width of 20 characters",
+      "line": 4497
+    },
+    {
+      "text": "// Default size",
+      "line": 4498
+    },
+    {
+      "text": "// Shrink to half of the editor height",
+      "line": 4499
+    },
+    {
+      "text": "// Apply minimum height of 4 lines",
+      "line": 4500
+    },
+    {
+      "text": "// Prefer scrolling below the existing origin to moving a row under the mouse.",
+      "line": 4513
+    },
+    {
+      "text": "// After a resize, leave enough room for at least one row and its padding.",
+      "line": 4514
+    },
+    {
+      "text": "// The content container's limits exclude the popover's one-pixel border.",
+      "line": 4519
+    },
+    {
+      "text": "// Don't show hover popovers when context menu is open to avoid overlap",
+      "line": 4528
+    },
+    {
+      "text": "// This is safe because we check on layout whether the required row is available",
+      "line": 4548
+    },
+    {
+      "text": "// Compute Hovered Point",
+      "line": 4554
+    },
+    {
+      "text": "// Preserve the origin while it fits, but keep expanded or resized hovers reachable.",
+      "line": 4698
+    },
+    {
+      "text": "// try placing above hovered point",
+      "line": 4716
+    },
+    {
+      "text": "// try placing below hovered point",
+      "line": 4719
+    },
+    {
+      "text": "// try to place popovers around the context menu",
+      "line": 4728
+    },
+    {
+      "text": "// left of context menu",
+      "line": 4741
+    },
+    {
+      "text": "// right of context menu",
+      "line": 4746
+    },
+    {
+      "text": "// top of context menu",
+      "line": 4751
+    },
+    {
+      "text": "// bottom of context menu",
+      "line": 4756
+    },
+    {
+      "text": "// fallback to existing above/below cursor logic",
+      "line": 4779
+    },
+    {
+      "text": "// this might overlap menu or overflow in rare case",
+      "line": 4780
+    },
+    {
+      "text": "// Gather the word diffs that intersect the viewport. A hunk stores the",
+      "line": 4811
+    },
+    {
+      "text": "// word diffs for its entire range, so without this filter a large hunk",
+      "line": 4812
+    },
+    {
+      "text": "// that is only partially scrolled into view would cost work",
+      "line": 4813
+    },
+    {
+      "text": "// proportional to its whole size every frame.",
+      "line": 4814
+    },
+    {
+      "text": "// The converter walks each display-map layer with a forward-only cursor,",
+      "line": 4827
+    },
+    {
+      "text": "// so it must receive ranges in non-decreasing order. Word diffs are",
+      "line": 4828
+    },
+    {
+      "text": "// disjoint, so sorting by offset yields a monotonic sequence.",
+      "line": 4829
+    },
+    {
+      "text": "// hunk is fully below the viewport",
+      "line": 4893
+    },
+    {
+      "text": "// hunk is fully above the viewport",
+      "line": 4897
+    },
+    {
+      "text": "// Default size",
+      "line": 5001
+    },
+    {
+      "text": "// Shrink to half of the editor width",
+      "line": 5002
+    },
+    {
+      "text": "// Apply minimum width of 20 characters",
+      "line": 5003
+    },
+    {
+      "text": "// Default size",
+      "line": 5004
+    },
+    {
+      "text": "// Shrink to half of the editor height",
+      "line": 5005
+    },
+    {
+      "text": "// Apply minimum height of 4 lines",
+      "line": 5006
+    },
+    {
+      "text": "// try placing above cursor",
+      "line": 5065
+    },
+    {
+      "text": "// try placing below cursor",
+      "line": 5070
+    },
+    {
+      "text": "// try surrounding context menu if exists",
+      "line": 5073
+    },
+    {
+      "text": "// left of context menu",
+      "line": 5081
+    },
+    {
+      "text": "// right of context menu",
+      "line": 5086
+    },
+    {
+      "text": "// top of context menu",
+      "line": 5091
+    },
+    {
+      "text": "// bottom of context menu",
+      "line": 5096
+    },
+    {
+      "text": "// fallback to existing above/below cursor logic",
+      "line": 5104
+    },
+    {
+      "text": "// this might overlap menu or overflow in rare case",
+      "line": 5105
+    },
+    {
+      "text": "// TODO fixed for now, expose them through themes later",
+      "line": 5310
+    },
+    {
+      "text": "// In singleton buffers, we select corresponding lines on the line number click, so use | -like cursor.",
+      "line": 5418
+    },
+    {
+      "text": "// In multi buffers, we open file at the line number clicked, so use a pointing hand cursor.",
+      "line": 5419
+    },
+    {
+      "text": "// Flatten the background color with the editor color to prevent",
+      "line": 5499
+    },
+    {
+      "text": "// elements below transparent hunks from showing through",
+      "line": 5500
+    },
+    {
+      "text": "// If we're in a multibuffer, row range span might include an",
+      "line": 5612
+    },
+    {
+      "text": "// excerpt header, so if we were to draw the marker straight away,",
+      "line": 5613
+    },
+    {
+      "text": "// the hunk might include the rows of that header.",
+      "line": 5614
+    },
+    {
+      "text": "// Making the range inclusive doesn't quite cut it, as we rely on the exclusivity for the soft wrap.",
+      "line": 5615
+    },
+    {
+      "text": "// Instead, we simply check whether the range we're dealing with includes",
+      "line": 5616
+    },
+    {
+      "text": "// any excerpt headers and if so, we stop painting the diff hunk on the first row of that header.",
+      "line": 5617
+    },
+    {
+      "text": "// A softer than perfect black",
+      "line": 6100
+    },
+    {
+      "text": "// The mouse listeners below keep copies of the layout and never read the markers.",
+      "line": 6184
+    },
+    {
+      "text": "// Refresh slow scrollbar markers in the background. Below, we",
+      "line": 6219
+    },
+    {
+      "text": "// paint whatever markers have already been computed.",
+      "line": 6220
+    },
+    {
+      "text": "// Don't show diagnostics the user doesn't care about",
+      "line": 6541
+    },
+    {
+      "text": "// We want to sort by severity, in order to paint the most severe diagnostics last.",
+      "line": 6566
+    },
+    {
+      "text": "// Stop hover events from propagating to the",
+      "line": 6830
+    },
+    {
+      "text": "// underlying editor if the minimap hitbox is hovered",
+      "line": 6831
+    },
+    {
+      "text": "// Match the height and padding of the `ButtonLike` in the other arm.",
+      "line": 7295
+    },
+    {
+      "text": "// If the last color we used is the same as the one we get for this line, but",
+      "line": 7402
+    },
+    {
+      "text": "// the commit SHAs are different, then we try again to get a different color.",
+      "line": 7403
+    },
+    {
+      "text": "// Byte offset into the logical line used to position invisible markers.",
+      "line": 7482
+    },
+    {
+      "text": "// Unlike `line`, this is not cleared when we flush `shape_line` for",
+      "line": 7483
+    },
+    {
+      "text": "// mid-line inlays/replacements, so marker offsets stay correct in that case.",
+      "line": 7484
+    },
+    {
+      "text": "// Line wrap pads its contents with fake whitespaces,",
+      "line": 7692
+    },
+    {
+      "text": "// avoid printing them",
+      "line": 7693
+    },
+    {
+      "text": "/// Takes text runs and non-overlapping left-to-right background ranges with color.",
+      "line": 7748
+    },
+    {
+      "text": "/// Returns new text runs with adjusted contrast as per background ranges.",
+      "line": 7749
+    },
+    {
+      "text": "// Center the element vertically within the line.",
+      "line": 7879
+    },
+    {
+      "text": "// Center the marker inside the actual glyph's width so it lines up with",
+      "line": 8199
+    },
+    {
+      "text": "// proportional fonts instead of assuming a monospace `em_width` cell.",
+      "line": 8200
+    },
+    {
+      "text": "// For a whitespace to be on a boundary, any of the following conditions need to be met:",
+      "line": 8242
+    },
+    {
+      "text": "// - It is a tab",
+      "line": 8243
+    },
+    {
+      "text": "// - It is adjacent to an edge (start or end)",
+      "line": 8244
+    },
+    {
+      "text": "// - It is adjacent to a whitespace (left or right)",
+      "line": 8245
+    },
+    {
+      "text": "// We'll need to keep track of the last invisible we've seen and then check if we are adjacent to it for some of",
+      "line": 8247
+    },
+    {
+      "text": "// the above cases.",
+      "line": 8248
+    },
+    {
+      "text": "// Note: We zip in the original `invisibles` to check for tab equality",
+      "line": 8249
+    },
+    {
+      "text": "// Since we are scanning from the left, we will skip over the first available whitespace that is part",
+      "line": 8263
+    },
+    {
+      "text": "// of a boundary between non-whitespace segments, so we correct by manually redrawing it if needed.",
+      "line": 8264
+    },
+    {
+      "text": "// Note that we need to make sure that the last one is actually adjacent",
+      "line": 8266
+    },
+    {
+      "text": "// Manually render anything within a selection",
+      "line": 8273
+    },
+    {
+      "text": "/// A tab character",
+      "line": 8383
+    },
+    {
+      "text": "///",
+      "line": 8384
+    },
+    {
+      "text": "/// A tab character is internally represented by spaces (configured by the user's tab width)",
+      "line": 8385
+    },
+    {
+      "text": "/// aligned to the nearest column, so it's necessary to store the start and end offset for",
+      "line": 8386
+    },
+    {
+      "text": "/// adjacency checks.",
+      "line": 8387
+    },
+    {
+      "text": "/// A whitespace character (ASCII space or any other Unicode whitespace).",
+      "line": 8392
+    },
+    {
+      "text": "///",
+      "line": 8393
+    },
+    {
+      "text": "/// Storing both offsets correctly accounts for multi-byte whitespace characters",
+      "line": 8394
+    },
+    {
+      "text": "/// such as U+00A0 NO-BREAK SPACE, keeping adjacency checks correct.",
+      "line": 8395
+    },
+    {
+      "text": "/// Returns the rem size to use when rendering the [`EditorElement`].",
+      "line": 8403
+    },
+    {
+      "text": "///",
+      "line": 8404
+    },
+    {
+      "text": "/// This allows UI elements to scale based on the `buffer_font_size`.",
+      "line": 8405
+    },
+    {
+      "text": "// Our default UI font size is 14px on a 16px base scale.",
+      "line": 8417
+    },
+    {
+      "text": "// This means the default UI font size is 0.875rems.",
+      "line": 8418
+    },
+    {
+      "text": "// We then determine the delta between a single rem and the default font",
+      "line": 8421
+    },
+    {
+      "text": "// size scale.",
+      "line": 8422
+    },
+    {
+      "text": "// Finally, we add this delta to 1rem to get the scale factor that",
+      "line": 8425
+    },
+    {
+      "text": "// should be used to scale up the UI.",
+      "line": 8426
+    },
+    {
+      "text": "// We currently use single-line and auto-height editors in UI contexts,",
+      "line": 8437
+    },
+    {
+      "text": "// so we don't want to scale everything with the buffer font size, as it",
+      "line": 8438
+    },
+    {
+      "text": "// ends up looking off.",
+      "line": 8439
+    },
+    {
+      "text": "// We use prepaint depth to limit the number of times prepaint is",
+      "line": 8455
+    },
+    {
+      "text": "// called recursively. We need this so that we can update stale",
+      "line": 8456
+    },
+    {
+      "text": "// data for e.g. block heights in block map.",
+      "line": 8457
+    },
+    {
+      "text": "// In ideal conditions we only need one more subsequent prepaint call for resize to take effect.",
+      "line": 8462
+    },
+    {
+      "text": "// i.e. MAX_PREPAINT_DEPTH = 2, but placing near blocks can expose more lines from below, and",
+      "line": 8463
+    },
+    {
+      "text": "// we end up querying blocks for those lines too in subsequent renders.",
+      "line": 8464
+    },
+    {
+      "text": "// Setting MAX_PREPAINT_DEPTH = 3, passes all tests. Just to be on the safe side we set it to 5, so",
+      "line": 8465
+    },
+    {
+      "text": "// that subsequent shrinking does not lead to incorrect block placing.",
+      "line": 8466
+    },
+    {
+      "text": "// Offset the content_bounds from the text_bounds by the gutter margin (which",
+      "line": 8703
+    },
+    {
+      "text": "// is roughly half a character wide) to make hit testing work more like how we want.",
+      "line": 8704
+    },
+    {
+      "text": "// Calculate how much of the editor is clipped by parent containers (e.g., List).",
+      "line": 8711
+    },
+    {
+      "text": "// This allows us to only render lines that are actually visible, which is",
+      "line": 8712
+    },
+    {
+      "text": "// critical for performance when large content-sized editors are inside Lists.",
+      "line": 8713
+    },
+    {
+      "text": "// The max scroll position for the top of the window",
+      "line": 8722
+    },
+    {
+      "text": "// The scroll position is a fractional point, the whole number of which represents",
+      "line": 8769
+    },
+    {
+      "text": "// the top of the window in terms of display rows.",
+      "line": 8770
+    },
+    {
+      "text": "// We add clipped_top_in_lines to skip rows that are clipped by parent containers,",
+      "line": 8771
+    },
+    {
+      "text": "// but we don't modify scroll_position itself since the parent handles positioning.",
+      "line": 8772
+    },
+    {
+      "text": "// note we only get the visual range",
+      "line": 8785
+    },
+    {
+      "text": "// Add diff review drag selection highlight to text area",
+      "line": 8919
+    },
+    {
+      "text": "// Singleton buffers only need the newest selection anchor here.",
+      "line": 8967
+    },
+    {
+      "text": "// relative rows are based on newest selection, even outside the visible area",
+      "line": 9054
+    },
+    {
+      "text": "// Blame is only painted inline for the Inline location, so",
+      "line": 9219
+    },
+    {
+      "text": "// reserving scroll room for it in other locations would let",
+      "line": 9220
+    },
+    {
+      "text": "// the editor scroll into blank space.",
+      "line": 9221
+    },
+    {
+      "text": "// Blame overrides inline diagnostics",
+      "line": 9555
+    },
+    {
+      "text": "// Mask the editor behind sticky scroll headers. Important",
+      "line": 10138
+    },
+    {
+      "text": "// for transparent backgrounds.",
+      "line": 10139
+    },
+    {
+      "text": "/// Holds information required for layouting the editor scrollbars.",
+      "line": 10223
+    },
+    {
+      "text": "/// The bounds of the editor area (excluding the content offset).",
+      "line": 10226
+    },
+    {
+      "text": "/// The available range to scroll within the document.",
+      "line": 10228
+    },
+    {
+      "text": "/// The space available for one glyph in the editor.",
+      "line": 10230
+    },
+    {
+      "text": "// The horizontal viewport size differs from the space available for the",
+      "line": 10395
+    },
+    {
+      "text": "// horizontal scrollbar, so we have to manually stitch it together here.",
+      "line": 10396
+    },
+    {
+      "text": "// We always want a vertical scrollbar track for scrollbar diagnostic visibility.",
+      "line": 10412
+    },
+    {
+      "text": "/// Returns the currently hovered scrollbar axis, if any.",
+      "line": 10449
+    },
+    {
+      "text": "// The length of the track available to the scrollbar thumb. We deliberately",
+      "line": 10482
+    },
+    {
+      "text": "// exclude the content size here so that the thumb aligns with the content.",
+      "line": 10483
+    },
+    {
+      "text": "// The scrollbar thumb size is calculated as",
+      "line": 10508
+    },
+    {
+      "text": "// (visible_content/total_content) × scrollbar_track_length.",
+      "line": 10509
+    },
+    {
+      "text": "//",
+      "line": 10510
+    },
+    {
+      "text": "// For the minimap's thumb layout, we leverage this by setting the",
+      "line": 10511
+    },
+    {
+      "text": "// scrollbar track length to the entire document size (using minimap line",
+      "line": 10512
+    },
+    {
+      "text": "// height). This creates a thumb that exactly represents the editor",
+      "line": 10513
+    },
+    {
+      "text": "// viewport scaled to minimap proportions.",
+      "line": 10514
+    },
+    {
+      "text": "//",
+      "line": 10515
+    },
+    {
+      "text": "// We adjust the thumb position relative to `minimap_scroll_top` to",
+      "line": 10516
+    },
+    {
+      "text": "// accommodate for the deliberately oversized track.",
+      "line": 10517
+    },
+    {
+      "text": "//",
+      "line": 10518
+    },
+    {
+      "text": "// This approach ensures that the minimap thumb accurately reflects the",
+      "line": 10519
+    },
+    {
+      "text": "// editor's current scroll position whilst nicely synchronizing the minimap",
+      "line": 10520
+    },
+    {
+      "text": "// thumb and scrollbar thumb.",
+      "line": 10521
+    },
+    {
+      "text": "/// The minimum width of the minimap in columns. If the minimap is smaller than this, it will be hidden.",
+      "line": 10719
+    },
+    {
+      "text": "/// The minimap width as a percentage of the editor width.",
+      "line": 10721
+    },
+    {
+      "text": "/// Calculates the scroll top offset the minimap editor has to have based on the",
+      "line": 10723
+    },
+    {
+      "text": "/// current scroll progress.",
+      "line": 10724
+    },
+    {
+      "text": "/// How far the thumb moves on screen per scrolled editor line.",
+      "line": 10740
+    },
+    {
+      "text": "///",
+      "line": 10741
+    },
+    {
+      "text": "/// The thumb moves along its oversized track, but the minimap content scrolls underneath",
+      "line": 10742
+    },
+    {
+      "text": "/// it at the same time (see [`Self::calculate_minimap_top_offset`]), so what we actually",
+      "line": 10743
+    },
+    {
+      "text": "/// see is the difference of the two. Returns `None` if the thumb can't move at all, e.g.",
+      "line": 10744
+    },
+    {
+      "text": "/// because the whole document fits into the editor or the thumb covers the entire minimap",
+      "line": 10745
+    },
+    {
+      "text": "/// (extremely unlikely, but may happen for very small editors that we currently allow)",
+      "line": 10746
+    },
+    {
+      "text": "//Draw background or border quad",
+      "line": 11151
+    },
+    {
+      "text": "/// Shared between `prepaint` and `compute_auto_height_layout` to ensure",
+      "line": 11369
+    },
+    {
+      "text": "/// both full and auto-height editors compute wrap widths consistently.",
+      "line": 11370
+    }
+  ]
+}

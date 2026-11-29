@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 V_COMPILER="${V_COMPILER:-v}"
-# Six translated source files share five modules; ThreadView is in conversation.
+# Seven translated source files share six modules; ThreadView is in conversation.
 # This script compiles production code only and does not invoke test runners.
 mkdir -p build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
@@ -16,4 +16,6 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 "$V_COMPILER" -ownership -enable-globals -nocache -shared -o build/liblspstore.so lspstore
 "$V_COMPILER" -ownership -enable-globals -nocache -check -shared gitpanel
 "$V_COMPILER" -ownership -enable-globals -nocache -shared -o build/libgitpanel.so gitpanel
+"$V_COMPILER" -ownership -enable-globals -nocache -check -shared editorelement
+"$V_COMPILER" -ownership -enable-globals -nocache -shared -o build/libeditorelement.so editorelement
 "$V_COMPILER" -ownership -enable-globals -nocache -o build/zed_acp_thread .
