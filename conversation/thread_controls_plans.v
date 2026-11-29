@@ -69,9 +69,14 @@ pub fn (view &ThreadView) open_plan_file(path string, mut window Window, mut cx 
 	})
 }
 
+fn plan_stats_in_progress_entry(stats &acpthread.PlanStats) ?acpthread.PlanEntry {
+	if entry := stats.in_progress_entry { return entry.clone() }
+	return none
+}
+
 pub fn (view &ThreadView) render_plan_items_title(plan &acpthread.Plan, window &Window, cx &ViewContext) UiElement {
 	stats := plan.stats()
-	if entry := stats.in_progress_entry {
+	if entry := plan_stats_in_progress_entry(&stats) {
 		if !view.plan_expanded {
 			mut children := [ctrl_label('Current:'), UiElement{
 				kind:           'markdown'

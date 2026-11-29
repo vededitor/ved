@@ -34,7 +34,6 @@ pub fn (view &ThreadView) render_subagent_tool_call(active_session_id string, en
 }
 
 pub fn (view &ThreadView) render_subagent_card(active_session_id string, entry_ix int, card_id string, state &SubagentCardState, subagent_thread_view ?&ThreadView, focus_handle string, window &Window, cx &ViewContext) UiElement {
-	mut session_id := ?string(none)
 	mut pending := ?PendingToolCall(none)
 	mut thread_title := ?string(none)
 	mut model_name := ?string(none)
@@ -42,7 +41,6 @@ pub fn (view &ThreadView) render_subagent_card(active_session_id string, entry_i
 	mut stats := SubagentDiffStats{}
 	mut has_entries := false
 	if other := subagent_thread_view {
-		session_id = other.thread.session_id()
 		pending = view.conversation.pending_tool_call(other.thread.session_id(), cx)
 		stats = cx.thread_entries.subagent_diff_stats[other.thread.session_id()] or { SubagentDiffStats{} }
 		if title := other.thread.title() {
@@ -166,9 +164,9 @@ pub fn (view &ThreadView) render_subagent_card(active_session_id string, entry_i
 	}
 	mut header_children := [title_row]
 	if state.can_stop {
-		if id := session_id {
+		if child := subagent_thread_view {
 			mut stop := te_button('stop-subagent-${entry_ix}', '', 'stop_subagent', {
-				'session_id': id
+				'session_id': child.thread.session_id()
 			}, false)
 			stop.tooltip = 'Stop Subagent'
 			stop.style['icon'] = 'stop'

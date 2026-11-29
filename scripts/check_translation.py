@@ -119,6 +119,21 @@ def check_editorelement_comments():
     print(f'editorelement: all {len(actual)} production-prefix comments preserved.')
     return True
 
+def check_agent_panel_comments():
+    """Verify the eighth source's preserved comments without executing tests."""
+    inventory=json.loads((ROOT/'docs/agent_panel_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'docs/agent_panel_comment_preservation.json').read_text())
+    expected=[(c['line'],c['text']) for c in inventory['comments']]
+    actual=[(c['source_line'],c['text']) for c in ledger['comments']]
+    if expected != actual:
+        print('agentpanel: comment ledger differs from the source inventory');return False
+    for comment in ledger['comments']:
+        block='// agent_panel.rs:'+str(comment['source_line'])+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
+        if not any(block in (ROOT/path).read_text() for path in comment['v_files']):
+            print('agentpanel: missing comment at source line',comment['source_line']);return False
+    print(f'agentpanel: all {len(actual)} source-prefix comments preserved.')
+    return True
+
 if __name__=='__main__':
     results=[
         check('acpthread','translation_map.json','source_inventory.json'),
@@ -130,6 +145,8 @@ if __name__=='__main__':
         check_gitpanel_comments(),
         check('conversation','thread_view_translation_map.json','thread_view_source_inventory.json',label='thread_view'),
         check_thread_view_comments(),
+        check('agentpanel','agent_panel_translation_map.json','agent_panel_source_inventory.json'),
+        check_agent_panel_comments(),
         check('editorelement','editor_element_translation_map.json','editor_element_source_inventory.json',expected_production_count=168),
         check_editorelement_comments(),
     ]

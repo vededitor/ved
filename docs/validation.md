@@ -270,3 +270,11 @@ In that prior fifth-port validation, the four-file runner passed the initial 40 
 ## Integration limits
 
 Asynchronous host calls, GUI operations, Markdown rendering, protocol transport, project persistence, message-queue/editor internals, language-adapter services, filesystem watches, formatting processes, Prettier, terminal processes, Git repository commands, and language-model services require external adapters. The support files, [LSP integration guide](lsp_store_adapters.md), and [Git panel adapter guide](gitpanel_adapters.md) declare these boundaries explicitly. The successful builds, example executions, and separately recorded prior Git panel regressions do not establish full equivalence to Zed's runtime.
+
+## Eighth source: AgentPanel
+
+The eighth-ranked source, `crates/agent_ui/src/agent_panel.rs`, is translated in `agentpanel`. Its 238 production function mappings and all 233 source-prefix comment entries pass the inventory checks; 14 test-only helpers and the trailing test module are excluded. The complete shared library and eight-source combined example compile with `-ownership -enable-globals -nocache`. The combined example runs successfully and produces the agent-panel element tree and pending host operations.
+
+The new build-script commands also use `-no-parallel` to avoid a crash observed in the pinned compiler's parallel ownership-helper preparation. Ownership checking is retained. See [the eighth-source validation record](agent_panel_validation.md) for commands, review details, compiler notes, and limits, and [the integration guide](agent_panel_adapters.md) for host contracts.
+
+No tests were added or run for this port. The concurrent seventh source and its existing records were preserved, as was the 100-entry ranking in `top50.txt`.

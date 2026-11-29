@@ -1,6 +1,6 @@
 # Zed source files in V
 
-Ownership-checked V translations of the production code in **Zed's seven largest non-test Rust source files by on-disk byte size**. The seven source files are split into six modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, and `editorelement`. The sixth file, `ThreadView`, extends the existing `conversation` module.
+Ownership-checked V translations of the production code in **Zed's eight largest non-test Rust source files by on-disk byte size**. The eight source files are split into seven modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, and `agentpanel`. The sixth file, `ThreadView`, extends the existing `conversation` module.
 
 [top50.txt](top50.txt) records the ranked Rust sources, including byte sizes, line counts, and the pinned source revision. The list has been extended to **100 entries** while retaining its original filename. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed --limit 100 > top50.txt`.
 
@@ -24,7 +24,9 @@ The sixth source is [`crates/agent_ui/src/conversation_view/thread_view.rs` at t
 
 The seventh source is [`crates/editor/src/element.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/element.rs): **586,974 bytes and 14,365 lines**. Its production prefix is **473,022 bytes and 11,440 lines**, containing **168 production function entries**. The `editorelement` module translates the element lifecycle, action registration, selection and text layout, UTF-8 hit testing, diagnostics, blocks and gutters, popovers, cursors, minimap and scrollbars, and paint ordering. All **262 production-prefix comments** are preserved in an indexed V ledger, alongside adapted comments in the implementation. Missing GPUI, editor/display-map, native font and sibling-module APIs are explicit typed adapter contracts. See [editor provenance](docs/editor_element_upstream.json), [inventory](docs/editor_element_source_inventory.json), [translation map](docs/editor_element_translation_map.json), and [adapter guide](docs/editor_element_adapters.md).
 
-Run `python3 scripts/check_translation.py` to verify all seven complete function inventories against the V declarations and check every LSP, Git panel, ThreadView, and editor element comment against its ledger. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. This checks source coverage; it is not a behavioral test suite.
+The eighth source is [`crates/agent_ui/src/agent_panel.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_ui/src/agent_panel.rs): **582,478 bytes and 15,254 lines**. Its prefix through line **7,113** is **272,232 bytes**, with **238 production function entries** and **14 excluded test-only helpers**. The `agentpanel` module translates workspace action registration, saved panel restoration, draft and running-thread retention, agent selection, terminal startup and restoration, notifications, sibling worktree threads, clipboard import/export, menus, onboarding, drag/drop, and rendering. All **233 source-prefix comment entries** are preserved in indexed V ledgers. The trailing test module and test-only helpers are omitted; no tests were written or run for this port. See [AgentPanel provenance](docs/agent_panel_upstream.json), [inventory](docs/agent_panel_source_inventory.json), [translation map](docs/agent_panel_translation_map.json), and [adapter guide](docs/agent_panel_adapters.md), and [validation record](docs/agent_panel_validation.md).
+
+Run `python3 scripts/check_translation.py` to verify all eight complete function inventories against the V declarations and check every LSP, Git panel, ThreadView, editor element, and AgentPanel comment against its ledger. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. This checks source coverage; it is not a behavioral test suite.
 
 ## Build
 
@@ -37,9 +39,9 @@ V_COMPILER=/absolute/path/to/v ./scripts/build.sh
 ./build/zed_acp_thread
 ```
 
-The script checks all six whole modules, builds `libacpthread.so`, `libconversation.so`, `libworkspace.so`, `liblspstore.so`, `libgitpanel.so`, and `libeditorelement.so`, and builds a combined transcript/conversation/ThreadView/workspace/LSP/Git-panel/editor-element example with **`-ownership -enable-globals`**. The executable and the Git-panel and editor-element constructors reject compilation without ownership checking. Globals are atomic identity, version, prompt, and fetch counters.
+The script checks all seven whole modules, builds `libacpthread.so`, `libconversation.so`, `libworkspace.so`, `liblspstore.so`, `libgitpanel.so`, `libeditorelement.so`, and `libagentpanel.so`, and builds a combined transcript/conversation/ThreadView/workspace/LSP/Git-panel/editor-element/agent-panel example with **`-ownership -enable-globals`**. The executable and the Git-panel and editor-element constructors reject compilation without ownership checking. Globals are atomic identity, version, prompt, and fetch counters.
 
-The conversation, workspace, LSP, Git-panel and editor-element libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds.
+The conversation, workspace, LSP, Git-panel, editor-element and agent-panel libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds. The AgentPanel library and combined executable also use `-no-parallel` to avoid a crash in the pinned compiler's parallel ownership-helper generation.
 
 ### Editor element regression suite
 
@@ -61,7 +63,7 @@ The separate fifth-port implementation includes a focused translation regression
 V_COMPILER=/absolute/path/to/v ./scripts/test_gitpanel.sh
 ```
 
-The runner compiles and runs each test file with `-ownership -enable-globals -nocache`. This avoids the pinned compiler's bundled `v test` driver, which fails its own ownership checks. The fifth-port validation record reports 41 tests of the translated model and host continuations; the upstream inline test module is excluded. These are existing tests and prior results. No tests were added or run for the sixth ThreadView port. The fourth LSP port and the earlier integration also skipped tests.
+The runner compiles and runs each test file with `-ownership -enable-globals -nocache`. This avoids the pinned compiler's bundled `v test` driver, which fails its own ownership checks. The fifth-port validation record reports 41 tests of the translated model and host continuations; the upstream inline test module is excluded. These are existing tests and prior results. No tests were added or run for the sixth ThreadView or eighth AgentPanel ports. The fourth LSP port and the earlier integration also skipped tests.
 
 ### Compiler bootstrap
 
@@ -116,6 +118,19 @@ make
 | `thread_entries*.v`, `thread_navigation.v`, `thread_tools.v`, `thread_output.v` | Transcript layout, subagent and tool-call cards, selection and search, output blocks, terminal/diff/read-file render decisions and captured actions |
 | `thread_feedback.v`, `thread_helpers.v`, `thread_runtime_types.v`, other `thread_*.v` | Construction and final rendering, parent-view routing, feedback, retained spinners, numbered code, Markdown and link host contracts |
 | `thread_*_comments.v` | Exact source-indexed comment ledgers for the sixth file |
+
+## AgentPanel code layout
+
+The `agentpanel` module calls the translated conversation, ThreadView, and ACP thread code. The unported GPUI services use typed snapshots, request records, and completion methods.
+
+| Files in `agentpanel/` | Responsibility |
+| --- | --- |
+| `types.v`, `panel.v`, `helpers.v` | Shared panel state, project/workspace snapshots, workspace actions, rules, selection mentions, conflict prompts, account labels |
+| `persistence.v`, `sibling.v` | Compatible saved panel JSON, restoration continuations, native model overrides and sibling worktree creation |
+| `drafts.v`, `retention.v`, `threads*.v` | Draft lifecycle, retained conversations, title regeneration, native thread callbacks and metadata |
+| `terminal*.v` | Terminal identity, startup, title editing, metadata, bell notifications and visibility |
+| `panel_traits.v`, `ui*.v`, `rendering*.v`, `imports_exports.v` | Dock behavior, menu callbacks, font settings, clipboard/JSON/drop continuations, onboarding and element trees |
+| `*_comments.v` | Exact source-indexed comment ledgers |
 
 ## Workspace code layout
 

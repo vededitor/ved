@@ -4,6 +4,7 @@ module main
 import acpthread
 import conversation
 import editorelement
+import agentpanel
 import gitpanel
 import workspace
 import lspstore
@@ -103,6 +104,27 @@ fn main() {
 	git_layout := git_panel.render(mut git_context)
 	println('Git panel: ${git_panel.entry_count} changed file(s); layout: ${git_layout.kind}; suggested commit: ${git_panel.suggest_commit_message() or { '' }}')
 	println('Pending Git panel host operations: ${git_context.effects.len}')
+	mut agent_context := agentpanel.PanelContext{}
+	mut agent_window := conversation.Window{ id: 'agent-panel-example-window' }
+	agent_workspace := &agentpanel.PanelWorkspace{
+		id:          'agent-panel-example-workspace'
+		database_id: 43
+		root_paths:  ['/example/zed.v']
+		project:     &agentpanel.PanelProject{
+			id:                  'agent-panel-example-project'
+			worktree_paths:      ['/example/zed.v']
+			main_worktree_paths: ['/example/zed.v']
+			default_path_list:   ['/example/zed.v']
+			visible_worktrees:   [agentpanel.PanelWorktree{ id: 'agent-panel-example-root', abs_path: '/example/zed.v', root_name: 'zed.v' }]
+		}
+	}
+	agentpanel.init(mut agent_context)
+	agentpanel.on_new_workspace(agent_workspace, mut agent_context)
+	mut agent_panel := agentpanel.new_agent_panel(agent_workspace, mut agent_window, mut agent_context)
+	agent_panel.ensure_thread_initialized(mut agent_window, mut agent_context)
+	agent_layout := agent_panel.render(mut agent_window, mut agent_context)
+	println('Agent panel: ${agent_panel.selected_agent.label()}; layout: ${agent_layout.kind}; retained threads: ${agent_panel.retained_threads.len}')
+	println('Pending agent panel host operations: ${agent_context.conv.effects.len + agent_context.ui.effects.len}')
 	mut editor_context := editorelement.ElementContext{
 		editor:        editorelement.EditorState{ id: 1, wrap_width: f32(144), style: editorelement.EditorStyle{} }
 		metrics:       editorelement.FontMetrics{ available: true }

@@ -1,0 +1,1636 @@
+{
+  "source": "crates/agent_ui/src/agent_panel.rs",
+  "comments": [
+    {
+      "source_line": 177,
+      "text": "// Unfortunately, both Cursor cli + grok",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 269,
+      "text": "/// Reads the most recently used agent across all workspaces. Used as a fallback",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 270,
+      "text": "/// when opening a workspace that has no per-workspace agent preference yet.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 340,
+      "text": "// The global rules are on this machine, and `open_abs_path` would look for",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 341,
+      "text": "// them on the project's machine, so show them read-only.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 344,
+      "text": "// A local project opens the missing file so it can be created, but a",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 345,
+      "text": "// read-only buffer can't create it.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 422,
+      "text": "/// Migration: reads the original single-panel format stored under the",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 423,
+      "text": "/// `\"agent_panel\"` KVP key before per-workspace keying was introduced.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 461,
+      "text": "/// For drafts this is `None`; use `thread_id` to address them instead.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 463,
+      "text": "/// Optional for back-compat with older serialized payloads that only carried `session_id`.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 791,
+      "text": "// Resolve mentions against the cwd: live cwd, else spawn dir.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 864,
+      "text": "// Trailing space so the mention doesn't fuse with the next input.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 872,
+      "text": "/// Path for a terminal mention: relative to the terminal cwd if possible, else absolute.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1022,
+      "text": "/// Used for `dev: show thread metadata` action",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1040,
+      "text": "/// Optional parameters for `AgentPanel::create_thread_with_options`. All",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1041,
+      "text": "/// fields default to the panel's current selection so the agent tool only",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1042,
+      "text": "/// needs to override what it actually cares about.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1045,
+      "text": "/// Title to assign to the new thread up front.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1047,
+      "text": "/// Initial content to populate in the thread (optionally auto-submitted).",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1049,
+      "text": "/// Agent to use. Defaults to the panel's selected agent.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1051,
+      "text": "/// Model override, as `provider/model-id`. Only applied when the thread",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1052,
+      "text": "/// uses the native Zed agent.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1054,
+      "text": "/// Working directories to attach to the new thread (e.g., the path of a",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1055,
+      "text": "/// freshly-created sibling worktree). When `None`, the thread inherits",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1056,
+      "text": "/// the project's default path list.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1227,
+      "text": "/// Workspace id is used as a database key",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1304,
+      "text": "// The active view may be in `Loading` or `LoadError` — for",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1305,
+      "text": "// example, while a restored thread is waiting for a custom",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1306,
+      "text": "// agent to finish registering. Without this fallback, a",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1307,
+      "text": "// stray `serialize()` triggered during that window would",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1308,
+      "text": "// write `session_id=None` and wipe the restored session",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1486,
+      "text": "// Collab workspaces only support NativeAgent; clamp any",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1487,
+      "text": "// non-native choice so `set_active` can't bypass the",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1488,
+      "text": "// collab guard in `external_thread`.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1505,
+      "text": "// The thread being restored may have been bound to an",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1506,
+      "text": "// agent different from the panel's last selected one",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1507,
+      "text": "// (e.g. a draft created while a different agent was",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1508,
+      "text": "// active). When restoring a thread, prefer its agent",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1509,
+      "text": "// so the draft survives reload bound to the right",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1510,
+      "text": "// backend; otherwise fall back to the serialized",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1511,
+      "text": "// selection, then the global last-used agent.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1512,
+      "text": "// Keep a session's agent so users can resume it after reinstalling the agent.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1603,
+      "text": "// Subscribe to extension events to sync agent servers when extensions change",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1758,
+      "text": "// Local settings do not list remote agents, and the remote list may not have loaded yet.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 1780,
+      "text": "// Share links / clipboard imports enter with only a session id. If",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 1781,
+      "text": "// this machine already has a metadata row for the session, route",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 1782,
+      "text": "// through the normal thread-id path.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 1852,
+      "text": "/// Clear the active view, retaining any running thread in the background.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 1900,
+      "text": "// If the user is viewing a *parked* draft and the ephemeral",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 1901,
+      "text": "// new-draft slot is occupied, pressing `+` should just focus the",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 1902,
+      "text": "// ephemeral draft — not park it and create yet another empty one.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 1903,
+      "text": "// This matches the mental model of `+` as \"go to my new-thread",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 1904,
+      "text": "// slot\". The parked draft will be put back into `retained_threads`",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 1905,
+      "text": "// by `set_base_view`'s `retain_running_thread` call.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 1940,
+      "text": "/// An empty draft holds nothing worth keeping thread-only, and a new thread",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 1941,
+      "text": "/// should start on the defaults.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 1980,
+      "text": "/// Reattaches the panel's new-draft slot to the persisted `thread_id`,",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 1981,
+      "text": "/// seeding the editor with any prompt text from the draft-prompt kvp",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 1982,
+      "text": "/// store.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 1983,
+      "text": "///",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 1984,
+      "text": "/// If the active view already holds this thread — because the user's",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 1985,
+      "text": "/// last-active thread was the new-draft itself — we reuse that",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 1986,
+      "text": "/// ConversationView instead of building a second one.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 2021,
+      "text": "// Draft text is stored locally, so use the selected agent if the original was uninstalled.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 2079,
+      "text": "/// Sets the panel's selected agent without opening the panel or focusing",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 2080,
+      "text": "/// it, so the agent is launched the next time the panel is opened (or",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 2081,
+      "text": "/// right away, if the panel is already showing the empty new-thread",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 2082,
+      "text": "/// draft).",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 2180,
+      "text": "// The spawn is async, so the panel keeps its current base view until",
+      "v_files": [
+        "agentpanel/terminal_comments.v"
+      ]
+    },
+    {
+      "source_line": 2181,
+      "text": "// the terminal lands. Marking the spawn as pending stops",
+      "v_files": [
+        "agentpanel/terminal_comments.v"
+      ]
+    },
+    {
+      "source_line": 2182,
+      "text": "// `ensure_thread_initialized` from treating a still-uninitialized panel",
+      "v_files": [
+        "agentpanel/terminal_comments.v"
+      ]
+    },
+    {
+      "source_line": 2183,
+      "text": "// as empty and spawning a second, \"initial\" terminal on activation.",
+      "v_files": [
+        "agentpanel/terminal_comments.v"
+      ]
+    },
+    {
+      "source_line": 2243,
+      "text": "// A real shell ties the spawn's timing to the host, so a test that needs",
+      "v_files": [
+        "agentpanel/terminal_comments.v"
+      ]
+    },
+    {
+      "source_line": 2244,
+      "text": "// to observe the panel mid-spawn installs a gate and gets a display-only",
+      "v_files": [
+        "agentpanel/terminal_comments.v"
+      ]
+    },
+    {
+      "source_line": 2245,
+      "text": "// terminal when it releases it.",
+      "v_files": [
+        "agentpanel/terminal_comments.v"
+      ]
+    },
+    {
+      "source_line": 2288,
+      "text": "// Fall back to the timeout so the init command is still delivered if",
+      "v_files": [
+        "agentpanel/terminal_comments.v"
+      ]
+    },
+    {
+      "source_line": 2289,
+      "text": "// the shell never echoes the marker.",
+      "v_files": [
+        "agentpanel/terminal_comments.v"
+      ]
+    },
+    {
+      "source_line": 2315,
+      "text": "// CR, not \"\\r\\n\": \"\\r\\n\" puts PowerShell into continuation",
+      "v_files": [
+        "agentpanel/terminal_comments.v"
+      ]
+    },
+    {
+      "source_line": 2316,
+      "text": "// mode (same convention as the activation-script writes in",
+      "v_files": [
+        "agentpanel/terminal_comments.v"
+      ]
+    },
+    {
+      "source_line": 2317,
+      "text": "// `TerminalBuilder::new`).",
+      "v_files": [
+        "agentpanel/terminal_comments.v"
+      ]
+    },
+    {
+      "source_line": 2351,
+      "text": "// Listen on the underlying `Terminal` entity for shell-driven metadata",
+      "v_files": [
+        "agentpanel/terminal_comments.v"
+      ]
+    },
+    {
+      "source_line": 2352,
+      "text": "// changes and bell.",
+      "v_files": [
+        "agentpanel/terminal_comments.v"
+      ]
+    },
+    {
+      "source_line": 3073,
+      "text": "// Reuse the workspace-based helper so behavior matches the regular",
+      "v_files": [
+        "agentpanel/terminal_comments.v"
+      ]
+    },
+    {
+      "source_line": 3074,
+      "text": "// terminal panel (e.g. `WorkingDirectory::FirstProjectDirectory` falling",
+      "v_files": [
+        "agentpanel/terminal_comments.v"
+      ]
+    },
+    {
+      "source_line": 3075,
+      "text": "// back to a file's parent directory when the worktree root is a file).",
+      "v_files": [
+        "agentpanel/terminal_comments.v"
+      ]
+    },
+    {
+      "source_line": 3149,
+      "text": "// Only retarget the empty draft when the user is actively",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3150,
+      "text": "// viewing it — that's the case where switching agents in the",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3151,
+      "text": "// toolbar should replace the draft with one bound to the",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3152,
+      "text": "// newly-selected agent. When the draft is parked in its slot",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3153,
+      "text": "// while the user is viewing a real thread, `selected_agent`",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3154,
+      "text": "// reflects that real thread's agent and must not be allowed",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3155,
+      "text": "// to silently rebuild the draft.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3170,
+      "text": "// Clean up the old empty draft's metadata so it doesn't",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3171,
+      "text": "// linger as a ghost entry in the sidebar.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3237,
+      "text": "/// Sets up an editor observation on the active view that reclaims",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3238,
+      "text": "/// it as ephemeral when the editor becomes empty. Only activates",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3239,
+      "text": "/// for non-ephemeral draft threads.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3333,
+      "text": "/// Moves a conversation view into the ephemeral `draft_thread` slot,",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3334,
+      "text": "/// cleaning up any previous ephemeral draft and deleting the thread's",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3335,
+      "text": "/// metadata so it no longer appears in the sidebar.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3356,
+      "text": "/// Creates a new retained thread and inserts it into the sidebar without",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3357,
+      "text": "/// switching the active view to it. Used by the `create_thread` agent tool,",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3358,
+      "text": "/// which passes an initial prompt, and optionally an agent and model",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3359,
+      "text": "/// override.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3374,
+      "text": "// If the caller explicitly overrode the agent (e.g., the `create_thread`",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3375,
+      "text": "// tool wants to spawn a sibling thread using a specific agent), we",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3376,
+      "text": "// shouldn't let that change the panel's selected_agent or the",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3377,
+      "text": "// last-used-agent preference. Snapshot and restore both.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3408,
+      "text": "/// Drops a thread — retained or the active ephemeral draft — from",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3409,
+      "text": "/// the panel and deletes its metadata row. Used by the sidebar when",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3410,
+      "text": "/// the user dismisses a parked draft.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3446,
+      "text": "// Activating another view must not retain the thread that was explicitly removed",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3630,
+      "text": "// The native thread store has no title for threads whose title was",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3631,
+      "text": "// never generated, e.g. with `auto_generate_thread_titles` off.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 3689,
+      "text": "/// Refresh the native agent's view of available skills",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 3797,
+      "text": "// The agent panel does not own this font size (e.g. when a",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 3798,
+      "text": "// terminal is the visible surface). Let the action bubble up",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 3799,
+      "text": "// to the workspace handler so the global buffer font size is",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 3800,
+      "text": "// adjusted instead.",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 3825,
+      "text": "// Let the workspace handler reset the global buffer font size",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 3826,
+      "text": "// that the terminal uses.",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 4313,
+      "text": "// Update metadata store so threads' path lists stay in sync with",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4314,
+      "text": "// the project's current worktrees. Without this, threads saved",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4315,
+      "text": "// before a worktree was added would have stale paths and not",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4316,
+      "text": "// appear under the correct sidebar group.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4555,
+      "text": "// If the draft was the active thread, it has now been",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4556,
+      "text": "// promoted to a real thread. Clear the ephemeral",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4557,
+      "text": "// pointer; the ConversationView itself stays put as",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4558,
+      "text": "// the active base view.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4619,
+      "text": "// Check if the active view already holds this thread.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4627,
+      "text": "// Check if the thread is already in memory — either as the",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4628,
+      "text": "// ephemeral draft pointer or in retained_threads. Either way we",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4629,
+      "text": "// can just reactivate without touching storage.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4654,
+      "text": "// Not in memory. Build a fresh ConversationView. For drafts we",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4655,
+      "text": "// also seed the message editor with any prompt text the user had",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4656,
+      "text": "// typed before closing the window (persisted in the scoped kvp",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4657,
+      "text": "// draft-prompt store).",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4666,
+      "text": "// Callers such as thread mentions pass a title captured when they were",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4667,
+      "text": "// created, which can be stale or the default title. Restoring that on",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4668,
+      "text": "// load would overwrite the title this thread last showed.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4723,
+      "text": "/// Legacy entry that resumes a thread by raw ACP session id when no",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4724,
+      "text": "/// local [`ThreadMetadata`] row exists yet (share-link imports and",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4725,
+      "text": "/// clipboard imports).",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4726,
+      "text": "///",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4727,
+      "text": "/// TODO(legacy-session-id): migrate remaining callers (share-link",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4728,
+      "text": "/// handler, clipboard import) to mint a [`ThreadId`] + seed metadata",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4729,
+      "text": "/// so they can route through [`create_agent_thread_with_server`] and",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4730,
+      "text": "/// this entry can be deleted.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4826,
+      "text": "// Try installing the host eagerly as well, in case the connection is",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4827,
+      "text": "// already established by the time the observe fires.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4831,
+      "text": "// The native thread is constructed asynchronously after the",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4832,
+      "text": "// connection establishes. Wait for the first `RootThreadUpdated`",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4833,
+      "text": "// event that yields a native thread, then apply the override once.",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4880,
+      "text": "/// Whether the active view is in the **ephemeral** new-draft slot",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4892,
+      "text": "/// Whether the active thread is any kind of draft",
+      "v_files": [
+        "agentpanel/thread_comments.v"
+      ]
+    },
+    {
+      "source_line": 4899,
+      "text": "/// Apply a `provider/model-id` model override to a freshly-created native thread.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4900,
+      "text": "/// Best-effort: logs an error and leaves the default model in place if the",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4901,
+      "text": "/// string can't be parsed or the model isn't registered.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4937,
+      "text": "/// Bridges agent-side `SiblingThreadHost` calls to `AgentPanel`. Constructed",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4938,
+      "text": "/// and installed on a `NativeAgent` by the agent panel when a native-agent",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4939,
+      "text": "/// thread is created.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4964,
+      "text": "// Reject unknown agent ids up front so the model gets a",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4965,
+      "text": "// structured error pointing at `list_agents_and_models`,",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4966,
+      "text": "// rather than a thread that silently fails to launch in",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4967,
+      "text": "// the user's sidebar.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5005,
+      "text": "// If the caller asked for a fresh worktree, open a new workspace",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5006,
+      "text": "// backed by a linked git worktree of each git repo in the parent",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5007,
+      "text": "// project — the same flow the user gets when they pick \"Create",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5008,
+      "text": "// worktree\" from the worktree picker. The sibling thread is then",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5009,
+      "text": "// created inside the new workspace's agent panel, so it lives",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5010,
+      "text": "// alongside any threads the user would create there manually.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5017,
+      "text": "// The branch target follows the existing UI semantics: when",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5018,
+      "text": "// `base_ref` is set, treat it as the ref to base off of",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5019,
+      "text": "// (resolved like `git switch --detach <ref>`); otherwise base",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5020,
+      "text": "// off the current HEAD. Either way the new worktrees are in",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5021,
+      "text": "// detached HEAD state — the agent can attach to a branch via",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5022,
+      "text": "// git afterwards.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5043,
+      "text": "// The creation flow tells us when the project had multiple",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5044,
+      "text": "// worktrees of the same underlying repo, which it consolidates",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5045,
+      "text": "// into one new worktree — flag it so the calling agent knows",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5046,
+      "text": "// the result may not reflect every source worktree's state.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5056,
+      "text": "// Locate the agent panel on the new workspace. We rely on",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5057,
+      "text": "// the panel having registered by the time",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5058,
+      "text": "// `create_worktree_workspace` returns — `open_worktree_workspace`",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5059,
+      "text": "// explicitly awaits `take_panels_task` and the initial scan.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5068,
+      "text": "// Both the source panel and any newly-opened worktree workspace",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5069,
+      "text": "// live in the same OS window (the new workspace is a tab on the",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5070,
+      "text": "// existing MultiWorkspace), so the original window handle is",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5071,
+      "text": "// still the right context for the `create_thread_with_options`",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5072,
+      "text": "// call regardless of which panel ends up the target.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5075,
+      "text": "// We deliberately don't wait for the new thread's session to",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5076,
+      "text": "// become available here: there are currently no agent tools that",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5077,
+      "text": "// operate on sibling threads by session ID, so requiring one would",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5078,
+      "text": "// just introduce a race for no benefit.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5122,
+      "text": "// External agents pick their own models dynamically; we don't",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5123,
+      "text": "// try to enumerate them ahead of time.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5678,
+      "text": "// The fade gradient renders as a visible patch on transparent windows",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 5679,
+      "text": "// (the title already truncates).",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 5752,
+      "text": "// Resolve menu shortcuts at the thread root; the active editor can",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 5753,
+      "text": "// shadow panel-level commands such as ManageSkills.",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 6546,
+      "text": "// Terminal drops should match normal terminal views by pasting raw OS paths.",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 6547,
+      "text": "// The agent-thread path below converts paths to project paths, which can add",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 6548,
+      "text": "// worktrees and is only needed when attaching files to a conversation.",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 6722,
+      "text": "// WARNING: Changes to this element hierarchy can have",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 6723,
+      "text": "// non-obvious implications to the layout of children.",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 6724,
+      "text": "//",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 6725,
+      "text": "// If you need to change it, please confirm:",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 6726,
+      "text": "// - The message editor expands (cmd-option-esc) correctly",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 6727,
+      "text": "// - When expanded, the buttons at the bottom of the panel are displayed correctly",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 6728,
+      "text": "// - Font size works as expected and can be changed with cmd-+/cmd-",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 6729,
+      "text": "// - Scrolling in all views works as expected",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 6730,
+      "text": "// - Files can be dropped into the panel",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 6843,
+      "text": "/// Test-only helper methods",
+      "v_files": [
+        "agentpanel/ui_comments.v"
+      ]
+    },
+    {
+      "source_line": 6850,
+      "text": "/// Drops a thread's `ConversationView` from `retained_threads` without",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6851,
+      "text": "/// deleting its metadata or kvp state. Simulates the post-restart",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6856,
+      "text": "/// Opens an external thread using an arbitrary AgentServer.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6857,
+      "text": "///",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6858,
+      "text": "/// This is a test-only helper that allows visual tests and integration tests",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6859,
+      "text": "/// to inject a stub server without modifying production code paths.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6860,
+      "text": "/// Not compiled into production builds.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6886,
+      "text": "/// Opens a restored external thread with an arbitrary AgentServer and",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6887,
+      "text": "/// a specific `resume_session_id` — as if we just restored from the KVP.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6888,
+      "text": "///",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6889,
+      "text": "/// Test-only helper. Not compiled into production builds.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6901,
+      "text": "// The panel addresses threads by `ThreadId` after the draft work;",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6902,
+      "text": "// map the test-provided `session_id` back through the metadata",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6903,
+      "text": "// store so this helper still resumes the right thread.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6926,
+      "text": "/// Returns the currently active thread view, if any.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6927,
+      "text": "///",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6928,
+      "text": "/// This is a test-only accessor that exposes the private `active_thread_view()`",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6929,
+      "text": "/// method for test assertions. Not compiled into production builds.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 6934,
+      "text": "/// Creates a draft thread using a stub server and sets it as the active view.",
+      "v_files": [
+        "agentpanel/root_comments.v"
+      ]
+    }
+  ]
+}
