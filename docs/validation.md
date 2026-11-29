@@ -1,5 +1,11 @@
 # Validation
 
+## Twelfth source: editor core
+
+The rank-12 translation adds `editorcore`, covering **491 production function bodies**, **26 trait declarations**, **208 constructor fields**, and all **349 source comments**. Six test-only helpers and inline tooltip test instrumentation are excluded. The new whole-module shared library and the combined ten-module executable compile with `-ownership`, and the combined example runs successfully. **No tests were written, ported, or run for rank 12.**
+
+The [twelfth-source validation record](editor_validation.md) records the exact source and compiler identities, build commands, source-review corrections, and adapter limits. The independently published rank-9 Git store work was preserved. The repository now covers ranks 1–10 and 12; the earlier records below retain their original scope.
+
 ## Ninth source: Git store
 
 The rank-9 translation adds `gitstore`, covering all **386 production function entries**, **58 RPC registrations**, and **304 source comments**. Production code after the inline Rust test module is included; six test/test-support helpers and the inline tests are excluded. All ten source coverage checks pass. The GitStore shared library and combined nine-module executable compile with `-ownership`, and the combined example runs successfully. **All 82 focused GitStore tests pass across five directly compiled suites.**

@@ -1,0 +1,1897 @@
+{
+  "source": "crates/editor/src/editor.rs",
+  "source_function": "Editor::new_internal",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "constructor_field_count": 208,
+  "fields": [
+    {
+      "source_line": 2375,
+      "rust_field": "focus_handle",
+      "source_initializer": "focus_handle,",
+      "v_fields": [
+        "Editor.focus_handle"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2376,
+      "rust_field": "show_cursor_when_unfocused",
+      "source_initializer": "show_cursor_when_unfocused: false,",
+      "v_fields": [
+        "Editor.events.show_cursor_when_unfocused"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2377,
+      "rust_field": "last_focused_descendant",
+      "source_initializer": "last_focused_descendant: None,",
+      "v_fields": [
+        "Editor.events.last_focused_descendant"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2378,
+      "rust_field": "buffer",
+      "source_initializer": "buffer: multi_buffer.clone(),",
+      "v_fields": [
+        "Editor.buffer"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2379,
+      "rust_field": "display_map",
+      "source_initializer": "display_map: display_map.clone(),",
+      "v_fields": [
+        "Editor.display"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2380,
+      "rust_field": "placeholder_display_map",
+      "source_initializer": "placeholder_display_map: None,",
+      "v_fields": [
+        "Editor.state.placeholder_display"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2381,
+      "rust_field": "selections",
+      "source_initializer": "selections,",
+      "v_fields": [
+        "Editor.selections"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2382,
+      "rust_field": "scroll_manager",
+      "source_initializer": "scroll_manager: ScrollManager::new(cx),",
+      "v_fields": [
+        "Editor.scroll"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2383,
+      "rust_field": "columnar_selection_state",
+      "source_initializer": "columnar_selection_state: None,",
+      "v_fields": [
+        "Editor.state.components.columnar_selection_state"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2384,
+      "rust_field": "add_selections_state",
+      "source_initializer": "add_selections_state: None,",
+      "v_fields": [
+        "Editor.add_selections_state"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2385,
+      "rust_field": "select_next_state",
+      "source_initializer": "select_next_state: None,",
+      "v_fields": [
+        "Editor.select_next_state"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2386,
+      "rust_field": "select_prev_state",
+      "source_initializer": "select_prev_state: None,",
+      "v_fields": [
+        "Editor.select_prev_state"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2387,
+      "rust_field": "selection_history",
+      "source_initializer": "selection_history: SelectionHistory::default(),",
+      "v_fields": [
+        "Editor.selection_history"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2388,
+      "rust_field": "defer_selection_effects",
+      "source_initializer": "defer_selection_effects: false,",
+      "v_fields": [
+        "Editor.editing.selection_effects_deferred"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2389,
+      "rust_field": "deferred_selection_effects_state",
+      "source_initializer": "deferred_selection_effects_state: None,",
+      "v_fields": [
+        "Editor.state.components.deferred_selection_effects_state"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2390,
+      "rust_field": "autoclose_regions",
+      "source_initializer": "autoclose_regions: Vec::new(),",
+      "v_fields": [
+        "Editor.state.autoclose_regions"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2391,
+      "rust_field": "snippet_stack",
+      "source_initializer": "snippet_stack: InvalidationStack::default(),",
+      "v_fields": [
+        "Editor.state.snippet_stack"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2392,
+      "rust_field": "select_syntax_node_history",
+      "source_initializer": "select_syntax_node_history: SelectSyntaxNodeHistory::default(),",
+      "v_fields": [
+        "Editor.select_syntax_node_history"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2393,
+      "rust_field": "ime_transaction",
+      "source_initializer": "ime_transaction: None,",
+      "v_fields": [
+        "Editor.state.components.ime_transaction"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2394,
+      "rust_field": "active_diagnostics",
+      "source_initializer": "active_diagnostics: ActiveDiagnostic::None,",
+      "v_fields": [
+        "Editor.state.active_diagnostic_group"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2395,
+      "rust_field": "show_inline_diagnostics",
+      "source_initializer": "show_inline_diagnostics: ProjectSettings::get_global(cx).diagnostics.inline.enabled,",
+      "v_fields": [
+        "Editor.state.show_inline_diagnostics"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2396,
+      "rust_field": "inline_diagnostics_update",
+      "source_initializer": "inline_diagnostics_update: Task::ready(()),",
+      "v_fields": [
+        "Editor.state.components.inline_diagnostics_update"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2397,
+      "rust_field": "inline_diagnostics",
+      "source_initializer": "inline_diagnostics: Vec::new(),",
+      "v_fields": [
+        "Editor.state.components.inline_diagnostics"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2398,
+      "rust_field": "soft_wrap_mode_override",
+      "source_initializer": "soft_wrap_mode_override,",
+      "v_fields": [
+        "Editor.state.soft_wrap_mode_override"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2399,
+      "rust_field": "diagnostics_max_severity",
+      "source_initializer": "diagnostics_max_severity,",
+      "v_fields": [
+        "Editor.state.diagnostics_max_severity"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2400,
+      "rust_field": "hard_wrap",
+      "source_initializer": "hard_wrap: None,",
+      "v_fields": [
+        "Editor.state.components.hard_wrap"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2401,
+      "rust_field": "completion_provider",
+      "source_initializer": "completion_provider: project.clone().map(|project| Rc::new(project) as _),",
+      "v_fields": [
+        "Editor.state.completion_provider_id"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2402,
+      "rust_field": "semantics_provider",
+      "source_initializer": "semantics_provider: project\n                .as_ref()\n                .map(|project| Rc::new(project.downgrade()) as _),",
+      "v_fields": [
+        "Editor.state.semantics_provider_id"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2405,
+      "rust_field": "collaboration_hub",
+      "source_initializer": "collaboration_hub: project.clone().map(|project| Box::new(project) as _),",
+      "v_fields": [
+        "Editor.state.collaboration_hub_id"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2406,
+      "rust_field": "project",
+      "source_initializer": "project,",
+      "v_fields": [
+        "Editor.project_id"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2407,
+      "rust_field": "blink_manager",
+      "source_initializer": "blink_manager: blink_manager.clone(),",
+      "v_fields": [
+        "Editor.state.cursor_visible",
+        "Editor.state.cursor_blink_enabled"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2408,
+      "rust_field": "cursor_animations",
+      "source_initializer": "cursor_animations: CursorAnimationStates::default(),",
+      "v_fields": [
+        "Editor.events.cursor_animations"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2409,
+      "rust_field": "show_local_selections",
+      "source_initializer": "show_local_selections: true,",
+      "v_fields": [
+        "Editor.state.show_local_selections"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2410,
+      "rust_field": "show_scrollbars",
+      "source_initializer": "show_scrollbars: ScrollbarAxes {\n                horizontal: full_mode,\n                vertical: full_mode,\n            },",
+      "v_fields": [
+        "Editor.state.show_horizontal_scrollbar",
+        "Editor.state.show_vertical_scrollbar"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2414,
+      "rust_field": "minimap_visibility",
+      "source_initializer": "minimap_visibility: MinimapVisibility::for_mode(&mode, cx),",
+      "v_fields": [
+        "Editor.events.minimap_visibility"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2415,
+      "rust_field": "offset_content",
+      "source_initializer": "offset_content: !matches!(mode, EditorMode::SingleLine),",
+      "v_fields": [
+        "Editor.state.offset_content"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2416,
+      "rust_field": "breadcrumbs_visibility",
+      "source_initializer": "breadcrumbs_visibility: BreadcrumbsVisibility::from_settings(cx),",
+      "v_fields": [
+        "Editor.state.breadcrumbs_visibility"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2417,
+      "rust_field": "show_gutter",
+      "source_initializer": "show_gutter: full_mode,",
+      "v_fields": [
+        "Editor.state.show_gutter"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2418,
+      "rust_field": "search_results_hold",
+      "source_initializer": "search_results_hold: None,",
+      "v_fields": [
+        "Editor.state.search_results_hold"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2419,
+      "rust_field": "show_line_numbers",
+      "source_initializer": "show_line_numbers: (!full_mode).then_some(false),",
+      "v_fields": [
+        "Editor.state.show_line_numbers"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2420,
+      "rust_field": "use_relative_line_numbers",
+      "source_initializer": "use_relative_line_numbers: None,",
+      "v_fields": [
+        "Editor.state.components.use_relative_line_numbers"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2421,
+      "rust_field": "disable_expand_excerpt_buttons",
+      "source_initializer": "disable_expand_excerpt_buttons: !full_mode,",
+      "v_fields": [
+        "Editor.state.disable_expand_excerpt_buttons"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2422,
+      "rust_field": "delegate_expand_excerpts",
+      "source_initializer": "delegate_expand_excerpts: false,",
+      "v_fields": [
+        "Editor.state.delegate_expand_excerpts"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2423,
+      "rust_field": "delegate_open_excerpts",
+      "source_initializer": "delegate_open_excerpts: false,",
+      "v_fields": [
+        "Editor.state.delegate_open_excerpts"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2424,
+      "rust_field": "enable_lsp_data",
+      "source_initializer": "enable_lsp_data: full_mode,",
+      "v_fields": [
+        "Editor.events.enable_lsp_data"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2425,
+      "rust_field": "needs_initial_data_update",
+      "source_initializer": "needs_initial_data_update: full_mode,",
+      "v_fields": [
+        "Editor.events.needs_initial_lsp_refresh"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2426,
+      "rust_field": "enable_runnables",
+      "source_initializer": "enable_runnables: full_mode,",
+      "v_fields": [
+        "Editor.events.enable_runnables"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2427,
+      "rust_field": "enable_code_lens",
+      "source_initializer": "enable_code_lens: full_mode,",
+      "v_fields": [
+        "Editor.events.enable_code_lens"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2428,
+      "rust_field": "enable_mouse_wheel_zoom",
+      "source_initializer": "enable_mouse_wheel_zoom: full_mode,",
+      "v_fields": [
+        "Editor.events.enable_mouse_wheel_zoom"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2429,
+      "rust_field": "show_git_diff_gutter",
+      "source_initializer": "show_git_diff_gutter: None,",
+      "v_fields": [
+        "Editor.state.show_git_diff_gutter"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2430,
+      "rust_field": "show_code_actions",
+      "source_initializer": "show_code_actions: None,",
+      "v_fields": [
+        "Editor.state.show_code_actions"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2431,
+      "rust_field": "show_runnables",
+      "source_initializer": "show_runnables: None,",
+      "v_fields": [
+        "Editor.state.show_runnables"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2432,
+      "rust_field": "show_bookmarks",
+      "source_initializer": "show_bookmarks: None,",
+      "v_fields": [
+        "Editor.state.show_bookmarks"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2433,
+      "rust_field": "show_breakpoints",
+      "source_initializer": "show_breakpoints: None,",
+      "v_fields": [
+        "Editor.state.show_breakpoints"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2434,
+      "rust_field": "show_diff_review_button",
+      "source_initializer": "show_diff_review_button: false,",
+      "v_fields": [
+        "Editor.state.show_diff_review_button"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2435,
+      "rust_field": "show_wrap_guides",
+      "source_initializer": "show_wrap_guides: None,",
+      "v_fields": [
+        "Editor.state.show_wrap_guides"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2436,
+      "rust_field": "show_indent_guides",
+      "source_initializer": "show_indent_guides,",
+      "v_fields": [
+        "Editor.state.show_indent_guides"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2437,
+      "rust_field": "highlight_order",
+      "source_initializer": "highlight_order: 0,",
+      "v_fields": [
+        "Editor.events.highlight_order"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2438,
+      "rust_field": "highlighted_rows",
+      "source_initializer": "highlighted_rows: Default::default(),",
+      "v_fields": [
+        "Editor.events.row_highlights"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2439,
+      "rust_field": "background_highlights",
+      "source_initializer": "background_highlights: HashMap::default(),",
+      "v_fields": [
+        "Editor.events.background_highlights"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2440,
+      "rust_field": "navigation_overlays",
+      "source_initializer": "navigation_overlays: HashMap::default(),",
+      "v_fields": [
+        "Editor.events.navigation_overlays"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2441,
+      "rust_field": "gutter_highlights",
+      "source_initializer": "gutter_highlights: Default::default(),",
+      "v_fields": [
+        "Editor.events.gutter_highlights"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2442,
+      "rust_field": "allow_git_diff_scrollbar_markers",
+      "source_initializer": "allow_git_diff_scrollbar_markers: false,",
+      "v_fields": [
+        "Editor.state.allow_git_diff_scrollbar_markers"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2443,
+      "rust_field": "scrollbar_marker_state",
+      "source_initializer": "scrollbar_marker_state: ScrollbarMarkerState::default(),",
+      "v_fields": [
+        "Editor.events.scrollbar_markers_dirty"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2444,
+      "rust_field": "active_indent_guides_state",
+      "source_initializer": "active_indent_guides_state: ActiveIndentGuidesState::default(),",
+      "v_fields": [
+        "Editor.events.active_indent_guides_dirty"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2445,
+      "rust_field": "nav_history",
+      "source_initializer": "nav_history: None,",
+      "v_fields": [
+        "Editor.state.components.nav_history",
+        "Editor.events.navigation_history_enabled"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2446,
+      "rust_field": "context_menu",
+      "source_initializer": "context_menu: RefCell::new(None),",
+      "v_fields": [
+        "Editor.state.context_menu"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2447,
+      "rust_field": "context_menu_options",
+      "source_initializer": "context_menu_options: None,",
+      "v_fields": [
+        "Editor.state.context_menu_options"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2448,
+      "rust_field": "mouse_context_menu",
+      "source_initializer": "mouse_context_menu: None,",
+      "v_fields": [
+        "Editor.state.mouse_context_menu"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2449,
+      "rust_field": "completion_tasks",
+      "source_initializer": "completion_tasks: Vec::new(),",
+      "v_fields": [
+        "Editor.state.completion_tasks"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2450,
+      "rust_field": "inline_blame_popover",
+      "source_initializer": "inline_blame_popover: None,",
+      "v_fields": [
+        "Editor.state.inline_blame_popover"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2451,
+      "rust_field": "inline_blame_popover_show_task",
+      "source_initializer": "inline_blame_popover_show_task: None,",
+      "v_fields": [
+        "Editor.state.components.inline_blame_popover_show_task"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2452,
+      "rust_field": "signature_help_state",
+      "source_initializer": "signature_help_state: SignatureHelpState::default(),",
+      "v_fields": [
+        "Editor.state.signature_help_visible",
+        "Editor.state.signature_count"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2453,
+      "rust_field": "auto_signature_help",
+      "source_initializer": "auto_signature_help: None,",
+      "v_fields": [
+        "Editor.state.components.auto_signature_help"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2454,
+      "rust_field": "find_all_references_task_sources",
+      "source_initializer": "find_all_references_task_sources: Vec::new(),",
+      "v_fields": [
+        "Editor.state.components.find_all_references_task_sources"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2455,
+      "rust_field": "next_completion_id",
+      "source_initializer": "next_completion_id: 0,",
+      "v_fields": [
+        "Editor.state.next_completion_id"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2456,
+      "rust_field": "next_inlay_id",
+      "source_initializer": "next_inlay_id: 0,",
+      "v_fields": [
+        "Editor.events.next_inlay_id"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2457,
+      "rust_field": "code_action_providers",
+      "source_initializer": "code_action_providers,",
+      "v_fields": [
+        "Editor.state.code_action_providers"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2458,
+      "rust_field": "code_actions_for_selection",
+      "source_initializer": "code_actions_for_selection: CodeActionsForSelection::None,",
+      "v_fields": [
+        "Editor.state.components.code_actions_for_selection"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2459,
+      "rust_field": "runnables_for_selection_toggle",
+      "source_initializer": "runnables_for_selection_toggle: Task::ready(()),",
+      "v_fields": [
+        "Editor.state.components.runnables_for_selection_toggle"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2460,
+      "rust_field": "quick_selection_highlight_task",
+      "source_initializer": "quick_selection_highlight_task: None,",
+      "v_fields": [
+        "Editor.state.quick_selection_highlight_task"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2461,
+      "rust_field": "debounced_selection_highlight_task",
+      "source_initializer": "debounced_selection_highlight_task: None,",
+      "v_fields": [
+        "Editor.state.debounced_selection_highlight_task"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2462,
+      "rust_field": "debounced_selection_highlight_complete",
+      "source_initializer": "debounced_selection_highlight_complete: false,",
+      "v_fields": [
+        "Editor.state.debounced_selection_highlight_complete"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2463,
+      "rust_field": "last_selection_from_search",
+      "source_initializer": "last_selection_from_search: false,",
+      "v_fields": [
+        "Editor.state.last_selection_from_search"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2464,
+      "rust_field": "document_highlights_task",
+      "source_initializer": "document_highlights_task: None,",
+      "v_fields": [
+        "Editor.state.document_highlights_task"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2465,
+      "rust_field": "linked_editing_range_task",
+      "source_initializer": "linked_editing_range_task: None,",
+      "v_fields": [
+        "Editor.state.components.linked_editing_range_task"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2466,
+      "rust_field": "pending_rename",
+      "source_initializer": "pending_rename: None,",
+      "v_fields": [
+        "Editor.editing.pending_rename"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2467,
+      "rust_field": "pending_inline_input",
+      "source_initializer": "pending_inline_input: None,",
+      "v_fields": [
+        "Editor.state.pending_inline_input"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2468,
+      "rust_field": "searchable",
+      "source_initializer": "searchable: !is_minimap,",
+      "v_fields": [
+        "Editor.state.searchable"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2469,
+      "rust_field": "cursor_shape",
+      "source_initializer": "cursor_shape: EditorSettings::get_global(cx)\n                .cursor_shape\n                .unwrap_or_default(),",
+      "v_fields": [
+        "Editor.state.cursor_shape"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2472,
+      "rust_field": "cursor_offset_on_selection",
+      "source_initializer": "cursor_offset_on_selection: false,",
+      "v_fields": [
+        "Editor.state.cursor_offset_on_selection"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2473,
+      "rust_field": "current_line_highlight",
+      "source_initializer": "current_line_highlight: None,",
+      "v_fields": [
+        "Editor.state.current_line_highlight"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2474,
+      "rust_field": "autoindent_mode",
+      "source_initializer": "autoindent_mode: Some(AutoindentMode::EachLine),",
+      "v_fields": [
+        "Editor.state.autoindent_mode"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2475,
+      "rust_field": "collapse_matches",
+      "source_initializer": "collapse_matches: false,",
+      "v_fields": [
+        "Editor.state.collapse_matches"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2476,
+      "rust_field": "workspace",
+      "source_initializer": "workspace: None,",
+      "v_fields": [
+        "Editor.workspace_id"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2477,
+      "rust_field": "input_enabled",
+      "source_initializer": "input_enabled: !is_minimap,",
+      "v_fields": [
+        "Editor.state.input_enabled"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2478,
+      "rust_field": "expects_character_input",
+      "source_initializer": "expects_character_input: !is_minimap,",
+      "v_fields": [
+        "Editor.state.expects_character_input"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2479,
+      "rust_field": "use_modal_editing",
+      "source_initializer": "use_modal_editing: full_mode,",
+      "v_fields": [
+        "Editor.state.use_modal_editing"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2480,
+      "rust_field": "read_only",
+      "source_initializer": "read_only: is_minimap,",
+      "v_fields": [
+        "Editor.read_only"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2481,
+      "rust_field": "use_autoclose",
+      "source_initializer": "use_autoclose: true,",
+      "v_fields": [
+        "Editor.state.use_autoclose"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2482,
+      "rust_field": "use_auto_surround",
+      "source_initializer": "use_auto_surround: true,",
+      "v_fields": [
+        "Editor.state.use_auto_surround"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2483,
+      "rust_field": "use_selection_highlight",
+      "source_initializer": "use_selection_highlight: true,",
+      "v_fields": [
+        "Editor.state.use_selection_highlight"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2484,
+      "rust_field": "auto_replace_emoji_shortcode",
+      "source_initializer": "auto_replace_emoji_shortcode: false,",
+      "v_fields": [
+        "Editor.state.components.auto_replace_emoji_shortcode"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2485,
+      "rust_field": "jsx_tag_auto_close_enabled_buffers",
+      "source_initializer": "jsx_tag_auto_close_enabled_buffers: HashSet::default(),",
+      "v_fields": [
+        "Editor.events.jsx_tag_autoclose_enabled"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2486,
+      "rust_field": "leader_id",
+      "source_initializer": "leader_id: None,",
+      "v_fields": [
+        "Editor.state.leader_id"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2487,
+      "rust_field": "remote_id",
+      "source_initializer": "remote_id: None,",
+      "v_fields": [
+        "Editor.state.components.remote_id"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2488,
+      "rust_field": "hover_state",
+      "source_initializer": "hover_state: HoverState::default(),",
+      "v_fields": [
+        "Editor.state.hover_visible",
+        "Editor.state.debugger_hover_keyboard"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2489,
+      "rust_field": "pending_mouse_down",
+      "source_initializer": "pending_mouse_down: None,",
+      "v_fields": [
+        "Editor.state.components.pending_mouse_down"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2490,
+      "rust_field": "prev_pressure_stage",
+      "source_initializer": "prev_pressure_stage: None,",
+      "v_fields": [
+        "Editor.state.components.prev_pressure_stage"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2491,
+      "rust_field": "hovered_link_state",
+      "source_initializer": "hovered_link_state: None,",
+      "v_fields": [
+        "Editor.events.hovered_link_symbol_range"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2492,
+      "rust_field": "edit_prediction_provider",
+      "source_initializer": "edit_prediction_provider: None,",
+      "v_fields": [
+        "Editor.state.components.edit_prediction_provider"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2493,
+      "rust_field": "active_edit_prediction",
+      "source_initializer": "active_edit_prediction: None,",
+      "v_fields": [
+        "Editor.state.active_edit_prediction"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2494,
+      "rust_field": "stale_edit_prediction_in_menu",
+      "source_initializer": "stale_edit_prediction_in_menu: None,",
+      "v_fields": [
+        "Editor.state.stale_edit_prediction_in_menu"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2495,
+      "rust_field": "edit_prediction_preview",
+      "source_initializer": "edit_prediction_preview: EditPredictionPreview::Inactive {\n                released_too_fast: false,\n            },",
+      "v_fields": [
+        "Editor.state.edit_prediction_preview_active",
+        "Editor.state.edit_prediction_preview_released_too_fast"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2498,
+      "rust_field": "inline_diagnostics_enabled",
+      "source_initializer": "inline_diagnostics_enabled: full_mode,",
+      "v_fields": [
+        "Editor.events.inline_diagnostics_enabled"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2499,
+      "rust_field": "diagnostics_enabled",
+      "source_initializer": "diagnostics_enabled: full_mode,",
+      "v_fields": [
+        "Editor.events.diagnostics_enabled"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2500,
+      "rust_field": "word_completions_enabled",
+      "source_initializer": "word_completions_enabled: full_mode,",
+      "v_fields": [
+        "Editor.events.word_completions_enabled"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2501,
+      "rust_field": "inline_value_cache",
+      "source_initializer": "inline_value_cache: InlineValueCache::new(inlay_hint_settings.show_value_hints),",
+      "v_fields": [
+        "Editor.events.inline_values_enabled",
+        "Editor.events.inline_value_ids"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2502,
+      "rust_field": "gutter_hovered",
+      "source_initializer": "gutter_hovered: false,",
+      "v_fields": [
+        "Editor.events.gutter_hovered"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2503,
+      "rust_field": "pixel_position_of_newest_cursor",
+      "source_initializer": "pixel_position_of_newest_cursor: None,",
+      "v_fields": [
+        "Editor.state.components.pixel_position_of_newest_cursor"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2504,
+      "rust_field": "last_bounds",
+      "source_initializer": "last_bounds: None,",
+      "v_fields": [
+        "Editor.state.last_bounds"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2505,
+      "rust_field": "last_position_map",
+      "source_initializer": "last_position_map: None,",
+      "v_fields": [
+        "Editor.state.components.last_position_map"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2506,
+      "rust_field": "last_right_margin",
+      "source_initializer": "last_right_margin: Pixels::ZERO,",
+      "v_fields": [
+        "Editor.state.last_right_margin"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2507,
+      "rust_field": "last_horizontal_scrollbar_visible",
+      "source_initializer": "last_horizontal_scrollbar_visible: false,",
+      "v_fields": [
+        "Editor.state.last_horizontal_scrollbar_visible"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2508,
+      "rust_field": "expect_bounds_change",
+      "source_initializer": "expect_bounds_change: None,",
+      "v_fields": [
+        "Editor.state.components.expect_bounds_change"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2509,
+      "rust_field": "gutter_dimensions",
+      "source_initializer": "gutter_dimensions: GutterDimensions::default(),",
+      "v_fields": [
+        "Editor.state.components.gutter_dimensions"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2510,
+      "rust_field": "style",
+      "source_initializer": "style: None,",
+      "v_fields": [
+        "Editor.style"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2511,
+      "rust_field": "show_cursor_names",
+      "source_initializer": "show_cursor_names: false,",
+      "v_fields": [
+        "Editor.state.show_cursor_names"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2512,
+      "rust_field": "hovered_cursors",
+      "source_initializer": "hovered_cursors: HashMap::default(),",
+      "v_fields": [
+        "Editor.state.components.hovered_cursors"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2513,
+      "rust_field": "next_editor_action_id",
+      "source_initializer": "next_editor_action_id: EditorActionId::default(),",
+      "v_fields": [
+        "Editor.events.next_action_id"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2514,
+      "rust_field": "editor_actions",
+      "source_initializer": "editor_actions: Rc::default(),",
+      "v_fields": [
+        "Editor.events.action_listeners",
+        "Editor.events.action_listener_order"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2515,
+      "rust_field": "edit_predictions_hidden_for_vim_mode",
+      "source_initializer": "edit_predictions_hidden_for_vim_mode: false,",
+      "v_fields": [
+        "Editor.state.components.edit_predictions_hidden_for_vim_mode"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2516,
+      "rust_field": "show_edit_predictions_override",
+      "source_initializer": "show_edit_predictions_override: None,",
+      "v_fields": [
+        "Editor.state.components.show_edit_predictions_override"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2517,
+      "rust_field": "show_completions_on_input_override",
+      "source_initializer": "show_completions_on_input_override: None,",
+      "v_fields": [
+        "Editor.state.components.show_completions_on_input_override"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2518,
+      "rust_field": "menu_edit_predictions_policy",
+      "source_initializer": "menu_edit_predictions_policy: MenuEditPredictionsPolicy::ByProvider,",
+      "v_fields": [
+        "Editor.state.menu_edit_predictions_policy"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2519,
+      "rust_field": "edit_prediction_settings",
+      "source_initializer": "edit_prediction_settings: EditPredictionSettings::Disabled,",
+      "v_fields": [
+        "Editor.state.edit_prediction_settings"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2520,
+      "rust_field": "in_leading_whitespace",
+      "source_initializer": "in_leading_whitespace: false,",
+      "v_fields": [
+        "Editor.state.in_leading_whitespace"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2521,
+      "rust_field": "custom_context_menu",
+      "source_initializer": "custom_context_menu: None,",
+      "v_fields": [
+        "Editor.state.custom_context_menu_id"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2522,
+      "rust_field": "show_git_blame_gutter",
+      "source_initializer": "show_git_blame_gutter: false,",
+      "v_fields": [
+        "Editor.state.show_git_blame_gutter"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2523,
+      "rust_field": "show_git_blame_inline",
+      "source_initializer": "show_git_blame_inline: false,",
+      "v_fields": [
+        "Editor.state.show_git_blame_inline"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2524,
+      "rust_field": "show_selection_menu",
+      "source_initializer": "show_selection_menu: None,",
+      "v_fields": [
+        "Editor.state.show_selection_menu"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2525,
+      "rust_field": "show_git_blame_inline_delay_task",
+      "source_initializer": "show_git_blame_inline_delay_task: None,",
+      "v_fields": [
+        "Editor.state.components.show_git_blame_inline_delay_task"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2526,
+      "rust_field": "git_blame_inline_enabled",
+      "source_initializer": "git_blame_inline_enabled: full_mode\n                && ProjectSettings::get_global(cx).git.inline_blame.enabled,",
+      "v_fields": [
+        "Editor.state.git_blame_inline_enabled"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2528,
+      "rust_field": "buffer_serialization",
+      "source_initializer": "buffer_serialization: is_minimap.not().then(|| {\n                BufferSerialization::new(\n                    ProjectSettings::get_global(cx)\n                        .session\n                        .restore_unsaved_buffers,\n                )\n            }),",
+      "v_fields": [
+        "Editor.state.buffer_serialization"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2535,
+      "rust_field": "blame",
+      "source_initializer": "blame: None,",
+      "v_fields": [
+        "Editor.state.blame_present",
+        "Editor.state.blame_static",
+        "Editor.state.blame_max_author_length"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2536,
+      "rust_field": "blame_subscription",
+      "source_initializer": "blame_subscription: None,",
+      "v_fields": [
+        "Editor.state.components.blame_subscription"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2537,
+      "rust_field": "pending_blame_hover_observation",
+      "source_initializer": "pending_blame_hover_observation: None,",
+      "v_fields": [
+        "Editor.state.components.pending_blame_hover_observation"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2539,
+      "rust_field": "bookmark_store",
+      "source_initializer": "bookmark_store,",
+      "v_fields": [
+        "Editor.state.bookmark_store_id"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2540,
+      "rust_field": "bookmarks_tab_state",
+      "source_initializer": "bookmarks_tab_state: None,",
+      "v_fields": [
+        "Editor.state.bookmarks_tab_state"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2541,
+      "rust_field": "bookmarks_tab_subscription",
+      "source_initializer": "bookmarks_tab_subscription: None,",
+      "v_fields": [
+        "Editor.state.components.bookmarks_tab_subscription"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2542,
+      "rust_field": "breakpoint_store",
+      "source_initializer": "breakpoint_store,",
+      "v_fields": [
+        "Editor.state.breakpoint_store_id"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2543,
+      "rust_field": "gutter_hover_button",
+      "source_initializer": "gutter_hover_button: (None, None),",
+      "v_fields": [
+        "Editor.state.gutter_hover_button"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2544,
+      "rust_field": "gutter_diff_review_indicator",
+      "source_initializer": "gutter_diff_review_indicator: (None, None),",
+      "v_fields": [
+        "Editor.state.components.gutter_diff_review_indicator"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2545,
+      "rust_field": "diff_review_drag_state",
+      "source_initializer": "diff_review_drag_state: None,",
+      "v_fields": [
+        "Editor.state.diff_review_drag_active"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2546,
+      "rust_field": "diff_review_overlays",
+      "source_initializer": "diff_review_overlays: Vec::new(),",
+      "v_fields": [
+        "Editor.state.diff_review_overlays"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2547,
+      "rust_field": "stored_review_comments",
+      "source_initializer": "stored_review_comments: Vec::new(),",
+      "v_fields": [
+        "Editor.state.components.stored_review_comments"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2548,
+      "rust_field": "next_review_comment_id",
+      "source_initializer": "next_review_comment_id: 0,",
+      "v_fields": [
+        "Editor.state.components.next_review_comment_id"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2549,
+      "rust_field": "hovered_diff_hunk_row",
+      "source_initializer": "hovered_diff_hunk_row: None,",
+      "v_fields": [
+        "Editor.state.components.hovered_diff_hunk_row"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2550,
+      "rust_field": "_subscriptions",
+      "source_initializer": "_subscriptions: (!is_minimap)\n                .then(|| {\n                    vec![\n                        cx.observe(&multi_buffer, Self::on_buffer_changed),\n                        cx.subscribe_in(&multi_buffer, window, Self::on_buffer_event),\n                        cx.observe_in(&display_map, window, Self::on_display_map_changed),\n                        cx.observe(&blink_manager, |_, _, cx| cx.notify()),\n                        cx.observe_global_in::<SettingsStore>(window, Self::settings_changed),\n                        cx.observe_global_in::<GlobalTheme>(window, Self::theme_changed),\n                        observe_buffer_font_size_adjustment(cx, |_, cx| cx.notify()),\n                    ]\n                })\n                .unwrap_or_default(),",
+      "v_fields": [
+        "Editor.state.subscriptions"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2563,
+      "rust_field": "runnables",
+      "source_initializer": "runnables: RunnableData::new(),",
+      "v_fields": [
+        "Editor.events.runnables"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2564,
+      "rust_field": "lsp_data_tasks",
+      "source_initializer": "lsp_data_tasks: HashMap::default(),",
+      "v_fields": [
+        "Editor.events.lsp_tasks"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2565,
+      "rust_field": "offscreen_lsp_data_tasks",
+      "source_initializer": "offscreen_lsp_data_tasks: HashMap::default(),",
+      "v_fields": [
+        "Editor.events.lsp_offscreen_tasks"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2566,
+      "rust_field": "colors",
+      "source_initializer": "colors: None,",
+      "v_fields": [
+        "Editor.events.colors_enabled"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2567,
+      "rust_field": "code_lens",
+      "source_initializer": "code_lens: None,",
+      "v_fields": [
+        "Editor.events.code_lens_inline"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2568,
+      "rust_field": "use_document_folding_ranges",
+      "source_initializer": "use_document_folding_ranges: false,",
+      "v_fields": [
+        "Editor.events.use_document_folding_ranges"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2569,
+      "rust_field": "inlay_hints",
+      "source_initializer": "inlay_hints: None,",
+      "v_fields": [
+        "Editor.events.inlay_hints_enabled"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2570,
+      "rust_field": "next_color_inlay_id",
+      "source_initializer": "next_color_inlay_id: 0,",
+      "v_fields": [
+        "Editor.state.components.next_color_inlay_id"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2571,
+      "rust_field": "post_scroll_update",
+      "source_initializer": "post_scroll_update: Task::ready(()),",
+      "v_fields": [
+        "Editor.events.post_scroll_refresh"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2572,
+      "rust_field": "linked_edit_ranges",
+      "source_initializer": "linked_edit_ranges: Default::default(),",
+      "v_fields": [
+        "Editor.state.components.linked_edit_ranges"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2573,
+      "rust_field": "in_project_search",
+      "source_initializer": "in_project_search: false,",
+      "v_fields": [
+        "Editor.state.in_project_search"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2574,
+      "rust_field": "previous_search_ranges",
+      "source_initializer": "previous_search_ranges: None,",
+      "v_fields": [
+        "Editor.state.components.previous_search_ranges"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2575,
+      "rust_field": "breadcrumb_header",
+      "source_initializer": "breadcrumb_header: None,",
+      "v_fields": [
+        "Editor.events.breadcrumb_header"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2576,
+      "rust_field": "focused_block",
+      "source_initializer": "focused_block: None,",
+      "v_fields": [
+        "Editor.events.focused_block"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2577,
+      "rust_field": "next_scroll_position",
+      "source_initializer": "next_scroll_position: NextScrollCursorCenterTopBottom::default(),",
+      "v_fields": [
+        "Editor.state.components.next_scroll_position"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2578,
+      "rust_field": "addons",
+      "source_initializer": "addons: Default::default(),",
+      "v_fields": [
+        "Editor.events.addons"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2579,
+      "rust_field": "registered_buffers",
+      "source_initializer": "registered_buffers: HashMap::default(),",
+      "v_fields": [
+        "Editor.events.registered_buffers"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2580,
+      "rust_field": "language_detection_task",
+      "source_initializer": "language_detection_task: Task::ready(()),",
+      "v_fields": [
+        "Editor.events.language_detection"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2581,
+      "rust_field": "_scroll_cursor_center_top_bottom_task",
+      "source_initializer": "_scroll_cursor_center_top_bottom_task: Task::ready(()),",
+      "v_fields": [
+        "Editor.state.components.scroll_cursor_center_top_bottom_task"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2582,
+      "rust_field": "selection_mark_mode",
+      "source_initializer": "selection_mark_mode: false,",
+      "v_fields": [
+        "Editor.state.selection_mark_mode"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2583,
+      "rust_field": "toggle_fold_multiple_buffers",
+      "source_initializer": "toggle_fold_multiple_buffers: Task::ready(()),",
+      "v_fields": [
+        "Editor.state.components.toggle_fold_multiple_buffers"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2584,
+      "rust_field": "serialize_selections",
+      "source_initializer": "serialize_selections: Task::ready(()),",
+      "v_fields": [
+        "Editor.state.components.serialize_selections"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2585,
+      "rust_field": "serialize_folds",
+      "source_initializer": "serialize_folds: Task::ready(()),",
+      "v_fields": [
+        "Editor.state.components.serialize_folds"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2586,
+      "rust_field": "text_style_refinement",
+      "source_initializer": "text_style_refinement: None,",
+      "v_fields": [
+        "Editor.events.text_style_refinement"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2587,
+      "rust_field": "load_diff_task",
+      "source_initializer": "load_diff_task: None,",
+      "v_fields": [
+        "Editor.state.load_diff_task"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2588,
+      "rust_field": "diff_hunk_renderer",
+      "source_initializer": "diff_hunk_renderer: None,",
+      "v_fields": [
+        "Editor.state.components.diff_hunk_renderer"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2589,
+      "rust_field": "diff_hunk_action_target",
+      "source_initializer": "diff_hunk_action_target: None,",
+      "v_fields": [
+        "Editor.state.components.diff_hunk_action_target"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2590,
+      "rust_field": "minimap",
+      "source_initializer": "minimap: None,",
+      "v_fields": [
+        "Editor.events.minimap"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2591,
+      "rust_field": "change_list",
+      "source_initializer": "change_list: ChangeList::new(),",
+      "v_fields": [
+        "Editor.change_list"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2592,
+      "rust_field": "mode",
+      "source_initializer": "mode,",
+      "v_fields": [
+        "Editor.mode"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2593,
+      "rust_field": "selection_drag_state",
+      "source_initializer": "selection_drag_state: SelectionDragState::None,",
+      "v_fields": [
+        "Editor.state.selection_drag_active"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2594,
+      "rust_field": "folding_newlines",
+      "source_initializer": "folding_newlines: Task::ready(()),",
+      "v_fields": [
+        "Editor.state.components.folding_newlines"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2595,
+      "rust_field": "lookup_key",
+      "source_initializer": "lookup_key: None,",
+      "v_fields": [
+        "Editor.lookup_key"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2596,
+      "rust_field": "select_next_options",
+      "source_initializer": "select_next_options: None,",
+      "v_fields": [
+        "Editor.state.components.select_next_options"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2597,
+      "rust_field": "on_local_selections_changed",
+      "source_initializer": "on_local_selections_changed: None,",
+      "v_fields": [
+        "Editor.state.components.on_local_selections_changed"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2598,
+      "rust_field": "suppress_selection_callback",
+      "source_initializer": "suppress_selection_callback: false,",
+      "v_fields": [
+        "Editor.state.components.suppress_selection_callback"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2599,
+      "rust_field": "applicable_language_settings",
+      "source_initializer": "applicable_language_settings: HashMap::default(),",
+      "v_fields": [
+        "Editor.events.applicable_language_settings"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2600,
+      "rust_field": "semantic_token_state",
+      "source_initializer": "semantic_token_state: SemanticTokenState::new(cx, full_mode),",
+      "v_fields": [
+        "Editor.events.semantic_token_rules",
+        "Editor.events.enable_lsp_data"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2601,
+      "rust_field": "accent_data",
+      "source_initializer": "accent_data: None,",
+      "v_fields": [
+        "Editor.events.accent_data"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2602,
+      "rust_field": "bracket_fetched_tree_sitter_chunks",
+      "source_initializer": "bracket_fetched_tree_sitter_chunks: HashMap::default(),",
+      "v_fields": [
+        "Editor.state.components.bracket_fetched_tree_sitter_chunks"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2603,
+      "rust_field": "number_deleted_lines",
+      "source_initializer": "number_deleted_lines: false,",
+      "v_fields": [
+        "Editor.state.number_deleted_lines"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2604,
+      "rust_field": "refresh_matching_bracket_highlights_task",
+      "source_initializer": "refresh_matching_bracket_highlights_task: Task::ready(()),",
+      "v_fields": [
+        "Editor.state.components.refresh_matching_bracket_highlights_task"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    },
+    {
+      "source_line": 2605,
+      "rust_field": "lsp_document_links",
+      "source_initializer": "lsp_document_links: LspDocumentLinks::new(cx),",
+      "v_fields": [
+        "Editor.events.document_links"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2606,
+      "rust_field": "lsp_document_symbols",
+      "source_initializer": "lsp_document_symbols: HashMap::default(),",
+      "v_fields": [
+        "Editor.events.document_symbols"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2607,
+      "rust_field": "refresh_outline_symbols_at_cursor_at_cursor_task",
+      "source_initializer": "refresh_outline_symbols_at_cursor_at_cursor_task: Task::ready(()),",
+      "v_fields": [
+        "Editor.state.outline_symbols_task"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2608,
+      "rust_field": "outline_symbols_at_cursor",
+      "source_initializer": "outline_symbols_at_cursor: None,",
+      "v_fields": [
+        "Editor.state.outline_symbols_at_cursor"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2609,
+      "rust_field": "sticky_headers_task",
+      "source_initializer": "sticky_headers_task: Task::ready(()),",
+      "v_fields": [
+        "Editor.state.sticky_headers_task"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2610,
+      "rust_field": "sticky_headers",
+      "source_initializer": "sticky_headers: None,",
+      "v_fields": [
+        "Editor.state.sticky_headers"
+      ],
+      "representation": "owned_state_or_adapter_snapshot"
+    },
+    {
+      "source_line": 2611,
+      "rust_field": "colorize_brackets_task",
+      "source_initializer": "colorize_brackets_task: Task::ready(()),",
+      "v_fields": [
+        "Editor.state.components.colorize_brackets_task"
+      ],
+      "representation": "external_component_handle_or_task_default"
+    }
+  ],
+  "notes": [
+    "Optional external entities are typed optional handles. Empty vectors/maps stay owned empty collections. Completed Rust Task::ready(()) values are StateExternalTask{completed:true,id:none}.",
+    "Source callbacks are named continuations in state_construction.v and are included in editor_state_map.json.",
+    "Mode-dependent flags, full-mode project subscriptions, minimap early return, focus/blink creation and post-construction initialization are executed by Editor.new_internal.",
+    "External handles represent objects in other crates or editor sibling modules. Pending adapter requests remain pending until their explicit completion is delivered."
+  ]
+}

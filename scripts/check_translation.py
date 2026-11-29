@@ -173,6 +173,20 @@ def check_gitstore_comments():
     print('gitstore: all 304 production comments preserved, including the production suffix.')
     return True
 
+def check_editor_comments():
+    inventory=json.loads((ROOT/'docs/editor_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'docs/editor_comment_preservation.json').read_text())
+    expected=[(c['line'],c['text']) for c in inventory['comments']]
+    actual=[(c['source_line'],c['text']) for c in ledger['comments']]
+    if expected != actual:
+        print('editorcore: comment ledger differs from the source inventory');return False
+    for comment in ledger['comments']:
+        block='// editor.rs:'+str(comment['source_line'])+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
+        if not any(block in (ROOT/path).read_text() for path in comment['v_files']):
+            print('editorcore: missing comment at source line',comment['source_line']);return False
+    print('editorcore: all 349 source comments preserved.')
+    return True
+
 if __name__=='__main__':
     results=[
         check('acpthread','translation_map.json','source_inventory.json'),
@@ -190,6 +204,8 @@ if __name__=='__main__':
         check_editorelement_comments(),
         check('settingspage','page_data_translation_map.json','page_data_source_inventory.json',expected_production_count=124),
         check_page_data_comments(),
+        check('editorcore','editor_translation_map.json','editor_source_inventory.json',expected_production_count=517),
+        check_editor_comments(),
         check('gitstore','git_store_translation_map.json','git_store_source_inventory.json',expected_production_count=386),
         check_gitstore_comments(),
     ]

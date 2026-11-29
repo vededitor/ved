@@ -1,0 +1,2448 @@
+{
+  "source": "crates/editor/src/editor.rs",
+  "comments": [
+    {
+      "source_line": 2,
+      "text": "//! This is the place where everything editor-related is stored (data-wise) and displayed (ui-wise).",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3,
+      "text": "//! The main point of interest in this crate is [`Editor`] type, which is used in every other Zed part as a user input element.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4,
+      "text": "//! It comes in different flavors: single line, multiline and a fixed height one.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5,
+      "text": "//!",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6,
+      "text": "//! Editor contains of multiple large submodules:",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7,
+      "text": "//! * [`element`] — the place where all rendering happens",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 8,
+      "text": "//! * [`display_map`] - chunks up text in the editor into the logical blocks, establishes coordinates and mapping between each of them.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 9,
+      "text": "//!   Contains all metadata related to text transformations (folds, fake inlay text insertions, soft wraps, tab markup, etc.).",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 10,
+      "text": "//!",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 11,
+      "text": "//! All other submodules and structs are mostly concerned with holding editor data about the way it displays current buffer region(s).",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12,
+      "text": "//!",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 13,
+      "text": "//! If you're looking to improve Vim mode, you should check out Vim crate that wraps Editor and overrides its behavior.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 472,
+      "text": "/// The editor will layout itself using `size_full` and will include the vertical",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 473,
+      "text": "/// scroll margin as requested by user settings.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 476,
+      "text": "/// The editor will layout itself using `size_full`, but will not have any",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 477,
+      "text": "/// vertical overscroll.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 479,
+      "text": "/// The editor will request a vertical size according to its content and will be",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 480,
+      "text": "/// layouted without a vertical scroll margin.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 492,
+      "text": "/// When set to `true`, the editor will scale its UI elements with the buffer font size.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 494,
+      "text": "/// When set to `true`, the editor will render a background for the active line.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 496,
+      "text": "/// Determines the sizing behavior for this editor",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 531,
+      "text": "/// Prefer not to wrap at all.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 532,
+      "text": "///",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 533,
+      "text": "/// Note: this is currently internal, as actually limited by [`crate::MAX_LINE_LEN`] until it wraps.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 534,
+      "text": "/// The mode is used inside git diff hunks, where it's seems currently more useful to not wrap as much as possible.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 536,
+      "text": "/// Prefer a single line generally, unless an overly long line is encountered.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 538,
+      "text": "/// Soft wrap lines that exceed the editor width.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 540,
+      "text": "/// Soft wrap line at the preferred line length or the editor width (whichever is smaller).",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 570,
+      "text": "// HACK: Status colors don't have a real default.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 571,
+      "text": "// We should look into removing the status colors from the editor",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 572,
+      "text": "// style and retrieve them directly from the theme.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 664,
+      "text": "/// The configuration currently present in the users settings.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 666,
+      "text": "/// Whether to override the currently set visibility from the users setting.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 784,
+      "text": "/// Addons allow storing per-editor state in other crates (e.g. Vim)",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 829,
+      "text": "/// A set of caret positions, registered when the editor was edited.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 832,
+      "text": "/// Currently \"selected\" change.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 844,
+      "text": "/// Moves to the next change in the list (based on the direction given) and returns the caret positions for the next change.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 845,
+      "text": "/// If reaches the end of the list in the direction, returns the corresponding change until called for a different direction.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 861,
+      "text": "/// Adds a new change to the list, resetting the change list position.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 894,
+      "text": "/// State when no drag related activity is detected.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 896,
+      "text": "/// State when the mouse is down on a selection that is about to be dragged.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 902,
+      "text": "/// State when the mouse is dragging the selection in the editor.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 920,
+      "text": "/// Represents a button that shows up when hovering over lines in the gutter that don't have",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 921,
+      "text": "/// any button on them already (like a bookmark, breakpoint or run indicator).",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 925,
+      "text": "/// There's a small debounce between hovering over the line and showing the indicator.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 926,
+      "text": "/// We don't want to show the indicator when moving the mouse from editor to e.g. project panel.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 973,
+      "text": "/// Zed's primary implementation of text input, allowing users to edit a [`MultiBuffer`].",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 974,
+      "text": "///",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 975,
+      "text": "/// See the [module level documentation](self) for more information.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 979,
+      "text": "/// The text buffer being edited",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 981,
+      "text": "/// Map of how text in the buffer should be displayed.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 982,
+      "text": "/// Handles soft wraps, folds, fake inlay text insertions, etc.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 986,
+      "text": "/// Manages the scroll position for the given editor.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 987,
+      "text": "///",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 988,
+      "text": "/// Whenever you want to modify the scroll position of the editor, you should",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 989,
+      "text": "/// usually use the existing available APIs as opposed to directly interacting",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 990,
+      "text": "/// with the scroll manager.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 992,
+      "text": "/// When inline assist editors are linked, they all render cursors because",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 993,
+      "text": "/// typing enters text into each of them, even the ones that aren't focused.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1082,
+      "text": "/// Whether the cursor is offset one character to the left when something is",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1083,
+      "text": "/// selected (needed for vim visual mode)",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1086,
+      "text": "/// Whether to collapse search match ranges to just their start position.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1087,
+      "text": "/// When true, navigating to a match positions the cursor at the match",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1088,
+      "text": "/// without selecting the matched text.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1106,
+      "text": "/// Used to prevent flickering as the user types while the menu is open",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1153,
+      "text": "/// The right margin (vertical scrollbar + minimap width) the editor was",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1154,
+      "text": "/// last laid out with, updated on every prepaint.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1155,
+      "text": "/// Used later in the frame by `SplitBufferHeadersElement` to shrink the",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1156,
+      "text": "/// width available to buffer headers.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1158,
+      "text": "/// Whether the horizontal scrollbar was laid out as visible during the last",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1159,
+      "text": "/// prepaint.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1160,
+      "text": "/// Used by `SplitBufferHeadersElement` to clip buffer headers so they don't",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1161,
+      "text": "/// paint over the scrollbar.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1172,
+      "text": "/// Active diff review overlays. Multiple overlays can be open simultaneously",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1173,
+      "text": "/// when hunks have comments stored.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1175,
+      "text": "/// Stored review comments grouped by hunk.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1176,
+      "text": "/// Uses a Vec instead of HashMap because DiffHunkKey contains an Anchor",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1177,
+      "text": "/// which doesn't implement Hash/Eq in a way suitable for HashMap keys.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1179,
+      "text": "/// Counter for generating unique comment IDs.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1321,
+      "text": "/// The full width of the space taken up by the gutter.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1368,
+      "text": "/// SelectionEffects controls the side-effects of updating the selection.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1369,
+      "text": "///",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1370,
+      "text": "/// The default behaviour does \"what you mostly want\":",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1371,
+      "text": "/// - it pushes to the nav history if the cursor moved by >10 lines",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1372,
+      "text": "/// - it re-triggers completion requests",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1373,
+      "text": "/// - it scrolls to fit",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1374,
+      "text": "///",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1375,
+      "text": "/// You might want to modify these behaviours. For example when doing a \"jump\"",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1376,
+      "text": "/// like go to definition, we always want to add to nav history; but when scrolling",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1377,
+      "text": "/// in vim mode we never do.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1378,
+      "text": "///",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1379,
+      "text": "/// Similarly, you might want to disable scrolling if you don't want the viewport to",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1380,
+      "text": "/// move. Explicit jumps can opt into revealing folded destinations with [`Self::unfold`].",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1402,
+      "text": "/// Reveals the selected ranges and their folded buffers before scrolling.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1403,
+      "text": "/// Also applies when selections are unchanged; deferred changes reveal the final selections.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1630,
+      "text": "// selections, scroll behavior, was newest selection reversed",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1640,
+      "text": "// disable temporarily to allow changing selections without losing the stack",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1857,
+      "text": "/// Creates a new auto-height editor with a minimum number of lines but no maximum.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 1858,
+      "text": "/// The editor grows as tall as needed to fit its content.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 2105,
+      "text": "// The per-change selection broadcast is skipped while the",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 2106,
+      "text": "// project is unshared, so re-publish current selections",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 2107,
+      "text": "// once it becomes (re)shared.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 2149,
+      "text": "// todo(lw): Non singletons",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 2724,
+      "text": "// skip adding the initial selection to selection history",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 2853,
+      "text": "// Disable vim contexts when a sub-editor (e.g. rename/inline assistant) is focused.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3112,
+      "text": "/// Detaches a task and shows an error notification in the workspace if available,",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3113,
+      "text": "/// otherwise just logs the error.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3130,
+      "text": "/// Returns the workspace serialization ID if this editor should be serialized.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3242,
+      "text": "/// Shrinks the sticky gutter width down to fit the current content and keeps latching from",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3243,
+      "text": "/// there, so a settled search snaps to its real width instead of staying stuck at the widest",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3244,
+      "text": "/// line number seen mid-typing.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3351,
+      "text": "// Disrupt blink for immediate user feedback that the cursor shape has changed",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3369,
+      "text": "/// Returns the anchor to use as the rename target for a selection.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3370,
+      "text": "///",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3371,
+      "text": "/// In selection-based modes, like vim's visual mode and helix, the rendered",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3372,
+      "text": "/// block cursor sits one position to the left of the selection's head,",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3373,
+      "text": "/// since the head is the exclusive end of a forward selection. Using the",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3374,
+      "text": "/// head",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3375,
+      "text": "/// directly would place the rename one character past the symbol, for",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3376,
+      "text": "/// example, trailing whitespace, so for a non-empty forward selection we",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3377,
+      "text": "/// shift one point left to land back on the symbol under the cursor.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3469,
+      "text": "/// Inserted text is normalized to LF line endings before being applied.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3470,
+      "text": "/// Normalize before measuring inserted text for post-edit offsets.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3676,
+      "text": "// If the project transaction's edits are all contained within this editor, then",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3677,
+      "text": "// avoid opening a new editor to display them.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3775,
+      "text": "// this might look odd to put on the background thread, but",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3776,
+      "text": "// `surrounding_word` can be quite expensive as it calls into",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3777,
+      "text": "// tree-sitter language scopes",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3893,
+      "text": "// When the current selection was set by search navigation, suppress selection",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3894,
+      "text": "// occurrence highlights to avoid confusing non-matching occurrences with actual",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3895,
+      "text": "// search results (e.g. `^something` matches 3 line-start occurrences, but a",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3896,
+      "text": "// literal highlight would also mark a mid-line \"something\" that never matched",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3897,
+      "text": "// the regex). A manual selection made by the user clears this flag, restoring",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3898,
+      "text": "// the normal occurrence-highlight behavior.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 3908,
+      "text": "// If the selection spans multiple rows OR it is empty",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 4164,
+      "text": "// Ensure that the edit prediction preview is updated, even when not",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 4165,
+      "text": "// enabled, if there's an active edit prediction preview.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 4291,
+      "text": "// Skip folded indicators, unless it's the starting line of a fold.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 4390,
+      "text": "/// Get all display points of breakpoints that will be rendered within editor",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 4391,
+      "text": "///",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 4392,
+      "text": "/// This function is used to handle overlaps between breakpoints and Code action/runner symbol.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 4393,
+      "text": "/// It's also used to set the color of line numbers with breakpoints to the breakpoint color.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 4394,
+      "text": "/// TODO debugger: Use this function to color toggle symbols that house nested breakpoints",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 4890,
+      "text": "// Fill in the environmental variables from the tree-sitter captures",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 5091,
+      "text": "// Reverse order so that the first range is the newest created selection.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 5092,
+      "text": "// Completions will use it and autoscroll will prioritize it.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 5102,
+      "text": "// If we're already at the last tabstop and it's at the end of the snippet,",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 5103,
+      "text": "// we're done, we don't need to keep the state around.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 5122,
+      "text": "// Check whether the just-entered snippet ends with an auto-closable bracket.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 5226,
+      "text": "// Reverse order so that the first range is the newest created selection.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 5227,
+      "text": "// Completions will use it and autoscroll will prioritize it.",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 5237,
+      "text": "// If snippet state is not at the last tabstop, push it back on the stack",
+      "v_files": [
+        "editorcore/state_comments.v"
+      ]
+    },
+    {
+      "source_line": 5424,
+      "text": "// If cursor is after a list prefix, make selection non-empty to trigger line indent",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5444,
+      "text": "// If the selection is non-empty, then increase the indentation of the selected lines.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5456,
+      "text": "// Don't do anything if already at suggested indent",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5457,
+      "text": "// and there is any other cursor which is not",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5465,
+      "text": "// Adjust line and move cursor to suggested indent",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5466,
+      "text": "// if cursor is not at suggested indent",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5484,
+      "text": "// If current indent is more than suggested indent",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5485,
+      "text": "// only move cursor to current indent and skip indent",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5493,
+      "text": "// Otherwise, insert a hard or soft tab.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5581,
+      "text": "// If a selection ends at the beginning of a line, don't indent",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5582,
+      "text": "// that last line.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5587,
+      "text": "// Avoid re-indenting a row that has already been indented by a",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5588,
+      "text": "// previous selection, but still update this selection's column",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5589,
+      "text": "// to reflect that indentation.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5628,
+      "text": "// Update this selection's endpoints to reflect the indentation.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5666,
+      "text": "// Avoid re-outdenting a row that has already been outdented by a",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5667,
+      "text": "// previous selection.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5752,
+      "text": "// Accumulate contiguous regions of rows that we want to delete.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5766,
+      "text": "// If there's a line after the range, delete the \\n from the end of the row range",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5772,
+      "text": "// If there isn't a line after the range, delete the \\n from the line before the",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5773,
+      "text": "// start of the row range",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5840,
+      "text": "// Treat single line selections as if they include the next line. Otherwise this action",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5841,
+      "text": "// would do nothing for single line selections individual cursors.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5845,
+      "text": "// If the selection ends at the start of a line, it's logically at the end of the",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5846,
+      "text": "// previous line (plus its newline).",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 5847,
+      "text": "// Don't include the end line unless there's only one line selected.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 6030,
+      "text": "// No selection can be in a language with wrap characters when neither the buffer nor the",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 6031,
+      "text": "// diff base text shown in its expanded deleted hunks has one.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 6197,
+      "text": "// Every entry in this menu either requires a worktree-file-backed buffer",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 6198,
+      "text": "// (breakpoints, bookmarks, run to cursor) or is meaningless without one",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 6199,
+      "text": "// (git blame), so don't open it for e.g. untitled buffers.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 6503,
+      "text": "// There might be multiple cursors on the same line; all of them should have the same anchors though as their breakpoints positions, which makes it possible to sort and dedup the list.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 6623,
+      "text": "// Calculate target_x => position that the selections will go",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 6626,
+      "text": "// Skip rows that don't have this column",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 6639,
+      "text": "// Collect edits for this column",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 6642,
+      "text": "// Skip rows that don't have this column",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7037,
+      "text": "// Selections must change based on added and removed line count",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7062,
+      "text": "// Recalculate offsets on newly edited buffer",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7140,
+      "text": "// Allocates a reasonably sized scratch buffer once for the whole loop",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7142,
+      "text": "// Avoids recomputing spaces that could be inserted many times",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7159,
+      "text": "// \\t are converted to spaces depending on the current column",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7166,
+      "text": "// If we dont append before break, the character is consumed",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7177,
+      "text": "// Append the rest of the line and replace old reference with new one",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7195,
+      "text": "// Allocates a reasonably sized buffer once for the whole loop",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7197,
+      "text": "// Avoids recomputing spaces that could be inserted many times",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7211,
+      "text": "// Keep track of spaces. Append \\t when we reach tab_size",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7224,
+      "text": "// Dont append it yet, we might have remaining spaces",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7235,
+      "text": "// Remaining spaces that didn't make a full tab stop",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7239,
+      "text": "// If we consume an extra character that was not indentation, add it back",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7243,
+      "text": "// Append the rest of the line and replace old reference with new one",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7471,
+      "text": "// Expanding cursors to words can make selections overlap, e.g. several",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7472,
+      "text": "// cursors in one word. Overlapping edits would be applied once per",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7473,
+      "text": "// selection and duplicate the text, so transform each merged range once.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7581,
+      "text": "// duplicate line-wise",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7583,
+      "text": "// Avoid duplicating the same lines twice.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7594,
+      "text": "// Copy the text from the selected row region and splice it either at the start",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7595,
+      "text": "// or end of the region.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7605,
+      "text": "// When duplicating upward, we need to insert before the current line.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7606,
+      "text": "// If we're on the last line and it doesn't end with a newline,",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7607,
+      "text": "// we need to add a newline before the duplicated content.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7625,
+      "text": "// duplicate character-wise",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7638,
+      "text": "// When duplicating upward with whole lines, move the cursor to the duplicated line",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7648,
+      "text": "// Group contiguous selections together to find the total row span",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7664,
+      "text": "// Move all selections in this group up by the total number of duplicated rows",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7737,
+      "text": "// Find all the selections that span a contiguous row range",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7745,
+      "text": "// Move the text spanned by the row range to be before the line preceding the row range",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7759,
+      "text": "// Don't move lines across excerpts",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7781,
+      "text": "// Move selections up",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7790,
+      "text": "// Move folds up",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7805,
+      "text": "// If we didn't move line(s), preserve the existing selections",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7850,
+      "text": "// Find all the selections that span a contiguous row range",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7858,
+      "text": "// Move the text spanned by the row range to be after the last line of the row range",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7866,
+      "text": "// Don't move lines across excerpt boundaries",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7873,
+      "text": "// Drop trailing newline",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7884,
+      "text": "// Move selections down",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7893,
+      "text": "// Move folds down",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 7908,
+      "text": "// If we didn't move line(s), preserve the existing selections",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 8235,
+      "text": "// Position the selection in the rename editor so that it matches the current selection.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 8442,
+      "text": "// Update the selection to match the position of the selection inside",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 8443,
+      "text": "// the rename editor.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 8478,
+      "text": "// A pending selection alone does not count, as in the general case below.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 8495,
+      "text": "// Selections are ordered, so this collapses each run of selections in the same buffer",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 8496,
+      "text": "// into a single range formatting check. `Itertools::dedup` would read a whole run",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 8497,
+      "text": "// before yielding its buffer.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 8601,
+      "text": "// default to selections as they were after the last edit, if we have them,",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 8602,
+      "text": "// instead of how they are now.",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 8603,
+      "text": "// This will make it so that editing, moving somewhere else, formatting, then undoing the format",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 8604,
+      "text": "// will take you back to where you made the last edit, instead of staying where you scrolled",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 8708,
+      "text": "// check if we need this",
+      "v_files": [
+        "editorcore/editing_comments.v"
+      ]
+    },
+    {
+      "source_line": 9189,
+      "text": "// A selection that spans multiple buffers has no single location,",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9190,
+      "text": "// so fall back to the buffer the latest cursor is in.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9316,
+      "text": "/// Adds a row highlight for the given range. If a row has multiple highlights, the",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9317,
+      "text": "/// last highlight added will be used.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9318,
+      "text": "///",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9319,
+      "text": "/// If the range ends at the beginning of a line, then that line will not be highlighted.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9338,
+      "text": "// If this range intersects with the preceding highlight, then merge it with",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9339,
+      "text": "// the preceding highlight. Otherwise insert a new highlight.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9373,
+      "text": "// If any of the following highlights intersect with this one, merge them.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9398,
+      "text": "/// Remove any highlighted row ranges of the given type that intersect the",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9399,
+      "text": "/// given ranges.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9429,
+      "text": "/// Clear all anchor ranges for a certain highlight context type, so no corresponding rows will be highlighted.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9434,
+      "text": "/// For a highlight given context type, gets all anchor ranges that will be used for row highlighting.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9446,
+      "text": "/// Merges all anchor ranges for all context types ever set, picking the last highlight added in case of a row conflict.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9447,
+      "text": "/// Returns a map of display rows that are highlighted and their corresponding highlight color.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9448,
+      "text": "/// Allows to ignore certain kinds of highlights.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9487,
+      "text": "// Search within `..end_index` so a highlight whose anchors",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9488,
+      "text": "// have drifted to `start > end` can't produce an inverted",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9489,
+      "text": "// slice; the filter below drops it either way.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9783,
+      "text": "/// Returns all background highlights for a given range.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9784,
+      "text": "///",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9785,
+      "text": "/// The order of highlights is not deterministic, do sort the ranges if needed for the logic.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 9862,
+      "text": "/// Get the text ranges corresponding to the redaction query",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 10144,
+      "text": "// Clean up orphaned review comments after edits",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 10270,
+      "text": "// No event exists for a buffer detaching from a language server: a switch",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 10271,
+      "text": "// to a language with no server emits neither LanguageServerRemoved nor",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 10272,
+      "text": "// LanguageServerBufferRegistered, so the language change itself is the only",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 10273,
+      "text": "// signal that this buffer's server set changed. Run the same LSP data sweep",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 10274,
+      "text": "// as those events do, or hints and colors from the old server stay visible.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 10722,
+      "text": "// We defer the pane interaction because we ourselves are a workspace item",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 10723,
+      "text": "// and activating a new item causes the pane to call a method on us reentrantly,",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 10724,
+      "text": "// which panics if we're on the stack.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 10742,
+      "text": "// If project file is none workspace.open_project_item will fail to open the excerpt",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 10743,
+      "text": "// in a pre existing workspace item if one exists, because Buffer entity_id will be None",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 10744,
+      "text": "// so we check if there's a tab match in that case first",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 10747,
+      "text": "// Handle file-less buffers separately: those are not really the project items, so won't have a project path or entity id,",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 10748,
+      "text": "// so `workspace.open_project_item` will never find them, always opening a new editor.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 10749,
+      "text": "// Instead, we try to activate the existing editor in the pane first.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 10865,
+      "text": "// If None, we are in a file without an extension",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 10917,
+      "text": "/// Copy the highlighted chunks to the clipboard as JSON. The format is an array of lines,",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 10918,
+      "text": "/// with each line being an array of {text, highlight} objects.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11294,
+      "text": "// Get file path for path-based fold lookup",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11301,
+      "text": "// Try file_folds (path-based) first, fallback to editor_folds (migration)",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11311,
+      "text": "// Found old editor_folds data, will migrate to file_folds",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11317,
+      "text": "// No file path, try editor_folds as fallback",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11326,
+      "text": "// Helper: search for fingerprint in buffer, return offset if found",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11328,
+      "text": "// Ensure we start at a character boundary (defensive)",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11347,
+      "text": "// Track search position to handle duplicate fingerprints correctly.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11348,
+      "text": "// Folds are stored in document order, so we advance after each match.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11351,
+      "text": "// Collect db_folds for migration (only folds with valid fingerprints)",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11357,
+      "text": "// Skip folds without fingerprints (old data before migration)",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11362,
+      "text": "// Fast path: check if fingerprints match at stored offsets",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11363,
+      "text": "// Note: end_fp is content BEFORE fold end, so check at (stored_end - efp_len)",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11372,
+      "text": "// Offsets unchanged, use stored values",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11375,
+      "text": "// Short fold: identical fingerprints can only match once per search",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11376,
+      "text": "// Use stored fold length to compute new_end",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11382,
+      "text": "// Slow path: search for fingerprints in buffer",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11384,
+      "text": "// Search for end_fp after start, then add efp_len to get actual fold end",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11390,
+      "text": "// Advance search position for next fold",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11393,
+      "text": "// Validate fold makes sense (end must be after start)",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11398,
+      "text": "// Collect for migration if needed",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11413,
+      "text": "// Migrate from editor_folds to file_folds if we loaded from old table",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11433,
+      "text": "// skip adding the initial selection to selection history",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11714,
+      "text": "// In a multi-buffer layout, we don't want to include the filename in the breadcrumbs",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11806,
+      "text": "/// Returns the current cursor's vertical offset, in display rows, from the",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11807,
+      "text": "/// top of the visible viewport.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11808,
+      "text": "/// Returns `None` if the cursor is not currently on screen.",
+      "v_files": [
+        "editorcore/editor_events_comments.v"
+      ]
+    },
+    {
+      "source_line": 11839,
+      "text": "// Workaround for typescript language server issues so that methods don't expand within",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 11840,
+      "text": "// strings and functions with type expressions. The previous point is used because the query",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 11841,
+      "text": "// for function identifier doesn't match when the cursor is immediately after. See PR #30312",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 11980,
+      "text": "/// Whether local selection changes need to be broadcast to other",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 11981,
+      "text": "/// participants. Defaults to `true`; hubs that can be certain there is no",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 11982,
+      "text": "/// audience (e.g. an unshared local project) override this so the editor can",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 11983,
+      "text": "/// skip the per-keystroke `set_active_selections` work, which is",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 11984,
+      "text": "/// `O(selections)` and pure overhead when nobody is observing.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 11996,
+      "text": "// `is_shared()` is true for a host that has shared the project and for a",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 11997,
+      "text": "// collab guest, and stays correct even before peer-join notifications",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 11998,
+      "text": "// have propagated locally (unlike a live collaborator count). A purely",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 11999,
+      "text": "// local project has no audience, so selections need not be broadcast.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12264,
+      "text": "// Fallback on using TreeSitter info to determine identifier range",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12560,
+      "text": "// Avoid flicker-like gutter resizes when the line number gains another digit by",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12561,
+      "text": "// only resizing the gutter on files with > 10**min_line_number_digits lines.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12594,
+      "text": "// runnables, breakpoints and bookmarks are shown in the same place",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12595,
+      "text": "// if all three are there only the runnable is shown",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12632,
+      "text": "/// Returns the line delta from `base` to `line` in the multibuffer, ignoring wrapped lines.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12633,
+      "text": "///",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12634,
+      "text": "/// This is positive if `base` is before `line`.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12667,
+      "text": "/// Returns the unsigned relative line number to display for each row in `rows`.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12668,
+      "text": "///",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12669,
+      "text": "/// Wrapped rows are excluded from the hashmap if `count_relative_lines` is `false`.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12687,
+      "text": "// We find the first row that actually passes the filter and calculate its",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12688,
+      "text": "// delta independently. This ensures accuracy when scrolling, as the first",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12689,
+      "text": "// visible row in `rows` might be a wrap part that is filtered out, which",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12690,
+      "text": "// would otherwise offset the counter for subsequent lines if we used",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12691,
+      "text": "// `rows.start` as the base for enumeration.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12706,
+      "text": "// Even if we don't number this line, it still counts as a unit",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12707,
+      "text": "// of distance for the relative numbers of lines below it.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12712,
+      "text": "// We want to ensure here that the current line has absolute",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12713,
+      "text": "// numbering, even if we are in a soft-wrapped line. With the",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12714,
+      "text": "// exception that if we are in a deleted line, we should number this",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12715,
+      "text": "// relative with 0, as otherwise it would have no line number at all",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12752,
+      "text": "/// Emitted when the stored review comments change (added, removed, or updated).",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12754,
+      "text": "/// The new total count of review comments.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12788,
+      "text": "/// Emitted when an underlying buffer changes, including edits made through another editor.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12790,
+      "text": "/// Emitted when this editor creates, undoes, or redoes an edit transaction.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12792,
+      "text": "/// The transaction that changed the editor's buffer.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 13218,
+      "text": "/// If select range has more than one line, we",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 13219,
+      "text": "/// just point the cursor to range.start.",
+      "v_files": [
+        "editorcore/source_comments.v"
+      ]
+    }
+  ]
+}

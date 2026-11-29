@@ -1,6 +1,6 @@
 Module {
 	name: 'zed_v'
-	description: 'Ownership-checked V translations of Zed ACP thread, conversation view, workspace, LSP store, Git panel, ThreadView, editor element, agent panel, Git store and settings pages'
-	version: '0.10.1'
+	description: 'Ownership-checked V translations of Zed ACP thread, conversation view, workspace, LSP store, Git panel, ThreadView, editor element, agent panel, Git store, settings pages and editor core'
+	version: '0.12.0'
 	license: 'GPL-3.0-or-later'
 }

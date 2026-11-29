@@ -10,6 +10,7 @@ import gitstore
 import workspace
 import lspstore
 import settingspage
+import editorcore
 
 fn main() {
 	$if !ownership ? {
@@ -20,6 +21,12 @@ fn main() {
 	}
 	settings_pages := settingspage.settings_data(&settings_context)
 	println('Settings catalogue: ${settings_pages.len} pages; language pages: ${settingspage.all_language_names(&settings_context).len}')
+	mut core_context := editorcore.EditorContext{}
+	mut core_window := editorcore.EditorWindow{ id: 12 }
+	editorcore.init(mut core_context)
+	core_editor := editorcore.Editor.for_buffer(editorcore.BufferSnapshot{ id: 12, text: 'fn main() {\n}\n', language: 'V' }, none, mut core_window, mut core_context)
+	core_element := core_editor.render(&core_context)
+	println('Editor core: ${core_editor.buffer.max_point().row + 1} lines; selections: ${core_editor.selections.len}; rendered editor: ${core_element.editor_id}')
 	mut cx := acpthread.App{}
 	mut demo := acpthread.new_acp_thread(none, 'Ownership-checked ACP thread', none,
 		acpthread.AgentConnection{}, acpthread.Project{}, acpthread.ActionLog{},
