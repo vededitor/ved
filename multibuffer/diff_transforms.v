@@ -261,7 +261,7 @@ pub fn (mut buffer MultiBuffer) sync(mut cx Runtime) {
 	ids := buffer.changed_buffers.keys()
 	if ids.len == 0 { return }
 	buffer.changed_buffers.clear()
-	edits := sync_from_buffer_changes(mut buffer.snapshot_state, buffer.buffers, buffer.diffs, ids, &cx)
+	edits := sync_from_buffer_changes(mut buffer.snapshot_state, &buffer.buffers, &buffer.diffs, ids, &cx)
 	buffer.publish(edits, mut cx)
 }
 
@@ -270,9 +270,9 @@ pub fn (mut buffer MultiBuffer) sync_mut(mut cx Runtime) &MultiBufferSnapshot {
 	return &buffer.snapshot_state
 }
 
-pub fn sync_from_buffer_changes(mut snapshot MultiBufferSnapshot, buffers map[u64]BufferState, diffs map[u64]DiffState, changed []u64, cx &Runtime) []TextEdit {
+pub fn sync_from_buffer_changes(mut snapshot MultiBufferSnapshot, buffers &map[u64]BufferState, diffs &map[u64]DiffState, changed []u64, cx &Runtime) []TextEdit {
 	for id in changed {
-		if state := diffs[id] {
+		if state := borrow_diff_state(diffs, id) {
 			mut refresh := false
 			if index := find_diff_state(snapshot.diffs, id) {
 				old := &snapshot.diffs[index]

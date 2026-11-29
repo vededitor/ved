@@ -148,6 +148,7 @@ pub fn (mut panel ProjectPanel) deploy_context_menu(placement ContextMenuPlaceme
 	cx.focus(focus)
 	cx.emit(NativeEffect{ kind: .subscribe, id: subscription, other_id: panel.id, message: 'context_menu.dismiss' })
 	panel.context_menu = DeployedContextMenu{ menu: menu_id, position: position, anchor: anchor, subscription: subscription, focus_handle: focus, items: items }
+	if menu := panel.context_menu_snapshot() { panel.retain_menu(&menu) }
 	cx.notify(panel.id)
 }
 
@@ -173,6 +174,7 @@ pub fn (mut panel ProjectPanel) open_context_menu(mut cx PanelContext) {
 
 pub fn (mut panel ProjectPanel) drop_context_menu(mut cx PanelContext) {
 	if menu := panel.context_menu_snapshot() {
+		panel.forget_menu(menu.subscription)
 		panel.context_menu = none
 		cx.emit(NativeEffect{ kind: .unsubscribe, id: menu.subscription })
 		cx.release_id(menu.menu)

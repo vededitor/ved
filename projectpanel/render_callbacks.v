@@ -12,7 +12,7 @@ fn secondary(modifiers Modifiers, macos bool) bool {
 }
 
 pub fn (mut panel ProjectPanel) invoke_callback(callback Callback, event UiEvent, mut cx PanelContext) CallbackResult {
-	if !panel.alive || callback.weak_panel != panel.id { return CallbackResult{} }
+	if !panel.alive || !callback.weak_panel.matches(&panel) { return CallbackResult{} }
 	match callback.kind {
 		.workspace_file_history {
 			if panel.workspace_alive(&cx) {
@@ -86,7 +86,7 @@ pub fn (mut panel ProjectPanel) invoke_callback(callback Callback, event UiEvent
 						name = component
 					}
 				}
-				return CallbackResult{ drag_view: DraggedProjectEntryView{ selection: callback.selection, chevron: details.chevron, icon: details.icon, filename: name, click_offset: event.click_offset, selections: callback.marked_selections.clone() } }
+				return CallbackResult{ drag_view: DraggedProjectEntryView{ selection: callback.selection, chevron: details.chevron, icon: details.icon, filename: name, click_offset: event.click_offset, selections: callback.marked_selections.snapshot() } }
 			}
 		}
 		.external_drag_payload {

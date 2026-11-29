@@ -331,6 +331,14 @@ pub fn (mut s Sidebar) rebuild_contents() ! {
 		headers << entries.len
 		entries << ListEntry{ kind: .project_header, header: ProjectHeader{ key: group.key.clone(), label: label, highlight_positions: header_positions, has_running_threads: running, waiting_thread_count: waiting, has_notifications: has_thread_notifications || has_terminal_notifications, is_active: active, has_threads: has_threads } }
 		if query.len == 0 && collapsed { continue }
+		// Acquire native ownership once the owned builders are ready for
+		// publication. All preceding filtering/metadata scans borrow data only.
+		for mut thread_row in threads {
+			thread_row.workspace = s.own_workspace(thread_row.workspace.clone())
+		}
+		for mut terminal in terminals {
+			terminal.workspace = s.own_workspace(terminal.workspace.clone())
+		}
 		push_entries_by_display_time(mut entries, terminals, threads, mut current_sessions, mut current_threads)
 	}
 	for id in notified.keys() { if id !in current_threads { notified.delete(id) } }
@@ -345,22 +353,8 @@ pub fn (mut s Sidebar) rebuild_contents() ! {
 }
 
 fn (mut s Sidebar) replace_contents(contents SidebarContents) {
-	for entry in s.state.contents.entries.clone() {
-		if entry.kind == .thread_row {
-			if id := entry.thread_row.workspace.open_id() { s.release_entity(id) }
-		}
-		if entry.kind == .terminal {
-			if id := entry.terminal.workspace.open_id() { s.release_entity(id) }
-		}
-	}
-	for entry in contents.entries {
-		if entry.kind == .thread_row {
-			if id := entry.thread_row.workspace.open_id() { s.retain_entity(id) }
-		}
-		if entry.kind == .terminal {
-			if id := entry.terminal.workspace.open_id() { s.retain_entity(id) }
-		}
-	}
+	// Row clones retain their own workspace leases. Replacing this list drops
+	// only this owner's references; archived/menu snapshots may still own rows.
 	s.state.contents = contents
 }
 
@@ -371,10 +365,10 @@ pub fn thread_display_time(metadata &ThreadMetadata) i64 {
 pub fn display_time(entry &ListEntry) i64 {
 	return match entry.kind {
 		.thread_row {
-			if entry.thread_row.draft == ?DraftKind(.empty) {
+			if entry.thread_row.get().draft == ?DraftKind(.empty) {
 				i64(9223372036854775807)
 			} else {
-				thread_display_time(&entry.thread_row.metadata)
+				thread_display_time(&entry.thread_row.get().metadata)
 			}
 		}
 		.terminal { entry.terminal.metadata.created_at }
@@ -394,8 +388,8 @@ fn compare_time(a i64, b i64) int {
 
 pub fn push_entries_by_display_time(mut entries []ListEntry, terminals []TerminalEntry, threads []ThreadEntry, mut sessions map[string]bool, mut ids map[u64]bool) {
 	mut rows := []ListEntry{}
-	for terminal in terminals { rows << list_entry_from_terminal(terminal.clone()) }
-	for thread_row in threads { rows << list_entry_from_thread(thread_row.clone()) }
+	for terminal in terminals { rows << list_entry_from_terminal(terminal) }
+	for thread_row in threads { rows << list_entry_from_thread(thread_row) }
 	// Stable merge order preserves terminals before threads for equal timestamps.
 	for i in 1 .. rows.len {
 		mut j := i
@@ -408,8 +402,8 @@ pub fn push_entries_by_display_time(mut entries []ListEntry, terminals []Termina
 	}
 	for row in rows {
 		if row.kind == .thread_row {
-			if sid := row.thread_row.metadata.session_snapshot() { sessions[sid] = true }
-			ids[row.thread_row.metadata.thread_id] = true
+			if sid := row.thread_row.get().metadata.session_snapshot() { sessions[sid] = true }
+			ids[row.thread_row.get().metadata.thread_id] = true
 		}
 		entries << row
 	}

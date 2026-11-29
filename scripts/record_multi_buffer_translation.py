@@ -124,7 +124,7 @@ def v_functions():
             receiver = match[1]
             symbol = match[2]
             if receiver:
-                typ = receiver.split()[-1].lstrip('&')
+                typ = receiver.split('[', 1)[0].split()[-1].lstrip('&')
                 symbol = typ + '.' + symbol
             found[symbol] = {'file': str(path.relative_to(ROOT)), 'line': data.count('\n', 0, match.start()) + 1}
         for match in re.finditer(r'^pub interface (\w+)', data, re.M):

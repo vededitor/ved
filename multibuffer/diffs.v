@@ -9,7 +9,7 @@ pub:
 	base_text_changed_range ?OffsetRange
 }
 
-pub fn (state DiffState) snapshot(id u64, cx &Runtime) DiffStateSnapshot {
+pub fn (state &DiffState) snapshot(id u64, cx &Runtime) DiffStateSnapshot {
 	diff := cx.diff_snapshot(state.diff.id) or { panic('missing native diff snapshot') }
 	mut main := ?BufferSnapshot(none)
 	if handle := state.main_buffer {
@@ -24,21 +24,22 @@ pub fn new_diff_state(id u64, owner WeakHandle, main_buffer ?u64, mut cx Runtime
 	mut weak := ?WeakHandle(none)
 	if buffer_id := main_buffer {
 		retained := cx.retain(buffer_id, .buffer)
-		main = retained
 		weak = retained.downgrade()
+		main = retained
 	}
-	subscription := cx.observe(owner, handle, true, main_buffer != none, weak)
+	subscription := cx.observe(&owner, &handle, true, main_buffer != none, weak)
 	return DiffState{ diff: handle, main_buffer: main, subscription: subscription }
 }
 
 pub fn (mut buffer MultiBuffer) observe_diff_event(subscription_id u64, event DiffEvent, mut cx Runtime) {
-	observer := cx.observers[subscription_id] or { return }
-	if !observer.diff || observer.owner.id != buffer.id || !cx.owner_alive(observer.owner) || event.base_text_changed {
+	if subscription_id !in cx.observers { return }
+	observer := cx.observers[subscription_id].clone()
+	if !observer.diff || observer.owner.id != buffer.id || !cx.owner_alive(&observer.owner) || event.base_text_changed {
 		return
 	}
 	if observer.inverted {
 		if weak := observer.main_buffer {
-			main := cx.upgrade(weak) or { return }
+			main := cx.upgrade(&weak) or { return }
 			buffer.inverted_buffer_diff_changed(observer.target.id, main.id, event.base_text_changed_range, mut cx)
 			cx.release(main)
 		} else {
@@ -92,10 +93,8 @@ pub fn (mut buffer MultiBuffer) inverted_buffer_diff_changed(diff_id u64, main_b
 }
 
 fn (mut buffer MultiBuffer) replace_diff(id u64, state DiffState, mut cx Runtime) {
-	if old := buffer.diffs[id] {
+	if old := borrow_diff_state(&buffer.diffs, id) {
 		cx.observers.delete(old.subscription)
-		cx.release(old.diff)
-		if main := old.main_buffer { cx.release(main) }
 	}
 	buffer.diffs[id] = state
 }
@@ -103,7 +102,7 @@ fn (mut buffer MultiBuffer) replace_diff(id u64, state DiffState, mut cx Runtime
 pub fn (mut buffer MultiBuffer) add_diff(diff_id u64, mut cx Runtime) {
 	diff := cx.diff_snapshot(diff_id) or { panic('missing diff snapshot') }
 	id := diff.buffer_id
-	if existing := buffer.diffs[id] {
+	if existing := borrow_diff_state(&buffer.diffs, id) {
 		if existing.diff.id == diff_id { return }
 	}
 	buffer.buffer_diff_changed(diff_id, TextAnchorRange{ start: TextAnchor{ buffer_id: id, kind: .min }, end: TextAnchor{ buffer_id: id, kind: .max, bias: .right } }, mut cx)
@@ -122,7 +121,7 @@ pub fn (mut buffer MultiBuffer) add_inverted_diff(diff_id u64, main_buffer_id u6
 }
 
 pub fn (buffer &MultiBuffer) diff_for(id u64, mut cx Runtime) ?StrongHandle {
-	state := buffer.diffs[id] or { return none }
+	state := borrow_diff_state(&buffer.diffs, id) or { return none }
 	return cx.retain(state.diff.id, .diff)
 }
 

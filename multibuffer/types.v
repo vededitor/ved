@@ -432,51 +432,51 @@ pub:
 	has_trailing_newline bool
 }
 
-pub struct MultiBufferCursor {
-	snapshot &MultiBufferSnapshot = unsafe { nil }
+pub struct MultiBufferCursor[^a] {
+	snapshot &^a MultiBufferSnapshot
 pub mut:
 	excerpt_index   int
 	transform_index int
 	cached_region   ?MultiBufferRegion
 }
 
-pub struct MultiBufferRows {
-	snapshot &MultiBufferSnapshot = unsafe { nil }
+pub struct MultiBufferRows[^a] {
+	snapshot &^a MultiBufferSnapshot
 mut:
 	point        Point
 	is_empty     bool
 	is_singleton bool
-	cursor       MultiBufferCursor
+	cursor       MultiBufferCursor[^a]
 }
 
-pub struct MultiBufferChunks {
-	snapshot &MultiBufferSnapshot = unsafe { nil }
+pub struct MultiBufferChunks[^a] {
+	snapshot &^a MultiBufferSnapshot
 mut:
 	range                OffsetRange
 	excerpt_offset_range OffsetRange
-	cursor               MultiBufferCursor
+	cursor               MultiBufferCursor[^a]
 	language_aware       LanguageAwareStyling
 }
 
-pub struct ReversedMultiBufferChunks {
-	snapshot &MultiBufferSnapshot = unsafe { nil }
+pub struct ReversedMultiBufferChunks[^a] {
+	snapshot &^a MultiBufferSnapshot
 mut:
-	cursor MultiBufferCursor
+	cursor MultiBufferCursor[^a]
 	start  int
 	offset int
 }
 
-pub struct MultiBufferBytes {
+pub struct MultiBufferBytes[^a] {
 mut:
 	range  OffsetRange
-	chunks MultiBufferChunks
+	chunks MultiBufferChunks[^a]
 	chunk  []u8
 }
 
-pub struct ReversedMultiBufferBytes {
+pub struct ReversedMultiBufferBytes[^a] {
 mut:
 	range  OffsetRange
-	chunks ReversedMultiBufferChunks
+	chunks ReversedMultiBufferChunks[^a]
 	chunk  []u8
 }
 
@@ -511,6 +511,29 @@ pub:
 
 pub struct BufferAnchor {
 pub:
+	buffer_id u64
+	anchor    TextAnchor
+}
+
+// Owner-level location queries return Rust's (Entity<Buffer>, coordinate)
+// pair: the result owns a shared native handle as well as its coordinate.
+pub struct OwnedBufferPosition implements Owned {
+pub:
+	buffer    StrongHandle
+	buffer_id u64
+	offset    int
+}
+
+pub struct OwnedBufferPoint implements Owned {
+pub:
+	buffer    StrongHandle
+	buffer_id u64
+	point     Point
+}
+
+pub struct OwnedBufferAnchor implements Owned {
+pub:
+	buffer    StrongHandle
 	buffer_id u64
 	anchor    TextAnchor
 }

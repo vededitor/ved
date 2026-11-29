@@ -1,0 +1,15 @@
+// expect: cannot return a reference to local storage
+module main
+
+import sidebar
+
+fn escaped_row() &sidebar.ThreadEntry {
+	row := sidebar.list_entry_from_thread(sidebar.ThreadEntry{
+		metadata: sidebar.ThreadMetadata{ title: 'owned title'.to_owned() }
+	})
+	return row.thread()
+}
+
+fn main() {
+	println(escaped_row().metadata.thread_id)
+}

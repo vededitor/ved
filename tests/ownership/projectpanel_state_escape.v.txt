@@ -1,0 +1,13 @@
+// expect: cannot return a reference to local storage
+module main
+
+import projectpanel
+
+fn escaped_state() &projectpanel.State {
+	panel := projectpanel.ProjectPanel{}
+	return panel.read_state()
+}
+
+fn main() {
+	_ = escaped_state()
+}

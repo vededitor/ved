@@ -2,6 +2,8 @@
 // Modified V translation of Zed project_panel.rs; see docs/project_panel_upstream.json.
 module projectpanel
 
+import sync.arc
+
 pub const project_panel_key = 'ProjectPanel'
 pub const new_entry_id = ~u64(0)
 
@@ -740,6 +742,7 @@ pub mut:
 
 pub struct NativeHost implements Owned {
 pub mut:
+	lifecycle fn (effect NativeEffect) = ignore_lifecycle
 	folder_indicators fn (path string, indicator FolderIndicator, expanded bool) !EntryIcons = missing_folder_indicators
 	compare_paths     fn (a &Entry, b &Entry, mode SortMode, order SortOrder) !int           = missing_compare_paths
 	file_icon         fn (path string, is_dir bool, expanded bool) !string                   = missing_file_icon
@@ -751,6 +754,10 @@ pub mut:
 }
 
 pub struct PanelContext implements Owned {
+mut:
+	cleanup_mailbox ?arc.Arc[CleanupMailbox]
+	panel_lifetimes map[u64]WeakPanel
+	cleanup_delivered bool
 pub mut:
 	file_hide_gitignore      ?bool
 	file_hide_hidden         ?bool
@@ -778,6 +785,9 @@ pub mut:
 // One owned object is the only mutable authority for a panel. Render frames,
 // pending futures and native listeners retain IDs, never cloned live panels.
 pub struct ProjectPanel implements Owned {
+mut:
+	lifetime ?arc.Arc[PanelLifetime]
+	weak_lifetime ?arc.Weak[PanelLifetime]
 pub mut:
 	owner_released               bool
 	id                           u64

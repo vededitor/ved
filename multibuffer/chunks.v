@@ -19,13 +19,13 @@ pub fn (buffer &BufferSnapshot) chunks(range OffsetRange, styling LanguageAwareS
 	return buffer.chunk_provider(buffer, range, styling)
 }
 
-pub fn (snapshot &MultiBufferSnapshot) chunks(range OffsetRange, styling LanguageAwareStyling) MultiBufferChunks {
-	mut result := MultiBufferChunks{ snapshot: snapshot, cursor: snapshot.cursor(), language_aware: styling }
+pub fn (snapshot &^a MultiBufferSnapshot) chunks[^a](range OffsetRange, styling LanguageAwareStyling) MultiBufferChunks[^a] {
+	mut result := MultiBufferChunks[^a]{ snapshot: snapshot, cursor: snapshot.cursor(), language_aware: styling }
 	result.seek(range)
 	return result
 }
 
-pub fn (mut chunks MultiBufferChunks) seek(range OffsetRange) {
+pub fn (mut chunks MultiBufferChunks[^a]) seek[^a](range OffsetRange) {
 	assert range.start >= 0 && range.end >= range.start && range.end <= chunks.snapshot.len()
 	end_index := chunks.snapshot.transform_seek(DimensionValue{ offset: range.end }, .right, false)
 	end_prefix := chunks.snapshot.transform_prefix(end_index)
@@ -44,9 +44,9 @@ pub fn (mut chunks MultiBufferChunks) seek(range OffsetRange) {
 	chunks.cursor.seek(range.start)
 }
 
-pub fn (chunks &MultiBufferChunks) offset() int { return chunks.range.start }
+pub fn (chunks &MultiBufferChunks[^a]) offset[^a]() int { return chunks.range.start }
 
-fn (mut chunks MultiBufferChunks) seek_to_excerpt_offset_range(range OffsetRange) {
+fn (mut chunks MultiBufferChunks[^a]) seek_to_excerpt_offset_range[^a](range OffsetRange) {
 	chunks.excerpt_offset_range = range
 }
 
@@ -69,7 +69,7 @@ fn slice_chunk(chunk &Chunk, start int, end int) Chunk {
 	}
 }
 
-fn (mut chunks MultiBufferChunks) next_excerpt_chunk() ?Chunk {
+fn (mut chunks MultiBufferChunks[^a]) next_excerpt_chunk[^a]() ?Chunk {
 	if chunks.excerpt_offset_range.is_empty() { return none }
 	index := chunks.snapshot.excerpt_seek(DimensionValue{ offset: chunks.excerpt_offset_range.start }, .right)
 	if index >= chunks.snapshot.excerpts.len { return none }
@@ -81,7 +81,7 @@ fn (mut chunks MultiBufferChunks) next_excerpt_chunk() ?Chunk {
 	return chunk
 }
 
-pub fn (mut chunks MultiBufferChunks) next() ?Chunk {
+pub fn (mut chunks MultiBufferChunks[^a]) next[^a]() ?Chunk {
 	if chunks.range.start >= chunks.range.end { return none }
 	for {
 		region := chunks.cursor.region() or { return none }
@@ -170,13 +170,13 @@ pub fn (snapshot &MultiBufferSnapshot) chars_at(offset int) []rune {
 	return out
 }
 
-pub fn (snapshot &MultiBufferSnapshot) reversed_chunks_in_range(range OffsetRange) ReversedMultiBufferChunks {
+pub fn (snapshot &^a MultiBufferSnapshot) reversed_chunks_in_range[^a](range OffsetRange) ReversedMultiBufferChunks[^a] {
 	mut cursor := snapshot.cursor()
 	cursor.seek(range.end)
-	return ReversedMultiBufferChunks{ snapshot: snapshot, cursor: cursor, start: range.start, offset: range.end }
+	return ReversedMultiBufferChunks[^a]{ snapshot: snapshot, cursor: cursor, start: range.start, offset: range.end }
 }
 
-pub fn (mut chunks ReversedMultiBufferChunks) next() ?string {
+pub fn (mut chunks ReversedMultiBufferChunks[^a]) next[^a]() ?string {
 	if chunks.offset <= chunks.start { return none }
 	mut region := chunks.cursor.region()?
 	if chunks.offset == region.range.start {
@@ -232,13 +232,13 @@ pub fn (snapshot &MultiBufferSnapshot) contains_str_at(offset int, needle string
 	return matched == needle.len
 }
 
-pub fn (snapshot &MultiBufferSnapshot) bytes_in_range(range OffsetRange) MultiBufferBytes {
+pub fn (snapshot &^a MultiBufferSnapshot) bytes_in_range[^a](range OffsetRange) MultiBufferBytes[^a] {
 	mut chunks := snapshot.chunks(range, LanguageAwareStyling{})
 	first := if chunk := chunks.next() { chunk.text.bytes() } else { []u8{} }
-	return MultiBufferBytes{ range: range, chunks: chunks, chunk: first }
+	return MultiBufferBytes[^a]{ range: range, chunks: chunks, chunk: first }
 }
 
-pub fn (mut bytes MultiBufferBytes) consume(length int) {
+pub fn (mut bytes MultiBufferBytes[^a]) consume[^a](length int) {
 	bytes.range.start += length
 	bytes.chunk = bytes.chunk[length..].clone()
 	if !bytes.range.is_empty() && bytes.chunk.len == 0 {
@@ -246,27 +246,27 @@ pub fn (mut bytes MultiBufferBytes) consume(length int) {
 	}
 }
 
-pub fn (mut bytes MultiBufferBytes) next() ?[]u8 {
+pub fn (mut bytes MultiBufferBytes[^a]) next[^a]() ?[]u8 {
 	if bytes.chunk.len == 0 { return none }
 	out := bytes.chunk.clone()
 	bytes.consume(out.len)
 	return out
 }
 
-pub fn (mut bytes MultiBufferBytes) read(mut destination []u8) int {
+pub fn (mut bytes MultiBufferBytes[^a]) read[^a](mut destination []u8) int {
 	length := int_min(destination.len, bytes.chunk.len)
 	for i in 0 .. length { destination[i] = bytes.chunk[i] }
 	if length > 0 { bytes.consume(length) }
 	return length
 }
 
-pub fn (snapshot &MultiBufferSnapshot) reversed_bytes_in_range(range OffsetRange) ReversedMultiBufferBytes {
+pub fn (snapshot &^a MultiBufferSnapshot) reversed_bytes_in_range[^a](range OffsetRange) ReversedMultiBufferBytes[^a] {
 	mut chunks := snapshot.reversed_chunks_in_range(range)
 	chunk := if first := chunks.next() { first.bytes() } else { []u8{} }
-	return ReversedMultiBufferBytes{ range: range, chunks: chunks, chunk: chunk }
+	return ReversedMultiBufferBytes[^a]{ range: range, chunks: chunks, chunk: chunk }
 }
 
-pub fn (mut bytes ReversedMultiBufferBytes) read(mut destination []u8) int {
+pub fn (mut bytes ReversedMultiBufferBytes[^a]) read[^a](mut destination []u8) int {
 	length := int_min(destination.len, bytes.chunk.len)
 	for i in 0 .. length { destination[i] = bytes.chunk[length - 1 - i] }
 	if length > 0 {
@@ -279,15 +279,15 @@ pub fn (mut bytes ReversedMultiBufferBytes) read(mut destination []u8) int {
 	return length
 }
 
-pub fn (snapshot &MultiBufferSnapshot) row_infos(start_row int) MultiBufferRows {
+pub fn (snapshot &^a MultiBufferSnapshot) row_infos[^a](start_row int) MultiBufferRows[^a] {
 	mut cursor := snapshot.cursor()
 	cursor.seek_point(Point{ row: start_row })
-	mut result := MultiBufferRows{ snapshot: snapshot, is_empty: snapshot.excerpts.len == 0, is_singleton: snapshot.singleton, cursor: cursor }
+	mut result := MultiBufferRows[^a]{ snapshot: snapshot, is_empty: snapshot.excerpts.len == 0, is_singleton: snapshot.singleton, cursor: cursor }
 	result.seek(start_row)
 	return result
 }
 
-pub fn (mut rows MultiBufferRows) seek(row int) {
+pub fn (mut rows MultiBufferRows[^a]) seek[^a](row int) {
 	rows.point = Point{ row: row }
 	rows.cursor.seek_point(rows.point)
 }
@@ -306,7 +306,7 @@ fn expansion(up bool, down bool, start Anchor) ?ExpandInfo {
 	}
 }
 
-pub fn (mut rows MultiBufferRows) next() ?RowInfo {
+pub fn (mut rows MultiBufferRows[^a]) next[^a]() ?RowInfo {
 	if rows.is_empty && rows.point.row == 0 {
 		rows.point = rows.point.add(Point{ row: 1 })
 		return RowInfo{ buffer_row: 0, multibuffer_row: 0 }

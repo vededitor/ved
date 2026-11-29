@@ -278,7 +278,8 @@ pub fn (mut s Sidebar) close_terminal(metadata TerminalThreadMetadata, workspace
 	mut active := false
 	if a := s.active_entry_snapshot() { active = a.is_active_terminal(metadata.terminal_id) }
 	mut neighbor := ?ActivatableEntry(none)
-	for i, entry in s.state.contents.entries {
+	for i in 0 .. s.state.contents.entries.len {
+		entry := &s.state.contents.entries[i]
 		if entry.kind == .terminal && entry.terminal.metadata.terminal_id == metadata.terminal_id {
 			neighbor = s.neighboring_activatable_entry(i)
 			break
@@ -362,8 +363,9 @@ pub fn (mut s Sidebar) remove_draft(draft_id u64, workspace ThreadEntryWorkspace
 	mut active := false
 	if a := s.active_entry_snapshot() { active = a.is_active_thread(draft_id) }
 	mut neighbor := ?ActivatableEntry(none)
-	for i, entry in s.state.contents.entries {
-		if entry.kind == .thread_row && entry.thread_row.metadata.thread_id == draft_id {
+	for i in 0 .. s.state.contents.entries.len {
+		entry := &s.state.contents.entries[i]
+		if entry.kind == .thread_row && entry.thread_row.get().metadata.thread_id == draft_id {
 			neighbor = s.neighboring_activatable_entry(i)
 			break
 		}
@@ -417,7 +419,7 @@ pub fn (mut s Sidebar) remove_draft_entry(id u64, workspace ThreadEntryWorkspace
 pub struct ThreadToArchive implements IClone {
 pub:
 	metadata ?ThreadMetadata
-	entry    ?ThreadEntry
+	entry    ?SharedThreadEntry
 }
 
 pub fn (s &Sidebar) thread_to_archive(session string) ThreadToArchive {
@@ -428,16 +430,17 @@ pub fn (s &Sidebar) thread_to_archive(session string) ThreadToArchive {
 			break
 		}
 	}
-	mut thread_row := ?ThreadEntry(none)
-	for row in s.state.contents.entries {
+	mut thread_row := ?SharedThreadEntry(none)
+	for entry_index in 0 .. s.state.contents.entries.len {
+		row := &s.state.contents.entries[entry_index]
 		if row.kind != .thread_row { continue }
 		matched := if m := clone_thread_metadata(&metadata) {
-			row.thread_row.metadata.thread_id == m.thread_id
+			row.thread_row.get().metadata.thread_id == m.thread_id
 		} else {
-			row.thread_row.metadata.session_id == ?string(session)
+			row.thread_row.get().metadata.session_id == ?string(session)
 		}
 		if matched {
-			thread_row = row.thread_row.clone()
+			thread_row = SharedThreadEntry{ value: row.thread_row.clone() }
 			break
 		}
 	}
@@ -447,7 +450,8 @@ pub fn (s &Sidebar) thread_to_archive(session string) ThreadToArchive {
 pub fn (mut s Sidebar) archive_thread(session string) {
 	pair := s.thread_to_archive(session.clone())
 	if metadata := pair.metadata_snapshot() {
-		if entry := pair.entry_snapshot() {
+		if shared_entry := pair.entry_snapshot() {
+			entry := shared_entry.get()
 			if entry.workspace.open == none && s.should_load_closed_workspace_for_archive(entry.workspace.folder_paths, &entry.workspace.project_group_key, metadata.remote_snapshot(), metadata.thread_id, none) {
 				s.open_workspace_for_archive(entry.workspace.folder_paths, entry.workspace.project_group_key, Continuation{ kind: .archive_thread, session_id: session })
 				return
@@ -457,7 +461,7 @@ pub fn (mut s Sidebar) archive_thread(session string) {
 	s.archive_thread_in_loaded_workspace(session, pair.metadata, pair.entry)
 }
 
-pub fn (mut s Sidebar) archive_thread_in_loaded_workspace(session string, metadata ?ThreadMetadata, entry ?ThreadEntry) {
+pub fn (mut s Sidebar) archive_thread_in_loaded_workspace(session string, metadata ?ThreadMetadata, entry ?SharedThreadEntry) {
 	mut thread_id := ?u64(none)
 	mut paths := []string{}
 	mut remote := ?RemoteConnection(none)
@@ -471,20 +475,21 @@ pub fn (mut s Sidebar) archive_thread_in_loaded_workspace(session string, metada
 			return
 		}
 	} else if e := entry {
-		thread_id = e.metadata.thread_id
-		paths = e.metadata.folder_paths()
+		thread_id = e.get().metadata.thread_id
+		paths = e.get().metadata.folder_paths()
 	} else if active := s.active_entry_snapshot() {
 		if thread_id == ?u64(active.thread_id) {
 			if ws := s.workspace_snapshot(active.workspace_id) { paths = workspace_path_list(&ws) }
 		}
 	}
 	mut neighbor := ?ActivatableEntry(none)
-	for i, row in s.state.contents.entries {
+	for i in 0 .. s.state.contents.entries.len {
+		row := &s.state.contents.entries[i]
 		if row.kind != .thread_row { continue }
 		matched := if id := copy_id(&thread_id) {
-			row.thread_row.metadata.thread_id == id
+			row.thread_row.get().metadata.thread_id == id
 		} else {
-			row.thread_row.metadata.session_id == ?string(session)
+			row.thread_row.get().metadata.session_id == ?string(session)
 		}
 		if matched {
 			neighbor = s.neighboring_activatable_entry(i)

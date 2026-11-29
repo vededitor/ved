@@ -363,7 +363,7 @@ fn (p &ThreadToArchive) metadata_snapshot() ?ThreadMetadata {
 	return none
 }
 
-fn (p &ThreadToArchive) entry_snapshot() ?ThreadEntry {
+fn (p &ThreadToArchive) entry_snapshot() ?SharedThreadEntry {
 	if v := p.entry { return v.clone() }
 	return none
 }

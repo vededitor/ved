@@ -36,37 +36,67 @@ last/first line before the right-hand longest line, preserving tie behavior.
 
 ## Ownership and lifetime
 
-`MultiBuffer`, `Runtime`, `AnchorWait`, the enclosing-indent continuation and
-debug annotation registry are canonical `Owned` state. `MultiBufferSnapshot`,
-buffer projections, diffs and metadata payloads implement explicit deep cloning
-where they contain strings, arrays or maps. `MultiBuffer.read()` borrows the
-current immutable snapshot; `read_synced()` first processes pending native
-buffer changes, and `snapshot()` returns an independent clone after sync.
-Callers must not mutate the owner while retaining a snapshot borrow. The few
-guarded `unsafe` map-address operations establish immutable borrows after a
-membership check; they do not extend map addresses across mutation.
+Ownership uses V's compiler-checked moves, borrows, `sync.arc` and recursive
+scope destruction. The module requires `-ownership`; runtime lease counters do
+not stand in for ownership. `MultiBuffer`, `Runtime`, `AnchorWait`, the enclosing
+indent continuation and debug registry are `Owned` state. Snapshot projections
+retain independent deep-clone semantics for strings, arrays and maps.
 
-Native identities contain a kind and generation. Every retained strong handle
-has a unique lease ID; releasing a copied lease twice cannot decrement another
-lease. Buffer/diff getters and clone operations retain their own leases. Weak
-observer captures contain no strong lease. Upgrade succeeds only while the
-matching generation is live. `release()` unregisters observers/topics and
-releases the owner's buffers, diffs, optional inverted main buffers and owner
-lease. A `MultiBuffer` clone registers its own weak observers and change-record
-target instead of sharing those subscriptions with the original.
+Rust `Entity<Buffer>` and `Entity<BufferDiff>` are represented by
+`StrongHandle implements Owned, IClone, Drop` containing an `arc.Arc` native
+resource. Assignment transfers the handle. `clone()` adds an owner of the same
+resource; the final drop invokes the native release callback exactly once.
+`Runtime.release(handle)` is an optional eager, **consuming** release, so using
+that handle again is a compile-time move error. `WeakHandle` contains an
+`arc.Weak`; weak captures neither retain the entity nor resurrect an expired
+allocation. A newly acquired entity with the same numeric ID has a distinct
+allocation and generation.
 
-Location-only results (`BufferPosition`, `BufferPoint`, `BufferAnchor`) are
-immutable IDs and coordinates, not owning handles; acquire a retained handle
-with `MultiBuffer.buffer(id, mut runtime)` before retaining a location beyond
-the owner lifetime. `for_each_buffer` borrows each handle for the callback.
-`AnchorWait` retains its native buffers until successful polling, error or
-explicit cancellation. Call `cancel()` when dropping a pending wait. Native
-host task cancellation is the adapter's responsibility; the V task never
-reports an unfinished native request as complete.
+The runtime registry, observers and topic callbacks store weak references.
+`BufferState` owns its buffer; `DiffState` owns its diff and optional inverted
+main buffer. V drops those nested owners when a `MultiBuffer` leaves scope,
+including on an error return. `release(mut runtime)` additionally removes
+observer/topic bookkeeping immediately. `Runtime.prune_expired()` removes
+inactive weak records and runs before allocating another runtime ID. Weak
+records never postpone native destruction. A cloned `MultiBuffer` owns separate
+subscriptions and change-record targets.
 
-Read-only optional fields are inspected through immutable borrows. Tests
-repeat optional title, inserted-hunk and diff-base-anchor reads to detect the
-compiler's mutable-receiver optional extraction move behavior.
+`MultiBuffer.read[^a]()` returns `&^a MultiBufferSnapshot`, tied to its receiver.
+The cursor, rows, chunks, forward/reverse byte readers, indentation iterator,
+indent continuation, and buffer metadata views carry `[^a]` and `&^a` fields.
+These are borrowed views, so their snapshot must remain alive and unchanged.
+`read_synced()` processes pending native changes before borrowing;
+`snapshot()` returns an independent owned clone after sync. The guarded
+`unsafe` map-address operations only establish immutable borrows after a
+membership check; they never save a runtime pointer for later destruction.
+
+Snapshot location results (`BufferPosition`, `BufferPoint`, `BufferAnchor`)
+remain IDs and coordinates derived from owned immutable projections. The
+corresponding `MultiBuffer` owner methods return `OwnedBufferPosition`,
+`OwnedBufferPoint`, and `OwnedBufferAnchor`, each containing a cloned
+`StrongHandle`, preserving Rust's `(Entity<Buffer>, coordinate)` retention.
+These results keep their buffer alive after the MultiBuffer is dropped.
+`for_each_buffer` passes `&StrongHandle` to its callback.
+
+An `AnchorWait` owns one `NativeAnchorWait implements Drop` guard per issued
+request. Each guard owns a buffer handle and cancellation callback. Dropping a
+pending wait, abandoning construction after an adapter error, or calling
+`cancel()` cancels its requests and releases its captured entities. Successful
+polling marks guards complete before dropping them. No explicit `cancel()` is
+needed for scope cleanup, and an unfinished request is never reported complete.
+
+Supply paired `Runtime.native_retain` and `Runtime.native_release` callbacks to
+bridge the first and final V strong owner to native entity retention. Without
+those hooks the V projection still has Arc ownership, but the host must already
+manage the backing native entity. `Runtime.cancel_native_wait` performs native
+request cancellation; it must tolerate a request that has already completed,
+since a wait can be dropped before the next poll observes completion. These
+callbacks must own any captured adapter state and must not borrow the runtime.
+
+Read-only option fields use immutable borrows. Ownership tests exercise final
+native release, surviving Arc clones, expired Weak handles, ID reuse, scope
+destruction of MultiBuffer captures, dropped versus completed waits, partial
+construction errors, and retained owner-level locations.
 
 ## Native Buffer boundary
 

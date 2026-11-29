@@ -35,7 +35,18 @@ pub fn (mut cx PanelContext) allocate_id() u64 {
 	return id
 }
 
-pub fn (mut cx PanelContext) emit(effect NativeEffect) { cx.effects << effect.clone() }
+fn ignore_lifecycle(_effect NativeEffect) {}
+
+fn is_lifecycle_effect(kind NativeEffectKind) bool {
+	return kind in [.retain, .release, .subscribe, .unsubscribe, .cancel_request]
+}
+
+pub fn (mut cx PanelContext) emit(effect NativeEffect) {
+	if !cx.cleanup_delivered && is_lifecycle_effect(effect.kind) {
+		cx.host.lifecycle(effect.clone())
+	}
+	cx.effects << effect.clone()
+}
 
 pub fn (mut cx PanelContext) notify(id u64) { cx.emit(NativeEffect{ kind: .notify, id: id }) }
 
@@ -60,6 +71,7 @@ pub fn (mut cx PanelContext) request(request NativeRequest) u64 {
 	mut value := request.clone()
 	value.id = cx.allocate_id()
 	for id in value.retained_ids { cx.retain(id) }
+	cx.track_request(&value)
 	cx.live_requests[value.id] = value.clone()
 	cx.requests << value.clone()
 	return value.id
@@ -76,6 +88,7 @@ pub fn (cx &PanelContext) reply(id u64) ?NativeReply {
 }
 
 pub fn (mut cx PanelContext) complete(id u64, reply NativeReply) bool {
+	cx.collect_cleanup()
 	if id !in cx.live_requests || id in cx.replies { return false }
 	cx.replies[id] = reply.clone()
 	return true
@@ -84,6 +97,7 @@ pub fn (mut cx PanelContext) complete(id u64, reply NativeReply) bool {
 pub fn (mut cx PanelContext) take_reply(id u64) ?NativeReply {
 	value := cx.reply(id) or { return none }
 	if request := cx.live_request(id) {
+		cx.untrack_request(&request)
 		for retained in request.retained_ids { cx.release_id(retained) }
 	}
 	cx.replies.delete(id)
@@ -93,15 +107,18 @@ pub fn (mut cx PanelContext) take_reply(id u64) ?NativeReply {
 
 pub fn (mut cx PanelContext) cancel_request(id u64) {
 	if request := cx.live_request(id) {
+		cx.untrack_request(&request)
+		// The future can still access its captures while it is being cancelled.
+		cx.emit(NativeEffect{ kind: .cancel_request, id: id })
 		for retained in request.retained_ids { cx.release_id(retained) }
 	}
 	cx.replies.delete(id)
 	cx.live_requests.delete(id)
 	cx.requests = cx.requests.filter(it.id != id)
-	cx.emit(NativeEffect{ kind: .cancel_request, id: id })
 }
 
 pub fn (mut cx PanelContext) drain_requests() []NativeRequest {
+	cx.collect_cleanup()
 	requests := cx.requests.clone()
 	cx.requests.clear()
 	return requests

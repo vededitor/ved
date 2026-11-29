@@ -9,7 +9,9 @@ def declarations(module='acpthread'):
     rx=re.compile(r'^(?:pub\s+)?fn\s+(?:\(([^\n]*?)\)\s+)?(?:(\w+)\.)?(\w+)(?:\[[^\n]*?\])?\(',re.M)
     for path in (ROOT/module).glob('*.v'):
         for m in rx.finditer(path.read_text()):
-            receiver=(m[1].split()[-1].lstrip('&') if m[1] else m[2])
+            # Explicit V lifetimes belong to the receiver type, not its mapped
+            # source symbol: Cursor[^a].next still maps to Cursor.next.
+            receiver=(m[1].split('[',1)[0].split()[-1].lstrip('&') if m[1] else m[2])
             symbol=(receiver+'.' if receiver else '')+m[3]
             found[symbol]=str(path.relative_to(ROOT))
         # Bodyless Rust trait declarations map to either adapter methods or

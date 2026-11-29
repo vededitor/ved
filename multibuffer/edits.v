@@ -225,14 +225,13 @@ pub fn (mut buffer MultiBuffer) clear(mut cx Runtime) {
 	buffer.sync(mut cx)
 	mut ids := buffer.buffers.keys()
 	ids.sort()
-	for _, state in buffer.buffers {
+	for id in buffer.buffers.keys() {
+		state := borrow_buffer_state(&buffer.buffers, id) or { continue }
 		for subscription in state.subscriptions { cx.observers.delete(subscription) }
-		cx.release(state.buffer)
 	}
-	for _, state in buffer.diffs {
+	for id in buffer.diffs.keys() {
+		state := borrow_diff_state(&buffer.diffs, id) or { continue }
 		cx.observers.delete(state.subscription)
-		cx.release(state.diff)
-		if main := state.main_buffer { cx.release(main) }
 	}
 	buffer.buffers.clear()
 	buffer.diffs.clear()

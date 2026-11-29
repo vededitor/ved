@@ -149,6 +149,8 @@ pub fn (mut s Sidebar) complete_request(request_id u64, reply NativeReply) ! {
 	if task.owner != s.owner || task.waiting_request != ?u64(request_id) {
 		return error('stale sidebar completion')
 	}
+	s.request_leases[request_id].active = false
+	s.request_leases.delete(request_id)
 	s.requests = s.requests.filter(it.id != request_id)
 	task.waiting_request = none
 	s.pending[task.id] = task.clone()
@@ -295,7 +297,8 @@ pub fn (mut s Sidebar) complete_request(request_id u64, reply NativeReply) ! {
 					return error('panel completion requires a native panel snapshot')
 				}
 				panel = new_panel.clone()
-				ws = WorkspaceSnapshot{ ...ws, panel: new_panel.clone() }
+				previous_ws := ws.clone()
+				ws = WorkspaceSnapshot{ ...previous_ws, panel: new_panel.clone() }
 				s.world.workspaces[ws.id] = ws.clone()
 				s.emit_call(NativeCall{ operation: .add_panel, workspace: ws.id, panel: new_panel.id, window: task.window })
 			}

@@ -214,7 +214,7 @@ pub fn (snapshot &MultiBufferSnapshot) line_len_utf16(row int) int {
 	return snapshot.clip_point_utf16(PointUtf16{ row: row, column: 2147483647 }, .left).column
 }
 
-pub fn (snapshot &MultiBufferSnapshot) buffer_line_for_row(row int) ?BufferLine {
+pub fn (snapshot &^a MultiBufferSnapshot) buffer_line_for_row[^a](row int) ?BufferLine[^a] {
 	mut cursor := snapshot.cursor()
 	point := Point{ row: row }
 	cursor.seek_point(point)
@@ -229,7 +229,7 @@ pub fn (snapshot &MultiBufferSnapshot) buffer_line_for_row(row int) ?BufferLine 
 	if buffer_point.row > buffer_end.row { return none }
 	line_start := Point{ row: buffer_point.row }.max(buffer_start)
 	line_end := Point{ row: buffer_point.row, column: buffer.line_len(buffer_point.row) }.min(buffer_end)
-	return BufferLine{ buffer: buffer, range: PointRange{ start: line_start, end: line_end } }
+	return BufferLine[^a]{ buffer: buffer, range: PointRange{ start: line_start, end: line_end } }
 }
 
 pub fn (snapshot &MultiBufferSnapshot) max_point() Point { return snapshot.text_summary().lines }
@@ -279,7 +279,7 @@ pub fn (snapshot &MultiBufferSnapshot) language_indent_size_at(offset int, conte
 
 // Keep the actual region snapshot: a deleted-hunk base buffer need not be in the
 // main-buffer map. This is the borrowed-buffer part of point_to_buffer_offset.
-fn (snapshot &MultiBufferSnapshot) metadata_position(offset int) ?MetadataPosition {
+fn (snapshot &^a MultiBufferSnapshot) metadata_position[^a](offset int) ?MetadataPosition[^a] {
 	mut cursor := snapshot.cursor()
 	cursor.seek(offset)
 	region := cursor.region()?
@@ -287,10 +287,10 @@ fn (snapshot &MultiBufferSnapshot) metadata_position(offset int) ?MetadataPositi
 	value := region.buffer_range.start + offset - region.range.start
 	if value == buffer.len() + 1 && region.has_trailing_newline && !region.is_main_buffer {
 		excerpt := cursor.excerpt()?
-		return MetadataPosition{ buffer: excerpt.buffer_snapshot(snapshot), offset: cursor.main_buffer_position()? }
+		return MetadataPosition[^a]{ buffer: excerpt.buffer_snapshot(snapshot), offset: cursor.main_buffer_position()? }
 	}
 	if value > buffer.len() { return none }
-	return MetadataPosition{ buffer: buffer, offset: value }
+	return MetadataPosition[^a]{ buffer: buffer, offset: value }
 }
 
 pub fn (snapshot &MultiBufferSnapshot) is_dirty() bool {
@@ -347,7 +347,7 @@ fn (snapshot &MultiBufferSnapshot) try_path_for_anchor(anchor Anchor) ?&PathKey 
 }
 
 // Returns the excerpt containing range and its offset start within the multibuffer or none if `range` spans multiple excerpts
-pub fn (snapshot &MultiBufferSnapshot) excerpt_containing(range OffsetRange) ?ExcerptContaining {
+pub fn (snapshot &^a MultiBufferSnapshot) excerpt_containing[^a](range OffsetRange) ?ExcerptContaining[^a] {
 	mut cursor := snapshot.cursor()
 	cursor.seek(range.start)
 	start := cursor.excerpt()?
@@ -356,7 +356,7 @@ pub fn (snapshot &MultiBufferSnapshot) excerpt_containing(range OffsetRange) ?Ex
 		end := cursor.excerpt()?
 		if !start.equals(end) { return none }
 	}
-	return ExcerptContaining{ buffer: start.buffer_snapshot(snapshot), range: start.range }
+	return ExcerptContaining[^a]{ buffer: start.buffer_snapshot(snapshot), range: start.range }
 }
 
 pub fn (snapshot &MultiBufferSnapshot) show_headers() bool { return snapshot.show_headers }
@@ -623,19 +623,19 @@ pub fn (snapshot &MultiBufferSnapshot) selections_in_range(range AnchorRange, in
 	return result
 }
 
-pub fn (snapshot &MultiBufferSnapshot) line_indents(start_row int, buffer_filter fn (&BufferSnapshot) bool) LineIndentIterator {
+pub fn (snapshot &^a MultiBufferSnapshot) line_indents[^a](start_row int, buffer_filter fn (&BufferSnapshot) bool) LineIndentIterator[^a] {
 	mut cursor := snapshot.cursor()
 	cursor.seek_point(Point{ row: start_row })
-	return LineIndentIterator{ snapshot: snapshot, cursor: cursor, start_row: start_row, filter: buffer_filter }
+	return LineIndentIterator[^a]{ snapshot: snapshot, cursor: cursor, start_row: start_row, filter: buffer_filter }
 }
 
-pub fn (snapshot &MultiBufferSnapshot) reversed_line_indents(end_row int, buffer_filter fn (&BufferSnapshot) bool) LineIndentIterator {
+pub fn (snapshot &^a MultiBufferSnapshot) reversed_line_indents[^a](end_row int, buffer_filter fn (&BufferSnapshot) bool) LineIndentIterator[^a] {
 	mut cursor := snapshot.cursor()
 	cursor.seek_point(Point{ row: end_row })
-	return LineIndentIterator{ snapshot: snapshot, cursor: cursor, start_row: end_row, reversed: true, filter: buffer_filter }
+	return LineIndentIterator[^a]{ snapshot: snapshot, cursor: cursor, start_row: end_row, reversed: true, filter: buffer_filter }
 }
 
-pub fn (mut iterator LineIndentIterator) next() ?IndentRow {
+pub fn (mut iterator LineIndentIterator[^a]) next[^a]() ?IndentRow[^a] {
 	for !iterator.done {
 		if !iterator.loaded {
 			region := iterator.cursor.region() or {
@@ -702,14 +702,14 @@ pub fn (mut iterator LineIndentIterator) next() ?IndentRow {
 			iterator.buffer_row++
 			if iterator.buffer_row > iterator.buffer_end_row { iterator.loaded = false }
 		}
-		return IndentRow{ row: row, indent: indent, buffer: main_buffer }
+		return IndentRow[^a]{ row: row, indent: indent, buffer: main_buffer }
 	}
 	return none
 }
 
-pub fn (snapshot &MultiBufferSnapshot) enclosing_indent(initial_row int) EnclosingIndentTask {
+pub fn (snapshot &^a MultiBufferSnapshot) enclosing_indent[^a](initial_row int) EnclosingIndentTask[^a] {
 	max_row := snapshot.max_point().row
-	mut task := EnclosingIndentTask{ snapshot: snapshot, max_row: max_row, target_row: initial_row, phase: .done }
+	mut task := EnclosingIndentTask[^a]{ snapshot: snapshot, iterator: LineIndentIterator[^a]{ snapshot: snapshot, cursor: snapshot.cursor() }, max_row: max_row, target_row: initial_row, phase: .done }
 	if initial_row >= max_row { return task }
 	task.target_indent = snapshot.line_indent_for_row(initial_row)
 	// If the current row is at the start of an indented block, we want to return this
@@ -733,14 +733,14 @@ pub fn (snapshot &MultiBufferSnapshot) enclosing_indent(initial_row int) Enclosi
 	return task
 }
 
-fn (mut task EnclosingIndentTask) begin_boundaries() {
+fn (mut task EnclosingIndentTask[^a]) begin_boundaries[^a]() {
 	task.start = sat_sub(task.target_row, 25000)
 	task.end = int_min(task.max_row + 1, task.target_row + 25000)
 	task.phase = .boundary_above
 	task.iterator = task.snapshot.reversed_line_indents(task.target_row, accept_buffer)
 }
 
-fn (mut task EnclosingIndentTask) advance_indent_phase() {
+fn (mut task EnclosingIndentTask[^a]) advance_indent_phase[^a]() {
 	match task.phase {
 		.blank_above {
 			task.phase = .blank_below
@@ -783,9 +783,9 @@ fn (mut task EnclosingIndentTask) advance_indent_phase() {
 
 // Poll once per executor turn. A pending result is a real scheduling boundary;
 // dropping the task cancels the borrowed scan without running later callbacks.
-pub fn (mut task EnclosingIndentTask) poll() EnclosingIndentPoll {
+pub fn (mut task EnclosingIndentTask[^a]) poll[^a]() EnclosingIndentPoll {
 	for task.phase != .done {
-		mut candidate := ?IndentRow(none)
+		mut candidate := ?IndentRow[^a](none)
 		if row := task.pending_row {
 			candidate = row
 			task.pending_row = none

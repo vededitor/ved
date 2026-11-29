@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 module sidebar
 
+import sync.arc
+
 // Only operations owned by other crates/native GPUI cross this typed boundary.
 // The default adapter fails explicitly. No GUI, disk, database or network operation
 // is reported successful by this module before a host reply has arrived.
@@ -177,6 +179,9 @@ pub:
 
 pub struct NativeAdapters implements IClone {
 pub:
+	// Executes resource lifetime changes synchronously, including scope-exit
+	// cleanup. The matching effects are observations, not a second command.
+	lifecycle fn (Effect) = ignore_lifecycle
 	empty_draft_placeholder fn (?u64, string) !string                             = missing_draft_placeholder
 	call                    fn (NativeCall) !NativeReply                          = missing_call
 	terminal_title_prefix   fn (string) !OptionalString                           = missing_prefix
@@ -256,6 +261,7 @@ pub enum EffectKind {
 	retain_entity
 	release_entity
 	release_frame
+	cancel_request
 	set_overlay
 }
 
@@ -398,6 +404,7 @@ pub:
 	workspace  u64
 	owner      u64
 	generation u64
+	view ?arc.Weak[SidebarLifetime]
 }
 
 pub enum SubscriptionKind {
@@ -424,6 +431,15 @@ pub enum SubscriptionKind {
 pub struct Sidebar implements Owned {
 pub:
 	adapters NativeAdapters
+mut:
+	// Keep recursive compiler-generated destruction: cancel native requests
+	// before releasing their captured resources, then drop all owned state.
+	lifetime arc.Arc[SidebarLifetime] = arc.new(SidebarLifetime{})
+	request_leases map[u64]NativeLease
+	subscription_leases map[u64]NativeLease
+	frame_leases map[u64]NativeLease
+	entity_leases map[u64]NativeLease
+	entity_lease_ids map[u64][]u64
 pub mut:
 	state              SidebarState
 	world              World
@@ -500,7 +516,8 @@ pub fn (mut s Sidebar) notify() { s.effects << Effect{ kind: .notify, id: s.owne
 pub fn (mut s Sidebar) log(message string) { s.effects << Effect{ kind: .log, text: message } }
 
 pub fn (mut s Sidebar) focus(target FocusTarget) {
-	s.world.window = NativeWindow{ ...s.world.window, focused: target }
+	window := s.world.window.clone()
+	s.world.window = NativeWindow{ ...window, focused: target }
 	s.effects << Effect{ kind: .focus, focus: target }
 }
 
@@ -528,26 +545,36 @@ pub fn (mut s Sidebar) invoke(call NativeCall) ?NativeReply {
 pub fn (mut s Sidebar) retain_entity(id u64) {
 	if id == 0 { return }
 	s.entity_references[id] = (s.entity_references[id] or { 0 }) + 1
-	s.effects << Effect{ kind: .retain_entity, id: id }
+	s.lifecycle(Effect{ kind: .retain_entity, id: id })
+	lease_id := s.allocate_id()
+	s.entity_leases[lease_id] = NativeLease{ callback: s.adapters.lifecycle, kind: .release_entity, id: id }
+	s.entity_lease_ids[id] << lease_id
 }
 
 pub fn (mut s Sidebar) release_entity(id u64) {
 	if id == 0 { return }
 	n := s.entity_references[id] or { return }
 	if n <= 1 { s.entity_references.delete(id) } else { s.entity_references[id] = n - 1 }
+	lease_id := s.entity_lease_ids[id].pop()
+	s.entity_leases[lease_id].drop()
+	s.entity_leases.delete(lease_id)
+	if n <= 1 { s.entity_lease_ids.delete(id) }
 	s.effects << Effect{ kind: .release_entity, id: id }
 }
 
 pub fn (mut s Sidebar) subscribe(entity u64, kind SubscriptionKind, workspace u64) u64 {
 	id := s.allocate_id()
-	s.subscriptions[id] = Subscription{id, entity, kind, workspace, s.owner, s.generation}
-	s.effects << Effect{ kind: .subscribe, id: id, workspace: workspace, text: kind.str() }
+	s.subscriptions[id] = Subscription{ id: id, entity: entity, kind: kind, workspace: workspace, owner: s.owner, generation: s.generation, view: s.downgrade() }
+	s.subscription_leases[id] = NativeLease{ callback: s.adapters.lifecycle, kind: .unsubscribe, id: id }
+	s.lifecycle(Effect{ kind: .subscribe, id: id, workspace: workspace, text: kind.str() })
 	return id
 }
 
 pub fn (mut s Sidebar) unsubscribe(id u64) {
 	if id in s.subscriptions {
 		s.subscriptions.delete(id)
+		s.subscription_leases[id].drop()
+		s.subscription_leases.delete(id)
 		s.effects << Effect{ kind: .unsubscribe, id: id }
 	}
 }
@@ -568,12 +595,20 @@ pub fn (mut s Sidebar) request(task_id u64, call NativeCall) u64 {
 	mut t := s.pending_snapshot(task_id) or { return 0 }
 	t.waiting_request = id
 	s.pending[task_id] = t
+	s.request_leases[id] = NativeLease{ callback: s.adapters.lifecycle, kind: .cancel_request, id: id }
 	s.requests << AdapterRequest{id, task_id, call}
 	return id
 }
 
 pub fn (mut s Sidebar) finish_task(id u64) {
 	t := s.pending_snapshot(id) or { return }
+	// Stop native work before releasing the resources captured by its future.
+	for request in s.requests {
+		if request.task_id == id {
+			s.request_leases[request.id].drop()
+			s.request_leases.delete(request.id)
+		}
+	}
 	for entity in t.held_entities { s.release_entity(entity) }
 	s.requests = s.requests.filter(it.task_id != id)
 	s.pending.delete(id)
@@ -622,6 +657,7 @@ pub fn (mut s Sidebar) release() {
 	for id in s.bindings.keys() { if id !in retained_bindings { s.release_binding(id) } }
 	s.state = SidebarState{}
 	s.alive = false
+	s.lifetime.drop()
 	s.generation++
 }
 
