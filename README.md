@@ -1,8 +1,8 @@
 # Zed source files in V
 
-Ownership-checked V translations of the production code in **Zed's first, second, third, and fifth largest non-test Rust source files by on-disk byte size**. The source files are split into the `acpthread`, `conversation`, `workspace`, and `gitpanel` modules.
+Ownership-checked V translations of the production code in **Zed's five largest non-test Rust source files by on-disk byte size**. The source files are split into the `acpthread`, `conversation`, `workspace`, `lspstore`, and `gitpanel` modules.
 
-[top50.txt](top50.txt) records the largest eligible Rust files, including byte sizes, line counts, and the pinned source revision. The list now contains 100 entries. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed --limit 100 > top50.txt`.
+[top50.txt](top50.txt) records the ranked Rust sources, including byte sizes, line counts, and the pinned source revision. The list has been extended to **100 entries** while retaining its original filename. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed --limit 100 > top50.txt`.
 
 ## Source and scope
 
@@ -16,9 +16,11 @@ The second source is [`crates/agent_ui/src/conversation_view.rs` at the same rev
 
 The third source is [`crates/workspace/src/workspace.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/workspace/src/workspace.rs): **817,102 bytes and 21,569 lines**. Its production prefix is **493,795 bytes and 13,158 lines**, containing **393 function bodies**, **30 interface declarations**, and five excluded test-only helpers. The `workspace` module translates workspace creation, file and pane operations, navigation history, docking, collaboration/following, serialization, restoration, remote opening, shutdown, window titles, accessibility, rendering decisions, and window decorations. All **544 production-prefix comment entries** are preserved in indexed V comment ledgers, with explanations beside the translated logic. See [workspace provenance](docs/workspace_upstream.json), [inventory](docs/workspace_source_inventory.json), [translation map](docs/workspace_translation_map.json), and [adapter/continuation guide](docs/workspace_adapters.md).
 
+The fourth source is [`crates/project/src/lsp_store.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project/src/lsp_store.rs): **761,332 bytes and 18,864 lines**. Its prefix before the test module is **709,381 bytes and 17,600 lines**, with **383 production function bodies** and eight excluded test/test-support helpers. The `lspstore` module translates local and remote routing, language-server startup and shutdown, buffer registration, dynamic capabilities and document selectors, formatting and code actions, diagnostics and progress, request caches, completions, inlay hints, navigation, symbol labels, filesystem watchers, and RPC handlers. All **421 source-prefix comment entries** are retained in indexed V ledgers. See [LSP provenance](docs/lsp_store_upstream.json), [inventory](docs/lsp_store_source_inventory.json), [translation map](docs/lsp_store_translation_map.json), and [adapter/continuation guide](docs/lsp_store_adapters.md).
+
 The fifth source is [`crates/git_ui/src/git_panel.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/git_ui/src/git_panel.rs): **711,559 bytes and 18,797 lines**. Its production prefix is **418,077 bytes and 10,837 lines**, containing **329 production function entries** and four excluded test-only helpers. Both conditional implementations of `potential_co_authors` are represented by one feature-aware V method. The `gitpanel` module translates selection and tree layout, staging and discard, commit/amend/stash operations, remote operations, commit-message generation, draft persistence, history, rendering decisions, and event callbacks. All **280 production-prefix comments** are retained in an indexed V ledger, with adapted comments beside the corresponding logic. See [Git panel provenance](docs/gitpanel_upstream.json), [inventory](docs/gitpanel_source_inventory.json), [translation map](docs/gitpanel_translation_map.json), and [adapter guide](docs/gitpanel_adapters.md).
 
-Run `python3 scripts/check_translation.py` to verify all four complete function inventories against the V declarations and check every Git panel comment against its ledger. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types. This checks source coverage; it is not a behavioral test suite.
+Run `python3 scripts/check_translation.py` to verify all five complete function inventories against the V declarations and check every LSP and Git panel comment against its ledger. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers. This checks source coverage; it is not a behavioral test suite.
 
 ## Build
 
@@ -31,11 +33,13 @@ V_COMPILER=/absolute/path/to/v ./scripts/build.sh
 ./build/zed_acp_thread
 ```
 
-The script checks all four whole modules, builds `libacpthread.so`, `libconversation.so`, `libworkspace.so`, and `libgitpanel.so`, and builds a transcript/conversation/workspace/Git-panel example with **`-ownership -enable-globals`**. The executable and Git-panel constructor reject compilation without ownership checking. Globals are the atomic content-version and Markdown-identity counters.
+The script checks all five whole modules, builds `libacpthread.so`, `libconversation.so`, `libworkspace.so`, `liblspstore.so`, and `libgitpanel.so`, and builds a transcript/conversation/workspace/LSP/Git-panel example with **`-ownership -enable-globals`**. The executable and Git-panel constructor reject compilation without ownership checking. Globals are atomic identity, version, prompt, and fetch counters.
 
-The conversation and workspace libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds.
+The conversation, workspace, LSP, and Git-panel libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds.
 
-The Git-panel library also uses `-nocache`. Run its focused translation regressions with:
+### Existing Git panel regression suite
+
+The separate fifth-port implementation includes a focused translation regression runner:
 
 ```sh
 ./scripts/test_gitpanel.sh
@@ -43,7 +47,9 @@ The Git-panel library also uses `-nocache`. Run its focused translation regressi
 V_COMPILER=/absolute/path/to/v ./scripts/test_gitpanel.sh
 ```
 
-The script compiles and runs each test file with `-ownership -enable-globals -nocache`. This avoids the pinned compiler's bundled `v test` driver, which fails its own ownership checks. These are 41 new tests of the translated model and host continuations; the upstream inline test module is excluded.
+The runner compiles and runs each test file with `-ownership -enable-globals -nocache`. This avoids the pinned compiler's bundled `v test` driver, which fails its own ownership checks. The fifth-port validation record reports 41 tests of the translated model and host continuations; the upstream inline test module is excluded. These are existing tests and prior results. No tests were added or run for the fourth LSP port or this integration.
+
+### Compiler bootstrap
 
 To bootstrap the pinned compiler:
 
@@ -98,6 +104,20 @@ make
 | `window_decorations.v`, `window_helpers.v`, `support.v` | Platform decoration decisions, resize hit testing, open-item continuation, legacy migrations and host context |
 | `*_comments.v`, `items_source_comments.v` | Complete source-indexed production-comment preservation |
 
+## LSP store code layout
+
+| Files in `lspstore/` | Responsibility |
+| --- | --- |
+| `store*.v`, `capabilit*.v`, `selectors.v` | Unified local/remote access, language selection, dynamic registrations, document selectors, bounded Unicode glob matching |
+| `server*.v`, `local_types.v`, `adapters.v` | Server identity, binary lookup/download, trust and environment gates, startup, protocol callback dispatch, SSH and language-adapter contracts |
+| `local_buffers.v`, `local_edits.v`, `local_code_actions.v` | Buffer registrations, snapshot coordinates, diagnostics adjustment, text diffs, ordered workspace edits, code-action execution |
+| `format*.v`, `request_formatting.v` | Save/manual formatting, selection ranges, formatter sequencing, LSP overlap handling, external commands, undo transactions and cancellation |
+| `diagnostic*.v`, `progress.v`, `lifecycle*.v` | Diagnostic conversion and summaries, pull/retrigger/backoff logic, progress throttling, stop/restart, filesystem and rename events |
+| `request*.v`, `completion_requests.v`, `hints_requests.v`, `navigation*.v` | Pending request fanout, cancellation, completion resolution, chunk caches, navigation, symbols and asynchronous buffer opening |
+| `rpc*.v` | Wire conversions, routed request handlers, response serialization and completion delivery |
+| `cache_helpers.v`, `path_helpers.v`, `watcher_helpers.v`, `presentation_helpers.v` | Server/version invalidation, path normalization, watches, hover deduplication, prompt responses, labels and UTF-8 offset repair |
+| `support.v`, `*_comments.v` | Typed external snapshots and host requests; complete source-indexed comment preservation |
+
 ## Git panel code layout
 
 | Files in `gitpanel/` | Responsibility |
@@ -129,14 +149,17 @@ The support files expose the remaining integration work:
 - Workspace entity identities become `u64` handles with owned snapshots. A `WorkspaceContext` retains workspaces and windows while asynchronous operations wait; completed requests resume the existing workspace and preserve each original result position.
 - Workspace filesystem, database, project, call transport, item-specific behavior and GPUI APIs use typed external snapshots and `HostEffect` requests. The translated registries, window-matching routines, save/close logic, navigation and collaboration functions call one another directly. Missing external completions stay pending or return explicit errors.
 - Workspace rendering produces an `Element` tree with styles, landmarks and callback identifiers. `handle_render_event`, focus-navigation functions, decoration callbacks and modal/trust completion functions retain the corresponding source decisions. A graphical host must render the tree and deliver those events.
+- LSP buffers, worktrees, language servers, capabilities and protocol results use owned snapshots. Numeric generations identify snapshots; causal version vectors retain Rust `clock::Global` observation checks. UTF-16 positions and edit histories preserve coordinate rebasing at the external Buffer boundary.
+- `LspContext.requests` records external work and its explicit completion. Async continuations return `!Pending[T]`, keeping failure, pending work and completed values distinct. Filesystem/process execution, protocol transport, language loading/styling, Prettier and collaboration serialization require host adapters. Source-local routing, selection, conversion, retry, invalidation, and formatting logic execute in V.
+- Formatting retains the source's per-buffer exclusion, formatter order, selection bounds, response-overlap rules, and transaction guard. A buffer edit outside the formatting transaction aborts further application. External formatter output is checked before it can replace text, including the source rule that empty stdout must not erase a nonempty buffer.
 - Git-panel Rust-owned values become owning V records and collections. Read methods borrow through `&GitPanel`, mutations borrow through `mut`, and retained snapshots explicitly clone. Recursive tree ownership is represented by an arena of owned nodes and integer child indices.
 - Git-panel operations use typed `OperationContinuation` records and `complete_*` methods. Dispatching an effect does not complete it. Checkout waits for both HEAD/index jobs before reporting errors; commit stages tracked files before committing; remote operations retain their single-operation lock; streaming and prompts retain cancellation and request identity.
 - `gitpanel/support.v` declares the missing repository, filesystem, editor, GPUI, collaboration, settings and language-model APIs. `branch_support.v` isolates methods from the separate `git_panel/branch_mode.rs` file. The host supplies snapshots and responses, renders `UiElement`, and routes events through `dispatch_ui_action`. See the adapter guide for concrete completion contracts.
 
 A successful ownership compile does not prove equivalence to Zed's full GUI or asynchronous runtime. Pending tasks are never represented as completed remote operations.
 
-See [validation results](docs/validation.md) for the completed build and source-coverage checks. Upstream test suites are excluded as requested.
+See [validation results](docs/validation.md) for build and source-coverage checks and the separately identified prior Git panel regression results. Upstream test suites are excluded. The fourth LSP port and the integration follow the requested no-tests policy.
 
 ## Attribution
 
-Derived from Zed, copyright its contributors, under **GPL-3.0-or-later**, as specified by `crates/acp_thread/Cargo.toml`, `crates/agent_ui/Cargo.toml`, `crates/workspace/Cargo.toml`, and `crates/git_ui/Cargo.toml`. This modified V derivative is not an upstream Zed release. See [LICENSE](LICENSE).
+Derived from Zed, copyright its contributors, under **GPL-3.0-or-later**, as specified by `crates/acp_thread/Cargo.toml`, `crates/agent_ui/Cargo.toml`, `crates/workspace/Cargo.toml`, `crates/project/Cargo.toml`, and `crates/git_ui/Cargo.toml`. This modified V derivative is not an upstream Zed release. See [LICENSE](LICENSE).

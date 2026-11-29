@@ -1,0 +1,2955 @@
+{
+  "source_file": "crates/project/src/lsp_store.rs",
+  "source_prefix_comment_lines": 421,
+  "preserved_production_comment_lines": 421,
+  "excluded_test_comment_lines": [],
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! LSP store provides unified access to the language server protocol.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 2,
+      "text": "//! The consumers of LSP store can interact with language servers without knowing exactly which language server they're interacting with.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3,
+      "text": "//!",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 4,
+      "text": "//! # Local/Remote LSP Stores",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 5,
+      "text": "//! This module is split up into three distinct parts:",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 6,
+      "text": "//! - [`LocalLspStore`], which is ran on the host machine (either project host or SSH host), that manages the lifecycle of language servers.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 7,
+      "text": "//! - [`RemoteLspStore`], which is ran on the remote machine (project guests) which is mostly about passing through the requests via RPC.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 8,
+      "text": "//!   The remote stores don't really care about which language server they're running against - they don't usually get to decide which language server is going to responsible for handling their request.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 9,
+      "text": "//! - [`LspStore`], which unifies the two under one consistent interface for interacting with language servers.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 10,
+      "text": "//!",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 11,
+      "text": "//! Most of the interesting work happens at the local layer, as bulk of the complexity is with managing the lifecycle of language servers. The actual implementation of the LSP protocol is handled by [`lsp`] crate.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 186,
+      "text": "/// Refresh messages carry a monotonic id for backwards compatibility only: older peers",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 187,
+      "text": "/// use it to order refreshes, while current ones re-mark pending refreshes on arrival.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 188,
+      "text": "/// The envelope's own message id cannot be used, as old peers compare the payload field.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 273,
+      "text": "/// Settings that affect language server identity.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 274,
+      "text": "///",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 275,
+      "text": "/// Dynamic settings (`LspSettings::settings`) are excluded because they can be",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 276,
+      "text": "/// updated via `workspace/didChangeConfiguration` without restarting the server.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 308,
+      "text": "/// `None` for documents without a language, which no `language` filter matches.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 316,
+      "text": "/// The context stands for every document of a language (e.g. for per-language caches),",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 317,
+      "text": "/// so `pattern` filters cannot be evaluated and are not considered.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 319,
+      "text": "/// The document has no file system path, so no `pattern` filter matches it.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 321,
+      "text": "/// The absolute path of the document with `/` separators, in the path style of the host it",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 322,
+      "text": "/// belongs to, which differs from this machine's for remote projects.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 382,
+      "text": "// buffer_id -> server_id -> vec of snapshots",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 428,
+      "text": "/// Returns the running language server for the given ID. Note if the language server is starting, it will not be returned.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 935,
+      "text": "// Return existing binary and kick the existing work to the background.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 940,
+      "text": "// If download fails, this results in the existing binary.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 1034,
+      "text": "// We've already queried workspace configuration of this URI.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 1093,
+      "text": "// Even though we don't have handling for these requests, respond to them to",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 1094,
+      "text": "// avoid stalling any language server like `gopls` which waits for a response",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 1095,
+      "text": "// to these requests when initializing.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 1250,
+      "text": "// Respond before pulling: awaiting a round-trip to the same server",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 1251,
+      "text": "// here can deadlock servers that bound their request concurrency",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 1252,
+      "text": "// and await this response.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 1552,
+      "text": "// Do not allow multiple concurrent code actions requests for the",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1553,
+      "text": "// same buffer.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1621,
+      "text": "// Do not allow multiple concurrent formatting requests for the",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1622,
+      "text": "// same buffer.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1656,
+      "text": "// Create an empty transaction to hold all of the formatting edits.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1658,
+      "text": "// ensure no transactions created while formatting are",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1659,
+      "text": "// grouped with the previous transaction in the history",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1660,
+      "text": "// based on the transaction group interval",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1702,
+      "text": "// Keep formatting the remaining buffers on failure, surfacing the first error.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1749,
+      "text": "// When formatting a selection, only the rows it spans may be touched.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1758,
+      "text": "// A selection ending at column 0 of a row only includes that row's",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1759,
+      "text": "// preceding line break, not its content, so it shouldn't be trimmed.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1771,
+      "text": "// handle whitespace formatting",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1819,
+      "text": "// Formatter for `code_actions_on_format` that runs before",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1820,
+      "text": "// the rest of the formatters",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1861,
+      "text": "// Only explicitly configured formatters surface their failures;",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1862,
+      "text": "// auto-resolved ones stay silent so a missing optional tool",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1863,
+      "text": "// (e.g. prettier) does not warn on every save.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1931,
+      "text": "// When selection ranges are provided (via FormatSelections), we pass the",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1932,
+      "text": "// encompassing UTF-16 range to Prettier so it can scope its formatting.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1933,
+      "text": "// After diffing, we filter the resulting edits to only keep those that",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1934,
+      "text": "// overlap with the original byte-level selection ranges.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2222,
+      "text": "// note: it may be better to set result to the error and break formatters here",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2223,
+      "text": "// but for now we try to execute the actions that we can resolve and skip the rest",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2291,
+      "text": "// NOTE: code below duplicated from `Self::deserialize_workspace_edit`",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2292,
+      "text": "// but filters out and logs warnings for code actions that require unreasonably",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2293,
+      "text": "// difficult handling on our part, such as:",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2294,
+      "text": "// - applying edits that call commands",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2295,
+      "text": "//   which can result in arbitrary workspace edits being sent from the server that",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2296,
+      "text": "//   have no way of being tied back to the command that initiated them (i.e. we",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2297,
+      "text": "//   can't know which edits are part of the format request, or if the server is done sending",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2298,
+      "text": "//   actions in response to the command)",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2299,
+      "text": "// - actions that create/delete/modify/rename files other than the one we are formatting",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2300,
+      "text": "//   as we then would need to handle such changes correctly in the local history as well",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2301,
+      "text": "//   as the remote history through the ProjectTransaction",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2302,
+      "text": "// - actions with snippet edits, as these simply don't make sense in the context of a format request",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2303,
+      "text": "// Supporting these actions is not impossible, but not supported as of yet.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2518,
+      "text": "// it may have been removed from history if push_to_history was",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2519,
+      "text": "// false in deserialize_workspace_edit. If so push it so we",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2520,
+      "text": "// can merge it with the format transaction",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2521,
+      "text": "// and pop the combined transaction off the history stack",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2522,
+      "text": "// later if push_to_history is false",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2556,
+      "text": "// NOTE: if this case is hit, the proper thing to do is to for each buffer, merge the extra transaction",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2557,
+      "text": "// into the existing transaction in project_transaction if there is one, and if there isn't one in project_transaction,",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2558,
+      "text": "// add it so it's included, and merge it into the format transaction when its created later",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2606,
+      "text": "// TODO(#22930): In the case of formatting multibuffer selections, this buffer may",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2607,
+      "text": "// not have been sent to the language server. This seems like a fairly systemic",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2608,
+      "text": "// issue, though, the resolution probably is not specific to formatting.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2609,
+      "text": "//",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2610,
+      "text": "// TODO: Instead of using current snapshot, should use the latest snapshot sent to",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2611,
+      "text": "// LSP.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2897,
+      "text": "// Some formatters (e.g. `cargo fmt`) rewrite files on disk instead of",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2898,
+      "text": "// printing the formatted contents to stdout. Treating empty stdout as the",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 2899,
+      "text": "// new buffer contents would erase the buffer, so leave it untouched.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 3089,
+      "text": "// Some diagnostics are based on files on disk instead of buffers'",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3090,
+      "text": "// current contents. Adjust these diagnostics' ranges to reflect",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3091,
+      "text": "// any unsaved edits.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3092,
+      "text": "// Do not alter the reused ones though, as their coordinates were stored as anchors",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3093,
+      "text": "// and were properly adjusted on reuse.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3106,
+      "text": "// Expand empty ranges by one codepoint. Only the diagnostic's own range is",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3107,
+      "text": "// widened: the related locations are reported back as the server framed them.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3109,
+      "text": "// This will be go to the next boundary when being clipped",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3119,
+      "text": "// Some language servers (e.g. Python parsers reporting a missing `:`)",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3120,
+      "text": "// report a diagnostic whose range starts at the end of a line and ends",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3121,
+      "text": "// at the start of the next one. That range contains nothing but the",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3122,
+      "text": "// line terminator itself, so there is no glyph left to underline and",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3123,
+      "text": "// the diagnostic renders invisibly even though it's real. Only collapse",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3124,
+      "text": "// ranges that are exactly the terminator (checked via the precise end",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3125,
+      "text": "// position above) so genuinely multi-line diagnostics that merely start",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3126,
+      "text": "// at an end-of-line are left untouched.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3518,
+      "text": "// Some language servers report version 0 even if the buffer hasn't been opened yet.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3519,
+      "text": "// We detect this case and treat it as if the version was `None`.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3730,
+      "text": "// Clip invalid ranges provided by the language server.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3734,
+      "text": "// Combine any LSP edits that are adjacent.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3735,
+      "text": "//",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3736,
+      "text": "// Also, combine LSP edits that are separated from each other by only",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3737,
+      "text": "// a newline. This is important because for some code actions,",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3738,
+      "text": "// Rust-analyzer rewrites the entire buffer via a series of edits that",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3739,
+      "text": "// are separated by unchanged newline characters.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3740,
+      "text": "//",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3741,
+      "text": "// In order for the diffing logic below to work properly, any edits that",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3742,
+      "text": "// cancel each other out must be combined into one.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3761,
+      "text": "// For multiline edits, perform a diff of the old and new text so that",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3762,
+      "text": "// we can identify the changes more precisely, preserving the locations",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3763,
+      "text": "// of any anchors positioned in the unchanged regions.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3856,
+      "text": "// An LSP \"rename symbol\" can also rename the file, with the text edit",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3857,
+      "text": "// applied only to the in-memory buffer. Persist it before renaming, or",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3858,
+      "text": "// fs.rename moves the stale on-disk content and the files' contents swap.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3892,
+      "text": "// Preserve the entry id across the rename so an open buffer follows it",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3893,
+      "text": "// to the new path, instead of being stranded at the old path when the",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3894,
+      "text": "// filesystem watcher reports the deletion before the creation. Only a",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3895,
+      "text": "// rename within one worktree can do this; anything else falls back to",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3896,
+      "text": "// the watcher.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 3986,
+      "text": "// Since this buffer is not focused, apply a normal edit.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 4017,
+      "text": "// Check if the edit that triggered that edit has been made by this participant.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 4234,
+      "text": "// For an unrooted glob like `**/Cargo.toml`, watch it within each worktree,",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 4235,
+      "text": "// rather than adding a new watcher for `/`.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 4476,
+      "text": "/// Prunes per-server cached LSP data of servers no longer relevant for the buffer, and",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4477,
+      "text": "/// returns the relevant servers that were not fetched for yet.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4478,
+      "text": "/// `None` means the cache covers all relevant servers and can be returned as is.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4479,
+      "text": "///",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4480,
+      "text": "/// `fetched_servers` tracks the servers a completed fetch has queried, not the ones that",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4481,
+      "text": "/// answered: a server that returned no data (not capable, errored, or not known to the",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4482,
+      "text": "/// queried remote host) would otherwise be considered perpetually missing and every call",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4483,
+      "text": "/// would re-fetch.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4484,
+      "text": "///",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4485,
+      "text": "/// An empty `current_servers` set does not prune: on remote clients it may mean the",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4486,
+      "text": "/// language server statuses have not synced yet, while data of genuinely removed servers",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4487,
+      "text": "/// is cleaned up via the `remove_server_data` methods.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4509,
+      "text": "/// The [`proto::LspQuery`] envelope can filter the query by at most one server.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4510,
+      "text": "/// Evictions are per-server, so a missing set larger than one is rare: fall back to an",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4511,
+      "text": "/// unfiltered query then, which is correct as the extra results merely refresh the",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4512,
+      "text": "/// non-missing servers' cache entries.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4538,
+      "text": "/// Unregisters the completed fetch and reports whether its results are still",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4539,
+      "text": "/// relevant: an eviction, a buffer version reset, or a superseding fetch (whose",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4540,
+      "text": "/// server set covers this one's) all clear or replace the registration, in which",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4541,
+      "text": "/// case the results must be discarded.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4554,
+      "text": "/// Unregisters a fetch that has queried the given server, so that, when the server",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4555,
+      "text": "/// is removed, a still-running fetch cannot re-insert the removed server's data",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4556,
+      "text": "/// after its cache entries were cleaned up.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4604,
+      "text": "// ssh host and collab host",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4605,
+      "text": "// collab guest",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4704,
+      "text": "// To send delta requests for semantic tokens, the previous tokens",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4705,
+      "text": "// need to be kept between buffer changes.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4825,
+      "text": "// \"content modified\" and \"server cancelled the request\" are noisy failure",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4826,
+      "text": "// modes of rust-analyzer where requests are denied before it has loaded a",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 4827,
+      "text": "// project.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 5388,
+      "text": "// We run early exits on non-existing buffers AFTER we mark the buffer as registered in order to handle buffer saving.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5389,
+      "text": "// When a new unnamed buffer is created and saved, we will start loading it's language. Once the language is loaded, we go over all \"language-less\" buffers and try to fit that new language",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5390,
+      "text": "// with them. However, we do that only for the buffers that we think are open in at least one editor; thus, we need to keep tab of unnamed buffers as well, even though they're not actually registered with any language",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5391,
+      "text": "// servers in practice (we don't support non-file URI schemes in our LSP impl).",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5437,
+      "text": "// Closing the buffer does not change which servers are relevant",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5438,
+      "text": "// to its path, so pushed diagnostics stay: a running server may",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5439,
+      "text": "// still describe the file. Pulled document diagnostics need an",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5440,
+      "text": "// open document to be refreshed, so they are dropped, except for",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5441,
+      "text": "// servers whose workspace pull still owns the path's verdict.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5494,
+      "text": "// Our remote connection got closed",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5508,
+      "text": "// If the language registry has been reloaded, then remove and",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5509,
+      "text": "// re-assign the languages on all open buffers.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5518,
+      "text": "// Detach before the language is unassigned: the",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5519,
+      "text": "// detachment resolves the buffer's servers through",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5520,
+      "text": "// its current language, and with the language gone",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5521,
+      "text": "// it skips didClose and leaks the per-server state",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5522,
+      "text": "// while still dropping the snapshots.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5563,
+      "text": "// Deprioritize the invisible worktrees so main worktrees' language servers can be started first,",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5564,
+      "text": "// and reused later in the invisible worktrees.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5590,
+      "text": "// Also register buffers that already have a language with",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5591,
+      "text": "// any newly-available language servers (e.g., from extensions",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5592,
+      "text": "// that finished loading after buffers were restored).",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5673,
+      "text": "// If the buffer has a language, set it and start the language server if we haven't already.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5764,
+      "text": "// A detached server keeps running and may legitimately re-publish for this path,",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5765,
+      "text": "// since publishes are applied by path with no regard for registration. So only",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5766,
+      "text": "// drop what it already said: clear the (path, server) diagnostics everywhere,",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5767,
+      "text": "// exempting servers whose workspace-diagnostics pull owns the verdict, mirroring",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5768,
+      "text": "// the buffer-close path. Anything a live server still asserts comes back on its",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5769,
+      "text": "// next publish; a verdict from a server that stopped tracking the file has no",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 5770,
+      "text": "// other way to ever go away.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 6051,
+      "text": "// Without the host's adapter we cannot compute its language id. Callers that the host",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 6052,
+      "text": "// re-filters may fail open, while consumers of synced metadata must fail closed.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 6212,
+      "text": "// `FormatSelections` should only surface when a formatter can honor the",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 6213,
+      "text": "// selected ranges. Code actions can still run as part of formatting, but",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 6214,
+      "text": "// they operate on the whole buffer rather than the selected text.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 6424,
+      "text": "// Always clear cached stylizers so that changes to language-specific",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 6425,
+      "text": "// semantic token rules (e.g. from extension install/uninstall) are",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 6426,
+      "text": "// picked up. Stylizers are recreated lazily, so this is cheap.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 8348,
+      "text": "// We must not use any data such as sortText, filterText, insertText and textEdit to edit `Completion` since they are not supposed to change during resolve.",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8349,
+      "text": "// Refer: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocument_completion",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8350,
+      "text": "//",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8351,
+      "text": "// We still re-derive new_text here as a workaround for the specific",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8352,
+      "text": "// VS Code TypeScript completion resolve flow that vtsls wraps:",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8353,
+      "text": "// https://github.com/microsoft/vscode/blob/838b48504cd9a2338e2ca9e854da9cec990c4d57/extensions/typescript-language-features/src/languageFeatures/completions.ts#L218",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8354,
+      "text": "//",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8355,
+      "text": "// Some servers (e.g. vtsls with completeFunctionCalls) update",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8356,
+      "text": "// insertText/textEdit during resolve to add snippet content like",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8357,
+      "text": "// function call parentheses.",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8358,
+      "text": "//",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8359,
+      "text": "// vtsls resolve flow:",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8360,
+      "text": "//   https://github.com/yioneko/vtsls/blob/fecf52324a30e72dfab1537047556076720c1a5f/packages/service/src/service/completion.ts#L228-L244",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8361,
+      "text": "// vtsls converter (isSnippet / insertTextFormat):",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8362,
+      "text": "//   https://github.com/yioneko/vtsls/blob/28e075105d7711d635ebf8aefc971bb8e1d2fe65/packages/service/src/utils/converter.ts#L149-L200",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8363,
+      "text": "//",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8364,
+      "text": "// NB: We only update the text content here, NOT the replace/insert",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8365,
+      "text": "// ranges on `Completion`. Those ranges were converted to anchors from",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8366,
+      "text": "// the original response and stay valid across buffer edits. The LSP",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8367,
+      "text": "// ranges in the resolved text_edit are stale when completions are",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8368,
+      "text": "// cached across keystrokes (see #34094).",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8410,
+      "text": "// Some language servers always return `detail` lazily via resolve, regardless of",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8411,
+      "text": "// the resolvable properties Zed advertises. Regenerate labels here to handle this.",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8412,
+      "text": "// See: https://github.com/yioneko/vtsls/issues/213",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8655,
+      "text": "// Zero-width additional edits (e.g. auto-imports at file start, or",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8656,
+      "text": "// rust-analyzer's ref-match `&` insertions) only overlap the primary",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8657,
+      "text": "// edit when they fall strictly inside it. Touching its boundary is fine.",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8658,
+      "text": "//",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8659,
+      "text": "// Ref: https://github.com/zed-industries/zed/issues/26136",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8660,
+      "text": "// Ref: https://github.com/zed-industries/zed/issues/56973",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8680,
+      "text": "// Skip additional edits which overlap with the primary completion edit",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8681,
+      "text": "// https://github.com/zed-industries/zed/pull/1871",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8713,
+      "text": "// We don't really care which caps are passed into the request, as they're ignored by RPC anyways.",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8733,
+      "text": "// Proto requests cause the diagnostics to be pulled from language server(s) on the local side",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8734,
+      "text": "// and then, buffer state updated with the diagnostics received, which will be later propagated to the client.",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8735,
+      "text": "// Do not attempt to further process the dummy responses here.",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8946,
+      "text": "// Let the previous fetch merge its hints into the cache first, so",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8947,
+      "text": "// that the chunk state read below contains its servers' hints too.",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8958,
+      "text": "// `chunk` indexes the chunks of the buffer version this fetch",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8959,
+      "text": "// was started for. If the buffer changed meanwhile, the hint",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8960,
+      "text": "// cache has been rebuilt for the new version and may hold fewer",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 8961,
+      "text": "// chunks, so the stale id must not be used to index it.",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 9119,
+      "text": "// Response conversion can anchor hints to edits made while the request was pending.",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 9639,
+      "text": "/// Returns the diagnostic summary for a specific project path.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 9743,
+      "text": "// If the line ending differs from what this server was last sent, the LF-normalized",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 9744,
+      "text": "// rope is byte-identical so `edits_since` yields no diffs. We must resync the whole",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 9745,
+      "text": "// document, otherwise the server keeps the stale line endings indefinitely.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 9839,
+      "text": "// `didSave` registrations may select documents that were never opened in the server,",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 9840,
+      "text": "// so every server of the worktree is a candidate.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 9947,
+      "text": "// TODO this asynchronous job runs concurrently with extension (de)registration and may take enough time for a certain extension",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 9948,
+      "text": "// to stop and unregister its language server wrapper.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 9949,
+      "text": "// This is racy : an extension might have already removed all `local.language_servers` state, but here we `.clone()` and hold onto it anyway.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 9950,
+      "text": "// This now causes errors in the logs, we should find a way to remove such servers from the processing everywhere.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 9962,
+      "text": "// Multiple things can happen when a workspace environment (selected toolchain + settings) change:",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 9963,
+      "text": "// - We might shut down a language server if it's no longer enabled for a given language (and there are no buffers using it otherwise).",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 9964,
+      "text": "// - We might also shut it down when the workspace configuration of all of the users of a given language server converges onto that of the other.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 9965,
+      "text": "// - In the same vein, we might also decide to start a new language server if the workspace configuration *diverges* from the other.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 9966,
+      "text": "// - In the easiest case (where we're not wrangling the lifetime of a language server anyhow), if none of the roots of a single language server diverge in their configuration,",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 9967,
+      "text": "// but it is still different to what we had before, we're gonna send out a workspace configuration update.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 9968,
+      "text": "//",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 9969,
+      "text": "// Settings-store changes reach this loop via `on_settings_changed` -> `request_workspace_config_refresh`,",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 9970,
+      "text": "// which writes to `external_refresh_requests`. Observing `SettingsStore` here as well would cause every",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 9971,
+      "text": "// settings change to drive the loop twice and emit duplicate `workspace/didChangeConfiguration` notifications.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 10070,
+      "text": "// A removed path takes its stored diagnostics with it, or reopening a file",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 10071,
+      "text": "// recreated at the same path replays them from the worktree store via",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 10072,
+      "text": "// initialize_buffer, showing verdicts about content that no longer exists.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 10202,
+      "text": "// Only remote clients get their language servers set from proto",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 10300,
+      "text": "// A path's diagnostics are dropped per server, through the same merge machinery that",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 10301,
+      "text": "// applies them: buffer sets, worktree diagnostics, summaries, downstream propagation",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 10302,
+      "text": "// and the DiagnosticsUpdated event all follow from one call.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 10597,
+      "text": "// Escape percent-encoded string.",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 10599,
+      "text": "// Uri is immutable, so we can't modify the scheme",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 10686,
+      "text": "// we want to adhere to the read-only settings of the worktree we came from in case we opened an invisible one",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 10833,
+      "text": "// rust-analyzer likes to error with this when its still loading up",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 11246,
+      "text": "//////////////////////////////",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 11247,
+      "text": "// Below are LSP queries that need to fetch more data,",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 11248,
+      "text": "// hence cannot just proxy the request to language server with `query_lsp_locally`.",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 11399,
+      "text": "// Pull diagnostics for the buffer even if it was already registered.",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 11400,
+      "text": "// This is needed to make test_streamed_lsp_pull_diagnostics pass,",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 11401,
+      "text": "// but it's unclear if we need it.",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 11865,
+      "text": "// After saving a buffer using a language server that doesn't provide a disk-based progress token,",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 11866,
+      "text": "// kick off a timer that will reset every time the buffer is saved. If the timer eventually fires,",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 11867,
+      "text": "// simulate disk-based diagnostics being finished so that other pieces of UI (e.g., project",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 11868,
+      "text": "// diagnostics view, diagnostic status bar) can update. We don't emit an event right away because",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 11869,
+      "text": "// the language server might take some time to publish diagnostics.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 12061,
+      "text": "// Await on tasks sequentially so that the order of application of edits is deterministic",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 12062,
+      "text": "// (at least with regards to the order of registration of language servers)",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 12392,
+      "text": "// If we have a new buffer_id, that means we're talking to a new client",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 12393,
+      "text": "// and want to check for new text_edits in the completion too.",
+      "v_files": [
+        "lspstore/request_comments.v"
+      ]
+    },
+    {
+      "source_line": 13008,
+      "text": "// Returns a list of all of the worktrees which no longer have a language server and the root path",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 13009,
+      "text": "// for the stopped server",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 13022,
+      "text": "// Remove this server ID from all entries in the given worktree.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 13473,
+      "text": "// Ensure that primary diagnostics are always the most severe",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 13640,
+      "text": "// If the language server for this key doesn't match the server id, don't store the",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 13641,
+      "text": "// server. Which will cause it to be dropped, killing the process",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 13651,
+      "text": "// Update language_servers collection with Running variant of LanguageServerState",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 13652,
+      "text": "// indicating that the server is up and running and ready",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 13744,
+      "text": "// Tell the language server about every open buffer in the worktree that matches the language.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 13745,
+      "text": "// Also check for buffers in worktrees that reused this server",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 13748,
+      "text": "// Find all worktrees that have this server in their language server tree",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 13789,
+      "text": "// didOpen",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14029,
+      "text": "// In remote (SSH/collab) mode there are no local `language_servers`, but",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14030,
+      "text": "// `language_server_statuses` is kept in sync with the upstream and carries each",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14031,
+      "text": "// server's registered name, which is enough to look the adapter up in the registry.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14063,
+      "text": "// let abs_path = worktree_handle.read(cx).abs_path();",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14420,
+      "text": "/// Gets all result_ids for a workspace diagnostics pull request.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14421,
+      "text": "/// First, it tries to find buffer's result_id retrieved via the diagnostics pull; if it fails, it falls back to the workspace disagnostics pull result_id.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14422,
+      "text": "/// The latter is supposed to be of lower priority as we keep on pulling diagnostics for open buffers eagerly.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14487,
+      "text": "/// Triggers a workspace diagnostics pull on all running language servers",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14488,
+      "text": "/// and returns a [`Task`] that resolves once the requests have completed.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14489,
+      "text": "///",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14490,
+      "text": "/// This reuses the same background refresh loops as",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14491,
+      "text": "/// [`Self::pull_workspace_diagnostics`], but provides a completion signal",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14492,
+      "text": "/// so callers can wait for fresh diagnostics before reading them.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14521,
+      "text": "/// Refreshes `textDocument/diagnostic` for all open buffers associated with the given server.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14522,
+      "text": "/// This is called in response to `workspace/diagnostic/refresh` to comply with the LSP spec,",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14523,
+      "text": "/// which requires refreshing both workspace and document diagnostics.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14660,
+      "text": "// The LSP spec recommends that \"diagnostics from a document pull should win over diagnostics from a workspace pull.\"",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14661,
+      "text": "// Since we actively pull diagnostics for documents with open buffers, we ignore contents of workspace pulls for these documents.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14754,
+      "text": "// Send a fake diagnostic update which clears the state for the registration ID",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14834,
+      "text": "// Have not found a unique chunk for the query range — be lenient and let the query to be spawned,",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14835,
+      "text": "// there, a buffer version-based check will be performed and outdated requests discarded.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 14881,
+      "text": "// rust-analyzer likes to error with this when its still loading up",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 15041,
+      "text": "/// Gets what's stored in the LSP data for the given buffer.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 15046,
+      "text": "/// Gets the most recent LSP data for the given buffer: if the data is absent or out of date,",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 15047,
+      "text": "/// new [`BufferLspData`] will be created to replace the previous state.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 15090,
+      "text": "/// A document selector with the patterns of its filters compiled when it is registered, as",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15091,
+      "text": "/// documents are matched against it as often as on every edit.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15104,
+      "text": "/// Rejects unusable patterns up front, so that matching never has to decide what they mean.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15146,
+      "text": "// Hosts only share selectors they compiled. Should a guest still fail to compile a",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15147,
+      "text": "// pattern, dropping its filter leaves it matching no document, while failing here would",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15148,
+      "text": "// discard the server's other capabilities.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15181,
+      "text": "// Checked last, since it runs the glob.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15211,
+      "text": "// Bound work on server-supplied patterns before the regex compiler's own limits apply.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15215,
+      "text": "/// Compiles an LSP glob pattern into a regular expression matching paths with `/` separators.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15216,
+      "text": "///",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15217,
+      "text": "/// Uses LSP glob semantics: `*` and `?` match characters (not bytes) within a path segment,",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15218,
+      "text": "/// a `**` segment matches any number of segments, `{a,b}` matches either sub-pattern, and",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15219,
+      "text": "/// `[a-z]` or `[!a-z]` matches a character in or out of a range within a path segment.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15220,
+      "text": "/// Unlike VS Code's parser, consecutive `**` segments are equivalent to one, and character",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15221,
+      "text": "/// classes cannot consume `/`, even when a negation or range would otherwise include it.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15222,
+      "text": "///",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15223,
+      "text": "/// With `normalize_drive_letters`, the drive letters of absolute Windows paths are lowercased",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15224,
+      "text": "/// in each alternative after brace expansion, as braces can enclose or even produce them.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15227,
+      "text": "// Expand complete paths so `**` inside an alternative can absorb adjacent separators.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15267,
+      "text": "// Charge intermediate expansions too, so deeply nested single-choice groups",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15268,
+      "text": "// cannot cause unbounded rescanning and copying even with few final alternatives.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15325,
+      "text": "// A leading `]`, also after negation, is a literal member rather than the delimiter.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15352,
+      "text": "// A terminal globstar owns its separator, but cannot extend the preceding",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15353,
+      "text": "// segment (e.g. `/root/**` must not match `/rooted/`).",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15375,
+      "text": "// A following `**` that ends the pattern brings its own separator.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15387,
+      "text": "/// Members are escaped and only a `-` between two members forms a range, as in the JavaScript",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15388,
+      "text": "/// regular expressions VS Code compiles classes into, so a `-` endpoint (e.g. `[--0]`) keeps",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15389,
+      "text": "/// its meaning instead of being reinterpreted by the regex parser.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15416,
+      "text": "/// Splits a brace-expanded glob without interpreting separators inside character classes.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15456,
+      "text": "/// The base of a relative pattern, read in either path style, as the one of the host is only",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15457,
+      "text": "/// known when matching, with `/` separators and without a trailing one.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15484,
+      "text": "// VS Code's fsPath lowercases the drive letter, so drive prefixes of absolute patterns",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15485,
+      "text": "// are canonicalized like those of Windows paths when matching. This leaves the matches",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15486,
+      "text": "// of Unix paths unchanged, as they start with `/` rather than a drive letter.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15500,
+      "text": "// The base URI is on the same host as the document, so it is read in the same path style.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15509,
+      "text": "// Case-equivalent components can have different UTF-8 lengths (e.g. K and k), so",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15510,
+      "text": "// consume the candidate's components rather than slicing at the base's byte length.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15512,
+      "text": "// The base may be the document itself, leaving an empty path for the pattern, which",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15513,
+      "text": "// `**` matches. A path running out before the base does fails to match its components.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15581,
+      "text": "// Some related requests have distinct methods but share one registration method.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15816,
+      "text": "// Language servers may report files in symlinked external",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15817,
+      "text": "// directories by their canonical path. These directories are",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15818,
+      "text": "// known only after they are scanned. `scan_complete` resolves",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15819,
+      "text": "// immediately for worktrees that are not scanning.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15926,
+      "text": "// Binary updates are about the binary that might not have any language server id at that point.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15927,
+      "text": "// Reuse `LanguageServerUpdate` for them and provide a fake id that won't be used on the receiver side.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 15965,
+      "text": "// Clamp timeout duration at a minimum of [`DEFAULT_LSP_REQUEST_TIMEOUT`] to mitigate useless loops from re-trying connections with smaller timeouts from project settings.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 15966,
+      "text": "// This allows users to increase the duration if need be",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 16007,
+      "text": "// Absorb refresh requests that queued up in the meantime, so their",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 16008,
+      "text": "// waiters are resolved by this attempt instead of waiting behind it.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 16080,
+      "text": "// Release everyone waiting on this refresh (e.g. the agent's",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 16081,
+      "text": "// diagnostics tool), including waiters that queued up while the",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 16082,
+      "text": "// request was in flight, so they can fall back to cached",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 16083,
+      "text": "// diagnostics instead of waiting through every retry.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 16108,
+      "text": "// https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#diagnostic_refresh",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 16109,
+      "text": "// >  If a server closes a workspace diagnostic pull request the client should re-trigger the request.",
+      "v_files": [
+        "lspstore/diagnostics_comments.v"
+      ]
+    },
+    {
+      "source_line": 16398,
+      "text": "/// Query language servers in order of users preference, up until one capable of handling the request is found.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 16400,
+      "text": "/// Query a specific language server.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 16474,
+      "text": "// Returns true if language server should be notified",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 16495,
+      "text": "/// Globs keyed by registration ID.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 16497,
+      "text": "/// Compiled from `globs`, lazily on `is_match`. `None` when stale.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 16595,
+      "text": "/// A prompt requested by LSP server.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 16769,
+      "text": "/// List of language servers that will be added to the workspace once it's initialization completes.",
+      "v_files": [
+        "lspstore/local_comments.v"
+      ]
+    },
+    {
+      "source_line": 16878,
+      "text": "/// There is no documentation for this completion.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 16880,
+      "text": "/// A single line of documentation.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 16882,
+      "text": "/// Multiple lines of plain text documentation.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 16884,
+      "text": "/// Markdown documentation.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 16886,
+      "text": "/// Markdown displayed as a noninteractive label.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 16888,
+      "text": "/// Both single line and multiple lines of plain text documentation.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17356,
+      "text": "/// Converts the related information of a published diagnostic, putting the locations",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17357,
+      "text": "/// of the document it was published for into that document's coordinates so that they",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17358,
+      "text": "/// are converted and followed like the diagnostic's own range.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17382,
+      "text": "/// Returns `None` when the server does not want `didSave` for the buffer, otherwise whether",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17383,
+      "text": "/// the notification should include the buffer's text.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17396,
+      "text": "// We do not have any save info. Kind affects didChange only.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17407,
+      "text": "// Later registrations take precedence over earlier ones. Registrations without a selector",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17408,
+      "text": "// stand for the documents the client selects for the server, like the static options.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17421,
+      "text": "// Static options only cover the documents the server was opened with, while",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17422,
+      "text": "// registrations may select any document, like the manifests a server reloads on save.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17431,
+      "text": "// Server wants didSave but didn't specify includeText.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17433,
+      "text": "// Server doesn't want didSave at all.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17435,
+      "text": "// Server provided SaveOptions.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17449,
+      "text": "// Later registrations take precedence over earlier ones and the static options, so",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17450,
+      "text": "// searching from the latest one stops at the first registration selecting the buffer.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17472,
+      "text": "/// Completion items are displayed in a `UniformList`.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17473,
+      "text": "/// Usually, those items are single-line strings, but in LSP responses,",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17474,
+      "text": "/// completion items `label`, `detail` and `label_details.description` may contain newlines or long spaces.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17475,
+      "text": "/// Many language plugins construct these items by joining these parts together, and we may use `CodeLabel::fallback_for_completion` that uses `label` at least.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17476,
+      "text": "/// All that may lead to a newline being inserted into resulting `CodeLabel.text`, which will force `UniformList` to bloat each entry to occupy more space,",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17477,
+      "text": "/// breaking the completions menu presentation.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17478,
+      "text": "///",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17479,
+      "text": "/// Sanitize the text to ensure there are no newlines, or, if there are some, remove them and also remove long space sequences if there were newlines.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17516,
+      "text": "// Only modify the label if newlines were removed.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17579,
+      "text": "/// Apply edits to the buffer that will become part of the formatting transaction.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    },
+    {
+      "source_line": 17580,
+      "text": "/// Fails if the buffer has been edited since the start of that transaction.",
+      "v_files": [
+        "lspstore/root_comments.v"
+      ]
+    }
+  ]
+}

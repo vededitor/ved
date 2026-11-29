@@ -5,6 +5,7 @@ import acpthread
 import conversation
 import gitpanel
 import workspace
+import lspstore
 
 fn main() {
 	$if !ownership ? {
@@ -42,6 +43,22 @@ fn main() {
 	workspace_layout := workspace_view.render(mut workspace_window, mut workspace_context)
 	println('Workspace title: ${workspace_window.title}; layout: ${workspace_layout.kind}; panes: ${workspace_view.panes.len}')
 	println('Pending workspace host operations: ${workspace_context.effects.len}')
+	mut lsp_context := lspstore.LspContext{}
+	lsp_context.insert_buffer(lspstore.Buffer{
+		id:             100
+		text:           'fn main() {\n}\n'
+		version:        1
+		version_vector: {
+			u64(0): u64(1)
+		}
+		language_name:  'V'
+		file:           lspstore.BufferFile{ worktree_id: 12, path: 'main.v', abs_path: '/example/zed.v/main.v' }
+	})
+	mut lsp_store := lspstore.LspStore.new_local(lspstore.LocalStoreOptions{}, mut lsp_context) or { panic(err) }
+	format_request := lsp_store.format([u64(100)], map[u64][]lspstore.LspRange{}, true, .manual, mut lsp_context) or { panic(err) }
+	format_result := lsp_store.finish_format(format_request, mut lsp_context) or { panic(err) }
+	println('LSP store: ${lsp_store.mode}; buffers: ${lsp_context.buffers.len}; formatting pending: ${format_result.value == none}')
+	println('Pending LSP host requests: ${lsp_context.requests.len}')
 	mut git_context := gitpanel.PanelContext{}
 	mut git_panel := gitpanel.GitPanel.new_with_serialized_panel(gitpanel.Workspace{
 		id:          42

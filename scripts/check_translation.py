@@ -62,11 +62,28 @@ def check_gitpanel_comments():
     print(f'gitpanel: all {len(actual)} production-prefix comments preserved.')
     return True
 
+def check_lspstore_comments():
+    """Verify the fourth source's comments against its indexed V ledgers."""
+    inventory=json.loads((ROOT/'docs/lsp_store_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'docs/lsp_store_comment_preservation.json').read_text())
+    expected=[(c['line'],c['text']) for c in inventory['comments']]
+    actual=[(c['source_line'],c['text']) for c in ledger['comments']]
+    if expected != actual:
+        print('lspstore: comment ledger differs from the source inventory');return False
+    for comment in ledger['comments']:
+        block='// lsp_store.rs:'+str(comment['source_line'])+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
+        if not any(block in (ROOT/path).read_text() for path in comment['v_files']):
+            print('lspstore: missing comment at source line',comment['source_line']);return False
+    print(f'lspstore: all {len(actual)} production-prefix comments preserved.')
+    return True
+
 if __name__=='__main__':
     results=[
         check('acpthread','translation_map.json','source_inventory.json'),
         check('conversation','conversation_translation_map.json','conversation_source_inventory.json'),
         check('workspace','workspace_translation_map.json','workspace_source_inventory.json'),
+        check('lspstore','lsp_store_translation_map.json','lsp_store_source_inventory.json'),
+        check_lspstore_comments(),
         check('gitpanel','gitpanel_translation_map.json','gitpanel_source_inventory.json'),
         check_gitpanel_comments(),
     ]

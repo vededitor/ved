@@ -1,0 +1,5182 @@
+{
+  "file": "../zed-upstream/crates/project/src/lsp_store.rs",
+  "production_last_line": 17600,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "next_wire_refresh_request_id",
+      "source_line": 186,
+      "end_line": 192,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::fmt::Display for ProgressToken",
+      "rust_name": "fmt",
+      "source_line": 201,
+      "end_line": 206,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProgressToken",
+      "rust_name": "from_lsp",
+      "source_line": 210,
+      "end_line": 215,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProgressToken",
+      "rust_name": "to_lsp",
+      "source_line": 217,
+      "end_line": 222,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProgressToken",
+      "rust_name": "from_proto",
+      "source_line": 224,
+      "end_line": 229,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProgressToken",
+      "rust_name": "to_proto",
+      "source_line": 231,
+      "end_line": 238,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FormatTrigger",
+      "rust_name": "from_proto",
+      "source_line": 258,
+      "end_line": 264,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DocumentSelectorPath",
+      "rust_name": "for_file",
+      "source_line": 327,
+      "end_line": 332,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DocumentSelectorPath",
+      "rust_name": "present",
+      "source_line": 334,
+      "end_line": 339,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "path_with_slashes",
+      "source_line": 342,
+      "end_line": 347,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "workspace_folder_uri",
+      "source_line": 406,
+      "end_line": 419,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "running_language_server_for_id",
+      "source_line": 428,
+      "end_line": 439,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "can_start_language_server",
+      "source_line": 441,
+      "end_line": 446,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "get_or_insert_language_server",
+      "source_line": 448,
+      "end_line": 504,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "update_binary_status",
+      "source_line": 506,
+      "end_line": 512,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "start_language_server",
+      "source_line": 514,
+      "end_line": 788,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "get_language_server_binary",
+      "source_line": 790,
+      "end_line": 962,
+      "test_only": false,
+      "body_comments": [
+        "// Return existing binary and kick the existing work to the background.",
+        "// If download fails, this results in the existing binary."
+      ]
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "setup_lsp_messages",
+      "source_line": 964,
+      "end_line": 1420,
+      "test_only": false,
+      "body_comments": [
+        "// We've already queried workspace configuration of this URI.",
+        "// Even though we don't have handling for these requests, respond to them to",
+        "// avoid stalling any language server like `gopls` which waits for a response",
+        "// to these requests when initializing.",
+        "// Respond before pulling: awaiting a round-trip to the same server",
+        "// here can deadlock servers that bound their request concurrency",
+        "// and await this response."
+      ]
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "shutdown_language_servers_on_quit",
+      "source_line": 1422,
+      "end_line": 1432,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "shutdown_server",
+      "source_line": 1434,
+      "end_line": 1450,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "language_servers_for_worktree",
+      "source_line": 1452,
+      "end_line": 1471,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "language_server_ids_for_project_path",
+      "source_line": 1473,
+      "end_line": 1498,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "language_server_ids_for_buffer",
+      "source_line": 1500,
+      "end_line": 1518,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "server_pulls_workspace_diagnostics",
+      "source_line": 1520,
+      "end_line": 1528,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "language_servers_for_buffer",
+      "source_line": 1530,
+      "end_line": 1543,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "execute_code_action_kind_locally",
+      "source_line": 1545,
+      "end_line": 1611,
+      "test_only": false,
+      "body_comments": [
+        "// Do not allow multiple concurrent code actions requests for the",
+        "// same buffer."
+      ]
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "format_locally",
+      "source_line": 1613,
+      "end_line": 1712,
+      "test_only": false,
+      "body_comments": [
+        "// Do not allow multiple concurrent formatting requests for the",
+        "// same buffer.",
+        "// Create an empty transaction to hold all of the formatting edits.",
+        "// ensure no transactions created while formatting are",
+        "// grouped with the previous transaction in the history",
+        "// based on the transaction group interval",
+        "// Keep formatting the remaining buffers on failure, surfacing the first error."
+      ]
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "format_buffer_locally",
+      "source_line": 1714,
+      "end_line": 1903,
+      "test_only": false,
+      "body_comments": [
+        "// When formatting a selection, only the rows it spans may be touched.",
+        "// A selection ending at column 0 of a row only includes that row's",
+        "// preceding line break, not its content, so it shouldn't be trimmed.",
+        "// handle whitespace formatting",
+        "// Formatter for `code_actions_on_format` that runs before",
+        "// the rest of the formatters",
+        "// Only explicitly configured formatters surface their failures;",
+        "// auto-resolved ones stay silent so a missing optional tool",
+        "// (e.g. prettier) does not warn on every save."
+      ]
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "apply_formatter",
+      "source_line": 1905,
+      "end_line": 2564,
+      "test_only": false,
+      "body_comments": [
+        "// When selection ranges are provided (via FormatSelections), we pass the",
+        "// encompassing UTF-16 range to Prettier so it can scope its formatting.",
+        "// After diffing, we filter the resulting edits to only keep those that",
+        "// overlap with the original byte-level selection ranges.",
+        "// note: it may be better to set result to the error and break formatters here",
+        "// but for now we try to execute the actions that we can resolve and skip the rest",
+        "// NOTE: code below duplicated from `Self::deserialize_workspace_edit`",
+        "// but filters out and logs warnings for code actions that require unreasonably",
+        "// difficult handling on our part, such as:",
+        "// - applying edits that call commands",
+        "//   which can result in arbitrary workspace edits being sent from the server that",
+        "//   have no way of being tied back to the command that initiated them (i.e. we",
+        "//   can't know which edits are part of the format request, or if the server is done sending",
+        "//   actions in response to the command)",
+        "// - actions that create/delete/modify/rename files other than the one we are formatting",
+        "//   as we then would need to handle such changes correctly in the local history as well",
+        "//   as the remote history through the ProjectTransaction",
+        "// - actions with snippet edits, as these simply don't make sense in the context of a format request",
+        "// Supporting these actions is not impossible, but not supported as of yet.",
+        "// it may have been removed from history if push_to_history was",
+        "// false in deserialize_workspace_edit. If so push it so we",
+        "// can merge it with the format transaction",
+        "// and pop the combined transaction off the history stack",
+        "// later if push_to_history is false",
+        "// NOTE: if this case is hit, the proper thing to do is to for each buffer, merge the extra transaction",
+        "// into the existing transaction in project_transaction if there is one, and if there isn't one in project_transaction,",
+        "// add it so it's included, and merge it into the format transaction when its created later"
+      ]
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "format_ranges_via_lsp",
+      "source_line": 2566,
+      "end_line": 2709,
+      "test_only": false,
+      "body_comments": [
+        "// TODO(#22930): In the case of formatting multibuffer selections, this buffer may",
+        "// not have been sent to the language server. This seems like a fairly systemic",
+        "// issue, though, the resolution probably is not specific to formatting.",
+        "//",
+        "// TODO: Instead of using current snapshot, should use the latest snapshot sent to",
+        "// LSP."
+      ]
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "format_via_lsp",
+      "source_line": 2711,
+      "end_line": 2832,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "format_via_external_command",
+      "source_line": 2834,
+      "end_line": 2912,
+      "test_only": false,
+      "body_comments": [
+        "// Some formatters (e.g. `cargo fmt`) rewrite files on disk instead of",
+        "// printing the formatted contents to stdout. Treating empty stdout as the",
+        "// new buffer contents would erase the buffer, so leave it untouched."
+      ]
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "try_resolve_code_action",
+      "source_line": 2914,
+      "end_line": 2949,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "initialize_buffer",
+      "source_line": 2951,
+      "end_line": 3031,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "reset_buffer",
+      "source_line": 3033,
+      "end_line": 3047,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "update_buffer_diagnostics",
+      "source_line": 3049,
+      "end_line": 3162,
+      "test_only": false,
+      "body_comments": [
+        "// Some diagnostics are based on files on disk instead of buffers'",
+        "// current contents. Adjust these diagnostics' ranges to reflect",
+        "// any unsaved edits.",
+        "// Do not alter the reused ones though, as their coordinates were stored as anchors",
+        "// and were properly adjusted on reuse.",
+        "// Expand empty ranges by one codepoint. Only the diagnostic's own range is",
+        "// widened: the related locations are reported back as the server framed them.",
+        "// This will be go to the next boundary when being clipped",
+        "// Some language servers (e.g. Python parsers reporting a missing `:`)",
+        "// report a diagnostic whose range starts at the end of a line and ends",
+        "// at the start of the next one. That range contains nothing but the",
+        "// line terminator itself, so there is no glyph left to underline and",
+        "// the diagnostic renders invisibly even though it's real. Only collapse",
+        "// ranges that are exactly the terminator (checked via the precise end",
+        "// position above) so genuinely multi-line diagnostics that merely start",
+        "// at an end-of-line are left untouched."
+      ]
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "compare_diagnostics",
+      "source_line": 3060,
+      "end_line": 3066,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "register_language_server_for_invisible_worktree",
+      "source_line": 3164,
+      "end_line": 3187,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "language_server_line_length_limit_exceeded",
+      "source_line": 3189,
+      "end_line": 3196,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "register_buffer_with_language_servers",
+      "source_line": 3198,
+      "end_line": 3373,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "reuse_existing_language_server",
+      "source_line": 3375,
+      "end_line": 3438,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "unregister_old_buffer_from_language_servers",
+      "source_line": 3440,
+      "end_line": 3455,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "unregister_buffer_from_language_servers",
+      "source_line": 3457,
+      "end_line": 3498,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "buffer_snapshot_for_lsp_version",
+      "source_line": 3500,
+      "end_line": 3537,
+      "test_only": false,
+      "body_comments": [
+        "// Some language servers report version 0 even if the buffer hasn't been opened yet.",
+        "// We detect this case and treat it as if the version was `None`."
+      ]
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "get_server_code_actions_from_action_kinds",
+      "source_line": 3539,
+      "end_line": 3557,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "execute_code_actions_on_server",
+      "source_line": 3559,
+      "end_line": 3662,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "deserialize_text_edits",
+      "source_line": 3664,
+      "end_line": 3704,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "edits_from_lsp",
+      "source_line": 3706,
+      "end_line": 3787,
+      "test_only": false,
+      "body_comments": [
+        "// Clip invalid ranges provided by the language server.",
+        "// Combine any LSP edits that are adjacent.",
+        "//",
+        "// Also, combine LSP edits that are separated from each other by only",
+        "// a newline. This is important because for some code actions,",
+        "// Rust-analyzer rewrites the entire buffer via a series of edits that",
+        "// are separated by unchanged newline characters.",
+        "//",
+        "// In order for the diffing logic below to work properly, any edits that",
+        "// cancel each other out must be combined into one.",
+        "// For multiline edits, perform a diff of the old and new text so that",
+        "// we can identify the changes more precisely, preserving the locations",
+        "// of any anchors positioned in the unchanged regions."
+      ]
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "deserialize_workspace_edit",
+      "source_line": 3789,
+      "end_line": 4062,
+      "test_only": false,
+      "body_comments": [
+        "// An LSP \"rename symbol\" can also rename the file, with the text edit",
+        "// applied only to the in-memory buffer. Persist it before renaming, or",
+        "// fs.rename moves the stale on-disk content and the files' contents swap.",
+        "// Preserve the entry id across the rename so an open buffer follows it",
+        "// to the new path, instead of being stranded at the old path when the",
+        "// filesystem watcher reports the deletion before the creation. Only a",
+        "// rename within one worktree can do this; anything else falls back to",
+        "// the watcher.",
+        "// Since this buffer is not focused, apply a normal edit.",
+        "// Check if the edit that triggered that edit has been made by this participant."
+      ]
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "on_lsp_workspace_edit",
+      "source_line": 4064,
+      "end_line": 4098,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "remove_worktree",
+      "source_line": 4100,
+      "end_line": 4146,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "register_watcher",
+      "source_line": 4148,
+      "end_line": 4261,
+      "test_only": false,
+      "body_comments": [
+        "// For an unrooted glob like `**/Cargo.toml`, watch it within each worktree,",
+        "// rather than adding a new watcher for `/`."
+      ]
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "worktree_and_path_for_file_watcher",
+      "source_line": 4263,
+      "end_line": 4304,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "on_lsp_did_change_watched_files",
+      "source_line": 4306,
+      "end_line": 4342,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "on_lsp_unregister_did_change_watched_files",
+      "source_line": 4344,
+      "end_line": 4390,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "initialization_options_for_adapter",
+      "source_line": 4392,
+      "end_line": 4426,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "workspace_configuration_for_adapter",
+      "source_line": 4428,
+      "end_line": 4463,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspStore",
+      "rust_name": "language_server_for_id",
+      "source_line": 4465,
+      "end_line": 4473,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "missing_servers_to_query",
+      "source_line": 4476,
+      "end_line": 4507,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "upstream_lsp_query_server_filter",
+      "source_line": 4509,
+      "end_line": 4522,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "next_lsp_fetch_id",
+      "source_line": 4524,
+      "end_line": 4527,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T> RunningFetch<T>",
+      "rust_name": "take_finished",
+      "source_line": 4538,
+      "end_line": 4552,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T> RunningFetch<T>",
+      "rust_name": "discard_if_queried",
+      "source_line": 4554,
+      "end_line": 4564,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStoreMode",
+      "rust_name": "is_local",
+      "source_line": 4609,
+      "end_line": 4611,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferLspData",
+      "rust_name": "new",
+      "source_line": 4660,
+      "end_line": 4673,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferLspData",
+      "rust_name": "remove_server_data",
+      "source_line": 4675,
+      "end_line": 4701,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferLspData",
+      "rust_name": "reset_for_newer_buffer_version",
+      "source_line": 4703,
+      "end_line": 4709,
+      "test_only": false,
+      "body_comments": [
+        "// To send delta requests for semantic tokens, the previous tokens",
+        "// need to be kept between buffer changes."
+      ]
+    },
+    {
+      "rust_owner": "impl BufferLspData",
+      "rust_name": "inlay_hints",
+      "source_line": 4712,
+      "end_line": 4714,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SymbolLocation",
+      "rust_name": "file_name",
+      "source_line": 4816,
+      "end_line": 4821,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "should_log_lsp_request_failure",
+      "source_line": 4824,
+      "end_line": 4829,
+      "test_only": false,
+      "body_comments": [
+        "// \"content modified\" and \"server cancelled the request\" are noisy failure",
+        "// modes of rust-analyzer where requests are denied before it has loaded a",
+        "// project."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "should_log_lsp_response_error",
+      "source_line": 4831,
+      "end_line": 4835,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "lsp_pull_cancelled_with_retrigger",
+      "source_line": 4837,
+      "end_line": 4841,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "init",
+      "source_line": 4844,
+      "end_line": 4908,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "as_remote",
+      "source_line": 4910,
+      "end_line": 4915,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "as_local",
+      "source_line": 4917,
+      "end_line": 4922,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "as_local_mut",
+      "source_line": 4924,
+      "end_line": 4929,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "upstream_client",
+      "source_line": 4931,
+      "end_line": 4945,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "new_local",
+      "source_line": 4947,
+      "end_line": 5045,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "cached_inlay_hint",
+      "source_line": 5047,
+      "end_line": 5049,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "send_lsp_proto_request",
+      "source_line": 5051,
+      "end_line": 5070,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "new_remote",
+      "source_line": 5072,
+      "end_line": 5113,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "on_buffer_store_event",
+      "source_line": 5115,
+      "end_line": 5155,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "on_worktree_store_event",
+      "source_line": 5157,
+      "end_line": 5192,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "on_prettier_store_event",
+      "source_line": 5194,
+      "end_line": 5217,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "on_toolchain_store_event",
+      "source_line": 5219,
+      "end_line": 5228,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "request_workspace_config_refresh",
+      "source_line": 5230,
+      "end_line": 5232,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "prettier_store",
+      "source_line": 5234,
+      "end_line": 5236,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "on_buffer_event",
+      "source_line": 5238,
+      "end_line": 5270,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "on_buffer_settings_changed",
+      "source_line": 5272,
+      "end_line": 5297,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "on_buffer_added",
+      "source_line": 5299,
+      "end_line": 5316,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "refresh_background_diagnostics_for_buffers",
+      "source_line": 5318,
+      "end_line": 5337,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "refresh_next_buffer",
+      "source_line": 5339,
+      "end_line": 5349,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "background_diagnostics_worker",
+      "source_line": 5351,
+      "end_line": 5364,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "on_buffer_reloaded",
+      "source_line": 5366,
+      "end_line": 5374,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "register_buffer_with_language_servers",
+      "source_line": 5376,
+      "end_line": 5497,
+      "test_only": false,
+      "body_comments": [
+        "// We run early exits on non-existing buffers AFTER we mark the buffer as registered in order to handle buffer saving.",
+        "// When a new unnamed buffer is created and saved, we will start loading it's language. Once the language is loaded, we go over all \"language-less\" buffers and try to fit that new language",
+        "// with them. However, we do that only for the buffers that we think are open in at least one editor; thus, we need to keep tab of unnamed buffers as well, even though they're not actually registered with any language",
+        "// servers in practice (we don't support non-file URI schemes in our LSP impl).",
+        "// Closing the buffer does not change which servers are relevant",
+        "// to its path, so pushed diagnostics stay: a running server may",
+        "// still describe the file. Pulled document diagnostics need an",
+        "// open document to be refreshed, so they are dropped, except for",
+        "// servers whose workspace pull still owns the path's verdict.",
+        "// Our remote connection got closed"
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "maintain_buffer_languages",
+      "source_line": 5499,
+      "end_line": 5616,
+      "test_only": false,
+      "body_comments": [
+        "// If the language registry has been reloaded, then remove and",
+        "// re-assign the languages on all open buffers.",
+        "// Detach before the language is unassigned: the",
+        "// detachment resolves the buffer's servers through",
+        "// its current language, and with the language gone",
+        "// it skips didClose and leaks the per-server state",
+        "// while still dropping the snapshots.",
+        "// Deprioritize the invisible worktrees so main worktrees' language servers can be started first,",
+        "// and reused later in the invisible worktrees.",
+        "// Also register buffers that already have a language with",
+        "// any newly-available language servers (e.g., from extensions",
+        "// that finished loading after buffers were restored)."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "parse_modeline",
+      "source_line": 5618,
+      "end_line": 5666,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "detect_language_for_buffer",
+      "source_line": 5668,
+      "end_line": 5707,
+      "test_only": false,
+      "body_comments": [
+        "// If the buffer has a language, set it and start the language server if we haven't already."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "set_language_for_buffer",
+      "source_line": 5709,
+      "end_line": 5818,
+      "test_only": false,
+      "body_comments": [
+        "// A detached server keeps running and may legitimately re-publish for this path,",
+        "// since publishes are applied by path with no regard for registration. So only",
+        "// drop what it already said: clear the (path, server) diagnostics everywhere,",
+        "// exempting servers whose workspace-diagnostics pull owns the verdict, mirroring",
+        "// the buffer-close path. Anything a live server still asserts comes back on its",
+        "// next publish; a verdict from a server that stopped tracking the file has no",
+        "// other way to ever go away."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "buffer_store",
+      "source_line": 5820,
+      "end_line": 5822,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "set_active_entry",
+      "source_line": 5824,
+      "end_line": 5826,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "send_diagnostic_summaries",
+      "source_line": 5828,
+      "end_line": 5848,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "is_capable_for_proto_request",
+      "source_line": 5850,
+      "end_line": 5865,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "relevant_server_ids_for_capability_check",
+      "source_line": 5867,
+      "end_line": 5900,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "synced_server_capabilities",
+      "source_line": 5902,
+      "end_line": 5930,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "serialize_synced_server_capabilities",
+      "source_line": 5932,
+      "end_line": 5937,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "notify_server_capabilities_updated",
+      "source_line": 5939,
+      "end_line": 5978,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "insert_synced_server_capabilities",
+      "source_line": 5980,
+      "end_line": 6010,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "refresh_document_highlights",
+      "source_line": 6012,
+      "end_line": 6029,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_refresh_document_highlights",
+      "source_line": 6031,
+      "end_line": 6041,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "remote_document_selector_context",
+      "source_line": 6043,
+      "end_line": 6064,
+      "test_only": false,
+      "body_comments": [
+        "// Without the host's adapter we cannot compute its language id. Callers that the host",
+        "// re-filters may fail open, while consumers of synced metadata must fail closed."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "remote_text_document_capability_matches",
+      "source_line": 6066,
+      "end_line": 6090,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "text_document_capability_matches_for_server",
+      "source_line": 6092,
+      "end_line": 6114,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "check_if_any_relevant_text_document_server_matches",
+      "source_line": 6116,
+      "end_line": 6165,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "supports_range_formatting",
+      "source_line": 6167,
+      "end_line": 6218,
+      "test_only": false,
+      "body_comments": [
+        "// `FormatSelections` should only surface when a formatter can honor the",
+        "// selected ranges. Code actions can still run as part of formatting, but",
+        "// they operate on the whole buffer rather than the selected text."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "all_capable_for_proto_request",
+      "source_line": 6220,
+      "end_line": 6249,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "request_lsp",
+      "source_line": 6251,
+      "end_line": 6413,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "on_settings_changed",
+      "source_line": 6415,
+      "end_line": 6445,
+      "test_only": false,
+      "body_comments": [
+        "// Always clear cached stylizers so that changes to language-specific",
+        "// semantic token rules (e.g. from extension install/uninstall) are",
+        "// picked up. Stylizers are recreated lazily, so this is cheap."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "refresh_server_tree",
+      "source_line": 6447,
+      "end_line": 6603,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "can_resolve_lsp_action_for_buffer",
+      "source_line": 6605,
+      "end_line": 6630,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "apply_code_action",
+      "source_line": 6632,
+      "end_line": 6749,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "execute_lsp_command",
+      "source_line": 6751,
+      "end_line": 6810,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "resolve_code_action",
+      "source_line": 6812,
+      "end_line": 6864,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_resolve_code_action",
+      "source_line": 6866,
+      "end_line": 6886,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "apply_code_action_kind",
+      "source_line": 6888,
+      "end_line": 6945,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "resolved_hint",
+      "source_line": 6947,
+      "end_line": 7010,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "linked_edits",
+      "source_line": 7012,
+      "end_line": 7063,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "apply_on_type_formatting",
+      "source_line": 7065,
+      "end_line": 7135,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "on_type_format",
+      "source_line": 7137,
+      "end_line": 7165,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "on_type_format_impl",
+      "source_line": 7167,
+      "end_line": 7216,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "definitions",
+      "source_line": 7218,
+      "end_line": 7287,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "edit_prediction_definitions_for_command",
+      "source_line": 7289,
+      "end_line": 7356,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "edit_prediction_definitions",
+      "source_line": 7358,
+      "end_line": 7388,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "declarations",
+      "source_line": 7390,
+      "end_line": 7457,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "type_definitions",
+      "source_line": 7459,
+      "end_line": 7526,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "implementations",
+      "source_line": 7528,
+      "end_line": 7596,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "references",
+      "source_line": 7598,
+      "end_line": 7664,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "prepare_call_hierarchy",
+      "source_line": 7666,
+      "end_line": 7727,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "incoming_calls",
+      "source_line": 7729,
+      "end_line": 7783,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "outgoing_calls",
+      "source_line": 7785,
+      "end_line": 7839,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "code_actions",
+      "source_line": 7841,
+      "end_line": 7914,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "completions",
+      "source_line": 7917,
+      "end_line": 8128,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "completion_context_for_server",
+      "source_line": 8130,
+      "end_line": 8158,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "resolve_completions",
+      "source_line": 8160,
+      "end_line": 8282,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "resolve_completion_local",
+      "source_line": 8284,
+      "end_line": 8383,
+      "test_only": false,
+      "body_comments": [
+        "// We must not use any data such as sortText, filterText, insertText and textEdit to edit `Completion` since they are not supposed to change during resolve.",
+        "// Refer: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocument_completion",
+        "//",
+        "// We still re-derive new_text here as a workaround for the specific",
+        "// VS Code TypeScript completion resolve flow that vtsls wraps:",
+        "// https://github.com/microsoft/vscode/blob/838b48504cd9a2338e2ca9e854da9cec990c4d57/extensions/typescript-language-features/src/languageFeatures/completions.ts#L218",
+        "//",
+        "// Some servers (e.g. vtsls with completeFunctionCalls) update",
+        "// insertText/textEdit during resolve to add snippet content like",
+        "// function call parentheses.",
+        "//",
+        "// vtsls resolve flow:",
+        "//   https://github.com/yioneko/vtsls/blob/fecf52324a30e72dfab1537047556076720c1a5f/packages/service/src/service/completion.ts#L228-L244",
+        "// vtsls converter (isSnippet / insertTextFormat):",
+        "//   https://github.com/yioneko/vtsls/blob/28e075105d7711d635ebf8aefc971bb8e1d2fe65/packages/service/src/utils/converter.ts#L149-L200",
+        "//",
+        "// NB: We only update the text content here, NOT the replace/insert",
+        "// ranges on `Completion`. Those ranges were converted to anchors from",
+        "// the original response and stay valid across buffer edits. The LSP",
+        "// ranges in the resolved text_edit are stale when completions are",
+        "// cached across keystrokes (see #34094)."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "regenerate_completion_labels",
+      "source_line": 8385,
+      "end_line": 8446,
+      "test_only": false,
+      "body_comments": [
+        "// Some language servers always return `detail` lazily via resolve, regardless of",
+        "// the resolvable properties Zed advertises. Regenerate labels here to handle this.",
+        "// See: https://github.com/yioneko/vtsls/issues/213"
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "resolve_completion_remote",
+      "source_line": 8448,
+      "end_line": 8546,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "apply_additional_edits_for_completion",
+      "source_line": 8548,
+      "end_line": 8703,
+      "test_only": false,
+      "body_comments": [
+        "// Zero-width additional edits (e.g. auto-imports at file start, or",
+        "// rust-analyzer's ref-match `&` insertions) only overlap the primary",
+        "// edit when they fall strictly inside it. Touching its boundary is fine.",
+        "//",
+        "// Ref: https://github.com/zed-industries/zed/issues/26136",
+        "// Ref: https://github.com/zed-industries/zed/issues/56973",
+        "// Skip additional edits which overlap with the primary completion edit",
+        "// https://github.com/zed-industries/zed/pull/1871"
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "pull_diagnostics",
+      "source_line": 8705,
+      "end_line": 8824,
+      "test_only": false,
+      "body_comments": [
+        "// We don't really care which caps are passed into the request, as they're ignored by RPC anyways.",
+        "// Proto requests cause the diagnostics to be pulled from language server(s) on the local side",
+        "// and then, buffer state updated with the diagnostics received, which will be later propagated to the client.",
+        "// Do not attempt to further process the dummy responses here."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "applicable_inlay_chunks",
+      "source_line": 8826,
+      "end_line": 8843,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "invalidate_inlay_hints",
+      "source_line": 8845,
+      "end_line": 8854,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "inlay_hints",
+      "source_line": 8856,
+      "end_line": 9032,
+      "test_only": false,
+      "body_comments": [
+        "// Let the previous fetch merge its hints into the cache first, so",
+        "// that the chunk state read below contains its servers' hints too.",
+        "// `chunk` indexes the chunks of the buffer version this fetch",
+        "// was started for. If the buffer changed meanwhile, the hint",
+        "// cache has been rebuilt for the new version and may hold fewer",
+        "// chunks, so the stale id must not be used to index it."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "fetch_inlay_hints",
+      "source_line": 9034,
+      "end_line": 9135,
+      "test_only": false,
+      "body_comments": [
+        "// Response conversion can anchor hints to edits made while the request was pending."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "diagnostic_registration_exists",
+      "source_line": 9137,
+      "end_line": 9158,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "pull_diagnostics_for_buffer",
+      "source_line": 9160,
+      "end_line": 9281,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "signature_help",
+      "source_line": 9283,
+      "end_line": 9350,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "hover",
+      "source_line": 9352,
+      "end_line": 9423,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "symbols",
+      "source_line": 9425,
+      "end_line": 9628,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "diagnostic_summary",
+      "source_line": 9630,
+      "end_line": 9637,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "diagnostic_summary_for_path",
+      "source_line": 9639,
+      "end_line": 9667,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "diagnostic_summaries",
+      "source_line": 9669,
+      "end_line": 9704,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "on_buffer_edited",
+      "source_line": 9706,
+      "end_line": 9824,
+      "test_only": false,
+      "body_comments": [
+        "// If the line ending differs from what this server was last sent, the LF-normalized",
+        "// rope is byte-identical so `edits_since` yields no diffs. We must resync the whole",
+        "// document, otherwise the server keeps the stale line endings indefinitely."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "on_buffer_saved",
+      "source_line": 9826,
+      "end_line": 9876,
+      "test_only": false,
+      "body_comments": [
+        "// `didSave` registrations may select documents that were never opened in the server,",
+        "// so every server of the worktree is a candidate."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "refresh_workspace_configurations",
+      "source_line": 9878,
+      "end_line": 9956,
+      "test_only": false,
+      "body_comments": [
+        "// TODO this asynchronous job runs concurrently with extension (de)registration and may take enough time for a certain extension",
+        "// to stop and unregister its language server wrapper.",
+        "// This is racy : an extension might have already removed all `local.language_servers` state, but here we `.clone()` and hold onto it anyway.",
+        "// This now causes errors in the logs, we should find a way to remove such servers from the processing everywhere."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "maintain_workspace_config",
+      "source_line": 9958,
+      "end_line": 9984,
+      "test_only": false,
+      "body_comments": [
+        "// Multiple things can happen when a workspace environment (selected toolchain + settings) change:",
+        "// - We might shut down a language server if it's no longer enabled for a given language (and there are no buffers using it otherwise).",
+        "// - We might also shut it down when the workspace configuration of all of the users of a given language server converges onto that of the other.",
+        "// - In the same vein, we might also decide to start a new language server if the workspace configuration *diverges* from the other.",
+        "// - In the easiest case (where we're not wrangling the lifetime of a language server anyhow), if none of the roots of a single language server diverge in their configuration,",
+        "// but it is still different to what we had before, we're gonna send out a workspace configuration update.",
+        "//",
+        "// Settings-store changes reach this loop via `on_settings_changed` -> `request_workspace_config_refresh`,",
+        "// which writes to `external_refresh_requests`. Observing `SettingsStore` here as well would cause every",
+        "// settings change to drive the loop twice and emit duplicate `workspace/didChangeConfiguration` notifications."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "running_language_servers_for_local_buffer",
+      "source_line": 9986,
+      "end_line": 10006,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "language_servers_for_local_buffer",
+      "source_line": 10008,
+      "end_line": 10017,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "language_server_ids_for_opened_buffer",
+      "source_line": 10019,
+      "end_line": 10024,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "language_server_for_local_buffer",
+      "source_line": 10026,
+      "end_line": 10035,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "language_server_capable_of_lsp_request",
+      "source_line": 10037,
+      "end_line": 10051,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "remove_worktree",
+      "source_line": 10053,
+      "end_line": 10062,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "invalidate_diagnostic_summaries_for_removed_entries",
+      "source_line": 10064,
+      "end_line": 10130,
+      "test_only": false,
+      "body_comments": [
+        "// A removed path takes its stored diagnostics with it, or reopening a file",
+        "// recreated at the same path replays them from the worktree store via",
+        "// initialize_buffer, showing verdicts about content that no longer exists."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "shared",
+      "source_line": 10132,
+      "end_line": 10162,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "disconnected_from_host",
+      "source_line": 10164,
+      "end_line": 10166,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "disconnected_from_ssh_remote",
+      "source_line": 10168,
+      "end_line": 10175,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "set_language_server_statuses_from_proto",
+      "source_line": 10177,
+      "end_line": 10238,
+      "test_only": false,
+      "body_comments": [
+        "// Only remote clients get their language servers set from proto"
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "try_register_remote_adapter_locally",
+      "source_line": 10240,
+      "end_line": 10270,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "update_diagnostic_entries",
+      "source_line": 10273,
+      "end_line": 10298,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "clear_path_diagnostics_for_servers",
+      "source_line": 10300,
+      "end_line": 10330,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "merge_diagnostic_entries",
+      "source_line": 10332,
+      "end_line": 10464,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "update_worktree_diagnostics",
+      "source_line": 10466,
+      "end_line": 10532,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "open_buffer_for_symbol",
+      "source_line": 10534,
+      "end_line": 10587,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "open_local_buffer_via_lsp",
+      "source_line": 10589,
+      "end_line": 10707,
+      "test_only": false,
+      "body_comments": [
+        "// Escape percent-encoded string.",
+        "// Uri is immutable, so we can't modify the scheme",
+        "// we want to adhere to the read-only settings of the worktree we came from in case we opened an invisible one"
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "language_server_ids_for_request",
+      "source_line": 10709,
+      "end_line": 10749,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "request_multiple_lsp_locally",
+      "source_line": 10751,
+      "end_line": 10765,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "request_filtered_lsp_locally",
+      "source_line": 10767,
+      "end_line": 10842,
+      "test_only": false,
+      "body_comments": [
+        "// rust-analyzer likes to error with this when its still loading up"
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_lsp_get_completions",
+      "source_line": 10844,
+      "end_line": 10889,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_lsp_command",
+      "source_line": 10891,
+      "end_line": 10904,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_routed_lsp_command",
+      "source_line": 10906,
+      "end_line": 10943,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_lsp_query",
+      "source_line": 10945,
+      "end_line": 11314,
+      "test_only": false,
+      "body_comments": [
+        "//////////////////////////////",
+        "// Below are LSP queries that need to fetch more data,",
+        "// hence cannot just proxy the request to language server with `query_lsp_locally`."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_lsp_query_response",
+      "source_line": 11316,
+      "end_line": 11327,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_apply_code_action",
+      "source_line": 11329,
+      "end_line": 11356,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_register_buffer_with_language_servers",
+      "source_line": 11358,
+      "end_line": 11411,
+      "test_only": false,
+      "body_comments": [
+        "// Pull diagnostics for the buffer even if it was already registered.",
+        "// This is needed to make test_streamed_lsp_pull_diagnostics pass,",
+        "// but it's unclear if we need it."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_rename_project_entry",
+      "source_line": 11413,
+      "end_line": 11471,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_update_diagnostic_summary",
+      "source_line": 11473,
+      "end_line": 11564,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_start_language_server",
+      "source_line": 11566,
+      "end_line": 11607,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_update_language_server",
+      "source_line": 11609,
+      "end_line": 11694,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_language_server_log",
+      "source_line": 11696,
+      "end_line": 11718,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_lsp_ext_cancel_flycheck",
+      "source_line": 11720,
+      "end_line": 11738,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_execute_lsp_command",
+      "source_line": 11740,
+      "end_line": 11761,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_lsp_ext_run_flycheck",
+      "source_line": 11763,
+      "end_line": 11800,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_lsp_ext_clear_flycheck",
+      "source_line": 11802,
+      "end_line": 11817,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "disk_based_diagnostics_started",
+      "source_line": 11819,
+      "end_line": 11840,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "disk_based_diagnostics_finished",
+      "source_line": 11842,
+      "end_line": 11863,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "simulate_disk_based_diagnostics_events_if_needed",
+      "source_line": 11865,
+      "end_line": 11916,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "language_server_statuses",
+      "source_line": 11918,
+      "end_line": 11924,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "should_forward_untagged_binary_status",
+      "source_line": 11926,
+      "end_line": 11937,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "has_language_server_seed_for_worktree",
+      "source_line": 11940,
+      "end_line": 11947,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "did_rename_entry",
+      "source_line": 11949,
+      "end_line": 11987,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "will_rename_entry",
+      "source_line": 11989,
+      "end_line": 12071,
+      "test_only": false,
+      "body_comments": [
+        "// Await on tasks sequentially so that the order of application of edits is deterministic",
+        "// (at least with regards to the order of registration of language servers)"
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "lsp_notify_abs_paths_changed",
+      "source_line": 12073,
+      "end_line": 12105,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "language_server_for_id",
+      "source_line": 12107,
+      "end_line": 12109,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "on_lsp_progress",
+      "source_line": 12111,
+      "end_line": 12156,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_work_done_progress",
+      "source_line": 12158,
+      "end_line": 12226,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "on_lsp_work_start",
+      "source_line": 12228,
+      "end_line": 12252,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "on_lsp_work_progress",
+      "source_line": 12254,
+      "end_line": 12303,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "on_lsp_work_end",
+      "source_line": 12305,
+      "end_line": 12331,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_resolve_completion_documentation",
+      "source_line": 12333,
+      "end_line": 12432,
+      "test_only": false,
+      "body_comments": [
+        "// If we have a new buffer_id, that means we're talking to a new client",
+        "// and want to check for new text_edits in the completion too."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_on_type_formatting",
+      "source_line": 12434,
+      "end_line": 12460,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_pull_workspace_diagnostics",
+      "source_line": 12462,
+      "end_line": 12472,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_open_buffer_for_symbol",
+      "source_line": 12474,
+      "end_line": 12530,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "symbol_signature",
+      "source_line": 12532,
+      "end_line": 12537,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_get_project_symbols",
+      "source_line": 12539,
+      "end_line": 12553,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_restart_language_servers",
+      "source_line": 12555,
+      "end_line": 12587,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_stop_language_servers",
+      "source_line": 12589,
+      "end_line": 12632,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_cancel_language_server_work",
+      "source_line": 12634,
+      "end_line": 12664,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "buffer_ids_to_buffers",
+      "source_line": 12666,
+      "end_line": 12679,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_apply_additional_edits_for_completion",
+      "source_line": 12681,
+      "end_line": 12731,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "last_formatting_failure",
+      "source_line": 12733,
+      "end_line": 12735,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "reset_last_formatting_failure",
+      "source_line": 12737,
+      "end_line": 12739,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "environment_for_buffer",
+      "source_line": 12741,
+      "end_line": 12753,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "format",
+      "source_line": 12755,
+      "end_line": 12879,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_format_buffers",
+      "source_line": 12881,
+      "end_line": 12929,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "handle_apply_code_action_kind",
+      "source_line": 12931,
+      "end_line": 12974,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "shutdown_language_server",
+      "source_line": 12976,
+      "end_line": 13006,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "stop_local_language_server",
+      "source_line": 13008,
+      "end_line": 13130,
+      "test_only": false,
+      "body_comments": [
+        "// Remove this server ID from all entries in the given worktree."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "stop_all_language_servers",
+      "source_line": 13132,
+      "end_line": 13138,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "shutdown_all_language_servers",
+      "source_line": 13140,
+      "end_line": 13170,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "restart_all_language_servers",
+      "source_line": 13172,
+      "end_line": 13179,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "restart_language_servers_for_buffers",
+      "source_line": 13181,
+      "end_line": 13225,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "stop_language_servers_for_buffers",
+      "source_line": 13227,
+      "end_line": 13279,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "restart_local_language_servers_for_buffers",
+      "source_line": 13281,
+      "end_line": 13327,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "stop_local_language_servers_for_buffers",
+      "source_line": 13329,
+      "end_line": 13399,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "update_diagnostics",
+      "source_line": 13402,
+      "end_line": 13423,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "merge_lsp_diagnostics",
+      "source_line": 13425,
+      "end_line": 13455,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "lsp_to_document_diagnostics",
+      "source_line": 13457,
+      "end_line": 13625,
+      "test_only": false,
+      "body_comments": [
+        "// Ensure that primary diagnostics are always the most severe"
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "insert_newly_running_language_server",
+      "source_line": 13627,
+      "end_line": 13876,
+      "test_only": false,
+      "body_comments": [
+        "// If the language server for this key doesn't match the server id, don't store the",
+        "// server. Which will cause it to be dropped, killing the process",
+        "// Update language_servers collection with Running variant of LanguageServerState",
+        "// indicating that the server is up and running and ready",
+        "// Tell the language server about every open buffer in the worktree that matches the language.",
+        "// Also check for buffers in worktrees that reused this server",
+        "// Find all worktrees that have this server in their language server tree",
+        "// didOpen"
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "language_servers_running_disk_based_diagnostics",
+      "source_line": 13878,
+      "end_line": 13890,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "cancel_language_server_work_for_buffers",
+      "source_line": 13892,
+      "end_line": 13923,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "cancel_language_server_work",
+      "source_line": 13925,
+      "end_line": 13967,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "register_supplementary_language_server",
+      "source_line": 13969,
+      "end_line": 13985,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "register_supplementary_language_server_for_test",
+      "source_line": 13988,
+      "end_line": 13996,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "unregister_supplementary_language_server",
+      "source_line": 13998,
+      "end_line": 14008,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "unregister_supplementary_language_server_for_test",
+      "source_line": 14011,
+      "end_line": 14017,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "language_server_adapter_for_id",
+      "source_line": 14019,
+      "end_line": 14034,
+      "test_only": false,
+      "body_comments": [
+        "// In remote (SSH/collab) mode there are no local `language_servers`, but",
+        "// `language_server_statuses` is kept in sync with the upstream and carries each",
+        "// server's registered name, which is enough to look the adapter up in the registry."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "update_local_worktree_language_servers",
+      "source_line": 14036,
+      "end_line": 14109,
+      "test_only": false,
+      "body_comments": [
+        "// let abs_path = worktree_handle.read(cx).abs_path();"
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "wait_for_remote_buffer",
+      "source_line": 14111,
+      "end_line": 14119,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "serialize_symbol",
+      "source_line": 14121,
+      "end_line": 14155,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "deserialize_symbol",
+      "source_line": 14157,
+      "end_line": 14194,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "serialize_completion",
+      "source_line": 14196,
+      "end_line": 14246,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "deserialize_completion",
+      "source_line": 14248,
+      "end_line": 14305,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "serialize_code_action",
+      "source_line": 14307,
+      "end_line": 14331,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "deserialize_code_action",
+      "source_line": 14333,
+      "end_line": 14360,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "update_last_formatting_failure",
+      "source_line": 14362,
+      "end_line": 14372,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "cleanup_lsp_data",
+      "source_line": 14374,
+      "end_line": 14392,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "cleanup_buffer_lsp_data",
+      "source_line": 14394,
+      "end_line": 14397,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "result_id_for_buffer_pull",
+      "source_line": 14399,
+      "end_line": 14418,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "set_workspace_refresh_token",
+      "source_line": 14420,
+      "end_line": 14442,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "result_ids_for_workspace_refresh",
+      "source_line": 14444,
+      "end_line": 14471,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "pull_workspace_diagnostics",
+      "source_line": 14473,
+      "end_line": 14485,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "pull_workspace_diagnostics_once",
+      "source_line": 14487,
+      "end_line": 14519,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "pull_document_diagnostics_for_server",
+      "source_line": 14521,
+      "end_line": 14541,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "pull_document_diagnostics_for_buffer_edit",
+      "source_line": 14543,
+      "end_line": 14575,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "apply_workspace_diagnostic_report",
+      "source_line": 14577,
+      "end_line": 14704,
+      "test_only": false,
+      "body_comments": [
+        "// The LSP spec recommends that \"diagnostics from a document pull should win over diagnostics from a workspace pull.\"",
+        "// Since we actively pull diagnostics for documents with open buffers, we ignore contents of workspace pulls for these documents."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "clear_unregistered_diagnostics",
+      "source_line": 14706,
+      "end_line": 14785,
+      "test_only": false,
+      "body_comments": [
+        "// Send a fake diagnostic update which clears the state for the registration ID"
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "deduplicate_range_based_lsp_requests",
+      "source_line": 14787,
+      "end_line": 14842,
+      "test_only": false,
+      "body_comments": [
+        "// Have not found a unique chunk for the query range — be lenient and let the query to be spawned,",
+        "// there, a buffer version-based check will be performed and outdated requests discarded."
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "query_lsp_locally",
+      "source_line": 14844,
+      "end_line": 14942,
+      "test_only": false,
+      "body_comments": [
+        "// rust-analyzer likes to error with this when its still loading up"
+      ]
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "serve_lsp_query",
+      "source_line": 14944,
+      "end_line": 15010,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "wait_for_buffer_version",
+      "source_line": 15012,
+      "end_line": 15031,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "downstream_client",
+      "source_line": 15033,
+      "end_line": 15035,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "worktree_store",
+      "source_line": 15037,
+      "end_line": 15039,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "current_lsp_data",
+      "source_line": 15041,
+      "end_line": 15044,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspStore",
+      "rust_name": "latest_lsp_data",
+      "source_line": 15046,
+      "end_line": 15059,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "document_selector_context_for_buffer",
+      "source_line": 15062,
+      "end_line": 15077,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "document_selector_context_for_language",
+      "source_line": 15079,
+      "end_line": 15088,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CompiledDocumentSelector",
+      "rust_name": "new",
+      "source_line": 15104,
+      "end_line": 15111,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CompiledDocumentFilter",
+      "rust_name": "new",
+      "source_line": 15115,
+      "end_line": 15125,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PartialEq for CompiledDocumentSelector",
+      "rust_name": "eq",
+      "source_line": 15129,
+      "end_line": 15134,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Serialize for CompiledDocumentSelector",
+      "rust_name": "serialize",
+      "source_line": 15138,
+      "end_line": 15140,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'de> serde::Deserialize<'de> for CompiledDocumentSelector",
+      "rust_name": "deserialize",
+      "source_line": 15144,
+      "end_line": 15154,
+      "test_only": false,
+      "body_comments": [
+        "// Hosts only share selectors they compiled. Should a guest still fail to compile a",
+        "// pattern, dropping its filter leaves it matching no document, while failing here would",
+        "// discard the server's other capabilities."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "document_selector_matches",
+      "source_line": 15157,
+      "end_line": 15196,
+      "test_only": false,
+      "body_comments": [
+        "// Checked last, since it runs the glob."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "document_filter_glob",
+      "source_line": 15198,
+      "end_line": 15209,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compile_document_filter_glob",
+      "source_line": 15215,
+      "end_line": 15246,
+      "test_only": false,
+      "body_comments": [
+        "// Expand complete paths so `**` inside an alternative can absorb adjacent separators."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "expand_glob_braces",
+      "source_line": 15248,
+      "end_line": 15276,
+      "test_only": false,
+      "body_comments": [
+        "// Charge intermediate expansions too, so deeply nested single-choice groups",
+        "// cannot cause unbounded rescanning and copying even with few final alternatives."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "glob_brace_alternatives",
+      "source_line": 15278,
+      "end_line": 15316,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "glob_character_class_end",
+      "source_line": 15318,
+      "end_line": 15332,
+      "test_only": false,
+      "body_comments": [
+        "// A leading `]`, also after negation, is a literal member rather than the delimiter."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "glob_regex",
+      "source_line": 15334,
+      "end_line": 15385,
+      "test_only": false,
+      "body_comments": [
+        "// A terminal globstar owns its separator, but cannot extend the preceding",
+        "// segment (e.g. `/root/**` must not match `/rooted/`).",
+        "// A following `**` that ends the pattern brings its own separator."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "glob_character_class_regex",
+      "source_line": 15387,
+      "end_line": 15414,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "split_glob",
+      "source_line": 15416,
+      "end_line": 15434,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "normalize_document_filter_drive_letter",
+      "source_line": 15436,
+      "end_line": 15448,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DocumentFilterPattern",
+      "rust_name": "new",
+      "source_line": 15465,
+      "end_line": 15489,
+      "test_only": false,
+      "body_comments": [
+        "// VS Code's fsPath lowercases the drive letter, so drive prefixes of absolute patterns",
+        "// are canonicalized like those of Windows paths when matching. This leaves the matches",
+        "// of Unix paths unchanged, as they start with `/` rather than a drive letter."
+      ]
+    },
+    {
+      "rust_owner": "impl DocumentFilterPattern",
+      "rust_name": "matches",
+      "source_line": 15491,
+      "end_line": 15529,
+      "test_only": false,
+      "body_comments": [
+        "// The base URI is on the same host as the document, so it is read in the same path style.",
+        "// Case-equivalent components can have different UTF-8 lengths (e.g. K and k), so",
+        "// consume the candidate's components rather than slicing at the base's byte length.",
+        "// The base may be the document itself, leaving an empty path for the pattern, which",
+        "// `**` matches. A path running out before the base does fails to match its components."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remote_text_document_capabilities_match",
+      "source_line": 15532,
+      "end_line": 15568,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "dynamic_text_document_registration_allows_buffer",
+      "source_line": 15570,
+      "end_line": 15578,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "text_document_registration_method",
+      "source_line": 15580,
+      "end_line": 15589,
+      "test_only": false,
+      "body_comments": [
+        "// Some related requests have distinct methods but share one registration method."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "text_document_capabilities_for_buffer",
+      "source_line": 15591,
+      "end_line": 15625,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "applicable_lsp_command_capabilities_for_buffer",
+      "source_line": 15627,
+      "end_line": 15647,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "lsp_command_allowed_for_buffer",
+      "source_line": 15649,
+      "end_line": 15663,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "buffer_supports_lsp_formatting",
+      "source_line": 15665,
+      "end_line": 15681,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "buffer_supports_lsp_range_formatting",
+      "source_line": 15683,
+      "end_line": 15701,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "completion_trigger_characters_for_buffer",
+      "source_line": 15703,
+      "end_line": 15741,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extend_triggers",
+      "source_line": 15710,
+      "end_line": 15714,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "server_capabilities_support_formatting",
+      "source_line": 15743,
+      "end_line": 15748,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "server_capabilities_support_range_formatting",
+      "source_line": 15750,
+      "end_line": 15755,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "lsp_ranges_conflict",
+      "source_line": 15757,
+      "end_line": 15763,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "lsp_ranges_overlap",
+      "source_line": 15765,
+      "end_line": 15767,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_worktree_for_lsp_path",
+      "source_line": 15769,
+      "end_line": 15833,
+      "test_only": false,
+      "body_comments": [
+        "// Language servers may report files in symlinked external",
+        "// directories by their canonical path. These directories are",
+        "// known only after they are scanned. `scan_complete` resolves",
+        "// immediately for worktrees that are not scanning."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "normalize_lsp_relative_path",
+      "source_line": 15835,
+      "end_line": 15891,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "subscribe_to_binary_statuses",
+      "source_line": 15893,
+      "end_line": 15946,
+      "test_only": false,
+      "body_comments": [
+        "// Binary updates are about the binary that might not have any language server id at that point.",
+        "// Reuse `LanguageServerUpdate` for them and provide a fake id that won't be used on the receiver side."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "lsp_workspace_diagnostics_refresh",
+      "source_line": 15948,
+      "end_line": 16188,
+      "test_only": false,
+      "body_comments": [
+        "// Clamp timeout duration at a minimum of [`DEFAULT_LSP_REQUEST_TIMEOUT`] to mitigate useless loops from re-trying connections with smaller timeouts from project settings.",
+        "// This allows users to increase the duration if need be",
+        "// Absorb refresh requests that queued up in the meantime, so their",
+        "// waiters are resolved by this attempt instead of waiting behind it.",
+        "// Release everyone waiting on this refresh (e.g. the agent's",
+        "// diagnostics tool), including waiters that queued up while the",
+        "// request was in flight, so they can fall back to cached",
+        "// diagnostics instead of waiting through every retry.",
+        "// https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#diagnostic_refresh",
+        "// >  If a server closes a workspace diagnostic pull request the client should re-trigger the request."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "diagnostics_inter_file_dependencies",
+      "source_line": 16190,
+      "end_line": 16201,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "buffer_diagnostic_identifier",
+      "source_line": 16203,
+      "end_line": 16217,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "workspace_diagnostic_identifier",
+      "source_line": 16219,
+      "end_line": 16237,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_word_completion",
+      "source_line": 16239,
+      "end_line": 16277,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove_empty_hover_blocks",
+      "source_line": 16281,
+      "end_line": 16290,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "dedup_call_hierarchy_items",
+      "source_line": 16292,
+      "end_line": 16306,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "deduplicate_hovers",
+      "source_line": 16308,
+      "end_line": 16319,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "populate_labels_for_completions",
+      "source_line": 16321,
+      "end_line": 16394,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RenamePathsWatchedForServer",
+      "rust_name": "with_did_rename_patterns",
+      "source_line": 16416,
+      "end_line": 16428,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RenamePathsWatchedForServer",
+      "rust_name": "with_will_rename_patterns",
+      "source_line": 16429,
+      "end_line": 16441,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RenamePathsWatchedForServer",
+      "rust_name": "should_send_did_rename",
+      "source_line": 16443,
+      "end_line": 16445,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RenamePathsWatchedForServer",
+      "rust_name": "should_send_will_rename",
+      "source_line": 16446,
+      "end_line": 16448,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TryFrom<&FileOperationFilter> for RenameActionPredicate",
+      "rust_name": "try_from",
+      "source_line": 16453,
+      "end_line": 16466,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RenameActionPredicate",
+      "rust_name": "eval",
+      "source_line": 16474,
+      "end_line": 16484,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LazyGlobSet",
+      "rust_name": "add",
+      "source_line": 16502,
+      "end_line": 16508,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LazyGlobSet",
+      "rust_name": "remove",
+      "source_line": 16510,
+      "end_line": 16514,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LazyGlobSet",
+      "rust_name": "is_empty",
+      "source_line": 16516,
+      "end_line": 16518,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LazyGlobSet",
+      "rust_name": "is_match",
+      "source_line": 16520,
+      "end_line": 16529,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageServerWatchedPaths",
+      "rust_name": "spawn_abs_path_watcher",
+      "source_line": 16533,
+      "end_line": 16587,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageServerPromptRequest",
+      "rust_name": "new",
+      "source_line": 16607,
+      "end_line": 16623,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageServerPromptRequest",
+      "rust_name": "respond",
+      "source_line": 16624,
+      "end_line": 16630,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageServerPromptRequest",
+      "rust_name": "test",
+      "source_line": 16633,
+      "end_line": 16641,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PartialEq for LanguageServerPromptRequest",
+      "rust_name": "eq",
+      "source_line": 16644,
+      "end_line": 16646,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageServerShowDocumentRequest",
+      "rust_name": "respond",
+      "source_line": 16659,
+      "end_line": 16661,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PartialEq for LanguageServerShowDocumentRequest",
+      "rust_name": "eq",
+      "source_line": 16665,
+      "end_line": 16670,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageServerLogType",
+      "rust_name": "to_proto",
+      "source_line": 16686,
+      "end_line": 16724,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageServerLogType",
+      "rust_name": "from_proto",
+      "source_line": 16726,
+      "end_line": 16755,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageServerState",
+      "rust_name": "add_workspace_folder",
+      "source_line": 16782,
+      "end_line": 16794,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageServerState",
+      "rust_name": "_remove_workspace_folder",
+      "source_line": 16795,
+      "end_line": 16805,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for LanguageServerState",
+      "rust_name": "fmt",
+      "source_line": 16809,
+      "end_line": 16818,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiagnosticSummary",
+      "rust_name": "new",
+      "source_line": 16839,
+      "end_line": 16856,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiagnosticSummary",
+      "rust_name": "is_empty",
+      "source_line": 16858,
+      "end_line": 16860,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiagnosticSummary",
+      "rust_name": "to_proto",
+      "source_line": 16862,
+      "end_line": 16873,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CompletionDocumentation",
+      "rust_name": "text",
+      "source_line": 16897,
+      "end_line": 16908,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<lsp::Documentation> for CompletionDocumentation",
+      "rust_name": "from",
+      "source_line": 16912,
+      "end_line": 16936,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "glob_literal_prefix",
+      "source_line": 16944,
+      "end_line": 16951,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SshLspAdapter",
+      "rust_name": "new",
+      "source_line": 16961,
+      "end_line": 16975,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspInstaller for SshLspAdapter",
+      "rust_name": "check_if_user_installed",
+      "source_line": 16980,
+      "end_line": 16987,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspInstaller for SshLspAdapter",
+      "rust_name": "cached_server_binary",
+      "source_line": 16989,
+      "end_line": 16995,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspInstaller for SshLspAdapter",
+      "rust_name": "fetch_latest_server_version",
+      "source_line": 16997,
+      "end_line": 17004,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspInstaller for SshLspAdapter",
+      "rust_name": "fetch_server_binary",
+      "source_line": 17006,
+      "end_line": 17013,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapter for SshLspAdapter",
+      "rust_name": "name",
+      "source_line": 17018,
+      "end_line": 17020,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapter for SshLspAdapter",
+      "rust_name": "initialization_options",
+      "source_line": 17022,
+      "end_line": 17032,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapter for SshLspAdapter",
+      "rust_name": "code_action_kinds",
+      "source_line": 17034,
+      "end_line": 17036,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "language_server_settings",
+      "source_line": 17039,
+      "end_line": 17052,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "language_server_settings_for",
+      "source_line": 17054,
+      "end_line": 17060,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspAdapterDelegate",
+      "rust_name": "new",
+      "source_line": 17073,
+      "end_line": 17094,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalLspAdapterDelegate",
+      "rust_name": "from_local_lsp",
+      "source_line": 17096,
+      "end_line": 17110,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapterDelegate for LocalLspAdapterDelegate",
+      "rust_name": "show_notification",
+      "source_line": 17115,
+      "end_line": 17121,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapterDelegate for LocalLspAdapterDelegate",
+      "rust_name": "http_client",
+      "source_line": 17123,
+      "end_line": 17125,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapterDelegate for LocalLspAdapterDelegate",
+      "rust_name": "background_executor",
+      "source_line": 17127,
+      "end_line": 17129,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapterDelegate for LocalLspAdapterDelegate",
+      "rust_name": "worktree_id",
+      "source_line": 17131,
+      "end_line": 17133,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapterDelegate for LocalLspAdapterDelegate",
+      "rust_name": "worktree_root_path",
+      "source_line": 17135,
+      "end_line": 17137,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapterDelegate for LocalLspAdapterDelegate",
+      "rust_name": "resolve_relative_path",
+      "source_line": 17139,
+      "end_line": 17141,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapterDelegate for LocalLspAdapterDelegate",
+      "rust_name": "shell_env",
+      "source_line": 17143,
+      "end_line": 17146,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapterDelegate for LocalLspAdapterDelegate",
+      "rust_name": "npm_package_installed_version",
+      "source_line": 17148,
+      "end_line": 17184,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapterDelegate for LocalLspAdapterDelegate",
+      "rust_name": "which",
+      "source_line": 17186,
+      "end_line": 17197,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapterDelegate for LocalLspAdapterDelegate",
+      "rust_name": "try_exec",
+      "source_line": 17199,
+      "end_line": 17219,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapterDelegate for LocalLspAdapterDelegate",
+      "rust_name": "status_source_id",
+      "source_line": 17221,
+      "end_line": 17223,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapterDelegate for LocalLspAdapterDelegate",
+      "rust_name": "update_status",
+      "source_line": 17225,
+      "end_line": 17231,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapterDelegate for LocalLspAdapterDelegate",
+      "rust_name": "registered_lsp_adapters",
+      "source_line": 17233,
+      "end_line": 17240,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapterDelegate for LocalLspAdapterDelegate",
+      "rust_name": "language_server_download_dir",
+      "source_line": 17242,
+      "end_line": 17249,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LspAdapterDelegate for LocalLspAdapterDelegate",
+      "rust_name": "read_text_file",
+      "source_line": 17251,
+      "end_line": 17258,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "populate_labels_for_symbols",
+      "source_line": 17261,
+      "end_line": 17347,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "collapse_newlines",
+      "source_line": 17349,
+      "end_line": 17354,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "related_information_from_lsp",
+      "source_line": 17356,
+      "end_line": 17380,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "did_save_include_text_for_buffer",
+      "source_line": 17382,
+      "end_line": 17440,
+      "test_only": false,
+      "body_comments": [
+        "// We do not have any save info. Kind affects didChange only.",
+        "// Later registrations take precedence over earlier ones. Registrations without a selector",
+        "// stand for the documents the client selects for the server, like the static options.",
+        "// Static options only cover the documents the server was opened with, while",
+        "// registrations may select any document, like the manifests a server reloads on save.",
+        "// Server wants didSave but didn't specify includeText.",
+        "// Server doesn't want didSave at all.",
+        "// Server provided SaveOptions."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "save_options",
+      "source_line": 17391,
+      "end_line": 17399,
+      "test_only": false,
+      "body_comments": [
+        "// We do not have any save info. Kind affects didChange only."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "text_document_sync_kind_for_buffer",
+      "source_line": 17442,
+      "end_line": 17470,
+      "test_only": false,
+      "body_comments": [
+        "// Later registrations take precedence over earlier ones and the static options, so",
+        "// searching from the latest one stops at the first registration selecting the buffer."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "ensure_uniform_list_compatible_label",
+      "source_line": 17472,
+      "end_line": 17577,
+      "test_only": false,
+      "body_comments": [
+        "// Only modify the label if newlines were removed."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extend_formatting_transaction",
+      "source_line": 17579,
+      "end_line": 17599,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "//! LSP store provides unified access to the language server protocol.",
+      "line": 1
+    },
+    {
+      "text": "//! The consumers of LSP store can interact with language servers without knowing exactly which language server they're interacting with.",
+      "line": 2
+    },
+    {
+      "text": "//!",
+      "line": 3
+    },
+    {
+      "text": "//! # Local/Remote LSP Stores",
+      "line": 4
+    },
+    {
+      "text": "//! This module is split up into three distinct parts:",
+      "line": 5
+    },
+    {
+      "text": "//! - [`LocalLspStore`], which is ran on the host machine (either project host or SSH host), that manages the lifecycle of language servers.",
+      "line": 6
+    },
+    {
+      "text": "//! - [`RemoteLspStore`], which is ran on the remote machine (project guests) which is mostly about passing through the requests via RPC.",
+      "line": 7
+    },
+    {
+      "text": "//!   The remote stores don't really care about which language server they're running against - they don't usually get to decide which language server is going to responsible for handling their request.",
+      "line": 8
+    },
+    {
+      "text": "//! - [`LspStore`], which unifies the two under one consistent interface for interacting with language servers.",
+      "line": 9
+    },
+    {
+      "text": "//!",
+      "line": 10
+    },
+    {
+      "text": "//! Most of the interesting work happens at the local layer, as bulk of the complexity is with managing the lifecycle of language servers. The actual implementation of the LSP protocol is handled by [`lsp`] crate.",
+      "line": 11
+    },
+    {
+      "text": "/// Refresh messages carry a monotonic id for backwards compatibility only: older peers",
+      "line": 186
+    },
+    {
+      "text": "/// use it to order refreshes, while current ones re-mark pending refreshes on arrival.",
+      "line": 187
+    },
+    {
+      "text": "/// The envelope's own message id cannot be used, as old peers compare the payload field.",
+      "line": 188
+    },
+    {
+      "text": "/// Settings that affect language server identity.",
+      "line": 273
+    },
+    {
+      "text": "///",
+      "line": 274
+    },
+    {
+      "text": "/// Dynamic settings (`LspSettings::settings`) are excluded because they can be",
+      "line": 275
+    },
+    {
+      "text": "/// updated via `workspace/didChangeConfiguration` without restarting the server.",
+      "line": 276
+    },
+    {
+      "text": "/// `None` for documents without a language, which no `language` filter matches.",
+      "line": 308
+    },
+    {
+      "text": "/// The context stands for every document of a language (e.g. for per-language caches),",
+      "line": 316
+    },
+    {
+      "text": "/// so `pattern` filters cannot be evaluated and are not considered.",
+      "line": 317
+    },
+    {
+      "text": "/// The document has no file system path, so no `pattern` filter matches it.",
+      "line": 319
+    },
+    {
+      "text": "/// The absolute path of the document with `/` separators, in the path style of the host it",
+      "line": 321
+    },
+    {
+      "text": "/// belongs to, which differs from this machine's for remote projects.",
+      "line": 322
+    },
+    {
+      "text": "// buffer_id -> server_id -> vec of snapshots",
+      "line": 382
+    },
+    {
+      "text": "/// Returns the running language server for the given ID. Note if the language server is starting, it will not be returned.",
+      "line": 428
+    },
+    {
+      "text": "// Return existing binary and kick the existing work to the background.",
+      "line": 935
+    },
+    {
+      "text": "// If download fails, this results in the existing binary.",
+      "line": 940
+    },
+    {
+      "text": "// We've already queried workspace configuration of this URI.",
+      "line": 1034
+    },
+    {
+      "text": "// Even though we don't have handling for these requests, respond to them to",
+      "line": 1093
+    },
+    {
+      "text": "// avoid stalling any language server like `gopls` which waits for a response",
+      "line": 1094
+    },
+    {
+      "text": "// to these requests when initializing.",
+      "line": 1095
+    },
+    {
+      "text": "// Respond before pulling: awaiting a round-trip to the same server",
+      "line": 1250
+    },
+    {
+      "text": "// here can deadlock servers that bound their request concurrency",
+      "line": 1251
+    },
+    {
+      "text": "// and await this response.",
+      "line": 1252
+    },
+    {
+      "text": "// Do not allow multiple concurrent code actions requests for the",
+      "line": 1552
+    },
+    {
+      "text": "// same buffer.",
+      "line": 1553
+    },
+    {
+      "text": "// Do not allow multiple concurrent formatting requests for the",
+      "line": 1621
+    },
+    {
+      "text": "// same buffer.",
+      "line": 1622
+    },
+    {
+      "text": "// Create an empty transaction to hold all of the formatting edits.",
+      "line": 1656
+    },
+    {
+      "text": "// ensure no transactions created while formatting are",
+      "line": 1658
+    },
+    {
+      "text": "// grouped with the previous transaction in the history",
+      "line": 1659
+    },
+    {
+      "text": "// based on the transaction group interval",
+      "line": 1660
+    },
+    {
+      "text": "// Keep formatting the remaining buffers on failure, surfacing the first error.",
+      "line": 1702
+    },
+    {
+      "text": "// When formatting a selection, only the rows it spans may be touched.",
+      "line": 1749
+    },
+    {
+      "text": "// A selection ending at column 0 of a row only includes that row's",
+      "line": 1758
+    },
+    {
+      "text": "// preceding line break, not its content, so it shouldn't be trimmed.",
+      "line": 1759
+    },
+    {
+      "text": "// handle whitespace formatting",
+      "line": 1771
+    },
+    {
+      "text": "// Formatter for `code_actions_on_format` that runs before",
+      "line": 1819
+    },
+    {
+      "text": "// the rest of the formatters",
+      "line": 1820
+    },
+    {
+      "text": "// Only explicitly configured formatters surface their failures;",
+      "line": 1861
+    },
+    {
+      "text": "// auto-resolved ones stay silent so a missing optional tool",
+      "line": 1862
+    },
+    {
+      "text": "// (e.g. prettier) does not warn on every save.",
+      "line": 1863
+    },
+    {
+      "text": "// When selection ranges are provided (via FormatSelections), we pass the",
+      "line": 1931
+    },
+    {
+      "text": "// encompassing UTF-16 range to Prettier so it can scope its formatting.",
+      "line": 1932
+    },
+    {
+      "text": "// After diffing, we filter the resulting edits to only keep those that",
+      "line": 1933
+    },
+    {
+      "text": "// overlap with the original byte-level selection ranges.",
+      "line": 1934
+    },
+    {
+      "text": "// note: it may be better to set result to the error and break formatters here",
+      "line": 2222
+    },
+    {
+      "text": "// but for now we try to execute the actions that we can resolve and skip the rest",
+      "line": 2223
+    },
+    {
+      "text": "// NOTE: code below duplicated from `Self::deserialize_workspace_edit`",
+      "line": 2291
+    },
+    {
+      "text": "// but filters out and logs warnings for code actions that require unreasonably",
+      "line": 2292
+    },
+    {
+      "text": "// difficult handling on our part, such as:",
+      "line": 2293
+    },
+    {
+      "text": "// - applying edits that call commands",
+      "line": 2294
+    },
+    {
+      "text": "//   which can result in arbitrary workspace edits being sent from the server that",
+      "line": 2295
+    },
+    {
+      "text": "//   have no way of being tied back to the command that initiated them (i.e. we",
+      "line": 2296
+    },
+    {
+      "text": "//   can't know which edits are part of the format request, or if the server is done sending",
+      "line": 2297
+    },
+    {
+      "text": "//   actions in response to the command)",
+      "line": 2298
+    },
+    {
+      "text": "// - actions that create/delete/modify/rename files other than the one we are formatting",
+      "line": 2299
+    },
+    {
+      "text": "//   as we then would need to handle such changes correctly in the local history as well",
+      "line": 2300
+    },
+    {
+      "text": "//   as the remote history through the ProjectTransaction",
+      "line": 2301
+    },
+    {
+      "text": "// - actions with snippet edits, as these simply don't make sense in the context of a format request",
+      "line": 2302
+    },
+    {
+      "text": "// Supporting these actions is not impossible, but not supported as of yet.",
+      "line": 2303
+    },
+    {
+      "text": "// it may have been removed from history if push_to_history was",
+      "line": 2518
+    },
+    {
+      "text": "// false in deserialize_workspace_edit. If so push it so we",
+      "line": 2519
+    },
+    {
+      "text": "// can merge it with the format transaction",
+      "line": 2520
+    },
+    {
+      "text": "// and pop the combined transaction off the history stack",
+      "line": 2521
+    },
+    {
+      "text": "// later if push_to_history is false",
+      "line": 2522
+    },
+    {
+      "text": "// NOTE: if this case is hit, the proper thing to do is to for each buffer, merge the extra transaction",
+      "line": 2556
+    },
+    {
+      "text": "// into the existing transaction in project_transaction if there is one, and if there isn't one in project_transaction,",
+      "line": 2557
+    },
+    {
+      "text": "// add it so it's included, and merge it into the format transaction when its created later",
+      "line": 2558
+    },
+    {
+      "text": "// TODO(#22930): In the case of formatting multibuffer selections, this buffer may",
+      "line": 2606
+    },
+    {
+      "text": "// not have been sent to the language server. This seems like a fairly systemic",
+      "line": 2607
+    },
+    {
+      "text": "// issue, though, the resolution probably is not specific to formatting.",
+      "line": 2608
+    },
+    {
+      "text": "//",
+      "line": 2609
+    },
+    {
+      "text": "// TODO: Instead of using current snapshot, should use the latest snapshot sent to",
+      "line": 2610
+    },
+    {
+      "text": "// LSP.",
+      "line": 2611
+    },
+    {
+      "text": "// Some formatters (e.g. `cargo fmt`) rewrite files on disk instead of",
+      "line": 2897
+    },
+    {
+      "text": "// printing the formatted contents to stdout. Treating empty stdout as the",
+      "line": 2898
+    },
+    {
+      "text": "// new buffer contents would erase the buffer, so leave it untouched.",
+      "line": 2899
+    },
+    {
+      "text": "// Some diagnostics are based on files on disk instead of buffers'",
+      "line": 3089
+    },
+    {
+      "text": "// current contents. Adjust these diagnostics' ranges to reflect",
+      "line": 3090
+    },
+    {
+      "text": "// any unsaved edits.",
+      "line": 3091
+    },
+    {
+      "text": "// Do not alter the reused ones though, as their coordinates were stored as anchors",
+      "line": 3092
+    },
+    {
+      "text": "// and were properly adjusted on reuse.",
+      "line": 3093
+    },
+    {
+      "text": "// Expand empty ranges by one codepoint. Only the diagnostic's own range is",
+      "line": 3106
+    },
+    {
+      "text": "// widened: the related locations are reported back as the server framed them.",
+      "line": 3107
+    },
+    {
+      "text": "// This will be go to the next boundary when being clipped",
+      "line": 3109
+    },
+    {
+      "text": "// Some language servers (e.g. Python parsers reporting a missing `:`)",
+      "line": 3119
+    },
+    {
+      "text": "// report a diagnostic whose range starts at the end of a line and ends",
+      "line": 3120
+    },
+    {
+      "text": "// at the start of the next one. That range contains nothing but the",
+      "line": 3121
+    },
+    {
+      "text": "// line terminator itself, so there is no glyph left to underline and",
+      "line": 3122
+    },
+    {
+      "text": "// the diagnostic renders invisibly even though it's real. Only collapse",
+      "line": 3123
+    },
+    {
+      "text": "// ranges that are exactly the terminator (checked via the precise end",
+      "line": 3124
+    },
+    {
+      "text": "// position above) so genuinely multi-line diagnostics that merely start",
+      "line": 3125
+    },
+    {
+      "text": "// at an end-of-line are left untouched.",
+      "line": 3126
+    },
+    {
+      "text": "// Some language servers report version 0 even if the buffer hasn't been opened yet.",
+      "line": 3518
+    },
+    {
+      "text": "// We detect this case and treat it as if the version was `None`.",
+      "line": 3519
+    },
+    {
+      "text": "// Clip invalid ranges provided by the language server.",
+      "line": 3730
+    },
+    {
+      "text": "// Combine any LSP edits that are adjacent.",
+      "line": 3734
+    },
+    {
+      "text": "//",
+      "line": 3735
+    },
+    {
+      "text": "// Also, combine LSP edits that are separated from each other by only",
+      "line": 3736
+    },
+    {
+      "text": "// a newline. This is important because for some code actions,",
+      "line": 3737
+    },
+    {
+      "text": "// Rust-analyzer rewrites the entire buffer via a series of edits that",
+      "line": 3738
+    },
+    {
+      "text": "// are separated by unchanged newline characters.",
+      "line": 3739
+    },
+    {
+      "text": "//",
+      "line": 3740
+    },
+    {
+      "text": "// In order for the diffing logic below to work properly, any edits that",
+      "line": 3741
+    },
+    {
+      "text": "// cancel each other out must be combined into one.",
+      "line": 3742
+    },
+    {
+      "text": "// For multiline edits, perform a diff of the old and new text so that",
+      "line": 3761
+    },
+    {
+      "text": "// we can identify the changes more precisely, preserving the locations",
+      "line": 3762
+    },
+    {
+      "text": "// of any anchors positioned in the unchanged regions.",
+      "line": 3763
+    },
+    {
+      "text": "// An LSP \"rename symbol\" can also rename the file, with the text edit",
+      "line": 3856
+    },
+    {
+      "text": "// applied only to the in-memory buffer. Persist it before renaming, or",
+      "line": 3857
+    },
+    {
+      "text": "// fs.rename moves the stale on-disk content and the files' contents swap.",
+      "line": 3858
+    },
+    {
+      "text": "// Preserve the entry id across the rename so an open buffer follows it",
+      "line": 3892
+    },
+    {
+      "text": "// to the new path, instead of being stranded at the old path when the",
+      "line": 3893
+    },
+    {
+      "text": "// filesystem watcher reports the deletion before the creation. Only a",
+      "line": 3894
+    },
+    {
+      "text": "// rename within one worktree can do this; anything else falls back to",
+      "line": 3895
+    },
+    {
+      "text": "// the watcher.",
+      "line": 3896
+    },
+    {
+      "text": "// Since this buffer is not focused, apply a normal edit.",
+      "line": 3986
+    },
+    {
+      "text": "// Check if the edit that triggered that edit has been made by this participant.",
+      "line": 4017
+    },
+    {
+      "text": "// For an unrooted glob like `**/Cargo.toml`, watch it within each worktree,",
+      "line": 4234
+    },
+    {
+      "text": "// rather than adding a new watcher for `/`.",
+      "line": 4235
+    },
+    {
+      "text": "/// Prunes per-server cached LSP data of servers no longer relevant for the buffer, and",
+      "line": 4476
+    },
+    {
+      "text": "/// returns the relevant servers that were not fetched for yet.",
+      "line": 4477
+    },
+    {
+      "text": "/// `None` means the cache covers all relevant servers and can be returned as is.",
+      "line": 4478
+    },
+    {
+      "text": "///",
+      "line": 4479
+    },
+    {
+      "text": "/// `fetched_servers` tracks the servers a completed fetch has queried, not the ones that",
+      "line": 4480
+    },
+    {
+      "text": "/// answered: a server that returned no data (not capable, errored, or not known to the",
+      "line": 4481
+    },
+    {
+      "text": "/// queried remote host) would otherwise be considered perpetually missing and every call",
+      "line": 4482
+    },
+    {
+      "text": "/// would re-fetch.",
+      "line": 4483
+    },
+    {
+      "text": "///",
+      "line": 4484
+    },
+    {
+      "text": "/// An empty `current_servers` set does not prune: on remote clients it may mean the",
+      "line": 4485
+    },
+    {
+      "text": "/// language server statuses have not synced yet, while data of genuinely removed servers",
+      "line": 4486
+    },
+    {
+      "text": "/// is cleaned up via the `remove_server_data` methods.",
+      "line": 4487
+    },
+    {
+      "text": "/// The [`proto::LspQuery`] envelope can filter the query by at most one server.",
+      "line": 4509
+    },
+    {
+      "text": "/// Evictions are per-server, so a missing set larger than one is rare: fall back to an",
+      "line": 4510
+    },
+    {
+      "text": "/// unfiltered query then, which is correct as the extra results merely refresh the",
+      "line": 4511
+    },
+    {
+      "text": "/// non-missing servers' cache entries.",
+      "line": 4512
+    },
+    {
+      "text": "/// Unregisters the completed fetch and reports whether its results are still",
+      "line": 4538
+    },
+    {
+      "text": "/// relevant: an eviction, a buffer version reset, or a superseding fetch (whose",
+      "line": 4539
+    },
+    {
+      "text": "/// server set covers this one's) all clear or replace the registration, in which",
+      "line": 4540
+    },
+    {
+      "text": "/// case the results must be discarded.",
+      "line": 4541
+    },
+    {
+      "text": "/// Unregisters a fetch that has queried the given server, so that, when the server",
+      "line": 4554
+    },
+    {
+      "text": "/// is removed, a still-running fetch cannot re-insert the removed server's data",
+      "line": 4555
+    },
+    {
+      "text": "/// after its cache entries were cleaned up.",
+      "line": 4556
+    },
+    {
+      "text": "// ssh host and collab host",
+      "line": 4604
+    },
+    {
+      "text": "// collab guest",
+      "line": 4605
+    },
+    {
+      "text": "// To send delta requests for semantic tokens, the previous tokens",
+      "line": 4704
+    },
+    {
+      "text": "// need to be kept between buffer changes.",
+      "line": 4705
+    },
+    {
+      "text": "// \"content modified\" and \"server cancelled the request\" are noisy failure",
+      "line": 4825
+    },
+    {
+      "text": "// modes of rust-analyzer where requests are denied before it has loaded a",
+      "line": 4826
+    },
+    {
+      "text": "// project.",
+      "line": 4827
+    },
+    {
+      "text": "// We run early exits on non-existing buffers AFTER we mark the buffer as registered in order to handle buffer saving.",
+      "line": 5388
+    },
+    {
+      "text": "// When a new unnamed buffer is created and saved, we will start loading it's language. Once the language is loaded, we go over all \"language-less\" buffers and try to fit that new language",
+      "line": 5389
+    },
+    {
+      "text": "// with them. However, we do that only for the buffers that we think are open in at least one editor; thus, we need to keep tab of unnamed buffers as well, even though they're not actually registered with any language",
+      "line": 5390
+    },
+    {
+      "text": "// servers in practice (we don't support non-file URI schemes in our LSP impl).",
+      "line": 5391
+    },
+    {
+      "text": "// Closing the buffer does not change which servers are relevant",
+      "line": 5437
+    },
+    {
+      "text": "// to its path, so pushed diagnostics stay: a running server may",
+      "line": 5438
+    },
+    {
+      "text": "// still describe the file. Pulled document diagnostics need an",
+      "line": 5439
+    },
+    {
+      "text": "// open document to be refreshed, so they are dropped, except for",
+      "line": 5440
+    },
+    {
+      "text": "// servers whose workspace pull still owns the path's verdict.",
+      "line": 5441
+    },
+    {
+      "text": "// Our remote connection got closed",
+      "line": 5494
+    },
+    {
+      "text": "// If the language registry has been reloaded, then remove and",
+      "line": 5508
+    },
+    {
+      "text": "// re-assign the languages on all open buffers.",
+      "line": 5509
+    },
+    {
+      "text": "// Detach before the language is unassigned: the",
+      "line": 5518
+    },
+    {
+      "text": "// detachment resolves the buffer's servers through",
+      "line": 5519
+    },
+    {
+      "text": "// its current language, and with the language gone",
+      "line": 5520
+    },
+    {
+      "text": "// it skips didClose and leaks the per-server state",
+      "line": 5521
+    },
+    {
+      "text": "// while still dropping the snapshots.",
+      "line": 5522
+    },
+    {
+      "text": "// Deprioritize the invisible worktrees so main worktrees' language servers can be started first,",
+      "line": 5563
+    },
+    {
+      "text": "// and reused later in the invisible worktrees.",
+      "line": 5564
+    },
+    {
+      "text": "// Also register buffers that already have a language with",
+      "line": 5590
+    },
+    {
+      "text": "// any newly-available language servers (e.g., from extensions",
+      "line": 5591
+    },
+    {
+      "text": "// that finished loading after buffers were restored).",
+      "line": 5592
+    },
+    {
+      "text": "// If the buffer has a language, set it and start the language server if we haven't already.",
+      "line": 5673
+    },
+    {
+      "text": "// A detached server keeps running and may legitimately re-publish for this path,",
+      "line": 5764
+    },
+    {
+      "text": "// since publishes are applied by path with no regard for registration. So only",
+      "line": 5765
+    },
+    {
+      "text": "// drop what it already said: clear the (path, server) diagnostics everywhere,",
+      "line": 5766
+    },
+    {
+      "text": "// exempting servers whose workspace-diagnostics pull owns the verdict, mirroring",
+      "line": 5767
+    },
+    {
+      "text": "// the buffer-close path. Anything a live server still asserts comes back on its",
+      "line": 5768
+    },
+    {
+      "text": "// next publish; a verdict from a server that stopped tracking the file has no",
+      "line": 5769
+    },
+    {
+      "text": "// other way to ever go away.",
+      "line": 5770
+    },
+    {
+      "text": "// Without the host's adapter we cannot compute its language id. Callers that the host",
+      "line": 6051
+    },
+    {
+      "text": "// re-filters may fail open, while consumers of synced metadata must fail closed.",
+      "line": 6052
+    },
+    {
+      "text": "// `FormatSelections` should only surface when a formatter can honor the",
+      "line": 6212
+    },
+    {
+      "text": "// selected ranges. Code actions can still run as part of formatting, but",
+      "line": 6213
+    },
+    {
+      "text": "// they operate on the whole buffer rather than the selected text.",
+      "line": 6214
+    },
+    {
+      "text": "// Always clear cached stylizers so that changes to language-specific",
+      "line": 6424
+    },
+    {
+      "text": "// semantic token rules (e.g. from extension install/uninstall) are",
+      "line": 6425
+    },
+    {
+      "text": "// picked up. Stylizers are recreated lazily, so this is cheap.",
+      "line": 6426
+    },
+    {
+      "text": "// We must not use any data such as sortText, filterText, insertText and textEdit to edit `Completion` since they are not supposed to change during resolve.",
+      "line": 8348
+    },
+    {
+      "text": "// Refer: https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocument_completion",
+      "line": 8349
+    },
+    {
+      "text": "//",
+      "line": 8350
+    },
+    {
+      "text": "// We still re-derive new_text here as a workaround for the specific",
+      "line": 8351
+    },
+    {
+      "text": "// VS Code TypeScript completion resolve flow that vtsls wraps:",
+      "line": 8352
+    },
+    {
+      "text": "// https://github.com/microsoft/vscode/blob/838b48504cd9a2338e2ca9e854da9cec990c4d57/extensions/typescript-language-features/src/languageFeatures/completions.ts#L218",
+      "line": 8353
+    },
+    {
+      "text": "//",
+      "line": 8354
+    },
+    {
+      "text": "// Some servers (e.g. vtsls with completeFunctionCalls) update",
+      "line": 8355
+    },
+    {
+      "text": "// insertText/textEdit during resolve to add snippet content like",
+      "line": 8356
+    },
+    {
+      "text": "// function call parentheses.",
+      "line": 8357
+    },
+    {
+      "text": "//",
+      "line": 8358
+    },
+    {
+      "text": "// vtsls resolve flow:",
+      "line": 8359
+    },
+    {
+      "text": "//   https://github.com/yioneko/vtsls/blob/fecf52324a30e72dfab1537047556076720c1a5f/packages/service/src/service/completion.ts#L228-L244",
+      "line": 8360
+    },
+    {
+      "text": "// vtsls converter (isSnippet / insertTextFormat):",
+      "line": 8361
+    },
+    {
+      "text": "//   https://github.com/yioneko/vtsls/blob/28e075105d7711d635ebf8aefc971bb8e1d2fe65/packages/service/src/utils/converter.ts#L149-L200",
+      "line": 8362
+    },
+    {
+      "text": "//",
+      "line": 8363
+    },
+    {
+      "text": "// NB: We only update the text content here, NOT the replace/insert",
+      "line": 8364
+    },
+    {
+      "text": "// ranges on `Completion`. Those ranges were converted to anchors from",
+      "line": 8365
+    },
+    {
+      "text": "// the original response and stay valid across buffer edits. The LSP",
+      "line": 8366
+    },
+    {
+      "text": "// ranges in the resolved text_edit are stale when completions are",
+      "line": 8367
+    },
+    {
+      "text": "// cached across keystrokes (see #34094).",
+      "line": 8368
+    },
+    {
+      "text": "// Some language servers always return `detail` lazily via resolve, regardless of",
+      "line": 8410
+    },
+    {
+      "text": "// the resolvable properties Zed advertises. Regenerate labels here to handle this.",
+      "line": 8411
+    },
+    {
+      "text": "// See: https://github.com/yioneko/vtsls/issues/213",
+      "line": 8412
+    },
+    {
+      "text": "// Zero-width additional edits (e.g. auto-imports at file start, or",
+      "line": 8655
+    },
+    {
+      "text": "// rust-analyzer's ref-match `&` insertions) only overlap the primary",
+      "line": 8656
+    },
+    {
+      "text": "// edit when they fall strictly inside it. Touching its boundary is fine.",
+      "line": 8657
+    },
+    {
+      "text": "//",
+      "line": 8658
+    },
+    {
+      "text": "// Ref: https://github.com/zed-industries/zed/issues/26136",
+      "line": 8659
+    },
+    {
+      "text": "// Ref: https://github.com/zed-industries/zed/issues/56973",
+      "line": 8660
+    },
+    {
+      "text": "// Skip additional edits which overlap with the primary completion edit",
+      "line": 8680
+    },
+    {
+      "text": "// https://github.com/zed-industries/zed/pull/1871",
+      "line": 8681
+    },
+    {
+      "text": "// We don't really care which caps are passed into the request, as they're ignored by RPC anyways.",
+      "line": 8713
+    },
+    {
+      "text": "// Proto requests cause the diagnostics to be pulled from language server(s) on the local side",
+      "line": 8733
+    },
+    {
+      "text": "// and then, buffer state updated with the diagnostics received, which will be later propagated to the client.",
+      "line": 8734
+    },
+    {
+      "text": "// Do not attempt to further process the dummy responses here.",
+      "line": 8735
+    },
+    {
+      "text": "// Let the previous fetch merge its hints into the cache first, so",
+      "line": 8946
+    },
+    {
+      "text": "// that the chunk state read below contains its servers' hints too.",
+      "line": 8947
+    },
+    {
+      "text": "// `chunk` indexes the chunks of the buffer version this fetch",
+      "line": 8958
+    },
+    {
+      "text": "// was started for. If the buffer changed meanwhile, the hint",
+      "line": 8959
+    },
+    {
+      "text": "// cache has been rebuilt for the new version and may hold fewer",
+      "line": 8960
+    },
+    {
+      "text": "// chunks, so the stale id must not be used to index it.",
+      "line": 8961
+    },
+    {
+      "text": "// Response conversion can anchor hints to edits made while the request was pending.",
+      "line": 9119
+    },
+    {
+      "text": "/// Returns the diagnostic summary for a specific project path.",
+      "line": 9639
+    },
+    {
+      "text": "// If the line ending differs from what this server was last sent, the LF-normalized",
+      "line": 9743
+    },
+    {
+      "text": "// rope is byte-identical so `edits_since` yields no diffs. We must resync the whole",
+      "line": 9744
+    },
+    {
+      "text": "// document, otherwise the server keeps the stale line endings indefinitely.",
+      "line": 9745
+    },
+    {
+      "text": "// `didSave` registrations may select documents that were never opened in the server,",
+      "line": 9839
+    },
+    {
+      "text": "// so every server of the worktree is a candidate.",
+      "line": 9840
+    },
+    {
+      "text": "// TODO this asynchronous job runs concurrently with extension (de)registration and may take enough time for a certain extension",
+      "line": 9947
+    },
+    {
+      "text": "// to stop and unregister its language server wrapper.",
+      "line": 9948
+    },
+    {
+      "text": "// This is racy : an extension might have already removed all `local.language_servers` state, but here we `.clone()` and hold onto it anyway.",
+      "line": 9949
+    },
+    {
+      "text": "// This now causes errors in the logs, we should find a way to remove such servers from the processing everywhere.",
+      "line": 9950
+    },
+    {
+      "text": "// Multiple things can happen when a workspace environment (selected toolchain + settings) change:",
+      "line": 9962
+    },
+    {
+      "text": "// - We might shut down a language server if it's no longer enabled for a given language (and there are no buffers using it otherwise).",
+      "line": 9963
+    },
+    {
+      "text": "// - We might also shut it down when the workspace configuration of all of the users of a given language server converges onto that of the other.",
+      "line": 9964
+    },
+    {
+      "text": "// - In the same vein, we might also decide to start a new language server if the workspace configuration *diverges* from the other.",
+      "line": 9965
+    },
+    {
+      "text": "// - In the easiest case (where we're not wrangling the lifetime of a language server anyhow), if none of the roots of a single language server diverge in their configuration,",
+      "line": 9966
+    },
+    {
+      "text": "// but it is still different to what we had before, we're gonna send out a workspace configuration update.",
+      "line": 9967
+    },
+    {
+      "text": "//",
+      "line": 9968
+    },
+    {
+      "text": "// Settings-store changes reach this loop via `on_settings_changed` -> `request_workspace_config_refresh`,",
+      "line": 9969
+    },
+    {
+      "text": "// which writes to `external_refresh_requests`. Observing `SettingsStore` here as well would cause every",
+      "line": 9970
+    },
+    {
+      "text": "// settings change to drive the loop twice and emit duplicate `workspace/didChangeConfiguration` notifications.",
+      "line": 9971
+    },
+    {
+      "text": "// A removed path takes its stored diagnostics with it, or reopening a file",
+      "line": 10070
+    },
+    {
+      "text": "// recreated at the same path replays them from the worktree store via",
+      "line": 10071
+    },
+    {
+      "text": "// initialize_buffer, showing verdicts about content that no longer exists.",
+      "line": 10072
+    },
+    {
+      "text": "// Only remote clients get their language servers set from proto",
+      "line": 10202
+    },
+    {
+      "text": "// A path's diagnostics are dropped per server, through the same merge machinery that",
+      "line": 10300
+    },
+    {
+      "text": "// applies them: buffer sets, worktree diagnostics, summaries, downstream propagation",
+      "line": 10301
+    },
+    {
+      "text": "// and the DiagnosticsUpdated event all follow from one call.",
+      "line": 10302
+    },
+    {
+      "text": "// Escape percent-encoded string.",
+      "line": 10597
+    },
+    {
+      "text": "// Uri is immutable, so we can't modify the scheme",
+      "line": 10599
+    },
+    {
+      "text": "// we want to adhere to the read-only settings of the worktree we came from in case we opened an invisible one",
+      "line": 10686
+    },
+    {
+      "text": "// rust-analyzer likes to error with this when its still loading up",
+      "line": 10833
+    },
+    {
+      "text": "//////////////////////////////",
+      "line": 11246
+    },
+    {
+      "text": "// Below are LSP queries that need to fetch more data,",
+      "line": 11247
+    },
+    {
+      "text": "// hence cannot just proxy the request to language server with `query_lsp_locally`.",
+      "line": 11248
+    },
+    {
+      "text": "// Pull diagnostics for the buffer even if it was already registered.",
+      "line": 11399
+    },
+    {
+      "text": "// This is needed to make test_streamed_lsp_pull_diagnostics pass,",
+      "line": 11400
+    },
+    {
+      "text": "// but it's unclear if we need it.",
+      "line": 11401
+    },
+    {
+      "text": "// After saving a buffer using a language server that doesn't provide a disk-based progress token,",
+      "line": 11865
+    },
+    {
+      "text": "// kick off a timer that will reset every time the buffer is saved. If the timer eventually fires,",
+      "line": 11866
+    },
+    {
+      "text": "// simulate disk-based diagnostics being finished so that other pieces of UI (e.g., project",
+      "line": 11867
+    },
+    {
+      "text": "// diagnostics view, diagnostic status bar) can update. We don't emit an event right away because",
+      "line": 11868
+    },
+    {
+      "text": "// the language server might take some time to publish diagnostics.",
+      "line": 11869
+    },
+    {
+      "text": "// Await on tasks sequentially so that the order of application of edits is deterministic",
+      "line": 12061
+    },
+    {
+      "text": "// (at least with regards to the order of registration of language servers)",
+      "line": 12062
+    },
+    {
+      "text": "// If we have a new buffer_id, that means we're talking to a new client",
+      "line": 12392
+    },
+    {
+      "text": "// and want to check for new text_edits in the completion too.",
+      "line": 12393
+    },
+    {
+      "text": "// Returns a list of all of the worktrees which no longer have a language server and the root path",
+      "line": 13008
+    },
+    {
+      "text": "// for the stopped server",
+      "line": 13009
+    },
+    {
+      "text": "// Remove this server ID from all entries in the given worktree.",
+      "line": 13022
+    },
+    {
+      "text": "// Ensure that primary diagnostics are always the most severe",
+      "line": 13473
+    },
+    {
+      "text": "// If the language server for this key doesn't match the server id, don't store the",
+      "line": 13640
+    },
+    {
+      "text": "// server. Which will cause it to be dropped, killing the process",
+      "line": 13641
+    },
+    {
+      "text": "// Update language_servers collection with Running variant of LanguageServerState",
+      "line": 13651
+    },
+    {
+      "text": "// indicating that the server is up and running and ready",
+      "line": 13652
+    },
+    {
+      "text": "// Tell the language server about every open buffer in the worktree that matches the language.",
+      "line": 13744
+    },
+    {
+      "text": "// Also check for buffers in worktrees that reused this server",
+      "line": 13745
+    },
+    {
+      "text": "// Find all worktrees that have this server in their language server tree",
+      "line": 13748
+    },
+    {
+      "text": "// didOpen",
+      "line": 13789
+    },
+    {
+      "text": "// In remote (SSH/collab) mode there are no local `language_servers`, but",
+      "line": 14029
+    },
+    {
+      "text": "// `language_server_statuses` is kept in sync with the upstream and carries each",
+      "line": 14030
+    },
+    {
+      "text": "// server's registered name, which is enough to look the adapter up in the registry.",
+      "line": 14031
+    },
+    {
+      "text": "// let abs_path = worktree_handle.read(cx).abs_path();",
+      "line": 14063
+    },
+    {
+      "text": "/// Gets all result_ids for a workspace diagnostics pull request.",
+      "line": 14420
+    },
+    {
+      "text": "/// First, it tries to find buffer's result_id retrieved via the diagnostics pull; if it fails, it falls back to the workspace disagnostics pull result_id.",
+      "line": 14421
+    },
+    {
+      "text": "/// The latter is supposed to be of lower priority as we keep on pulling diagnostics for open buffers eagerly.",
+      "line": 14422
+    },
+    {
+      "text": "/// Triggers a workspace diagnostics pull on all running language servers",
+      "line": 14487
+    },
+    {
+      "text": "/// and returns a [`Task`] that resolves once the requests have completed.",
+      "line": 14488
+    },
+    {
+      "text": "///",
+      "line": 14489
+    },
+    {
+      "text": "/// This reuses the same background refresh loops as",
+      "line": 14490
+    },
+    {
+      "text": "/// [`Self::pull_workspace_diagnostics`], but provides a completion signal",
+      "line": 14491
+    },
+    {
+      "text": "/// so callers can wait for fresh diagnostics before reading them.",
+      "line": 14492
+    },
+    {
+      "text": "/// Refreshes `textDocument/diagnostic` for all open buffers associated with the given server.",
+      "line": 14521
+    },
+    {
+      "text": "/// This is called in response to `workspace/diagnostic/refresh` to comply with the LSP spec,",
+      "line": 14522
+    },
+    {
+      "text": "/// which requires refreshing both workspace and document diagnostics.",
+      "line": 14523
+    },
+    {
+      "text": "// The LSP spec recommends that \"diagnostics from a document pull should win over diagnostics from a workspace pull.\"",
+      "line": 14660
+    },
+    {
+      "text": "// Since we actively pull diagnostics for documents with open buffers, we ignore contents of workspace pulls for these documents.",
+      "line": 14661
+    },
+    {
+      "text": "// Send a fake diagnostic update which clears the state for the registration ID",
+      "line": 14754
+    },
+    {
+      "text": "// Have not found a unique chunk for the query range — be lenient and let the query to be spawned,",
+      "line": 14834
+    },
+    {
+      "text": "// there, a buffer version-based check will be performed and outdated requests discarded.",
+      "line": 14835
+    },
+    {
+      "text": "// rust-analyzer likes to error with this when its still loading up",
+      "line": 14881
+    },
+    {
+      "text": "/// Gets what's stored in the LSP data for the given buffer.",
+      "line": 15041
+    },
+    {
+      "text": "/// Gets the most recent LSP data for the given buffer: if the data is absent or out of date,",
+      "line": 15046
+    },
+    {
+      "text": "/// new [`BufferLspData`] will be created to replace the previous state.",
+      "line": 15047
+    },
+    {
+      "text": "/// A document selector with the patterns of its filters compiled when it is registered, as",
+      "line": 15090
+    },
+    {
+      "text": "/// documents are matched against it as often as on every edit.",
+      "line": 15091
+    },
+    {
+      "text": "/// Rejects unusable patterns up front, so that matching never has to decide what they mean.",
+      "line": 15104
+    },
+    {
+      "text": "// Hosts only share selectors they compiled. Should a guest still fail to compile a",
+      "line": 15146
+    },
+    {
+      "text": "// pattern, dropping its filter leaves it matching no document, while failing here would",
+      "line": 15147
+    },
+    {
+      "text": "// discard the server's other capabilities.",
+      "line": 15148
+    },
+    {
+      "text": "// Checked last, since it runs the glob.",
+      "line": 15181
+    },
+    {
+      "text": "// Bound work on server-supplied patterns before the regex compiler's own limits apply.",
+      "line": 15211
+    },
+    {
+      "text": "/// Compiles an LSP glob pattern into a regular expression matching paths with `/` separators.",
+      "line": 15215
+    },
+    {
+      "text": "///",
+      "line": 15216
+    },
+    {
+      "text": "/// Uses LSP glob semantics: `*` and `?` match characters (not bytes) within a path segment,",
+      "line": 15217
+    },
+    {
+      "text": "/// a `**` segment matches any number of segments, `{a,b}` matches either sub-pattern, and",
+      "line": 15218
+    },
+    {
+      "text": "/// `[a-z]` or `[!a-z]` matches a character in or out of a range within a path segment.",
+      "line": 15219
+    },
+    {
+      "text": "/// Unlike VS Code's parser, consecutive `**` segments are equivalent to one, and character",
+      "line": 15220
+    },
+    {
+      "text": "/// classes cannot consume `/`, even when a negation or range would otherwise include it.",
+      "line": 15221
+    },
+    {
+      "text": "///",
+      "line": 15222
+    },
+    {
+      "text": "/// With `normalize_drive_letters`, the drive letters of absolute Windows paths are lowercased",
+      "line": 15223
+    },
+    {
+      "text": "/// in each alternative after brace expansion, as braces can enclose or even produce them.",
+      "line": 15224
+    },
+    {
+      "text": "// Expand complete paths so `**` inside an alternative can absorb adjacent separators.",
+      "line": 15227
+    },
+    {
+      "text": "// Charge intermediate expansions too, so deeply nested single-choice groups",
+      "line": 15267
+    },
+    {
+      "text": "// cannot cause unbounded rescanning and copying even with few final alternatives.",
+      "line": 15268
+    },
+    {
+      "text": "// A leading `]`, also after negation, is a literal member rather than the delimiter.",
+      "line": 15325
+    },
+    {
+      "text": "// A terminal globstar owns its separator, but cannot extend the preceding",
+      "line": 15352
+    },
+    {
+      "text": "// segment (e.g. `/root/**` must not match `/rooted/`).",
+      "line": 15353
+    },
+    {
+      "text": "// A following `**` that ends the pattern brings its own separator.",
+      "line": 15375
+    },
+    {
+      "text": "/// Members are escaped and only a `-` between two members forms a range, as in the JavaScript",
+      "line": 15387
+    },
+    {
+      "text": "/// regular expressions VS Code compiles classes into, so a `-` endpoint (e.g. `[--0]`) keeps",
+      "line": 15388
+    },
+    {
+      "text": "/// its meaning instead of being reinterpreted by the regex parser.",
+      "line": 15389
+    },
+    {
+      "text": "/// Splits a brace-expanded glob without interpreting separators inside character classes.",
+      "line": 15416
+    },
+    {
+      "text": "/// The base of a relative pattern, read in either path style, as the one of the host is only",
+      "line": 15456
+    },
+    {
+      "text": "/// known when matching, with `/` separators and without a trailing one.",
+      "line": 15457
+    },
+    {
+      "text": "// VS Code's fsPath lowercases the drive letter, so drive prefixes of absolute patterns",
+      "line": 15484
+    },
+    {
+      "text": "// are canonicalized like those of Windows paths when matching. This leaves the matches",
+      "line": 15485
+    },
+    {
+      "text": "// of Unix paths unchanged, as they start with `/` rather than a drive letter.",
+      "line": 15486
+    },
+    {
+      "text": "// The base URI is on the same host as the document, so it is read in the same path style.",
+      "line": 15500
+    },
+    {
+      "text": "// Case-equivalent components can have different UTF-8 lengths (e.g. K and k), so",
+      "line": 15509
+    },
+    {
+      "text": "// consume the candidate's components rather than slicing at the base's byte length.",
+      "line": 15510
+    },
+    {
+      "text": "// The base may be the document itself, leaving an empty path for the pattern, which",
+      "line": 15512
+    },
+    {
+      "text": "// `**` matches. A path running out before the base does fails to match its components.",
+      "line": 15513
+    },
+    {
+      "text": "// Some related requests have distinct methods but share one registration method.",
+      "line": 15581
+    },
+    {
+      "text": "// Language servers may report files in symlinked external",
+      "line": 15816
+    },
+    {
+      "text": "// directories by their canonical path. These directories are",
+      "line": 15817
+    },
+    {
+      "text": "// known only after they are scanned. `scan_complete` resolves",
+      "line": 15818
+    },
+    {
+      "text": "// immediately for worktrees that are not scanning.",
+      "line": 15819
+    },
+    {
+      "text": "// Binary updates are about the binary that might not have any language server id at that point.",
+      "line": 15926
+    },
+    {
+      "text": "// Reuse `LanguageServerUpdate` for them and provide a fake id that won't be used on the receiver side.",
+      "line": 15927
+    },
+    {
+      "text": "// Clamp timeout duration at a minimum of [`DEFAULT_LSP_REQUEST_TIMEOUT`] to mitigate useless loops from re-trying connections with smaller timeouts from project settings.",
+      "line": 15965
+    },
+    {
+      "text": "// This allows users to increase the duration if need be",
+      "line": 15966
+    },
+    {
+      "text": "// Absorb refresh requests that queued up in the meantime, so their",
+      "line": 16007
+    },
+    {
+      "text": "// waiters are resolved by this attempt instead of waiting behind it.",
+      "line": 16008
+    },
+    {
+      "text": "// Release everyone waiting on this refresh (e.g. the agent's",
+      "line": 16080
+    },
+    {
+      "text": "// diagnostics tool), including waiters that queued up while the",
+      "line": 16081
+    },
+    {
+      "text": "// request was in flight, so they can fall back to cached",
+      "line": 16082
+    },
+    {
+      "text": "// diagnostics instead of waiting through every retry.",
+      "line": 16083
+    },
+    {
+      "text": "// https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#diagnostic_refresh",
+      "line": 16108
+    },
+    {
+      "text": "// >  If a server closes a workspace diagnostic pull request the client should re-trigger the request.",
+      "line": 16109
+    },
+    {
+      "text": "/// Query language servers in order of users preference, up until one capable of handling the request is found.",
+      "line": 16398
+    },
+    {
+      "text": "/// Query a specific language server.",
+      "line": 16400
+    },
+    {
+      "text": "// Returns true if language server should be notified",
+      "line": 16474
+    },
+    {
+      "text": "/// Globs keyed by registration ID.",
+      "line": 16495
+    },
+    {
+      "text": "/// Compiled from `globs`, lazily on `is_match`. `None` when stale.",
+      "line": 16497
+    },
+    {
+      "text": "/// A prompt requested by LSP server.",
+      "line": 16595
+    },
+    {
+      "text": "/// List of language servers that will be added to the workspace once it's initialization completes.",
+      "line": 16769
+    },
+    {
+      "text": "/// There is no documentation for this completion.",
+      "line": 16878
+    },
+    {
+      "text": "/// A single line of documentation.",
+      "line": 16880
+    },
+    {
+      "text": "/// Multiple lines of plain text documentation.",
+      "line": 16882
+    },
+    {
+      "text": "/// Markdown documentation.",
+      "line": 16884
+    },
+    {
+      "text": "/// Markdown displayed as a noninteractive label.",
+      "line": 16886
+    },
+    {
+      "text": "/// Both single line and multiple lines of plain text documentation.",
+      "line": 16888
+    },
+    {
+      "text": "/// Converts the related information of a published diagnostic, putting the locations",
+      "line": 17356
+    },
+    {
+      "text": "/// of the document it was published for into that document's coordinates so that they",
+      "line": 17357
+    },
+    {
+      "text": "/// are converted and followed like the diagnostic's own range.",
+      "line": 17358
+    },
+    {
+      "text": "/// Returns `None` when the server does not want `didSave` for the buffer, otherwise whether",
+      "line": 17382
+    },
+    {
+      "text": "/// the notification should include the buffer's text.",
+      "line": 17383
+    },
+    {
+      "text": "// We do not have any save info. Kind affects didChange only.",
+      "line": 17396
+    },
+    {
+      "text": "// Later registrations take precedence over earlier ones. Registrations without a selector",
+      "line": 17407
+    },
+    {
+      "text": "// stand for the documents the client selects for the server, like the static options.",
+      "line": 17408
+    },
+    {
+      "text": "// Static options only cover the documents the server was opened with, while",
+      "line": 17421
+    },
+    {
+      "text": "// registrations may select any document, like the manifests a server reloads on save.",
+      "line": 17422
+    },
+    {
+      "text": "// Server wants didSave but didn't specify includeText.",
+      "line": 17431
+    },
+    {
+      "text": "// Server doesn't want didSave at all.",
+      "line": 17433
+    },
+    {
+      "text": "// Server provided SaveOptions.",
+      "line": 17435
+    },
+    {
+      "text": "// Later registrations take precedence over earlier ones and the static options, so",
+      "line": 17449
+    },
+    {
+      "text": "// searching from the latest one stops at the first registration selecting the buffer.",
+      "line": 17450
+    },
+    {
+      "text": "/// Completion items are displayed in a `UniformList`.",
+      "line": 17472
+    },
+    {
+      "text": "/// Usually, those items are single-line strings, but in LSP responses,",
+      "line": 17473
+    },
+    {
+      "text": "/// completion items `label`, `detail` and `label_details.description` may contain newlines or long spaces.",
+      "line": 17474
+    },
+    {
+      "text": "/// Many language plugins construct these items by joining these parts together, and we may use `CodeLabel::fallback_for_completion` that uses `label` at least.",
+      "line": 17475
+    },
+    {
+      "text": "/// All that may lead to a newline being inserted into resulting `CodeLabel.text`, which will force `UniformList` to bloat each entry to occupy more space,",
+      "line": 17476
+    },
+    {
+      "text": "/// breaking the completions menu presentation.",
+      "line": 17477
+    },
+    {
+      "text": "///",
+      "line": 17478
+    },
+    {
+      "text": "/// Sanitize the text to ensure there are no newlines, or, if there are some, remove them and also remove long space sequences if there were newlines.",
+      "line": 17479
+    },
+    {
+      "text": "// Only modify the label if newlines were removed.",
+      "line": 17516
+    },
+    {
+      "text": "/// Apply edits to the buffer that will become part of the formatting transaction.",
+      "line": 17579
+    },
+    {
+      "text": "/// Fails if the buffer has been edited since the start of that transaction.",
+      "line": 17580
+    }
+  ]
+}

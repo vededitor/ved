@@ -1,10 +1,12 @@
 # Validation
 
-The final source was compiled on 2026-11-29 using **V 0.5.2 7fc0a72**, pinned at `7fc0a72b4dedc8855ccb539f41831ba0ecb49a76`.
+This document preserves the completed validation records for the fourth LSP port and the concurrent fifth Git panel port, using **V 0.5.2 7fc0a72**, pinned at `7fc0a72b4dedc8855ccb539f41831ba0ecb49a76`, on 2026-11-29. The final LSP shared library and merged five-module executable both built successfully, and the combined example completed with exit status 0.
+
+No tests were written, ported, or run for the fourth LSP port or this integration. The Git panel regression section preserves prior results from the separate fifth-port implementation at [commit `3208a2488f11d4a0e7714613d8e586555ae77f4c`](https://github.com/vlang/zed.v/commit/3208a2488f11d4a0e7714613d8e586555ae77f4c); those tests were not rerun for the fourth port or the merge.
 
 ## Ownership compilation
 
-Each of the following commands completed successfully (exit status 0):
+The separate port records report successful module checks and shared-library builds (exit status 0) for the following commands:
 
 ```sh
 v -ownership -enable-globals -check -shared acpthread
@@ -13,20 +15,30 @@ v -ownership -enable-globals -check -shared conversation
 v -ownership -enable-globals -nocache -shared -o build/libconversation.so conversation
 v -ownership -enable-globals -nocache -check -shared workspace
 v -ownership -enable-globals -nocache -shared -o build/libworkspace.so workspace
+v -ownership -enable-globals -nocache -check -shared lspstore
+v -ownership -enable-globals -nocache -shared -o build/liblspstore.so lspstore
 v -ownership -enable-globals -nocache -check -shared gitpanel
 v -ownership -enable-globals -nocache -shared -o build/libgitpanel.so gitpanel
-v -ownership -enable-globals -nocache -o build/zed_acp_thread .
 ```
 
-These are the commands in `scripts/build.sh`. The shared-library builds cover the modules, including entry points not called by the example executable. All four translated modules contain no `unsafe` blocks. The compiler emitted unused callback-parameter/helper notices; there were no build errors in the successful builds.
+The merged `scripts/build.sh` includes all five modules. The shared-library builds cover entry points not called by the example executable. All five translated modules contain no `unsafe` blocks. The prior successful builds emitted unused callback-parameter/helper notices but no build errors.
+
+Each separate four-module example was also built with `v -ownership -enable-globals -nocache -o build/zed_acp_thread .`. The fourth-port example included `lspstore`; the concurrent fifth-port example included `gitpanel`. After merging both ports and completing the capability/SSH JSON fixes, these final builds both completed with exit status 0:
+
+```sh
+v -ownership -enable-globals -nocache -message-limit 1000 -shared -o build/liblspstore.so lspstore
+v -ownership -enable-globals -nocache -message-limit 1000 -o build/zed_acp_thread .
+```
+
+The final LSP build produced no diagnostics. The final combined build emitted only the existing unused parameter/helper notices in `workspace/open.v` and `workspace/items_lifecycle.v`.
 
 The first conversation shared-library attempt exposed a generated-C optional-type mismatch in the pinned compiler's imported-module cache. Rebuilding the conversation library and executable with the supported `-nocache` flag succeeded. Ownership checking remains enabled; no source logic or ownership checks were removed to resolve that compiler issue.
 
 The combined build initially reported an ownership error against a nonexistent `responses` field on a local `SerializableItemDescriptor` in `workspace/registry.v`. Giving that local the distinct name `serialized_descriptor` resolved the diagnostic without changing its type, clone, or control flow. This is consistent with local-name metadata being confused in the pinned compiler; the compiler's internal cause has not been established.
 
-## Example execution
+## Combined example execution
 
-`./build/zed_acp_thread` completed successfully (exit status 0), producing:
+The final five-module `./build/zed_acp_thread` completed successfully (exit status 0) and produced:
 
 ```text
 ## User
@@ -43,11 +55,13 @@ Conversation view: Loading…; layout: v_flex; queued selection: true
 Pending host operations: 7
 Workspace title: zed.v — Zed; layout: column; panes: 1
 Pending workspace host operations: 10
+LSP store: local; buffers: 1; formatting pending: true
+Pending LSP host requests: 2
 Git panel: 1 changed file(s); layout: column; suggested commit: Update main.v
 Pending Git panel host operations: 14
 ```
 
-The conversation example retains an editor selection while a connection is pending and produces the loading-state element tree. The workspace example creates one center pane, formats its project/app title, and produces its layout tree. The Git panel example projects a modified file into the change list, computes a suggested commit message, and produces its declarative UI tree. Pending host operations are records; the example does not execute network or GUI actions.
+The conversation example retains an editor selection while a connection is pending and produces the loading-state element tree. The workspace example creates one center pane, formats its project/app title, and produces its layout tree. The LSP example constructs a local store, supplies one buffer snapshot, and starts a formatting operation that remains pending on its external environment request. The Git panel example projects a modified file into the change list, computes a suggested commit message, and produces its declarative UI tree. Pending host operations are records that require adapter completions; these examples do not execute network or GUI actions.
 
 ## Source coverage
 
@@ -57,6 +71,8 @@ The conversation example retains an editor selection while a connection is pendi
 acpthread: 431 production function mappings present; 4 test helpers excluded.
 conversation: 140 production function mappings present; 3 test helpers excluded.
 workspace: 393 production function mappings and 30 interface declarations present; 5 test helpers excluded.
+lspstore: 383 production function mappings present; 8 test helpers excluded.
+lspstore: all 421 production-prefix comments preserved.
 gitpanel: 329 production function mappings present; 4 test helpers excluded.
 gitpanel: all 280 production-prefix comments preserved.
 ```
@@ -66,10 +82,11 @@ The checker requires every source-inventory function to appear exactly once in i
 - [ACP translation map](translation_map.json): 431 production functions; [comment record](comment_preservation.json): 301 source comment lines accounted for.
 - [Conversation translation map](conversation_translation_map.json): 140 production functions; [comment record](conversation_comment_preservation.json): all 65 production comment lines retained. Two additional comment lines document an excluded visual-test helper.
 - [Workspace translation map](workspace_translation_map.json): 393 production function bodies and 30 interface declarations; [comment record](workspace_comment_preservation.json): all 544 production-prefix comment entries retained. Five test-only helpers are excluded.
+- [LSP store translation map](lsp_store_translation_map.json): 383 production function bodies; [comment record](lsp_store_comment_preservation.json): all 421 production-prefix comment entries retained. Eight test/test-support helpers are excluded.
 - [Git panel translation map](gitpanel_translation_map.json): 329 production function entries; [comment record](gitpanel_comment_preservation.json): all 280 production-prefix comments retained. Four test-only helpers are excluded. The two conditional `potential_co_authors` definitions share one feature-aware V implementation.
-- [Source ranking](../top50.txt): eligible Rust files sorted by byte size, now extended to 100 entries; a reproducible generator is included with a `--limit` option. The fifth entry remains `crates/git_ui/src/git_panel.rs`.
+- [Source ranking](../top50.txt): the existing list remains extended to 100 eligible Rust files, sorted by byte size, with a reproducible `--limit 100` generator. The fourth-ranked source is `crates/project/src/lsp_store.rs`; the fifth is `crates/git_ui/src/git_panel.rs`. The 100-entry expansion is preserved from the concurrent repository changes.
 
-All four translations use the upstream revision `1ee5d079e0c70319134f3579db345be210b808bb`. Dedicated test files and fixtures were excluded from ranking. Inline test modules count toward physical file size but are excluded from translation. All sixteen test-only helpers across the four production prefixes are omitted. No upstream test suite was ported or run.
+All five translations use the depth-one upstream checkout at `1ee5d079e0c70319134f3579db345be210b808bb`. Dedicated test files and fixtures were excluded from ranking. Inline test modules count toward physical file size but are excluded from translation. All twenty-four test/test-support helpers across the five production prefixes are omitted. No upstream test suite was ported or run. The fourth LSP port and the current integration added and ran no tests; the separate fifth-port regression records are identified below.
 
 The conversation code also received a manual source review of event ownership, deferred startup, authentication preflight, cancellation, subagent handling, restored scroll position, notification suppression, and completion delivery. Issues found during that review were corrected before the successful final builds.
 
@@ -77,15 +94,29 @@ The workspace source map and comment ledgers were checked against the pinned sou
 
 Manual source review corrected protocol panel identifiers, follower-update ordering, resumed file-open state, source-local registry/open calls, pane item transfer bookkeeping, dock resizing and fixed/flexible clamping, and shutdown write sequencing. New-file opening retains separate create/save completion stages and does not open the file before those writes finish. Unknown metadata remains pending until the host supplies every result needed for fallback workspace selection. Inherited restriction decisions retain their captured roots; deferred window callbacks resolve the active workspace when they execute. These were source reviews and compilation checks, not test runs.
 
-## Git panel regression tests
+## LSP store review
 
-Run the new translation regressions with:
+The fourth source contains 18,864 physical lines, of which the 17,600-line prefix precedes its test module. The inventory parser now recognizes standalone `#[cfg(feature = "test-support")]` helpers as well as `test` and combined test configurations. Regenerating the first three inventories reproduced their existing function and comment records without changes.
+
+Before the merge, the LSP translation was compiled as a whole shared library and as an import in its four-module executable. The imported build exposed an additional ownership transfer in buffer-file snapshot insertion; it was corrected with an explicit borrowed snapshot and clone. Neither ownership checking nor source behavior was disabled to satisfy the compiler. Shared formatting row selections are borrowed through a containing record so whitespace and final-newline stages observe the same optional range set.
+
+Manual review covered asynchronous request/result distinctions, server handles retained across awaits, startup and shutdown staging, diagnostic cancellation defaults, causal version waits, buffer coordinate rebasing, dynamic capabilities, selector precedence, completion labels, RPC completion delivery, and filesystem watcher matching. Snapshot- and registration-specific cache invalidation retains semantic-token history for delta requests. Absent SSH initialization options complete with serialized JSON null rather than leaving an unresolvable pending result.
+
+Capability sharing serializes the original document-filter arrays, including string and relative LSP glob patterns, and never transmits compiled matchers. Guest insertion calls the translated selector deserializer and recompiles filters, dropping invalid patterns while preserving the server's other capabilities and logging the failures. Legacy normalized adapter envelopes also rebuild their matchers from original filters. Capability objects retain canonical LSP field names, nested provider options, unknown extensions and original numeric tokens across serialization; the synchronized envelope uses the same representation.
+
+Formatting review corrected duplicate buffer inputs, fatal transaction-start cleanup, selection rebasing before whitespace handling and across environment waits, persisted terminal errors, empty-result branches, zero-as-disabled timeouts, full-buffer range fallback, and snapshot timing for text diffs. Per-buffer locks are released on completion or cancellation. File and watcher review corrected captured worktree roots, completed scans, ASCII case matching, and the different wildcard semantics of document selectors and filesystem globs.
+
+The source/comment inventories are declaration and preservation checks. The example is a small integration program. No tests were written, ported, or run for this fourth-port work, and its checks do not prove full runtime equivalence.
+
+## Prior Git panel regression tests
+
+The separate fifth-port implementation recorded the regression results below before this merge. The existing runner remains available as:
 
 ```sh
 V_COMPILER=/absolute/path/to/v ./scripts/test_gitpanel.sh
 ```
 
-The script compiles each `gitpanel/*_test.v` file directly with `-ownership -enable-globals -nocache`, then executes the resulting binary. All **41 tests across four files** passed:
+The script compiles each `gitpanel/*_test.v` file directly with `-ownership -enable-globals -nocache`, then executes the resulting binary. The prior fifth-port record reports that all **41 tests across four files** passed. These results are preserved here; no tests were rerun during the fourth-port work or this integration:
 
 | Suite | Tests | Behaviors covered |
 | --- | ---: | --- |
@@ -100,8 +131,8 @@ Runtime regressions also caught valid but unintended moves that compilation alon
 
 Source review covered staging and discard intent, partially staged row identity, HEAD/index checkout join order, rewrap and commit continuations, remote-operation locking, draft/template races, stale completion rejection, source-local callback routing, and ownership of captured row/repository/commit identities. External dependencies remain the explicit contracts documented in [the adapter guide](gitpanel_adapters.md); these regression tests exercise supplied snapshots and completions rather than real Git, GPUI, filesystem or language-model services.
 
-The four-file runner passed the initial 40 regressions. A final source review identified the post-checkout dirty-state timing case; the updated eight-test operations executable was then recompiled with the same ownership flags and passed. The Git panel shared library and combined example were rebuilt after that correction.
+In that prior fifth-port validation, the four-file runner passed the initial 40 regressions. A final source review identified the post-checkout dirty-state timing case; the updated eight-test operations executable was then recompiled with the same ownership flags and passed. The Git panel shared library and combined example were rebuilt after that correction.
 
 ## Integration limits
 
-Asynchronous host calls, GUI operations, Markdown rendering, protocol transport, project persistence, message-queue/editor internals, terminal processes, Git repository commands and language-model services require external adapters. The support files declare these boundaries explicitly. The successful builds, focused regressions and example execution do not establish full equivalence to Zed's runtime.
+Asynchronous host calls, GUI operations, Markdown rendering, protocol transport, project persistence, message-queue/editor internals, language-adapter services, filesystem watches, formatting processes, Prettier, terminal processes, Git repository commands, and language-model services require external adapters. The support files, [LSP integration guide](lsp_store_adapters.md), and [Git panel adapter guide](gitpanel_adapters.md) declare these boundaries explicitly. The successful builds, example executions, and separately recorded prior Git panel regressions do not establish full equivalence to Zed's runtime.

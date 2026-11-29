@@ -62,7 +62,7 @@ def inventory(path):
         begin=code.index('{',m.end())
         header=production[m.start():begin].strip()
         prefix=production[max(0,m.start()-160):m.start()]
-        test_only=bool(re.search(r'#\[cfg\((?:test|any\(test, feature = "test-support"\))\)\]\s*$',prefix))
+        test_only=bool(re.search(r'#\[cfg\((?:test|feature = "test-support"|any\(test, feature = "test-support"\))\)\]\s*$',prefix))
         impls.append((m.start(),pairs[begin],header,test_only))
     records=[]
     pattern=r'^\s*(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?fn\s+(\w+)'
@@ -84,7 +84,7 @@ def inventory(path):
         line=production.count('\n',0,match.start())+1
         while line<=len(production.splitlines()) and not production.splitlines()[line-1].strip():line+=1
         prefix=production[max(0,match.start()-120):match.start()]
-        test_only=owner_record[1] or bool(re.search(r'#\[cfg\((?:test|any\(test, feature = "test-support"\))\)\]\s*$',prefix))
+        test_only=owner_record[1] or bool(re.search(r'#\[cfg\((?:test|feature = "test-support"|any\(test, feature = "test-support"\))\)\]\s*$',prefix))
         record={'rust_owner':owner,'rust_name':name,'source_line':line,'end_line':production.count('\n',0,end)+1,'test_only':test_only,'body_comments':[] if declaration_only else [c['text'] for c in comments if begin<c['start']<end]}
         if declaration_only:record['declaration_only']=True
         records.append(record)
