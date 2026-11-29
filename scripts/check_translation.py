@@ -19,7 +19,8 @@ def declarations(module='acpthread'):
                 found[interface[1]+'.'+method[1]]=str(path.relative_to(ROOT))
     return found
 
-def check(module, map_name, inventory_name):
+def check(module, map_name, inventory_name, label=None):
+    display=label or module
     found=declarations(module)
     source_map=json.loads((ROOT/'docs'/map_name).read_text())
     inventory=json.loads((ROOT/'docs'/inventory_name).read_text())
@@ -27,7 +28,7 @@ def check(module, map_name, inventory_name):
     expected={key(item) for item in inventory['functions']}
     mapped=[key(item) for item in source_map['functions']]
     if expected != set(mapped) or len(mapped) != len(set(mapped)):
-        print(f'{module}: source coverage differs from inventory; missing={expected-set(mapped)}, extra={set(mapped)-expected}')
+        print(f'{display}: source coverage differs from inventory; missing={expected-set(mapped)}, extra={set(mapped)-expected}')
         return False
     missing=[]
     for item in source_map['functions']:
@@ -36,14 +37,14 @@ def check(module, map_name, inventory_name):
             if symbol.endswith('{}') or item.get('mapping_kind')=='field':continue
             if symbol not in found:missing.append(symbol)
     if missing:
-        print(f'{module}: missing translated symbols:',', '.join(missing));return False
+        print(f'{display}: missing translated symbols:',', '.join(missing));return False
     total=sum(f['status']!='excluded_test' for f in source_map['functions'])
     excluded=sum(f['status']=='excluded_test' for f in source_map['functions'])
     declarations_count=sum(f.get('declaration_only',False) for f in inventory['functions'])
     if declarations_count:
-        print(f'{module}: {total-declarations_count} production function mappings and {declarations_count} interface declarations present; {excluded} test helpers excluded.')
+        print(f'{display}: {total-declarations_count} production function mappings and {declarations_count} interface declarations present; {excluded} test helpers excluded.')
     else:
-        print(f'{module}: {total} production function mappings present; {excluded} test helpers excluded.')
+        print(f'{display}: {total} production function mappings present; {excluded} test helpers excluded.')
     return True
 
 def check_gitpanel_comments():
@@ -77,6 +78,23 @@ def check_lspstore_comments():
     print(f'lspstore: all {len(actual)} production-prefix comments preserved.')
     return True
 
+def check_thread_view_comments():
+    """Verify all sixth-source comments, including the preserved test ledger."""
+    inventory=json.loads((ROOT/'docs/thread_view_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'docs/thread_view_comment_preservation.json').read_text())
+    expected=[(c['line'],c['text']) for c in inventory['comments']]
+    actual=[(c['source_line'],c['text']) for c in ledger['comments']]
+    if expected != actual:
+        print('thread_view: comment ledger differs from the source inventory');return False
+    for comment in ledger['comments']:
+        marker=comment.get('marker','thread_view.rs:'+str(comment['source_line']))
+        block='// '+marker+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
+        files=comment.get('v_files') or [comment['v_file']]
+        if not any(block in (ROOT/path).read_text() for path in files):
+            print('thread_view: missing comment at source line',comment['source_line']);return False
+    print(f'thread_view: all {len(actual)} source-prefix comments preserved.')
+    return True
+
 if __name__=='__main__':
     results=[
         check('acpthread','translation_map.json','source_inventory.json'),
@@ -86,5 +104,7 @@ if __name__=='__main__':
         check_lspstore_comments(),
         check('gitpanel','gitpanel_translation_map.json','gitpanel_source_inventory.json'),
         check_gitpanel_comments(),
+        check('conversation','thread_view_translation_map.json','thread_view_source_inventory.json',label='thread_view'),
+        check_thread_view_comments(),
     ]
     sys.exit(0 if all(results) else 1)

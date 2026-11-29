@@ -1,0 +1,4792 @@
+{
+  "source_file": "crates/agent_ui/src/conversation_view/thread_view.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "conversation",
+  "source_rank": 6,
+  "production_function_count": 315,
+  "excluded_test_helper_count": 7,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "subagent_label",
+      "source_line": 64,
+      "end_line": 72,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "subagent_label"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadRecovery",
+      "rust_name": "to_json",
+      "source_line": 100,
+      "end_line": 131,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadRecovery.to_json",
+        "thread_content_block_json",
+        "thread_submission_state_json",
+        "thread_pretty_json"
+      ],
+      "v_files": [
+        "conversation/thread_recovery_json.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadFeedbackState",
+      "rust_name": "submit",
+      "source_line": 141,
+      "end_line": 199,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadFeedbackState.submit",
+        "ViewContext.poll_thread_feedback"
+      ],
+      "v_files": [
+        "conversation/thread_feedback.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadFeedbackState",
+      "rust_name": "submit_comments",
+      "source_line": 201,
+      "end_line": 245,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadFeedbackState.submit_comments",
+        "ViewContext.poll_thread_feedback"
+      ],
+      "v_files": [
+        "conversation/thread_feedback.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadFeedbackState",
+      "rust_name": "clear",
+      "source_line": 247,
+      "end_line": 249,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadFeedbackState.clear"
+      ],
+      "v_files": [
+        "conversation/thread_feedback.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadFeedbackState",
+      "rust_name": "dismiss_comments",
+      "source_line": 251,
+      "end_line": 253,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadFeedbackState.dismiss_comments"
+      ],
+      "v_files": [
+        "conversation/thread_feedback.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadFeedbackState",
+      "rust_name": "build_feedback_comments_editor",
+      "source_line": 255,
+      "end_line": 282,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadFeedbackState.build_feedback_comments_editor"
+      ],
+      "v_files": [
+        "conversation/thread_feedback.v"
+      ]
+    },
+    {
+      "rust_owner": "impl GeneratingSpinner",
+      "rust_name": "new",
+      "source_line": 290,
+      "end_line": 292,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "GeneratingSpinner.new"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Render for GeneratingSpinner",
+      "rust_name": "render",
+      "source_line": 296,
+      "end_line": 298,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "GeneratingSpinner.render"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    },
+    {
+      "rust_owner": "impl GeneratingSpinnerElement",
+      "rust_name": "new",
+      "source_line": 307,
+      "end_line": 309,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "GeneratingSpinnerElement.new"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    },
+    {
+      "rust_owner": "impl RenderOnce for GeneratingSpinnerElement",
+      "rust_name": "render",
+      "source_line": 313,
+      "end_line": 322,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "GeneratingSpinnerElement.render"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_cat_numbered_markdown_code_block",
+      "source_line": 341,
+      "end_line": 344,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "parse_cat_numbered_markdown_code_block"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_single_fenced_code_block",
+      "source_line": 346,
+      "end_line": 360,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "parse_single_fenced_code_block"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_cat_numbered_code",
+      "source_line": 362,
+      "end_line": 398,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "parse_cat_numbered_code"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "strip_line_ending",
+      "source_line": 400,
+      "end_line": 402,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "strip_line_ending"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_cat_numbered_line",
+      "source_line": 404,
+      "end_line": 416,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "parse_cat_numbered_line"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    },
+    {
+      "rust_owner": "impl RenderOnce for CatNumberedCodeBlock",
+      "rust_name": "render",
+      "source_line": 427,
+      "end_line": 438,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "CatNumberedCodeBlock.render",
+        "ensure_thread_markdown_parsed",
+        "complete_thread_markdown_parse"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "render_cat_numbered_code_block",
+      "source_line": 441,
+      "end_line": 540,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "render_cat_numbered_code_block"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "highlight_code_runs",
+      "source_line": 542,
+      "end_line": 576,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "highlight_code_runs"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parses_cat_numbered_markdown_code_block",
+      "source_line": 583,
+      "end_line": 592,
+      "test_only": true,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parses_cat_numbered_code_with_crlf_line_endings",
+      "source_line": 595,
+      "end_line": 602,
+      "test_only": true,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "rejects_non_cat_numbered_code_block",
+      "source_line": 605,
+      "end_line": 607,
+      "test_only": true,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "rejects_non_contiguous_cat_numbers",
+      "source_line": 610,
+      "end_line": 617,
+      "test_only": true,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "numbered_output_starts_parsing_when_rendered",
+      "source_line": 620,
+      "end_line": 662,
+      "test_only": true,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "render",
+      "source_line": 667,
+      "end_line": 678,
+      "test_only": true,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": []
+    },
+    {
+      "rust_owner": "impl PermissionSelection",
+      "rust_name": "choice_index",
+      "source_line": 699,
+      "end_line": 706,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "PermissionSelection.choice_index"
+      ],
+      "v_files": [
+        "conversation/model_support.v"
+      ]
+    },
+    {
+      "rust_owner": "impl PermissionSelection",
+      "rust_name": "is_pattern_checked",
+      "source_line": 708,
+      "end_line": 713,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "PermissionSelection.is_pattern_checked"
+      ],
+      "v_files": [
+        "conversation/model_support.v"
+      ]
+    },
+    {
+      "rust_owner": "impl PermissionSelection",
+      "rust_name": "has_any_checked_patterns",
+      "source_line": 715,
+      "end_line": 720,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "PermissionSelection.has_any_checked_patterns"
+      ],
+      "v_files": [
+        "conversation/model_support.v"
+      ]
+    },
+    {
+      "rust_owner": "impl PermissionSelection",
+      "rust_name": "toggle_pattern",
+      "source_line": 722,
+      "end_line": 730,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "PermissionSelection.toggle_pattern"
+      ],
+      "v_files": [
+        "conversation/model_support.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Focusable for ThreadView",
+      "rust_name": "focus_handle",
+      "source_line": 819,
+      "end_line": 821,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.focus_handle"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "activation_focus_handle",
+      "source_line": 825,
+      "end_line": 831,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.activation_focus_handle"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ToolCallLayout",
+      "rust_name": "id_str",
+      "source_line": 876,
+      "end_line": 885,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ToolCallLayout.id_str"
+      ],
+      "v_files": [
+        "conversation/thread_runtime_types.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "full_path_for_empty_project_path",
+      "source_line": 888,
+      "end_line": 895,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "full_path_for_empty_project_path"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "skill_issue_file_label",
+      "source_line": 897,
+      "end_line": 909,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "skill_issue_file_label"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_markdown_in_workspace",
+      "source_line": 911,
+      "end_line": 958,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "open_markdown_in_workspace",
+        "ViewContext.poll_open_thread_markdown"
+      ],
+      "v_files": [
+        "conversation/thread_feedback.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "snapshot_recovery",
+      "source_line": 961,
+      "end_line": 1003,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.snapshot_recovery"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "restore_recovery",
+      "source_line": 1005,
+      "end_line": 1020,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.restore_recovery"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "new",
+      "source_line": 1022,
+      "end_line": 1389,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.new",
+        "ThreadView.handle_thread_constructor_acp_event",
+        "ThreadView.handle_thread_project_event",
+        "ThreadView.handle_thread_skill_loading_issues",
+        "ThreadView.handle_thread_native_model_changed",
+        "ThreadView.observe_thread_message_editor",
+        "ViewContext.complete_thread_draft_contents",
+        "ThreadView.poll_thread_draft",
+        "ThreadView.defer_thread_scroll",
+        "ThreadView.flush_deferred_thread_scroll"
+      ],
+      "v_files": [
+        "conversation/thread_constructor.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "schedule_save",
+      "source_line": 1391,
+      "end_line": 1405,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.schedule_save",
+        "ThreadView.poll_thread_core"
+      ],
+      "v_files": [
+        "conversation/thread_core.v",
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "handle_message_editor_event",
+      "source_line": 1407,
+      "end_line": 1454,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.handle_message_editor_event"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "run_local_command",
+      "source_line": 1456,
+      "end_line": 1471,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.run_local_command"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "show_local_command_toast",
+      "source_line": 1473,
+      "end_line": 1488,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.show_local_command_toast"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "as_native_connection",
+      "source_line": 1490,
+      "end_line": 1496,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.as_native_connection"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "as_native_thread",
+      "source_line": 1498,
+      "end_line": 1502,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.as_native_thread"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "resolve_message_contents",
+      "source_line": 1504,
+      "end_line": 1525,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.resolve_message_contents",
+        "ViewContext.complete_thread_contents"
+      ],
+      "v_files": [
+        "conversation/thread_core.v",
+        "conversation/thread_core_types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "current_model_id",
+      "source_line": 1527,
+      "end_line": 1531,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.current_model_id"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "current_mode_id",
+      "source_line": 1533,
+      "end_line": 1540,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.current_mode_id"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "is_subagent",
+      "source_line": 1542,
+      "end_line": 1544,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.is_subagent"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "has_visible_conversation",
+      "source_line": 1546,
+      "end_line": 1552,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.has_visible_conversation"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "can_edit_user_message",
+      "source_line": 1554,
+      "end_line": 1570,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.can_edit_user_message"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "active_editor",
+      "source_line": 1572,
+      "end_line": 1587,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.active_editor"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "has_queued_messages",
+      "source_line": 1589,
+      "end_line": 1591,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.has_queued_messages"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "materialize_tool_call_views",
+      "source_line": 1593,
+      "end_line": 1602,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.materialize_tool_call_views"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "handle_entry_view_event",
+      "source_line": 1604,
+      "end_line": 1672,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.handle_entry_view_event"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "open_diff_location",
+      "source_line": 1674,
+      "end_line": 1726,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.open_diff_location",
+        "ThreadView.advance_thread_core_flow",
+        "ViewContext.complete_thread_host_request"
+      ],
+      "v_files": [
+        "conversation/thread_core.v",
+        "conversation/thread_send.v",
+        "conversation/thread_core_types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "start_turn",
+      "source_line": 1728,
+      "end_line": 1734,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.start_turn",
+        "ThreadView.poll_thread_core"
+      ],
+      "v_files": [
+        "conversation/thread_core.v",
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "initialize_turn",
+      "source_line": 1736,
+      "end_line": 1752,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.initialize_turn",
+        "ThreadView.poll_thread_core"
+      ],
+      "v_files": [
+        "conversation/thread_core.v",
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "stop_turn",
+      "source_line": 1754,
+      "end_line": 1765,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.stop_turn"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "sync_reported_activity",
+      "source_line": 1767,
+      "end_line": 1806,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.sync_reported_activity"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "sync_follow_agent_state",
+      "source_line": 1808,
+      "end_line": 1815,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.sync_follow_agent_state"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "report_activity_completion",
+      "source_line": 1817,
+      "end_line": 1835,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.report_activity_completion"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "activity_completion_status",
+      "source_line": 1837,
+      "end_line": 1849,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.activity_completion_status"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "in_flight_prompt",
+      "source_line": 1851,
+      "end_line": 1855,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.in_flight_prompt"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "submission_text_parts",
+      "source_line": 1857,
+      "end_line": 1888,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.submission_text_parts"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "restore_submission",
+      "source_line": 1890,
+      "end_line": 1926,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.restore_submission"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "sync_submission_reveal",
+      "source_line": 1928,
+      "end_line": 1965,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.sync_submission_reveal",
+        "ThreadView.poll_thread_core"
+      ],
+      "v_files": [
+        "conversation/thread_core.v",
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_recoverable_submissions",
+      "source_line": 1967,
+      "end_line": 2141,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_recoverable_submissions",
+        "ThreadView.dispatch_thread_core_action"
+      ],
+      "v_files": [
+        "conversation/thread_core.v",
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "update_turn_tokens",
+      "source_line": 2143,
+      "end_line": 2171,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.update_turn_tokens"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "emit_token_limit_telemetry_if_needed",
+      "source_line": 2173,
+      "end_line": 2211,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.emit_token_limit_telemetry_if_needed"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "clear_external_source_prompt_warning",
+      "source_line": 2213,
+      "end_line": 2220,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.clear_external_source_prompt_warning"
+      ],
+      "v_files": [
+        "conversation/thread_core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "send",
+      "source_line": 2222,
+      "end_line": 2314,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.send",
+        "drain_thread_deferred_authentication"
+      ],
+      "v_files": [
+        "conversation/thread_send.v",
+        "conversation/thread_core_types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "send_command_queueing_remainder",
+      "source_line": 2316,
+      "end_line": 2375,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.send_command_queueing_remainder",
+        "ThreadView.advance_thread_core_flow"
+      ],
+      "v_files": [
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "send_impl",
+      "source_line": 2377,
+      "end_line": 2417,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.send_impl",
+        "ThreadView.new_send_flow",
+        "ThreadView.advance_thread_core_flow"
+      ],
+      "v_files": [
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "send_content",
+      "source_line": 2419,
+      "end_line": 2597,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.send_content",
+        "ThreadView.new_send_flow",
+        "ThreadView.begin_resolved_thread_send",
+        "ThreadView.finish_thread_send",
+        "ThreadView.advance_thread_core_flow",
+        "ThreadView.finish_thread_submission",
+        "ViewContext.complete_thread_submission",
+        "ThreadView.poll_thread_core"
+      ],
+      "v_files": [
+        "conversation/thread_send.v",
+        "conversation/thread_core_types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "interrupt_and_send",
+      "source_line": 2599,
+      "end_line": 2624,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.interrupt_and_send"
+      ],
+      "v_files": [
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "stop_current_and_send_new_message",
+      "source_line": 2626,
+      "end_line": 2650,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.stop_current_and_send_new_message",
+        "ThreadView.advance_thread_core_flow"
+      ],
+      "v_files": [
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "handle_thread_error",
+      "source_line": 2652,
+      "end_line": 2661,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.handle_thread_error",
+        "ThreadView.apply_thread_error"
+      ],
+      "v_files": [
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "emit_thread_error_telemetry",
+      "source_line": 2663,
+      "end_line": 2769,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.emit_thread_error_telemetry"
+      ],
+      "v_files": [
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "cancel_generation",
+      "source_line": 2771,
+      "end_line": 2778,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.cancel_generation",
+        "ThreadView.observe_thread_cancellation",
+        "ThreadView.advance_thread_core_flow"
+      ],
+      "v_files": [
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "cancel_tool_call",
+      "source_line": 2780,
+      "end_line": 2791,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.cancel_tool_call",
+        "ThreadView.observe_thread_cancellation",
+        "ThreadView.advance_thread_core_flow"
+      ],
+      "v_files": [
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "cancel_terminal",
+      "source_line": 2793,
+      "end_line": 2804,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.cancel_terminal",
+        "ThreadView.observe_thread_cancellation",
+        "ThreadView.advance_thread_core_flow"
+      ],
+      "v_files": [
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "cancel_thread",
+      "source_line": 2806,
+      "end_line": 2814,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.cancel_thread",
+        "ThreadView.observe_thread_cancellation",
+        "ThreadView.advance_thread_core_flow"
+      ],
+      "v_files": [
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "retry_generation",
+      "source_line": 2816,
+      "end_line": 2847,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.retry_generation",
+        "ThreadView.finish_thread_send",
+        "ThreadView.advance_thread_core_flow"
+      ],
+      "v_files": [
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "regenerate",
+      "source_line": 2849,
+      "end_line": 2923,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.regenerate",
+        "ThreadView.advance_thread_core_flow"
+      ],
+      "v_files": [
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "queue_message",
+      "source_line": 2925,
+      "end_line": 2958,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.queue_message",
+        "ThreadView.advance_thread_core_flow"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v",
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "add_to_queue",
+      "source_line": 2960,
+      "end_line": 3006,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.add_to_queue"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "handle_queue_editor_event",
+      "source_line": 3008,
+      "end_line": 3039,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.handle_queue_editor_event"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "save_queued_message",
+      "source_line": 3041,
+      "end_line": 3077,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.save_queued_message",
+        "ThreadView.advance_thread_core_flow"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v",
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "remove_from_queue",
+      "source_line": 3079,
+      "end_line": 3089,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.remove_from_queue"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "toggle_queue_entry_steer",
+      "source_line": 3091,
+      "end_line": 3095,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.toggle_queue_entry_steer"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "sync_queue_flag_to_native_thread",
+      "source_line": 3097,
+      "end_line": 3112,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.sync_queue_flag_to_native_thread"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "validate_queued_entry",
+      "source_line": 3114,
+      "end_line": 3123,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.validate_queued_entry"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "send_queued_message_after_generation_stopped",
+      "source_line": 3125,
+      "end_line": 3153,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.send_queued_message_after_generation_stopped"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "send_queued_message_now",
+      "source_line": 3155,
+      "end_line": 3168,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.send_queued_message_now"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "dispatch_queued_entry",
+      "source_line": 3170,
+      "end_line": 3234,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.dispatch_queued_entry",
+        "ThreadView.advance_thread_core_flow"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v",
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "move_queued_message_to_main_editor",
+      "source_line": 3236,
+      "end_line": 3302,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.move_queued_message_to_main_editor"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "handle_message_editor_move_up",
+      "source_line": 3304,
+      "end_line": 3319,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.handle_message_editor_move_up"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "expand_message_editor",
+      "source_line": 3321,
+      "end_line": 3334,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.expand_message_editor"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "set_editor_is_expanded",
+      "source_line": 3336,
+      "end_line": 3340,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.set_editor_is_expanded"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "title_editor_version",
+      "source_line": 3342,
+      "end_line": 3348,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.title_editor_version"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "sync_title_editor",
+      "source_line": 3350,
+      "end_line": 3363,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.sync_title_editor"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "handle_title_editor_event",
+      "source_line": 3365,
+      "end_line": 3396,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.handle_title_editor_event"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "rename",
+      "source_line": 3398,
+      "end_line": 3405,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.rename"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "apply_renamed_title",
+      "source_line": 3407,
+      "end_line": 3421,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.apply_renamed_title",
+        "ThreadView.observe_thread_task",
+        "ThreadView.advance_thread_core_flow"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v",
+        "conversation/thread_send.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "cancel_editing",
+      "source_line": 3423,
+      "end_line": 3450,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.cancel_editing"
+      ],
+      "v_files": [
+        "conversation/thread_queue.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "authorize_permission_request",
+      "source_line": 3452,
+      "end_line": 3471,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.authorize_permission_request"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "allow_always",
+      "source_line": 3473,
+      "end_line": 3478,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.allow_always"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "allow_once",
+      "source_line": 3480,
+      "end_line": 3485,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.allow_once"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "pending_allow_blocked_by_confusables",
+      "source_line": 3487,
+      "end_line": 3506,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.pending_allow_blocked_by_confusables"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "reject_once",
+      "source_line": 3508,
+      "end_line": 3510,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.reject_once"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "authorize_pending_tool_call",
+      "source_line": 3512,
+      "end_line": 3531,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.authorize_pending_tool_call"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "has_pending_request_elicitation",
+      "source_line": 3533,
+      "end_line": 3545,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.has_pending_request_elicitation"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "sync_elicitation_state_for_entry",
+      "source_line": 3547,
+      "end_line": 3592,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.sync_elicitation_state_for_entry"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "sync_existing_elicitation_states",
+      "source_line": 3594,
+      "end_line": 3599,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.sync_existing_elicitation_states"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "has_elicitation_form_state",
+      "source_line": 3602,
+      "end_line": 3604,
+      "test_only": true,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": []
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "submit_elicitation",
+      "source_line": 3606,
+      "end_line": 3686,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.submit_elicitation",
+        "ThreadView.complete_thread_elicitation_validation"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "decline_elicitation",
+      "source_line": 3688,
+      "end_line": 3699,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.decline_elicitation"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "cancel_elicitation",
+      "source_line": 3701,
+      "end_line": 3712,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.cancel_elicitation"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "dismiss_url_elicitation",
+      "source_line": 3714,
+      "end_line": 3725,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.dismiss_url_elicitation"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "respond_to_elicitation",
+      "source_line": 3727,
+      "end_line": 3739,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.respond_to_elicitation"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "handle_authorize_tool_call",
+      "source_line": 3741,
+      "end_line": 3771,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.handle_authorize_tool_call"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "permission_action_target",
+      "source_line": 3773,
+      "end_line": 3795,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.permission_action_target"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "handle_select_permission_granularity",
+      "source_line": 3797,
+      "end_line": 3814,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.handle_select_permission_granularity"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "handle_toggle_command_pattern",
+      "source_line": 3816,
+      "end_line": 3838,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.handle_toggle_command_pattern"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "authorize_pending_with_granularity",
+      "source_line": 3840,
+      "end_line": 3852,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.authorize_pending_with_granularity"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "authorize_with_granularity",
+      "source_line": 3854,
+      "end_line": 3874,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.authorize_with_granularity"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "keep_all",
+      "source_line": 3876,
+      "end_line": 3885,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.keep_all"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "reject_all",
+      "source_line": 3887,
+      "end_line": 3906,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.reject_all"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "undo_last_reject",
+      "source_line": 3908,
+      "end_line": 3919,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.undo_last_reject"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "open_edited_buffer",
+      "source_line": 3921,
+      "end_line": 3938,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.open_edited_buffer",
+        "ThreadView.advance_thread_core_flow",
+        "ViewContext.complete_thread_host_request"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v",
+        "conversation/thread_send.v",
+        "conversation/thread_core_types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "clear_thread_error",
+      "source_line": 3940,
+      "end_line": 3947,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.clear_thread_error"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "is_following",
+      "source_line": 3949,
+      "end_line": 3959,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.is_following"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "toggle_following",
+      "source_line": 3961,
+      "end_line": 3976,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.toggle_following"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "callout_border_position",
+      "source_line": 3978,
+      "end_line": 3984,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.callout_border_position"
+      ],
+      "v_files": [
+        "conversation/thread_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_thread_retry_status_callout",
+      "source_line": 3986,
+      "end_line": 4043,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_thread_retry_status_callout",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_activity.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "activity_bar_bg",
+      "source_line": 4045,
+      "end_line": 4049,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.activity_bar_bg"
+      ],
+      "v_files": [
+        "conversation/thread_controls_activity.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_activity_bar",
+      "source_line": 4051,
+      "end_line": 4170,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_activity_bar",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_activity.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_edited_files",
+      "source_line": 4172,
+      "end_line": 4317,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_edited_files",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_activity.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_edited_files_buttons",
+      "source_line": 4319,
+      "end_line": 4400,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_edited_files_buttons",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_activity.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "collect_subagent_items_for_sessions",
+      "source_line": 4402,
+      "end_line": 4429,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "collect_subagent_items_for_sessions"
+      ],
+      "v_files": [
+        "conversation/thread_controls_activity.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "permission_tool_call",
+      "source_line": 4431,
+      "end_line": 4442,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "permission_tool_call"
+      ],
+      "v_files": [
+        "conversation/thread_controls_activity.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_generic_tool_permissions",
+      "source_line": 4444,
+      "end_line": 4485,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_generic_tool_permissions",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_activity.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_generic_permissions",
+      "source_line": 4487,
+      "end_line": 4539,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_generic_permissions",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_activity.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_generic_permission_card",
+      "source_line": 4541,
+      "end_line": 4660,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_generic_permission_card",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_activity.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_subagents_awaiting_permission",
+      "source_line": 4662,
+      "end_line": 4758,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_subagents_awaiting_permission",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_activity.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_main_agent_awaiting_permission",
+      "source_line": 4760,
+      "end_line": 4856,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_main_agent_awaiting_permission",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_activity.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_message_queue_summary",
+      "source_line": 4858,
+      "end_line": 4901,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_message_queue_summary",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_activity.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "clear_queue",
+      "source_line": 4903,
+      "end_line": 4907,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.clear_queue"
+      ],
+      "v_files": [
+        "conversation/thread_controls_activity.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_plan_summary",
+      "source_line": 4909,
+      "end_line": 4983,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_plan_summary",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_plans.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "open_plan_file",
+      "source_line": 4985,
+      "end_line": 5012,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.open_plan_file"
+      ],
+      "v_files": [
+        "conversation/thread_controls_plans.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_plan_items_title",
+      "source_line": 5014,
+      "end_line": 5083,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_plan_items_title",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_plans.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_plan_body",
+      "source_line": 5085,
+      "end_line": 5104,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_plan_body",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_plans.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_plan_entries",
+      "source_line": 5106,
+      "end_line": 5178,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_plan_entries",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_plans.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_context_compaction",
+      "source_line": 5180,
+      "end_line": 5311,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_context_compaction",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_plans.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "toggle_compaction_expansion",
+      "source_line": 5313,
+      "end_line": 5339,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.toggle_compaction_expansion"
+      ],
+      "v_files": [
+        "conversation/thread_controls_plans.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_edits_summary",
+      "source_line": 5341,
+      "end_line": 5480,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_edits_summary",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_plans.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "is_subagent_canceled_or_failed",
+      "source_line": 5482,
+      "end_line": 5511,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.is_subagent_canceled_or_failed"
+      ],
+      "v_files": [
+        "conversation/thread_controls_plans.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_subagent_titlebar",
+      "source_line": 5513,
+      "end_line": 5606,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_subagent_titlebar",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_plans.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_message_editor",
+      "source_line": 5608,
+      "end_line": 5767,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_message_editor",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_composer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_thread_only_indicator",
+      "source_line": 5769,
+      "end_line": 5828,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_thread_only_indicator",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_composer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_activity_status_label",
+      "source_line": 5830,
+      "end_line": 5867,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_activity_status_label",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_composer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_queue_steer_button",
+      "source_line": 5869,
+      "end_line": 5901,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_queue_steer_button",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_composer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_message_queue_entries",
+      "source_line": 5903,
+      "end_line": 6089,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_message_queue_entries",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_composer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "supports_split_token_display",
+      "source_line": 6091,
+      "end_line": 6095,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.supports_split_token_display"
+      ],
+      "v_files": [
+        "conversation/thread_controls_composer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_token_usage",
+      "source_line": 6097,
+      "end_line": 6288,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_token_usage",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_composer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "refresh_sandbox_status",
+      "source_line": 6290,
+      "end_line": 6327,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.refresh_sandbox_status",
+        "ThreadView.complete_sandbox_status"
+      ],
+      "v_files": [
+        "conversation/thread_status_sandbox.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_sandbox_status",
+      "source_line": 6329,
+      "end_line": 6401,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_sandbox_status",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_status_sandbox.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_fast_mode_control",
+      "source_line": 6403,
+      "end_line": 6513,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_fast_mode_control",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_response_speed_picker",
+      "source_line": 6515,
+      "end_line": 6600,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_response_speed_picker",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "pending_fast_mode_confirmation",
+      "source_line": 6602,
+      "end_line": 6621,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.pending_fast_mode_confirmation"
+      ],
+      "v_files": [
+        "conversation/thread_settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_thinking_control",
+      "source_line": 6623,
+      "end_line": 6724,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_thinking_control",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_effort_selector",
+      "source_line": 6726,
+      "end_line": 6846,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_effort_selector",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_send_button",
+      "source_line": 6848,
+      "end_line": 6936,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_send_button",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_composer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_add_context_button",
+      "source_line": 6938,
+      "end_line": 6969,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_add_context_button",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_composer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "build_add_context_menu",
+      "source_line": 6971,
+      "end_line": 7110,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.build_add_context_menu"
+      ],
+      "v_files": [
+        "conversation/thread_controls_composer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "skill_menu_entry",
+      "source_line": 7112,
+      "end_line": 7129,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "skill_menu_entry",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_composer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_follow_toggle",
+      "source_line": 7131,
+      "end_line": 7168,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_follow_toggle",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_composer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Render for ResponseSpeedTooltip",
+      "rust_name": "render",
+      "source_line": 7178,
+      "end_line": 7213,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ResponseSpeedTooltip.render",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Render for TokenUsageTooltip",
+      "rust_name": "render",
+      "source_line": 7234,
+      "end_line": 7399,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "TokenUsageTooltip.render",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_controls_composer.v"
+      ]
+    },
+    {
+      "rust_owner": "impl SandboxPolicyDisplay",
+      "rust_name": "from_policy",
+      "source_line": 7433,
+      "end_line": 7452,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "SandboxPolicyDisplay.from_policy"
+      ],
+      "v_files": [
+        "conversation/thread_status_sandbox.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "augment_settings_sandbox_policy",
+      "source_line": 7455,
+      "end_line": 7504,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "augment_settings_sandbox_policy"
+      ],
+      "v_files": [
+        "conversation/thread_status_sandbox.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sandbox_section",
+      "source_line": 7506,
+      "end_line": 7522,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "sandbox_section"
+      ],
+      "v_files": [
+        "conversation/thread_status_sandbox.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sandbox_policy_grants_nothing",
+      "source_line": 7524,
+      "end_line": 7528,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "sandbox_policy_grants_nothing"
+      ],
+      "v_files": [
+        "conversation/thread_status_sandbox.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "fs_grants_nothing",
+      "source_line": 7530,
+      "end_line": 7532,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "fs_grants_nothing"
+      ],
+      "v_files": [
+        "conversation/thread_status_sandbox.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "network_grants_nothing",
+      "source_line": 7534,
+      "end_line": 7542,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "network_grants_nothing"
+      ],
+      "v_files": [
+        "conversation/thread_status_sandbox.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sandbox_fs_rows",
+      "source_line": 7544,
+      "end_line": 7566,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "sandbox_fs_rows"
+      ],
+      "v_files": [
+        "conversation/thread_status_sandbox.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sandbox_network_rows",
+      "source_line": 7568,
+      "end_line": 7586,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "sandbox_network_rows"
+      ],
+      "v_files": [
+        "conversation/thread_status_sandbox.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_entries",
+      "source_line": 7589,
+      "end_line": 7619,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_entries",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_entries.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_entry",
+      "source_line": 7621,
+      "end_line": 8113,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_entry",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_entries.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_elicitation",
+      "source_line": 8115,
+      "end_line": 8130,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_elicitation",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_entries.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "elicitation_card_handlers",
+      "source_line": 8132,
+      "end_line": 8207,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.elicitation_card_handlers",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_entries.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_feedback_feedback_editor",
+      "source_line": 8209,
+      "end_line": 8249,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_feedback_feedback_editor",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_entries.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "entry_is_finalized_turn_end",
+      "source_line": 8251,
+      "end_line": 8273,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.entry_is_finalized_turn_end"
+      ],
+      "v_files": [
+        "conversation/thread_entries.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_thread_controls",
+      "source_line": 8275,
+      "end_line": 8461,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_thread_controls",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_entries.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "is_thread_feedback_enabled",
+      "source_line": 8463,
+      "end_line": 8476,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.is_thread_feedback_enabled"
+      ],
+      "v_files": [
+        "conversation/thread_entries.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "available_local_commands",
+      "source_line": 8478,
+      "end_line": 8490,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.available_local_commands"
+      ],
+      "v_files": [
+        "conversation/thread_entries.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "sync_local_commands",
+      "source_line": 8492,
+      "end_line": 8497,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.sync_local_commands"
+      ],
+      "v_files": [
+        "conversation/thread_entries.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_request_elicitations",
+      "source_line": 8499,
+      "end_line": 8510,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_request_elicitations",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_entries.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "scroll_to_user_message_index",
+      "source_line": 8512,
+      "end_line": 8538,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.scroll_to_user_message_index"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "scroll_to_end",
+      "source_line": 8540,
+      "end_line": 8543,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.scroll_to_end"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "scroll_to_entry",
+      "source_line": 8545,
+      "end_line": 8551,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.scroll_to_entry"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "handle_feedback_click",
+      "source_line": 8553,
+      "end_line": 8562,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.handle_feedback_click",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "submit_feedback_message",
+      "source_line": 8564,
+      "end_line": 8568,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.submit_feedback_message"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "scroll_to_top",
+      "source_line": 8570,
+      "end_line": 8573,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.scroll_to_top"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "scroll_output_page_up",
+      "source_line": 8575,
+      "end_line": 8584,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.scroll_output_page_up"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "scroll_output_page_down",
+      "source_line": 8586,
+      "end_line": 8595,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.scroll_output_page_down"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "scroll_output_line_up",
+      "source_line": 8597,
+      "end_line": 8605,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.scroll_output_line_up"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "scroll_output_line_down",
+      "source_line": 8607,
+      "end_line": 8615,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.scroll_output_line_down"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "scroll_output_to_top",
+      "source_line": 8617,
+      "end_line": 8624,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.scroll_output_to_top"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "scroll_output_to_bottom",
+      "source_line": 8626,
+      "end_line": 8633,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.scroll_output_to_bottom"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "scroll_output_to_previous_message",
+      "source_line": 8635,
+      "end_line": 8655,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.scroll_output_to_previous_message"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "scroll_output_to_next_message",
+      "source_line": 8657,
+      "end_line": 8677,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.scroll_output_to_next_message"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "refresh_thread_search",
+      "source_line": 8679,
+      "end_line": 8686,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.refresh_thread_search"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "close_thread_search",
+      "source_line": 8688,
+      "end_line": 8707,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.close_thread_search"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "toggle_search",
+      "source_line": 8709,
+      "end_line": 8773,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.toggle_search",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "open_thread_as_markdown",
+      "source_line": 8775,
+      "end_line": 8789,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.open_thread_as_markdown"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "sync_editor_mode",
+      "source_line": 8791,
+      "end_line": 8820,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.sync_editor_mode"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "sync_generating_indicator",
+      "source_line": 8822,
+      "end_line": 8838,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.sync_generating_indicator"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_generating",
+      "source_line": 8840,
+      "end_line": 8927,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_generating",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_entries.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "auto_expand_streaming_thought",
+      "source_line": 8929,
+      "end_line": 8941,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.auto_expand_streaming_thought"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "clear_auto_expand_tracking",
+      "source_line": 8943,
+      "end_line": 8947,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.clear_auto_expand_tracking"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "toggle_thinking_block_expansion",
+      "source_line": 8949,
+      "end_line": 8960,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.toggle_thinking_block_expansion"
+      ],
+      "v_files": [
+        "conversation/thread_navigation.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_message_content",
+      "source_line": 8962,
+      "end_line": 8992,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_message_content",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_entries.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_thinking_block",
+      "source_line": 8994,
+      "end_line": 9098,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_thinking_block",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_entries.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_message_context_menu",
+      "source_line": 9100,
+      "end_line": 9211,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_message_context_menu",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_entries.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "agent_message_copy_index",
+      "source_line": 9213,
+      "end_line": 9235,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.agent_message_copy_index"
+      ],
+      "v_files": [
+        "conversation/thread_entries.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "get_agent_message_content",
+      "source_line": 9237,
+      "end_line": 9286,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.get_agent_message_content"
+      ],
+      "v_files": [
+        "conversation/thread_entries_actions.v",
+        "conversation/thread_entries.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "is_blocked_on_terminal_command",
+      "source_line": 9288,
+      "end_line": 9320,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.is_blocked_on_terminal_command"
+      ],
+      "v_files": [
+        "conversation/thread_entries.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_session_message",
+      "source_line": 9322,
+      "end_line": 9388,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_session_message",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_output.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_acp_subagent_card",
+      "source_line": 9390,
+      "end_line": 9421,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_acp_subagent_card",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_entries_subagents.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "open_session_message_participant",
+      "source_line": 9423,
+      "end_line": 9456,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.open_session_message_participant"
+      ],
+      "v_files": [
+        "conversation/thread_output.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "session_participant_label",
+      "source_line": 9458,
+      "end_line": 9474,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.session_participant_label"
+      ],
+      "v_files": [
+        "conversation/thread_output.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_collapsible_command",
+      "source_line": 9476,
+      "end_line": 9539,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_collapsible_command",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_output.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_terminal_tool_call",
+      "source_line": 9541,
+      "end_line": 9760,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_terminal_tool_call",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_tools.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "sandbox_not_applied_warning",
+      "source_line": 9762,
+      "end_line": 9800,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.sandbox_not_applied_warning"
+      ],
+      "v_files": [
+        "conversation/thread_tools.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "find_thread_sandbox_error",
+      "source_line": 9802,
+      "end_line": 9815,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.find_thread_sandbox_error"
+      ],
+      "v_files": [
+        "conversation/thread_tools.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "is_first_tool_call",
+      "source_line": 9817,
+      "end_line": 9830,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.is_first_tool_call"
+      ],
+      "v_files": [
+        "conversation/thread_tools.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_any_tool_call",
+      "source_line": 9832,
+      "end_line": 9906,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_any_tool_call",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_tools.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_tool_call",
+      "source_line": 9908,
+      "end_line": 10458,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_tool_call",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_tools.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_sandbox_docs_link",
+      "source_line": 10460,
+      "end_line": 10486,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_sandbox_docs_link",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_tools_permissions.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_sandbox_authorization_details",
+      "source_line": 10488,
+      "end_line": 10753,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_sandbox_authorization_details",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_tools_permissions.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "sandbox_confusable_findings",
+      "source_line": 10755,
+      "end_line": 10788,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.sandbox_confusable_findings"
+      ],
+      "v_files": [
+        "conversation/thread_tools_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "confusable_warning_enabled",
+      "source_line": 10790,
+      "end_line": 10797,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.confusable_warning_enabled"
+      ],
+      "v_files": [
+        "conversation/thread_entries_actions.v",
+        "conversation/thread_tools_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "sandbox_confusables_block_allow",
+      "source_line": 10799,
+      "end_line": 10817,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.sandbox_confusables_block_allow"
+      ],
+      "v_files": [
+        "conversation/thread_tools_permissions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_sandbox_confusable_warning",
+      "source_line": 10819,
+      "end_line": 10920,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_sandbox_confusable_warning",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_tools_permissions.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_sandbox_fallback_authorization_details",
+      "source_line": 10922,
+      "end_line": 10962,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_sandbox_fallback_authorization_details",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_tools_permissions.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_sandbox_authorization_path_row",
+      "source_line": 10964,
+      "end_line": 11023,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_sandbox_authorization_path_row",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_tools_permissions.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_permission_buttons",
+      "source_line": 11025,
+      "end_line": 11082,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_permission_buttons",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_tools_permissions.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_permission_buttons_with_dropdown",
+      "source_line": 11084,
+      "end_line": 11224,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_permission_buttons_with_dropdown",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_tools_permissions.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_permission_granularity_dropdown",
+      "source_line": 11226,
+      "end_line": 11303,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_permission_granularity_dropdown",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_tools_permissions.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_permission_granularity_dropdown_with_patterns",
+      "source_line": 11305,
+      "end_line": 11477,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_permission_granularity_dropdown_with_patterns",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_tools_permissions.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_permission_buttons_flat",
+      "source_line": 11479,
+      "end_line": 11596,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_permission_buttons_flat",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_tools_permissions.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_diff_loading",
+      "source_line": 11598,
+      "end_line": 11637,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_diff_loading",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_tools.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "tool_call_icon_tooltip",
+      "source_line": 11639,
+      "end_line": 11650,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.tool_call_icon_tooltip"
+      ],
+      "v_files": [
+        "conversation/thread_tools.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_tool_call_label",
+      "source_line": 11652,
+      "end_line": 11810,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_tool_call_label",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_tools.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "open_tool_call_location",
+      "source_line": 11812,
+      "end_line": 11883,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.open_tool_call_location"
+      ],
+      "v_files": [
+        "conversation/thread_tools.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_tool_call_content",
+      "source_line": 11885,
+      "end_line": 12007,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_tool_call_content",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_output.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_tool_call_session_reference",
+      "source_line": 12009,
+      "end_line": 12059,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_tool_call_session_reference",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_output.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_output_content_block",
+      "source_line": 12061,
+      "end_line": 12104,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_output_content_block",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_output.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_embedded_resource_output",
+      "source_line": 12106,
+      "end_line": 12130,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_embedded_resource_output",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_output.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_embedded_resource_label",
+      "source_line": 12132,
+      "end_line": 12146,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_embedded_resource_label",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_output.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_resource_link",
+      "source_line": 12148,
+      "end_line": 12218,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_resource_link",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_output.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_diff_editor",
+      "source_line": 12220,
+      "end_line": 12260,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_diff_editor",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_output.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_markdown_output",
+      "source_line": 12262,
+      "end_line": 12306,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_markdown_output",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_output.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_numbered_read_file_output",
+      "source_line": 12308,
+      "end_line": 12335,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_numbered_read_file_output",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_output.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_image_output",
+      "source_line": 12337,
+      "end_line": 12376,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_image_output",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_output.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_subagent_tool_call",
+      "source_line": 12378,
+      "end_line": 12412,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_subagent_tool_call",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_entries_subagents.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_subagent_card",
+      "source_line": 12414,
+      "end_line": 12796,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_subagent_card",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_entries_subagents.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "is_subagent_card_expanded",
+      "source_line": 12798,
+      "end_line": 12804,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.is_subagent_card_expanded"
+      ],
+      "v_files": [
+        "conversation/thread_entries_subagents.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "toggle_subagent_card_expansion",
+      "source_line": 12806,
+      "end_line": 12817,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.toggle_subagent_card_expansion"
+      ],
+      "v_files": [
+        "conversation/thread_entries_subagents.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_subagent_expanded_content",
+      "source_line": 12819,
+      "end_line": 12893,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_subagent_expanded_content",
+        "ThreadView.handle_thread_entry_action"
+      ],
+      "v_files": [
+        "conversation/thread_entries_subagents.v",
+        "conversation/thread_entries_actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "tool_card_header_bg",
+      "source_line": 12895,
+      "end_line": 12900,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.tool_card_header_bg"
+      ],
+      "v_files": [
+        "conversation/thread_tools.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "tool_card_border_color",
+      "source_line": 12902,
+      "end_line": 12904,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.tool_card_border_color"
+      ],
+      "v_files": [
+        "conversation/thread_tools.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "tool_name_font_size",
+      "source_line": 12906,
+      "end_line": 12908,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.tool_name_font_size"
+      ],
+      "v_files": [
+        "conversation/thread_tools.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "provider_by_name",
+      "source_line": 12910,
+      "end_line": 12915,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "provider_by_name"
+      ],
+      "v_files": [
+        "conversation/thread_errors.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_thread_error",
+      "source_line": 12917,
+      "end_line": 13027,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_thread_error",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_errors.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_refusal_error",
+      "source_line": 13029,
+      "end_line": 13045,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_refusal_error",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_errors.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_authentication_required_error",
+      "source_line": 13047,
+      "end_line": 13064,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_authentication_required_error",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_errors.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_zed_payment_required_error",
+      "source_line": 13066,
+      "end_line": 13082,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_zed_payment_required_error",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_errors.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_error_callout",
+      "source_line": 13084,
+      "end_line": 13111,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_error_callout",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_errors.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_model_not_available_error",
+      "source_line": 13113,
+      "end_line": 13179,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_model_not_available_error",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_errors.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "open_llm_providers_settings_button",
+      "source_line": 13181,
+      "end_line": 13195,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.open_llm_providers_settings_button",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_errors.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "open_model_selector_button",
+      "source_line": 13197,
+      "end_line": 13206,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.open_model_selector_button",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_errors.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_prompt_too_large_error",
+      "source_line": 13208,
+      "end_line": 13224,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_prompt_too_large_error",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_errors.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "retry_button",
+      "source_line": 13226,
+      "end_line": 13233,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.retry_button",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_errors.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "new_thread_button",
+      "source_line": 13235,
+      "end_line": 13243,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.new_thread_button",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_errors.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "upgrade_button",
+      "source_line": 13245,
+      "end_line": 13255,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.upgrade_button",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_errors.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "authenticate_button",
+      "source_line": 13257,
+      "end_line": 13319,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.authenticate_button",
+        "ThreadView.dispatch_thread_control_action",
+        "ThreadView.authenticate_failed_submission"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_errors.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "current_model_name",
+      "source_line": 13321,
+      "end_line": 13335,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.current_model_name"
+      ],
+      "v_files": [
+        "conversation/thread_errors.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_any_thread_error",
+      "source_line": 13337,
+      "end_line": 13380,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_any_thread_error",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_errors.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_markdown",
+      "source_line": 13382,
+      "end_line": 13402,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_markdown",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_errors.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "create_copy_button",
+      "source_line": 13404,
+      "end_line": 13408,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.create_copy_button",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_errors.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "dismiss_error_button",
+      "source_line": 13410,
+      "end_line": 13419,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.dismiss_error_button",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_errors.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_resume_notice",
+      "source_line": 13421,
+      "end_line": 13431,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "render_resume_notice",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_status_notices.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_codex_windows_warning",
+      "source_line": 13433,
+      "end_line": 13464,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_codex_windows_warning",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_status_notices.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_session_notices",
+      "source_line": 13466,
+      "end_line": 13494,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_session_notices",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_status_notices.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_skill_loading_issues",
+      "source_line": 13496,
+      "end_line": 13571,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_skill_loading_issues",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_status_notices.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_skill_description_warnings",
+      "source_line": 13573,
+      "end_line": 13667,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_skill_description_warnings",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_status_notices.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_external_source_prompt_warning",
+      "source_line": 13669,
+      "end_line": 13687,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_external_source_prompt_warning",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_status_notices.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_multi_root_callout",
+      "source_line": 13689,
+      "end_line": 13741,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_multi_root_callout",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_status_notices.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_new_version_callout",
+      "source_line": 13743,
+      "end_line": 13788,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_new_version_callout",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_status_notices.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_token_limit_callout",
+      "source_line": 13790,
+      "end_line": 13849,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_token_limit_callout",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_status_notices.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "data_retention_fallback_model",
+      "source_line": 13851,
+      "end_line": 13863,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.data_retention_fallback_model"
+      ],
+      "v_files": [
+        "conversation/thread_status_notices.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "render_data_retention_consent_error",
+      "source_line": 13865,
+      "end_line": 13916,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render_data_retention_consent_error",
+        "ThreadView.dispatch_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_controls_actions.v",
+        "conversation/thread_status_notices.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "accept_data_retention_and_resend",
+      "source_line": 13918,
+      "end_line": 13934,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.accept_data_retention_and_resend",
+        "ThreadView.complete_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_status_notices.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "switch_to_data_retention_fallback_and_resend",
+      "source_line": 13936,
+      "end_line": 13961,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.switch_to_data_retention_fallback_and_resend",
+        "ThreadView.complete_thread_control_action"
+      ],
+      "v_files": [
+        "conversation/thread_status_notices.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "open_permission_dropdown",
+      "source_line": 13963,
+      "end_line": 13973,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.open_permission_dropdown"
+      ],
+      "v_files": [
+        "conversation/thread_settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "open_add_context_menu",
+      "source_line": 13975,
+      "end_line": 13985,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.open_add_context_menu"
+      ],
+      "v_files": [
+        "conversation/thread_settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "toggle_fast_mode",
+      "source_line": 13987,
+      "end_line": 14022,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.toggle_fast_mode"
+      ],
+      "v_files": [
+        "conversation/thread_settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "cycle_response_speed",
+      "source_line": 14024,
+      "end_line": 14037,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.cycle_response_speed"
+      ],
+      "v_files": [
+        "conversation/thread_settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "apply_fast_mode_speed",
+      "source_line": 14039,
+      "end_line": 14055,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.apply_fast_mode_speed"
+      ],
+      "v_files": [
+        "conversation/thread_settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "reset_thread_to_defaults",
+      "source_line": 14057,
+      "end_line": 14066,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.reset_thread_to_defaults"
+      ],
+      "v_files": [
+        "conversation/thread_settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "save_thread_as_defaults",
+      "source_line": 14068,
+      "end_line": 14077,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.save_thread_as_defaults"
+      ],
+      "v_files": [
+        "conversation/thread_settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "pick_native_agent_thinking_effort",
+      "source_line": 14079,
+      "end_line": 14095,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.pick_native_agent_thinking_effort"
+      ],
+      "v_files": [
+        "conversation/thread_settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadView",
+      "rust_name": "cycle_native_agent_thinking_effort",
+      "source_line": 14097,
+      "end_line": 14137,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.cycle_native_agent_thinking_effort"
+      ],
+      "v_files": [
+        "conversation/thread_settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Render for ThreadView",
+      "rust_name": "render",
+      "source_line": 14141,
+      "end_line": 14517,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "ThreadView.render",
+        "ThreadView.dispatch_thread_ui_action",
+        "ThreadView.dispatch_thread_model_selector_action",
+        "ThreadView.dispatch_parent_thread_action"
+      ],
+      "v_files": [
+        "conversation/thread_render.v",
+        "conversation/thread_settings.v",
+        "conversation/thread_constructor.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_link",
+      "source_line": 14520,
+      "end_line": 14767,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "open_link",
+        "ViewContext.poll_thread_link",
+        "ViewContext.dispatch_thread_mention",
+        "thread_source_position_from_fragment",
+        "thread_parse_fragment_number"
+      ],
+      "v_files": [
+        "conversation/thread_links.v",
+        "conversation/thread_path_compat.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "markdown_plan_heading",
+      "source_line": 14769,
+      "end_line": 14781,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "markdown_plan_heading"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "file_link_parts",
+      "source_line": 14783,
+      "end_line": 14799,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "file_link_parts"
+      ],
+      "v_files": [
+        "conversation/thread_links.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "file_link_candidates",
+      "source_line": 14801,
+      "end_line": 14851,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "file_link_candidates",
+        "thread_parse_path_position",
+        "thread_windows_file_link_is_path"
+      ],
+      "v_files": [
+        "conversation/thread_links.v",
+        "conversation/thread_path_compat.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "leading_native_command",
+      "source_line": 14853,
+      "end_line": 14876,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "leading_native_command"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "strip_leading_command",
+      "source_line": 14878,
+      "end_line": 14887,
+      "test_only": false,
+      "status": "translated",
+      "v_symbols": [
+        "strip_leading_command"
+      ],
+      "v_files": [
+        "conversation/thread_helpers.v"
+      ]
+    }
+  ]
+}

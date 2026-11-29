@@ -1,6 +1,6 @@
 # Zed source files in V
 
-Ownership-checked V translations of the production code in **Zed's five largest non-test Rust source files by on-disk byte size**. The source files are split into the `acpthread`, `conversation`, `workspace`, `lspstore`, and `gitpanel` modules.
+Ownership-checked V translations of the production code in **Zed's six largest non-test Rust source files by on-disk byte size**. The six source files are split into five modules: `acpthread`, `conversation`, `workspace`, `lspstore`, and `gitpanel`. The sixth file, `ThreadView`, extends the existing `conversation` module.
 
 [top50.txt](top50.txt) records the ranked Rust sources, including byte sizes, line counts, and the pinned source revision. The list has been extended to **100 entries** while retaining its original filename. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed --limit 100 > top50.txt`.
 
@@ -20,7 +20,9 @@ The fourth source is [`crates/project/src/lsp_store.rs` at the same revision](ht
 
 The fifth source is [`crates/git_ui/src/git_panel.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/git_ui/src/git_panel.rs): **711,559 bytes and 18,797 lines**. Its production prefix is **418,077 bytes and 10,837 lines**, containing **329 production function entries** and four excluded test-only helpers. Both conditional implementations of `potential_co_authors` are represented by one feature-aware V method. The `gitpanel` module translates selection and tree layout, staging and discard, commit/amend/stash operations, remote operations, commit-message generation, draft persistence, history, rendering decisions, and event callbacks. All **280 production-prefix comments** are retained in an indexed V ledger, with adapted comments beside the corresponding logic. See [Git panel provenance](docs/gitpanel_upstream.json), [inventory](docs/gitpanel_source_inventory.json), [translation map](docs/gitpanel_translation_map.json), and [adapter guide](docs/gitpanel_adapters.md).
 
-Run `python3 scripts/check_translation.py` to verify all five complete function inventories against the V declarations and check every LSP and Git panel comment against its ledger. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers. This checks source coverage; it is not a behavioral test suite.
+The sixth source is [`crates/agent_ui/src/conversation_view/thread_view.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_ui/src/conversation_view/thread_view.rs): **666,096 bytes and 16,230 lines**. Its prefix through line **14,888** is **613,498 bytes**. The inventory contains **315 production function entries and seven excluded test-only entries**, for **322 entries** total. The embedded numbered-code tests at lines 578–680, the trailing test module at lines 14,889–16,230, and the separate test-only helper are omitted from the V implementation. All **376 source-prefix comment entries** are preserved in indexed V ledgers. The `conversation` module now also translates thread construction and recovery, submission and queue state, turn tracking, activity and permission controls, plan and compaction rendering, transcript entries and subagent cards, tools and terminal output, sandbox details, thinking and speed controls, errors and notices, feedback, and link-opening continuations. See [ThreadView provenance](docs/thread_view_upstream.json), [inventory](docs/thread_view_source_inventory.json), [translation map](docs/thread_view_translation_map.json), and [adapter guide](docs/thread_view_adapters.md).
+
+Run `python3 scripts/check_translation.py` to verify all six complete function inventories against the V declarations and check every LSP, Git panel, and ThreadView comment against its ledger. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. This checks source coverage; it is not a behavioral test suite.
 
 ## Build
 
@@ -33,7 +35,7 @@ V_COMPILER=/absolute/path/to/v ./scripts/build.sh
 ./build/zed_acp_thread
 ```
 
-The script checks all five whole modules, builds `libacpthread.so`, `libconversation.so`, `libworkspace.so`, `liblspstore.so`, and `libgitpanel.so`, and builds a transcript/conversation/workspace/LSP/Git-panel example with **`-ownership -enable-globals`**. The executable and Git-panel constructor reject compilation without ownership checking. Globals are atomic identity, version, prompt, and fetch counters.
+The script checks all five whole modules, builds `libacpthread.so`, `libconversation.so`, `libworkspace.so`, `liblspstore.so`, and `libgitpanel.so`, and builds a transcript/conversation/ThreadView/workspace/LSP/Git-panel example with **`-ownership -enable-globals`**. The executable and Git-panel constructor reject compilation without ownership checking. Globals are atomic identity, version, prompt, and fetch counters.
 
 The conversation, workspace, LSP, and Git-panel libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds.
 
@@ -47,7 +49,7 @@ The separate fifth-port implementation includes a focused translation regression
 V_COMPILER=/absolute/path/to/v ./scripts/test_gitpanel.sh
 ```
 
-The runner compiles and runs each test file with `-ownership -enable-globals -nocache`. This avoids the pinned compiler's bundled `v test` driver, which fails its own ownership checks. The fifth-port validation record reports 41 tests of the translated model and host continuations; the upstream inline test module is excluded. These are existing tests and prior results. No tests were added or run for the fourth LSP port or this integration.
+The runner compiles and runs each test file with `-ownership -enable-globals -nocache`. This avoids the pinned compiler's bundled `v test` driver, which fails its own ownership checks. The fifth-port validation record reports 41 tests of the translated model and host continuations; the upstream inline test module is excluded. These are existing tests and prior results. No tests were added or run for the sixth ThreadView port. The fourth LSP port and the earlier integration also skipped tests.
 
 ### Compiler bootstrap
 
@@ -89,6 +91,19 @@ make
 | `notifications.v` | Visibility, sounds, notification windows, font and Mermaid invalidation |
 | `code_spans.v` | Worktree snapshots, path candidates and resolution cache |
 | `support.v` | Host effects, event context and external selection payloads |
+
+## ThreadView code layout
+
+`ThreadView` shares the `conversation/` module with the second source and calls the existing ACP thread and conversation implementations directly.
+
+| Files in `conversation/` | Responsibility |
+| --- | --- |
+| `thread_core*.v`, `thread_recovery_json.v`, `thread_send.v`, `thread_queue.v` | Recovery serialization, submission and cancellation continuations, protected drafts, queue processing, turn timing, title editing and editor transitions |
+| `thread_controls*.v`, `thread_settings.v` | Activity and permission cards, edited files, plans and compaction, queued-message controls, context menus, token usage, model speed and thinking effort |
+| `thread_status*.v`, `thread_errors.v` | Sandbox snapshots, skill warnings, session notices, model/provider error decisions and retry-after-completion logic |
+| `thread_entries*.v`, `thread_navigation.v`, `thread_tools.v`, `thread_output.v` | Transcript layout, subagent and tool-call cards, selection and search, output blocks, terminal/diff/read-file render decisions and captured actions |
+| `thread_feedback.v`, `thread_helpers.v`, `thread_runtime_types.v`, other `thread_*.v` | Construction and final rendering, parent-view routing, feedback, retained spinners, numbered code, Markdown and link host contracts |
+| `thread_*_comments.v` | Exact source-indexed comment ledgers for the sixth file |
 
 ## Workspace code layout
 
@@ -144,8 +159,8 @@ The support files expose the remaining integration work:
 - Terminal launch descriptors retain environment, shell, sandbox and process inputs. Placeholders launch no processes; external completions supply terminal backends.
 - Wire parsing and conversions belonging to other Rust modules remain adapter responsibilities.
 - Conversation rendering produces a typed `UiElement` tree retaining conditional children, styles and callback data. A GPUI-compatible host must render it and route actions through `dispatch_ui_action`.
-- `ViewContext.effects` records calls into external modules; the host supplies connection, authentication, terminal-login, form-validation, draft-persistence and notification completions. Task identities prevent stale completions from changing replacement work.
-- `ThreadView`, message editors, workspaces, project paths and queue internals belong to other source files. Their data contracts and visible calls are placeholders; the host supplies their state and operation results. `dispatch_thread_event` delivers an ACP event to both translated conversation subscriptions.
+- `ViewContext.effects` records calls into external modules; the host supplies connection, authentication, terminal-login, form-validation, draft-persistence, sandbox, model-selection, settings and notification completions. Thread continuations retain task identities and captured values across those waits. Settings-based retry waits until the in-memory settings change is complete; model fallback retry waits for selection to succeed.
+- `ThreadView` now executes its source-local construction, recovery, queues, submissions, permissions, rendering decisions and callbacks in V. `dispatch_thread_event` delivers ACP events to the translated conversation subscriptions. Editor widgets, native model services, project paths and GPUI retain typed host contracts; queue and editor snapshots preserve the state required by the translated source.
 - Workspace entity identities become `u64` handles with owned snapshots. A `WorkspaceContext` retains workspaces and windows while asynchronous operations wait; completed requests resume the existing workspace and preserve each original result position.
 - Workspace filesystem, database, project, call transport, item-specific behavior and GPUI APIs use typed external snapshots and `HostEffect` requests. The translated registries, window-matching routines, save/close logic, navigation and collaboration functions call one another directly. Missing external completions stay pending or return explicit errors.
 - Workspace rendering produces an `Element` tree with styles, landmarks and callback identifiers. `handle_render_event`, focus-navigation functions, decoration callbacks and modal/trust completion functions retain the corresponding source decisions. A graphical host must render the tree and deliver those events.
@@ -158,7 +173,7 @@ The support files expose the remaining integration work:
 
 A successful ownership compile does not prove equivalence to Zed's full GUI or asynchronous runtime. Pending tasks are never represented as completed remote operations.
 
-See [validation results](docs/validation.md) for build and source-coverage checks and the separately identified prior Git panel regression results. Upstream test suites are excluded. The fourth LSP port and the integration follow the requested no-tests policy.
+See [validation results](docs/validation.md) for build and source-coverage checks and the separately identified prior Git panel regression results. Upstream test suites are excluded. The sixth ThreadView port follows the requested no-tests policy; existing Git panel tests and their prior results are retained.
 
 ## Attribution
 

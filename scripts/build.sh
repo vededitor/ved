@@ -2,11 +2,13 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 V_COMPILER="${V_COMPILER:-v}"
+# Six translated source files share five modules; ThreadView is in conversation.
+# This script compiles production code only and does not invoke test runners.
 mkdir -p build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 "$V_COMPILER" -ownership -enable-globals -check -shared acpthread
 "$V_COMPILER" -ownership -enable-globals -shared -o build/libacpthread.so acpthread
-"$V_COMPILER" -ownership -enable-globals -check -shared conversation
+"$V_COMPILER" -ownership -enable-globals -nocache -check -shared conversation
 "$V_COMPILER" -ownership -enable-globals -nocache -shared -o build/libconversation.so conversation
 "$V_COMPILER" -ownership -enable-globals -nocache -check -shared workspace
 "$V_COMPILER" -ownership -enable-globals -nocache -shared -o build/libworkspace.so workspace

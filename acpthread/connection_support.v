@@ -25,6 +25,7 @@ pub enum SubmissionResponseKind {
 pub struct AcpPromptResponse implements IClone {
 pub mut:
 	message_id  string
+	meta        ?Metadata
 	stop_reason AcpStopReason
 	usage       ?AcpUsage
 }

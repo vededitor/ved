@@ -26,12 +26,15 @@ pub mut:
 	children           []UiElement
 	actions            []UiAction
 	markdown           ?&acpthread.Markdown
+	image              ?acpthread.ImageView
 	markdown_style     MarkdownStyle
 	code_span_resolver AgentCodeSpanResolver
 }
 
 pub struct MarkdownStyle implements IClone {
 pub mut:
+	code_block_style        map[string]string
+	code_text_style         map[string]string
 	font                    string = 'agent'
 	text_color              string
 	font_size               f64 = 14

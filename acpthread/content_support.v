@@ -31,6 +31,7 @@ pub struct AcpImageContent implements IClone {
 pub mut:
 	data        string
 	mime_type   string
+	uri         ?string
 	annotations ?JsonValue
 	meta        ?Metadata
 }
@@ -45,14 +46,16 @@ pub mut:
 
 pub struct AcpResourceLink implements IClone {
 pub mut:
-	uri         string
-	name        string
-	title       ?string
-	description ?string
-	mime_type   ?string
-	size        ?u64
-	annotations ?JsonValue
-	meta        ?Metadata
+	icons         []JsonValue
+	icons_present bool
+	uri           string
+	name          string
+	title         ?string
+	description   ?string
+	mime_type     ?string
+	size          ?u64
+	annotations   ?JsonValue
+	meta          ?Metadata
 }
 
 pub struct AcpTextResourceContents implements IClone {

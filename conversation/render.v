@@ -58,8 +58,8 @@ pub fn (mut view ConversationView) render(mut window Window, mut cx ViewContext)
 							view.render_auth_required_state(connected.connection, connected.auth_state.description, connected.auth_state.pending_auth_method, mut window, cx),
 						]
 					}
-				} else if active := connected.active_view() {
-					content = UiElement{ kind: 'thread_view', id: active.session_id.clone() }
+				} else if mut active := connected.active_view() {
+					content = active.render(mut window, mut cx)
 				} else {
 					cx.log_error('This state should never be reached')
 				}
@@ -192,7 +192,7 @@ pub fn (mut view ConversationView) dispatch_ui_action(action UiAction, mut windo
 				}
 			})
 		}
-		'copy_saved_input' { view.request_copy_saved_input(mut cx) }
+		'copy_saved_input' { view.request_copy_saved_input(mut window, mut cx) }
 		'copy_text' {
 			cx.effect(HostEffect{
 				kind:    'write_clipboard'
@@ -210,7 +210,11 @@ pub fn (mut view ConversationView) dispatch_ui_action(action UiAction, mut windo
 			}
 			cx.notify()
 		}
-		'open_link', 'resolve_agent_image' {
+		'open_link' {
+			workspace_id := action.payload['workspace'] or { view.workspace.clone() }
+			open_link(action.value.clone(), workspace_id, mut window, mut cx)
+		}
+		'resolve_agent_image' {
 			mut payload := action.payload.clone()
 			payload['text'] = action.value.clone()
 			if 'workspace' !in payload { payload['workspace'] = view.workspace.clone() }
@@ -227,6 +231,11 @@ pub fn (mut view ConversationView) dispatch_ui_action(action UiAction, mut windo
 				})
 			}
 		}
-		else { cx.log_error('Unknown UI action: ${action.kind}') }
+		else {
+			if mut active := view.active_thread() {
+				if active.dispatch_thread_ui_action(action, mut window, mut cx) { return }
+			}
+			cx.log_error('Unknown UI action: ${action.kind}')
+		}
 	}
 }

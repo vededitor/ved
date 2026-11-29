@@ -57,6 +57,15 @@ def inventory(path):
         if c=='{':stack.append(pos)
         elif c=='}':
             begin=stack.pop();pairs[begin]=pos
+    # A source may contain an inline test module before its final `mod tests`.
+    # Its helper methods inherit the module's cfg even without their own attr.
+    test_modules=[]
+    test_cfg=r'#\[cfg\((?:test|feature = "test-support"|any\(test, feature = "test-support"\))\)\]\s*$'
+    for m in re.finditer(r'^\s*(?:pub(?:\([^)]*\))?\s+)?mod\s+\w+\s*\{',code,re.M):
+        prefix=production[max(0,m.start()-200):m.start()]
+        if re.search(test_cfg,prefix):
+            begin=code.index('{',m.start())
+            test_modules.append((begin,pairs[begin]))
     impls=[]
     for m in re.finditer(r'^(?:impl(?:\s|<)|(?:pub(?:\([^)]*\))?\s+)?trait\s+)',code,re.M):
         begin=code.index('{',m.end())
@@ -84,7 +93,7 @@ def inventory(path):
         line=production.count('\n',0,match.start())+1
         while line<=len(production.splitlines()) and not production.splitlines()[line-1].strip():line+=1
         prefix=production[max(0,match.start()-120):match.start()]
-        test_only=owner_record[1] or bool(re.search(r'#\[cfg\((?:test|feature = "test-support"|any\(test, feature = "test-support"\))\)\]\s*$',prefix))
+        test_only=owner_record[1] or bool(re.search(test_cfg,prefix)) or any(a<match.start()<b for a,b in test_modules)
         record={'rust_owner':owner,'rust_name':name,'source_line':line,'end_line':production.count('\n',0,end)+1,'test_only':test_only,'body_comments':[] if declaration_only else [c['text'] for c in comments if begin<c['start']<end]}
         if declaration_only:record['declaration_only']=True
         records.append(record)

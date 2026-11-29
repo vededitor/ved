@@ -55,11 +55,17 @@ pub mut:
 
 pub struct AcpRequestPermissionRequest implements IClone {
 pub mut:
-	request_id        string
-	session_id        string
-	subject_tool_call ?AcpToolCallUpdate
-	options           PermissionOptions
-	meta              ?Metadata
+	request_id         string
+	session_id         string
+	title              string
+	description        ?string
+	subject_kind       string
+	subject_command    string
+	subject_cwd        string
+	subject_other_type string
+	subject_tool_call  ?AcpToolCallUpdate
+	options            PermissionOptions
+	meta               ?Metadata
 }
 
 pub struct AcpRequestPermissionOutcome implements IClone {

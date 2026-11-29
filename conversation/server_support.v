@@ -7,20 +7,29 @@ import rand
 @[heap]
 pub struct MessageEditor {
 pub mut:
-	focus_handle  string
-	placeholder   string
-	selections    []AgentContextSelection
-	dragged_files []string
-	draft         []acpthread.AcpContentBlock
+	focus_handle     string
+	placeholder      string
+	selections       []AgentContextSelection
+	dragged_files    []string
+	draft            []acpthread.AcpContentBlock
+	read_only        bool
+	text             string
+	tracked_buffers  []string
+	version          u64
+	cursor_offset    int
+	buffer_id        string
+	singleton_buffer bool = true
 }
 
 pub struct MessageQueue implements IClone {
 pub mut:
 	paused                    bool
 	first_editor_focus_handle string
+	entries                   []QueuedMessageEntry
+	next_id                   u64
+	processing_state          QueueProcessingState
+	fast_track                bool
 }
-
-pub fn (mut queue MessageQueue) pause() { queue.paused = true }
 
 pub struct ListState implements IClone {
 pub mut:
@@ -48,71 +57,77 @@ pub fn (capabilities &SessionCapabilities) has_slash_completions() bool {
 @[heap]
 pub struct ThreadView {
 pub mut:
-	thread_id                     string
-	session_id                    string
-	thread                        &acpthread.AcpThread = &acpthread.AcpThread{}
-	conversation                  &Conversation        = &Conversation{}
-	focus_handle                  string
-	activation_focus              string
-	entry_view_state_id           string
-	thread_error                  ?ThreadError
-	thread_retry_status           ?acpthread.RetryStatus
-	current_submission            ?u64
-	editing_message               ?int
-	editing_editor                ?&MessageEditor
-	message_editor                &MessageEditor = &MessageEditor{}
-	message_queue                 MessageQueue
-	list_state                    ListState
-	session_capabilities          SessionCapabilities
-	can_edit_user_messages        map[int]bool
-	queued_send_after_stop_result bool
-	new_server_version_available  ?string
-	snapshot_recovery_value       ?ThreadRecovery
-	config_options_view           bool
-	mode_selector                 bool
-	model_selector                bool
-	profile_selector              bool
-	agent_display_name            string
-	agent_id                      string
-	agent_icon                    string
-	agent_icon_from_external_svg  ?string
-	resumed_without_history       bool
-	code_span_resolver            AgentCodeSpanResolver
-	initial_content               ?AgentInitialContent
-	subscriptions                 []string
-	active_model_name             ?string
+	thread_id                               string
+	session_id                              string
+	thread                                  &acpthread.AcpThread = &acpthread.AcpThread{}
+	conversation                            &Conversation        = &Conversation{}
+	focus_handle                            string
+	activation_focus                        string
+	entry_view_state_id                     string
+	thread_error                            ?ThreadError
+	thread_retry_status                     ?acpthread.RetryStatus
+	current_submission                      ?u64
+	editing_message                         ?int
+	editing_editor                          ?&MessageEditor
+	message_editor                          &MessageEditor = &MessageEditor{}
+	message_queue                           MessageQueue
+	list_state                              ListState
+	session_capabilities                    SessionCapabilities
+	can_edit_user_messages                  map[int]bool
+	queued_send_after_stop_result           bool
+	new_server_version_available            ?string
+	snapshot_recovery_value                 ?ThreadRecovery
+	config_options_view                     bool
+	mode_selector                           bool
+	model_selector                          bool
+	profile_selector                        bool
+	agent_display_name                      string
+	agent_id                                string
+	agent_icon                              string
+	agent_icon_from_external_svg            ?string
+	resumed_without_history                 bool
+	code_span_resolver                      AgentCodeSpanResolver
+	initial_content                         ?AgentInitialContent
+	subscriptions                           []string
+	active_model_name                       ?string
+	parent_session_id                       ?string
+	workspace                               string
+	project_id                              string
+	server_view_id                          string
+	core                                    ThreadCoreState
+	controls                                ThreadControlsState
+	entry_state                             ThreadEntryState
+	entry_view_state                        EntryViewState
+	turn_fields                             TurnFields
+	thread_feedback                         ThreadFeedbackState
+	elicitation_form_states                 map[string]ElicitationFormState
+	thread_error_markdown                   ?&acpthread.Markdown
+	thread_search_bar                       ?ThreadSearchBar
+	thread_search_visible                   bool
+	expanded_tool_call_raw_inputs           map[string]bool
+	collapsed_sandbox_authorization_details map[string]bool
+	collapsed_sandbox_network_details       map[string]bool
+	acknowledged_confusable_warnings        map[string]bool
+	discarded_partial_edits                 map[string]bool
+	edits_expanded                          bool
+	plan_expanded                           bool
+	queue_expanded                          bool
+	editor_expanded                         bool
+	should_be_following                     bool
+	is_loading_contents                     bool
+	token_limit_callout_dismissed           bool
+	last_token_limit_telemetry              ?acpthread.TokenUsageRatio
+	show_external_source_prompt_warning     bool
+	show_codex_windows_warning              bool
+	multi_root_callout_dismissed            bool
+	generating_indicator_in_list            bool
+	hovered_edited_file_buttons             ?int
 }
 
-// ThreadView is defined in a different Rust source file. The host receives these
-// calls instead of treating absent editor, queue, or renderer adapters as success.
+// Operations on external editor, queue and renderer entities remain visible
+// host effects. Translated ThreadView methods call source-local logic directly.
 pub fn (view &ThreadView) operation(kind string, payload map[string]string, mut cx ViewContext) {
 	cx.effect(HostEffect{ kind: kind, session_id: view.session_id.clone(), payload: payload })
-}
-
-pub fn (view &ThreadView) snapshot_recovery() ?ThreadRecovery {
-	if snapshot := view.snapshot_recovery_value { return snapshot.clone() }
-	return none
-}
-
-pub fn (mut view ThreadView) restore_recovery(recovery &ThreadRecovery, mut cx ViewContext) {
-	view.message_editor.draft = recovery.draft.clone()
-	view.snapshot_recovery_value = recovery.clone()
-	view.operation('thread_view.restore_recovery', {
-		'queued_count':     recovery.queued.len.str()
-		'submission_count': recovery.submissions.len.str()
-	}, mut cx)
-}
-
-pub fn (mut view ThreadView) clear_thread_error(mut cx ViewContext) {
-	view.thread_error = none
-	view.operation('thread_view.clear_thread_error', {}, mut cx)
-}
-
-pub fn (mut view ThreadView) handle_thread_error(error ExternalError, mut cx ViewContext) {
-	view.thread_error = thread_error_from_error(&error)
-	view.operation('thread_view.handle_thread_error', {
-		'message': error.message.clone()
-	}, mut cx)
 }
 
 pub fn (view &ThreadView) item_measurement_ready(index int, cx &ViewContext) bool {

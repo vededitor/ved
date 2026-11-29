@@ -310,16 +310,19 @@ pub mut:
 	content []acpthread.AcpContentBlock
 	state   acpthread.SubmissionState
 	receipt ?acpthread.AcpPromptResponse
+	echoed  bool
+	error   ?string
 }
 
 pub struct ThreadRecovery implements IClone {
 pub mut:
-	session_id  string
-	work_dirs   ?[]string
-	title       ?string
-	submissions []SavedSubmission
-	draft       []acpthread.AcpContentBlock
-	queued      [][]acpthread.AcpContentBlock
+	session_id             string
+	work_dirs              ?[]string
+	title                  ?string
+	submissions            []SavedSubmission
+	draft                  []acpthread.AcpContentBlock
+	queued                 [][]acpthread.AcpContentBlock
+	queued_tracked_buffers [][]string
 }
 
 pub struct TerminalLogin implements IClone {

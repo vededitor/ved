@@ -145,7 +145,7 @@ pub fn new_conversation_view(options ConversationOptions, mut window Window, mut
 		})
 	}
 	state := initial_state(&options, true, mut cx)
-	return &ConversationView{
+	mut created := &ConversationView{
 		entity_id:          id.clone()
 		agent:              options.agent.clone()
 		connection_store:   options.connection_store
@@ -162,6 +162,11 @@ pub fn new_conversation_view(options ConversationOptions, mut window Window, mut
 		focus_handle:       'conversation:${id}'
 		subscriptions:      subscriptions
 	}
+	cx.thread_runtime.parents[created.entity_id.clone()] = created
+	if created.workspace !in cx.thread_runtime.link_workspaces {
+		cx.register_thread_link_workspace(created.workspace.clone(), 'project:${created.entity_id}', created.project.acp.path_style, &created.code_span_resolver, created.workspace != '', true)
+	}
+	return created
 }
 
 pub fn (mut view ConversationView) project_event(kind string, mut cx ViewContext) {
@@ -172,6 +177,12 @@ pub fn (mut view ConversationView) project_event(kind string, mut cx ViewContext
 }
 
 pub fn (mut view ConversationView) release(mut cx ViewContext) {
+	cx.thread_runtime.parents.delete(view.entity_id)
+	if connected := view.as_connected() {
+		for _, active in connected.threads {
+			active.release_thread_view(mut cx)
+		}
+	}
 	view.request_elicitation_form_states.clear()
 	if connected := view.as_connected() { connected.release_sessions(mut cx) }
 	for notification in view.notifications {
@@ -232,6 +243,15 @@ pub fn (mut view ConversationView) set_server_state(state ServerState, mut cx Vi
 	}
 	previous := view.request_elicitation_connection()
 	next := request_elicitation_connection_for_state(&state)
+	if connected := view.as_connected() {
+		for id, active in connected.threads {
+			mut retained := false
+			if next_connected := state.connected {
+				if next_active := next_connected.threads[id] { retained = active == next_active }
+			}
+			if !retained { active.release_thread_view(mut cx) }
+		}
+	}
 	if connected := view.as_connected() { connected.release_sessions(mut cx) }
 	if connection := previous {
 		mut same := false
@@ -274,7 +294,7 @@ pub fn request_elicitation_subscription(connection &AgentConnection, mut cx View
 }
 
 pub fn (view &ConversationView) request_elicitation_changed(mut cx ViewContext) {
-	if active := view.active_thread() { active.operation('thread_view.notify', {}, mut cx) }
+	if _ := view.active_thread() { cx.notify() }
 	cx.notify()
 }
 
@@ -556,7 +576,7 @@ pub fn (mut view ConversationView) complete_session_start(task_id string, sessio
 	mut conv := &Conversation{}
 	conv.register_thread(acp_session, mut cx)
 	mut current := view.new_thread_view(acp_session, conv, loading.startup.resumed_without_history, loading.startup.initial_content, mut window, mut cx)
-	if recovery := view.recovery { current.restore_recovery(&recovery, mut cx) }
+	if recovery := view.recovery { current.restore_recovery(&recovery, mut window, mut cx) }
 	for selection in view.pending_selections {
 		current.message_editor.selections << selection.clone()
 	}
@@ -661,16 +681,18 @@ pub fn (view &ConversationView) new_thread_view(session &acpthread.AcpThread, co
 	} else if known := view.agent_server_store.registry_icons[view.agent.id] {
 		icon = known.clone()
 	}
-	focus := 'message_editor:${id}'
-	mut current := &ThreadView{
-		thread_id:                    view.thread_id.clone()
-		session_id:                   id.clone()
+	current := ThreadView.new(&ThreadViewOptions{
+		root_thread_id:               view.thread_id.clone()
 		thread:                       session
 		conversation:                 conv
-		focus_handle:                 focus.clone()
-		activation_focus:             focus.clone()
+		connection:                   connection
+		server_view_id:               view.entity_id.clone()
+		workspace:                    view.workspace.clone()
+		project_id:                   'project:${view.entity_id}'
+		project_available:            true
+		project_local:                !view.project.via_collab && !view.project.via_remote_server
+		workspace_available:          view.workspace != ''
 		entry_view_state_id:          entry_id
-		message_editor:               &MessageEditor{ focus_handle: focus, placeholder: placeholder_text(display_name.clone(), capabilities.has_slash_completions()) }
 		list_state:                   list_state
 		session_capabilities:         capabilities
 		config_options_view:          config_options
@@ -683,13 +705,11 @@ pub fn (view &ConversationView) new_thread_view(session &acpthread.AcpThread, co
 		agent_icon_from_external_svg: icon
 		resumed_without_history:      resumed_without_history
 		code_span_resolver:           view.code_span_resolver
+		thread_store:                 view.thread_store
 		initial_content:              initial_content
 		subscriptions:                ['thread_events', 'action_log']
 		active_model_name:            connection.active_model_names[id] or { none }
-	}
-	current.operation('thread_view.new', {
-		'workspace': view.workspace.clone()
-	}, mut cx)
+	}, mut window, mut cx)
 	return current
 }
 

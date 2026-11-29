@@ -19,7 +19,7 @@ fn main() {
 	demo.push_assistant_content_block(acpthread.acp_text('The transcript, streaming text, metadata, plans, permissions and tool-call state are V code.'), false, mut cx)
 	println(demo.to_markdown(&cx))
 	println('External GUI, protocol transport, project persistence and terminal backends require adapters.')
-	mut ui_context := conversation.ViewContext{}
+	mut ui_context := conversation.ViewContext{ acp: cx }
 	mut window := conversation.Window{ id: 'conversation-example' }
 	mut view := conversation.new_conversation_view(conversation.ConversationOptions{
 		agent:          conversation.AgentServer{ id: 'Example ACP Agent', name: 'Example ACP Agent' }
@@ -30,6 +30,27 @@ fn main() {
 	layout := view.render(mut window, mut ui_context)
 	println('Conversation view: ${view.title(&ui_context)}; layout: ${layout.kind}; queued selection: ${view.has_pending_selections()}')
 	println('Pending host operations: ${ui_context.effects.len}')
+	mut thread_conversation := &conversation.Conversation{
+		threads: {
+			'local-example': &demo
+		}
+	}
+	thread_options := conversation.ThreadViewOptions{
+		root_thread_id:      'local-example'
+		thread:              &demo
+		conversation:        thread_conversation
+		connection:          &conversation.AgentConnection{ id: 'thread-example-agent' }
+		agent_id:            'Example ACP Agent'
+		agent_display_name:  'Example ACP Agent'
+		workspace:           'thread-example-workspace'
+		project_id:          'thread-example-project'
+		entry_view_state_id: 'thread-example-entries'
+		list_state:          conversation.ListState{ count: demo.entries.len }
+	}
+	mut thread_view := conversation.ThreadView.new(&thread_options, mut window, mut ui_context)
+	thread_layout := thread_view.render(mut window, mut ui_context)
+	println('Thread view: ${thread_view.session_id}; entries: ${thread_view.thread.entries.len}; layout: ${thread_layout.kind}')
+	println('Pending thread host operations: ${ui_context.effects.len}')
 	mut workspace_context := workspace.WorkspaceContext{}
 	mut workspace_window := workspace.Window{
 		id:     42

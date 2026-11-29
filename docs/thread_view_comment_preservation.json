@@ -1,0 +1,2639 @@
+{
+  "source_file": "crates/agent_ui/src/conversation_view/thread_view.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comment_count": 376,
+  "comments": [
+    {
+      "source_line": 64,
+      "text": "/// How a parent's view names a subagent. An ACP parent's own title for the subagent",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 65,
+      "text": "/// describes it in that view, so it wins over the subagent's title for itself.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 74,
+      "text": "/// Most agents echo an accepted prompt almost immediately, so the in-flight status row",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 75,
+      "text": "/// only appears for submissions that stay unsettled long enough to be worth reporting.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 331,
+      "text": "/// `cat -n`-style numbered code block, already stripped of its line-number",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 332,
+      "text": "/// prefixes and ready to render. Line numbers are guaranteed to be contiguous",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 333,
+      "text": "/// starting at `first_number`, so we only store the first number and the line",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 334,
+      "text": "/// count rather than allocating a per-line `Vec`.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 362,
+      "text": "/// Walks `code` exactly once: for each line it validates and strips the",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 363,
+      "text": "/// `NNN\\t` prefix, then pushes the line's content into the accumulating",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 364,
+      "text": "/// code buffer (with `\\n` between lines, no trailing newline). Verifies that",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 365,
+      "text": "/// the line numbers form a contiguous, increasing sequence.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 456,
+      "text": "// Line numbers are contiguous (verified during parsing), so the largest",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 457,
+      "text": "// line number is `first_number + line_count - 1`. Sizing the gutter to",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 458,
+      "text": "// that number's digit count means every rendered line contributes exactly",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 459,
+      "text": "// `gutter_width` bytes to the gutter, plus a newline between adjacent",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 460,
+      "text": "// lines.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 472,
+      "text": "// Writes to a `String` are infallible, so the `Result` can be ignored.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 485,
+      "text": "// Share `code` between syntax highlighting, the rendered `StyledText`, and",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 486,
+      "text": "// the copy button via a single `SharedString` (cheap `Arc` clones) instead",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 487,
+      "text": "// of cloning the underlying `String`.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 502,
+      "text": "// `overflow_x_scroll` only actually scrolls when the container is laid out",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 503,
+      "text": "// as a flex container: in GPUI the default `Display` is `Block`, and a",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 504,
+      "text": "// block-level child fills its parent's content width instead of overflowing",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 505,
+      "text": "// it, so there is nothing for the scroll viewport to scroll. Using `flex()`",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 506,
+      "text": "// on the scroll wrapper plus `flex_none()` on the inner item lets the inner",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 507,
+      "text": "// item take its natural width (the unwrapped code), which is what overflows.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 508,
+      "text": "// `restrict_scroll_to_axis` then keeps vertical wheel events flowing through",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 509,
+      "text": "// to the outer thread scroller. This mirrors the standard markdown",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 510,
+      "text": "// code-block path in `crates/markdown/src/markdown.rs`.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 682,
+      "text": "/// Tracks the user's permission dropdown selection state for a specific request.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 683,
+      "text": "///",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 684,
+      "text": "/// Default (no entry in the map) means the last dropdown choice is selected,",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 685,
+      "text": "/// which is typically \"Only this time\".",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 688,
+      "text": "/// A specific choice from the dropdown (e.g., \"Always for terminal\", \"Only this time\").",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 689,
+      "text": "/// The index corresponds to the position in the `choices` list from `PermissionOptions`.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 691,
+      "text": "/// \"Select options…\" mode where individual command patterns can be toggled.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 692,
+      "text": "/// Contains the indices of checked patterns in the `patterns` list.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 693,
+      "text": "/// Only the pattern the user clicked is checked when this mode is first activated;",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 694,
+      "text": "/// the user must explicitly check any additional patterns.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 699,
+      "text": "/// Returns the choice index if a specific dropdown choice is selected,",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 700,
+      "text": "/// or `None` if in per-command pattern mode.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 765,
+      "text": "/// Sandbox escalation prompts whose \"surprising Unicode\" warning the user",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 766,
+      "text": "/// has explicitly acknowledged. Until a prompt's tool call is in this set,",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 767,
+      "text": "/// its allow buttons stay disabled. See [`Self::sandbox_confusable_findings`].",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 797,
+      "text": "/// Cache + worktree snapshot for resolving paths in markdown code spans.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 798,
+      "text": "/// Cloned from the parent `ConversationView` so the cache is shared and the",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 799,
+      "text": "/// snapshot stays in sync via the parent's project-event subscription.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 809,
+      "text": "/// Issues the user has explicitly dismissed. Each entry is matched against",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 810,
+      "text": "/// emitted issues by full equality; when an issue no longer appears in the",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 811,
+      "text": "/// latest replacement list (because the underlying file was fixed/removed), it's",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 812,
+      "text": "/// dropped from this set so a future regression of the same kind would",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 813,
+      "text": "/// re-show.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 851,
+      "text": "/// Below a finalized assistant message.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 856,
+      "text": "/// Below the last entry when it isn't an assistant message.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 860,
+      "text": "/// How a tool call is rendered relative to its surroundings.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 861,
+      "text": "///",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 862,
+      "text": "/// `Standalone` draws its own border/margin/location header. `Embedded` is",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 863,
+      "text": "/// hosted by a container that provides its own framing (e.g. the subagent",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 864,
+      "text": "/// card). `Floating` is like `Embedded`, but used for the floating",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 865,
+      "text": "/// awaiting-permission row above the message editor: the tool call's content",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 866,
+      "text": "/// is height-capped and scrollable so the row can never grow to consume the",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 867,
+      "text": "/// entire panel and squeeze the conversation list out of view.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 876,
+      "text": "/// Stable discriminant used to disambiguate element ids when the same tool",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 877,
+      "text": "/// call is rendered in more than one layout at once (e.g. inline in the",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 878,
+      "text": "/// list *and* in the floating awaiting-permission row).",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1059,
+      "text": "// Request-owned controls change row height without changing the tool snapshot.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1102,
+      "text": "// SECURITY: Be explicit about not auto submitting prompt from external source.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1186,
+      "text": "// If this thread is backed by a NativeAgent, listen for skill loading",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1187,
+      "text": "// issues so we can surface them as banners. The agent emits a single",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1188,
+      "text": "// replacement-style event per project refresh, so we overwrite our",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1189,
+      "text": "// local list rather than appending — this also clears stale issues",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1190,
+      "text": "// once a user resolves them.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1204,
+      "text": "// Drop dismissals for issues that no longer appear in the emitted",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1205,
+      "text": "// list — the underlying file must have been fixed or removed, so a",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1206,
+      "text": "// future regression should re-show.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1210,
+      "text": "// Show only issues that haven't been dismissed.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1221,
+      "text": "// A \"no model selected\" error is stale as soon as the thread has a",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1222,
+      "text": "// usable model",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1239,
+      "text": "// The thread-only indicator follows the thread's mark.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1276,
+      "text": "// Submissions that were already in flight when this view was built have had",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1277,
+      "text": "// time to settle, so they are shown without a reveal delay.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1369,
+      "text": "// N.B. We must defer because the scroll handler is called while the",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1370,
+      "text": "// ListState's RefCell is mutably borrowed. Reading logical_scroll_top()",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1371,
+      "text": "// directly would panic from a double borrow.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 1391,
+      "text": "/// Schedule a throttled save of the thread state (draft prompt, scroll position, etc.).",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1392,
+      "text": "/// Multiple calls within `SERIALIZATION_THROTTLE_TIME` are coalesced into a single save.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1414,
+      "text": "// The three skill-watcher trigger points all live here:",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1415,
+      "text": "// - `Focus` fires when the user clicks into the input box.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1416,
+      "text": "// - `SlashAutocompleteOpened` fires when the completion",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1417,
+      "text": "//   provider is asked for slash commands.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1418,
+      "text": "// - `Send` fires when the user submits the conversation.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1419,
+      "text": "// All three triggers are idempotent; firing the same one",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1420,
+      "text": "// repeatedly is a no-op once a scan or watch is active.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1474,
+      "text": "// Shown after positive feedback, replacing the inline button state.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1504,
+      "text": "/// Resolves the message editor's contents into content blocks. For profiles",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1505,
+      "text": "/// that do not enable any tools, directory mentions are expanded to inline",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1506,
+      "text": "/// file contents since the agent can't read files on its own.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1572,
+      "text": "/// Returns the currently active editor, either for a message that is being",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1573,
+      "text": "/// edited or the editor for a new message.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1604,
+      "text": "// events",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1728,
+      "text": "// turns",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1731,
+      "text": "// A previous response may have settled while the new prompt's contents were loading.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1782,
+      "text": "// Unknown activity neither ends the current turn nor starts a new one.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 1923,
+      "text": "// The editor is not a lossless ACP round trip. Keep the original until explicit discard.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2213,
+      "text": "// sending",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2270,
+      "text": "// Does the agent have a specific logout command? Prefer that in case they need to reset internal state.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2301,
+      "text": "// A built-in command (e.g. `/compact`): run the bare command without",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2302,
+      "text": "// echoing it as a user message, and queue any trailing text the user",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2303,
+      "text": "// typed so it isn't silently dropped.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2316,
+      "text": "/// Sends a bare `/command` turn and queues everything the user typed after",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2317,
+      "text": "/// it as a follow-up message. The queued remainder auto-processes when the",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2318,
+      "text": "/// command turn stops, so e.g. `/compact do X` compacts and then runs `do X`",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2319,
+      "text": "/// rather than discarding it.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2327,
+      "text": "// Resolve the editor contents before clearing it: the resolve task",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2328,
+      "text": "// reads the editor lazily, so clearing first would wipe the contents.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2343,
+      "text": "// Strip the leading `/command` from the first text block; whatever",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2344,
+      "text": "// remains (including any later mention blocks) becomes the queued",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2345,
+      "text": "// follow-up message.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2360,
+      "text": "// Queue the remainder first, then start the command turn; the",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2361,
+      "text": "// queue auto-processes when the command turn stops.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2388,
+      "text": "// Sending a message is active engagement: un-freeze the queue if it",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2389,
+      "text": "// was paused by a manual stop.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2565,
+      "text": "// Cancellation can return control to the UI before this response settles.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2873,
+      "text": "// Check if there are any edits from prompts before the one being regenerated.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2874,
+      "text": "//",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2875,
+      "text": "// If there are, we keep/accept them since we're not regenerating the prompt that created them.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2876,
+      "text": "//",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2877,
+      "text": "// If editing the prompt that generated the edits, they are auto-rejected",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2878,
+      "text": "// through the `rewind` function in the `acp_thread`.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2879,
+      "text": "//",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2880,
+      "text": "// Subagent edits never show up as diffs in the parent thread's entries (they",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2881,
+      "text": "// are only forwarded to the parent's action log), so treat any earlier",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2882,
+      "text": "// subagent tool call as potentially having edits. Keeping all edits is a",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2883,
+      "text": "// no-op when the subagent didn't make any.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2906,
+      "text": "// Rewind can outlive a source update that replaces the editor with a fallback.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2925,
+      "text": "// message queueing",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2967,
+      "text": "// The ID must be allocated up front so the editor event subscription",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 2968,
+      "text": "// can capture it before the entry (which owns the subscription) exists.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3099,
+      "text": "// By default queued messages wait for the turn to fully complete.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3100,
+      "text": "// Only a \"steering\" front message ends the turn at the next boundary.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3170,
+      "text": "/// The shared \"actually send this entry\" path, used by fast-track,",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3171,
+      "text": "/// auto-processing on Stopped, and \"Send Now\". The entry must already have",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3172,
+      "text": "/// been removed from the queue.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3191,
+      "text": "// A queued message can itself be a built-in command (e.g. the user typed",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3192,
+      "text": "// `/compact` while a turn was generating). Detect that so we run it as a",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3193,
+      "text": "// command turn without echoing it as a user message, matching the",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3194,
+      "text": "// non-queued path.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3321,
+      "text": "// editor methods",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3378,
+      "text": "// BufferEdited has no origin; equal text can still be an explicit user rename.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3398,
+      "text": "/// Renames the thread, mirroring the editor text and persisting the new",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3399,
+      "text": "/// title. Used by callers outside of the title editor (e.g. the sidebar's",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3400,
+      "text": "/// inline rename) so that they go through the same persistence path as",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3401,
+      "text": "/// the in-thread title editor.",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3487,
+      "text": "/// Whether the currently pending permission prompt is blocked by an",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3488,
+      "text": "/// unacknowledged surprising-Unicode warning, so the keyboard allow",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3489,
+      "text": "/// shortcuts must be ignored (mirroring the disabled allow buttons).",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3876,
+      "text": "// edits",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 3940,
+      "text": "// thread stuff",
+      "v_files": [
+        "conversation/thread_core_comments.v"
+      ]
+    },
+    {
+      "source_line": 4084,
+      "text": "// Temporarily always enable ACP edit controls. This is temporary, to lessen the",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 4085,
+      "text": "// impact of a nasty bug that causes them to sometimes be disabled when they shouldn't",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 4086,
+      "text": "// be, which blocks you from being able to accept or reject edits. This switches the",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 4087,
+      "text": "// bug to be that sometimes it's enabled when it shouldn't be, which at least doesn't",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 4088,
+      "text": "// block you from using the panel.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 4096,
+      "text": "// Drop shadows have no opaque surface to blend into on a transparent",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 4097,
+      "text": "// window, so they render as a dark halo; only apply them when opaque.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 4182,
+      "text": "// Sort edited files alphabetically for consistency with Git diff view",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 4450,
+      "text": "// Embedded child rows keep their session-labelled prompt in the parent permission area.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 5319,
+      "text": "// If tail following is active and the entry is not yet expanded, we'll",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 5320,
+      "text": "// want to anchor the list's scroll position, to prevent it from",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 5321,
+      "text": "// automatically scrolling to the end of the compaction context element,",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 5322,
+      "text": "// which would feel off, as we assume the user is trying to read it from",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 5323,
+      "text": "// top to bottom.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 5487,
+      "text": "// A subagent that reports its own state shows that. Otherwise, as for a native",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 5488,
+      "text": "// subagent saved before it recorded outcomes, its outcome is its parent's tool call.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 5523,
+      "text": "// An ACP subagent can only be cancelled when its parent advertises `cancel` for it.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 6335,
+      "text": "// The lock is struck only when the *merged* result is unsandboxed (the",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 6336,
+      "text": "// agent runs with ambient permissions). A layer that is merely wide open",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 6337,
+      "text": "// but still sandboxed keeps the closed lock.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 6349,
+      "text": "// No sandbox at all because the user turned it off in settings: the",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 6350,
+      "text": "// per-thread layer is moot, so don't show it.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 6352,
+      "text": "// Sandboxed by settings, but disabled for this thread: show the",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 6353,
+      "text": "// settings scope (greyed) for context above the disabled status.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 6368,
+      "text": "// Omit the per-thread section when it grants nothing extra.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 6641,
+      "text": "// A toggle would be dishonest for models that always think at every",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 6642,
+      "text": "// effort level: only offer the effort selector.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 6815,
+      "text": "// A click has no secondary confirm of its own, so",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 6816,
+      "text": "// it goes by the same modifier a picker row does.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7402,
+      "text": "/// A display-ready snapshot of a sandbox policy for the status tooltip.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7403,
+      "text": "///",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7404,
+      "text": "/// The opaque `HostFilesystemLocation`s in a policy are stringified up front,",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7405,
+      "text": "/// when this is built, so the tooltip state (which outlives the build and is",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7406,
+      "text": "/// captured by the lazy tooltip closure) never holds the locations' fds open.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7413,
+      "text": "/// The filesystem write-access portion of a [`SandboxPolicyDisplay`].",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7420,
+      "text": "/// A single writable entry to display in the sandbox tooltip: either a real host",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7421,
+      "text": "/// location (already stringified for display) or the Linux-only host-isolated",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7422,
+      "text": "/// `/tmp` overlay, which has no backing host path and is purely a label.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7426,
+      "text": "// Only ever constructed on Linux (the bwrap `--tmpfs /tmp` overlay), so the",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7427,
+      "text": "// variant is gated to match and avoid dead-code warnings elsewhere.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7433,
+      "text": "/// Display a policy verbatim (used for the per-thread overrides, which carry",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7434,
+      "text": "/// no implicit baseline grants). Takes the policy by reference and stringifies",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7435,
+      "text": "/// its locations immediately, so no fd is retained past this call.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7455,
+      "text": "/// Fold the always-granted baseline writable paths (the project's worktree",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7456,
+      "text": "/// roots, derived from the same source the terminal tool uses) and, on Linux,",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7457,
+      "text": "/// the host-isolated `/tmp` overlay into a settings policy for display. These",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7458,
+      "text": "/// are part of what the sandbox grants whenever it's active but aren't",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7459,
+      "text": "/// persistent-settings entries, so they're shown in the \"from your settings\"",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7460,
+      "text": "/// section rather than stored. A no-op when the fs is unrestricted (rendered as",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7461,
+      "text": "/// \"All paths\"), since there's nothing to scope.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7469,
+      "text": "// Dedup by display string. We deliberately don't open the locations'",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7470,
+      "text": "// fds to dedup by inode here: this is a display-only tooltip and the",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7471,
+      "text": "// string is the location's identity for that purpose. The string can",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7472,
+      "text": "// only diverge from the captured inode while a symlink-swap is",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7473,
+      "text": "// actively in progress, and in that case the bind validator refuses",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7474,
+      "text": "// to run the command at all (see the `sandbox` crate) — so showing the",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7475,
+      "text": "// requested path is always safe, and not worth a blocking syscall on",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7476,
+      "text": "// the render path.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7487,
+      "text": "// `mut` is only needed on Linux, where the isolated `/tmp` entry is",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7488,
+      "text": "// pushed below.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7492,
+      "text": "// The ephemeral, host-isolated tmpfs at /tmp is Linux-specific (the",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7493,
+      "text": "// bwrap `--tmpfs /tmp` overlay). It's a display-only label, not a",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7494,
+      "text": "// real host path, so it can't be a captured location.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7524,
+      "text": "/// Whether a policy grants nothing worth surfacing, used to decide whether to",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7525,
+      "text": "/// show the per-thread overrides section at all.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7544,
+      "text": "/// Rows for the write-access group: a message for the \"all\"/\"none\" cases, or one",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7545,
+      "text": "/// row per granted path.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7557,
+      "text": "// The display string was captured up front.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7568,
+      "text": "/// Rows for the network-access group: a message for the \"all\"/\"none\" cases, or",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7569,
+      "text": "/// one row per allowed domain.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 7659,
+      "text": "// Drop shadows render as a dark halo on transparent windows.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 7876,
+      "text": "// A canceled tool call that produced visible output is still worth",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 7877,
+      "text": "// showing, but one that was canceled before producing anything just",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 7878,
+      "text": "// renders as a useless \"Canceled\" card — hide those entirely.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 8251,
+      "text": "/// A turn ends when no further assistant output (message or tool call)",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 8252,
+      "text": "/// follows before the next user message, and it's finalized once a user",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 8253,
+      "text": "/// message follows it.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 8298,
+      "text": "// Not `Some(entry_ix)` for turn ends: a turn that only has thoughts would copy nothing",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 8299,
+      "text": "// but still show the copied state. The search stops at `entry_ix` when it has text.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 8478,
+      "text": "// The local slash commands the message editor should currently expose.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 8479,
+      "text": "// Kept in sync with the availability of the corresponding actions via",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 8480,
+      "text": "// `sync_local_commands`.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 8492,
+      "text": "// Pushes the current set of available local commands to the message",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 8493,
+      "text": "// editor so they appear in its slash-command popup.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 8523,
+      "text": "// Scroll to the provided user message, or fall back to the most recent one.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 8524,
+      "text": "// (Fallback: if no user message exists, scroll to the bottom.)",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 8688,
+      "text": "/// Hides the thread search bar, clears its highlights, and returns focus to",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 8689,
+      "text": "/// the message editor. Returns `true` if the search bar was visible.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 8722,
+      "text": "// Avoid re-entering `ThreadView` when search navigation is forwarded",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 8723,
+      "text": "// from a `ThreadView` action handler.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 8760,
+      "text": "// Re-focus an open bar unless it already owns focus.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 8822,
+      "text": "/// Ensures the list item count includes (or excludes) an extra item for the generating indicator",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9356,
+      "text": "// The RFD allows messages naming a session this conversation never learned about.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9423,
+      "text": "/// Opens the other participant of the session message at `entry_ix`, at its view of the",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9424,
+      "text": "/// message when the two views are linked.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9458,
+      "text": "/// How this conversation names another of its sessions, or `None` when it has no thread",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9459,
+      "text": "/// for that session.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9465,
+      "text": "// Read the thread through the conversation rather than its view: an expanded subagent",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9466,
+      "text": "// card renders the subagent's entries while the parent's view is being updated.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9484,
+      "text": "// The label's markdown source is a fenced code block (```\\n...\\n```);",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9485,
+      "text": "// strip the fences so the copy button yields just the command text.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9498,
+      "text": "// Soft-wrap the command instead of horizontally scrolling it: the card is",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9499,
+      "text": "// narrow, and in scroll mode a long command wraps anyway but its wrapped",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9500,
+      "text": "// lines don't pick up the code block's left padding. Wrap mode lays the",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9501,
+      "text": "// text out as a normal block inside the padded content box, so every",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9502,
+      "text": "// line (wrapped or not) is padded consistently.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9517,
+      "text": "// Suppress the code block's built-in copy button so we don't stack two",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9518,
+      "text": "// copy buttons on top of each other; the outer button below is the one",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9519,
+      "text": "// we want, because it copies the unfenced command text.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9767,
+      "text": "// (title, detail line, docs section slug)",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9776,
+      "text": "// The grant only exists because an earlier command failed to",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9777,
+      "text": "// create a sandbox; surface that same explanation here.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9802,
+      "text": "/// Find the first terminal tool call in the thread whose sandbox couldn't be",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9803,
+      "text": "/// created, so a later \"disabled for this thread\" warning can reuse the same",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9804,
+      "text": "/// explanation of *why* the sandbox failed.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9844,
+      "text": "// Give every tool-call subtree a unique element-id prefix derived from",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9845,
+      "text": "// the globally-unique tool call id and the layout. This single wrapper",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9846,
+      "text": "// is what keeps all the `entry_ix`-keyed element ids inside the card",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9847,
+      "text": "// collision-free, even when the same tool call is rendered in multiple",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9848,
+      "text": "// places at once (inline list + floating awaiting-permission row) or",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 9849,
+      "text": "// when subagent entries are inlined into the parent view's element tree.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10460,
+      "text": "/// A small \"Learn more\" link to the sandboxing docs, deep-linked to",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10461,
+      "text": "/// `section` when provided. Shared by the sandbox warning and the two",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10462,
+      "text": "/// sandbox approval prompts so the user can always reach an explanation of",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10463,
+      "text": "/// what they're being asked about.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10533,
+      "text": "// Align text with the allow/deny button icons below,",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10534,
+      "text": "// which sit at p_1 (container) + Base04 (button) ≈ px_2.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10625,
+      "text": "// Sort by the path that is actually granted (the resolved canonical",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10626,
+      "text": "// when present, else the requested path).",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10725,
+      "text": "// The command stays in the tool-call title above; here we show what the",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10726,
+      "text": "// command is asking for (paths / domains) and the agent's reason.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10755,
+      "text": "/// Scan the hosts and paths in a sandbox escalation request for surprising",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10756,
+      "text": "/// Unicode characters (homoglyphs, invisible characters, bidi overrides).",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10757,
+      "text": "/// Returns, for each offending value, the display string shown to the user",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10758,
+      "text": "/// and the distinct suspicious characters it contains. Hosts are decoded from",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10759,
+      "text": "/// Punycode first, so the display string is the Unicode form the user should",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10760,
+      "text": "/// scrutinize. Empty when nothing is surprising.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10772,
+      "text": "// Scan both the requested path and the resolved target (when they",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10773,
+      "text": "// differ), so a confusable in either the shown request or the real",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10774,
+      "text": "// grant destination is surfaced.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10790,
+      "text": "/// Whether the surprising-Unicode warning is enabled in settings (on by",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10791,
+      "text": "/// default). When off, prompts neither show the banner nor gate their allow",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10792,
+      "text": "/// buttons on it.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10799,
+      "text": "/// Whether this tool call's sandbox escalation shows surprising Unicode that",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10800,
+      "text": "/// the user hasn't acknowledged yet. While true, the prompt's allow buttons",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10801,
+      "text": "/// stay disabled so the user can't grant access to a lookalike target",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10802,
+      "text": "/// without first ticking the acknowledgement checkbox.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10819,
+      "text": "/// Red banner warning that a requested domain or path contains surprising",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10820,
+      "text": "/// Unicode characters, with a checkbox the user must tick to unlock the",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10821,
+      "text": "/// allow buttons. See [`Self::sandbox_confusables_block_allow`].",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10927,
+      "text": "// The command itself is shown in the tool-call header (a collapsible",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10928,
+      "text": "// command), so here we only explain *why* the sandbox couldn't be",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10929,
+      "text": "// created — the user needs both to decide whether to run unsandboxed.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10971,
+      "text": "// The path that is actually granted is the resolved canonical target.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10972,
+      "text": "// When the request went through a symlink to a *different* target, both",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10973,
+      "text": "// paths are shown, each explicitly captioned, so it's unmistakable which",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10974,
+      "text": "// string was requested and which location write access is really granted",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10975,
+      "text": "// to.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10978,
+      "text": "// A genuine symlink/junction redirect is just a plain inequality between",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 10979,
+      "text": "// the request and its resolved canonical.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 11017,
+      "text": "// Not a genuine redirect: show what the user asked for (e.g.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 11018,
+      "text": "// the `C:\\...` path), not the internal Linux canonical.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 11032,
+      "text": "// When true, the \"allow\" choices are disabled (e.g. an unacknowledged",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 11033,
+      "text": "// surprising-Unicode warning is showing). \"Deny\"/\"Retry\" stay enabled.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 11385,
+      "text": "// Granularity choices: \"Always for terminal\", \"Only this time\"",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 11503,
+      "text": "// The sandbox-fallback prompt offers a \"Retry\" option",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 11504,
+      "text": "// that re-attempts creating the sandbox; it isn't an",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 11505,
+      "text": "// allow/deny choice, so give it its own icon and no",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 11506,
+      "text": "// keybinding.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 11551,
+      "text": "// An \"allow\" choice is disabled while a surprising-Unicode",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 11552,
+      "text": "// warning is unacknowledged; \"deny\"/\"retry\" stay enabled.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 11755,
+      "text": "// Concentric border radius",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 11868,
+      "text": "// ACP numbers lines from 1; editor rows start at 0.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 12040,
+      "text": "// The reference is display-only, so a session this conversation has no thread for",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 12041,
+      "text": "// is shown rather than loaded.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 12161,
+      "text": "// Split off an optional `#L<line>` fragment so the path still resolves.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 12806,
+      "text": "/// Returns whether the card is expanded afterwards.",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 12883,
+      "text": "// Include the card id so the same subagent session",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 12884,
+      "text": "// rendered in multiple parent cards gets distinct element",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 12885,
+      "text": "// ids for its inlined entries (avoids duplicate a11y ids).",
+      "v_files": [
+        "conversation/thread_entries_comments.v"
+      ]
+    },
+    {
+      "source_line": 13322,
+      "text": "// For native agent (Zed Agent), use the specific model name (e.g., \"Claude 3.5 Sonnet\")",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 13323,
+      "text": "// For ACP agents, use the agent name (e.g., \"Claude Agent\", \"Gemini CLI\")",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 13324,
+      "text": "// This provides better clarity about what refused the request",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 13332,
+      "text": "// ACP agent - use the agent name (e.g., \"Claude Agent\", \"Gemini CLI\")",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 13396,
+      "text": "// Zooming a diagram grows/shrinks its block; pause tail-following so the",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 13397,
+      "text": "// viewport stays put instead of snapping back to the bottom. The list",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 13398,
+      "text": "// resumes following on its own once the content returns to the bottom.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 13797,
+      "text": "// When auto-compaction is available (the model's context window is large",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 13798,
+      "text": "// enough), the thread is compacted automatically before it reaches the",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 13799,
+      "text": "// limit, so there's no need to warn the user. Models with a context",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 13800,
+      "text": "// window that's too small can't be auto-compacted, so we fall back to",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 13801,
+      "text": "// the normal warning.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 13851,
+      "text": "/// Returns the model to offer as a downgrade target when the current model",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 13852,
+      "text": "/// requires data retention consent (e.g. Opus 4.8 for Fable).",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 13920,
+      "text": "// Resume the failed turn only once the in-memory settings reflect",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 13921,
+      "text": "// consent, otherwise the resent request would be rejected again.",
+      "v_files": [
+        "conversation/thread_controls_comments.v"
+      ]
+    },
+    {
+      "source_line": 14142,
+      "text": "// Keep the message editor's local slash commands in sync with the",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14143,
+      "text": "// current availability of feedback/sharing, which can change between",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14144,
+      "text": "// renders (settings, connection state, feature flags).",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14179,
+      "text": "// Esc can arrive as `editor::Cancel` from the query editor.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14664,
+      "text": "// Percent escapes in bare paths are ambiguous: prefer the decoded",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14665,
+      "text": "// interpretation, falling back to the literal one (e.g. a file",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14666,
+      "text": "// actually named `a%20b.rs`) only when the decoded path doesn't",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14667,
+      "text": "// resolve in the project but the literal one does.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14769,
+      "text": "/// The first markdown heading, used as the collapsed summary of a markdown plan.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14853,
+      "text": "/// Returns the name of the leading built-in (native-category) slash command —",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14854,
+      "text": "/// e.g. `compact` for `/compact` or `/compact summarize the API work` — whether",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14855,
+      "text": "/// or not the user typed any trailing text after it. Built-in commands ignore",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14856,
+      "text": "/// trailing arguments, so the caller sends the bare command and queues any",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14857,
+      "text": "/// remainder rather than discarding it. Commands from MCP servers and ACP",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14858,
+      "text": "/// agents are excluded: their trailing text is a real argument the agent",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14859,
+      "text": "/// consumes.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14860,
+      "text": "///",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14861,
+      "text": "/// Native commands run a turn that produces its own thread entry, so the typed",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14862,
+      "text": "/// command is never echoed as a user message (see `send_command_queueing_remainder`).",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14878,
+      "text": "/// Removes a leading `/command_name` token from `text`, returning the trimmed",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    },
+    {
+      "source_line": 14879,
+      "text": "/// remainder. Falls back to the trimmed input if the prefix isn't present.",
+      "v_files": [
+        "conversation/thread_root_comments.v"
+      ]
+    }
+  ]
+}

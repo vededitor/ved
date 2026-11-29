@@ -56,7 +56,7 @@ pub mut:
 	message  string
 }
 
-// thread_view::PermissionSelection is outside the selected source file.
+// thread_view.rs:683-731 — shared permission dropdown selection.
 pub enum PermissionSelectionKind {
 	choice
 	selected_patterns

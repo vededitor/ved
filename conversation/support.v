@@ -34,6 +34,10 @@ pub mut:
 pub struct ViewContext {
 pub mut:
 	acp                    acpthread.App
+	thread_core            ThreadCoreContext
+	thread_controls        ThreadControlsContext
+	thread_entries         ThreadEntryContext
+	thread_runtime         ThreadRuntimeContext
 	ui                     UiEnvironment
 	events                 []ViewEvent
 	effects                []HostEffect

@@ -271,15 +271,12 @@ pub fn (view &ConversationView) copy_saved_input_button(mut cx ViewContext) UiEl
 	}
 }
 
-pub fn (view &ConversationView) request_copy_saved_input(mut cx ViewContext) {
-	cx.effect(HostEffect{
-		kind:    'serialize_thread_recovery'
-		payload: {
-			'root_session_id':   json2.encode(view.root_session_id)
-			'recovery':          json2.encode(view.recovery)
-			'saved_submissions': json2.encode(view.saved_submissions)
-		}
-	})
+pub fn (mut view ConversationView) request_copy_saved_input(mut window Window, mut cx ViewContext) {
+	saved := ThreadRecovery.to_json(view.root_session_id, view.recovery, view.saved_submissions.clone()) or {
+		view.complete_copy_saved_input(none, err.msg(), mut window, mut cx)
+		return
+	}
+	view.complete_copy_saved_input(saved, none, mut window, mut cx)
 }
 
 pub fn (mut view ConversationView) complete_copy_saved_input(saved ?string, failure ?string, mut window Window, mut cx ViewContext) {

@@ -39,8 +39,8 @@ pub fn (view &ConversationView) title(cx &ViewContext) string {
 
 // conversation_view.rs:2034
 pub fn (mut view ConversationView) cancel_generation(mut cx ViewContext) {
-	if active := view.active_thread() {
-		active.operation('thread_view.cancel_generation', {}, mut cx)
+	if mut active := view.active_thread() {
+		active.cancel_generation(mut cx)
 	}
 }
 
@@ -92,9 +92,9 @@ pub fn (mut view ConversationView) handle_thread_event(acp_thread &acpthread.Acp
 			if !is_subagent { view.send_queued_after_confirmed_idle(mut window, mut cx) }
 		}
 		.status_changed {
-			if active := view.thread_view(session_id.clone()) {
-				active.operation('thread_view.sync_reported_activity', {}, mut cx)
-				active.operation('thread_view.sync_generating_indicator', {}, mut cx)
+			if mut active := view.thread_view(session_id.clone()) {
+				active.sync_reported_activity(mut cx)
+				active.sync_generating_indicator(&cx)
 			}
 		}
 		.submission_updated {
@@ -102,9 +102,7 @@ pub fn (mut view ConversationView) handle_thread_event(acp_thread &acpthread.Acp
 				if acp_thread.latest_submission_id() == ?u64(event.submission_id) {
 					active.current_submission = event.submission_id
 				}
-				active.operation('thread_view.sync_submission_reveal', {
-					'submission_id': event.submission_id.str()
-				}, mut cx)
+				active.sync_submission_reveal(event.submission_id, mut cx)
 				cx.notify()
 			}
 		}
@@ -124,11 +122,9 @@ pub fn (mut view ConversationView) handle_thread_event(acp_thread &acpthread.Acp
 					'entry_focus_index': index.str()
 				}, mut cx)
 				active.list_state.count++
-				active.operation('thread_view.sync_elicitation_state_for_entry', {
-					'index': index.str()
-				}, mut cx)
-				active.operation('thread_view.sync_editor_mode', {}, mut cx)
-				active.operation('thread_view.sync_generating_indicator', {}, mut cx)
+				active.sync_elicitation_state_for_entry(index, mut window, mut cx)
+				active.sync_editor_mode(mut cx)
+				active.sync_generating_indicator(&cx)
 			}
 		}
 		.entry_updated {
@@ -141,15 +137,13 @@ pub fn (mut view ConversationView) handle_thread_event(acp_thread &acpthread.Acp
 					'end':   (event.index + 1).str()
 				}, mut cx)
 				active.list_state.pending_measurements << event.index
-				if active.editing_message == ?int(event.index) && !(active.can_edit_user_messages[event.index] or { false }) {
+				if active.editing_message == ?int(event.index) && !active.can_edit_user_message(event.index, &cx) {
 					active.editing_message = none
 					cx.notify()
 				}
-				active.operation('thread_view.sync_elicitation_state_for_entry', {
-					'index': event.index.str()
-				}, mut cx)
-				active.operation('thread_view.auto_expand_streaming_thought', {}, mut cx)
-				active.operation('thread_view.sync_generating_indicator', {}, mut cx)
+				active.sync_elicitation_state_for_entry(event.index, mut window, mut cx)
+				active.auto_expand_streaming_thought(mut cx)
+				active.sync_generating_indicator(&cx)
 			}
 		}
 		.entries_removed {
@@ -169,7 +163,7 @@ pub fn (mut view ConversationView) handle_thread_event(acp_thread &acpthread.Acp
 				} else {
 					0
 				}
-				active.operation('thread_view.sync_editor_mode', {}, mut cx)
+				active.sync_editor_mode(mut cx)
 			}
 		}
 		.subagent_spawned {
@@ -181,9 +175,16 @@ pub fn (mut view ConversationView) handle_thread_event(acp_thread &acpthread.Acp
 		// redraws them.
 		.subagent_association_updated {}
 		.tool_authorization_requested {
+			if mut active := view.thread_view(session_id.clone()) {
+				active.handle_thread_constructor_acp_event(event, mut cx)
+			}
 			view.notify_with_sound('Waiting for tool confirmation', 'info', mut window, mut cx)
 		}
-		.tool_authorization_received {}
+		.tool_authorization_received {
+			if mut active := view.thread_view(session_id.clone()) {
+				active.handle_thread_constructor_acp_event(event, mut cx)
+			}
+		}
 		.elicitation_requested {
 			view.notify_with_sound('Waiting for input', 'info', mut window, mut cx)
 		}
@@ -195,7 +196,7 @@ pub fn (mut view ConversationView) handle_thread_event(acp_thread &acpthread.Acp
 		}
 		.stopped {
 			if acp_thread.uses_reported_activity() {
-				if active := view.thread_view(session_id.clone()) {
+				if mut active := view.thread_view(session_id.clone()) {
 					active.report_activity_completion(event.stop_reason, event.activity_duration, mut cx)
 				}
 			}
@@ -205,15 +206,15 @@ pub fn (mut view ConversationView) handle_thread_event(acp_thread &acpthread.Acp
 			if mut active := view.thread_view(session_id.clone()) {
 				if acp_thread.status() != .generating {
 					if acp_thread.uses_reported_activity() {
-						active.operation('thread_view.sync_follow_agent_state', {}, mut cx)
+						active.sync_follow_agent_state(mut cx)
 					}
 					active.thread_retry_status = none
-					active.operation('thread_view.clear_auto_expand_tracking', {}, mut cx)
+					active.clear_auto_expand_tracking(mut cx)
 					if active.list_state.follow_tail {
 						active.operation('list_state.scroll_to_end', {}, mut cx)
 					}
 				}
-				active.operation('thread_view.sync_generating_indicator', {}, mut cx)
+				active.sync_generating_indicator(&cx)
 			}
 			if is_subagent && event.stop_reason == ?acpthread.AcpStopReason(.end_turn) {
 				if mut active := view.thread_view(session_id.clone()) {
@@ -278,7 +279,7 @@ pub fn (mut view ConversationView) handle_thread_event(acp_thread &acpthread.Acp
 						active.operation('list_state.scroll_to_end', {}, mut cx)
 					}
 				}
-				active.operation('thread_view.sync_generating_indicator', {}, mut cx)
+				active.sync_generating_indicator(&cx)
 			}
 			if !is_subagent {
 				view.notify_with_sound('Agent stopped due to an error', 'warning', mut window, mut cx)
@@ -300,10 +301,8 @@ pub fn (mut view ConversationView) handle_thread_event(acp_thread &acpthread.Acp
 		}
 		.title_updated {
 			title := view.title_override(&cx) or { acp_thread.title() or { default_thread_title } }
-			if active := view.thread_view(session_id.clone()) {
-				active.operation('thread_view.sync_title_editor', {
-					'title': title
-				}, mut cx)
+			if mut active := view.thread_view(session_id.clone()) {
+				active.sync_title_editor(title, mut window, mut cx)
 			}
 			cx.notify()
 		}
@@ -313,12 +312,8 @@ pub fn (mut view ConversationView) handle_thread_event(acp_thread &acpthread.Acp
 			}
 		}
 		.token_usage_updated {
-			if active := view.thread_view(session_id.clone()) {
-				active.operation('thread_view.update_turn_tokens', {
-					'kind':                event.output_tokens.kind.str()
-					'activity_generation': event.output_tokens.activity_generation.str()
-					'output_tokens':       event.output_tokens.output_tokens.str()
-				}, mut cx)
+			if mut active := view.thread_view(session_id.clone()) {
+				active.update_turn_tokens(event.output_tokens, mut cx)
 			}
 		}
 		.available_commands_updated {

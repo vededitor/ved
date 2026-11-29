@@ -39,11 +39,13 @@ pub mut:
 
 pub struct CodeSpanWorktree implements IClone {
 pub mut:
-	id         string
-	abs_path   string
-	path_style acpthread.PathStyle
-	visible    bool = true
-	entries    map[string]bool
+	id             string
+	abs_path       string
+	path_style     acpthread.PathStyle
+	visible        bool = true
+	is_single_file bool
+	root_name      string
+	entries        map[string]bool
 }
 
 pub struct PathWithPosition implements IClone {

@@ -1,5 +1,66 @@
 # Validation
 
+## Sixth source: ThreadView
+
+The sixth translation extends the existing `conversation` module with `crates/agent_ui/src/conversation_view/thread_view.rs` from the depth-one Zed checkout at `1ee5d079e0c70319134f3579db345be210b808bb`. The file contains **666,096 bytes and 16,230 lines**; its prefix through line 14,888 contains **613,498 bytes**. The inventory records **315 production function entries**, **seven excluded test-only entries**, and **376 source-prefix comments**. The embedded test module at lines 578–680, the trailing test module at lines 14,889–16,230, and a separate test-only helper are excluded from the translated logic.
+
+The build continues to produce five libraries because `ThreadView` and `ConversationView` share a module. `scripts/build.sh` checks the whole `conversation` module with `-ownership -enable-globals -nocache`, builds its shared library with the same ownership flags, and compiles the combined example. `main.v` constructs a `ThreadView` from a populated ACP thread and renders its typed element tree alongside the earlier examples.
+
+```sh
+python3 scripts/check_translation.py
+V_COMPILER=/absolute/path/to/v ./scripts/build.sh
+```
+
+The checker verifies all six function inventories and compares every ThreadView comment to its indexed V ledger. This is a source-coverage and comment-preservation audit. The compiler remains **V 0.5.2 7fc0a72**, pinned at `7fc0a72b4dedc8855ccb539f41831ba0ecb49a76`; ownership checks remain enabled throughout.
+
+No tests were written, ported, or run for the sixth source. The existing Git panel test files and runner are unchanged. The records below describe earlier fourth/fifth-port validation and are retained as historical results, not sixth-port test runs.
+
+Manual sixth-source review covered queue FIFO identity and cancellation absorption, protected-draft restoration, idle/config-option precedence, captured permission and tool-call identifiers, compaction expansion, source-local callback dispatch, model speed and thinking controls, sandbox refresh identity, exact issue-dismissal matching, and error retry sequencing. Retention consent retries only after settings persistence and the in-memory update finish; model fallback retries only after model selection succeeds. Source comments and mapped declarations are cross-referenced in [the ThreadView translation map](thread_view_translation_map.json) and [comment manifest](thread_view_comment_preservation.json).
+
+### Final sixth-source build results
+
+The following final commands both completed with **exit status 0** on 2026-11-29:
+
+```sh
+v -ownership -enable-globals -nocache -message-limit 1000 -shared -o build/libconversation.so conversation
+v -ownership -enable-globals -nocache -message-limit 1000 -o build/zed_acp_thread .
+```
+
+The final builds emitted immutable-entity/interior-mutation and unused-parameter/helper notices, with no errors or warnings. No ownership flags were disabled and no unsafe blocks were introduced. The shared library includes the sixth source's entry points; the executable imports all five modules.
+
+The combined build exercised additional render call paths and exposed retained session/focus strings that needed explicit clones. Its generated C also exposed two pinned-compiler representation problems: a nested optional tuple in the existing ACP session-link helper, and a sum-type smartcast clone in thread error handling. A named payload preserves the two optional session-link fields, and a concrete borrowed helper clones the actual ThreadError payload. The final builds above include both fixes.
+
+`python3 scripts/check_translation.py` completed with exit status 0. It reports **315 production mappings, seven excluded test helpers and all 376 source-prefix comments** for ThreadView; all five prior inventories also pass. The pinned source hash/size/line count were verified, and regenerating `top50.txt` with `--limit 100` produced an identical file. Existing test files were unchanged and no tests were run.
+
+The combined example completed with **exit status 0** and produced:
+
+```text
+## User
+
+Show the translated thread model.
+
+## Assistant
+
+The transcript, streaming text, metadata, plans, permissions and tool-call state are V code.
+
+
+External GUI, protocol transport, project persistence and terminal backends require adapters.
+Conversation view: Loading…; layout: v_flex; queued selection: true
+Pending host operations: 7
+Thread view: local-example; entries: 2; layout: v_flex
+Pending thread host operations: 13
+Workspace title: zed.v — Zed; layout: column; panes: 1
+Pending workspace host operations: 10
+LSP store: local; buffers: 1; formatting pending: true
+Pending LSP host requests: 2
+Git panel: 1 changed file(s); layout: column; suggested commit: Update main.v
+Pending Git panel host operations: 14
+```
+
+The ThreadView example constructs the translated view over a two-entry ACP transcript and builds its layout tree. Its host-operation records remain pending for external services; running the example performs no GUI, agent-network or project-write operations.
+
+## Prior fourth/fifth-port validation
+
 This document preserves the completed validation records for the fourth LSP port and the concurrent fifth Git panel port, using **V 0.5.2 7fc0a72**, pinned at `7fc0a72b4dedc8855ccb539f41831ba0ecb49a76`, on 2026-11-29. The final LSP shared library and merged five-module executable both built successfully, and the combined example completed with exit status 0.
 
 No tests were written, ported, or run for the fourth LSP port or this integration. The Git panel regression section preserves prior results from the separate fifth-port implementation at [commit `3208a2488f11d4a0e7714613d8e586555ae77f4c`](https://github.com/vlang/zed.v/commit/3208a2488f11d4a0e7714613d8e586555ae77f4c); those tests were not rerun for the fourth port or the merge.

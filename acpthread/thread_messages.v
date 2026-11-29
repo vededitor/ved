@@ -59,11 +59,11 @@ pub fn (self &AcpThread) linked_session_message(message &SessionMessage, message
 			if entry.kind != .session_message || entry.session.identity.kind != .keyed { continue }
 			view_id := entry.session.identity.id or { continue }
 			if view_id != ref_id { continue }
-			participant, back_reference := other_session_message_view(&entry.session, own_session_id.clone(), message_is_outgoing) or { return none }
-			if known := participant {
+			linked_view := other_session_message_view(&entry.session, own_session_id.clone(), message_is_outgoing) or { return none }
+			if known := linked_view.participant {
 				if known != message_session_id { return none }
 			}
-			if back := back_reference {
+			if back := linked_view.reference {
 				if back != message_id { return none }
 			}
 			return index
@@ -74,9 +74,9 @@ pub fn (self &AcpThread) linked_session_message(message &SessionMessage, message
 	// so it only identifies message when that participant is known.
 	for index, entry in self.entries {
 		if entry.kind != .session_message { continue }
-		participant, back_reference := other_session_message_view(&entry.session, own_session_id.clone(), message_is_outgoing) or { continue }
-		if known := participant {
-			if back := back_reference {
+		linked_view := other_session_message_view(&entry.session, own_session_id.clone(), message_is_outgoing) or { continue }
+		if known := linked_view.participant {
+			if back := linked_view.reference {
 				if known == message_session_id && back == message_id { return index }
 			}
 		}
@@ -86,16 +86,27 @@ pub fn (self &AcpThread) linked_session_message(message &SessionMessage, message
 
 // A view of the same message here is on the other side. Returns that view's
 // participant in message_session_id's place, when known, and its reference back.
-fn other_session_message_view(view &SessionMessage, own_session_id string, message_is_outgoing bool) ?(?string, ?string) {
+// A named payload preserves both nested options without the pinned compiler's
+// optional-tuple C generation wrapping an already optional string a second time.
+struct OtherSessionMessageView implements IClone {
+	participant ?string
+	reference   ?string
+}
+
+fn other_session_message_view(view &SessionMessage, own_session_id string, message_is_outgoing bool) ?OtherSessionMessageView {
 	side := view.side(own_session_id)
 	if side.kind == .incoming && message_is_outgoing {
-		return side.participant, view.sender_message_id
+		return OtherSessionMessageView{ participant: side.participant, reference: view.sender_message_id }
 	}
 	if side.kind == .outgoing && !message_is_outgoing {
-		return side.participant, view.recipient_message_id
+		return OtherSessionMessageView{ participant: side.participant, reference: view.recipient_message_id }
 	}
-	if side.kind == .unknown && message_is_outgoing { return ?string(none), view.sender_message_id }
-	if side.kind == .unknown { return ?string(none), view.recipient_message_id }
+	if side.kind == .unknown && message_is_outgoing {
+		return OtherSessionMessageView{ reference: view.sender_message_id }
+	}
+	if side.kind == .unknown {
+		return OtherSessionMessageView{ reference: view.recipient_message_id }
+	}
 	return none
 }
 
