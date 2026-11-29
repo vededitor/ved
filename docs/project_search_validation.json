@@ -1,0 +1,163 @@
+{
+  "validated_at_utc": "2026-11-29T11:26:38.940742+00:00",
+  "source": "crates/search/src/project_search.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_sha256": "e0200809091c9f50d1ccaf3138dc4a1c817ca5073d5e524b4748914cd353f431",
+  "production_functions": 127,
+  "excluded_test_helpers": 2,
+  "comments": 63,
+  "compiler": {
+    "version": "V 0.5.2",
+    "commit": "7fc0a72b4dedc8855ccb539f41831ba0ecb49a76",
+    "sha256": "fdd32a2e9ce09e36acc3b0a51393fe018256788a572c5e9614ea258a95b6eacd",
+    "patch": "scripts/toolchain/v-prealloc-map-rehash.patch",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel"
+    ]
+  },
+  "checks": [
+    {
+      "command": "v_ownership -ownership -enable-globals -nocache -no-parallel -check -shared projectsearch",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notices": 0
+    },
+    {
+      "command": "v_ownership -ownership -enable-globals -nocache -no-parallel -shared -o build/libprojectsearch.so projectsearch",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notices": 0
+    },
+    {
+      "command": "V_COMPILER=v_ownership bash scripts/test_projectsearch.sh",
+      "exit_code": 0,
+      "tests": 29,
+      "errors": 0,
+      "warnings": 0,
+      "notices": 0
+    },
+    {
+      "command": "check_translation.check(projectsearch, project_search_translation_map.json, project_search_source_inventory.json, 127)",
+      "exit_code": 0,
+      "production_mappings": 127,
+      "excluded_helpers": 2
+    },
+    {
+      "command": "exact source comment marker/text comparison",
+      "exit_code": 0,
+      "comments": 63
+    },
+    {
+      "command": "compare generated Uppercase ranges with decoded Rust 1.100.0 Unicode 18 source",
+      "exit_code": 0,
+      "ranges": 678,
+      "codepoints": 2026
+    }
+  ],
+  "test_names": [
+    "test_glob_splitting_and_unicode_properties",
+    "test_query_errors_are_aggregated_and_whitespace_filters_are_preserved",
+    "test_signature_sorts_open_buffers_and_captures_full_path_policy",
+    "test_debounce_smartcase_same_signature_and_empty_query_clear",
+    "test_dirty_editor_blocks_debounce_and_prompt_cancellation_preserves_search",
+    "test_save_before_search_waits_for_save_completion_and_logs_failure",
+    "test_stream_reuse_keeps_suffix_until_finish_and_preserves_unchanged_anchors",
+    "test_out_of_order_duplicate_buffer_replaces_its_confirmed_ranges_once",
+    "test_stream_activity_limit_and_empty_completion_are_distinct",
+    "test_foreground_reuse_batches_stop_at_sixty_four_buffers",
+    "test_ingress_invalid_later_buffer_does_not_leak_earlier_lease",
+    "test_cancelled_generation_rejects_late_reply_and_drops_payloads",
+    "test_stale_buffers_distinguish_deleted_untitled_open_and_shared",
+    "test_clone_has_independent_model_excerpts_and_no_live_search_task",
+    "test_replace_all_applies_real_native_transaction_and_next_wrap_guard",
+    "test_replace_wait_flags_differ_for_typing_and_confirmed_search",
+    "test_history_draft_restore_and_editor_navigation_guard",
+    "test_toolbar_focus_cycle_and_render_callbacks_use_live_entity_identity",
+    "test_modal_actions_propagate_and_deploy_respects_active_pane",
+    "test_standalone_smoke_and_unavailable_native_adapters",
+    "test_handoff_waits_for_full_chunk_and_nonreuse_anchors_complete_in_order",
+    "test_handoff_of_already_closed_receiver_finishes_on_reattach",
+    "test_released_view_callbacks_are_inert_and_weak_language_load_is_cancelled",
+    "test_draining_native_queue_does_not_drop_or_leak_strong_captures",
+    "test_failed_native_preparation_preserves_previous_results_and_records_failure",
+    "test_active_queries_retain_open_buffer_entities_until_query_drop",
+    "test_retained_editor_keeps_native_multibuffer_and_its_buffers_alive",
+    "test_unclaimed_transferred_receiver_can_be_cancelled_without_leases",
+    "test_pinned_placeholders_and_unicode_tab_title_truncation"
+  ],
+  "artifacts": {
+    "build/libprojectsearch.so": {
+      "bytes": 525104,
+      "sha256": "40f396b088f4827adb5f015ce03251a3b38f31f328868b82c4df2471c533782b"
+    },
+    "build/projectsearch_project_search_test": {
+      "bytes": 2154762,
+      "sha256": "eaaecfdfc1079260e171b9208b44480d2f38235fedc1ad86cbcc6cc7af2c7a5b"
+    }
+  },
+  "v_files": {
+    "projectsearch/bar.v": {
+      "lines": 284,
+      "sha256": "ea99771613aab328989fa90c20072b3166f15038a6f84e5a5e703381653880be"
+    },
+    "projectsearch/item.v": {
+      "lines": 168,
+      "sha256": "19150dec209bfac37b3bf850ee77dcca27a53f1a1c657b5b4f48d4fdd1a79253"
+    },
+    "projectsearch/model.v": {
+      "lines": 374,
+      "sha256": "7d082eb8752c315cc35de1261d193eab4d28ef6bd7b8fad95a81fc15aca1bada"
+    },
+    "projectsearch/project_search_test.v": {
+      "lines": 831,
+      "sha256": "1b8f2126db58d6ee75aae5f028347c7568f308804e9ece0e9c5ba7de84d728a9"
+    },
+    "projectsearch/render.v": {
+      "lines": 368,
+      "sha256": "c278a4ff5fac57082c0b46e25213b1a938035df196e3f1082f444789f67d4f48"
+    },
+    "projectsearch/runtime.v": {
+      "lines": 636,
+      "sha256": "5278fc67a414b55dd9fcc8b16d7717467eb52377f685d022635d5a880c3a1b1e"
+    },
+    "projectsearch/smoke.v": {
+      "lines": 31,
+      "sha256": "89cd71aff56212d2990bb8e4d8494d15057a28e0c77cbf241320cb8d8b457219"
+    },
+    "projectsearch/source_comments.v": {
+      "lines": 193,
+      "sha256": "63e38670c28cb324a92231ea147c5ae87e12d0e5d2b9eee6e6e920f5ec18963f"
+    },
+    "projectsearch/stream.v": {
+      "lines": 419,
+      "sha256": "f95c353856a538045a28adc361888514738fbe8c31b85f03d1df2ee73945be4b"
+    },
+    "projectsearch/types.v": {
+      "lines": 838,
+      "sha256": "5671fbbcfc8120db6479235f38a9ccb356a4f4140a520cc2cbe850dd2ec77f04"
+    },
+    "projectsearch/unicode_uppercase.v": {
+      "lines": 714,
+      "sha256": "d3a8077b78349d480e9302b4cf46526240d5a060eb43971f0275b3aedc728a57"
+    },
+    "projectsearch/unicode_whitespace.v": {
+      "lines": 19,
+      "sha256": "7dad5f551979309c41955f4716839f76c9fdd73e8785f33430da6dff05e5de8f"
+    },
+    "projectsearch/view.v": {
+      "lines": 787,
+      "sha256": "fbbf7e50bf8639b1506836296f219a50a69d762b00af38e2f7f2ca3f3079a5ff"
+    },
+    "projectsearch/workspace.v": {
+      "lines": 296,
+      "sha256": "b58330d78264eff80b3a612fea2edd8775eca22499541d6c3269421d6bfc5506"
+    }
+  },
+  "native_integration": "Typed native fixtures; no live Zed/GPUI integration claimed.",
+  "combined_build": "Owned and recorded by root integration workflow."
+}

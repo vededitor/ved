@@ -1,0 +1,5126 @@
+{
+  "source": "crates/agent/src/thread.rs",
+  "comments": [
+    {
+      "source_line": 122,
+      "text": "/// Auto-compaction is only available for models whose context window is at least",
+      "marker": "thread.rs:L122:C001",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 123,
+      "text": "/// this large. For smaller models there isn't enough headroom for a compaction",
+      "marker": "thread.rs:L123:C002",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 124,
+      "text": "/// pass to be worthwhile, so we leave the thread uncompacted and let the UI warn",
+      "marker": "thread.rs:L124:C003",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 125,
+      "text": "/// the user instead.",
+      "marker": "thread.rs:L125:C004",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 128,
+      "text": "// Using the heuristic that 1 token is about 4 bytes, keep the last 80K bytes of user-message content (~20k tokens).",
+      "marker": "thread.rs:L128:C005",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 131,
+      "text": "/// Returned when a turn is attempted but no language model has been selected.",
+      "marker": "thread.rs:L131:C006",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 143,
+      "text": "/// Context passed to a subagent thread for lifecycle management",
+      "marker": "thread.rs:L143:C007",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 146,
+      "text": "/// ID of the parent thread",
+      "marker": "thread.rs:L146:C008",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 149,
+      "text": "/// Current depth level (0 = root agent, 1 = first-level subagent, etc.)",
+      "marker": "thread.rs:L149:C009",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 152,
+      "text": "/// How each run of this subagent ended, so its cards keep their outcomes after a reload.",
+      "marker": "thread.rs:L152:C010",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 157,
+      "text": "/// How one run of a subagent ended.",
+      "marker": "thread.rs:L157:C011",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 160,
+      "text": "/// The number of entries in the subagent's transcript when the run ended.",
+      "marker": "thread.rs:L160:C012",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 165,
+      "text": "/// The ID of the user prompt that initiated a request.",
+      "marker": "thread.rs:L165:C013",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 166,
+      "text": "///",
+      "marker": "thread.rs:L166:C014",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 167,
+      "text": "/// This equates to the user physically submitting a message to the model (e.g., by pressing the Enter key).",
+      "marker": "thread.rs:L167:C015",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 445,
+      "text": "// Deprecated: keeps legacy rule mentions as context.",
+      "marker": "thread.rs:L445:C016",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 736,
+      "text": "// Surprisingly, the API fails if we return an empty string here.",
+      "marker": "thread.rs:L736:C017",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 737,
+      "text": "// It thinks we are sending a tool use without a tool result.",
+      "marker": "thread.rs:L737:C018",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 784,
+      "text": "/// The session ID of this subagent thread",
+      "marker": "thread.rs:L784:C019",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 786,
+      "text": "/// The current number of entries in the thread.",
+      "marker": "thread.rs:L786:C020",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 787,
+      "text": "/// Useful for knowing where the next turn will begin",
+      "marker": "thread.rs:L787:C021",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 789,
+      "text": "/// Runs a turn for a given message and returns both the response and the index of that output message.",
+      "marker": "thread.rs:L789:C022",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 821,
+      "text": "/// Creates an independent sibling thread visible in the agent sidebar.",
+      "marker": "thread.rs:L821:C023",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 822,
+      "text": "/// Unlike subagents, sibling threads are first-class threads that persist",
+      "marker": "thread.rs:L822:C024",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 823,
+      "text": "/// and run in parallel without reporting results back to the parent.",
+      "marker": "thread.rs:L823:C025",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 836,
+      "text": "/// Lists the agents and models available for use with `create_sibling_thread`.",
+      "marker": "thread.rs:L836:C026",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 845,
+      "text": "/// A request to create a new sibling thread.",
+      "marker": "thread.rs:L845:C027",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 848,
+      "text": "/// A short title for the new thread, shown in the sidebar.",
+      "marker": "thread.rs:L848:C028",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 850,
+      "text": "/// The initial prompt to send to the new thread.",
+      "marker": "thread.rs:L850:C029",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 852,
+      "text": "/// Optional agent ID to use. Defaults to the native Zed agent.",
+      "marker": "thread.rs:L852:C030",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 854,
+      "text": "/// Optional model override, as `provider/model-id`.",
+      "marker": "thread.rs:L854:C031",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 855,
+      "text": "/// Defaults to the user's configured default model for the agent.",
+      "marker": "thread.rs:L855:C032",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 857,
+      "text": "/// Whether to create the thread in a new git worktree workspace.",
+      "marker": "thread.rs:L857:C033",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 859,
+      "text": "/// Optional worktree directory name. When `None`, the UI generates a",
+      "marker": "thread.rs:L859:C034",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 860,
+      "text": "/// random non-colliding name (matching the manual \"Create worktree\"",
+      "marker": "thread.rs:L860:C035",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 861,
+      "text": "/// flow). Only relevant when `use_new_worktree` is true.",
+      "marker": "thread.rs:L861:C036",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 863,
+      "text": "/// Git ref (branch, tag, or commit) to base the new worktree on.",
+      "marker": "thread.rs:L863:C037",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 864,
+      "text": "/// Only relevant when `use_new_worktree` is true.",
+      "marker": "thread.rs:L864:C038",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 868,
+      "text": "/// Information returned when a sibling thread is successfully created.",
+      "marker": "thread.rs:L868:C039",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 871,
+      "text": "/// The title assigned to the thread.",
+      "marker": "thread.rs:L871:C040",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 873,
+      "text": "/// The agent ID used for the thread.",
+      "marker": "thread.rs:L873:C041",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 875,
+      "text": "/// The model ID used for the thread, if known.",
+      "marker": "thread.rs:L875:C042",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 877,
+      "text": "/// An optional, non-fatal heads-up about the created thread that the",
+      "marker": "thread.rs:L877:C043",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 878,
+      "text": "/// caller should relay or take into account (e.g., the project had an",
+      "marker": "thread.rs:L878:C044",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 879,
+      "text": "/// unusual worktree layout that affected how the new worktree was set",
+      "marker": "thread.rs:L879:C045",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 880,
+      "text": "/// up). Empty when nothing noteworthy happened.",
+      "marker": "thread.rs:L880:C046",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 884,
+      "text": "/// A list of agents and, for each, the models available for use.",
+      "marker": "thread.rs:L884:C047",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 892,
+      "text": "/// Identifier used when creating a thread.",
+      "marker": "thread.rs:L892:C048",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 894,
+      "text": "/// Human-readable name shown in the UI.",
+      "marker": "thread.rs:L894:C049",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 896,
+      "text": "/// Whether this is Zed's built-in native agent.",
+      "marker": "thread.rs:L896:C050",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 898,
+      "text": "/// Models available for this agent. May be empty if models are not",
+      "marker": "thread.rs:L898:C051",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 899,
+      "text": "/// enumerated up front (e.g., external agents that choose their own).",
+      "marker": "thread.rs:L899:C052",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 905,
+      "text": "/// Identifier to pass as the `model` field when creating a thread.",
+      "marker": "thread.rs:L905:C053",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 906,
+      "text": "/// For `spawn_agent`, use a model from the native Zed agent entry.",
+      "marker": "thread.rs:L906:C054",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 908,
+      "text": "/// Human-readable name.",
+      "marker": "thread.rs:L908:C055",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 910,
+      "text": "/// Whether this is the default model for the agent.",
+      "marker": "thread.rs:L910:C056",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 976,
+      "text": "/// Builds the permission options for this tool context.",
+      "marker": "thread.rs:L976:C057",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 977,
+      "text": "///",
+      "marker": "thread.rs:L977:C058",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 978,
+      "text": "/// This is the canonical source for permission option generation.",
+      "marker": "thread.rs:L978:C059",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 979,
+      "text": "/// Tests should use this function rather than manually constructing options.",
+      "marker": "thread.rs:L979:C060",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 980,
+      "text": "///",
+      "marker": "thread.rs:L980:C061",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 981,
+      "text": "/// # Shell Compatibility for Terminal Tool",
+      "marker": "thread.rs:L981:C062",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 982,
+      "text": "///",
+      "marker": "thread.rs:L982:C063",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 983,
+      "text": "/// For the terminal tool, \"Always allow\" options are only shown when the user's",
+      "marker": "thread.rs:L983:C064",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 984,
+      "text": "/// shell supports POSIX-like command chaining syntax (`&&`, `||`, `;`, `|`).",
+      "marker": "thread.rs:L984:C065",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 985,
+      "text": "///",
+      "marker": "thread.rs:L985:C066",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 986,
+      "text": "/// **Why this matters:** When a user sets up an \"always allow\" pattern like `^cargo`,",
+      "marker": "thread.rs:L986:C067",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 987,
+      "text": "/// we need to parse the command to extract all sub-commands and verify that EVERY",
+      "marker": "thread.rs:L987:C068",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 988,
+      "text": "/// sub-command matches the pattern. Otherwise, an attacker could craft a command like",
+      "marker": "thread.rs:L988:C069",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 989,
+      "text": "/// `cargo build && rm -rf /` that would bypass the security check.",
+      "marker": "thread.rs:L989:C070",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 990,
+      "text": "///",
+      "marker": "thread.rs:L990:C071",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 991,
+      "text": "/// **Supported shells:** Posix (sh, bash, dash, zsh), Fish 3.0+, PowerShell 7+/Pwsh,",
+      "marker": "thread.rs:L991:C072",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 992,
+      "text": "/// Cmd, Xonsh, Csh, Tcsh",
+      "marker": "thread.rs:L992:C073",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 993,
+      "text": "///",
+      "marker": "thread.rs:L993:C074",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 994,
+      "text": "/// **Unsupported shells:** Nushell (uses `and`/`or` keywords), Elvish (uses `and`/`or`",
+      "marker": "thread.rs:L994:C075",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 995,
+      "text": "/// keywords), Rc (Plan 9 shell - no `&&`/`||` operators)",
+      "marker": "thread.rs:L995:C076",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 996,
+      "text": "///",
+      "marker": "thread.rs:L996:C077",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 997,
+      "text": "/// For unsupported shells, we hide the \"Always allow\" UI options entirely, and if",
+      "marker": "thread.rs:L997:C078",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 998,
+      "text": "/// the user has `always_allow` rules configured in settings, `ToolPermissionDecision::from_input`",
+      "marker": "thread.rs:L998:C079",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 999,
+      "text": "/// will return a `Deny` with an explanatory error message.",
+      "marker": "thread.rs:L999:C080",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1021,
+      "text": "// Skills always prompt, so offer only once-only allow/deny.",
+      "marker": "thread.rs:L1021:C081",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1037,
+      "text": "// Check if the user's shell supports POSIX-like command chaining.",
+      "marker": "thread.rs:L1037:C082",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1038,
+      "text": "// See the doc comment above for the full explanation of why this is needed.",
+      "marker": "thread.rs:L1038:C083",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1045,
+      "text": "// For terminal commands with multiple pipeline commands, use DropdownWithPatterns",
+      "marker": "thread.rs:L1045:C084",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1046,
+      "text": "// to let users individually select which command patterns to always allow.",
+      "marker": "thread.rs:L1046:C085",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1114,
+      "text": "// Extract patterns from all input values. Only offer a pattern-specific",
+      "marker": "thread.rs:L1114:C086",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1115,
+      "text": "// \"always allow/deny\" button when every value produces the same pattern.",
+      "marker": "thread.rs:L1115:C087",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1211,
+      "text": "/// A request from a tool to elicit structured input from the user via a form.",
+      "marker": "thread.rs:L1211:C088",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1212,
+      "text": "///",
+      "marker": "thread.rs:L1212:C089",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1213,
+      "text": "/// The scope (session id) is filled in by the connection layer when the request",
+      "marker": "thread.rs:L1213:C090",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1214,
+      "text": "/// is handed to the [`AcpThread`], so tools only supply the form schema and the",
+      "marker": "thread.rs:L1214:C091",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1215,
+      "text": "/// message to display.",
+      "marker": "thread.rs:L1215:C092",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1308,
+      "text": "/// The parts of `to_db` that are worth saving while a message streams. Token",
+      "marker": "thread.rs:L1308:C093",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1309,
+      "text": "/// usage and scroll position are left out because they can change on every",
+      "marker": "thread.rs:L1309:C094",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1310,
+      "text": "/// streamed chunk or scroll, and some fields never change after creation.",
+      "marker": "thread.rs:L1310:C095",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1337,
+      "text": "/// Remove only via `remove_messages_from`, which keeps `context_usage` in sync.",
+      "marker": "thread.rs:L1337:C096",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1339,
+      "text": "// Message count cannot detect replacements in frozen history while a successor streams.",
+      "marker": "thread.rs:L1339:C097",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1342,
+      "text": "/// Holds the task that handles agent interaction until the end of the turn.",
+      "marker": "thread.rs:L1342:C098",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1343,
+      "text": "/// Survives across multiple requests as the model performs tool calls and",
+      "marker": "thread.rs:L1343:C099",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1344,
+      "text": "/// we run tools, report their results.",
+      "marker": "thread.rs:L1344:C100",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1346,
+      "text": "/// When set, the current turn ends at the next message boundary instead of",
+      "marker": "thread.rs:L1346:C101",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1347,
+      "text": "/// running to completion. The UI sets this to deliver a \"steering\" queued",
+      "marker": "thread.rs:L1347:C102",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1348,
+      "text": "/// message mid-task; by default queued messages wait for the turn to finish.",
+      "marker": "thread.rs:L1348:C103",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1353,
+      "text": "/// Usage reported since the last summary. `request_token_usage` can't tell",
+      "marker": "thread.rs:L1353:C104",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1354,
+      "text": "/// this apart from pre-summary usage within a turn.",
+      "marker": "thread.rs:L1354:C105",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1357,
+      "text": "/// The per-field maximum usage snapshot already added to",
+      "marker": "thread.rs:L1357:C106",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1358,
+      "text": "/// `cumulative_token_usage` for the in-flight completion request. Reset at",
+      "marker": "thread.rs:L1358:C107",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1359,
+      "text": "/// the start of each request.",
+      "marker": "thread.rs:L1359:C108",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1365,
+      "text": "/// Whether `profile_id` was downgraded to `minimal` at thread start because",
+      "marker": "thread.rs:L1365:C109",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1366,
+      "text": "/// the workspace is restricted. Used purely to surface a warning in the UI.",
+      "marker": "thread.rs:L1366:C110",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1375,
+      "text": "/// Nothing changed in a thread-only thread is saved as a default.",
+      "marker": "thread.rs:L1375:C111",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1381,
+      "text": "/// If this is a subagent thread, contains context about the parent",
+      "marker": "thread.rs:L1381:C112",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1383,
+      "text": "/// The user's unsent prompt text, persisted so it can be restored when reloading the thread.",
+      "marker": "thread.rs:L1383:C113",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1386,
+      "text": "/// Weak references to running subagent threads for cancellation propagation",
+      "marker": "thread.rs:L1386:C114",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1390,
+      "text": "/// Sandbox permissions the user approved \"for the rest of the thread\".",
+      "marker": "thread.rs:L1390:C115",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1391,
+      "text": "/// Shared with each tool call's event stream so repeated requests for",
+      "marker": "thread.rs:L1391:C116",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1392,
+      "text": "/// already-granted permissions skip the approval prompt.",
+      "marker": "thread.rs:L1392:C117",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1393,
+      "text": "/// Never persisted — lives and dies with this thread.",
+      "marker": "thread.rs:L1393:C118",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1537,
+      "text": "/// Copies runtime-mutable settings from the parent thread so that",
+      "marker": "thread.rs:L1537:C119",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1538,
+      "text": "/// subagents start with the same configuration the user selected.",
+      "marker": "thread.rs:L1538:C120",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1539,
+      "text": "/// Every property that `set_*` propagates to `running_subagents`",
+      "marker": "thread.rs:L1539:C121",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1540,
+      "text": "/// should be inherited here as well.",
+      "marker": "thread.rs:L1540:C122",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1579,
+      "text": "// Only used by Seatbelt-style sandboxes (macOS); Linux relies on bwrap's",
+      "marker": "thread.rs:L1579:C123",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1580,
+      "text": "// tmpfs `/tmp` and Windows on the sandbox's own `%TEMP%`, so neither needs",
+      "marker": "thread.rs:L1580:C124",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1581,
+      "text": "// a per-thread temp directory.",
+      "marker": "thread.rs:L1581:C125",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1670,
+      "text": "// A tool call left only with the canceled sentinel produced nothing useful",
+      "marker": "thread.rs:L1670:C126",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1671,
+      "text": "// (the sentinel is model-facing only, and is inserted exactly when a tool",
+      "marker": "thread.rs:L1671:C127",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1672,
+      "text": "// had no real result). Don't replay it into the UI at all.",
+      "marker": "thread.rs:L1672:C128",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1692,
+      "text": "// Recorded tool calls use the model-facing name, so a terminal call is",
+      "marker": "thread.rs:L1692:C129",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1693,
+      "text": "// always keyed as `terminal` and resolves to the non-sandboxed",
+      "marker": "thread.rs:L1693:C130",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1694,
+      "text": "// `TerminalTool` here, even if it originally ran under",
+      "marker": "thread.rs:L1694:C131",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1695,
+      "text": "// `SandboxedTerminalTool`. That's safe because both variants share the",
+      "marker": "thread.rs:L1695:C132",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1696,
+      "text": "// same `replay` behavior; replay only reconstructs UI state and never",
+      "marker": "thread.rs:L1696:C133",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1697,
+      "text": "// re-runs the command or re-applies sandbox policy.",
+      "marker": "thread.rs:L1697:C134",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1712,
+      "text": "// Tool not found (e.g., MCP server not connected after restart),",
+      "marker": "thread.rs:L1712:C135",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1713,
+      "text": "// but still display the saved result if available.",
+      "marker": "thread.rs:L1713:C136",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1746,
+      "text": "// For replay, we use a dummy cancellation receiver since the tool already completed",
+      "marker": "thread.rs:L1746:C137",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1770,
+      "text": "/// A canceled tool result carries only the model-facing `TOOL_CANCELED_MESSAGE`",
+      "marker": "thread.rs:L1770:C138",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1771,
+      "text": "/// sentinel (inserted exactly when a tool had no real result). It's never",
+      "marker": "thread.rs:L1771:C139",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1772,
+      "text": "/// meaningful to the user, so we detect it to skip replaying the tool call.",
+      "marker": "thread.rs:L1772:C140",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1967,
+      "text": "/// Whether agent terminal commands are sandboxed for this thread's project,",
+      "marker": "thread.rs:L1967:C141",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1968,
+      "text": "/// so the UI can decide whether to surface the sandbox status at all.",
+      "marker": "thread.rs:L1968:C142",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1973,
+      "text": "/// Whether sandboxing is *applicable* for this thread's project (feature on,",
+      "marker": "thread.rs:L1973:C143",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1974,
+      "text": "/// local project, supported platform), regardless of whether it's been",
+      "marker": "thread.rs:L1974:C144",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1975,
+      "text": "/// turned off in settings. The UI shows the sandbox indicator whenever this",
+      "marker": "thread.rs:L1975:C145",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1976,
+      "text": "/// is true, drawing it struck-out when sandboxing is disabled.",
+      "marker": "thread.rs:L1976:C146",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1981,
+      "text": "/// The directory subtrees the sandbox always grants write access to for this",
+      "marker": "thread.rs:L1981:C147",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1982,
+      "text": "/// thread's project (its worktree roots), derived from the same source the",
+      "marker": "thread.rs:L1982:C148",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1983,
+      "text": "/// terminal tool uses when it actually builds the sandbox.",
+      "marker": "thread.rs:L1983:C149",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1988,
+      "text": "/// A field added here must also go in `StreamingSaveKey`, unless saving it",
+      "marker": "thread.rs:L1988:C150",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1989,
+      "text": "/// can wait until the response finishes streaming.",
+      "marker": "thread.rs:L1989:C151",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2050,
+      "text": "/// Create a snapshot of the current project state including git information and unsaved buffers.",
+      "marker": "thread.rs:L2050:C152",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2147,
+      "text": "/// Re-selects this thread's model from its provider when that provider's",
+      "marker": "thread.rs:L2147:C153",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2148,
+      "text": "/// state changes, so names and capabilities that update after a model is",
+      "marker": "thread.rs:L2148:C154",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2149,
+      "text": "/// created (e.g. a local model finishing loading) reach the thread.",
+      "marker": "thread.rs:L2149:C155",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2284,
+      "text": "/// Saves a change to the thread's thinking, effort or speed to the matching",
+      "marker": "thread.rs:L2284:C156",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2285,
+      "text": "/// favorite model, and to the default model when the thread is on it.",
+      "marker": "thread.rs:L2285:C157",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2305,
+      "text": "/// Thread-only threads and subagents save no defaults. Nothing else checks",
+      "marker": "thread.rs:L2305:C158",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2306,
+      "text": "/// that, so every default a thread saves has to go through here.",
+      "marker": "thread.rs:L2306:C159",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2336,
+      "text": "// Only update the agent location for the root thread, not for subagents.",
+      "marker": "thread.rs:L2336:C160",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2368,
+      "text": "// Register terminal tool variants; `enabled_tools` exposes the one",
+      "marker": "thread.rs:L2368:C161",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2369,
+      "text": "// matching the current sandbox state to the model as `terminal`.",
+      "marker": "thread.rs:L2369:C162",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2398,
+      "text": "// Sibling-thread tools are exposed at every depth: a subagent should",
+      "marker": "thread.rs:L2398:C163",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2399,
+      "text": "// still be able to kick off independent sibling work on behalf of the",
+      "marker": "thread.rs:L2399:C164",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2400,
+      "text": "// user, even when it can no longer nest further subagents. Visibility",
+      "marker": "thread.rs:L2400:C165",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2401,
+      "text": "// to the model is gated by `CreateThreadToolFeatureFlag` in",
+      "marker": "thread.rs:L2401:C166",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2402,
+      "text": "// `Thread::enabled_tools`.",
+      "marker": "thread.rs:L2402:C167",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2425,
+      "text": "/// Whether this thread's profile was downgraded to `minimal` at thread start",
+      "marker": "thread.rs:L2425:C168",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2426,
+      "text": "/// because the workspace is restricted.",
+      "marker": "thread.rs:L2426:C169",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2431,
+      "text": "/// Computes the profile a thread should start with, given the user's chosen",
+      "marker": "thread.rs:L2431:C170",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2432,
+      "text": "/// profile. In a restricted workspace, the built-in `write`/`ask` profiles",
+      "marker": "thread.rs:L2432:C171",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2433,
+      "text": "/// are downgraded to `minimal` — but only when both the chosen profile and",
+      "marker": "thread.rs:L2433:C172",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2434,
+      "text": "/// `minimal` are unmodified, shipped defaults, so we never override a user's",
+      "marker": "thread.rs:L2434:C173",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2435,
+      "text": "/// custom or customized profiles.",
+      "marker": "thread.rs:L2435:C174",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2436,
+      "text": "///",
+      "marker": "thread.rs:L2436:C175",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2437,
+      "text": "/// Returns the (possibly downgraded) profile and whether a downgrade",
+      "marker": "thread.rs:L2437:C176",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2438,
+      "text": "/// happened.",
+      "marker": "thread.rs:L2438:C177",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2459,
+      "text": "// An explicit selection means any earlier automatic downgrade no longer",
+      "marker": "thread.rs:L2459:C178",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2460,
+      "text": "// applies, even if the user re-selects the same profile.",
+      "marker": "thread.rs:L2460:C179",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2469,
+      "text": "// Swap to the profile's preferred model when available.",
+      "marker": "thread.rs:L2469:C180",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2488,
+      "text": "/// Makes what a thread-only thread is on the user's defaults and ends",
+      "marker": "thread.rs:L2488:C181",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2489,
+      "text": "/// thread-only mode.",
+      "marker": "thread.rs:L2489:C182",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2504,
+      "text": "// An automatic downgrade isn't a profile the user chose.",
+      "marker": "thread.rs:L2504:C183",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2532,
+      "text": "// Last, since a new thread doesn't start on its profile's preferred model.",
+      "marker": "thread.rs:L2532:C184",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2567,
+      "text": "// A native session can own work before there is a model turn to cancel.",
+      "marker": "thread.rs:L2567:C185",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2619,
+      "text": "/// Records that the last request overflowed the model's context window so",
+      "marker": "thread.rs:L2619:C186",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2620,
+      "text": "/// the token usage indicator reports `Exceeded` instead of the stale usage",
+      "marker": "thread.rs:L2620:C187",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2621,
+      "text": "/// from the last successful request. Providers don't report usage for",
+      "marker": "thread.rs:L2621:C188",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2622,
+      "text": "/// failed requests, so we synthesize one from the reported overflow (when",
+      "marker": "thread.rs:L2622:C189",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2623,
+      "text": "/// available) or the model's context size.",
+      "marker": "thread.rs:L2623:C190",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2657,
+      "text": "// Clear pending message since cancel will try to flush it asynchronously,",
+      "marker": "thread.rs:L2657:C191",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2658,
+      "text": "// and we don't want that content to be added after we truncate",
+      "marker": "thread.rs:L2658:C192",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2695,
+      "text": "/// Maximum input after reserving the selected model's output allowance.",
+      "marker": "thread.rs:L2695:C193",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2719,
+      "text": "/// Get the total input token count as of the message before the given message.",
+      "marker": "thread.rs:L2719:C194",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2720,
+      "text": "///",
+      "marker": "thread.rs:L2720:C195",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2721,
+      "text": "/// Returns `None` if:",
+      "marker": "thread.rs:L2721:C196",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2722,
+      "text": "/// - `target_id` is the first message (no previous message)",
+      "marker": "thread.rs:L2722:C197",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2723,
+      "text": "/// - The previous message hasn't received a response yet (no usage data)",
+      "marker": "thread.rs:L2723:C198",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2724,
+      "text": "/// - `target_id` is not found in the messages",
+      "marker": "thread.rs:L2724:C199",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2741,
+      "text": "/// Look up the active profile and resolve its preferred model if one is configured.",
+      "marker": "thread.rs:L2741:C200",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2768,
+      "text": "/// Translate a stored model selection into the configured model from the registry.",
+      "marker": "thread.rs:L2768:C201",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2793,
+      "text": "/// Sending a message results in the model streaming a response, which could include tool calls.",
+      "marker": "thread.rs:L2793:C202",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2794,
+      "text": "/// After calling tools, the model will stops and waits for any outstanding tool calls to be completed and their results sent.",
+      "marker": "thread.rs:L2794:C203",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2795,
+      "text": "/// The returned channel will report all the occurrences in which the model stops before erroring or ending its turn.",
+      "marker": "thread.rs:L2795:C204",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2861,
+      "text": "/// Force a manual context compaction using the summary strategy,",
+      "marker": "thread.rs:L2861:C205",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2862,
+      "text": "/// regardless of the current token usage or context window size.",
+      "marker": "thread.rs:L2862:C206",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2872,
+      "text": "// Flush any pending message and cancel an in-flight turn before we",
+      "marker": "thread.rs:L2872:C207",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2873,
+      "text": "// start, mirroring `run_turn` so a stray completion can't race with the",
+      "marker": "thread.rs:L2873:C208",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2874,
+      "text": "// compaction we're about to perform.",
+      "marker": "thread.rs:L2874:C209",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2931,
+      "text": "// If we were cancelled, `cancel()` already took `running_turn`",
+      "marker": "thread.rs:L2931:C210",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2932,
+      "text": "// (possibly for a new turn), so leave it alone.",
+      "marker": "thread.rs:L2932:C211",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2944,
+      "text": "// On success, the telemetry event is deferred until the next",
+      "marker": "thread.rs:L2944:C212",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2945,
+      "text": "// completion reports usage (see `handle_completion_event`),",
+      "marker": "thread.rs:L2945:C213",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2946,
+      "text": "// so we leave `pending_compaction_telemetry` in place here.",
+      "marker": "thread.rs:L2946:C214",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2976,
+      "text": "// Freeze the old partial before inserting a successor's user message,",
+      "marker": "thread.rs:L2976:C215",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2977,
+      "text": "// and fence detached cleanup while its command is prepared.",
+      "marker": "thread.rs:L2977:C216",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3027,
+      "text": "// Flush the old pending message synchronously before cancelling,",
+      "marker": "thread.rs:L3027:C217",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3028,
+      "text": "// to avoid a race where the detached cancel task might flush the NEW",
+      "marker": "thread.rs:L3028:C218",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3029,
+      "text": "// turn's pending message instead of the old one.",
+      "marker": "thread.rs:L3029:C219",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3056,
+      "text": "// Check if we were cancelled - if so, cancel() already took running_turn",
+      "marker": "thread.rs:L3056:C220",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3057,
+      "text": "// and we shouldn't touch it (it might be a NEW turn now)",
+      "marker": "thread.rs:L3057:C221",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3112,
+      "text": "// Set when a refusal fallback occurs so subsequent iterations use the fallback model.",
+      "marker": "thread.rs:L3112:C222",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3126,
+      "text": "// On success the telemetry event is deferred until the",
+      "marker": "thread.rs:L3126:C223",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3127,
+      "text": "// completion below reports usage, so we can record an",
+      "marker": "thread.rs:L3127:C224",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3128,
+      "text": "// accurate post-compaction context size (see",
+      "marker": "thread.rs:L3128:C225",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3129,
+      "text": "// `handle_completion_event`).",
+      "marker": "thread.rs:L3129:C226",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3204,
+      "text": "// Re-read the model and refresh tools on each iteration so that",
+      "marker": "thread.rs:L3204:C227",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3205,
+      "text": "// mid-turn changes (e.g. the user switches model, toggles tools,",
+      "marker": "thread.rs:L3205:C228",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3206,
+      "text": "// or changes profile) take effect between tool-call rounds.",
+      "marker": "thread.rs:L3206:C229",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3207,
+      "text": "// If a refusal fallback is active, use that model instead.",
+      "marker": "thread.rs:L3207:C230",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3248,
+      "text": "// Race between getting the first event, tool completion, and cancellation.",
+      "marker": "thread.rs:L3248:C231",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3272,
+      "text": "// Only break if the tool errored and we are still",
+      "marker": "thread.rs:L3272:C232",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3273,
+      "text": "// streaming the input of the tool. If the tool errored",
+      "marker": "thread.rs:L3273:C233",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3274,
+      "text": "// but we are no longer streaming its input (i.e. there",
+      "marker": "thread.rs:L3274:C234",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3275,
+      "text": "// are parallel tool calls) we want to continue",
+      "marker": "thread.rs:L3275:C235",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3276,
+      "text": "// processing those tool inputs.",
+      "marker": "thread.rs:L3276:C236",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3287,
+      "text": "// Collect all immediately available events to process as a batch",
+      "marker": "thread.rs:L3287:C237",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3293,
+      "text": "// Process the batch in a single update",
+      "marker": "thread.rs:L3293:C238",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3342,
+      "text": "// Drop the stream to release the rate limit permit before tool execution.",
+      "marker": "thread.rs:L3342:C239",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3343,
+      "text": "// The stream holds a semaphore guard that limits concurrent requests.",
+      "marker": "thread.rs:L3343:C240",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3344,
+      "text": "// Without this, the permit would be held during potentially long-running",
+      "marker": "thread.rs:L3344:C241",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3345,
+      "text": "// tool execution, which could cause deadlocks when tools spawn subagents",
+      "marker": "thread.rs:L3345:C242",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3346,
+      "text": "// that need their own permits.",
+      "marker": "thread.rs:L3346:C243",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3349,
+      "text": "// Drop streaming tool input senders that never received their final input.",
+      "marker": "thread.rs:L3349:C244",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3350,
+      "text": "// This prevents deadlock when the LLM stream ends (e.g. because of an error)",
+      "marker": "thread.rs:L3350:C245",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3351,
+      "text": "// before sending a tool use with `is_input_complete: true`.",
+      "marker": "thread.rs:L3351:C246",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3502,
+      "text": "/// Computes the retry status for a failed completion, notifies listeners,",
+      "marker": "thread.rs:L3502:C247",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3503,
+      "text": "/// and waits out the backoff delay (or returns early if the turn is",
+      "marker": "thread.rs:L3503:C248",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3504,
+      "text": "/// cancelled while waiting). Returns an error if the completion is not",
+      "marker": "thread.rs:L3504:C249",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3505,
+      "text": "/// retryable or retries are exhausted.",
+      "marker": "thread.rs:L3505:C250",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3543,
+      "text": "// Preserve telemetry across retries so the retry count keeps",
+      "marker": "thread.rs:L3543:C251",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3544,
+      "text": "// accumulating rather than resetting on each attempt.",
+      "marker": "thread.rs:L3544:C252",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3722,
+      "text": "// A cancelled turn can finish its tools after a successor has started.",
+      "marker": "thread.rs:L3722:C253",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3753,
+      "text": "// Keep late terminal output on its frozen owner, never on a reused",
+      "marker": "thread.rs:L3753:C254",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3754,
+      "text": "// message index after rewind or on the successor's pending message.",
+      "marker": "thread.rs:L3754:C255",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3817,
+      "text": "/// A helper method that's called on every streamed completion event.",
+      "marker": "thread.rs:L3817:C256",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3818,
+      "text": "/// Returns an optional tool result task, which the main agentic loop will",
+      "marker": "thread.rs:L3818:C257",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3819,
+      "text": "/// send back to the model when it resolves.",
+      "marker": "thread.rs:L3819:C258",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3842,
+      "text": "// Store the last non-empty reasoning_details (overwrites earlier ones)",
+      "marker": "thread.rs:L3842:C259",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3843,
+      "text": "// This ensures we keep the encrypted reasoning with signatures, not the early text reasoning",
+      "marker": "thread.rs:L3843:C260",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3884,
+      "text": "// A successful compaction defers its telemetry until the first",
+      "marker": "thread.rs:L3884:C261",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3885,
+      "text": "// completion that follows it, so `tokens_after` reflects the",
+      "marker": "thread.rs:L3885:C262",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3886,
+      "text": "// real post-compaction context size.",
+      "marker": "thread.rs:L3886:C263",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3981,
+      "text": "// Agent tools are JSON-schema tools. Custom text-tool deltas are rejected",
+      "marker": "thread.rs:L3981:C264",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3982,
+      "text": "// before considering partial-vs-complete input for these local tools.",
+      "marker": "thread.rs:L3982:C265",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4067,
+      "text": "// A workspace can become restricted after a thread has already started.",
+      "marker": "thread.rs:L4067:C266",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4068,
+      "text": "// Tools that aren't allowed in restricted workspaces must never run in",
+      "marker": "thread.rs:L4068:C267",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4069,
+      "text": "// that state, even though they were exposed to the model earlier.",
+      "marker": "thread.rs:L4069:C268",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4112,
+      "text": "// Replace each image part with an inline placeholder so",
+      "marker": "thread.rs:L4112:C269",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4113,
+      "text": "// any accompanying text is still presented to the model.",
+      "marker": "thread.rs:L4113:C270",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4114,
+      "text": "// If there's nothing else in the output, surface an error",
+      "marker": "thread.rs:L4114:C271",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4115,
+      "text": "// to match the pre-multi-part behavior for image-only",
+      "marker": "thread.rs:L4115:C272",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4116,
+      "text": "// tool results.",
+      "marker": "thread.rs:L4116:C273",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4241,
+      "text": "// Ensure the last message ends in the current tool use",
+      "marker": "thread.rs:L4241:C274",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4470,
+      "text": "// Saves are skipped while a message streams, so notify to save",
+      "marker": "thread.rs:L4470:C275",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4471,
+      "text": "// anything that changed meanwhile, like token usage.",
+      "marker": "thread.rs:L4471:C276",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4547,
+      "text": "// Models that can't run with thinking disabled ignore the",
+      "marker": "thread.rs:L4547:C277",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4548,
+      "text": "// toggle state, which may be stale from a previously selected",
+      "marker": "thread.rs:L4548:C278",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4549,
+      "text": "// model that could.",
+      "marker": "thread.rs:L4549:C279",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4569,
+      "text": "// Terminal variants are configured by users under the canonical",
+      "marker": "thread.rs:L4569:C280",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4570,
+      "text": "// `terminal` name. Expose the one matching the current sandbox state",
+      "marker": "thread.rs:L4570:C281",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4571,
+      "text": "// to the model under that name.",
+      "marker": "thread.rs:L4571:C282",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4574,
+      "text": "// Tools that aren't allowed in restricted workspaces must never be",
+      "marker": "thread.rs:L4574:C283",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4575,
+      "text": "// provided to the model while the workspace is restricted, regardless",
+      "marker": "thread.rs:L4575:C284",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4576,
+      "text": "// of what the active profile enables.",
+      "marker": "thread.rs:L4576:C285",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4631,
+      "text": "// When there are duplicate tool names, disambiguate by prefixing them",
+      "marker": "thread.rs:L4631:C286",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4632,
+      "text": "// with the server ID (converted to snake_case for API compatibility).",
+      "marker": "thread.rs:L4632:C287",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4633,
+      "text": "// In the rare case there isn't enough space for the disambiguated tool",
+      "marker": "thread.rs:L4633:C288",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4634,
+      "text": "// name, keep only the last tool with this name.",
+      "marker": "thread.rs:L4634:C289",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4738,
+      "text": "// Models with a small context window don't leave enough headroom for a",
+      "marker": "thread.rs:L4738:C290",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4739,
+      "text": "// compaction pass; the UI warns the user about the token limit instead.",
+      "marker": "thread.rs:L4739:C291",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4846,
+      "text": "/// Emits a pending compaction telemetry event for a non-success outcome",
+      "marker": "thread.rs:L4846:C292",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4847,
+      "text": "/// (`\"failed\"` or `\"canceled\"`), with no post-compaction token count. A",
+      "marker": "thread.rs:L4847:C293",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4848,
+      "text": "/// no-op if no compaction telemetry is pending.",
+      "marker": "thread.rs:L4848:C294",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4870,
+      "text": "// Even with usage (reported before the stream failed), a trailing prompt has no reply yet, so keep it out of the summary.",
+      "marker": "thread.rs:L4870:C295",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4885,
+      "text": "/// Insertion point for a manually-triggered compaction.",
+      "marker": "thread.rs:L4885:C296",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4886,
+      "text": "/// Returns `None` only when there is nothing to summarize (no messages, or the thread already ends in a compaction).",
+      "marker": "thread.rs:L4886:C297",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4940,
+      "text": "// Keeping the tool definitions preserves the cached prefix, but",
+      "marker": "thread.rs:L4940:C298",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4941,
+      "text": "// compaction can't execute or retain tool calls.",
+      "marker": "thread.rs:L4941:C299",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5002,
+      "text": "// A rejection with no status (e.g. a content-policy rejection",
+      "marker": "thread.rs:L5002:C300",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5003,
+      "text": "// like `cyber_policy`) is permanent: retrying sends the same",
+      "marker": "thread.rs:L5003:C301",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5004,
+      "text": "// request and gets the same answer. A rejection with a",
+      "marker": "thread.rs:L5004:C302",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5005,
+      "text": "// non-retryable status (auth, payload too large, ...) is",
+      "marker": "thread.rs:L5005:C303",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5006,
+      "text": "// permanent for the same reason. Otherwise, honor the",
+      "marker": "thread.rs:L5006:C304",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5007,
+      "text": "// provider's requested delay when it gave one, and fall back to",
+      "marker": "thread.rs:L5007:C305",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5008,
+      "text": "// exponential backoff when it didn't.",
+      "marker": "thread.rs:L5008:C306",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5027,
+      "text": "// Retrying these errors definitely shouldn't help.",
+      "marker": "thread.rs:L5027:C307",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5029,
+      "text": "// These errors might be transient, so retry them",
+      "marker": "thread.rs:L5029:C308",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5036,
+      "text": "// Retrying won't help until the user consents to data retention",
+      "marker": "thread.rs:L5036:C309",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5037,
+      "text": "// or switches models.",
+      "marker": "thread.rs:L5037:C310",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5039,
+      "text": "// Retrying won't help until the thread picks another model.",
+      "marker": "thread.rs:L5039:C311",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5041,
+      "text": "// `Other` includes mid-stream mapping failures that can be caused by",
+      "marker": "thread.rs:L5041:C312",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5042,
+      "text": "// a transient malformed or interrupted provider event.",
+      "marker": "thread.rs:L5042:C313",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5113,
+      "text": "// TEMPORARY (sandboxing feature flag): with the flag off,",
+      "marker": "thread.rs:L5113:C314",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5114,
+      "text": "// the fetch and create_directory descriptions/schemas must",
+      "marker": "thread.rs:L5114:C315",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5115,
+      "text": "// not advertise sandbox-dependent behavior (host grants,",
+      "marker": "thread.rs:L5115:C316",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5116,
+      "text": "// out-of-project creation via the `reason` field), since",
+      "marker": "thread.rs:L5116:C317",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5117,
+      "text": "// the corresponding runtime paths are disabled. Restore",
+      "marker": "thread.rs:L5117:C318",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5118,
+      "text": "// the pre-sandboxing model-facing surface here rather than",
+      "marker": "thread.rs:L5118:C319",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5119,
+      "text": "// forking the tools; delete this when the flag is removed",
+      "marker": "thread.rs:L5119:C320",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5120,
+      "text": "// again.",
+      "marker": "thread.rs:L5120:C321",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5151,
+      "text": "/// Reserves output without subtracting it from an independent input ceiling.",
+      "marker": "thread.rs:L5151:C322",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5177,
+      "text": "/// Snapshot of the data needed to report an `\"Agent Compaction Completed\"`",
+      "marker": "thread.rs:L5177:C323",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5178,
+      "text": "/// telemetry event, captured when a compaction starts.",
+      "marker": "thread.rs:L5178:C324",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5180,
+      "text": "/// `\"auto\"` for threshold-triggered compaction, `\"manual\"` for `/compact`.",
+      "marker": "thread.rs:L5180:C325",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5189,
+      "text": "/// Tokens in the context window immediately before compaction.",
+      "marker": "thread.rs:L5189:C326",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5194,
+      "text": "/// Number of times the compaction request was retried before the final",
+      "marker": "thread.rs:L5194:C327",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5195,
+      "text": "/// outcome.",
+      "marker": "thread.rs:L5195:C328",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5230,
+      "text": "// These can never occur in a user message",
+      "marker": "thread.rs:L5230:C329",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5268,
+      "text": "// These can never occur in a user message",
+      "marker": "thread.rs:L5268:C330",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5304,
+      "text": "/// Describes where a streamed compaction summary should land in the thread",
+      "marker": "thread.rs:L5304:C331",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5305,
+      "text": "/// once it completes successfully.",
+      "marker": "thread.rs:L5305:C332",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5307,
+      "text": "/// Automatic compaction inserts the summary at an index computed up front",
+      "marker": "thread.rs:L5307:C333",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5308,
+      "text": "/// (which may be before a trailing not-yet-answered user message).",
+      "marker": "thread.rs:L5308:C334",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5310,
+      "text": "/// Manual `/compact` appends a zero-content user message followed by the summary.",
+      "marker": "thread.rs:L5310:C335",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5316,
+      "text": "/// Holds the task that handles agent interaction until the end of the turn.",
+      "marker": "thread.rs:L5316:C336",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5317,
+      "text": "/// Survives across multiple requests as the model performs tool calls and",
+      "marker": "thread.rs:L5317:C337",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5318,
+      "text": "/// we run tools, report their results.",
+      "marker": "thread.rs:L5318:C338",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5320,
+      "text": "/// The current event stream for the running turn. Used to report a final",
+      "marker": "thread.rs:L5320:C339",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5321,
+      "text": "/// cancellation event if we cancel the turn.",
+      "marker": "thread.rs:L5321:C340",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5323,
+      "text": "/// The tools that are enabled for the current iteration of the turn.",
+      "marker": "thread.rs:L5323:C341",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5324,
+      "text": "/// Refreshed at the start of each iteration via `refresh_turn_tools`.",
+      "marker": "thread.rs:L5324:C342",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5326,
+      "text": "/// Sender to signal tool cancellation. When cancel is called, this is",
+      "marker": "thread.rs:L5326:C343",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5327,
+      "text": "/// set to true so all tools can detect user-initiated cancellation.",
+      "marker": "thread.rs:L5327:C344",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5329,
+      "text": "/// Senders for tools that support input streaming and have already been",
+      "marker": "thread.rs:L5329:C345",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5330,
+      "text": "/// started but are still receiving input from the LLM.",
+      "marker": "thread.rs:L5330:C346",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5410,
+      "text": "/// Only for rebuilding `Thread::context_usage`. Checking this before every",
+      "marker": "thread.rs:L5410:C347",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5411,
+      "text": "/// request limits auto-compaction to once per turn.",
+      "marker": "thread.rs:L5411:C348",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5530,
+      "text": "/// A channel-based wrapper that delivers tool input to a running tool.",
+      "marker": "thread.rs:L5530:C349",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5531,
+      "text": "///",
+      "marker": "thread.rs:L5531:C350",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5532,
+      "text": "/// For non-streaming tools, created via `ToolInput::ready()` so `.recv()` resolves immediately.",
+      "marker": "thread.rs:L5532:C351",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5533,
+      "text": "/// For streaming tools, partial JSON snapshots arrive via `.recv_partial()` as the LLM streams",
+      "marker": "thread.rs:L5533:C352",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5534,
+      "text": "/// them, followed by the final complete input available through `.recv()`.",
+      "marker": "thread.rs:L5534:C353",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5572,
+      "text": "/// Wait for the final deserialized input, ignoring all partial updates.",
+      "marker": "thread.rs:L5572:C354",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5573,
+      "text": "/// Non-streaming tools can use this to wait until the whole input is available.",
+      "marker": "thread.rs:L5573:C355",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5682,
+      "text": "/// The initial tool title to display. Can be updated during the tool run.",
+      "marker": "thread.rs:L5682:C356",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5689,
+      "text": "/// Returns the JSON schema that describes the tool's input.",
+      "marker": "thread.rs:L5689:C357",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5694,
+      "text": "/// Returns whether the tool supports streaming of tool use parameters.",
+      "marker": "thread.rs:L5694:C358",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5699,
+      "text": "/// Some tools rely on a provider for the underlying billing or other reasons.",
+      "marker": "thread.rs:L5699:C359",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5700,
+      "text": "/// Allow the tool to check if they are compatible, or should be filtered out.",
+      "marker": "thread.rs:L5700:C360",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5705,
+      "text": "/// Whether this tool may be provided to an agent in a restricted workspace.",
+      "marker": "thread.rs:L5705:C361",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5706,
+      "text": "///",
+      "marker": "thread.rs:L5706:C362",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5707,
+      "text": "/// Tools that return `false` are never exposed to the model while the",
+      "marker": "thread.rs:L5707:C363",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5708,
+      "text": "/// workspace is restricted, and will fail if invoked in that state.",
+      "marker": "thread.rs:L5708:C364",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5713,
+      "text": "/// Runs the tool with the provided input.",
+      "marker": "thread.rs:L5713:C365",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5714,
+      "text": "///",
+      "marker": "thread.rs:L5714:C366",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5715,
+      "text": "/// Returns `Result<Self::Output, Self::Output>` rather than `Result<Self::Output, anyhow::Error>`",
+      "marker": "thread.rs:L5715:C367",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5716,
+      "text": "/// because tool errors are sent back to the model as tool results. This means error output must",
+      "marker": "thread.rs:L5716:C368",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5717,
+      "text": "/// be structured and readable by the agent — not an arbitrary `anyhow::Error`. Returning the",
+      "marker": "thread.rs:L5717:C369",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5718,
+      "text": "/// same `Output` type for both success and failure lets tools provide structured data while",
+      "marker": "thread.rs:L5718:C370",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5719,
+      "text": "/// still signaling whether the invocation succeeded or failed.",
+      "marker": "thread.rs:L5719:C371",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5727,
+      "text": "/// Emits events for a previous execution of the tool.",
+      "marker": "thread.rs:L5727:C372",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5779,
+      "text": "/// See [`AgentTool::run`] for why this returns `Result<AgentToolOutput, AgentToolOutput>`.",
+      "marker": "thread.rs:L5779:C373",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5879,
+      "text": "/// Builds the ACP-facing tool call id for a tool use in the message at",
+      "marker": "thread.rs:L5879:C374",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5880,
+      "text": "/// `message_ix`.",
+      "marker": "thread.rs:L5880:C375",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5881,
+      "text": "///",
+      "marker": "thread.rs:L5881:C376",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5882,
+      "text": "/// Provider-issued `tool_use` ids aren't guaranteed unique across separate",
+      "marker": "thread.rs:L5882:C377",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5883,
+      "text": "/// request/response cycles in the same turn -- some providers reset a",
+      "marker": "thread.rs:L5883:C378",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5884,
+      "text": "/// per-request counter (e.g. `call_1`, `call_2`, ...), so the same raw id",
+      "marker": "thread.rs:L5884:C379",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5885,
+      "text": "/// can recur. Scoping by message index keeps the id stable for one tool",
+      "marker": "thread.rs:L5885:C380",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5886,
+      "text": "/// call's lifetime while preventing it from colliding with an unrelated one.",
+      "marker": "thread.rs:L5886:C381",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5891,
+      "text": "// `message_ix` is non-zero-padded decimal, so the `:` delimiter is always",
+      "marker": "thread.rs:L5891:C382",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5892,
+      "text": "// unambiguous -- this would break if the index were zero-padded.",
+      "marker": "thread.rs:L5892:C383",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6054,
+      "text": "// The bridge stops consuming at Stop, and its entry cancellation scan",
+      "marker": "thread.rs:L6054:C384",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6055,
+      "text": "// may have run before the queued compaction-start event was applied.",
+      "marker": "thread.rs:L6055:C385",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6071,
+      "text": "/// The user's choice when the OS sandbox could not be created for a command",
+      "marker": "thread.rs:L6071:C386",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6072,
+      "text": "/// (see [`ToolCallEventStream::authorize_sandbox_fallback`]). Only the Linux",
+      "marker": "thread.rs:L6072:C387",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6073,
+      "text": "/// and Windows sandboxes can fail to create a sandbox, so this is gated to",
+      "marker": "thread.rs:L6073:C388",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6074,
+      "text": "/// those platforms.",
+      "marker": "thread.rs:L6074:C389",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6078,
+      "text": "/// Try creating the sandbox again (e.g. after the user installed `bwrap`).",
+      "marker": "thread.rs:L6078:C390",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6080,
+      "text": "/// Run the command without a sandbox.",
+      "marker": "thread.rs:L6080:C391",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6082,
+      "text": "/// Don't run the command at all.",
+      "marker": "thread.rs:L6082:C392",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6089,
+      "text": "/// The ACP-facing id for this tool call (see [`scoped_tool_call_id`]).",
+      "marker": "thread.rs:L6089:C393",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6090,
+      "text": "/// Distinct from `tool_use_id`, which is the raw, provider-issued id.",
+      "marker": "thread.rs:L6090:C394",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6095,
+      "text": "/// Shared, thread-scoped sandbox grants (see [`Thread::sandbox_grants`]).",
+      "marker": "thread.rs:L6095:C395",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6097,
+      "text": "/// The owning thread, used to trigger a save when a \"for this thread\"",
+      "marker": "thread.rs:L6097:C396",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6098,
+      "text": "/// sandbox grant is recorded so it survives reopening. `None` in tests and",
+      "marker": "thread.rs:L6098:C397",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6099,
+      "text": "/// for streams not tied to a live thread.",
+      "marker": "thread.rs:L6099:C398",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6110,
+      "text": "/// Like [`Self::test`], but the returned stream shares the provided",
+      "marker": "thread.rs:L6110:C399",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6111,
+      "text": "/// thread-scoped sandbox grants. This mirrors how a real [`Thread`] builds a",
+      "marker": "thread.rs:L6111:C400",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6112,
+      "text": "/// distinct event stream per tool call while sharing one set of grants, so",
+      "marker": "thread.rs:L6112:C401",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6113,
+      "text": "/// tests can exercise sequences of tool calls within the same conversation.",
+      "marker": "thread.rs:L6113:C402",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6121,
+      "text": "// The raw and scoped ids deliberately differ (mirroring",
+      "marker": "thread.rs:L6121:C403",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6122,
+      "text": "// `scoped_tool_call_id`) so that conflating them fails tests instead",
+      "marker": "thread.rs:L6122:C404",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6123,
+      "text": "// of silently passing.",
+      "marker": "thread.rs:L6123:C405",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6142,
+      "text": "// The raw and scoped ids deliberately differ (mirroring",
+      "marker": "thread.rs:L6142:C406",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6143,
+      "text": "// `scoped_tool_call_id`) so that conflating them fails tests instead",
+      "marker": "thread.rs:L6143:C407",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6144,
+      "text": "// of silently passing.",
+      "marker": "thread.rs:L6144:C408",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6162,
+      "text": "/// Signal cancellation for this event stream. Only available in tests.",
+      "marker": "thread.rs:L6162:C409",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6188,
+      "text": "/// Whether the owning thread is a subagent, so prompts can say \"for this",
+      "marker": "thread.rs:L6188:C410",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6189,
+      "text": "/// subagent\" instead of \"for this thread\".",
+      "marker": "thread.rs:L6189:C411",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6197,
+      "text": "/// Persist the thread so a freshly recorded \"for this thread\" sandbox grant",
+      "marker": "thread.rs:L6197:C412",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6198,
+      "text": "/// survives a reopen. Saving is driven by the agent's `observe` on the",
+      "marker": "thread.rs:L6198:C413",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6199,
+      "text": "/// thread entity, so a no-op `notify` is enough to schedule it.",
+      "marker": "thread.rs:L6199:C414",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6207,
+      "text": "/// Returns a future that resolves when the user cancels the tool call.",
+      "marker": "thread.rs:L6207:C415",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6208,
+      "text": "/// Tools should select on this alongside their main work to detect user cancellation.",
+      "marker": "thread.rs:L6208:C416",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6217,
+      "text": "// Sender dropped, will never be cancelled",
+      "marker": "thread.rs:L6217:C417",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6224,
+      "text": "/// Returns true if the user has cancelled this tool call.",
+      "marker": "thread.rs:L6224:C418",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6225,
+      "text": "/// This is useful for checking cancellation state after an operation completes,",
+      "marker": "thread.rs:L6225:C419",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6226,
+      "text": "/// to determine if the completion was due to user cancellation.",
+      "marker": "thread.rs:L6226:C420",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6235,
+      "text": "/// The ACP-facing id for this tool call (see [`scoped_tool_call_id`]).",
+      "marker": "thread.rs:L6235:C421",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6266,
+      "text": "/// Authorize a third-party tool (e.g., MCP tool from a context server).",
+      "marker": "thread.rs:L6266:C422",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6267,
+      "text": "///",
+      "marker": "thread.rs:L6267:C423",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6268,
+      "text": "/// Unlike built-in tools, third-party tools don't support pattern-based permissions.",
+      "marker": "thread.rs:L6268:C424",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6269,
+      "text": "/// They only support `default` (allow/deny/confirm) per tool.",
+      "marker": "thread.rs:L6269:C425",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6270,
+      "text": "///",
+      "marker": "thread.rs:L6270:C426",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6271,
+      "text": "/// Uses the dropdown authorization flow with two granularities:",
+      "marker": "thread.rs:L6271:C427",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6272,
+      "text": "/// - \"Always for <display_name> MCP tool\" → sets `tools.<tool_id>.default = \"allow\"` or \"deny\"",
+      "marker": "thread.rs:L6272:C428",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6273,
+      "text": "/// - \"Only this time\" → allow/deny once",
+      "marker": "thread.rs:L6273:C429",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6311,
+      "text": "// MCP tools are gated only by tool id (no per-input pattern",
+      "marker": "thread.rs:L6311:C430",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6312,
+      "text": "// matching), so we pass a single empty input value just to satisfy",
+      "marker": "thread.rs:L6312:C431",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6313,
+      "text": "// `decide_permission_from_settings`' signature.",
+      "marker": "thread.rs:L6313:C432",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6323,
+      "text": "/// Gate a tool call on user permission, driven by the agent's",
+      "marker": "thread.rs:L6323:C433",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6324,
+      "text": "/// tool-permission settings.",
+      "marker": "thread.rs:L6324:C434",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6325,
+      "text": "///",
+      "marker": "thread.rs:L6325:C435",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6326,
+      "text": "/// Evaluates the current settings up-front: returns `Ok(())` immediately",
+      "marker": "thread.rs:L6326:C436",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6327,
+      "text": "/// if the tool is already allowed, an error if it is denied, and",
+      "marker": "thread.rs:L6327:C437",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6328,
+      "text": "/// otherwise prompts the user for a decision. While a prompt is pending,",
+      "marker": "thread.rs:L6328:C438",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6329,
+      "text": "/// a subscription to `SettingsStore` watches for changes (for example,",
+      "marker": "thread.rs:L6329:C439",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6330,
+      "text": "/// when the user clicks \"Always for …\" on a sibling tool call and the",
+      "marker": "thread.rs:L6330:C440",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6331,
+      "text": "/// new rule becomes globally visible). When settings change, the current",
+      "marker": "thread.rs:L6331:C441",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6332,
+      "text": "/// prompt is dismissed and the decision is re-evaluated. This closes the",
+      "marker": "thread.rs:L6332:C442",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6333,
+      "text": "/// gap where an \"Always for …\" decision on one pending tool call would",
+      "marker": "thread.rs:L6333:C443",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6334,
+      "text": "/// not propagate to other pending tool calls in the same turn or in",
+      "marker": "thread.rs:L6334:C444",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6335,
+      "text": "/// subagent turns.",
+      "marker": "thread.rs:L6335:C445",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6336,
+      "text": "///",
+      "marker": "thread.rs:L6336:C446",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6337,
+      "text": "/// For authorizations that must always prompt regardless of settings",
+      "marker": "thread.rs:L6337:C447",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6338,
+      "text": "/// (e.g. symlink-escape confirmations, sensitive settings-file edits),",
+      "marker": "thread.rs:L6338:C448",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6339,
+      "text": "/// use [`Self::prompt`] instead.",
+      "marker": "thread.rs:L6339:C449",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6363,
+      "text": "/// Like [`Self::authorize`], but always prompts the user without",
+      "marker": "thread.rs:L6363:C450",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6364,
+      "text": "/// consulting settings. Use this for authorizations that must be",
+      "marker": "thread.rs:L6364:C451",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6365,
+      "text": "/// confirmed even when the user has configured `always_allow` rules —",
+      "marker": "thread.rs:L6365:C452",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6366,
+      "text": "/// for example, symlink-escape confirmations or edits that target",
+      "marker": "thread.rs:L6366:C453",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6367,
+      "text": "/// sensitive settings files.",
+      "marker": "thread.rs:L6367:C454",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6379,
+      "text": "/// Gate a sandbox *escalation* (network access, per-path writes, or full",
+      "marker": "thread.rs:L6379:C455",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6380,
+      "text": "/// filesystem write access) on user approval.",
+      "marker": "thread.rs:L6380:C456",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6381,
+      "text": "///",
+      "marker": "thread.rs:L6381:C457",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6382,
+      "text": "/// Offers the user three grant lifetimes — \"once\", \"for the rest of this",
+      "marker": "thread.rs:L6382:C458",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6383,
+      "text": "/// thread\", and \"always\". Thread grants live in the shared, in-memory",
+      "marker": "thread.rs:L6383:C459",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6384,
+      "text": "/// [`ThreadSandboxGrants`]. Always grants are persisted in agent settings",
+      "marker": "thread.rs:L6384:C460",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6385,
+      "text": "/// and are also observed while a prompt is pending, matching the",
+      "marker": "thread.rs:L6385:C461",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6386,
+      "text": "/// settings-driven authorization flow for regular tools.",
+      "marker": "thread.rs:L6386:C462",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6405,
+      "text": "// The command stays in the tool-call title (set by the terminal",
+      "marker": "thread.rs:L6405:C463",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6406,
+      "text": "// tool), so the approval card keeps showing it; the details only",
+      "marker": "thread.rs:L6406:C464",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6407,
+      "text": "// describe the requested access and the agent's reason.",
+      "marker": "thread.rs:L6407:C465",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6589,
+      "text": "// Rebuild the persisted list with subsumption pruning",
+      "marker": "thread.rs:L6589:C466",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6590,
+      "text": "// so granting `*.github.com` retires a previously",
+      "marker": "thread.rs:L6590:C467",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6591,
+      "text": "// persisted `api.github.com` instead of accumulating",
+      "marker": "thread.rs:L6591:C468",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6592,
+      "text": "// redundant entries. Unparsable hand-edited entries",
+      "marker": "thread.rs:L6592:C469",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6593,
+      "text": "// are preserved untouched.",
+      "marker": "thread.rs:L6593:C470",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6620,
+      "text": "// Persist the full (requested, resolved-canonical) pair so a",
+      "marker": "thread.rs:L6620:C471",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6621,
+      "text": "// persistent grant is rebuilt from the vetted canonical",
+      "marker": "thread.rs:L6621:C472",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6622,
+      "text": "// across restarts, not re-resolved by path string.",
+      "marker": "thread.rs:L6622:C473",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6632,
+      "text": "/// The sandbox permissions to actually enforce for a command: the union",
+      "marker": "thread.rs:L6632:C474",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6633,
+      "text": "/// of this command's `request`, everything granted \"for the rest of the",
+      "marker": "thread.rs:L6633:C475",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6634,
+      "text": "/// conversation\", and persistent \"allow always\" sandbox grants.",
+      "marker": "thread.rs:L6634:C476",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6635,
+      "text": "///",
+      "marker": "thread.rs:L6635:C477",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6636,
+      "text": "/// Callers must apply this to the enforced sandbox policy (rather than",
+      "marker": "thread.rs:L6636:C478",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6637,
+      "text": "/// the raw `request`) so standing grants keep working for later commands",
+      "marker": "thread.rs:L6637:C479",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6638,
+      "text": "/// that write to a previously approved path without re-requesting it.",
+      "marker": "thread.rs:L6638:C480",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6649,
+      "text": "/// Whether the user allowed running commands unsandboxed for the rest of",
+      "marker": "thread.rs:L6649:C481",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6650,
+      "text": "/// the thread (distinct from the persistent `allow_unsandboxed` setting).",
+      "marker": "thread.rs:L6650:C482",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6655,
+      "text": "/// Whether the user approved a model-requested `unsandboxed: true` escape",
+      "marker": "thread.rs:L6655:C483",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6656,
+      "text": "/// for the rest of this thread. Like the fallback grant, this makes every",
+      "marker": "thread.rs:L6656:C484",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6657,
+      "text": "/// command in the thread run without a sandbox.",
+      "marker": "thread.rs:L6657:C485",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6662,
+      "text": "/// Whether unsandboxed access is currently in effect: granted for this",
+      "marker": "thread.rs:L6662:C486",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6663,
+      "text": "/// thread (a model-requested `unsandboxed` escape or a sandbox-creation",
+      "marker": "thread.rs:L6663:C487",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6664,
+      "text": "/// fallback) or configured persistently via `allow_unsandboxed`. When true,",
+      "marker": "thread.rs:L6664:C488",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6665,
+      "text": "/// commands already run without any OS sandbox, so per-host network grants",
+      "marker": "thread.rs:L6665:C489",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6666,
+      "text": "/// no longer provide isolation and callers may skip host authorization",
+      "marker": "thread.rs:L6666:C490",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6667,
+      "text": "/// entirely.",
+      "marker": "thread.rs:L6667:C491",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6676,
+      "text": "/// Ask the user how to proceed when the OS sandbox could not be created",
+      "marker": "thread.rs:L6676:C492",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6677,
+      "text": "/// for a command (for example, `bwrap` is missing or user namespaces are",
+      "marker": "thread.rs:L6677:C493",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6678,
+      "text": "/// disabled).",
+      "marker": "thread.rs:L6678:C494",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6679,
+      "text": "///",
+      "marker": "thread.rs:L6679:C495",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6680,
+      "text": "/// Unlike [`Self::authorize_sandbox`] — which gates a model-requested",
+      "marker": "thread.rs:L6680:C496",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6681,
+      "text": "/// *escalation* — this surfaces a *system limitation*: the sandbox failed,",
+      "marker": "thread.rs:L6681:C497",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6682,
+      "text": "/// so the prompt explains why (`reason`) and lets the user retry, run the",
+      "marker": "thread.rs:L6682:C498",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6683,
+      "text": "/// command unsandboxed (once / for this thread / always), or deny it. The",
+      "marker": "thread.rs:L6683:C499",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6684,
+      "text": "/// \"for this thread\" choice is recorded in the in-memory thread grants and",
+      "marker": "thread.rs:L6684:C500",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6685,
+      "text": "/// \"always\" is persisted as the `allow_unsandboxed` setting. Only the Linux",
+      "marker": "thread.rs:L6685:C501",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6686,
+      "text": "/// and Windows sandboxes can fail to create a sandbox, so this is gated to",
+      "marker": "thread.rs:L6686:C502",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6687,
+      "text": "/// those platforms.",
+      "marker": "thread.rs:L6687:C503",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6688,
+      "text": "///",
+      "marker": "thread.rs:L6688:C504",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6689,
+      "text": "/// `retries` is how many times the user has already pressed Retry for this",
+      "marker": "thread.rs:L6689:C505",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6690,
+      "text": "/// command; it's shown on the button so repeated presses visibly advance",
+      "marker": "thread.rs:L6690:C506",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6691,
+      "text": "/// (\"Retry\", then \"Retry (attempt 1)\", \"Retry (attempt 2)\", …).",
+      "marker": "thread.rs:L6691:C507",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6717,
+      "text": "// Retry isn't an allow/deny choice; the UI renders it with its own",
+      "marker": "thread.rs:L6717:C508",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6718,
+      "text": "// icon and we dispatch on the option id, so the kind here only",
+      "marker": "thread.rs:L6718:C509",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6719,
+      "text": "// governs keybindings. Use `RejectAlways` (which has none) so the",
+      "marker": "thread.rs:L6719:C510",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6720,
+      "text": "// \"allow once\" shortcut maps to \"Run without sandbox once\" rather",
+      "marker": "thread.rs:L6720:C511",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6721,
+      "text": "// than to Retry.",
+      "marker": "thread.rs:L6721:C512",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6761,
+      "text": "// Deliberately leave the tool-call title untouched so",
+      "marker": "thread.rs:L6761:C513",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6762,
+      "text": "// the card keeps showing the *command* (not the",
+      "marker": "thread.rs:L6762:C514",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6763,
+      "text": "// failure reason): it's critical the user can see what",
+      "marker": "thread.rs:L6763:C515",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6764,
+      "text": "// they're approving to run unsandboxed. The reason is",
+      "marker": "thread.rs:L6764:C516",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6765,
+      "text": "// surfaced separately by the fallback details / warning.",
+      "marker": "thread.rs:L6765:C517",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6816,
+      "text": "/// Persist the `allow_unsandboxed` setting. Going forward this turns",
+      "marker": "thread.rs:L6816:C518",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6817,
+      "text": "/// sandboxing off for the model-facing surface: later turns expose the",
+      "marker": "thread.rs:L6817:C519",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6818,
+      "text": "/// plain `terminal` tool (with no sandbox prompt section) and commands run",
+      "marker": "thread.rs:L6818:C520",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6819,
+      "text": "/// without an OS sandbox.",
+      "marker": "thread.rs:L6819:C521",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6838,
+      "text": "/// Prompts the user to choose between an explicit set of actions and",
+      "marker": "thread.rs:L6838:C522",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6839,
+      "text": "/// returns the chosen `option_id`.",
+      "marker": "thread.rs:L6839:C523",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6840,
+      "text": "///",
+      "marker": "thread.rs:L6840:C524",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6841,
+      "text": "/// Unlike [`Self::authorize`] / [`Self::authorize_always_prompt`], this",
+      "marker": "thread.rs:L6841:C525",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6842,
+      "text": "/// does not interpret the user's choice as a permission grant — callers",
+      "marker": "thread.rs:L6842:C526",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6843,
+      "text": "/// are responsible for handling each `option_id` explicitly. Use this",
+      "marker": "thread.rs:L6843:C527",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6844,
+      "text": "/// when a tool needs the user to pick between several side-effecting",
+      "marker": "thread.rs:L6844:C528",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6845,
+      "text": "/// actions (for example, \"Save\" vs \"Discard\" for a dirty buffer).",
+      "marker": "thread.rs:L6845:C529",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6891,
+      "text": "/// Requests structured input from the user via an elicitation form and",
+      "marker": "thread.rs:L6891:C530",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6892,
+      "text": "/// returns the raw response (accept with content, decline, or cancel).",
+      "marker": "thread.rs:L6892:C531",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6893,
+      "text": "///",
+      "marker": "thread.rs:L6893:C532",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6894,
+      "text": "/// Unlike [`Self::prompt_for_decision`], which presents a fixed set of",
+      "marker": "thread.rs:L6894:C533",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6895,
+      "text": "/// buttons, this renders a form from the provided JSON schema — so callers",
+      "marker": "thread.rs:L6895:C534",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6896,
+      "text": "/// can offer free-text fields, single-select enums, and typed inputs. The",
+      "marker": "thread.rs:L6896:C535",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6897,
+      "text": "/// session scope is attached by the connection layer.",
+      "marker": "thread.rs:L6897:C536",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6928,
+      "text": "/// Prompts the user for authorization.",
+      "marker": "thread.rs:L6928:C537",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6929,
+      "text": "///",
+      "marker": "thread.rs:L6929:C538",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6930,
+      "text": "/// When `check_settings` is `Some`, this gate is settings-driven: the",
+      "marker": "thread.rs:L6930:C539",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6931,
+      "text": "/// settings are evaluated up-front (an Allow or Deny result resolves the",
+      "marker": "thread.rs:L6931:C540",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6932,
+      "text": "/// task immediately without prompting), and while a prompt is pending a",
+      "marker": "thread.rs:L6932:C541",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6933,
+      "text": "/// `SettingsStore` subscription watches for changes. A subsequent Allow",
+      "marker": "thread.rs:L6933:C542",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6934,
+      "text": "/// or Deny dismisses the prompt UI and resolves the task without user",
+      "marker": "thread.rs:L6934:C543",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6935,
+      "text": "/// interaction.",
+      "marker": "thread.rs:L6935:C544",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6936,
+      "text": "///",
+      "marker": "thread.rs:L6936:C545",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6937,
+      "text": "/// When `check_settings` is `None`, the user is always prompted and",
+      "marker": "thread.rs:L6937:C546",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6938,
+      "text": "/// settings changes are ignored. This suits prompts that aren't",
+      "marker": "thread.rs:L6938:C547",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6939,
+      "text": "/// settings-driven (e.g. symlink-escape confirmations).",
+      "marker": "thread.rs:L6939:C548",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6948,
+      "text": "// Short-circuit when current settings yield a definitive answer.",
+      "marker": "thread.rs:L6948:C549",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7012,
+      "text": "// Race the user's response against settings changes. On each",
+      "marker": "thread.rs:L7012:C550",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7013,
+      "text": "// settings change, re-evaluate `check_settings`: if it now",
+      "marker": "thread.rs:L7013:C551",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7014,
+      "text": "// yields a definitive Allow or Deny, resolve the prompt",
+      "marker": "thread.rs:L7014:C552",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7015,
+      "text": "// without user interaction. Otherwise keep waiting on the",
+      "marker": "thread.rs:L7015:C553",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7016,
+      "text": "// same prompt.",
+      "marker": "thread.rs:L7016:C554",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7030,
+      "text": "// On auto-resolve, we dismiss the prompt UI by",
+      "marker": "thread.rs:L7030:C555",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7031,
+      "text": "// resolving the tool call's `WaitingForConfirmation`",
+      "marker": "thread.rs:L7031:C556",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7032,
+      "text": "// status with an internal selected outcome. Dropping",
+      "marker": "thread.rs:L7032:C557",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7033,
+      "text": "// `response_rx` prevents the synthetic response from",
+      "marker": "thread.rs:L7033:C558",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7034,
+      "text": "// being delivered back into this loop.",
+      "marker": "thread.rs:L7034:C559",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7060,
+      "text": "/// Interprets a `SelectedPermissionOutcome` and persists any settings changes.",
+      "marker": "thread.rs:L7060:C560",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7061,
+      "text": "/// Returns `true` if the tool call should be allowed, `false` if denied.",
+      "marker": "thread.rs:L7061:C561",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7099,
+      "text": "// Handle simple \"allow\" / \"deny\" (once, no persistence)",
+      "marker": "thread.rs:L7099:C562",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7113,
+      "text": "/// Persists an \"always allow\" or \"always deny\" permission, using sub_patterns",
+      "marker": "thread.rs:L7113:C563",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7114,
+      "text": "/// from params when present.",
+      "marker": "thread.rs:L7114:C564",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7147,
+      "text": "// If there's no matching pattern this will",
+      "marker": "thread.rs:L7147:C565",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7148,
+      "text": "// default to confirm, so falling through is",
+      "marker": "thread.rs:L7148:C566",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7149,
+      "text": "// fine here.",
+      "marker": "thread.rs:L7149:C567",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7283,
+      "text": "// TODO",
+      "marker": "thread.rs:L7283:C568",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7318,
+      "text": "// TODO",
+      "marker": "thread.rs:L7318:C569",
+      "v_file": "agentthread/source_comments.v",
+      "v_files": [
+        "agentthread/source_comments.v"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "status": "completed",
+  "prepared_at_utc": "2026-11-29T11:49:17.315992+00:00",
+  "compiler_checkout": "/workspace/scratch/6325a843041b/vlang",
+  "compiler_source_revision": "7fc0a72b4dedc8855ccb539f41831ba0ecb49a76",
+  "compiler_source_status_before": " M vlib/builtin/map_d_v3_backend.v\n?? v_ownership\n?? v_ownership_gitstore\n?? v_ownership_system_alloc\n",
+  "compiler_source_diff_before": " vlib/builtin/map_d_v3_backend.v | 9 +++++----\n 1 file changed, 5 insertions(+), 4 deletions(-)\n",
+  "patches": [
+    {
+      "name": "v-prealloc-map-rehash.patch",
+      "path": "/workspace/scratch/6325a843041b/compiler_bootstrap_serial_parallel/v-prealloc-map-rehash.patch",
+      "sha256": "fe331569a25bb7a316fe4feea0ed5b33d8f2a2eaa6f4f5e223dcc498f79c2ba5",
+      "source_repository_commit": "b0df530f25c19c8e686019cf6968df9526bbffc0",
+      "forward_check_exit_code": 1,
+      "reverse_check_exit_code": 0,
+      "forward_check_diagnostics": "error: patch failed: vlib/builtin/map_d_v3_backend.v:785\nerror: vlib/builtin/map_d_v3_backend.v: patch does not apply\n",
+      "reverse_check_diagnostics": "",
+      "applied_reverse_check_exit_code": 0,
+      "applied_reverse_check_diagnostics": ""
+    },
+    {
+      "name": "v-serial-instance-check.patch",
+      "path": "/workspace/scratch/6325a843041b/compiler_bootstrap_serial_parallel/v-serial-instance-check.patch",
+      "sha256": "023f1515a665232be8b8157178d1453877190eed063d977b05c69e29f7288653",
+      "source_repository_commit": "b0df530f25c19c8e686019cf6968df9526bbffc0",
+      "forward_check_exit_code": 0,
+      "reverse_check_exit_code": 1,
+      "forward_check_diagnostics": "",
+      "reverse_check_diagnostics": "error: patch failed: vlib/v/driver/driver.v:13572\nerror: vlib/v/driver/driver.v: patch does not apply\n",
+      "applied_reverse_check_exit_code": 0,
+      "applied_reverse_check_diagnostics": ""
+    }
+  ],
+  "preserved_binary": {
+    "path": "/workspace/scratch/6325a843041b/vlang/v_ownership_gitstore",
+    "sha256_before": "fdd32a2e9ce09e36acc3b0a51393fe018256788a572c5e9614ea258a95b6eacd",
+    "sha256_after": "fdd32a2e9ce09e36acc3b0a51393fe018256788a572c5e9614ea258a95b6eacd",
+    "unchanged": true
+  },
+  "bootstrap_binary": {
+    "path": "/workspace/scratch/6325a843041b/vlang/v",
+    "sha256": "92d7beb6ceabc93ffd384269ab76eee86780d845624083c4b27ee76e91aaff75"
+  },
+  "output_binary": {
+    "path": "/workspace/scratch/6325a843041b/vlang/v_ownership_serial_parallel",
+    "sha256": "7a5efaf82558095f70e5fb1f99acf04a4adfabbee7f5ff6b70fbacd977bbf987",
+    "size_bytes": 40271698
+  },
+  "command": "./v -d ownership -gc none -prealloc -nocache -no-parallel -o v_ownership_serial_parallel cmd/v",
+  "environment": {
+    "TMPDIR": "/workspace/scratch/6325a843041b/v-build-tmp",
+    "VMODULES": "/workspace/scratch/6325a843041b/vmodules"
+  },
+  "review": {
+    "scope": "Scheduling patch, existing allocator patch, and affected compiler launch/finish/check paths only; no tests or broader audit.",
+    "scheduling_patch": "Adds 9 lines immediately after start_program_instance_check; no existing lines removed. Under -no-parallel it drains and joins the same child before transformation, resets the consumed handle, and exits on each positive status.",
+    "checks_preserved": [
+      "Unchanged generic/library-instance launch conditions and V_CHECK_INSTANCES_IN_BUILD policy.",
+      "Unchanged check_concrete_generic_bodies_of_check calls and library-instance arguments in fork and process child paths.",
+      "Unchanged ownership checking during semantic analysis and callback parameter flow preparation before transformation.",
+      "Unchanged checks, transformations, monomorphization, diagnostics and downstream joins for parallel builds.",
+      "Default ProgramInstanceCheck has pid/output -1 and nil process, so later joins after serial reset return no-child without losing an unchecked child."
+    ],
+    "preexisting_finish_behavior": "finish_process returns -1 for missing reports and non-0/1 process exits; fork startup or wait failure also returns -1. Patch retains that existing behavior and changes no child-check implementation."
+  },
+  "diagnostics_log": "/workspace/scratch/6325a843041b/compiler_bootstrap_serial_parallel/build.log",
+  "scheduling_patch_action": "applied",
+  "compiler_source_diff_sha256": "8f7cf45951501136d21e206b8a43857cbecca92318caa58b045d0d786f9650b5",
+  "compiler_source_diff_file": "/workspace/scratch/6325a843041b/compiler_bootstrap_serial_parallel/compiler-source.diff",
+  "compiler_source_status_before_build": " M vlib/builtin/map_d_v3_backend.v\n M vlib/v/driver/driver.v\n?? v_ownership\n?? v_ownership_gitstore\n?? v_ownership_system_alloc\n",
+  "compiler_source_diff_stat_before_build": " vlib/builtin/map_d_v3_backend.v | 9 +++++----\n vlib/v/driver/driver.v          | 9 +++++++++\n 2 files changed, 14 insertions(+), 4 deletions(-)\n",
+  "build_started_at_utc": "2026-11-29T11:49:33.851410+00:00",
+  "build_finished_at_utc": "2026-11-29T11:50:29.209898+00:00",
+  "build_elapsed_seconds": 55.358,
+  "build_exit_code": 0,
+  "diagnostics_bytes": 0,
+  "diagnostics_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "diagnostics_text": "",
+  "compiler_source_status_after_build": " M vlib/builtin/map_d_v3_backend.v\n M vlib/v/driver/driver.v\n?? v_ownership\n?? v_ownership_gitstore\n?? v_ownership_serial_parallel\n?? v_ownership_system_alloc\n",
+  "compiler_source_revision_after_build": "7fc0a72b4dedc8855ccb539f41831ba0ecb49a76"
+}

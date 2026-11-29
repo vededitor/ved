@@ -1,0 +1,626 @@
+{
+  "source": "crates/markdown/src/markdown.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "constructors": [
+    {
+      "rust_struct": "Markdown",
+      "v_struct": "MarkdownState",
+      "fields": [
+        {
+          "rust_field": "source",
+          "status": "translated",
+          "v_field": "source"
+        },
+        {
+          "rust_field": "selection",
+          "status": "translated",
+          "v_field": "selection"
+        },
+        {
+          "rust_field": "pressed_link",
+          "status": "translated",
+          "v_field": "pressed_link"
+        },
+        {
+          "rust_field": "pressed_footnote_ref",
+          "status": "translated",
+          "v_field": "pressed_footnote_ref"
+        },
+        {
+          "rust_field": "autoscroll_request",
+          "status": "translated",
+          "v_field": "autoscroll_request"
+        },
+        {
+          "rust_field": "pending_heading_scroll",
+          "status": "translated",
+          "v_field": "pending_heading_scroll"
+        },
+        {
+          "rust_field": "pending_autoscroll",
+          "status": "translated",
+          "v_field": "pending_autoscroll"
+        },
+        {
+          "rust_field": "active_root_block",
+          "status": "translated",
+          "v_field": "active_root_block"
+        },
+        {
+          "rust_field": "parsed_markdown",
+          "status": "translated",
+          "v_field": "parsed_markdown"
+        },
+        {
+          "rust_field": "images_by_source_offset",
+          "status": "translated",
+          "v_field": "images_by_source_offset"
+        },
+        {
+          "rust_field": "should_reparse",
+          "status": "translated",
+          "v_field": "should_reparse"
+        },
+        {
+          "rust_field": "pending_parse",
+          "status": "translated",
+          "v_field": "pending_parse"
+        },
+        {
+          "rust_field": "focus_handle",
+          "status": "translated",
+          "v_field": "focus_handle"
+        },
+        {
+          "rust_field": "language_registry",
+          "status": "translated",
+          "v_field": "language_registry"
+        },
+        {
+          "rust_field": "fallback_code_block_language",
+          "status": "translated",
+          "v_field": "fallback_code_block_language"
+        },
+        {
+          "rust_field": "options",
+          "status": "translated",
+          "v_field": "options"
+        },
+        {
+          "rust_field": "mermaid_state",
+          "status": "translated",
+          "v_field": "mermaid_state"
+        },
+        {
+          "rust_field": "_mermaid_theme_subscription",
+          "status": "translated",
+          "v_field": "mermaid_theme_subscription"
+        },
+        {
+          "rust_field": "mermaid_views",
+          "status": "translated",
+          "v_field": "mermaid_views"
+        },
+        {
+          "rust_field": "copied_code_blocks",
+          "status": "translated",
+          "v_field": "copied_code_blocks"
+        },
+        {
+          "rust_field": "wrapped_code_blocks",
+          "status": "translated",
+          "v_field": "wrapped_code_blocks"
+        },
+        {
+          "rust_field": "code_block_scroll_handles",
+          "status": "translated",
+          "v_field": "code_block_scroll_handles"
+        },
+        {
+          "rust_field": "context_menu_link",
+          "status": "translated",
+          "v_field": "context_menu_link"
+        },
+        {
+          "rust_field": "context_menu_selected_text",
+          "status": "translated",
+          "v_field": "context_menu_selected_text"
+        },
+        {
+          "rust_field": "context_menu_selected_markdown",
+          "status": "translated",
+          "v_field": "context_menu_selected_markdown"
+        },
+        {
+          "rust_field": "search_highlights",
+          "status": "translated",
+          "v_field": "search_highlights"
+        },
+        {
+          "rust_field": "active_search_highlight",
+          "status": "translated",
+          "v_field": "active_search_highlight"
+        }
+      ]
+    },
+    {
+      "rust_struct": "MarkdownElement",
+      "v_struct": "MarkdownElement",
+      "fields": [
+        {
+          "rust_field": "markdown",
+          "status": "translated",
+          "v_field": "markdown"
+        },
+        {
+          "rust_field": "style",
+          "status": "translated",
+          "v_field": "markdown_style"
+        },
+        {
+          "rust_field": "code_block_renderer",
+          "status": "translated",
+          "v_field": "renderer"
+        },
+        {
+          "rust_field": "input_focus_handle",
+          "status": "translated",
+          "v_field": "input_focus"
+        },
+        {
+          "rust_field": "on_url_click",
+          "status": "translated",
+          "v_field": "url_click"
+        },
+        {
+          "rust_field": "on_url_hover",
+          "status": "translated",
+          "v_field": "url_hover"
+        },
+        {
+          "rust_field": "code_span_link",
+          "status": "translated",
+          "v_field": "code_span_link"
+        },
+        {
+          "rust_field": "on_source_click",
+          "status": "translated",
+          "v_field": "source_click"
+        },
+        {
+          "rust_field": "on_checkbox_toggle",
+          "status": "translated",
+          "v_field": "checkbox_toggle"
+        },
+        {
+          "rust_field": "on_mermaid_zoom",
+          "status": "translated",
+          "v_field": "mermaid_zoom"
+        },
+        {
+          "rust_field": "image_resolver",
+          "status": "translated",
+          "v_field": "resolver"
+        },
+        {
+          "rust_field": "show_root_block_markers",
+          "status": "translated",
+          "v_field": "root_block_markers"
+        },
+        {
+          "rust_field": "autoscroll",
+          "status": "translated",
+          "v_field": "autoscroll_behavior"
+        },
+        {
+          "rust_field": "on_render",
+          "status": "excluded_test"
+        }
+      ]
+    },
+    {
+      "rust_struct": "ParsedMarkdown",
+      "v_struct": "ParsedMarkdown",
+      "fields": [
+        {
+          "rust_field": "source",
+          "status": "translated",
+          "v_field": "source_text"
+        },
+        {
+          "rust_field": "events",
+          "status": "translated",
+          "v_field": "event_stream"
+        },
+        {
+          "rust_field": "languages_by_name",
+          "status": "translated",
+          "v_field": "languages_by_name"
+        },
+        {
+          "rust_field": "languages_by_path",
+          "status": "translated",
+          "v_field": "languages_by_path"
+        },
+        {
+          "rust_field": "root_block_starts",
+          "status": "translated",
+          "v_field": "root_starts"
+        },
+        {
+          "rust_field": "html_blocks",
+          "status": "translated",
+          "v_field": "html_blocks"
+        },
+        {
+          "rust_field": "metadata_blocks",
+          "status": "translated",
+          "v_field": "metadata_blocks"
+        },
+        {
+          "rust_field": "mermaid_diagrams",
+          "status": "translated",
+          "v_field": "mermaid_diagrams"
+        },
+        {
+          "rust_field": "heading_slugs",
+          "status": "translated",
+          "v_field": "heading_slugs"
+        },
+        {
+          "rust_field": "footnote_definitions",
+          "status": "translated",
+          "v_field": "footnote_definitions"
+        },
+        {
+          "rust_field": "link_definition_spans",
+          "status": "translated",
+          "v_field": "link_definition_spans"
+        },
+        {
+          "rust_field": "fallback_code_block_language",
+          "status": "translated",
+          "v_field": "fallback_code_block_language"
+        },
+        {
+          "rust_field": "code_block_highlights",
+          "status": "translated",
+          "v_field": "code_block_highlights"
+        }
+      ]
+    },
+    {
+      "rust_struct": "MarkdownStyle",
+      "v_struct": "MarkdownStyle",
+      "fields": [
+        {
+          "rust_field": "base_text_style",
+          "status": "translated",
+          "v_field": "base_text_style"
+        },
+        {
+          "rust_field": "container_style",
+          "status": "translated",
+          "v_field": "container_style"
+        },
+        {
+          "rust_field": "code_block",
+          "status": "translated",
+          "v_field": "code_block"
+        },
+        {
+          "rust_field": "code_block_overflow_x_scroll",
+          "status": "translated",
+          "v_field": "code_block_overflow_x_scroll"
+        },
+        {
+          "rust_field": "inline_code",
+          "status": "translated",
+          "v_field": "inline_code"
+        },
+        {
+          "rust_field": "block_quote",
+          "status": "translated",
+          "v_field": "block_quote"
+        },
+        {
+          "rust_field": "link",
+          "status": "translated",
+          "v_field": "link"
+        },
+        {
+          "rust_field": "link_callback",
+          "status": "translated",
+          "v_field": "link_callback"
+        },
+        {
+          "rust_field": "rule_color",
+          "status": "translated",
+          "v_field": "rule_color"
+        },
+        {
+          "rust_field": "block_quote_border_color",
+          "status": "translated",
+          "v_field": "block_quote_border_color"
+        },
+        {
+          "rust_field": "block_quote_kind_colors",
+          "status": "translated",
+          "v_field": "block_quote_kind_colors"
+        },
+        {
+          "rust_field": "syntax",
+          "status": "translated",
+          "v_field": "syntax"
+        },
+        {
+          "rust_field": "selection_background_color",
+          "status": "translated",
+          "v_field": "selection_background_color"
+        },
+        {
+          "rust_field": "heading",
+          "status": "translated",
+          "v_field": "heading"
+        },
+        {
+          "rust_field": "heading_level_styles",
+          "status": "translated",
+          "v_field": "heading_level_styles"
+        },
+        {
+          "rust_field": "heading_border_color",
+          "status": "translated",
+          "v_field": "heading_border_color"
+        },
+        {
+          "rust_field": "paragraph_spacing",
+          "status": "translated",
+          "v_field": "paragraph_spacing"
+        },
+        {
+          "rust_field": "paragraph_line_height",
+          "status": "translated",
+          "v_field": "paragraph_line_height"
+        },
+        {
+          "rust_field": "list_spacing",
+          "status": "translated",
+          "v_field": "list_spacing"
+        },
+        {
+          "rust_field": "table_cell_padding",
+          "status": "translated",
+          "v_field": "table_cell_padding"
+        },
+        {
+          "rust_field": "height_is_multiple_of_line_height",
+          "status": "translated",
+          "v_field": "height_is_multiple_of_line_height"
+        },
+        {
+          "rust_field": "prevent_mouse_interaction",
+          "status": "translated",
+          "v_field": "prevent_mouse_interaction"
+        },
+        {
+          "rust_field": "links_as_text",
+          "status": "translated",
+          "v_field": "links_as_text"
+        },
+        {
+          "rust_field": "table_columns_min_size",
+          "status": "translated",
+          "v_field": "table_columns_min_size"
+        },
+        {
+          "rust_field": "soft_break_as_hard_break",
+          "status": "translated",
+          "v_field": "soft_break_as_hard_break"
+        },
+        {
+          "rust_field": "rounded_images",
+          "status": "translated",
+          "v_field": "rounded_images"
+        }
+      ]
+    },
+    {
+      "rust_struct": "MermaidViewState",
+      "v_struct": "MermaidViewState",
+      "fields": [
+        {
+          "rust_field": "showing_code",
+          "status": "translated",
+          "v_field": "showing_code"
+        },
+        {
+          "rust_field": "zoom",
+          "status": "translated",
+          "v_field": "zoom"
+        },
+        {
+          "rust_field": "zoomed_to_fit",
+          "status": "translated",
+          "v_field": "zoomed_to_fit"
+        },
+        {
+          "rust_field": "scroll_handle",
+          "status": "translated",
+          "v_field": "scroll_handle"
+        },
+        {
+          "rust_field": "debounce_task",
+          "status": "translated",
+          "v_field": "debounce_task"
+        },
+        {
+          "rust_field": "container_width_for_test",
+          "status": "excluded_test"
+        }
+      ]
+    },
+    {
+      "rust_struct": "MarkdownElementBuilder",
+      "v_struct": "MarkdownElementBuilder",
+      "fields": [
+        {
+          "rust_field": "div_stack",
+          "status": "translated",
+          "v_field": "div_stack"
+        },
+        {
+          "rust_field": "rendered_lines",
+          "status": "translated",
+          "v_field": "rendered_lines"
+        },
+        {
+          "rust_field": "pending_line",
+          "status": "translated",
+          "v_field": "pending_line"
+        },
+        {
+          "rust_field": "rendered_links",
+          "status": "translated",
+          "v_field": "rendered_links"
+        },
+        {
+          "rust_field": "rendered_image_links",
+          "status": "translated",
+          "v_field": "rendered_image_links"
+        },
+        {
+          "rust_field": "rendered_footnote_refs",
+          "status": "translated",
+          "v_field": "rendered_footnote_refs"
+        },
+        {
+          "rust_field": "current_source_index",
+          "status": "translated",
+          "v_field": "current_source_index"
+        },
+        {
+          "rust_field": "first_block_start",
+          "status": "translated",
+          "v_field": "first_block_start"
+        },
+        {
+          "rust_field": "html_comment",
+          "status": "translated",
+          "v_field": "html_comment"
+        },
+        {
+          "rust_field": "rendered_footnote_separator",
+          "status": "translated",
+          "v_field": "rendered_footnote_separator"
+        },
+        {
+          "rust_field": "base_text_style",
+          "status": "translated",
+          "v_field": "base_text_style"
+        },
+        {
+          "rust_field": "text_style_stack",
+          "status": "translated",
+          "v_field": "text_style_stack"
+        },
+        {
+          "rust_field": "code_block_stack",
+          "status": "translated",
+          "v_field": "code_block_stack"
+        },
+        {
+          "rust_field": "link_depth",
+          "status": "translated",
+          "v_field": "link_depth"
+        },
+        {
+          "rust_field": "list_stack",
+          "status": "translated",
+          "v_field": "list_stack"
+        },
+        {
+          "rust_field": "table",
+          "status": "translated",
+          "v_field": "table"
+        },
+        {
+          "rust_field": "syntax_theme",
+          "status": "translated",
+          "v_field": "syntax_theme"
+        },
+        {
+          "rust_field": "highlights",
+          "status": "translated",
+          "v_field": "highlights"
+        }
+      ]
+    },
+    {
+      "rust_struct": "RenderedLine",
+      "v_struct": "RenderedLine",
+      "fields": [
+        {
+          "rust_field": "layout",
+          "status": "translated",
+          "v_field": "layout"
+        },
+        {
+          "rust_field": "visible_bounds",
+          "status": "translated",
+          "v_field": "visible_bounds_cell (canonical runtime cell) + visible_bounds (prepaint snapshot)"
+        },
+        {
+          "rust_field": "source_mappings",
+          "status": "translated",
+          "v_field": "source_mappings"
+        },
+        {
+          "rust_field": "source_end",
+          "status": "translated",
+          "v_field": "source_end"
+        },
+        {
+          "rust_field": "language",
+          "status": "translated",
+          "v_field": "language"
+        },
+        {
+          "rust_field": "text_align",
+          "status": "translated",
+          "v_field": "text_align"
+        },
+        {
+          "rust_field": "highlights",
+          "status": "translated",
+          "v_field": "highlights"
+        },
+        {
+          "rust_field": "code_chips",
+          "status": "translated",
+          "v_field": "code_chips"
+        }
+      ]
+    },
+    {
+      "rust_struct": "RenderedImageLink",
+      "v_struct": "RenderedImageLink",
+      "fields": [
+        {
+          "rust_field": "bounds",
+          "status": "translated",
+          "v_field": "bounds_cell (canonical runtime cell)"
+        },
+        {
+          "rust_field": "destination_url",
+          "status": "translated",
+          "v_field": "destination_url"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Snapshot fields preserve optional presence; entity/task/scroll ownership is held by MarkdownRuntime.",
+    "Test-only constructor fields remain excluded with their source names recorded."
+  ]
+}

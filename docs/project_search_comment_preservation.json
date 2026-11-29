@@ -1,0 +1,384 @@
+{
+  "source": "crates/search/src/project_search.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 68,
+      "marker": "project_search.rs:L68:C001",
+      "text": "/// Searches in a new project search tab.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 70,
+      "marker": "project_search.rs:L70:C002",
+      "text": "/// Toggles focus between the search bar and the search results.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 72,
+      "marker": "project_search.rs:L72:C003",
+      "text": "/// Toggles the search filters panel.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 74,
+      "marker": "project_search.rs:L74:C004",
+      "text": "/// Toggles collapse/expand state of all search result excerpts.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 76,
+      "marker": "project_search.rs:L76:C005",
+      "text": "/// Open a text picker showing the current result in a modal.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 161,
+      "marker": "project_search.rs:L161:C006",
+      "text": "// Only handle search_in_new if there is a search present",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 214,
+      "marker": "project_search.rs:L214:C007",
+      "text": "// Both on present and dismissed search, we need to unconditionally handle those actions to focus from the editor.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 291,
+      "marker": "project_search.rs:L291:C008",
+      "text": "/// Tracks how the current results were produced, so the view knows whether to preserve the",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 292,
+      "marker": "project_search.rs:L292:C009",
+      "text": "/// user's scroll/selection (mid-typing) or take focus and jump to the first match (confirmed).",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 297,
+      "marker": "project_search.rs:L297:C010",
+      "text": "/// A search-on-type run whose results the user has not confirmed yet.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 299,
+      "marker": "project_search.rs:L299:C011",
+      "text": "/// A manual search, or an on-type search the user confirmed with Enter.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 626,
+      "marker": "project_search.rs:L626:C012",
+      "text": "// At the point this is called the multibuffer has already been filled with",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 627,
+      "marker": "project_search.rs:L627:C013",
+      "text": "// plundered results from the text finder",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 651,
+      "marker": "project_search.rs:L651:C014",
+      "text": "/// Drain a search result stream into the project search's multibuffer.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 652,
+      "marker": "project_search.rs:L652:C015",
+      "text": "///",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 653,
+      "marker": "project_search.rs:L653:C016",
+      "text": "/// When the model is set to reuse excerpts, the previous matches are kept grouped by path and",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 654,
+      "marker": "project_search.rs:L654:C017",
+      "text": "/// edited in place as the (PathKey-sorted) results stream in: unchanged files keep their excerpts",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 655,
+      "marker": "project_search.rs:L655:C018",
+      "text": "/// and highlights, replaced files are updated, and files that stopped matching are pruned. The",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 656,
+      "marker": "project_search.rs:L656:C019",
+      "text": "/// model's `match_ranges` is refreshed per chunk from that grouping, so highlights track the",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 657,
+      "marker": "project_search.rs:L657:C020",
+      "text": "/// results as they arrive instead of blinking in only once the stream finishes.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 667,
+      "marker": "project_search.rs:L667:C021",
+      "text": "// Note: is cancel safe",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 738,
+      "marker": "project_search.rs:L738:C022",
+      "text": "// `new_ranges.next().await` likely never gets hit while still pending so `async_task`",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 739,
+      "marker": "project_search.rs:L739:C023",
+      "text": "// will not reschedule, starving other front end tasks, insert a yield point for that here",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 763,
+      "marker": "project_search.rs:L763:C024",
+      "text": "// We do not want to end the task before all the results taken",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 764,
+      "marker": "project_search.rs:L764:C025",
+      "text": "// from the mpsc rx are in",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 771,
+      "marker": "project_search.rs:L771:C026",
+      "text": "// reset",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 1412,
+      "marker": "project_search.rs:L1412:C027",
+      "text": "// search query has changed, restart search and bail",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 1517,
+      "marker": "project_search.rs:L1517:C028",
+      "text": "// Read in settings if available",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 1542,
+      "marker": "project_search.rs:L1542:C029",
+      "text": "// Align the query text with the single-line include/exclude inputs.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 1550,
+      "marker": "project_search.rs:L1550:C030",
+      "text": "// Subscribe to query_editor in order to reraise editor events for workspace item activation purposes",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 1630,
+      "marker": "project_search.rs:L1630:C031",
+      "text": "// Reraise editor events for workspace item activation purposes",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 1645,
+      "marker": "project_search.rs:L1645:C032",
+      "text": "// Subscribe to include_files_editor in order to reraise editor events for workspace item activation purposes",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 1660,
+      "marker": "project_search.rs:L1660:C033",
+      "text": "// Subscribe to excluded_files_editor in order to reraise editor events for workspace item activation purposes",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 1698,
+      "marker": "project_search.rs:L1698:C034",
+      "text": "// Check if Worktrees have all been previously indexed",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 1748,
+      "marker": "project_search.rs:L1748:C035",
+      "text": "/// Re-activate the most recently activated search in this pane or the most recent if it has been closed.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 1749,
+      "marker": "project_search.rs:L1749:C036",
+      "text": "/// If no search exists in the workspace, create a new one.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 1814,
+      "marker": "project_search.rs:L1814:C037",
+      "text": "// Add another search tab to the workspace.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2034,
+      "marker": "project_search.rs:L2034:C038",
+      "text": "/// The signature captures search inputs, not project content; returning to a previously",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2035,
+      "marker": "project_search.rs:L2035:C039",
+      "text": "/// searched query shows the old results until the user confirms with Enter, which always",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2036,
+      "marker": "project_search.rs:L2036:C040",
+      "text": "/// forces a refresh.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2126,
+      "marker": "project_search.rs:L2126:C041",
+      "text": "// Do not bail early in this function, as we want to fill out `self.panels_with_errors`.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2179,
+      "marker": "project_search.rs:L2179:C042",
+      "text": "// If the project contains multiple visible worktrees, we match the",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2180,
+      "marker": "project_search.rs:L2180:C043",
+      "text": "// include/exclude patterns against full paths to allow them to be",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2181,
+      "marker": "project_search.rs:L2181:C044",
+      "text": "// disambiguated. For single worktree projects we use worktree relative",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2182,
+      "marker": "project_search.rs:L2182:C045",
+      "text": "// paths for convenience.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2237,
+      "marker": "project_search.rs:L2237:C046",
+      "text": "/// The include/exclude path matchers currently configured on this view,",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2238,
+      "marker": "project_search.rs:L2238:C047",
+      "text": "/// honoring `filters_enabled`. Read-only (unlike `build_search_query` it does",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2239,
+      "marker": "project_search.rs:L2239:C048",
+      "text": "/// not record parse errors in `panels_with_errors`); invalid globs fall back",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2240,
+      "marker": "project_search.rs:L2240:C049",
+      "text": "/// to a default (match-all) matcher. Shared with the text finder, which is",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2241,
+      "marker": "project_search.rs:L2241:C050",
+      "text": "/// backed by the same view.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2318,
+      "marker": "project_search.rs:L2318:C051",
+      "text": "/// Apply some state (from the textfinder) to the project search UI",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2334,
+      "marker": "project_search.rs:L2334:C052",
+      "text": "// Force `entity_changed` to treat this as a new search so the",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2335,
+      "marker": "project_search.rs:L2335:C053",
+      "text": "// first match gets selected and scrolled into view. The text",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2336,
+      "marker": "project_search.rs:L2336:C054",
+      "text": "// finder ran its searches via `project.search` directly, so the",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2337,
+      "marker": "project_search.rs:L2337:C055",
+      "text": "// entity's `search_id` was never advanced.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2429,
+      "marker": "project_search.rs:L2429:C056",
+      "text": "// While typing, do not advance `search_id` either: the old results are still on screen,",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2430,
+      "marker": "project_search.rs:L2430:C057",
+      "text": "// so a premature bump would make the eventual confirmed swap look like a stale search",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2431,
+      "marker": "project_search.rs:L2431:C058",
+      "text": "// and skip selecting/scrolling to the first match.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2622,
+      "marker": "project_search.rs:L2622:C059",
+      "text": "/// Content of a search bar: already query syntax, with escaping already",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2623,
+      "marker": "project_search.rs:L2623:C060",
+      "text": "/// applied if it was seeded in regex mode, so it must never be re-escaped.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2624,
+      "marker": "project_search.rs:L2624:C061",
+      "text": "/// It's carried over verbatim even if the source search's mode differs.",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2626,
+      "marker": "project_search.rs:L2626:C062",
+      "text": "/// Raw text from a selection or the word under the cursor, so it gets",
+      "v_file": "projectsearch/source_comments.v"
+    },
+    {
+      "source_line": 2627,
+      "marker": "project_search.rs:L2627:C063",
+      "text": "/// escaped when entering a regex query.",
+      "v_file": "projectsearch/source_comments.v"
+    }
+  ]
+}

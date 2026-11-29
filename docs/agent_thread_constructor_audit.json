@@ -1,0 +1,513 @@
+{
+  "source": "crates/agent/src/thread.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_sha256": "ab7f2f096b7bcecdb76a350926eccd04caf14ed786c6dc5dfa89347ddae524ca",
+  "struct": "Thread",
+  "source_field_count": 43,
+  "constructors": {
+    "new_internal": {
+      "source_line": 1462,
+      "v_file": "agentthread/thread.v",
+      "v_symbol": "new_thread_internal"
+    },
+    "from_db": {
+      "source_line": 1819,
+      "v_file": "agentthread/usage_persistence.v",
+      "v_symbol": "thread_from_db"
+    },
+    "new_subagent": {
+      "source_line": 1405,
+      "v_file": "agentthread/thread.v",
+      "v_symbol": "new_subagent"
+    }
+  },
+  "fields": [
+    {
+      "rust_field": "id",
+      "rust_type": "acp_v2::SessionId",
+      "source_line": 1329,
+      "v_fields": [
+        "thread_id"
+      ],
+      "new_internal": "Fresh UUID v4, registered with a new runtime generation and one strong lease.",
+      "from_db": "Caller-supplied persisted session ID; fresh runtime generation and one strong lease.",
+      "new_subagent": "Fresh child identity and generation; never copies parent identity."
+    },
+    {
+      "rust_field": "prompt_id",
+      "rust_type": "PromptId",
+      "source_line": 1330,
+      "v_fields": [
+        "prompt_id"
+      ],
+      "new_internal": "Fresh PromptId.",
+      "from_db": "Fresh PromptId, not a persisted in-flight turn.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "updated_at",
+      "rust_type": "DateTime<Utc>",
+      "source_line": 1331,
+      "v_fields": [
+        "updated_at"
+      ],
+      "new_internal": "ThreadRuntime.now_ms, supplied by the host clock.",
+      "from_db": "DbThread.updated_at.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "title",
+      "rust_type": "Option<SharedString>",
+      "source_line": 1332,
+      "v_fields": [
+        "title_value"
+      ],
+      "new_internal": "V default: none.",
+      "from_db": "Empty database title becomes none; otherwise owned title.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "pending_title_generation",
+      "rust_type": "Option<Task<()>>",
+      "source_line": 1333,
+      "v_fields": [
+        "pending_title_generation"
+      ],
+      "new_internal": "V default: none.",
+      "from_db": "V default: none.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "title_generation_error",
+      "rust_type": "Option<SharedString>",
+      "source_line": 1334,
+      "v_fields": [
+        "title_generation_error_value"
+      ],
+      "new_internal": "V default: none.",
+      "from_db": "V default: none.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "pending_summary_generation",
+      "rust_type": "Option<Shared<Task<Option<SharedString>>>>",
+      "source_line": 1335,
+      "v_fields": [
+        "pending_summary_generation"
+      ],
+      "new_internal": "V default: none.",
+      "from_db": "V default: none.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "summary",
+      "rust_type": "Option<SharedString>",
+      "source_line": 1336,
+      "v_fields": [
+        "summary_value"
+      ],
+      "new_internal": "V default: none.",
+      "from_db": "DbThread.detailed_summary.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "messages",
+      "rust_type": "Vec<Arc<Message>>",
+      "source_line": 1338,
+      "v_fields": [
+        "messages"
+      ],
+      "new_internal": "V default: empty owned array.",
+      "from_db": "Deep owned snapshot of DbThread.messages.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "retained_history_revision",
+      "rust_type": "usize",
+      "source_line": 1340,
+      "v_fields": [
+        "retained_history_revision"
+      ],
+      "new_internal": "V default: 0.",
+      "from_db": "V default: 0.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "user_store",
+      "rust_type": "Entity<UserStore>",
+      "source_line": 1341,
+      "v_fields": [
+        "user_store"
+      ],
+      "new_internal": "ProjectState.user_store_id.",
+      "from_db": "ProjectState.user_store_id.",
+      "new_subagent": "Parent user-store ID."
+    },
+    {
+      "rust_field": "running_turn",
+      "rust_type": "Option<RunningTurn>",
+      "source_line": 1345,
+      "v_fields": [
+        "running_turn"
+      ],
+      "new_internal": "V default: none.",
+      "from_db": "V default: none.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "end_turn_at_next_boundary",
+      "rust_type": "bool",
+      "source_line": 1349,
+      "v_fields": [
+        "end_turn_at_next_boundary_value"
+      ],
+      "new_internal": "V default: false.",
+      "from_db": "V default: false.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "pending_message",
+      "rust_type": "Option<AgentMessage>",
+      "source_line": 1350,
+      "v_fields": [
+        "pending_message_value"
+      ],
+      "new_internal": "V default: none.",
+      "from_db": "V default: none.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "tools",
+      "rust_type": "BTreeMap<SharedString, Arc<dyn AnyAgentTool>>",
+      "source_line": 1351,
+      "v_fields": [
+        "tools"
+      ],
+      "new_internal": "V default: empty ordered tool array; add_tool enforces unique names and sorts it.",
+      "from_db": "V default: empty ordered tool array; add_tool enforces unique names and sorts it.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "request_token_usage",
+      "rust_type": "HashMap<ClientUserMessageId, language_model::TokenUsage>",
+      "source_line": 1352,
+      "v_fields": [
+        "request_token_usage"
+      ],
+      "new_internal": "V default: empty owned map.",
+      "from_db": "Deep owned snapshot of database usage map.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "context_usage",
+      "rust_type": "Option<TokenUsage>",
+      "source_line": 1355,
+      "v_fields": [
+        "context_usage"
+      ],
+      "new_internal": "V default: none.",
+      "from_db": "Recomputed by context_usage_from_history over restored messages and usage.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "cumulative_token_usage",
+      "rust_type": "TokenUsage",
+      "source_line": 1356,
+      "v_fields": [
+        "cumulative_usage"
+      ],
+      "new_internal": "V default: zero TokenUsage.",
+      "from_db": "DbThread.cumulative_token_usage.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "current_request_token_usage",
+      "rust_type": "TokenUsage",
+      "source_line": 1360,
+      "v_fields": [
+        "current_request_token_usage"
+      ],
+      "new_internal": "V default: zero TokenUsage.",
+      "from_db": "V default: zero TokenUsage.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "pending_compaction_telemetry",
+      "rust_type": "Option<CompactionTelemetry>",
+      "source_line": 1361,
+      "v_fields": [
+        "pending_compaction_telemetry"
+      ],
+      "new_internal": "V default: none.",
+      "from_db": "V default: none.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "initial_project_snapshot",
+      "rust_type": "Shared<Task<Option<Arc<ProjectSnapshot>>>>",
+      "source_line": 1362,
+      "v_fields": [
+        "initial_project_snapshot",
+        "initial_snapshot_ready",
+        "initial_snapshot_task"
+      ],
+      "new_internal": "ProjectState.initial_snapshot plus readiness; otherwise a typed snapshot request and initial_snapshot_task.",
+      "from_db": "Ready database snapshot; initial_snapshot_ready=true and task ID zero.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "context_server_registry",
+      "rust_type": "Entity<ContextServerRegistry>",
+      "source_line": 1363,
+      "v_fields": [
+        "context_server_registry"
+      ],
+      "new_internal": "ProjectState.context_server_registry_id.",
+      "from_db": "ProjectState.context_server_registry_id.",
+      "new_subagent": "Parent registry ID."
+    },
+    {
+      "rust_field": "profile_id",
+      "rust_type": "AgentProfileId",
+      "source_line": 1364,
+      "v_fields": [
+        "profile_id"
+      ],
+      "new_internal": "new_thread_settings, including restricted-workspace profile downgrade.",
+      "from_db": "Database profile or current default profile.",
+      "new_subagent": "Copied from parent."
+    },
+    {
+      "rust_field": "profile_downgraded_for_restricted_workspace",
+      "rust_type": "bool",
+      "source_line": 1367,
+      "v_fields": [
+        "profile_downgraded_for_restricted_workspace"
+      ],
+      "new_internal": "new_thread_settings downgrade decision.",
+      "from_db": "Stored downgrade flag.",
+      "new_subagent": "Copied from parent."
+    },
+    {
+      "rust_field": "project_context",
+      "rust_type": "Entity<ProjectContext>",
+      "source_line": 1368,
+      "v_fields": [
+        "project_context_id"
+      ],
+      "new_internal": "ProjectState.context_id.",
+      "from_db": "ProjectState.context_id.",
+      "new_subagent": "Parent project-context ID."
+    },
+    {
+      "rust_field": "templates",
+      "rust_type": "Arc<Templates>",
+      "source_line": 1369,
+      "v_fields": [
+        "templates"
+      ],
+      "new_internal": "ProjectState.templates_id.",
+      "from_db": "ProjectState.templates_id.",
+      "new_subagent": "Parent template ID."
+    },
+    {
+      "rust_field": "model",
+      "rust_type": "ThreadModel",
+      "source_line": 1370,
+      "v_fields": [
+        "selected_model"
+      ],
+      "new_internal": "Supplied model is Ready; otherwise only raw user-configured selection becomes Unresolved; otherwise Unset.",
+      "from_db": "Resolve saved selection; retain unresolved saved selection; only when absent, try profile model then registry default.",
+      "new_subagent": "Starts with parent model; explicit selection or global subagent-model selection overrides when resolvable."
+    },
+    {
+      "rust_field": "summarization_model",
+      "rust_type": "Option<LanguageModel>",
+      "source_line": 1371,
+      "v_fields": [
+        "summarization_model_value"
+      ],
+      "new_internal": "V default: none.",
+      "from_db": "V default: none.",
+      "new_subagent": "Copied from parent."
+    },
+    {
+      "rust_field": "thinking_enabled",
+      "rust_type": "bool",
+      "source_line": 1372,
+      "v_fields": [
+        "thinking_enabled_value"
+      ],
+      "new_internal": "new_thread_settings default-model enable_thinking.",
+      "from_db": "Database thinking_enabled.",
+      "new_subagent": "Copied from parent, then explicit model selection applies supported enable_thinking."
+    },
+    {
+      "rust_field": "thinking_effort",
+      "rust_type": "Option<String>",
+      "source_line": 1373,
+      "v_fields": [
+        "thinking_effort_value"
+      ],
+      "new_internal": "new_thread_settings default-model effort.",
+      "from_db": "Database thinking_effort.",
+      "new_subagent": "Copied from parent, then explicit model selection applies effort."
+    },
+    {
+      "rust_field": "speed",
+      "rust_type": "Option<Speed>",
+      "source_line": 1374,
+      "v_fields": [
+        "speed_value"
+      ],
+      "new_internal": "new_thread_settings default-model speed.",
+      "from_db": "Database speed.",
+      "new_subagent": "Copied from parent, then explicit selection is checked against model-supported speeds."
+    },
+    {
+      "rust_field": "thread_only",
+      "rust_type": "bool",
+      "source_line": 1376,
+      "v_fields": [
+        "thread_only"
+      ],
+      "new_internal": "V default: false.",
+      "from_db": "Database thread_only.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "prompt_capabilities_tx",
+      "rust_type": "watch::Sender<acp_v2::PromptCapabilities>",
+      "source_line": 1377,
+      "v_fields": [
+        "prompt_capabilities_value"
+      ],
+      "new_internal": "PromptCapabilities from selected model; image defaults true without a model; embedded context true.",
+      "from_db": "Capabilities from resolved/restored ThreadModel.",
+      "new_subagent": "Updated after a resolved explicit model selection."
+    },
+    {
+      "rust_field": "prompt_capabilities_rx",
+      "rust_type": "watch::Receiver<acp_v2::PromptCapabilities>",
+      "source_line": 1378,
+      "v_fields": [
+        "prompt_capabilities_value"
+      ],
+      "new_internal": "Same canonical PromptCapabilities value; host observes model_changed and reads current state.",
+      "from_db": "Same canonical capabilities value and host observation contract.",
+      "new_subagent": "Same canonical updated capabilities."
+    },
+    {
+      "rust_field": "project",
+      "rust_type": "Entity<Project>",
+      "source_line": 1379,
+      "v_fields": [
+        "project_id"
+      ],
+      "new_internal": "ProjectState.id.",
+      "from_db": "ProjectState.id.",
+      "new_subagent": "Parent project ID; runtime remains scoped to that project."
+    },
+    {
+      "rust_field": "action_log",
+      "rust_type": "Entity<ActionLog>",
+      "source_line": 1380,
+      "v_fields": [
+        "action_log_id"
+      ],
+      "new_internal": "Caller-created or linked native action-log identity.",
+      "from_db": "Fresh native action-log identity.",
+      "new_subagent": "New action log linked to parent action-log identity through native effect."
+    },
+    {
+      "rust_field": "subagent_context",
+      "rust_type": "Option<SubagentContext>",
+      "source_line": 1382,
+      "v_fields": [
+        "subagent_context"
+      ],
+      "new_internal": "V default: none.",
+      "from_db": "Restored database context; permission weak registry records subagent status.",
+      "new_subagent": "Parent thread ID, parent depth + 1, and empty outcomes; registered as subagent weak owner."
+    },
+    {
+      "rust_field": "draft_prompt",
+      "rust_type": "Option<Vec<acp_v2::ContentBlock>>",
+      "source_line": 1384,
+      "v_fields": [
+        "draft_prompt_value"
+      ],
+      "new_internal": "V default: none.",
+      "from_db": "Owned restored database prompt.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "ui_scroll_position",
+      "rust_type": "Option<gpui::ListOffset>",
+      "source_line": 1385,
+      "v_fields": [
+        "scroll_position"
+      ],
+      "new_internal": "V default: none.",
+      "from_db": "Restored ListOffset-equivalent item index and pixel offset.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "running_subagents",
+      "rust_type": "Vec<WeakEntity<Thread>>",
+      "source_line": 1387,
+      "v_fields": [
+        "running_subagents"
+      ],
+      "new_internal": "V default: empty weak-ID array.",
+      "from_db": "V default: empty weak-ID array.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "inherits_parent_model_settings",
+      "rust_type": "bool",
+      "source_line": 1388,
+      "v_fields": [
+        "inherits_parent_model_settings"
+      ],
+      "new_internal": "true (explicit V field default).",
+      "from_db": "true (explicit V field default).",
+      "new_subagent": "Initially true; set false whenever an explicit/global subagent selection is supplied, including resolution failure."
+    },
+    {
+      "rust_field": "sandboxed_terminal_temp_dir",
+      "rust_type": "Option<PathBuf>",
+      "source_line": 1389,
+      "v_fields": [
+        "sandboxed_terminal_temp_dir_value"
+      ],
+      "new_internal": "V default: none.",
+      "from_db": "Restored path.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    },
+    {
+      "rust_field": "sandbox_grants",
+      "rust_type": "Rc<RefCell<ThreadSandboxGrants>>",
+      "source_line": 1394,
+      "v_fields": [
+        "sandbox_grants_id"
+      ],
+      "new_internal": "Fresh canonical empty grant cell in PermissionRuntime.",
+      "from_db": "Fresh canonical grant cell populated from the database grant snapshot.",
+      "new_subagent": "Uses new_internal initialization; no parent-state override."
+    }
+  ],
+  "additional_v_state": {
+    "generation": "Native callback/weak-owner generation; not persisted.",
+    "detached_turns": "Canceled Rust futures that remain alive until tool/stream teardown completes.",
+    "save_tasks": "Captured to_db continuations; runtime save_results also survives release of the Thread owner.",
+    "tool_operations": "Captured native tool futures, ready results, and original prompt/message identity."
+  },
+  "notes": [
+    "V defaults for omitted initializer fields intentionally reproduce Rust None/empty/zero values; inherits_parent_model_settings explicitly defaults true.",
+    "ThreadRuntime is scoped to one ProjectState; construct parent/subagent threads with that same project runtime.",
+    "The source comment above sandbox_grants says never persisted, but the pinned from_db and to_db implementations do persist a grant snapshot. The translated executable logic follows those implementations and preserves the original comment verbatim.",
+    "This is a field-by-field construction audit, not a proof of native integration or behavioral equivalence."
+  ]
+}

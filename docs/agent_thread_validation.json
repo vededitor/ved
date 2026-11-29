@@ -1,0 +1,401 @@
+{
+  "module": "agentthread",
+  "validated_at_utc": "2026-11-29T11:43:45.474780+00:00",
+  "source": "crates/agent/src/thread.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_sha256": "ab7f2f096b7bcecdb76a350926eccd04caf14ed786c6dc5dfa89347ddae524ca",
+  "source_bytes": 409350,
+  "source_lines": 10577,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 7345
+    }
+  ],
+  "production_function_bodies": 271,
+  "interface_declarations": 20,
+  "excluded_test_helpers": 18,
+  "comments": 569,
+  "constructor_fields_audited": 43,
+  "compiler": {
+    "version": "V 0.5.2",
+    "commit": "7fc0a72b4dedc8855ccb539f41831ba0ecb49a76",
+    "sha256": "fdd32a2e9ce09e36acc3b0a51393fe018256788a572c5e9614ea258a95b6eacd",
+    "patch": "scripts/toolchain/v-prealloc-map-rehash.patch",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel"
+    ]
+  },
+  "checks": [
+    {
+      "command": "v_ownership -ownership -enable-globals -nocache -no-parallel -check -shared agentthread",
+      "status": "passed",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notices": 0
+    },
+    {
+      "command": "v_ownership -ownership -enable-globals -nocache -no-parallel -shared -o build/libagentthread.so agentthread",
+      "status": "passed",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "notices": 0
+    },
+    {
+      "command": "V_COMPILER=v_ownership scripts/test_agentthread.sh",
+      "status": "passed",
+      "exit_code": 0,
+      "test_count": 107,
+      "errors": 0,
+      "warnings": 0,
+      "notices": 0
+    },
+    {
+      "command": "python3 scripts/record_agent_thread_translation.py /path/to/pinned/thread.rs",
+      "status": "passed",
+      "exit_code": 0,
+      "production_function_bodies": 271,
+      "interface_declarations": 20,
+      "comments": 569
+    },
+    {
+      "command": "python3 scripts/check_translation.py",
+      "status": "passed",
+      "exit_code": 0,
+      "scope": "complete repository; all rank17 function and exact comment checks pass"
+    }
+  ],
+  "test_suites": [
+    {
+      "source": "agentthread/execution_regression_test.v",
+      "test_count": 32,
+      "tests": [
+        "test_native_turn_remains_pending_until_actual_stream_completion",
+        "test_thinking_signature_and_last_nonempty_reasoning_details_are_preserved",
+        "test_unknown_tool_is_a_real_error_result_and_next_request_contains_it",
+        "test_non_streaming_partial_tool_input_waits_for_full_input",
+        "test_streaming_tool_has_one_task_partial_updates_and_final_channel_delivery",
+        "test_early_successful_tool_result_waits_until_provider_stream_releases",
+        "test_early_tool_results_preserve_completion_order_in_next_request",
+        "test_streaming_tool_error_drops_partial_channel_after_stream_release",
+        "test_tool_error_after_final_input_does_not_interrupt_parallel_tool_streaming",
+        "test_json_parse_error_reaches_existing_streaming_tool_instead_of_second_run",
+        "test_image_result_keeps_companion_text_for_text_only_models",
+        "test_image_only_result_becomes_error_when_model_cannot_see_images",
+        "test_workspace_restriction_is_rechecked_when_tool_runs",
+        "test_cancel_waits_for_actual_stream_release_and_emits_stop_once",
+        "test_late_tool_result_updates_frozen_owner_without_touching_successor",
+        "test_rewinding_prevents_old_tool_result_from_reusing_message_index",
+        "test_request_retry_has_real_timer_and_resume_marker_for_partial_agent_text",
+        "test_cloud_without_plan_does_not_auto_retry",
+        "test_refusal_fallback_changes_model_discards_pending_and_reports_retry",
+        "test_refusal_without_fallback_rewinds_to_original_message_boundary",
+        "test_max_tokens_stops_without_retry",
+        "test_end_at_boundary_waits_for_tools_then_stops_before_next_model_request",
+        "test_manual_compaction_trims_unicode_and_keeps_marker_id",
+        "test_manual_compaction_already_accepted_marker_does_not_compact_twice",
+        "test_empty_unicode_compaction_is_failure_not_success",
+        "test_auto_compaction_excludes_unanswered_trailing_prompt_and_defers_telemetry",
+        "test_automatic_empty_summary_is_local_failure_without_retry",
+        "test_compaction_failure_waits_for_stream_drop_then_retries",
+        "test_failed_compaction_cannot_be_resurrected_by_late_terminal_text",
+        "test_dead_entity_rejects_completion_and_same_id_reopen_does_not_resurrect_it",
+        "test_saved_snapshot_task_can_complete_after_thread_owner_is_released",
+        "test_replay_hides_only_cancel_sentinel_and_preserves_unknown_saved_image"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "artifact": "build/agentthread_execution_regression_test"
+    },
+    {
+      "source": "agentthread/permission_regression_test.v",
+      "test_count": 28,
+      "tests": [
+        "test_permission_scope_labels_and_missing_adapter_is_not_allow",
+        "test_terminal_pipeline_exposes_individually_selectable_patterns",
+        "test_unsupported_shell_hides_always_options",
+        "test_multiple_inputs_require_identical_patterns_and_keep_first_display",
+        "test_auto_resolution_selects_once_kinds_and_rejects_missing_options",
+        "test_scoped_identity_cancellation_and_dropped_watch_sender",
+        "test_already_allowed_and_denied_settings_never_prompt",
+        "test_mcp_gate_uses_tool_id_and_single_empty_input",
+        "test_settings_change_auto_dismisses_same_prompt_and_releases_receiver",
+        "test_response_wins_settings_race_and_persists_denial",
+        "test_always_prompt_ignores_settings_changes",
+        "test_follow_up_interrupt_precedes_permission_persistence",
+        "test_closed_prompt_channel_errors_and_abandon_drops_subscription",
+        "test_dropped_event_receiver_logs_real_send_failure",
+        "test_pattern_persistence_preserves_order_and_mcp_defaults",
+        "test_action_decision_preserves_optional_empty_title_and_arbitrary_id",
+        "test_elicitation_transports_response_and_closed_channel_is_distinct",
+        "test_sandbox_precovered_request_does_not_prompt",
+        "test_sandbox_thread_grant_is_shared_and_retains_vetted_path",
+        "test_dead_weak_thread_grant_does_not_resurrect_or_notify",
+        "test_sandbox_settings_change_auto_allows_and_releases_observer",
+        "test_persistent_network_patterns_prune_subsumed_and_keep_unparsable",
+        "test_missing_filesystem_logs_sandbox_persistence_failure_without_denial",
+        "test_fallback_retry_keybinding_and_title_preservation",
+        "test_fallback_always_records_thread_grant_and_persists_setting",
+        "test_unknown_permission_is_denied_and_persistent_unsandboxed_checked",
+        "test_reopening_saved_thread_id_cannot_resurrect_old_weak_stream",
+        "test_tool_update_fn_once_and_diff_use_scoped_identity"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "artifact": "build/agentthread_permission_regression_test"
+    },
+    {
+      "source": "agentthread/thread_regression_test.v",
+      "test_count": 28,
+      "tests": [
+        "test_provider_names_ascii_sanitization_and_limit",
+        "test_message_request_context_order_and_legacy_rule_closing_tag",
+        "test_codeblock_tag_uses_one_based_range",
+        "test_agent_request_filters_unfinished_tools_and_fills_empty_result",
+        "test_markdown_preserves_thinking_redaction_and_debug_output",
+        "test_compaction_history_keeps_recent_user_context_and_excludes_old_agent",
+        "test_native_compaction_does_not_retain_pre_compaction_user_messages",
+        "test_utf8_budget_never_splits_multibyte_character",
+        "test_retained_user_budget_uses_newest_messages_and_partial_oldest",
+        "test_compaction_capacity_and_threshold_boundaries",
+        "test_context_usage_rebuild_respects_last_compaction",
+        "test_subagent_partial_output_keeps_last_three_nonempty_text_messages",
+        "test_retry_strategy_counts_and_provider_delay",
+        "test_compaction_cancellation_event_precedes_stop",
+        "test_sandbox_terminal_directory_identity_survives_reads_and_recreation",
+        "test_new_and_subagent_constructor_inherit_all_mutable_settings",
+        "test_restricted_profile_downgrades_only_unmodified_defaults",
+        "test_explicit_reselect_clears_profile_warning_without_other_change",
+        "test_per_field_usage_maxima_count_each_request_once",
+        "test_token_overflow_updates_usage_without_inflating_cumulative",
+        "test_streaming_save_revision_detects_replaced_history",
+        "test_save_waits_for_initial_snapshot_and_freezes_other_fields",
+        "test_restore_preserves_unresolved_model_and_grants_identity",
+        "test_save_defaults_patches_compose_and_subagent_writes_are_suppressed",
+        "test_enabled_tools_restriction_terminal_alias_and_server_collisions",
+        "test_request_temperature_override_and_thinking_effort_capability",
+        "test_native_unicode_trim_matches_rust_white_space",
+        "test_threshold_preserves_full_u64_counts_and_rust_saturating_float_cast"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "artifact": "build/agentthread_thread_regression_test"
+    },
+    {
+      "source": "agentthread/titles_regression_test.v",
+      "test_count": 19,
+      "tests": [
+        "test_clear_summary_cancels_pending_native_request_and_preserves_completed_polling_result",
+        "test_polling_thread_fields_does_not_consume_canonical_pending_title_or_model",
+        "test_summary_without_model_is_ready_none_and_cached_empty_is_some",
+        "test_summary_requests_are_shared_pending_and_preserve_history_and_temperature",
+        "test_summary_takes_first_line_of_each_chunk_without_stopping_stream",
+        "test_summary_stream_failure_retains_shared_none_result_until_clear",
+        "test_title_regeneration_guards_drop_unused_fn_once_capture",
+        "test_duplicate_title_request_preserves_original_and_drops_new_callback",
+        "test_title_uses_settings_temperature_and_first_cr_or_lf_then_invokes_callback_once",
+        "test_empty_title_eof_is_success_and_releases_stream",
+        "test_provider_failure_sets_context_error_and_releases_callback",
+        "test_stream_error_keeps_previous_title_and_generation_error_clears_on_retry",
+        "test_free_title_stream_stays_pending_until_real_eof_or_newline",
+        "test_manual_title_cancels_stale_stream_and_releases_its_callback",
+        "test_unchanged_manual_title_clears_error_without_update_notification",
+        "test_dead_entity_summary_returns_none_and_title_callback_is_dropped",
+        "test_stale_generation_cannot_write_into_reopened_entity",
+        "test_dropped_unstarted_title_request_is_removed_from_native_queue",
+        "test_owner_shutdown_cancels_only_its_title_generation_and_results_can_be_released"
+      ],
+      "status": "passed",
+      "exit_code": 0,
+      "artifact": "build/agentthread_titles_regression_test"
+    }
+  ],
+  "artifacts": {
+    "build/libagentthread.so": {
+      "bytes": 844528,
+      "sha256": "89fa676f0537b9b3c929a6aa1187c2acd4b51f63cb160f55418d27e09b37d101"
+    },
+    "build/agentthread_execution_regression_test": {
+      "bytes": 3570150,
+      "sha256": "b6b5ff6b878f86f48e10177371028760c0d19bef62f9301da71851b706e1813b"
+    },
+    "build/agentthread_permission_regression_test": {
+      "bytes": 2032160,
+      "sha256": "9424469fae0019b648411fdfcd03168dd961af15eb611bd2a483696607b6991d"
+    },
+    "build/agentthread_thread_regression_test": {
+      "bytes": 2986438,
+      "sha256": "6646eb50776dcd0937902a943c13e73a739cb6851da95134b174a169e1de1bd8"
+    },
+    "build/agentthread_titles_regression_test": {
+      "bytes": 2936325,
+      "sha256": "77e7cbfa95bdc57ae2e00f932ec6edf2261e64c136b1f512ab74e755e9a6b3a9"
+    }
+  },
+  "production_v_files": 23,
+  "production_v_lines_including_comment_ledger": 7669,
+  "production_v_lines_excluding_comment_ledger": 5957,
+  "v_files": {
+    "agentthread/completion_handlers.v": {
+      "bytes": 13952,
+      "sha256": "6fea183aef1ebe6a5796698569ecc3b9d5db64cb1f8c93cc88adc520c1a83b4e",
+      "lines": 313
+    },
+    "agentthread/environment.v": {
+      "bytes": 3271,
+      "sha256": "807cc9167a7a11ddc1155372537afea3b704c63df1d6ea5ddffab7cb47a623dc",
+      "lines": 126
+    },
+    "agentthread/events.v": {
+      "bytes": 6390,
+      "sha256": "ce5624e2d2220800efd68c5eaf097b704d506064584aedf9b949e5395bc4e8f5",
+      "lines": 175
+    },
+    "agentthread/execution.v": {
+      "bytes": 21399,
+      "sha256": "a4146d489bc94aacbcc3228cc0211f82994b02d76a4e0619e09466901307fea8",
+      "lines": 564
+    },
+    "agentthread/execution_regression_test.v": {
+      "bytes": 28551,
+      "sha256": "8a8db95c9234af70864330da7988cb39936cd927dd559da41b1681dcf96c012c",
+      "lines": 569
+    },
+    "agentthread/history.v": {
+      "bytes": 9470,
+      "sha256": "e38b2fe8d1260805c1595ba2825cca164e90f6e1bb4fca83759d16a9cbfa9bc3",
+      "lines": 283
+    },
+    "agentthread/messages.v": {
+      "bytes": 9604,
+      "sha256": "d5761d3caac699dc90a7175af4bbce7286920ed4062628348db03dde7d195e49",
+      "lines": 305
+    },
+    "agentthread/permission_clones.v": {
+      "bytes": 8243,
+      "sha256": "cc86cf900af134e2b13fda9d048f42b93b9f521ad0ac51f5f9136945fb1844c8",
+      "lines": 147
+    },
+    "agentthread/permission_options.v": {
+      "bytes": 5989,
+      "sha256": "00da91fb6d65fa6543622800ccd8a0c73ed52b7997789b97d68204120b0abcf4",
+      "lines": 145
+    },
+    "agentthread/permission_regression_test.v": {
+      "bytes": 23428,
+      "sha256": "8b46fa8e173d8168ce3fd44e238a9f6c37f2754f4036c98a5cc855a525b78850",
+      "lines": 445
+    },
+    "agentthread/permission_runtime.v": {
+      "bytes": 9438,
+      "sha256": "c00f304fe9abbb2ec1256634887ecbbd4e20dd3dcbc9af0e95125c7754ff7679",
+      "lines": 242
+    },
+    "agentthread/permission_types.v": {
+      "bytes": 8992,
+      "sha256": "aa5b5b10a6067547c80a2f92ede1864133142504a210ce7b932115ed1a63e222",
+      "lines": 360
+    },
+    "agentthread/prompts.v": {
+      "bytes": 607,
+      "sha256": "47eb205b7405e9a1078016245617165b61bc24859154ea89bd7c121a366bea9b",
+      "lines": 17
+    },
+    "agentthread/replay.v": {
+      "bytes": 3911,
+      "sha256": "acc29574c51a34749d139ccd16c57d9cf615a8e8ed9f419c59f98b53bab52ca9",
+      "lines": 103
+    },
+    "agentthread/requests.v": {
+      "bytes": 9249,
+      "sha256": "01f6cc77d2a42ff663bd6e6a1664976ce84b0b5fff32abd6d17faf99b2e71cdf",
+      "lines": 229
+    },
+    "agentthread/source_comments.v": {
+      "bytes": 51133,
+      "sha256": "30b7d41336fe2d7199c841e034165a4c419459d81735d7d10737c1bfee525c87",
+      "lines": 1712
+    },
+    "agentthread/thread.v": {
+      "bytes": 22736,
+      "sha256": "20d0464a7f80301c851805848f0ddfe6e2f61b8e30bfffc51944f7187b8c2098",
+      "lines": 605
+    },
+    "agentthread/thread_regression_test.v": {
+      "bytes": 18574,
+      "sha256": "cbcb574f09553647d70c53edf6175ba20648f1efa9fe1ecc2fd34af637b6da0b",
+      "lines": 401
+    },
+    "agentthread/titles.v": {
+      "bytes": 9219,
+      "sha256": "6662f5c93468c84ee7a596418a8b1424f86b8eff86a36aa2f1cce4b986ef123f",
+      "lines": 255
+    },
+    "agentthread/titles_regression_test.v": {
+      "bytes": 14501,
+      "sha256": "fca57bfc0e147cddf68539d43d4fa601d717d30fb2590615247dae47458337b0",
+      "lines": 306
+    },
+    "agentthread/tool_stream.v": {
+      "bytes": 4396,
+      "sha256": "efb73f211c93c8c627df0a2395353b6672f7e3ded42b3e592f45fa7330b47cde",
+      "lines": 91
+    },
+    "agentthread/tool_stream_auth.v": {
+      "bytes": 6400,
+      "sha256": "c07b95a852da49cb7480a1ba5911f6b1f251180004925351e56868c40b047d39",
+      "lines": 91
+    },
+    "agentthread/tool_stream_persistence.v": {
+      "bytes": 4728,
+      "sha256": "fd920985e572dcb6af4d4dedc3eb87a66dfd1e387c558862e542513d9518ac40",
+      "lines": 107
+    },
+    "agentthread/tool_stream_sandbox.v": {
+      "bytes": 7377,
+      "sha256": "ce8259b2250b4fa7bb4753fb08ce72a467c56f8af3d5a04f02b998156cfa5e1a",
+      "lines": 139
+    },
+    "agentthread/tools.v": {
+      "bytes": 17076,
+      "sha256": "2645bff92d46e50f50eed5788c96d0bd049013f5041a39c697ddb1c0b7588210",
+      "lines": 474
+    },
+    "agentthread/types.v": {
+      "bytes": 22186,
+      "sha256": "721db2b700f076be721f7bb6a9c990b80690b94ce91f3436315903fdb0570a02",
+      "lines": 898
+    },
+    "agentthread/usage_persistence.v": {
+      "bytes": 14077,
+      "sha256": "0e5a4f8da3ef218bb2513d1437ad4b40fa051c1c1d784afaca7f90aad34b6bc4",
+      "lines": 288
+    }
+  },
+  "prompt_files": {
+    "agentthread/compaction_prompt.txt": {
+      "bytes": 497,
+      "sha256": "c2776d7b83febf994b30207958d9f0eb8727411a0f8165a507c99e7dce74f44f"
+    },
+    "agentthread/summarize_thread_detailed_prompt.txt": {
+      "bytes": 271,
+      "sha256": "d62b7bc0b982acf03f4e5af46a0c77b8d380d1f125cdcc14390290f22cf8da03"
+    },
+    "agentthread/summarize_thread_prompt.txt": {
+      "bytes": 313,
+      "sha256": "2dee5295d9d72667b21413bd7d923a1622ae85d666990270c8444a51bff64d48"
+    }
+  },
+  "no_unsafe_bypass": true,
+  "scope_limitations": [
+    "Live model providers, GPUI objects, sandbox processes, database persistence and sibling tools require typed native adapters.",
+    "Fixtures deliver actual continuation inputs and failures; they are not silent production success fallbacks.",
+    "Function and comment inventories establish structural coverage rather than formal behavioral equivalence.",
+    "The combined repository application is built and validated separately by the root integration workflow."
+  ]
+}

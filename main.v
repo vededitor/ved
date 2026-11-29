@@ -20,6 +20,9 @@ import acpv1
 import workspacepane
 import acpv2
 import gitgraph
+import agentthread
+import markdownview
+import projectsearch
 
 fn main() {
 	$if !ownership ? {
@@ -28,6 +31,22 @@ fn main() {
 	println(workspacepane.example_summary())
 	println(acpv2.example_summary())
 	println(gitgraph.example_summary())
+	mut thread_runtime := agentthread.ThreadRuntime{ project: agentthread.ProjectState{ snapshot_ready: true } }
+	mut native_thread := agentthread.new_thread(none, mut thread_runtime)
+	native_thread.set_summarization_model(agentthread.LanguageModel{ provider: 'example', id: 'summary', name: 'Example summarizer' }, mut thread_runtime)
+	native_thread.generate_title(mut thread_runtime)
+	thread_requests := thread_runtime.take_effects().filter(it.kind == .generate_title)
+	println('Agent thread: title pending=${native_thread.is_generating_title()}; native title requests=${thread_requests.len}')
+	thread_runtime.cancel_title_tasks_for_generation(native_thread.generation)
+	thread_runtime.release_thread(native_thread.thread_id.clone())
+	mut markdown_runtime := markdownview.new_runtime(markdownview.NativeAdapters{}, markdownview.ThemeSnapshot{})
+	markdown := markdownview.markdown_new_deferred('hello *V*', none, mut markdown_runtime)
+	markdown.ensure_parsed(mut markdown_runtime) or { panic(err) }
+	markdown_requests := markdown_runtime.take_requests()
+	println('Markdown: parser requests=${markdown_requests.len}; parsing=${markdown.is_parsing(&markdown_runtime)}; escaped=${markdownview.markdown_escape("hello *V*")}')
+	markdown_runtime.release(markdown)
+	projectsearch.self_test() or { panic(err) }
+	println('Project search: Unicode smart case, glob splitting and owned view smoke checks passed')
 	acp_defaults := acpv1.AcpConnectionDefaults.new(none, {
 		'model': acpv1.AgentConfigOptionValue{ value_id: 'example-model' }
 		'fast':  acpv1.AgentConfigOptionValue{ kind: .boolean, boolean: true }

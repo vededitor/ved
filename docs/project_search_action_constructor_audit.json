@@ -1,0 +1,206 @@
+{
+  "source": "crates/search/src/project_search.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "action_macro": {
+    "source_lines": [
+      65,
+      79
+    ],
+    "actions": [
+      "SearchInNew",
+      "ToggleFocus",
+      "ToggleFilters",
+      "ToggleAllSearchResults",
+      "OpenTextFinder"
+    ],
+    "v_symbols": [
+      "Action",
+      "SearchContext.dispatch_workspace_action",
+      "ProjectSearchBar.dispatch",
+      "SearchContext.dispatch_callback"
+    ]
+  },
+  "workspace_registrations": {
+    "source_lines": [
+      112,
+      244
+    ],
+    "count": 15,
+    "bar_actions": [
+      "Deploy",
+      "FocusSearch",
+      "ToggleFilters",
+      "ToggleCaseSensitive",
+      "ToggleWholeWord",
+      "ToggleRegex",
+      "ToggleReplace",
+      "SelectPreviousMatch",
+      "SelectNextMatch"
+    ],
+    "present_search_actions": [
+      "SearchInNew",
+      "ToggleAllSearchResults",
+      "Cancel"
+    ],
+    "unconditional_actions": [
+      "DeploySearch",
+      "NewSearch",
+      "NewSearchInDirectory"
+    ]
+  },
+  "constructors_and_retained_callbacks": [
+    {
+      "source_lines": [
+        396,
+        488
+      ],
+      "behavior": "Model/excerpt allocation, clone independence, deleted-file and removed-workspace-item subscriptions.",
+      "v_symbols": [
+        "new_project_search",
+        "ProjectSearch.clone_model",
+        "SearchContext.excerpts_file_handle_changed",
+        "SearchContext.workspace_item_removed"
+      ]
+    },
+    {
+      "source_lines": [
+        1504,
+        1725
+      ],
+      "behavior": "All five editors, query smartcase/debounce/empty-clear callbacks, filter edits, result selection/highlight events, focus confirmation, next-frame focus forwarding and detached regex-language load.",
+      "v_symbols": [
+        "new_project_search_view",
+        "SearchContext.editor_event",
+        "SearchContext.focus",
+        "SearchContext.advance",
+        "SearchContext.advance_operation"
+      ]
+    },
+    {
+      "source_lines": [
+        2671,
+        2676
+      ],
+      "behavior": "Toolbar starts with no active view or subscription.",
+      "v_symbols": [
+        "new_project_search_bar"
+      ]
+    },
+    {
+      "source_lines": [
+        3435,
+        3451
+      ],
+      "behavior": "Drop previous toolbar subscription and strong view lease, then observe/retain the active project-search view.",
+      "v_symbols": [
+        "ProjectSearchBar.set_active_pane_item"
+      ]
+    }
+  ],
+  "asynchronous_continuations": [
+    {
+      "source_lines": [
+        545,
+        588
+      ],
+      "v_symbols": [
+        "ProjectSearch.search",
+        "consume_search_stream"
+      ]
+    },
+    {
+      "source_lines": [
+        651,
+        799
+      ],
+      "v_symbols": [
+        "consume_search_stream",
+        "finish_chunk"
+      ]
+    },
+    {
+      "source_lines": [
+        874,
+        1018
+      ],
+      "v_symbols": [
+        "apply_reused_chunk",
+        "consume_search_stream"
+      ]
+    },
+    {
+      "source_lines": [
+        1915,
+        1981
+      ],
+      "v_symbols": [
+        "ProjectSearchView.prompt_to_save_if_dirty_then_search",
+        "SearchContext.advance_operation"
+      ]
+    },
+    {
+      "source_lines": [
+        2034,
+        2057
+      ],
+      "v_symbols": [
+        "ProjectSearchView.schedule_search_on_type",
+        "SearchContext.advance"
+      ]
+    },
+    {
+      "source_lines": [
+        2760,
+        2798
+      ],
+      "v_symbols": [
+        "ProjectSearchBar.toggle_search_option",
+        "ProjectSearchBar.run_toggle"
+      ]
+    },
+    {
+      "source_lines": [
+        2835,
+        2868
+      ],
+      "v_symbols": [
+        "ProjectSearchBar.toggle_opened_only",
+        "ProjectSearchBar.run_toggle"
+      ]
+    }
+  ],
+  "render_callbacks": {
+    "source_lines": [
+      [
+        1030,
+        1117
+      ],
+      [
+        2516,
+        2574
+      ],
+      [
+        3038,
+        3429
+      ]
+    ],
+    "v_symbols": [
+      "render_landing_action_button",
+      "ProjectSearchView.render",
+      "ProjectSearchView.landing_text_minor",
+      "ProjectSearchBar.render",
+      "SearchContext.activate_element",
+      "SearchContext.dispatch_callback"
+    ],
+    "representation": "Owned declarative Element tree with weak-target callbacks, focus IDs, action capture, disabled/toggled state and source visibility branches."
+  },
+  "other_macros": {
+    "vec!": "owned V arrays",
+    "format!": "V string interpolation",
+    "log::warn!/tracing::warn!": "observable log entries",
+    "debug_assert!": "V assert",
+    "unreachable!": "checked save_as failure",
+    "derive/trait markers": "IClone records, enums and explicit event/global registries",
+    "ztracing::instrument": "named V entry point; native tracing may instrument the same boundary"
+  }
+}

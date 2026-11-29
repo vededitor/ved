@@ -1,0 +1,80 @@
+{
+  "module": "markdownview",
+  "source": "crates/markdown/src/markdown.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "validated_utc": "2026-11-29T11:21:58.711304+00:00",
+  "toolchain": {
+    "commit": "7fc0a72b4dedc8855ccb539f41831ba0ecb49a76",
+    "sha256": "fdd32a2e9ce09e36acc3b0a51393fe018256788a572c5e9614ea258a95b6eacd",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel"
+    ]
+  },
+  "gates": {
+    "ownership_native_shared_library": {
+      "status": "passed",
+      "exit_code": 0,
+      "artifact": "build/libmarkdownview.so"
+    },
+    "direct_native_regression_executable": {
+      "status": "passed",
+      "exit_code": 0,
+      "script": "scripts/test_markdownview.sh",
+      "test_files": [
+        "markdownview/markdown_test.v"
+      ],
+      "test_count": 25,
+      "tests": [
+        "test_escape_unicode_whitespace_and_exact_output_lengths",
+        "test_deferred_parse_coalescing_stale_cancellation_and_heading_precedence",
+        "test_language_resolution_waits_retries_full_name_and_preserves_original_key",
+        "test_highlight_splitting_and_mermaid_exclusion",
+        "test_non_rendered_nested_image_and_reference_spans_remain_disjoint",
+        "test_escaped_substitution_mapping_and_hidden_delimiter_selection",
+        "test_utf16_surrogates_rendered_text_and_live_clipping_cell",
+        "test_search_highlights_paint_order_and_code_chip_outset",
+        "test_table_headers_task_markers_and_checkbox_source_mapping",
+        "test_layout_links_code_chips_and_action_ownership",
+        "test_source_click_block_and_character_drag_primary_selection",
+        "test_mermaid_fit_zoom_debounce_stale_raster_and_weak_timer",
+        "test_snapshot_clones_do_not_move_live_state_and_strict_data_images",
+        "test_unavailable_adapters_never_report_success",
+        "test_completed_cancelled_and_failed_tasks_drop_captures",
+        "test_scroll_cells_are_retained_by_frames_then_released",
+        "test_timers_release_capture_after_copy_and_cancelled_zoom",
+        "test_context_menu_capture_is_snapshot_and_copy_consumes_only_markdown",
+        "test_preview_styles_preserve_font_sources_and_heading_sizes",
+        "test_prepaint_finishes_before_autoscroll_uses_actual_position",
+        "test_wrapped_alignment_uses_exact_native_callbacks_and_rows",
+        "test_invalid_native_layout_is_released_before_returning_error",
+        "test_metadata_table_and_html_comment_start_dispatch",
+        "test_invisible_mermaid_source_anchor_never_becomes_platform_hit_target",
+        "test_unicode_whitespace_checkbox_detection_and_invalid_base64_logging"
+      ]
+    },
+    "function_inventory": {
+      "status": "passed",
+      "production": 210,
+      "excluded_test_helpers": 3
+    },
+    "comment_ledger": {
+      "status": "passed",
+      "comments": 176
+    },
+    "constructor_field_audits": {
+      "status": "recorded",
+      "structs": 8
+    }
+  },
+  "production_v_files": 12,
+  "production_v_lines_including_comment_ledger": 5658,
+  "no_unsafe_bypass": true,
+  "scope_limitations": [
+    "Actual CommonMark/link parsing, HTML/Mermaid rendering, selection rebalancing, language services and native shaping/prepaint require explicit typed external adapters.",
+    "Regression parser/native outputs are fixtures, not production fallbacks.",
+    "Native image allocations are owned by native layouts and released through release_layout; ImageSource values own bytes or immutable descriptors."
+  ]
+}

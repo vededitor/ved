@@ -351,6 +351,29 @@ def check_ranked_comments_and_macros(module, prefix, source_name, comment_count,
     print(f'{module}: all {comment_count} source comments, test exclusions and {len(macros)} macro mappings preserved.')
     return True
 
+def check_parallel_port_comments(module, prefix, expected_comments, production_end, excluded_helpers):
+    """Audit pinned ranks 17, 19 and 21 independently of their regeneration scripts."""
+    inventory=json.loads((ROOT/'docs'/f'{prefix}_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'docs'/f'{prefix}_comment_preservation.json').read_text())
+    expected=[(c['line'],c['text']) for c in inventory['comments']]
+    actual=[(c['source_line'],c['text']) for c in ledger['comments']]
+    if len(expected)!=expected_comments or expected!=actual:
+        print(f'{module}: expected all {expected_comments} source comments');return False
+    if inventory['production_sections']!=[{'start_line':1,'end_line':production_end}]:
+        print(f'{module}: incorrect production boundary');return False
+    if sum(bool(f['test_only']) for f in inventory['functions'])!=excluded_helpers:
+        print(f'{module}: incorrect test/test-support exclusions');return False
+    for comment in ledger['comments']:
+        marker=comment.get('marker')
+        files=comment.get('v_files') or [comment.get('v_file')]
+        if not marker or not all(files):
+            print(f'{module}: comment lacks a destination marker');return False
+        block='// '+marker+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
+        if not any(block in (ROOT/path).read_text() for path in files):
+            print(f'{module}: missing comment {marker}');return False
+    print(f'{module}: all {expected_comments} source comments preserved; inline tests excluded.')
+    return True
+
 if __name__=='__main__':
     results=[
         check('acpthread','translation_map.json','source_inventory.json'),
@@ -390,5 +413,11 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('acpv2','acpv2','v2.rs',30,2118),
         check('gitgraph','git_graph_translation_map.json','git_graph_source_inventory.json',expected_production_count=151),
         check_ranked_comments_and_macros('gitgraph','git_graph','git_graph.rs',109,5439,minimum_macros=1),
+        check('agentthread','agent_thread_translation_map.json','agent_thread_source_inventory.json',expected_production_count=291),
+        check_parallel_port_comments('agentthread','agent_thread',569,7345,18),
+        check('markdownview','markdown_translation_map.json','markdown_source_inventory.json',expected_production_count=210),
+        check_parallel_port_comments('markdownview','markdown',176,5422,3),
+        check('projectsearch','project_search_translation_map.json','project_search_source_inventory.json',expected_production_count=127),
+        check_parallel_port_comments('projectsearch','project_search',63,3547,2),
     ]
     sys.exit(0 if all(results) else 1)

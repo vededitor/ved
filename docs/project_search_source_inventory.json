@@ -1,0 +1,1343 @@
+{
+  "file": "crates/search/src/project_search.rs",
+  "production_last_line": 9727,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "split_glob_patterns",
+      "source_line": 81,
+      "end_line": 105,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "init",
+      "source_line": 112,
+      "end_line": 244,
+      "test_only": false,
+      "body_comments": [
+        "// Only handle search_in_new if there is a search present",
+        "// Both on present and dismissed search, we need to unconditionally handle those actions to focus from the editor."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "contains_uppercase",
+      "source_line": 246,
+      "end_line": 248,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchState",
+      "rust_name": "completion",
+      "source_line": 327,
+      "end_line": 336,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchState",
+      "rust_name": "no_results_so_far",
+      "source_line": 338,
+      "end_line": 340,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchState",
+      "rust_name": "limit_reached",
+      "source_line": 342,
+      "end_line": 349,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearch",
+      "rust_name": "new",
+      "source_line": 396,
+      "end_line": 426,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearch",
+      "rust_name": "clone",
+      "source_line": 428,
+      "end_line": 465,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearch",
+      "rust_name": "subscribe_to_excerpts",
+      "source_line": 466,
+      "end_line": 475,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearch",
+      "rust_name": "subscribe_to_workspace",
+      "source_line": 477,
+      "end_line": 488,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearch",
+      "rust_name": "remove_deleted_buffers",
+      "source_line": 490,
+      "end_line": 492,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearch",
+      "rust_name": "remove_closed_untitled_buffers",
+      "source_line": 494,
+      "end_line": 496,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearch",
+      "rust_name": "remove_stale_buffers",
+      "source_line": 498,
+      "end_line": 528,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearch",
+      "rust_name": "cursor",
+      "source_line": 530,
+      "end_line": 536,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearch",
+      "rust_name": "cursor_mut",
+      "source_line": 537,
+      "end_line": 543,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearch",
+      "rust_name": "search",
+      "source_line": 545,
+      "end_line": 588,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearch",
+      "rust_name": "clear",
+      "source_line": 590,
+      "end_line": 601,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearch",
+      "rust_name": "record_search_history",
+      "source_line": 603,
+      "end_line": 624,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearch",
+      "rust_name": "hook_up_ongoing_search",
+      "source_line": 626,
+      "end_line": 648,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "consume_search_stream",
+      "source_line": 651,
+      "end_line": 799,
+      "test_only": false,
+      "body_comments": [
+        "// Note: is cancel safe",
+        "// `new_ranges.next().await` likely never gets hit while still pending so `async_task`",
+        "// will not reschedule, starving other front end tasks, insert a yield point for that here",
+        "// We do not want to end the task before all the results taken",
+        "// from the mpsc rx are in",
+        "// reset"
+      ]
+    },
+    {
+      "rust_owner": "impl ReusedResults",
+      "rust_name": "new",
+      "source_line": 811,
+      "end_line": 827,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ReusedResults",
+      "rust_name": "prune_stale_paths_before",
+      "source_line": 829,
+      "end_line": 848,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ReusedResults",
+      "rust_name": "previous_ranges_for",
+      "source_line": 850,
+      "end_line": 856,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ReusedResults",
+      "rust_name": "current_match_ranges",
+      "source_line": 858,
+      "end_line": 864,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ReusedResults",
+      "rust_name": "finish",
+      "source_line": 866,
+      "end_line": 871,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "apply_reused_chunk",
+      "source_line": 874,
+      "end_line": 1018,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "render_landing_action_button",
+      "source_line": 1030,
+      "end_line": 1049,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Render for ProjectSearchView",
+      "rust_name": "render",
+      "source_line": 1052,
+      "end_line": 1117,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Focusable for ProjectSearchView",
+      "rust_name": "focus_handle",
+      "source_line": 1121,
+      "end_line": 1123,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "tab_tooltip_text",
+      "source_line": 1128,
+      "end_line": 1136,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "act_as_type",
+      "source_line": 1138,
+      "end_line": 1151,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "as_searchable",
+      "source_line": 1152,
+      "end_line": 1154,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "deactivated",
+      "source_line": 1156,
+      "end_line": 1159,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "tab_icon",
+      "source_line": 1161,
+      "end_line": 1163,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "tab_content_text",
+      "source_line": 1165,
+      "end_line": 1180,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "telemetry_event_text",
+      "source_line": 1182,
+      "end_line": 1184,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "for_each_project_item",
+      "source_line": 1186,
+      "end_line": 1192,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "active_project_path",
+      "source_line": 1194,
+      "end_line": 1196,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "can_save",
+      "source_line": 1198,
+      "end_line": 1200,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "is_dirty",
+      "source_line": 1202,
+      "end_line": 1204,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "has_conflict",
+      "source_line": 1206,
+      "end_line": 1208,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "save",
+      "source_line": 1210,
+      "end_line": 1219,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "save_as",
+      "source_line": 1221,
+      "end_line": 1229,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "reload",
+      "source_line": 1231,
+      "end_line": 1239,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "can_split",
+      "source_line": 1241,
+      "end_line": 1243,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "clone_on_split",
+      "source_line": 1245,
+      "end_line": 1258,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "added_to_workspace",
+      "source_line": 1260,
+      "end_line": 1269,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "set_nav_history",
+      "source_line": 1271,
+      "end_line": 1280,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "navigate",
+      "source_line": 1282,
+      "end_line": 1290,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for ProjectSearchView",
+      "rust_name": "to_item_events",
+      "source_line": 1292,
+      "end_line": 1304,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "get_matches",
+      "source_line": 1308,
+      "end_line": 1310,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "open_text_finder",
+      "source_line": 1312,
+      "end_line": 1319,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "toggle_filters",
+      "source_line": 1321,
+      "end_line": 1329,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "current_settings",
+      "source_line": 1331,
+      "end_line": 1336,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "set_search_option_enabled",
+      "source_line": 1338,
+      "end_line": 1347,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "toggle_search_option",
+      "source_line": 1349,
+      "end_line": 1358,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "toggle_replace",
+      "source_line": 1360,
+      "end_line": 1369,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "toggle_filters_ui",
+      "source_line": 1371,
+      "end_line": 1388,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "toggle_search_option_ui",
+      "source_line": 1390,
+      "end_line": 1393,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "toggle_opened_only",
+      "source_line": 1395,
+      "end_line": 1397,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "replacement",
+      "source_line": 1399,
+      "end_line": 1401,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "replace_next",
+      "source_line": 1403,
+      "end_line": 1436,
+      "test_only": false,
+      "body_comments": [
+        "// search query has changed, restart search and bail"
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "replace_all",
+      "source_line": 1438,
+      "end_line": 1481,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "toggle_all_search_results",
+      "source_line": 1483,
+      "end_line": 1490,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "update_results_visibility",
+      "source_line": 1492,
+      "end_line": 1502,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "new",
+      "source_line": 1504,
+      "end_line": 1725,
+      "test_only": false,
+      "body_comments": [
+        "// Read in settings if available",
+        "// Align the query text with the single-line include/exclude inputs.",
+        "// Subscribe to query_editor in order to reraise editor events for workspace item activation purposes",
+        "// Reraise editor events for workspace item activation purposes",
+        "// Subscribe to include_files_editor in order to reraise editor events for workspace item activation purposes",
+        "// Subscribe to excluded_files_editor in order to reraise editor events for workspace item activation purposes",
+        "// Check if Worktrees have all been previously indexed"
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "new_search_with_filter",
+      "source_line": 1727,
+      "end_line": 1746,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "deploy_search",
+      "source_line": 1748,
+      "end_line": 1763,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "search_in_new",
+      "source_line": 1765,
+      "end_line": 1812,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "new_search",
+      "source_line": 1814,
+      "end_line": 1822,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "existing_or_new_search",
+      "source_line": 1824,
+      "end_line": 1913,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "prompt_to_save_if_dirty_then_search",
+      "source_line": 1915,
+      "end_line": 1981,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "search",
+      "source_line": 1983,
+      "end_line": 1987,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "search_with_signature",
+      "source_line": 1989,
+      "end_line": 2007,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "confirm_active_search",
+      "source_line": 2009,
+      "end_line": 2019,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "sync_search_results_status",
+      "source_line": 2021,
+      "end_line": 2032,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "schedule_search_on_type",
+      "source_line": 2034,
+      "end_line": 2057,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "search_signature",
+      "source_line": 2059,
+      "end_line": 2062,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "open_buffers_for_search",
+      "source_line": 2064,
+      "end_line": 2070,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "search_signature_for",
+      "source_line": 2072,
+      "end_line": 2101,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "schedule_search_on_type_for_filter_edit",
+      "source_line": 2103,
+      "end_line": 2115,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "search_query_text",
+      "source_line": 2117,
+      "end_line": 2119,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "build_search_query",
+      "source_line": 2121,
+      "end_line": 2225,
+      "test_only": false,
+      "body_comments": [
+        "// Do not bail early in this function, as we want to fill out `self.panels_with_errors`.",
+        "// If the project contains multiple visible worktrees, we match the",
+        "// include/exclude patterns against full paths to allow them to be",
+        "// disambiguated. For single worktree projects we use worktree relative",
+        "// paths for convenience."
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "open_buffers",
+      "source_line": 2227,
+      "end_line": 2235,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "file_path_filters",
+      "source_line": 2237,
+      "end_line": 2253,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "parse_path_matches",
+      "source_line": 2255,
+      "end_line": 2264,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "select_match",
+      "source_line": 2266,
+      "end_line": 2308,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "focus_query_editor",
+      "source_line": 2310,
+      "end_line": 2316,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "adopt_text_finder_state",
+      "source_line": 2318,
+      "end_line": 2347,
+      "test_only": false,
+      "body_comments": [
+        "// Force `entity_changed` to treat this as a new search so the",
+        "// first match gets selected and scrolled into view. The text",
+        "// finder ran its searches via `project.search` directly, so the",
+        "// entity's `search_id` was never advanced."
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "set_query",
+      "source_line": 2349,
+      "end_line": 2358,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "set_search_editor",
+      "source_line": 2360,
+      "end_line": 2377,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "focus_results_editor",
+      "source_line": 2379,
+      "end_line": 2388,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "entity_changed",
+      "source_line": 2390,
+      "end_line": 2465,
+      "test_only": false,
+      "body_comments": [
+        "// While typing, do not advance `search_id` either: the old results are still on screen,",
+        "// so a premature bump would make the eventual confirmed swap look like a stale search",
+        "// and skip selecting/scrolling to the first match."
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "update_match_index",
+      "source_line": 2467,
+      "end_line": 2487,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "highlight_matches",
+      "source_line": 2490,
+      "end_line": 2510,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "has_matches",
+      "source_line": 2512,
+      "end_line": 2514,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "landing_text_minor",
+      "source_line": 2516,
+      "end_line": 2574,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "border_color_for",
+      "source_line": 2576,
+      "end_line": 2582,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "move_focus_to_results",
+      "source_line": 2584,
+      "end_line": 2591,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "results_editor",
+      "source_line": 2594,
+      "end_line": 2596,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchView",
+      "rust_name": "adjust_query_regex_language",
+      "source_line": 2598,
+      "end_line": 2618,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl QuerySeed",
+      "rust_name": "into_query",
+      "source_line": 2632,
+      "end_line": 2638,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "buffer_search_query",
+      "source_line": 2641,
+      "end_line": 2662,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Default for ProjectSearchBar",
+      "rust_name": "default",
+      "source_line": 2665,
+      "end_line": 2667,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchBar",
+      "rust_name": "new",
+      "source_line": 2671,
+      "end_line": 2676,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchBar",
+      "rust_name": "confirm",
+      "source_line": 2678,
+      "end_line": 2709,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchBar",
+      "rust_name": "tab",
+      "source_line": 2711,
+      "end_line": 2713,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchBar",
+      "rust_name": "backtab",
+      "source_line": 2715,
+      "end_line": 2717,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchBar",
+      "rust_name": "focus_search",
+      "source_line": 2719,
+      "end_line": 2725,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchBar",
+      "rust_name": "cycle_field",
+      "source_line": 2727,
+      "end_line": 2758,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchBar",
+      "rust_name": "toggle_search_option",
+      "source_line": 2760,
+      "end_line": 2798,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchBar",
+      "rust_name": "toggle_replace",
+      "source_line": 2800,
+      "end_line": 2809,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchBar",
+      "rust_name": "replace_next",
+      "source_line": 2811,
+      "end_line": 2815,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchBar",
+      "rust_name": "replace_all",
+      "source_line": 2817,
+      "end_line": 2821,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchBar",
+      "rust_name": "toggle_filters",
+      "source_line": 2823,
+      "end_line": 2833,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchBar",
+      "rust_name": "toggle_opened_only",
+      "source_line": 2835,
+      "end_line": 2868,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchBar",
+      "rust_name": "is_opened_only_enabled",
+      "source_line": 2870,
+      "end_line": 2876,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchBar",
+      "rust_name": "move_focus_to_results",
+      "source_line": 2878,
+      "end_line": 2885,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchBar",
+      "rust_name": "next_history_query",
+      "source_line": 2887,
+      "end_line": 2933,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchBar",
+      "rust_name": "previous_history_query",
+      "source_line": 2935,
+      "end_line": 2994,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchBar",
+      "rust_name": "select_next_match",
+      "source_line": 2996,
+      "end_line": 3007,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchBar",
+      "rust_name": "select_prev_match",
+      "source_line": 3009,
+      "end_line": 3020,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectSearchBar",
+      "rust_name": "open_text_finder",
+      "source_line": 3022,
+      "end_line": 3034,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Render for ProjectSearchBar",
+      "rust_name": "render",
+      "source_line": 3038,
+      "end_line": 3429,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolbarItemView for ProjectSearchBar",
+      "rust_name": "set_active_pane_item",
+      "source_line": 3435,
+      "end_line": 3451,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "register_workspace_action",
+      "source_line": 3454,
+      "end_line": 3479,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "register_workspace_action_for_present_search",
+      "source_line": 3481,
+      "end_line": 3506,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_buffer_stale",
+      "source_line": 3508,
+      "end_line": 3530,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "perform_project_search",
+      "source_line": 3533,
+      "end_line": 3546,
+      "test_only": true,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Searches in a new project search tab.",
+      "line": 68
+    },
+    {
+      "text": "/// Toggles focus between the search bar and the search results.",
+      "line": 70
+    },
+    {
+      "text": "/// Toggles the search filters panel.",
+      "line": 72
+    },
+    {
+      "text": "/// Toggles collapse/expand state of all search result excerpts.",
+      "line": 74
+    },
+    {
+      "text": "/// Open a text picker showing the current result in a modal.",
+      "line": 76
+    },
+    {
+      "text": "// Only handle search_in_new if there is a search present",
+      "line": 161
+    },
+    {
+      "text": "// Both on present and dismissed search, we need to unconditionally handle those actions to focus from the editor.",
+      "line": 214
+    },
+    {
+      "text": "/// Tracks how the current results were produced, so the view knows whether to preserve the",
+      "line": 291
+    },
+    {
+      "text": "/// user's scroll/selection (mid-typing) or take focus and jump to the first match (confirmed).",
+      "line": 292
+    },
+    {
+      "text": "/// A search-on-type run whose results the user has not confirmed yet.",
+      "line": 297
+    },
+    {
+      "text": "/// A manual search, or an on-type search the user confirmed with Enter.",
+      "line": 299
+    },
+    {
+      "text": "// At the point this is called the multibuffer has already been filled with",
+      "line": 626
+    },
+    {
+      "text": "// plundered results from the text finder",
+      "line": 627
+    },
+    {
+      "text": "/// Drain a search result stream into the project search's multibuffer.",
+      "line": 651
+    },
+    {
+      "text": "///",
+      "line": 652
+    },
+    {
+      "text": "/// When the model is set to reuse excerpts, the previous matches are kept grouped by path and",
+      "line": 653
+    },
+    {
+      "text": "/// edited in place as the (PathKey-sorted) results stream in: unchanged files keep their excerpts",
+      "line": 654
+    },
+    {
+      "text": "/// and highlights, replaced files are updated, and files that stopped matching are pruned. The",
+      "line": 655
+    },
+    {
+      "text": "/// model's `match_ranges` is refreshed per chunk from that grouping, so highlights track the",
+      "line": 656
+    },
+    {
+      "text": "/// results as they arrive instead of blinking in only once the stream finishes.",
+      "line": 657
+    },
+    {
+      "text": "// Note: is cancel safe",
+      "line": 667
+    },
+    {
+      "text": "// `new_ranges.next().await` likely never gets hit while still pending so `async_task`",
+      "line": 738
+    },
+    {
+      "text": "// will not reschedule, starving other front end tasks, insert a yield point for that here",
+      "line": 739
+    },
+    {
+      "text": "// We do not want to end the task before all the results taken",
+      "line": 763
+    },
+    {
+      "text": "// from the mpsc rx are in",
+      "line": 764
+    },
+    {
+      "text": "// reset",
+      "line": 771
+    },
+    {
+      "text": "// search query has changed, restart search and bail",
+      "line": 1412
+    },
+    {
+      "text": "// Read in settings if available",
+      "line": 1517
+    },
+    {
+      "text": "// Align the query text with the single-line include/exclude inputs.",
+      "line": 1542
+    },
+    {
+      "text": "// Subscribe to query_editor in order to reraise editor events for workspace item activation purposes",
+      "line": 1550
+    },
+    {
+      "text": "// Reraise editor events for workspace item activation purposes",
+      "line": 1630
+    },
+    {
+      "text": "// Subscribe to include_files_editor in order to reraise editor events for workspace item activation purposes",
+      "line": 1645
+    },
+    {
+      "text": "// Subscribe to excluded_files_editor in order to reraise editor events for workspace item activation purposes",
+      "line": 1660
+    },
+    {
+      "text": "// Check if Worktrees have all been previously indexed",
+      "line": 1698
+    },
+    {
+      "text": "/// Re-activate the most recently activated search in this pane or the most recent if it has been closed.",
+      "line": 1748
+    },
+    {
+      "text": "/// If no search exists in the workspace, create a new one.",
+      "line": 1749
+    },
+    {
+      "text": "// Add another search tab to the workspace.",
+      "line": 1814
+    },
+    {
+      "text": "/// The signature captures search inputs, not project content; returning to a previously",
+      "line": 2034
+    },
+    {
+      "text": "/// searched query shows the old results until the user confirms with Enter, which always",
+      "line": 2035
+    },
+    {
+      "text": "/// forces a refresh.",
+      "line": 2036
+    },
+    {
+      "text": "// Do not bail early in this function, as we want to fill out `self.panels_with_errors`.",
+      "line": 2126
+    },
+    {
+      "text": "// If the project contains multiple visible worktrees, we match the",
+      "line": 2179
+    },
+    {
+      "text": "// include/exclude patterns against full paths to allow them to be",
+      "line": 2180
+    },
+    {
+      "text": "// disambiguated. For single worktree projects we use worktree relative",
+      "line": 2181
+    },
+    {
+      "text": "// paths for convenience.",
+      "line": 2182
+    },
+    {
+      "text": "/// The include/exclude path matchers currently configured on this view,",
+      "line": 2237
+    },
+    {
+      "text": "/// honoring `filters_enabled`. Read-only (unlike `build_search_query` it does",
+      "line": 2238
+    },
+    {
+      "text": "/// not record parse errors in `panels_with_errors`); invalid globs fall back",
+      "line": 2239
+    },
+    {
+      "text": "/// to a default (match-all) matcher. Shared with the text finder, which is",
+      "line": 2240
+    },
+    {
+      "text": "/// backed by the same view.",
+      "line": 2241
+    },
+    {
+      "text": "/// Apply some state (from the textfinder) to the project search UI",
+      "line": 2318
+    },
+    {
+      "text": "// Force `entity_changed` to treat this as a new search so the",
+      "line": 2334
+    },
+    {
+      "text": "// first match gets selected and scrolled into view. The text",
+      "line": 2335
+    },
+    {
+      "text": "// finder ran its searches via `project.search` directly, so the",
+      "line": 2336
+    },
+    {
+      "text": "// entity's `search_id` was never advanced.",
+      "line": 2337
+    },
+    {
+      "text": "// While typing, do not advance `search_id` either: the old results are still on screen,",
+      "line": 2429
+    },
+    {
+      "text": "// so a premature bump would make the eventual confirmed swap look like a stale search",
+      "line": 2430
+    },
+    {
+      "text": "// and skip selecting/scrolling to the first match.",
+      "line": 2431
+    },
+    {
+      "text": "/// Content of a search bar: already query syntax, with escaping already",
+      "line": 2622
+    },
+    {
+      "text": "/// applied if it was seeded in regex mode, so it must never be re-escaped.",
+      "line": 2623
+    },
+    {
+      "text": "/// It's carried over verbatim even if the source search's mode differs.",
+      "line": 2624
+    },
+    {
+      "text": "/// Raw text from a selection or the word under the cursor, so it gets",
+      "line": 2626
+    },
+    {
+      "text": "/// escaped when entering a regex query.",
+      "line": 2627
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 3547
+    }
+  ],
+  "production_lines": 3547,
+  "production_bytes": 132773,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 3548,
+      "end_line": 9727
+    }
+  ]
+}

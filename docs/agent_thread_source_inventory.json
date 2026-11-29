@@ -1,0 +1,5030 @@
+{
+  "file": "crates/agent/src/thread.rs",
+  "production_last_line": 10577,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "provider_compatible_tool_name",
+      "source_line": 81,
+      "end_line": 100,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::fmt::Display for NoModelConfiguredError",
+      "rust_name": "fmt",
+      "source_line": 136,
+      "end_line": 138,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PromptId",
+      "rust_name": "new",
+      "source_line": 172,
+      "end_line": 174,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::fmt::Display for PromptId",
+      "rust_name": "fmt",
+      "source_line": 178,
+      "end_line": 180,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RetryStrategy",
+      "rust_name": "delay_after",
+      "source_line": 193,
+      "end_line": 206,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RetryStrategy",
+      "rust_name": "max_attempts",
+      "source_line": 208,
+      "end_line": 213,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CompactionInfo",
+      "rust_name": "to_request",
+      "source_line": 234,
+      "end_line": 248,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Message",
+      "rust_name": "as_agent_message",
+      "source_line": 252,
+      "end_line": 257,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Message",
+      "rust_name": "to_request",
+      "source_line": 259,
+      "end_line": 277,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Message",
+      "rust_name": "to_markdown",
+      "source_line": 279,
+      "end_line": 291,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Message",
+      "rust_name": "role",
+      "source_line": 293,
+      "end_line": 298,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl UserMessage",
+      "rust_name": "to_markdown",
+      "source_line": 318,
+      "end_line": 341,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl UserMessage",
+      "rust_name": "to_request",
+      "source_line": 343,
+      "end_line": 600,
+      "test_only": false,
+      "body_comments": [
+        "// Deprecated: keeps legacy rule mentions as context."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "codeblock_tag",
+      "source_line": 603,
+      "end_line": 621,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentMessage",
+      "rust_name": "to_markdown",
+      "source_line": 624,
+      "end_line": 688,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentMessage",
+      "rust_name": "to_request",
+      "source_line": 690,
+      "end_line": 754,
+      "test_only": false,
+      "body_comments": [
+        "// Surprisingly, the API fails if we return an empty string here.",
+        "// It thinks we are sending a tool use without a tool result."
+      ]
+    },
+    {
+      "rust_owner": "pub trait TerminalHandle",
+      "rust_name": "id",
+      "source_line": 776,
+      "end_line": 776,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait TerminalHandle",
+      "rust_name": "current_output",
+      "source_line": 777,
+      "end_line": 777,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait TerminalHandle",
+      "rust_name": "wait_for_exit",
+      "source_line": 778,
+      "end_line": 778,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait TerminalHandle",
+      "rust_name": "kill",
+      "source_line": 779,
+      "end_line": 779,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait TerminalHandle",
+      "rust_name": "was_stopped_by_user",
+      "source_line": 780,
+      "end_line": 780,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait SubagentHandle",
+      "rust_name": "id",
+      "source_line": 784,
+      "end_line": 785,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait SubagentHandle",
+      "rust_name": "num_entries",
+      "source_line": 786,
+      "end_line": 788,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait SubagentHandle",
+      "rust_name": "send",
+      "source_line": 789,
+      "end_line": 790,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait ThreadEnvironment",
+      "rust_name": "create_terminal",
+      "source_line": 794,
+      "end_line": 802,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait ThreadEnvironment",
+      "rust_name": "create_subagent",
+      "source_line": 804,
+      "end_line": 809,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait ThreadEnvironment",
+      "rust_name": "resume_subagent",
+      "source_line": 811,
+      "end_line": 819,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait ThreadEnvironment",
+      "rust_name": "create_sibling_thread",
+      "source_line": 821,
+      "end_line": 834,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait ThreadEnvironment",
+      "rust_name": "list_available_agents",
+      "source_line": 836,
+      "end_line": 842,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolPermissionContext",
+      "rust_name": "new",
+      "source_line": 955,
+      "end_line": 961,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolPermissionContext",
+      "rust_name": "symlink_target",
+      "source_line": 963,
+      "end_line": 969,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolPermissionContext",
+      "rust_name": "for_agent_skills",
+      "source_line": 971,
+      "end_line": 974,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolPermissionContext",
+      "rust_name": "build_permission_options",
+      "source_line": 976,
+      "end_line": 1189,
+      "test_only": false,
+      "body_comments": [
+        "// Skills always prompt, so offer only once-only allow/deny.",
+        "// Check if the user's shell supports POSIX-like command chaining.",
+        "// See the doc comment above for the full explanation of why this is needed.",
+        "// For terminal commands with multiple pipeline commands, use DropdownWithPatterns",
+        "// to let users individually select which command patterns to always allow.",
+        "// Extract patterns from all input values. Only offer a pattern-specific",
+        "// \"always allow/deny\" button when every value produces the same pattern."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "ensure_tool_call_authorization_not_interrupted",
+      "source_line": 1201,
+      "end_line": 1209,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "auto_resolve_permission_outcome",
+      "source_line": 1224,
+      "end_line": 1241,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NewThreadSettings",
+      "rust_name": "get",
+      "source_line": 1262,
+      "end_line": 1274,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadModel",
+      "rust_name": "as_model",
+      "source_line": 1284,
+      "end_line": 1289,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<&ThreadModel> for Option<DbLanguageModel>",
+      "rust_name": "from",
+      "source_line": 1293,
+      "end_line": 1305,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "prompt_capabilities",
+      "source_line": 1398,
+      "end_line": 1403,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "new_subagent",
+      "source_line": 1405,
+      "end_line": 1441,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "new",
+      "source_line": 1443,
+      "end_line": 1460,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "new_internal",
+      "source_line": 1462,
+      "end_line": 1535,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "inherit_parent_settings",
+      "source_line": 1537,
+      "end_line": 1550,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "apply_model_selection",
+      "source_line": 1552,
+      "end_line": 1573,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "id",
+      "source_line": 1575,
+      "end_line": 1577,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "sandboxed_terminal_temp_dir",
+      "source_line": 1583,
+      "end_line": 1605,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "replay",
+      "source_line": 1607,
+      "end_line": 1660,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "replay_tool_call",
+      "source_line": 1662,
+      "end_line": 1768,
+      "test_only": false,
+      "body_comments": [
+        "// A tool call left only with the canceled sentinel produced nothing useful",
+        "// (the sentinel is model-facing only, and is inserted exactly when a tool",
+        "// had no real result). Don't replay it into the UI at all.",
+        "// Recorded tool calls use the model-facing name, so a terminal call is",
+        "// always keyed as `terminal` and resolves to the non-sandboxed",
+        "// `TerminalTool` here, even if it originally ran under",
+        "// `SandboxedTerminalTool`. That's safe because both variants share the",
+        "// same `replay` behavior; replay only reconstructs UI state and never",
+        "// re-runs the command or re-applies sandbox policy.",
+        "// Tool not found (e.g., MCP server not connected after restart),",
+        "// but still display the saved result if available.",
+        "// For replay, we use a dummy cancellation receiver since the tool already completed"
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "is_canceled_tool_result",
+      "source_line": 1770,
+      "end_line": 1780,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "tool_result_content_for_replay",
+      "source_line": 1782,
+      "end_line": 1817,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "from_db",
+      "source_line": 1819,
+      "end_line": 1917,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "sandbox_status",
+      "source_line": 1919,
+      "end_line": 1930,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "refresh_verified_sandbox_status",
+      "source_line": 1932,
+      "end_line": 1965,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "sandboxing_enabled",
+      "source_line": 1967,
+      "end_line": 1971,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "sandboxing_available",
+      "source_line": 1973,
+      "end_line": 1979,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "sandbox_baseline_writable_paths",
+      "source_line": 1981,
+      "end_line": 1986,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "to_db",
+      "source_line": 1988,
+      "end_line": 2025,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "is_streaming_message",
+      "source_line": 2027,
+      "end_line": 2029,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "streaming_save_key",
+      "source_line": 2031,
+      "end_line": 2048,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "project_snapshot",
+      "source_line": 2050,
+      "end_line": 2064,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "project_context",
+      "source_line": 2066,
+      "end_line": 2068,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "project",
+      "source_line": 2070,
+      "end_line": 2072,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "action_log",
+      "source_line": 2074,
+      "end_line": 2076,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "is_empty",
+      "source_line": 2078,
+      "end_line": 2080,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "draft_prompt",
+      "source_line": 2082,
+      "end_line": 2084,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "set_draft_prompt",
+      "source_line": 2086,
+      "end_line": 2088,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "ui_scroll_position",
+      "source_line": 2090,
+      "end_line": 2092,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "set_ui_scroll_position",
+      "source_line": 2094,
+      "end_line": 2096,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "model",
+      "source_line": 2098,
+      "end_line": 2100,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "thread_model",
+      "source_line": 2102,
+      "end_line": 2104,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "ensure_model",
+      "source_line": 2106,
+      "end_line": 2121,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "set_model",
+      "source_line": 2123,
+      "end_line": 2145,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "refresh_model",
+      "source_line": 2147,
+      "end_line": 2169,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "summarization_model",
+      "source_line": 2171,
+      "end_line": 2173,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "set_summarization_model",
+      "source_line": 2175,
+      "end_line": 2190,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "thinking_enabled",
+      "source_line": 2192,
+      "end_line": 2194,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "set_thinking_enabled",
+      "source_line": 2196,
+      "end_line": 2209,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "thinking_effort",
+      "source_line": 2211,
+      "end_line": 2213,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "set_thinking_effort",
+      "source_line": 2215,
+      "end_line": 2228,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "speed",
+      "source_line": 2230,
+      "end_line": 2232,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "set_speed",
+      "source_line": 2234,
+      "end_line": 2247,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "is_thread_only",
+      "source_line": 2249,
+      "end_line": 2251,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "mark_thread_only",
+      "source_line": 2253,
+      "end_line": 2256,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "save_default_model",
+      "source_line": 2258,
+      "end_line": 2272,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "save_default_profile",
+      "source_line": 2274,
+      "end_line": 2282,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "save_model_options",
+      "source_line": 2284,
+      "end_line": 2303,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "write_default",
+      "source_line": 2305,
+      "end_line": 2316,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "last_message",
+      "source_line": 2318,
+      "end_line": 2320,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "last_received_or_pending_message",
+      "source_line": 2323,
+      "end_line": 2329,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "add_default_tools",
+      "source_line": 2331,
+      "end_line": 2405,
+      "test_only": false,
+      "body_comments": [
+        "// Only update the agent location for the root thread, not for subagents.",
+        "// Register terminal tool variants; `enabled_tools` exposes the one",
+        "// matching the current sandbox state to the model as `terminal`.",
+        "// Sibling-thread tools are exposed at every depth: a subagent should",
+        "// still be able to kick off independent sibling work on behalf of the",
+        "// user, even when it can no longer nest further subagents. Visibility",
+        "// to the model is gated by `CreateThreadToolFeatureFlag` in",
+        "// `Thread::enabled_tools`."
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "add_tool",
+      "source_line": 2407,
+      "end_line": 2414,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "remove_tool",
+      "source_line": 2417,
+      "end_line": 2419,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "profile",
+      "source_line": 2421,
+      "end_line": 2423,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "profile_was_downgraded",
+      "source_line": 2425,
+      "end_line": 2429,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "profile_for_restricted_workspace",
+      "source_line": 2431,
+      "end_line": 2456,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "set_profile",
+      "source_line": 2458,
+      "end_line": 2479,
+      "test_only": false,
+      "body_comments": [
+        "// An explicit selection means any earlier automatic downgrade no longer",
+        "// applies, even if the user re-selects the same profile.",
+        "// Swap to the profile's preferred model when available."
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "model_to_reset_to",
+      "source_line": 2481,
+      "end_line": 2486,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "save_as_defaults",
+      "source_line": 2488,
+      "end_line": 2509,
+      "test_only": false,
+      "body_comments": [
+        "// An automatic downgrade isn't a profile the user chose."
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "can_reset_to_defaults",
+      "source_line": 2511,
+      "end_line": 2513,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "reset_to_defaults",
+      "source_line": 2515,
+      "end_line": 2536,
+      "test_only": false,
+      "body_comments": [
+        "// Last, since a new thread doesn't start on its profile's preferred model."
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "cancel",
+      "source_line": 2538,
+      "end_line": 2564,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "request_cancel",
+      "source_line": 2566,
+      "end_line": 2570,
+      "test_only": false,
+      "body_comments": [
+        "// A native session can own work before there is a model turn to cancel."
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "set_end_turn_at_next_boundary",
+      "source_line": 2572,
+      "end_line": 2574,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "end_turn_at_next_boundary",
+      "source_line": 2576,
+      "end_line": 2578,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "accumulate_token_usage",
+      "source_line": 2580,
+      "end_line": 2612,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "update_token_usage",
+      "source_line": 2614,
+      "end_line": 2617,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "mark_token_limit_exceeded",
+      "source_line": 2619,
+      "end_line": 2636,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "record_request_usage",
+      "source_line": 2638,
+      "end_line": 2648,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "truncate",
+      "source_line": 2650,
+      "end_line": 2670,
+      "test_only": false,
+      "body_comments": [
+        "// Clear pending message since cancel will try to flush it asynchronously,",
+        "// and we don't want that content to be added after we truncate"
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "remove_messages_from",
+      "source_line": 2672,
+      "end_line": 2683,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "latest_request_token_usage",
+      "source_line": 2685,
+      "end_line": 2689,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "cumulative_token_usage",
+      "source_line": 2691,
+      "end_line": 2693,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "input_token_capacity",
+      "source_line": 2695,
+      "end_line": 2703,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "latest_token_usage",
+      "source_line": 2705,
+      "end_line": 2717,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "tokens_before_message",
+      "source_line": 2719,
+      "end_line": 2739,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "resolve_profile_model",
+      "source_line": 2741,
+      "end_line": 2752,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "user_configured_model_selection",
+      "source_line": 2754,
+      "end_line": 2766,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "resolve_model_from_selection",
+      "source_line": 2768,
+      "end_line": 2779,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "resume",
+      "source_line": 2781,
+      "end_line": 2791,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "send",
+      "source_line": 2793,
+      "end_line": 2811,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "upsert_user_message",
+      "source_line": 2813,
+      "end_line": 2834,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "last_user_message_id",
+      "source_line": 2836,
+      "end_line": 2838,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "has_user_message",
+      "source_line": 2840,
+      "end_line": 2844,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "send_existing",
+      "source_line": 2846,
+      "end_line": 2859,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "compact",
+      "source_line": 2861,
+      "end_line": 2973,
+      "test_only": false,
+      "body_comments": [
+        "// Flush any pending message and cancel an in-flight turn before we",
+        "// start, mirroring `run_turn` so a stray completion can't race with the",
+        "// compaction we're about to perform.",
+        "// If we were cancelled, `cancel()` already took `running_turn`",
+        "// (possibly for a new turn), so leave it alone.",
+        "// On success, the telemetry event is deferred until the next",
+        "// completion reports usage (see `handle_completion_event`),",
+        "// so we leave `pending_compaction_telemetry` in place here."
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "prepare_local_turn",
+      "source_line": 2975,
+      "end_line": 2980,
+      "test_only": false,
+      "body_comments": [
+        "// Freeze the old partial before inserting a successor's user message,",
+        "// and fence detached cleanup while its command is prepared."
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "push_acp_user_block",
+      "source_line": 2982,
+      "end_line": 2995,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "push_acp_agent_block",
+      "source_line": 2997,
+      "end_line": 3021,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "run_turn",
+      "source_line": 3023,
+      "end_line": 3100,
+      "test_only": false,
+      "body_comments": [
+        "// Flush the old pending message synchronously before cancelling,",
+        "// to avoid a race where the detached cancel task might flush the NEW",
+        "// turn's pending message instead of the old one.",
+        "// Check if we were cancelled - if so, cancel() already took running_turn",
+        "// and we shouldn't touch it (it might be a NEW turn now)"
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "run_turn_internal",
+      "source_line": 3102,
+      "end_line": 3500,
+      "test_only": false,
+      "body_comments": [
+        "// Set when a refusal fallback occurs so subsequent iterations use the fallback model.",
+        "// On success the telemetry event is deferred until the",
+        "// completion below reports usage, so we can record an",
+        "// accurate post-compaction context size (see",
+        "// `handle_completion_event`).",
+        "// Re-read the model and refresh tools on each iteration so that",
+        "// mid-turn changes (e.g. the user switches model, toggles tools,",
+        "// or changes profile) take effect between tool-call rounds.",
+        "// If a refusal fallback is active, use that model instead.",
+        "// Race between getting the first event, tool completion, and cancellation.",
+        "// Only break if the tool errored and we are still",
+        "// streaming the input of the tool. If the tool errored",
+        "// but we are no longer streaming its input (i.e. there",
+        "// are parallel tool calls) we want to continue",
+        "// processing those tool inputs.",
+        "// Collect all immediately available events to process as a batch",
+        "// Process the batch in a single update",
+        "// Drop the stream to release the rate limit permit before tool execution.",
+        "// The stream holds a semaphore guard that limits concurrent requests.",
+        "// Without this, the permit would be held during potentially long-running",
+        "// tool execution, which could cause deadlocks when tools spawn subagents",
+        "// that need their own permits.",
+        "// Drop streaming tool input senders that never received their final input.",
+        "// This prevents deadlock when the LLM stream ends (e.g. because of an error)",
+        "// before sending a tool use with `is_input_complete: true`."
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "retry_completion_error",
+      "source_line": 3502,
+      "end_line": 3530,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "perform_compaction_if_needed",
+      "source_line": 3532,
+      "end_line": 3565,
+      "test_only": false,
+      "body_comments": [
+        "// Preserve telemetry across retries so the retry count keeps",
+        "// accumulating rather than resetting on each attempt."
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "stream_compaction",
+      "source_line": 3567,
+      "end_line": 3693,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "process_tool_result",
+      "source_line": 3695,
+      "end_line": 3765,
+      "test_only": false,
+      "body_comments": [
+        "// A cancelled turn can finish its tools after a successor has started.",
+        "// Keep late terminal output on its frozen owner, never on a reused",
+        "// message index after rewind or on the successor's pending message."
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "handle_completion_error",
+      "source_line": 3767,
+      "end_line": 3815,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "handle_completion_event",
+      "source_line": 3817,
+      "end_line": 3901,
+      "test_only": false,
+      "body_comments": [
+        "// Store the last non-empty reasoning_details (overwrites earlier ones)",
+        "// This ensures we keep the encrypted reasoning with signatures, not the early text reasoning",
+        "// A successful compaction defers its telemetry until the first",
+        "// completion that follows it, so `tokens_after` reflects the",
+        "// real post-compaction context size."
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "handle_text_event",
+      "source_line": 3903,
+      "end_line": 3914,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "handle_thinking_event",
+      "source_line": 3916,
+      "end_line": 3936,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "handle_redacted_thinking_event",
+      "source_line": 3938,
+      "end_line": 3943,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "handle_tool_use_event",
+      "source_line": 3945,
+      "end_line": 4054,
+      "test_only": false,
+      "body_comments": [
+        "// Agent tools are JSON-schema tools. Custom text-tool deltas are rejected",
+        "// before considering partial-vs-complete input for these local tools."
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "run_tool",
+      "source_line": 4056,
+      "end_line": 4159,
+      "test_only": false,
+      "body_comments": [
+        "// A workspace can become restricted after a thread has already started.",
+        "// Tools that aren't allowed in restricted workspaces must never run in",
+        "// that state, even though they were exposed to the model earlier.",
+        "// Replace each image part with an inline placeholder so",
+        "// any accompanying text is still presented to the model.",
+        "// If there's nothing else in the output, surface an error",
+        "// to match the pre-multi-part behavior for image-only",
+        "// tool results."
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "handle_tool_use_json_parse_error_event",
+      "source_line": 4161,
+      "end_line": 4229,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "send_or_update_tool_use",
+      "source_line": 4231,
+      "end_line": 4273,
+      "test_only": false,
+      "body_comments": [
+        "// Ensure the last message ends in the current tool use"
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "title",
+      "source_line": 4275,
+      "end_line": 4277,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "is_generating_title",
+      "source_line": 4279,
+      "end_line": 4281,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "has_failed_title_generation",
+      "source_line": 4283,
+      "end_line": 4285,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "title_generation_error",
+      "source_line": 4287,
+      "end_line": 4289,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "can_generate_title",
+      "source_line": 4291,
+      "end_line": 4293,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "summary",
+      "source_line": 4295,
+      "end_line": 4358,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "generate_title",
+      "source_line": 4360,
+      "end_line": 4368,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "regenerate_title",
+      "source_line": 4370,
+      "end_line": 4372,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "regenerate_title_with_callback",
+      "source_line": 4374,
+      "end_line": 4390,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "spawn_title_generation",
+      "source_line": 4392,
+      "end_line": 4433,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "set_title",
+      "source_line": 4435,
+      "end_line": 4443,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "clear_summary",
+      "source_line": 4445,
+      "end_line": 4448,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "last_user_message",
+      "source_line": 4450,
+      "end_line": 4458,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "pending_message",
+      "source_line": 4460,
+      "end_line": 4462,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "flush_pending_message",
+      "source_line": 4464,
+      "end_line": 4501,
+      "test_only": false,
+      "body_comments": [
+        "// Saves are skipped while a message streams, so notify to save",
+        "// anything that changed meanwhile, like token usage."
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "build_completion_request",
+      "source_line": 4503,
+      "end_line": 4560,
+      "test_only": false,
+      "body_comments": [
+        "// Models that can't run with thinking disabled ignore the",
+        "// toggle state, which may be stale from a previously selected",
+        "// model that could."
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "enabled_tools",
+      "source_line": 4562,
+      "end_line": 4654,
+      "test_only": false,
+      "body_comments": [
+        "// Terminal variants are configured by users under the canonical",
+        "// `terminal` name. Expose the one matching the current sandbox state",
+        "// to the model under that name.",
+        "// Tools that aren't allowed in restricted workspaces must never be",
+        "// provided to the model while the workspace is restricted, regardless",
+        "// of what the active profile enables.",
+        "// When there are duplicate tool names, disambiguate by prefixing them",
+        "// with the server ID (converted to snake_case for API compatibility).",
+        "// In the rare case there isn't enough space for the disambiguated tool",
+        "// name, keep only the last tool with this name."
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "refresh_turn_tools",
+      "source_line": 4656,
+      "end_line": 4661,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "tool",
+      "source_line": 4663,
+      "end_line": 4665,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "has_registered_tool",
+      "source_line": 4668,
+      "end_line": 4670,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "register_running_subagent",
+      "source_line": 4672,
+      "end_line": 4674,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "unregister_running_subagent",
+      "source_line": 4676,
+      "end_line": 4685,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "running_subagent_ids",
+      "source_line": 4688,
+      "end_line": 4693,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "is_subagent",
+      "source_line": 4695,
+      "end_line": 4697,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "parent_thread_id",
+      "source_line": 4699,
+      "end_line": 4703,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "depth",
+      "source_line": 4705,
+      "end_line": 4707,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "subagent_outcomes",
+      "source_line": 4709,
+      "end_line": 4713,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "record_subagent_outcome",
+      "source_line": 4715,
+      "end_line": 4724,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "set_subagent_context",
+      "source_line": 4727,
+      "end_line": 4729,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "is_turn_complete",
+      "source_line": 4731,
+      "end_line": 4733,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "auto_compaction_enabled",
+      "source_line": 4735,
+      "end_line": 4742,
+      "test_only": false,
+      "body_comments": [
+        "// Models with a small context window don't leave enough headroom for a",
+        "// compaction pass; the UI warns the user about the token limit instead."
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "subagent_partial_output",
+      "source_line": 4744,
+      "end_line": 4746,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "build_request_messages",
+      "source_line": 4748,
+      "end_line": 4761,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "build_request_messages_until",
+      "source_line": 4763,
+      "end_line": 4803,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "extend_request_history_until",
+      "source_line": 4805,
+      "end_line": 4811,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "build_compaction_telemetry",
+      "source_line": 4813,
+      "end_line": 4844,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "emit_compaction_telemetry_outcome",
+      "source_line": 4846,
+      "end_line": 4853,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "compaction_message_target_ix",
+      "source_line": 4855,
+      "end_line": 4883,
+      "test_only": false,
+      "body_comments": [
+        "// Even with usage (reported before the stream failed), a trailing prompt has no reply yet, so keep it out of the summary."
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "forced_compaction_target_ix",
+      "source_line": 4885,
+      "end_line": 4889,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "forced_compaction_target_ix_before",
+      "source_line": 4891,
+      "end_line": 4910,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "compaction_model",
+      "source_line": 4912,
+      "end_line": 4916,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "build_compaction_request",
+      "source_line": 4918,
+      "end_line": 4981,
+      "test_only": false,
+      "body_comments": [
+        "// Keeping the tool definitions preserves the cached prefix, but",
+        "// compaction can't execute or retain tool calls."
+      ]
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "to_markdown",
+      "source_line": 4983,
+      "end_line": 4992,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "advance_prompt_id",
+      "source_line": 4994,
+      "end_line": 4996,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Thread",
+      "rust_name": "retry_strategy_for",
+      "source_line": 4998,
+      "end_line": 5048,
+      "test_only": false,
+      "body_comments": [
+        "// A rejection with no status (e.g. a content-policy rejection",
+        "// like `cyber_policy`) is permanent: retrying sends the same",
+        "// request and gets the same answer. A rejection with a",
+        "// non-retryable status (auth, payload too large, ...) is",
+        "// permanent for the same reason. Otherwise, honor the",
+        "// provider's requested delay when it gave one, and fall back to",
+        "// exponential backoff when it didn't.",
+        "// Retrying these errors definitely shouldn't help.",
+        "// These errors might be transient, so retry them",
+        "// Retrying won't help until the user consents to data retention",
+        "// or switches models.",
+        "// Retrying won't help until the thread picks another model.",
+        "// `Other` includes mid-stream mapping failures that can be caused by",
+        "// a transient malformed or interrupted provider event."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "subagent_partial_output_from_messages",
+      "source_line": 5051,
+      "end_line": 5093,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "total_input_tokens",
+      "source_line": 5095,
+      "end_line": 5100,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_request_tools",
+      "source_line": 5102,
+      "end_line": 5149,
+      "test_only": false,
+      "body_comments": [
+        "// TEMPORARY (sandboxing feature flag): with the flag off,",
+        "// the fetch and create_directory descriptions/schemas must",
+        "// not advertise sandbox-dependent behavior (host grants,",
+        "// out-of-project creation via the `reason` field), since",
+        "// the corresponding runtime paths are disabled. Restore",
+        "// the pre-sandboxing model-facing surface here rather than",
+        "// forking the tools; delete this when the flag is removed",
+        "// again."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compaction_input_capacity",
+      "source_line": 5151,
+      "end_line": 5160,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "auto_compact_threshold_token_count",
+      "source_line": 5162,
+      "end_line": 5175,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CompactionTelemetry",
+      "rust_name": "emit",
+      "source_line": 5200,
+      "end_line": 5220,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "user_message_byte_len",
+      "source_line": 5223,
+      "end_line": 5239,
+      "test_only": false,
+      "body_comments": [
+        "// These can never occur in a user message"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "truncate_user_message_to_byte_budget",
+      "source_line": 5241,
+      "end_line": 5284,
+      "test_only": false,
+      "body_comments": [
+        "// These can never occur in a user message"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "take_text_within_byte_budget",
+      "source_line": 5286,
+      "end_line": 5302,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RunningTurn",
+      "rust_name": "new",
+      "source_line": 5335,
+      "end_line": 5350,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RunningTurn",
+      "rust_name": "cancel",
+      "source_line": 5352,
+      "end_line": 5357,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "messages_to_markdown",
+      "source_line": 5360,
+      "end_line": 5374,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extend_request_history_until",
+      "source_line": 5376,
+      "end_line": 5402,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "latest_compaction_message_ix_before",
+      "source_line": 5404,
+      "end_line": 5408,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "context_usage_from_history",
+      "source_line": 5410,
+      "end_line": 5434,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "retained_user_request_messages_before",
+      "source_line": 5436,
+      "end_line": 5469,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_thread_title_request",
+      "source_line": 5471,
+      "end_line": 5490,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "stream_thread_title",
+      "source_line": 5492,
+      "end_line": 5512,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T: DeserializeOwned> ToolInput<T>",
+      "rust_name": "resolved",
+      "source_line": 5542,
+      "end_line": 5545,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T: DeserializeOwned> ToolInput<T>",
+      "rust_name": "ready",
+      "source_line": 5547,
+      "end_line": 5554,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T: DeserializeOwned> ToolInput<T>",
+      "rust_name": "invalid_json",
+      "source_line": 5556,
+      "end_line": 5564,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T: DeserializeOwned> ToolInput<T>",
+      "rust_name": "test",
+      "source_line": 5567,
+      "end_line": 5570,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T: DeserializeOwned> ToolInput<T>",
+      "rust_name": "recv",
+      "source_line": 5572,
+      "end_line": 5585,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T: DeserializeOwned> ToolInput<T>",
+      "rust_name": "next",
+      "source_line": 5587,
+      "end_line": 5603,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T: DeserializeOwned> ToolInput<T>",
+      "rust_name": "cast",
+      "source_line": 5605,
+      "end_line": 5610,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolInputSender",
+      "rust_name": "channel",
+      "source_line": 5625,
+      "end_line": 5636,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolInputSender",
+      "rust_name": "has_received_final",
+      "source_line": 5638,
+      "end_line": 5640,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolInputSender",
+      "rust_name": "send_partial",
+      "source_line": 5642,
+      "end_line": 5646,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolInputSender",
+      "rust_name": "send_full",
+      "source_line": 5648,
+      "end_line": 5651,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolInputSender",
+      "rust_name": "send_invalid_json",
+      "source_line": 5653,
+      "end_line": 5658,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait AgentTool\nwhere\n    Self: 'static + Sized,",
+      "rust_name": "description",
+      "source_line": 5670,
+      "end_line": 5678,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait AgentTool\nwhere\n    Self: 'static + Sized,",
+      "rust_name": "kind",
+      "source_line": 5680,
+      "end_line": 5680,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait AgentTool\nwhere\n    Self: 'static + Sized,",
+      "rust_name": "initial_title",
+      "source_line": 5682,
+      "end_line": 5687,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait AgentTool\nwhere\n    Self: 'static + Sized,",
+      "rust_name": "input_schema",
+      "source_line": 5689,
+      "end_line": 5692,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait AgentTool\nwhere\n    Self: 'static + Sized,",
+      "rust_name": "supports_input_streaming",
+      "source_line": 5694,
+      "end_line": 5697,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait AgentTool\nwhere\n    Self: 'static + Sized,",
+      "rust_name": "supports_provider",
+      "source_line": 5699,
+      "end_line": 5703,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait AgentTool\nwhere\n    Self: 'static + Sized,",
+      "rust_name": "allow_in_restricted_mode",
+      "source_line": 5705,
+      "end_line": 5711,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait AgentTool\nwhere\n    Self: 'static + Sized,",
+      "rust_name": "run",
+      "source_line": 5713,
+      "end_line": 5725,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait AgentTool\nwhere\n    Self: 'static + Sized,",
+      "rust_name": "replay",
+      "source_line": 5727,
+      "end_line": 5736,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait AgentTool\nwhere\n    Self: 'static + Sized,",
+      "rust_name": "erase",
+      "source_line": 5738,
+      "end_line": 5740,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<anyhow::Error> for AgentToolOutput",
+      "rust_name": "from",
+      "source_line": 5751,
+      "end_line": 5761,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait AnyAgentTool",
+      "rust_name": "name",
+      "source_line": 5765,
+      "end_line": 5765,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait AnyAgentTool",
+      "rust_name": "description",
+      "source_line": 5766,
+      "end_line": 5766,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait AnyAgentTool",
+      "rust_name": "kind",
+      "source_line": 5767,
+      "end_line": 5767,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait AnyAgentTool",
+      "rust_name": "initial_title",
+      "source_line": 5768,
+      "end_line": 5768,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait AnyAgentTool",
+      "rust_name": "input_schema",
+      "source_line": 5769,
+      "end_line": 5769,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait AnyAgentTool",
+      "rust_name": "supports_input_streaming",
+      "source_line": 5770,
+      "end_line": 5772,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait AnyAgentTool",
+      "rust_name": "supports_provider",
+      "source_line": 5773,
+      "end_line": 5775,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait AnyAgentTool",
+      "rust_name": "allow_in_restricted_mode",
+      "source_line": 5776,
+      "end_line": 5778,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait AnyAgentTool",
+      "rust_name": "run",
+      "source_line": 5779,
+      "end_line": 5785,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait AnyAgentTool",
+      "rust_name": "replay",
+      "source_line": 5786,
+      "end_line": 5792,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl<T> AnyAgentTool for Erased<Arc<T>>\nwhere\n    T: AgentTool,",
+      "rust_name": "name",
+      "source_line": 5799,
+      "end_line": 5801,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T> AnyAgentTool for Erased<Arc<T>>\nwhere\n    T: AgentTool,",
+      "rust_name": "description",
+      "source_line": 5803,
+      "end_line": 5805,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T> AnyAgentTool for Erased<Arc<T>>\nwhere\n    T: AgentTool,",
+      "rust_name": "kind",
+      "source_line": 5807,
+      "end_line": 5809,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T> AnyAgentTool for Erased<Arc<T>>\nwhere\n    T: AgentTool,",
+      "rust_name": "supports_input_streaming",
+      "source_line": 5811,
+      "end_line": 5813,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T> AnyAgentTool for Erased<Arc<T>>\nwhere\n    T: AgentTool,",
+      "rust_name": "initial_title",
+      "source_line": 5815,
+      "end_line": 5818,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T> AnyAgentTool for Erased<Arc<T>>\nwhere\n    T: AgentTool,",
+      "rust_name": "input_schema",
+      "source_line": 5820,
+      "end_line": 5824,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T> AnyAgentTool for Erased<Arc<T>>\nwhere\n    T: AgentTool,",
+      "rust_name": "supports_provider",
+      "source_line": 5826,
+      "end_line": 5828,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T> AnyAgentTool for Erased<Arc<T>>\nwhere\n    T: AgentTool,",
+      "rust_name": "allow_in_restricted_mode",
+      "source_line": 5830,
+      "end_line": 5832,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T> AnyAgentTool for Erased<Arc<T>>\nwhere\n    T: AgentTool,",
+      "rust_name": "run",
+      "source_line": 5834,
+      "end_line": 5864,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T> AnyAgentTool for Erased<Arc<T>>\nwhere\n    T: AgentTool,",
+      "rust_name": "replay",
+      "source_line": 5866,
+      "end_line": 5876,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "scoped_tool_call_id",
+      "source_line": 5879,
+      "end_line": 5894,
+      "test_only": false,
+      "body_comments": [
+        "// `message_ix` is non-zero-padded decimal, so the `:` delimiter is always",
+        "// unambiguous -- this would break if the index were zero-padded."
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadEventStream",
+      "rust_name": "new",
+      "source_line": 5903,
+      "end_line": 5908,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadEventStream",
+      "rust_name": "send_user_message",
+      "source_line": 5910,
+      "end_line": 5914,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadEventStream",
+      "rust_name": "send_text",
+      "source_line": 5916,
+      "end_line": 5920,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadEventStream",
+      "rust_name": "send_thinking",
+      "source_line": 5922,
+      "end_line": 5926,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadEventStream",
+      "rust_name": "send_tool_call",
+      "source_line": 5928,
+      "end_line": 5941,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadEventStream",
+      "rust_name": "initial_tool_call",
+      "source_line": 5943,
+      "end_line": 5956,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadEventStream",
+      "rust_name": "update_tool_call_fields",
+      "source_line": 5958,
+      "end_line": 5968,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadEventStream",
+      "rust_name": "resolve_tool_call_authorization",
+      "source_line": 5970,
+      "end_line": 5981,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadEventStream",
+      "rust_name": "send_retry",
+      "source_line": 5983,
+      "end_line": 5987,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadEventStream",
+      "rust_name": "send_context_compaction",
+      "source_line": 5989,
+      "end_line": 6008,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadEventStream",
+      "rust_name": "send_context_compaction_update",
+      "source_line": 6010,
+      "end_line": 6024,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadEventStream",
+      "rust_name": "update_context_compaction_status",
+      "source_line": 6026,
+      "end_line": 6045,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadEventStream",
+      "rust_name": "send_stop",
+      "source_line": 6047,
+      "end_line": 6051,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadEventStream",
+      "rust_name": "send_canceled",
+      "source_line": 6053,
+      "end_line": 6064,
+      "test_only": false,
+      "body_comments": [
+        "// The bridge stops consuming at Stop, and its entry cancellation scan",
+        "// may have run before the queued compaction-start event was applied."
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadEventStream",
+      "rust_name": "send_error",
+      "source_line": 6066,
+      "end_line": 6068,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "test",
+      "source_line": 6105,
+      "end_line": 6108,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "test_with_grants",
+      "source_line": 6115,
+      "end_line": 6135,
+      "test_only": true,
+      "body_comments": [
+        "// The raw and scoped ids deliberately differ (mirroring",
+        "// `scoped_tool_call_id`) so that conflating them fails tests instead",
+        "// of silently passing."
+      ]
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "test_with_cancellation",
+      "source_line": 6138,
+      "end_line": 6160,
+      "test_only": true,
+      "body_comments": [
+        "// The raw and scoped ids deliberately differ (mirroring",
+        "// `scoped_tool_call_id`) so that conflating them fails tests instead",
+        "// of silently passing."
+      ]
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "signal_cancellation_with_sender",
+      "source_line": 6164,
+      "end_line": 6166,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "new",
+      "source_line": 6168,
+      "end_line": 6186,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "is_subagent",
+      "source_line": 6188,
+      "end_line": 6195,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "persist_thread_grants",
+      "source_line": 6197,
+      "end_line": 6205,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "cancelled_by_user",
+      "source_line": 6207,
+      "end_line": 6222,
+      "test_only": false,
+      "body_comments": [
+        "// Sender dropped, will never be cancelled"
+      ]
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "was_cancelled_by_user",
+      "source_line": 6224,
+      "end_line": 6229,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "tool_use_id",
+      "source_line": 6231,
+      "end_line": 6233,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "tool_call_id",
+      "source_line": 6235,
+      "end_line": 6238,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "update_fields",
+      "source_line": 6240,
+      "end_line": 6246,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "resolve_authorization",
+      "source_line": 6248,
+      "end_line": 6251,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "update_diff",
+      "source_line": 6253,
+      "end_line": 6264,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "authorize_third_party_tool",
+      "source_line": 6266,
+      "end_line": 6321,
+      "test_only": false,
+      "body_comments": [
+        "// MCP tools are gated only by tool id (no per-input pattern",
+        "// matching), so we pass a single empty input value just to satisfy",
+        "// `decide_permission_from_settings`' signature."
+      ]
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "authorize",
+      "source_line": 6323,
+      "end_line": 6361,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "authorize_always_prompt",
+      "source_line": 6363,
+      "end_line": 6377,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "authorize_sandbox",
+      "source_line": 6379,
+      "end_line": 6519,
+      "test_only": false,
+      "body_comments": [
+        "// The command stays in the tool-call title (set by the terminal",
+        "// tool), so the approval card keeps showing it; the details only",
+        "// describe the requested access and the agent's reason."
+      ]
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "sandbox_request_covered_by_grants",
+      "source_line": 6521,
+      "end_line": 6530,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "handle_sandbox_permission_outcome",
+      "source_line": 6532,
+      "end_line": 6565,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "persist_sandbox_always_permission",
+      "source_line": 6567,
+      "end_line": 6630,
+      "test_only": false,
+      "body_comments": [
+        "// Rebuild the persisted list with subsumption pruning",
+        "// so granting `*.github.com` retires a previously",
+        "// persisted `api.github.com` instead of accumulating",
+        "// redundant entries. Unparsable hand-edited entries",
+        "// are preserved untouched.",
+        "// Persist the full (requested, resolved-canonical) pair so a",
+        "// persistent grant is rebuilt from the vetted canonical",
+        "// across restarts, not re-resolved by path string."
+      ]
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "effective_sandbox_request",
+      "source_line": 6632,
+      "end_line": 6647,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "sandbox_fallback_granted_for_thread",
+      "source_line": 6649,
+      "end_line": 6653,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "unsandboxed_granted_for_thread",
+      "source_line": 6655,
+      "end_line": 6660,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "unsandboxed_access_granted",
+      "source_line": 6662,
+      "end_line": 6674,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "authorize_sandbox_fallback",
+      "source_line": 6693,
+      "end_line": 6814,
+      "test_only": false,
+      "body_comments": [
+        "// Retry isn't an allow/deny choice; the UI renders it with its own",
+        "// icon and we dispatch on the option id, so the kind here only",
+        "// governs keybindings. Use `RejectAlways` (which has none) so the",
+        "// \"allow once\" shortcut maps to \"Run without sandbox once\" rather",
+        "// than to Retry.",
+        "// Deliberately leave the tool-call title untouched so",
+        "// the card keeps showing the *command* (not the",
+        "// failure reason): it's critical the user can see what",
+        "// they're approving to run unsandboxed. The reason is",
+        "// surfaced separately by the fallback details / warning."
+      ]
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "persist_sandbox_unsandboxed_permission",
+      "source_line": 6821,
+      "end_line": 6836,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "prompt_for_decision",
+      "source_line": 6838,
+      "end_line": 6889,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "request_elicitation",
+      "source_line": 6891,
+      "end_line": 6926,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "run_authorization_loop",
+      "source_line": 6928,
+      "end_line": 7058,
+      "test_only": false,
+      "body_comments": [
+        "// Short-circuit when current settings yield a definitive answer.",
+        "// Race the user's response against settings changes. On each",
+        "// settings change, re-evaluate `check_settings`: if it now",
+        "// yields a definitive Allow or Deny, resolve the prompt",
+        "// without user interaction. Otherwise keep waiting on the",
+        "// same prompt.",
+        "// On auto-resolve, we dismiss the prompt UI by",
+        "// resolving the tool call's `WaitingForConfirmation`",
+        "// status with an internal selected outcome. Dropping",
+        "// `response_rx` prevents the synthetic response from",
+        "// being delivered back into this loop."
+      ]
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "persist_permission_outcome",
+      "source_line": 7060,
+      "end_line": 7111,
+      "test_only": false,
+      "body_comments": [
+        "// Handle simple \"allow\" / \"deny\" (once, no persistence)"
+      ]
+    },
+    {
+      "rust_owner": "impl ToolCallEventStream",
+      "rust_name": "persist_always_permission",
+      "source_line": 7113,
+      "end_line": 7168,
+      "test_only": false,
+      "body_comments": [
+        "// If there's no matching pattern this will",
+        "// default to confirm, so falling through is",
+        "// fine here."
+      ]
+    },
+    {
+      "rust_owner": "impl ToolCallEventStreamReceiver",
+      "rust_name": "expect_authorization",
+      "source_line": 7176,
+      "end_line": 7183,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStreamReceiver",
+      "rust_name": "expect_elicitation",
+      "source_line": 7185,
+      "end_line": 7192,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStreamReceiver",
+      "rust_name": "expect_update_fields",
+      "source_line": 7194,
+      "end_line": 7202,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStreamReceiver",
+      "rust_name": "expect_authorization_resolved",
+      "source_line": 7204,
+      "end_line": 7217,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolCallEventStreamReceiver",
+      "rust_name": "expect_diff",
+      "source_line": 7219,
+      "end_line": 7229,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::ops::Deref for ToolCallEventStreamReceiver",
+      "rust_name": "deref",
+      "source_line": 7236,
+      "end_line": 7238,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::ops::DerefMut for ToolCallEventStreamReceiver",
+      "rust_name": "deref_mut",
+      "source_line": 7243,
+      "end_line": 7245,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<&str> for UserMessageContent",
+      "rust_name": "from",
+      "source_line": 7249,
+      "end_line": 7251,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<String> for UserMessageContent",
+      "rust_name": "from",
+      "source_line": 7255,
+      "end_line": 7257,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl UserMessageContent",
+      "rust_name": "validate_content_block",
+      "source_line": 7261,
+      "end_line": 7274,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl UserMessageContent",
+      "rust_name": "from_content_block",
+      "source_line": 7276,
+      "end_line": 7325,
+      "test_only": false,
+      "body_comments": [
+        "// TODO",
+        "// TODO"
+      ]
+    },
+    {
+      "rust_owner": "impl From<UserMessageContent> for acp_v2::ContentBlock",
+      "rust_name": "from",
+      "source_line": 7329,
+      "end_line": 7343,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Auto-compaction is only available for models whose context window is at least",
+      "line": 122
+    },
+    {
+      "text": "/// this large. For smaller models there isn't enough headroom for a compaction",
+      "line": 123
+    },
+    {
+      "text": "/// pass to be worthwhile, so we leave the thread uncompacted and let the UI warn",
+      "line": 124
+    },
+    {
+      "text": "/// the user instead.",
+      "line": 125
+    },
+    {
+      "text": "// Using the heuristic that 1 token is about 4 bytes, keep the last 80K bytes of user-message content (~20k tokens).",
+      "line": 128
+    },
+    {
+      "text": "/// Returned when a turn is attempted but no language model has been selected.",
+      "line": 131
+    },
+    {
+      "text": "/// Context passed to a subagent thread for lifecycle management",
+      "line": 143
+    },
+    {
+      "text": "/// ID of the parent thread",
+      "line": 146
+    },
+    {
+      "text": "/// Current depth level (0 = root agent, 1 = first-level subagent, etc.)",
+      "line": 149
+    },
+    {
+      "text": "/// How each run of this subagent ended, so its cards keep their outcomes after a reload.",
+      "line": 152
+    },
+    {
+      "text": "/// How one run of a subagent ended.",
+      "line": 157
+    },
+    {
+      "text": "/// The number of entries in the subagent's transcript when the run ended.",
+      "line": 160
+    },
+    {
+      "text": "/// The ID of the user prompt that initiated a request.",
+      "line": 165
+    },
+    {
+      "text": "///",
+      "line": 166
+    },
+    {
+      "text": "/// This equates to the user physically submitting a message to the model (e.g., by pressing the Enter key).",
+      "line": 167
+    },
+    {
+      "text": "// Deprecated: keeps legacy rule mentions as context.",
+      "line": 445
+    },
+    {
+      "text": "// Surprisingly, the API fails if we return an empty string here.",
+      "line": 736
+    },
+    {
+      "text": "// It thinks we are sending a tool use without a tool result.",
+      "line": 737
+    },
+    {
+      "text": "/// The session ID of this subagent thread",
+      "line": 784
+    },
+    {
+      "text": "/// The current number of entries in the thread.",
+      "line": 786
+    },
+    {
+      "text": "/// Useful for knowing where the next turn will begin",
+      "line": 787
+    },
+    {
+      "text": "/// Runs a turn for a given message and returns both the response and the index of that output message.",
+      "line": 789
+    },
+    {
+      "text": "/// Creates an independent sibling thread visible in the agent sidebar.",
+      "line": 821
+    },
+    {
+      "text": "/// Unlike subagents, sibling threads are first-class threads that persist",
+      "line": 822
+    },
+    {
+      "text": "/// and run in parallel without reporting results back to the parent.",
+      "line": 823
+    },
+    {
+      "text": "/// Lists the agents and models available for use with `create_sibling_thread`.",
+      "line": 836
+    },
+    {
+      "text": "/// A request to create a new sibling thread.",
+      "line": 845
+    },
+    {
+      "text": "/// A short title for the new thread, shown in the sidebar.",
+      "line": 848
+    },
+    {
+      "text": "/// The initial prompt to send to the new thread.",
+      "line": 850
+    },
+    {
+      "text": "/// Optional agent ID to use. Defaults to the native Zed agent.",
+      "line": 852
+    },
+    {
+      "text": "/// Optional model override, as `provider/model-id`.",
+      "line": 854
+    },
+    {
+      "text": "/// Defaults to the user's configured default model for the agent.",
+      "line": 855
+    },
+    {
+      "text": "/// Whether to create the thread in a new git worktree workspace.",
+      "line": 857
+    },
+    {
+      "text": "/// Optional worktree directory name. When `None`, the UI generates a",
+      "line": 859
+    },
+    {
+      "text": "/// random non-colliding name (matching the manual \"Create worktree\"",
+      "line": 860
+    },
+    {
+      "text": "/// flow). Only relevant when `use_new_worktree` is true.",
+      "line": 861
+    },
+    {
+      "text": "/// Git ref (branch, tag, or commit) to base the new worktree on.",
+      "line": 863
+    },
+    {
+      "text": "/// Only relevant when `use_new_worktree` is true.",
+      "line": 864
+    },
+    {
+      "text": "/// Information returned when a sibling thread is successfully created.",
+      "line": 868
+    },
+    {
+      "text": "/// The title assigned to the thread.",
+      "line": 871
+    },
+    {
+      "text": "/// The agent ID used for the thread.",
+      "line": 873
+    },
+    {
+      "text": "/// The model ID used for the thread, if known.",
+      "line": 875
+    },
+    {
+      "text": "/// An optional, non-fatal heads-up about the created thread that the",
+      "line": 877
+    },
+    {
+      "text": "/// caller should relay or take into account (e.g., the project had an",
+      "line": 878
+    },
+    {
+      "text": "/// unusual worktree layout that affected how the new worktree was set",
+      "line": 879
+    },
+    {
+      "text": "/// up). Empty when nothing noteworthy happened.",
+      "line": 880
+    },
+    {
+      "text": "/// A list of agents and, for each, the models available for use.",
+      "line": 884
+    },
+    {
+      "text": "/// Identifier used when creating a thread.",
+      "line": 892
+    },
+    {
+      "text": "/// Human-readable name shown in the UI.",
+      "line": 894
+    },
+    {
+      "text": "/// Whether this is Zed's built-in native agent.",
+      "line": 896
+    },
+    {
+      "text": "/// Models available for this agent. May be empty if models are not",
+      "line": 898
+    },
+    {
+      "text": "/// enumerated up front (e.g., external agents that choose their own).",
+      "line": 899
+    },
+    {
+      "text": "/// Identifier to pass as the `model` field when creating a thread.",
+      "line": 905
+    },
+    {
+      "text": "/// For `spawn_agent`, use a model from the native Zed agent entry.",
+      "line": 906
+    },
+    {
+      "text": "/// Human-readable name.",
+      "line": 908
+    },
+    {
+      "text": "/// Whether this is the default model for the agent.",
+      "line": 910
+    },
+    {
+      "text": "/// Builds the permission options for this tool context.",
+      "line": 976
+    },
+    {
+      "text": "///",
+      "line": 977
+    },
+    {
+      "text": "/// This is the canonical source for permission option generation.",
+      "line": 978
+    },
+    {
+      "text": "/// Tests should use this function rather than manually constructing options.",
+      "line": 979
+    },
+    {
+      "text": "///",
+      "line": 980
+    },
+    {
+      "text": "/// # Shell Compatibility for Terminal Tool",
+      "line": 981
+    },
+    {
+      "text": "///",
+      "line": 982
+    },
+    {
+      "text": "/// For the terminal tool, \"Always allow\" options are only shown when the user's",
+      "line": 983
+    },
+    {
+      "text": "/// shell supports POSIX-like command chaining syntax (`&&`, `||`, `;`, `|`).",
+      "line": 984
+    },
+    {
+      "text": "///",
+      "line": 985
+    },
+    {
+      "text": "/// **Why this matters:** When a user sets up an \"always allow\" pattern like `^cargo`,",
+      "line": 986
+    },
+    {
+      "text": "/// we need to parse the command to extract all sub-commands and verify that EVERY",
+      "line": 987
+    },
+    {
+      "text": "/// sub-command matches the pattern. Otherwise, an attacker could craft a command like",
+      "line": 988
+    },
+    {
+      "text": "/// `cargo build && rm -rf /` that would bypass the security check.",
+      "line": 989
+    },
+    {
+      "text": "///",
+      "line": 990
+    },
+    {
+      "text": "/// **Supported shells:** Posix (sh, bash, dash, zsh), Fish 3.0+, PowerShell 7+/Pwsh,",
+      "line": 991
+    },
+    {
+      "text": "/// Cmd, Xonsh, Csh, Tcsh",
+      "line": 992
+    },
+    {
+      "text": "///",
+      "line": 993
+    },
+    {
+      "text": "/// **Unsupported shells:** Nushell (uses `and`/`or` keywords), Elvish (uses `and`/`or`",
+      "line": 994
+    },
+    {
+      "text": "/// keywords), Rc (Plan 9 shell - no `&&`/`||` operators)",
+      "line": 995
+    },
+    {
+      "text": "///",
+      "line": 996
+    },
+    {
+      "text": "/// For unsupported shells, we hide the \"Always allow\" UI options entirely, and if",
+      "line": 997
+    },
+    {
+      "text": "/// the user has `always_allow` rules configured in settings, `ToolPermissionDecision::from_input`",
+      "line": 998
+    },
+    {
+      "text": "/// will return a `Deny` with an explanatory error message.",
+      "line": 999
+    },
+    {
+      "text": "// Skills always prompt, so offer only once-only allow/deny.",
+      "line": 1021
+    },
+    {
+      "text": "// Check if the user's shell supports POSIX-like command chaining.",
+      "line": 1037
+    },
+    {
+      "text": "// See the doc comment above for the full explanation of why this is needed.",
+      "line": 1038
+    },
+    {
+      "text": "// For terminal commands with multiple pipeline commands, use DropdownWithPatterns",
+      "line": 1045
+    },
+    {
+      "text": "// to let users individually select which command patterns to always allow.",
+      "line": 1046
+    },
+    {
+      "text": "// Extract patterns from all input values. Only offer a pattern-specific",
+      "line": 1114
+    },
+    {
+      "text": "// \"always allow/deny\" button when every value produces the same pattern.",
+      "line": 1115
+    },
+    {
+      "text": "/// A request from a tool to elicit structured input from the user via a form.",
+      "line": 1211
+    },
+    {
+      "text": "///",
+      "line": 1212
+    },
+    {
+      "text": "/// The scope (session id) is filled in by the connection layer when the request",
+      "line": 1213
+    },
+    {
+      "text": "/// is handed to the [`AcpThread`], so tools only supply the form schema and the",
+      "line": 1214
+    },
+    {
+      "text": "/// message to display.",
+      "line": 1215
+    },
+    {
+      "text": "/// The parts of `to_db` that are worth saving while a message streams. Token",
+      "line": 1308
+    },
+    {
+      "text": "/// usage and scroll position are left out because they can change on every",
+      "line": 1309
+    },
+    {
+      "text": "/// streamed chunk or scroll, and some fields never change after creation.",
+      "line": 1310
+    },
+    {
+      "text": "/// Remove only via `remove_messages_from`, which keeps `context_usage` in sync.",
+      "line": 1337
+    },
+    {
+      "text": "// Message count cannot detect replacements in frozen history while a successor streams.",
+      "line": 1339
+    },
+    {
+      "text": "/// Holds the task that handles agent interaction until the end of the turn.",
+      "line": 1342
+    },
+    {
+      "text": "/// Survives across multiple requests as the model performs tool calls and",
+      "line": 1343
+    },
+    {
+      "text": "/// we run tools, report their results.",
+      "line": 1344
+    },
+    {
+      "text": "/// When set, the current turn ends at the next message boundary instead of",
+      "line": 1346
+    },
+    {
+      "text": "/// running to completion. The UI sets this to deliver a \"steering\" queued",
+      "line": 1347
+    },
+    {
+      "text": "/// message mid-task; by default queued messages wait for the turn to finish.",
+      "line": 1348
+    },
+    {
+      "text": "/// Usage reported since the last summary. `request_token_usage` can't tell",
+      "line": 1353
+    },
+    {
+      "text": "/// this apart from pre-summary usage within a turn.",
+      "line": 1354
+    },
+    {
+      "text": "/// The per-field maximum usage snapshot already added to",
+      "line": 1357
+    },
+    {
+      "text": "/// `cumulative_token_usage` for the in-flight completion request. Reset at",
+      "line": 1358
+    },
+    {
+      "text": "/// the start of each request.",
+      "line": 1359
+    },
+    {
+      "text": "/// Whether `profile_id` was downgraded to `minimal` at thread start because",
+      "line": 1365
+    },
+    {
+      "text": "/// the workspace is restricted. Used purely to surface a warning in the UI.",
+      "line": 1366
+    },
+    {
+      "text": "/// Nothing changed in a thread-only thread is saved as a default.",
+      "line": 1375
+    },
+    {
+      "text": "/// If this is a subagent thread, contains context about the parent",
+      "line": 1381
+    },
+    {
+      "text": "/// The user's unsent prompt text, persisted so it can be restored when reloading the thread.",
+      "line": 1383
+    },
+    {
+      "text": "/// Weak references to running subagent threads for cancellation propagation",
+      "line": 1386
+    },
+    {
+      "text": "/// Sandbox permissions the user approved \"for the rest of the thread\".",
+      "line": 1390
+    },
+    {
+      "text": "/// Shared with each tool call's event stream so repeated requests for",
+      "line": 1391
+    },
+    {
+      "text": "/// already-granted permissions skip the approval prompt.",
+      "line": 1392
+    },
+    {
+      "text": "/// Never persisted — lives and dies with this thread.",
+      "line": 1393
+    },
+    {
+      "text": "/// Copies runtime-mutable settings from the parent thread so that",
+      "line": 1537
+    },
+    {
+      "text": "/// subagents start with the same configuration the user selected.",
+      "line": 1538
+    },
+    {
+      "text": "/// Every property that `set_*` propagates to `running_subagents`",
+      "line": 1539
+    },
+    {
+      "text": "/// should be inherited here as well.",
+      "line": 1540
+    },
+    {
+      "text": "// Only used by Seatbelt-style sandboxes (macOS); Linux relies on bwrap's",
+      "line": 1579
+    },
+    {
+      "text": "// tmpfs `/tmp` and Windows on the sandbox's own `%TEMP%`, so neither needs",
+      "line": 1580
+    },
+    {
+      "text": "// a per-thread temp directory.",
+      "line": 1581
+    },
+    {
+      "text": "// A tool call left only with the canceled sentinel produced nothing useful",
+      "line": 1670
+    },
+    {
+      "text": "// (the sentinel is model-facing only, and is inserted exactly when a tool",
+      "line": 1671
+    },
+    {
+      "text": "// had no real result). Don't replay it into the UI at all.",
+      "line": 1672
+    },
+    {
+      "text": "// Recorded tool calls use the model-facing name, so a terminal call is",
+      "line": 1692
+    },
+    {
+      "text": "// always keyed as `terminal` and resolves to the non-sandboxed",
+      "line": 1693
+    },
+    {
+      "text": "// `TerminalTool` here, even if it originally ran under",
+      "line": 1694
+    },
+    {
+      "text": "// `SandboxedTerminalTool`. That's safe because both variants share the",
+      "line": 1695
+    },
+    {
+      "text": "// same `replay` behavior; replay only reconstructs UI state and never",
+      "line": 1696
+    },
+    {
+      "text": "// re-runs the command or re-applies sandbox policy.",
+      "line": 1697
+    },
+    {
+      "text": "// Tool not found (e.g., MCP server not connected after restart),",
+      "line": 1712
+    },
+    {
+      "text": "// but still display the saved result if available.",
+      "line": 1713
+    },
+    {
+      "text": "// For replay, we use a dummy cancellation receiver since the tool already completed",
+      "line": 1746
+    },
+    {
+      "text": "/// A canceled tool result carries only the model-facing `TOOL_CANCELED_MESSAGE`",
+      "line": 1770
+    },
+    {
+      "text": "/// sentinel (inserted exactly when a tool had no real result). It's never",
+      "line": 1771
+    },
+    {
+      "text": "/// meaningful to the user, so we detect it to skip replaying the tool call.",
+      "line": 1772
+    },
+    {
+      "text": "/// Whether agent terminal commands are sandboxed for this thread's project,",
+      "line": 1967
+    },
+    {
+      "text": "/// so the UI can decide whether to surface the sandbox status at all.",
+      "line": 1968
+    },
+    {
+      "text": "/// Whether sandboxing is *applicable* for this thread's project (feature on,",
+      "line": 1973
+    },
+    {
+      "text": "/// local project, supported platform), regardless of whether it's been",
+      "line": 1974
+    },
+    {
+      "text": "/// turned off in settings. The UI shows the sandbox indicator whenever this",
+      "line": 1975
+    },
+    {
+      "text": "/// is true, drawing it struck-out when sandboxing is disabled.",
+      "line": 1976
+    },
+    {
+      "text": "/// The directory subtrees the sandbox always grants write access to for this",
+      "line": 1981
+    },
+    {
+      "text": "/// thread's project (its worktree roots), derived from the same source the",
+      "line": 1982
+    },
+    {
+      "text": "/// terminal tool uses when it actually builds the sandbox.",
+      "line": 1983
+    },
+    {
+      "text": "/// A field added here must also go in `StreamingSaveKey`, unless saving it",
+      "line": 1988
+    },
+    {
+      "text": "/// can wait until the response finishes streaming.",
+      "line": 1989
+    },
+    {
+      "text": "/// Create a snapshot of the current project state including git information and unsaved buffers.",
+      "line": 2050
+    },
+    {
+      "text": "/// Re-selects this thread's model from its provider when that provider's",
+      "line": 2147
+    },
+    {
+      "text": "/// state changes, so names and capabilities that update after a model is",
+      "line": 2148
+    },
+    {
+      "text": "/// created (e.g. a local model finishing loading) reach the thread.",
+      "line": 2149
+    },
+    {
+      "text": "/// Saves a change to the thread's thinking, effort or speed to the matching",
+      "line": 2284
+    },
+    {
+      "text": "/// favorite model, and to the default model when the thread is on it.",
+      "line": 2285
+    },
+    {
+      "text": "/// Thread-only threads and subagents save no defaults. Nothing else checks",
+      "line": 2305
+    },
+    {
+      "text": "/// that, so every default a thread saves has to go through here.",
+      "line": 2306
+    },
+    {
+      "text": "// Only update the agent location for the root thread, not for subagents.",
+      "line": 2336
+    },
+    {
+      "text": "// Register terminal tool variants; `enabled_tools` exposes the one",
+      "line": 2368
+    },
+    {
+      "text": "// matching the current sandbox state to the model as `terminal`.",
+      "line": 2369
+    },
+    {
+      "text": "// Sibling-thread tools are exposed at every depth: a subagent should",
+      "line": 2398
+    },
+    {
+      "text": "// still be able to kick off independent sibling work on behalf of the",
+      "line": 2399
+    },
+    {
+      "text": "// user, even when it can no longer nest further subagents. Visibility",
+      "line": 2400
+    },
+    {
+      "text": "// to the model is gated by `CreateThreadToolFeatureFlag` in",
+      "line": 2401
+    },
+    {
+      "text": "// `Thread::enabled_tools`.",
+      "line": 2402
+    },
+    {
+      "text": "/// Whether this thread's profile was downgraded to `minimal` at thread start",
+      "line": 2425
+    },
+    {
+      "text": "/// because the workspace is restricted.",
+      "line": 2426
+    },
+    {
+      "text": "/// Computes the profile a thread should start with, given the user's chosen",
+      "line": 2431
+    },
+    {
+      "text": "/// profile. In a restricted workspace, the built-in `write`/`ask` profiles",
+      "line": 2432
+    },
+    {
+      "text": "/// are downgraded to `minimal` — but only when both the chosen profile and",
+      "line": 2433
+    },
+    {
+      "text": "/// `minimal` are unmodified, shipped defaults, so we never override a user's",
+      "line": 2434
+    },
+    {
+      "text": "/// custom or customized profiles.",
+      "line": 2435
+    },
+    {
+      "text": "///",
+      "line": 2436
+    },
+    {
+      "text": "/// Returns the (possibly downgraded) profile and whether a downgrade",
+      "line": 2437
+    },
+    {
+      "text": "/// happened.",
+      "line": 2438
+    },
+    {
+      "text": "// An explicit selection means any earlier automatic downgrade no longer",
+      "line": 2459
+    },
+    {
+      "text": "// applies, even if the user re-selects the same profile.",
+      "line": 2460
+    },
+    {
+      "text": "// Swap to the profile's preferred model when available.",
+      "line": 2469
+    },
+    {
+      "text": "/// Makes what a thread-only thread is on the user's defaults and ends",
+      "line": 2488
+    },
+    {
+      "text": "/// thread-only mode.",
+      "line": 2489
+    },
+    {
+      "text": "// An automatic downgrade isn't a profile the user chose.",
+      "line": 2504
+    },
+    {
+      "text": "// Last, since a new thread doesn't start on its profile's preferred model.",
+      "line": 2532
+    },
+    {
+      "text": "// A native session can own work before there is a model turn to cancel.",
+      "line": 2567
+    },
+    {
+      "text": "/// Records that the last request overflowed the model's context window so",
+      "line": 2619
+    },
+    {
+      "text": "/// the token usage indicator reports `Exceeded` instead of the stale usage",
+      "line": 2620
+    },
+    {
+      "text": "/// from the last successful request. Providers don't report usage for",
+      "line": 2621
+    },
+    {
+      "text": "/// failed requests, so we synthesize one from the reported overflow (when",
+      "line": 2622
+    },
+    {
+      "text": "/// available) or the model's context size.",
+      "line": 2623
+    },
+    {
+      "text": "// Clear pending message since cancel will try to flush it asynchronously,",
+      "line": 2657
+    },
+    {
+      "text": "// and we don't want that content to be added after we truncate",
+      "line": 2658
+    },
+    {
+      "text": "/// Maximum input after reserving the selected model's output allowance.",
+      "line": 2695
+    },
+    {
+      "text": "/// Get the total input token count as of the message before the given message.",
+      "line": 2719
+    },
+    {
+      "text": "///",
+      "line": 2720
+    },
+    {
+      "text": "/// Returns `None` if:",
+      "line": 2721
+    },
+    {
+      "text": "/// - `target_id` is the first message (no previous message)",
+      "line": 2722
+    },
+    {
+      "text": "/// - The previous message hasn't received a response yet (no usage data)",
+      "line": 2723
+    },
+    {
+      "text": "/// - `target_id` is not found in the messages",
+      "line": 2724
+    },
+    {
+      "text": "/// Look up the active profile and resolve its preferred model if one is configured.",
+      "line": 2741
+    },
+    {
+      "text": "/// Translate a stored model selection into the configured model from the registry.",
+      "line": 2768
+    },
+    {
+      "text": "/// Sending a message results in the model streaming a response, which could include tool calls.",
+      "line": 2793
+    },
+    {
+      "text": "/// After calling tools, the model will stops and waits for any outstanding tool calls to be completed and their results sent.",
+      "line": 2794
+    },
+    {
+      "text": "/// The returned channel will report all the occurrences in which the model stops before erroring or ending its turn.",
+      "line": 2795
+    },
+    {
+      "text": "/// Force a manual context compaction using the summary strategy,",
+      "line": 2861
+    },
+    {
+      "text": "/// regardless of the current token usage or context window size.",
+      "line": 2862
+    },
+    {
+      "text": "// Flush any pending message and cancel an in-flight turn before we",
+      "line": 2872
+    },
+    {
+      "text": "// start, mirroring `run_turn` so a stray completion can't race with the",
+      "line": 2873
+    },
+    {
+      "text": "// compaction we're about to perform.",
+      "line": 2874
+    },
+    {
+      "text": "// If we were cancelled, `cancel()` already took `running_turn`",
+      "line": 2931
+    },
+    {
+      "text": "// (possibly for a new turn), so leave it alone.",
+      "line": 2932
+    },
+    {
+      "text": "// On success, the telemetry event is deferred until the next",
+      "line": 2944
+    },
+    {
+      "text": "// completion reports usage (see `handle_completion_event`),",
+      "line": 2945
+    },
+    {
+      "text": "// so we leave `pending_compaction_telemetry` in place here.",
+      "line": 2946
+    },
+    {
+      "text": "// Freeze the old partial before inserting a successor's user message,",
+      "line": 2976
+    },
+    {
+      "text": "// and fence detached cleanup while its command is prepared.",
+      "line": 2977
+    },
+    {
+      "text": "// Flush the old pending message synchronously before cancelling,",
+      "line": 3027
+    },
+    {
+      "text": "// to avoid a race where the detached cancel task might flush the NEW",
+      "line": 3028
+    },
+    {
+      "text": "// turn's pending message instead of the old one.",
+      "line": 3029
+    },
+    {
+      "text": "// Check if we were cancelled - if so, cancel() already took running_turn",
+      "line": 3056
+    },
+    {
+      "text": "// and we shouldn't touch it (it might be a NEW turn now)",
+      "line": 3057
+    },
+    {
+      "text": "// Set when a refusal fallback occurs so subsequent iterations use the fallback model.",
+      "line": 3112
+    },
+    {
+      "text": "// On success the telemetry event is deferred until the",
+      "line": 3126
+    },
+    {
+      "text": "// completion below reports usage, so we can record an",
+      "line": 3127
+    },
+    {
+      "text": "// accurate post-compaction context size (see",
+      "line": 3128
+    },
+    {
+      "text": "// `handle_completion_event`).",
+      "line": 3129
+    },
+    {
+      "text": "// Re-read the model and refresh tools on each iteration so that",
+      "line": 3204
+    },
+    {
+      "text": "// mid-turn changes (e.g. the user switches model, toggles tools,",
+      "line": 3205
+    },
+    {
+      "text": "// or changes profile) take effect between tool-call rounds.",
+      "line": 3206
+    },
+    {
+      "text": "// If a refusal fallback is active, use that model instead.",
+      "line": 3207
+    },
+    {
+      "text": "// Race between getting the first event, tool completion, and cancellation.",
+      "line": 3248
+    },
+    {
+      "text": "// Only break if the tool errored and we are still",
+      "line": 3272
+    },
+    {
+      "text": "// streaming the input of the tool. If the tool errored",
+      "line": 3273
+    },
+    {
+      "text": "// but we are no longer streaming its input (i.e. there",
+      "line": 3274
+    },
+    {
+      "text": "// are parallel tool calls) we want to continue",
+      "line": 3275
+    },
+    {
+      "text": "// processing those tool inputs.",
+      "line": 3276
+    },
+    {
+      "text": "// Collect all immediately available events to process as a batch",
+      "line": 3287
+    },
+    {
+      "text": "// Process the batch in a single update",
+      "line": 3293
+    },
+    {
+      "text": "// Drop the stream to release the rate limit permit before tool execution.",
+      "line": 3342
+    },
+    {
+      "text": "// The stream holds a semaphore guard that limits concurrent requests.",
+      "line": 3343
+    },
+    {
+      "text": "// Without this, the permit would be held during potentially long-running",
+      "line": 3344
+    },
+    {
+      "text": "// tool execution, which could cause deadlocks when tools spawn subagents",
+      "line": 3345
+    },
+    {
+      "text": "// that need their own permits.",
+      "line": 3346
+    },
+    {
+      "text": "// Drop streaming tool input senders that never received their final input.",
+      "line": 3349
+    },
+    {
+      "text": "// This prevents deadlock when the LLM stream ends (e.g. because of an error)",
+      "line": 3350
+    },
+    {
+      "text": "// before sending a tool use with `is_input_complete: true`.",
+      "line": 3351
+    },
+    {
+      "text": "/// Computes the retry status for a failed completion, notifies listeners,",
+      "line": 3502
+    },
+    {
+      "text": "/// and waits out the backoff delay (or returns early if the turn is",
+      "line": 3503
+    },
+    {
+      "text": "/// cancelled while waiting). Returns an error if the completion is not",
+      "line": 3504
+    },
+    {
+      "text": "/// retryable or retries are exhausted.",
+      "line": 3505
+    },
+    {
+      "text": "// Preserve telemetry across retries so the retry count keeps",
+      "line": 3543
+    },
+    {
+      "text": "// accumulating rather than resetting on each attempt.",
+      "line": 3544
+    },
+    {
+      "text": "// A cancelled turn can finish its tools after a successor has started.",
+      "line": 3722
+    },
+    {
+      "text": "// Keep late terminal output on its frozen owner, never on a reused",
+      "line": 3753
+    },
+    {
+      "text": "// message index after rewind or on the successor's pending message.",
+      "line": 3754
+    },
+    {
+      "text": "/// A helper method that's called on every streamed completion event.",
+      "line": 3817
+    },
+    {
+      "text": "/// Returns an optional tool result task, which the main agentic loop will",
+      "line": 3818
+    },
+    {
+      "text": "/// send back to the model when it resolves.",
+      "line": 3819
+    },
+    {
+      "text": "// Store the last non-empty reasoning_details (overwrites earlier ones)",
+      "line": 3842
+    },
+    {
+      "text": "// This ensures we keep the encrypted reasoning with signatures, not the early text reasoning",
+      "line": 3843
+    },
+    {
+      "text": "// A successful compaction defers its telemetry until the first",
+      "line": 3884
+    },
+    {
+      "text": "// completion that follows it, so `tokens_after` reflects the",
+      "line": 3885
+    },
+    {
+      "text": "// real post-compaction context size.",
+      "line": 3886
+    },
+    {
+      "text": "// Agent tools are JSON-schema tools. Custom text-tool deltas are rejected",
+      "line": 3981
+    },
+    {
+      "text": "// before considering partial-vs-complete input for these local tools.",
+      "line": 3982
+    },
+    {
+      "text": "// A workspace can become restricted after a thread has already started.",
+      "line": 4067
+    },
+    {
+      "text": "// Tools that aren't allowed in restricted workspaces must never run in",
+      "line": 4068
+    },
+    {
+      "text": "// that state, even though they were exposed to the model earlier.",
+      "line": 4069
+    },
+    {
+      "text": "// Replace each image part with an inline placeholder so",
+      "line": 4112
+    },
+    {
+      "text": "// any accompanying text is still presented to the model.",
+      "line": 4113
+    },
+    {
+      "text": "// If there's nothing else in the output, surface an error",
+      "line": 4114
+    },
+    {
+      "text": "// to match the pre-multi-part behavior for image-only",
+      "line": 4115
+    },
+    {
+      "text": "// tool results.",
+      "line": 4116
+    },
+    {
+      "text": "// Ensure the last message ends in the current tool use",
+      "line": 4241
+    },
+    {
+      "text": "// Saves are skipped while a message streams, so notify to save",
+      "line": 4470
+    },
+    {
+      "text": "// anything that changed meanwhile, like token usage.",
+      "line": 4471
+    },
+    {
+      "text": "// Models that can't run with thinking disabled ignore the",
+      "line": 4547
+    },
+    {
+      "text": "// toggle state, which may be stale from a previously selected",
+      "line": 4548
+    },
+    {
+      "text": "// model that could.",
+      "line": 4549
+    },
+    {
+      "text": "// Terminal variants are configured by users under the canonical",
+      "line": 4569
+    },
+    {
+      "text": "// `terminal` name. Expose the one matching the current sandbox state",
+      "line": 4570
+    },
+    {
+      "text": "// to the model under that name.",
+      "line": 4571
+    },
+    {
+      "text": "// Tools that aren't allowed in restricted workspaces must never be",
+      "line": 4574
+    },
+    {
+      "text": "// provided to the model while the workspace is restricted, regardless",
+      "line": 4575
+    },
+    {
+      "text": "// of what the active profile enables.",
+      "line": 4576
+    },
+    {
+      "text": "// When there are duplicate tool names, disambiguate by prefixing them",
+      "line": 4631
+    },
+    {
+      "text": "// with the server ID (converted to snake_case for API compatibility).",
+      "line": 4632
+    },
+    {
+      "text": "// In the rare case there isn't enough space for the disambiguated tool",
+      "line": 4633
+    },
+    {
+      "text": "// name, keep only the last tool with this name.",
+      "line": 4634
+    },
+    {
+      "text": "// Models with a small context window don't leave enough headroom for a",
+      "line": 4738
+    },
+    {
+      "text": "// compaction pass; the UI warns the user about the token limit instead.",
+      "line": 4739
+    },
+    {
+      "text": "/// Emits a pending compaction telemetry event for a non-success outcome",
+      "line": 4846
+    },
+    {
+      "text": "/// (`\"failed\"` or `\"canceled\"`), with no post-compaction token count. A",
+      "line": 4847
+    },
+    {
+      "text": "/// no-op if no compaction telemetry is pending.",
+      "line": 4848
+    },
+    {
+      "text": "// Even with usage (reported before the stream failed), a trailing prompt has no reply yet, so keep it out of the summary.",
+      "line": 4870
+    },
+    {
+      "text": "/// Insertion point for a manually-triggered compaction.",
+      "line": 4885
+    },
+    {
+      "text": "/// Returns `None` only when there is nothing to summarize (no messages, or the thread already ends in a compaction).",
+      "line": 4886
+    },
+    {
+      "text": "// Keeping the tool definitions preserves the cached prefix, but",
+      "line": 4940
+    },
+    {
+      "text": "// compaction can't execute or retain tool calls.",
+      "line": 4941
+    },
+    {
+      "text": "// A rejection with no status (e.g. a content-policy rejection",
+      "line": 5002
+    },
+    {
+      "text": "// like `cyber_policy`) is permanent: retrying sends the same",
+      "line": 5003
+    },
+    {
+      "text": "// request and gets the same answer. A rejection with a",
+      "line": 5004
+    },
+    {
+      "text": "// non-retryable status (auth, payload too large, ...) is",
+      "line": 5005
+    },
+    {
+      "text": "// permanent for the same reason. Otherwise, honor the",
+      "line": 5006
+    },
+    {
+      "text": "// provider's requested delay when it gave one, and fall back to",
+      "line": 5007
+    },
+    {
+      "text": "// exponential backoff when it didn't.",
+      "line": 5008
+    },
+    {
+      "text": "// Retrying these errors definitely shouldn't help.",
+      "line": 5027
+    },
+    {
+      "text": "// These errors might be transient, so retry them",
+      "line": 5029
+    },
+    {
+      "text": "// Retrying won't help until the user consents to data retention",
+      "line": 5036
+    },
+    {
+      "text": "// or switches models.",
+      "line": 5037
+    },
+    {
+      "text": "// Retrying won't help until the thread picks another model.",
+      "line": 5039
+    },
+    {
+      "text": "// `Other` includes mid-stream mapping failures that can be caused by",
+      "line": 5041
+    },
+    {
+      "text": "// a transient malformed or interrupted provider event.",
+      "line": 5042
+    },
+    {
+      "text": "// TEMPORARY (sandboxing feature flag): with the flag off,",
+      "line": 5113
+    },
+    {
+      "text": "// the fetch and create_directory descriptions/schemas must",
+      "line": 5114
+    },
+    {
+      "text": "// not advertise sandbox-dependent behavior (host grants,",
+      "line": 5115
+    },
+    {
+      "text": "// out-of-project creation via the `reason` field), since",
+      "line": 5116
+    },
+    {
+      "text": "// the corresponding runtime paths are disabled. Restore",
+      "line": 5117
+    },
+    {
+      "text": "// the pre-sandboxing model-facing surface here rather than",
+      "line": 5118
+    },
+    {
+      "text": "// forking the tools; delete this when the flag is removed",
+      "line": 5119
+    },
+    {
+      "text": "// again.",
+      "line": 5120
+    },
+    {
+      "text": "/// Reserves output without subtracting it from an independent input ceiling.",
+      "line": 5151
+    },
+    {
+      "text": "/// Snapshot of the data needed to report an `\"Agent Compaction Completed\"`",
+      "line": 5177
+    },
+    {
+      "text": "/// telemetry event, captured when a compaction starts.",
+      "line": 5178
+    },
+    {
+      "text": "/// `\"auto\"` for threshold-triggered compaction, `\"manual\"` for `/compact`.",
+      "line": 5180
+    },
+    {
+      "text": "/// Tokens in the context window immediately before compaction.",
+      "line": 5189
+    },
+    {
+      "text": "/// Number of times the compaction request was retried before the final",
+      "line": 5194
+    },
+    {
+      "text": "/// outcome.",
+      "line": 5195
+    },
+    {
+      "text": "// These can never occur in a user message",
+      "line": 5230
+    },
+    {
+      "text": "// These can never occur in a user message",
+      "line": 5268
+    },
+    {
+      "text": "/// Describes where a streamed compaction summary should land in the thread",
+      "line": 5304
+    },
+    {
+      "text": "/// once it completes successfully.",
+      "line": 5305
+    },
+    {
+      "text": "/// Automatic compaction inserts the summary at an index computed up front",
+      "line": 5307
+    },
+    {
+      "text": "/// (which may be before a trailing not-yet-answered user message).",
+      "line": 5308
+    },
+    {
+      "text": "/// Manual `/compact` appends a zero-content user message followed by the summary.",
+      "line": 5310
+    },
+    {
+      "text": "/// Holds the task that handles agent interaction until the end of the turn.",
+      "line": 5316
+    },
+    {
+      "text": "/// Survives across multiple requests as the model performs tool calls and",
+      "line": 5317
+    },
+    {
+      "text": "/// we run tools, report their results.",
+      "line": 5318
+    },
+    {
+      "text": "/// The current event stream for the running turn. Used to report a final",
+      "line": 5320
+    },
+    {
+      "text": "/// cancellation event if we cancel the turn.",
+      "line": 5321
+    },
+    {
+      "text": "/// The tools that are enabled for the current iteration of the turn.",
+      "line": 5323
+    },
+    {
+      "text": "/// Refreshed at the start of each iteration via `refresh_turn_tools`.",
+      "line": 5324
+    },
+    {
+      "text": "/// Sender to signal tool cancellation. When cancel is called, this is",
+      "line": 5326
+    },
+    {
+      "text": "/// set to true so all tools can detect user-initiated cancellation.",
+      "line": 5327
+    },
+    {
+      "text": "/// Senders for tools that support input streaming and have already been",
+      "line": 5329
+    },
+    {
+      "text": "/// started but are still receiving input from the LLM.",
+      "line": 5330
+    },
+    {
+      "text": "/// Only for rebuilding `Thread::context_usage`. Checking this before every",
+      "line": 5410
+    },
+    {
+      "text": "/// request limits auto-compaction to once per turn.",
+      "line": 5411
+    },
+    {
+      "text": "/// A channel-based wrapper that delivers tool input to a running tool.",
+      "line": 5530
+    },
+    {
+      "text": "///",
+      "line": 5531
+    },
+    {
+      "text": "/// For non-streaming tools, created via `ToolInput::ready()` so `.recv()` resolves immediately.",
+      "line": 5532
+    },
+    {
+      "text": "/// For streaming tools, partial JSON snapshots arrive via `.recv_partial()` as the LLM streams",
+      "line": 5533
+    },
+    {
+      "text": "/// them, followed by the final complete input available through `.recv()`.",
+      "line": 5534
+    },
+    {
+      "text": "/// Wait for the final deserialized input, ignoring all partial updates.",
+      "line": 5572
+    },
+    {
+      "text": "/// Non-streaming tools can use this to wait until the whole input is available.",
+      "line": 5573
+    },
+    {
+      "text": "/// The initial tool title to display. Can be updated during the tool run.",
+      "line": 5682
+    },
+    {
+      "text": "/// Returns the JSON schema that describes the tool's input.",
+      "line": 5689
+    },
+    {
+      "text": "/// Returns whether the tool supports streaming of tool use parameters.",
+      "line": 5694
+    },
+    {
+      "text": "/// Some tools rely on a provider for the underlying billing or other reasons.",
+      "line": 5699
+    },
+    {
+      "text": "/// Allow the tool to check if they are compatible, or should be filtered out.",
+      "line": 5700
+    },
+    {
+      "text": "/// Whether this tool may be provided to an agent in a restricted workspace.",
+      "line": 5705
+    },
+    {
+      "text": "///",
+      "line": 5706
+    },
+    {
+      "text": "/// Tools that return `false` are never exposed to the model while the",
+      "line": 5707
+    },
+    {
+      "text": "/// workspace is restricted, and will fail if invoked in that state.",
+      "line": 5708
+    },
+    {
+      "text": "/// Runs the tool with the provided input.",
+      "line": 5713
+    },
+    {
+      "text": "///",
+      "line": 5714
+    },
+    {
+      "text": "/// Returns `Result<Self::Output, Self::Output>` rather than `Result<Self::Output, anyhow::Error>`",
+      "line": 5715
+    },
+    {
+      "text": "/// because tool errors are sent back to the model as tool results. This means error output must",
+      "line": 5716
+    },
+    {
+      "text": "/// be structured and readable by the agent — not an arbitrary `anyhow::Error`. Returning the",
+      "line": 5717
+    },
+    {
+      "text": "/// same `Output` type for both success and failure lets tools provide structured data while",
+      "line": 5718
+    },
+    {
+      "text": "/// still signaling whether the invocation succeeded or failed.",
+      "line": 5719
+    },
+    {
+      "text": "/// Emits events for a previous execution of the tool.",
+      "line": 5727
+    },
+    {
+      "text": "/// See [`AgentTool::run`] for why this returns `Result<AgentToolOutput, AgentToolOutput>`.",
+      "line": 5779
+    },
+    {
+      "text": "/// Builds the ACP-facing tool call id for a tool use in the message at",
+      "line": 5879
+    },
+    {
+      "text": "/// `message_ix`.",
+      "line": 5880
+    },
+    {
+      "text": "///",
+      "line": 5881
+    },
+    {
+      "text": "/// Provider-issued `tool_use` ids aren't guaranteed unique across separate",
+      "line": 5882
+    },
+    {
+      "text": "/// request/response cycles in the same turn -- some providers reset a",
+      "line": 5883
+    },
+    {
+      "text": "/// per-request counter (e.g. `call_1`, `call_2`, ...), so the same raw id",
+      "line": 5884
+    },
+    {
+      "text": "/// can recur. Scoping by message index keeps the id stable for one tool",
+      "line": 5885
+    },
+    {
+      "text": "/// call's lifetime while preventing it from colliding with an unrelated one.",
+      "line": 5886
+    },
+    {
+      "text": "// `message_ix` is non-zero-padded decimal, so the `:` delimiter is always",
+      "line": 5891
+    },
+    {
+      "text": "// unambiguous -- this would break if the index were zero-padded.",
+      "line": 5892
+    },
+    {
+      "text": "// The bridge stops consuming at Stop, and its entry cancellation scan",
+      "line": 6054
+    },
+    {
+      "text": "// may have run before the queued compaction-start event was applied.",
+      "line": 6055
+    },
+    {
+      "text": "/// The user's choice when the OS sandbox could not be created for a command",
+      "line": 6071
+    },
+    {
+      "text": "/// (see [`ToolCallEventStream::authorize_sandbox_fallback`]). Only the Linux",
+      "line": 6072
+    },
+    {
+      "text": "/// and Windows sandboxes can fail to create a sandbox, so this is gated to",
+      "line": 6073
+    },
+    {
+      "text": "/// those platforms.",
+      "line": 6074
+    },
+    {
+      "text": "/// Try creating the sandbox again (e.g. after the user installed `bwrap`).",
+      "line": 6078
+    },
+    {
+      "text": "/// Run the command without a sandbox.",
+      "line": 6080
+    },
+    {
+      "text": "/// Don't run the command at all.",
+      "line": 6082
+    },
+    {
+      "text": "/// The ACP-facing id for this tool call (see [`scoped_tool_call_id`]).",
+      "line": 6089
+    },
+    {
+      "text": "/// Distinct from `tool_use_id`, which is the raw, provider-issued id.",
+      "line": 6090
+    },
+    {
+      "text": "/// Shared, thread-scoped sandbox grants (see [`Thread::sandbox_grants`]).",
+      "line": 6095
+    },
+    {
+      "text": "/// The owning thread, used to trigger a save when a \"for this thread\"",
+      "line": 6097
+    },
+    {
+      "text": "/// sandbox grant is recorded so it survives reopening. `None` in tests and",
+      "line": 6098
+    },
+    {
+      "text": "/// for streams not tied to a live thread.",
+      "line": 6099
+    },
+    {
+      "text": "/// Like [`Self::test`], but the returned stream shares the provided",
+      "line": 6110
+    },
+    {
+      "text": "/// thread-scoped sandbox grants. This mirrors how a real [`Thread`] builds a",
+      "line": 6111
+    },
+    {
+      "text": "/// distinct event stream per tool call while sharing one set of grants, so",
+      "line": 6112
+    },
+    {
+      "text": "/// tests can exercise sequences of tool calls within the same conversation.",
+      "line": 6113
+    },
+    {
+      "text": "// The raw and scoped ids deliberately differ (mirroring",
+      "line": 6121
+    },
+    {
+      "text": "// `scoped_tool_call_id`) so that conflating them fails tests instead",
+      "line": 6122
+    },
+    {
+      "text": "// of silently passing.",
+      "line": 6123
+    },
+    {
+      "text": "// The raw and scoped ids deliberately differ (mirroring",
+      "line": 6142
+    },
+    {
+      "text": "// `scoped_tool_call_id`) so that conflating them fails tests instead",
+      "line": 6143
+    },
+    {
+      "text": "// of silently passing.",
+      "line": 6144
+    },
+    {
+      "text": "/// Signal cancellation for this event stream. Only available in tests.",
+      "line": 6162
+    },
+    {
+      "text": "/// Whether the owning thread is a subagent, so prompts can say \"for this",
+      "line": 6188
+    },
+    {
+      "text": "/// subagent\" instead of \"for this thread\".",
+      "line": 6189
+    },
+    {
+      "text": "/// Persist the thread so a freshly recorded \"for this thread\" sandbox grant",
+      "line": 6197
+    },
+    {
+      "text": "/// survives a reopen. Saving is driven by the agent's `observe` on the",
+      "line": 6198
+    },
+    {
+      "text": "/// thread entity, so a no-op `notify` is enough to schedule it.",
+      "line": 6199
+    },
+    {
+      "text": "/// Returns a future that resolves when the user cancels the tool call.",
+      "line": 6207
+    },
+    {
+      "text": "/// Tools should select on this alongside their main work to detect user cancellation.",
+      "line": 6208
+    },
+    {
+      "text": "// Sender dropped, will never be cancelled",
+      "line": 6217
+    },
+    {
+      "text": "/// Returns true if the user has cancelled this tool call.",
+      "line": 6224
+    },
+    {
+      "text": "/// This is useful for checking cancellation state after an operation completes,",
+      "line": 6225
+    },
+    {
+      "text": "/// to determine if the completion was due to user cancellation.",
+      "line": 6226
+    },
+    {
+      "text": "/// The ACP-facing id for this tool call (see [`scoped_tool_call_id`]).",
+      "line": 6235
+    },
+    {
+      "text": "/// Authorize a third-party tool (e.g., MCP tool from a context server).",
+      "line": 6266
+    },
+    {
+      "text": "///",
+      "line": 6267
+    },
+    {
+      "text": "/// Unlike built-in tools, third-party tools don't support pattern-based permissions.",
+      "line": 6268
+    },
+    {
+      "text": "/// They only support `default` (allow/deny/confirm) per tool.",
+      "line": 6269
+    },
+    {
+      "text": "///",
+      "line": 6270
+    },
+    {
+      "text": "/// Uses the dropdown authorization flow with two granularities:",
+      "line": 6271
+    },
+    {
+      "text": "/// - \"Always for <display_name> MCP tool\" → sets `tools.<tool_id>.default = \"allow\"` or \"deny\"",
+      "line": 6272
+    },
+    {
+      "text": "/// - \"Only this time\" → allow/deny once",
+      "line": 6273
+    },
+    {
+      "text": "// MCP tools are gated only by tool id (no per-input pattern",
+      "line": 6311
+    },
+    {
+      "text": "// matching), so we pass a single empty input value just to satisfy",
+      "line": 6312
+    },
+    {
+      "text": "// `decide_permission_from_settings`' signature.",
+      "line": 6313
+    },
+    {
+      "text": "/// Gate a tool call on user permission, driven by the agent's",
+      "line": 6323
+    },
+    {
+      "text": "/// tool-permission settings.",
+      "line": 6324
+    },
+    {
+      "text": "///",
+      "line": 6325
+    },
+    {
+      "text": "/// Evaluates the current settings up-front: returns `Ok(())` immediately",
+      "line": 6326
+    },
+    {
+      "text": "/// if the tool is already allowed, an error if it is denied, and",
+      "line": 6327
+    },
+    {
+      "text": "/// otherwise prompts the user for a decision. While a prompt is pending,",
+      "line": 6328
+    },
+    {
+      "text": "/// a subscription to `SettingsStore` watches for changes (for example,",
+      "line": 6329
+    },
+    {
+      "text": "/// when the user clicks \"Always for …\" on a sibling tool call and the",
+      "line": 6330
+    },
+    {
+      "text": "/// new rule becomes globally visible). When settings change, the current",
+      "line": 6331
+    },
+    {
+      "text": "/// prompt is dismissed and the decision is re-evaluated. This closes the",
+      "line": 6332
+    },
+    {
+      "text": "/// gap where an \"Always for …\" decision on one pending tool call would",
+      "line": 6333
+    },
+    {
+      "text": "/// not propagate to other pending tool calls in the same turn or in",
+      "line": 6334
+    },
+    {
+      "text": "/// subagent turns.",
+      "line": 6335
+    },
+    {
+      "text": "///",
+      "line": 6336
+    },
+    {
+      "text": "/// For authorizations that must always prompt regardless of settings",
+      "line": 6337
+    },
+    {
+      "text": "/// (e.g. symlink-escape confirmations, sensitive settings-file edits),",
+      "line": 6338
+    },
+    {
+      "text": "/// use [`Self::prompt`] instead.",
+      "line": 6339
+    },
+    {
+      "text": "/// Like [`Self::authorize`], but always prompts the user without",
+      "line": 6363
+    },
+    {
+      "text": "/// consulting settings. Use this for authorizations that must be",
+      "line": 6364
+    },
+    {
+      "text": "/// confirmed even when the user has configured `always_allow` rules —",
+      "line": 6365
+    },
+    {
+      "text": "/// for example, symlink-escape confirmations or edits that target",
+      "line": 6366
+    },
+    {
+      "text": "/// sensitive settings files.",
+      "line": 6367
+    },
+    {
+      "text": "/// Gate a sandbox *escalation* (network access, per-path writes, or full",
+      "line": 6379
+    },
+    {
+      "text": "/// filesystem write access) on user approval.",
+      "line": 6380
+    },
+    {
+      "text": "///",
+      "line": 6381
+    },
+    {
+      "text": "/// Offers the user three grant lifetimes — \"once\", \"for the rest of this",
+      "line": 6382
+    },
+    {
+      "text": "/// thread\", and \"always\". Thread grants live in the shared, in-memory",
+      "line": 6383
+    },
+    {
+      "text": "/// [`ThreadSandboxGrants`]. Always grants are persisted in agent settings",
+      "line": 6384
+    },
+    {
+      "text": "/// and are also observed while a prompt is pending, matching the",
+      "line": 6385
+    },
+    {
+      "text": "/// settings-driven authorization flow for regular tools.",
+      "line": 6386
+    },
+    {
+      "text": "// The command stays in the tool-call title (set by the terminal",
+      "line": 6405
+    },
+    {
+      "text": "// tool), so the approval card keeps showing it; the details only",
+      "line": 6406
+    },
+    {
+      "text": "// describe the requested access and the agent's reason.",
+      "line": 6407
+    },
+    {
+      "text": "// Rebuild the persisted list with subsumption pruning",
+      "line": 6589
+    },
+    {
+      "text": "// so granting `*.github.com` retires a previously",
+      "line": 6590
+    },
+    {
+      "text": "// persisted `api.github.com` instead of accumulating",
+      "line": 6591
+    },
+    {
+      "text": "// redundant entries. Unparsable hand-edited entries",
+      "line": 6592
+    },
+    {
+      "text": "// are preserved untouched.",
+      "line": 6593
+    },
+    {
+      "text": "// Persist the full (requested, resolved-canonical) pair so a",
+      "line": 6620
+    },
+    {
+      "text": "// persistent grant is rebuilt from the vetted canonical",
+      "line": 6621
+    },
+    {
+      "text": "// across restarts, not re-resolved by path string.",
+      "line": 6622
+    },
+    {
+      "text": "/// The sandbox permissions to actually enforce for a command: the union",
+      "line": 6632
+    },
+    {
+      "text": "/// of this command's `request`, everything granted \"for the rest of the",
+      "line": 6633
+    },
+    {
+      "text": "/// conversation\", and persistent \"allow always\" sandbox grants.",
+      "line": 6634
+    },
+    {
+      "text": "///",
+      "line": 6635
+    },
+    {
+      "text": "/// Callers must apply this to the enforced sandbox policy (rather than",
+      "line": 6636
+    },
+    {
+      "text": "/// the raw `request`) so standing grants keep working for later commands",
+      "line": 6637
+    },
+    {
+      "text": "/// that write to a previously approved path without re-requesting it.",
+      "line": 6638
+    },
+    {
+      "text": "/// Whether the user allowed running commands unsandboxed for the rest of",
+      "line": 6649
+    },
+    {
+      "text": "/// the thread (distinct from the persistent `allow_unsandboxed` setting).",
+      "line": 6650
+    },
+    {
+      "text": "/// Whether the user approved a model-requested `unsandboxed: true` escape",
+      "line": 6655
+    },
+    {
+      "text": "/// for the rest of this thread. Like the fallback grant, this makes every",
+      "line": 6656
+    },
+    {
+      "text": "/// command in the thread run without a sandbox.",
+      "line": 6657
+    },
+    {
+      "text": "/// Whether unsandboxed access is currently in effect: granted for this",
+      "line": 6662
+    },
+    {
+      "text": "/// thread (a model-requested `unsandboxed` escape or a sandbox-creation",
+      "line": 6663
+    },
+    {
+      "text": "/// fallback) or configured persistently via `allow_unsandboxed`. When true,",
+      "line": 6664
+    },
+    {
+      "text": "/// commands already run without any OS sandbox, so per-host network grants",
+      "line": 6665
+    },
+    {
+      "text": "/// no longer provide isolation and callers may skip host authorization",
+      "line": 6666
+    },
+    {
+      "text": "/// entirely.",
+      "line": 6667
+    },
+    {
+      "text": "/// Ask the user how to proceed when the OS sandbox could not be created",
+      "line": 6676
+    },
+    {
+      "text": "/// for a command (for example, `bwrap` is missing or user namespaces are",
+      "line": 6677
+    },
+    {
+      "text": "/// disabled).",
+      "line": 6678
+    },
+    {
+      "text": "///",
+      "line": 6679
+    },
+    {
+      "text": "/// Unlike [`Self::authorize_sandbox`] — which gates a model-requested",
+      "line": 6680
+    },
+    {
+      "text": "/// *escalation* — this surfaces a *system limitation*: the sandbox failed,",
+      "line": 6681
+    },
+    {
+      "text": "/// so the prompt explains why (`reason`) and lets the user retry, run the",
+      "line": 6682
+    },
+    {
+      "text": "/// command unsandboxed (once / for this thread / always), or deny it. The",
+      "line": 6683
+    },
+    {
+      "text": "/// \"for this thread\" choice is recorded in the in-memory thread grants and",
+      "line": 6684
+    },
+    {
+      "text": "/// \"always\" is persisted as the `allow_unsandboxed` setting. Only the Linux",
+      "line": 6685
+    },
+    {
+      "text": "/// and Windows sandboxes can fail to create a sandbox, so this is gated to",
+      "line": 6686
+    },
+    {
+      "text": "/// those platforms.",
+      "line": 6687
+    },
+    {
+      "text": "///",
+      "line": 6688
+    },
+    {
+      "text": "/// `retries` is how many times the user has already pressed Retry for this",
+      "line": 6689
+    },
+    {
+      "text": "/// command; it's shown on the button so repeated presses visibly advance",
+      "line": 6690
+    },
+    {
+      "text": "/// (\"Retry\", then \"Retry (attempt 1)\", \"Retry (attempt 2)\", …).",
+      "line": 6691
+    },
+    {
+      "text": "// Retry isn't an allow/deny choice; the UI renders it with its own",
+      "line": 6717
+    },
+    {
+      "text": "// icon and we dispatch on the option id, so the kind here only",
+      "line": 6718
+    },
+    {
+      "text": "// governs keybindings. Use `RejectAlways` (which has none) so the",
+      "line": 6719
+    },
+    {
+      "text": "// \"allow once\" shortcut maps to \"Run without sandbox once\" rather",
+      "line": 6720
+    },
+    {
+      "text": "// than to Retry.",
+      "line": 6721
+    },
+    {
+      "text": "// Deliberately leave the tool-call title untouched so",
+      "line": 6761
+    },
+    {
+      "text": "// the card keeps showing the *command* (not the",
+      "line": 6762
+    },
+    {
+      "text": "// failure reason): it's critical the user can see what",
+      "line": 6763
+    },
+    {
+      "text": "// they're approving to run unsandboxed. The reason is",
+      "line": 6764
+    },
+    {
+      "text": "// surfaced separately by the fallback details / warning.",
+      "line": 6765
+    },
+    {
+      "text": "/// Persist the `allow_unsandboxed` setting. Going forward this turns",
+      "line": 6816
+    },
+    {
+      "text": "/// sandboxing off for the model-facing surface: later turns expose the",
+      "line": 6817
+    },
+    {
+      "text": "/// plain `terminal` tool (with no sandbox prompt section) and commands run",
+      "line": 6818
+    },
+    {
+      "text": "/// without an OS sandbox.",
+      "line": 6819
+    },
+    {
+      "text": "/// Prompts the user to choose between an explicit set of actions and",
+      "line": 6838
+    },
+    {
+      "text": "/// returns the chosen `option_id`.",
+      "line": 6839
+    },
+    {
+      "text": "///",
+      "line": 6840
+    },
+    {
+      "text": "/// Unlike [`Self::authorize`] / [`Self::authorize_always_prompt`], this",
+      "line": 6841
+    },
+    {
+      "text": "/// does not interpret the user's choice as a permission grant — callers",
+      "line": 6842
+    },
+    {
+      "text": "/// are responsible for handling each `option_id` explicitly. Use this",
+      "line": 6843
+    },
+    {
+      "text": "/// when a tool needs the user to pick between several side-effecting",
+      "line": 6844
+    },
+    {
+      "text": "/// actions (for example, \"Save\" vs \"Discard\" for a dirty buffer).",
+      "line": 6845
+    },
+    {
+      "text": "/// Requests structured input from the user via an elicitation form and",
+      "line": 6891
+    },
+    {
+      "text": "/// returns the raw response (accept with content, decline, or cancel).",
+      "line": 6892
+    },
+    {
+      "text": "///",
+      "line": 6893
+    },
+    {
+      "text": "/// Unlike [`Self::prompt_for_decision`], which presents a fixed set of",
+      "line": 6894
+    },
+    {
+      "text": "/// buttons, this renders a form from the provided JSON schema — so callers",
+      "line": 6895
+    },
+    {
+      "text": "/// can offer free-text fields, single-select enums, and typed inputs. The",
+      "line": 6896
+    },
+    {
+      "text": "/// session scope is attached by the connection layer.",
+      "line": 6897
+    },
+    {
+      "text": "/// Prompts the user for authorization.",
+      "line": 6928
+    },
+    {
+      "text": "///",
+      "line": 6929
+    },
+    {
+      "text": "/// When `check_settings` is `Some`, this gate is settings-driven: the",
+      "line": 6930
+    },
+    {
+      "text": "/// settings are evaluated up-front (an Allow or Deny result resolves the",
+      "line": 6931
+    },
+    {
+      "text": "/// task immediately without prompting), and while a prompt is pending a",
+      "line": 6932
+    },
+    {
+      "text": "/// `SettingsStore` subscription watches for changes. A subsequent Allow",
+      "line": 6933
+    },
+    {
+      "text": "/// or Deny dismisses the prompt UI and resolves the task without user",
+      "line": 6934
+    },
+    {
+      "text": "/// interaction.",
+      "line": 6935
+    },
+    {
+      "text": "///",
+      "line": 6936
+    },
+    {
+      "text": "/// When `check_settings` is `None`, the user is always prompted and",
+      "line": 6937
+    },
+    {
+      "text": "/// settings changes are ignored. This suits prompts that aren't",
+      "line": 6938
+    },
+    {
+      "text": "/// settings-driven (e.g. symlink-escape confirmations).",
+      "line": 6939
+    },
+    {
+      "text": "// Short-circuit when current settings yield a definitive answer.",
+      "line": 6948
+    },
+    {
+      "text": "// Race the user's response against settings changes. On each",
+      "line": 7012
+    },
+    {
+      "text": "// settings change, re-evaluate `check_settings`: if it now",
+      "line": 7013
+    },
+    {
+      "text": "// yields a definitive Allow or Deny, resolve the prompt",
+      "line": 7014
+    },
+    {
+      "text": "// without user interaction. Otherwise keep waiting on the",
+      "line": 7015
+    },
+    {
+      "text": "// same prompt.",
+      "line": 7016
+    },
+    {
+      "text": "// On auto-resolve, we dismiss the prompt UI by",
+      "line": 7030
+    },
+    {
+      "text": "// resolving the tool call's `WaitingForConfirmation`",
+      "line": 7031
+    },
+    {
+      "text": "// status with an internal selected outcome. Dropping",
+      "line": 7032
+    },
+    {
+      "text": "// `response_rx` prevents the synthetic response from",
+      "line": 7033
+    },
+    {
+      "text": "// being delivered back into this loop.",
+      "line": 7034
+    },
+    {
+      "text": "/// Interprets a `SelectedPermissionOutcome` and persists any settings changes.",
+      "line": 7060
+    },
+    {
+      "text": "/// Returns `true` if the tool call should be allowed, `false` if denied.",
+      "line": 7061
+    },
+    {
+      "text": "// Handle simple \"allow\" / \"deny\" (once, no persistence)",
+      "line": 7099
+    },
+    {
+      "text": "/// Persists an \"always allow\" or \"always deny\" permission, using sub_patterns",
+      "line": 7113
+    },
+    {
+      "text": "/// from params when present.",
+      "line": 7114
+    },
+    {
+      "text": "// If there's no matching pattern this will",
+      "line": 7147
+    },
+    {
+      "text": "// default to confirm, so falling through is",
+      "line": 7148
+    },
+    {
+      "text": "// fine here.",
+      "line": 7149
+    },
+    {
+      "text": "// TODO",
+      "line": 7283
+    },
+    {
+      "text": "// TODO",
+      "line": 7318
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 7345
+    }
+  ],
+  "production_lines": 7345,
+  "production_bytes": 283863,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 7346,
+      "end_line": 10577
+    }
+  ]
+}
