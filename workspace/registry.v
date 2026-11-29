@@ -185,8 +185,8 @@ pub fn SerializableItemRegistry.view_to_serializable_item_handle(view Item, cx &
 }
 
 pub fn SerializableItemRegistry.descriptor(item_kind string, cx &WorkspaceContext) ?SerializableItemDescriptor {
-	descriptor := cx.serializable_item_registry.descriptors_by_kind[item_kind] or { return none }
-	return descriptor.clone()
+	serialized_descriptor := cx.serializable_item_registry.descriptors_by_kind[item_kind] or { return none }
+	return serialized_descriptor.clone()
 }
 
 pub fn register_serializable_item(descriptor SerializableItemDescriptor, mut cx WorkspaceContext) {

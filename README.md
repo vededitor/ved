@@ -1,8 +1,8 @@
 # Zed source files in V
 
-Ownership-checked V translations of the production code in **Zed's three largest non-test Rust source files by on-disk byte size**. The source files are split into the `acpthread`, `conversation`, and `workspace` modules.
+Ownership-checked V translations of the production code in **Zed's first, second, third, and fifth largest non-test Rust source files by on-disk byte size**. The source files are split into the `acpthread`, `conversation`, `workspace`, and `gitpanel` modules.
 
-[top50.txt](top50.txt) records the 50 largest eligible Rust files, including byte sizes, line counts, and the pinned source revision. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed > top50.txt`.
+[top50.txt](top50.txt) records the largest eligible Rust files, including byte sizes, line counts, and the pinned source revision. The list now contains 100 entries. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed --limit 100 > top50.txt`.
 
 ## Source and scope
 
@@ -16,7 +16,9 @@ The second source is [`crates/agent_ui/src/conversation_view.rs` at the same rev
 
 The third source is [`crates/workspace/src/workspace.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/workspace/src/workspace.rs): **817,102 bytes and 21,569 lines**. Its production prefix is **493,795 bytes and 13,158 lines**, containing **393 function bodies**, **30 interface declarations**, and five excluded test-only helpers. The `workspace` module translates workspace creation, file and pane operations, navigation history, docking, collaboration/following, serialization, restoration, remote opening, shutdown, window titles, accessibility, rendering decisions, and window decorations. All **544 production-prefix comment entries** are preserved in indexed V comment ledgers, with explanations beside the translated logic. See [workspace provenance](docs/workspace_upstream.json), [inventory](docs/workspace_source_inventory.json), [translation map](docs/workspace_translation_map.json), and [adapter/continuation guide](docs/workspace_adapters.md).
 
-Run `python3 scripts/check_translation.py` to verify all three complete function inventories against the V declarations. It distinguishes Rust trait signatures from function bodies, including semicolons inside array return types. This checks source coverage; it is not a behavioral test suite.
+The fifth source is [`crates/git_ui/src/git_panel.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/git_ui/src/git_panel.rs): **711,559 bytes and 18,797 lines**. Its production prefix is **418,077 bytes and 10,837 lines**, containing **329 production function entries** and four excluded test-only helpers. Both conditional implementations of `potential_co_authors` are represented by one feature-aware V method. The `gitpanel` module translates selection and tree layout, staging and discard, commit/amend/stash operations, remote operations, commit-message generation, draft persistence, history, rendering decisions, and event callbacks. All **280 production-prefix comments** are retained in an indexed V ledger, with adapted comments beside the corresponding logic. See [Git panel provenance](docs/gitpanel_upstream.json), [inventory](docs/gitpanel_source_inventory.json), [translation map](docs/gitpanel_translation_map.json), and [adapter guide](docs/gitpanel_adapters.md).
+
+Run `python3 scripts/check_translation.py` to verify all four complete function inventories against the V declarations and check every Git panel comment against its ledger. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types. This checks source coverage; it is not a behavioral test suite.
 
 ## Build
 
@@ -29,9 +31,19 @@ V_COMPILER=/absolute/path/to/v ./scripts/build.sh
 ./build/zed_acp_thread
 ```
 
-The script checks all three whole modules, builds `libacpthread.so`, `libconversation.so`, and `libworkspace.so`, and builds a transcript/conversation/workspace example with **`-ownership -enable-globals`**. The executable rejects compilation without ownership checking. Globals are the atomic content-version and Markdown-identity counters.
+The script checks all four whole modules, builds `libacpthread.so`, `libconversation.so`, `libworkspace.so`, and `libgitpanel.so`, and builds a transcript/conversation/workspace/Git-panel example with **`-ownership -enable-globals`**. The executable and Git-panel constructor reject compilation without ownership checking. Globals are the atomic content-version and Markdown-identity counters.
 
 The conversation and workspace libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds.
+
+The Git-panel library also uses `-nocache`. Run its focused translation regressions with:
+
+```sh
+./scripts/test_gitpanel.sh
+# Or select the compiler explicitly:
+V_COMPILER=/absolute/path/to/v ./scripts/test_gitpanel.sh
+```
+
+The script compiles and runs each test file with `-ownership -enable-globals -nocache`. This avoids the pinned compiler's bundled `v test` driver, which fails its own ownership checks. These are 41 new tests of the translated model and host continuations; the upstream inline test module is excluded.
 
 To bootstrap the pinned compiler:
 
@@ -86,6 +98,19 @@ make
 | `window_decorations.v`, `window_helpers.v`, `support.v` | Platform decoration decisions, resize hit testing, open-item continuation, legacy migrations and host context |
 | `*_comments.v`, `items_source_comments.v` | Complete source-indexed production-comment preservation |
 
+## Git panel code layout
+
+| Files in `gitpanel/` | Responsibility |
+| --- | --- |
+| `types.v`, `core.v`, `open.v` | Panel state, construction, subscriptions, settings changes, asynchronous loading, diff/file opening and clipboard actions |
+| `model.v`, `model_types.v`, `tree.v` | Section-aware row identity, stage/discard intent, tree construction and compacted directory chains |
+| `selection.v`, `navigation.v`, `entries.v`, `state.v` | Marks, shift ranges, keyboard navigation, projections and counts, draft restoration, co-authors and serialization |
+| `staging.v`, `discard.v`, `commit.v`, `ops_types.v` | Staging, checkout/trash sequencing, stashes, commits/amend/uncommit and typed pending operations |
+| `patch.v`, `remote.v`, `generation.v`, `notifications.v` | Diff compression, prompt construction, fetch/pull/push and initialization, AI streaming, errors and output |
+| `menus.v`, `ui.v`, `render.v`, `ui_types.v`, `history.v` | Declarative UI trees, menus, callbacks, history loading and navigation, tooltips and footer previews |
+| `support.v`, `branch_support.v` | Explicit external-module snapshots, effect requests and sibling branch-mode placeholders |
+| `source_comments.v`, `*_test.v` | Complete source-comment ledger and focused behavior regressions |
+
 ## Ownership and integration boundaries
 
 Owned Rust strings/collections become owning V values. Read-only methods borrow through reference receivers; updates use `mut`. Retained independent snapshots are explicitly cloned. Enum payloads become tagged structs, and `Patch[T]` retains ACP's omitted/null/value distinction. GPUI entities and oneshot channels use shared heap handles with identity and cancellation state. No `unsafe` blocks suppress ownership errors.
@@ -104,6 +129,9 @@ The support files expose the remaining integration work:
 - Workspace entity identities become `u64` handles with owned snapshots. A `WorkspaceContext` retains workspaces and windows while asynchronous operations wait; completed requests resume the existing workspace and preserve each original result position.
 - Workspace filesystem, database, project, call transport, item-specific behavior and GPUI APIs use typed external snapshots and `HostEffect` requests. The translated registries, window-matching routines, save/close logic, navigation and collaboration functions call one another directly. Missing external completions stay pending or return explicit errors.
 - Workspace rendering produces an `Element` tree with styles, landmarks and callback identifiers. `handle_render_event`, focus-navigation functions, decoration callbacks and modal/trust completion functions retain the corresponding source decisions. A graphical host must render the tree and deliver those events.
+- Git-panel Rust-owned values become owning V records and collections. Read methods borrow through `&GitPanel`, mutations borrow through `mut`, and retained snapshots explicitly clone. Recursive tree ownership is represented by an arena of owned nodes and integer child indices.
+- Git-panel operations use typed `OperationContinuation` records and `complete_*` methods. Dispatching an effect does not complete it. Checkout waits for both HEAD/index jobs before reporting errors; commit stages tracked files before committing; remote operations retain their single-operation lock; streaming and prompts retain cancellation and request identity.
+- `gitpanel/support.v` declares the missing repository, filesystem, editor, GPUI, collaboration, settings and language-model APIs. `branch_support.v` isolates methods from the separate `git_panel/branch_mode.rs` file. The host supplies snapshots and responses, renders `UiElement`, and routes events through `dispatch_ui_action`. See the adapter guide for concrete completion contracts.
 
 A successful ownership compile does not prove equivalence to Zed's full GUI or asynchronous runtime. Pending tasks are never represented as completed remote operations.
 
@@ -111,4 +139,4 @@ See [validation results](docs/validation.md) for the completed build and source-
 
 ## Attribution
 
-Derived from Zed, copyright its contributors, under **GPL-3.0-or-later**, as specified by `crates/acp_thread/Cargo.toml`, `crates/agent_ui/Cargo.toml`, and `crates/workspace/Cargo.toml`. This modified V derivative is not an upstream Zed release. See [LICENSE](LICENSE).
+Derived from Zed, copyright its contributors, under **GPL-3.0-or-later**, as specified by `crates/acp_thread/Cargo.toml`, `crates/agent_ui/Cargo.toml`, `crates/workspace/Cargo.toml`, and `crates/git_ui/Cargo.toml`. This modified V derivative is not an upstream Zed release. See [LICENSE](LICENSE).

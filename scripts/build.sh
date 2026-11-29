@@ -10,4 +10,6 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 "$V_COMPILER" -ownership -enable-globals -nocache -shared -o build/libconversation.so conversation
 "$V_COMPILER" -ownership -enable-globals -nocache -check -shared workspace
 "$V_COMPILER" -ownership -enable-globals -nocache -shared -o build/libworkspace.so workspace
+"$V_COMPILER" -ownership -enable-globals -nocache -check -shared gitpanel
+"$V_COMPILER" -ownership -enable-globals -nocache -shared -o build/libgitpanel.so gitpanel
 "$V_COMPILER" -ownership -enable-globals -nocache -o build/zed_acp_thread .

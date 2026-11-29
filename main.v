@@ -3,6 +3,7 @@ module main
 
 import acpthread
 import conversation
+import gitpanel
 import workspace
 
 fn main() {
@@ -41,4 +42,26 @@ fn main() {
 	workspace_layout := workspace_view.render(mut workspace_window, mut workspace_context)
 	println('Workspace title: ${workspace_window.title}; layout: ${workspace_layout.kind}; panes: ${workspace_view.panes.len}')
 	println('Pending workspace host operations: ${workspace_context.effects.len}')
+	mut git_context := gitpanel.PanelContext{}
+	mut git_panel := gitpanel.GitPanel.new_with_serialized_panel(gitpanel.Workspace{
+		id:          42
+		database_id: 42
+	}, gitpanel.Project{
+		id:                   11
+		active_repository_id: 1
+		repositories:         [gitpanel.Repository{
+			id:                      1
+			worktree_id:             12
+			work_directory_abs_path: '/example/zed.v'
+			display_name:            'zed.v'
+			statuses:                [gitpanel.StatusEntry{
+				repo_path: 'main.v'
+				status:    gitpanel.FileStatus.worktree(.modified)
+			}]
+		}]
+	}, none, mut git_context)
+	git_panel.update_visible_entries(mut git_context)
+	git_layout := git_panel.render(mut git_context)
+	println('Git panel: ${git_panel.entry_count} changed file(s); layout: ${git_layout.kind}; suggested commit: ${git_panel.suggest_commit_message() or { '' }}')
+	println('Pending Git panel host operations: ${git_context.effects.len}')
 }

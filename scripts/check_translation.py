@@ -46,10 +46,28 @@ def check(module, map_name, inventory_name):
         print(f'{module}: {total} production function mappings present; {excluded} test helpers excluded.')
     return True
 
+def check_gitpanel_comments():
+    """Every source comment must survive in the indexed V comment ledger."""
+    inventory=json.loads((ROOT/'docs/gitpanel_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'docs/gitpanel_comment_preservation.json').read_text())
+    expected=[(c['line'],c['text']) for c in inventory['comments']]
+    actual=[(c['source_line'],c['text']) for c in ledger['comments']]
+    if expected != actual:
+        print('gitpanel: comment ledger differs from the source inventory');return False
+    for comment in ledger['comments']:
+        source=(ROOT/comment['v_file']).read_text()
+        block='// '+comment['marker']+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
+        if block not in source:
+            print('gitpanel: missing comment',comment['marker']);return False
+    print(f'gitpanel: all {len(actual)} production-prefix comments preserved.')
+    return True
+
 if __name__=='__main__':
     results=[
         check('acpthread','translation_map.json','source_inventory.json'),
         check('conversation','conversation_translation_map.json','conversation_source_inventory.json'),
         check('workspace','workspace_translation_map.json','workspace_source_inventory.json'),
+        check('gitpanel','gitpanel_translation_map.json','gitpanel_source_inventory.json'),
+        check_gitpanel_comments(),
     ]
     sys.exit(0 if all(results) else 1)
