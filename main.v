@@ -13,11 +13,38 @@ import settingspage
 import outlinepanel
 import editorcore
 import nativeagent
+import devcontainer
 
 fn main() {
 	$if !ownership ? {
 		$compile_error('Build this port with V -ownership; see scripts/build.sh')
 	}
+	container_manifest := devcontainer.DevContainerManifest{
+		config:                  devcontainer.DevContainer{
+			name:       'Zed V'
+			image:      'debian:bookworm'
+			remote_env: {
+				'EDITOR': 'v'
+				'PATH':   '\${containerEnv:PATH}:/workspace/bin'
+			}
+		}
+		config_status:           .variable_parsed
+		local_project_directory: '/example/zed.v'
+		config_directory:        '/example/zed.v/.devcontainer'
+		file_name:               'devcontainer.json'
+	}
+	container_environment := container_manifest.runtime_remote_env({
+		'HOME': '/root'
+		'PATH': '/usr/bin'
+	}) or { panic(err) }
+	container_workspace := container_manifest.remote_workspace_folder() or { panic(err) }
+	mut container_value := devcontainer.json_object({
+		'workspaceFolder': devcontainer.JsonValue('\${containerWorkspaceFolder}')
+		'remoteUser':      devcontainer.JsonValue('v')
+	})
+	container_manifest.substitute_nonremote_vars_in_value(mut container_value) or { panic(err) }
+	container_metadata := devcontainer.build_devcontainer_metadata_entry(&container_value)
+	println('Dev container: ${container_workspace}; editor: ${container_environment['EDITOR']}; metadata fields: ${container_metadata.len}; ID: ${container_manifest.devcontainer_id()}')
 	settings_context := settingspage.PageContext{
 		language_names: ['Rust', 'V']
 	}

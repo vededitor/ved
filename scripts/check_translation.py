@@ -230,6 +230,23 @@ def check_native_agent_comments():
     print('nativeagent: all 342 production comments preserved, including the production suffix.')
     return True
 
+def check_devcontainer_comments():
+    """Check rank-16 source/comment records without executing its inline tests."""
+    inventory=json.loads((ROOT/'docs/devcontainer_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'docs/devcontainer_comment_preservation.json').read_text())
+    expected=[(c['line'],c['text']) for c in inventory['comments']]
+    actual=[(c['source_line'],c['text']) for c in ledger['comments']]
+    if len(expected)!=158 or expected!=actual:
+        print('devcontainer: expected all 158 production comments');return False
+    if inventory['production_sections']!=[{'start_line':1,'end_line':3438}]:
+        print('devcontainer: incorrect production boundary');return False
+    for comment in ledger['comments']:
+        block='// devcontainer_manifest.rs:'+str(comment['source_line'])+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
+        if not any(block in (ROOT/path).read_text() for path in comment['v_files']):
+            print('devcontainer: missing comment at source line',comment['source_line']);return False
+    print('devcontainer: all 158 production comments preserved; inline tests excluded.')
+    return True
+
 if __name__=='__main__':
     results=[
         check('acpthread','translation_map.json','source_inventory.json'),
@@ -255,5 +272,7 @@ if __name__=='__main__':
         check_editor_comments(),
         check('nativeagent','native_agent_translation_map.json','native_agent_source_inventory.json',expected_production_count=145),
         check_native_agent_comments(),
+        check('devcontainer','devcontainer_translation_map.json','devcontainer_source_inventory.json',expected_production_count=80),
+        check_devcontainer_comments(),
     ]
     sys.exit(0 if all(results) else 1)

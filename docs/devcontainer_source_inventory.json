@@ -1,0 +1,1367 @@
+{
+  "file": "crates/dev_container/src/devcontainer_manifest.rs",
+  "production_last_line": 3438,
+  "functions": [
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "new",
+      "source_line": 67,
+      "end_line": 111,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "devcontainer_id",
+      "source_line": 113,
+      "end_line": 124,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "identifying_labels",
+      "source_line": 126,
+      "end_line": 138,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "parse_nonremote_vars_for_content",
+      "source_line": 140,
+      "end_line": 147,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "substitute_nonremote_vars_in_value",
+      "source_line": 149,
+      "end_line": 197,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "parse_nonremote_vars",
+      "source_line": 199,
+      "end_line": 206,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "runtime_remote_env",
+      "source_line": 208,
+      "end_line": 224,
+      "test_only": false,
+      "body_comments": [
+        "// HOME is user-specific, and we will often not run as the image user"
+      ]
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "replace_environment_variables",
+      "source_line": 226,
+      "end_line": 269,
+      "test_only": false,
+      "body_comments": [
+        "// No closing `}` => malformed variable reference => paste as is.",
+        "// Empty variable name => paste as is."
+      ]
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "config_file",
+      "source_line": 271,
+      "end_line": 273,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "dev_container",
+      "source_line": 275,
+      "end_line": 280,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "dockerfile_location",
+      "source_line": 282,
+      "end_line": 308,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "generate_features_image_tag",
+      "source_line": 310,
+      "end_line": 323,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "get_base_image_from_config",
+      "source_line": 325,
+      "end_line": 376,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "copy_local_feature",
+      "source_line": 378,
+      "end_line": 429,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "download_feature_and_dockerfile_resources",
+      "source_line": 431,
+      "end_line": 698,
+      "test_only": false,
+      "body_comments": [
+        "// --- Phase 3: Generate extended Dockerfile from the inflated manifests ---"
+      ]
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "generate_dockerfile_extended",
+      "source_line": 700,
+      "end_line": 790,
+      "test_only": false,
+      "body_comments": [
+        "// If we're not adding a uid update layer, then we should add env vars to this layer instead"
+      ]
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "build_merged_resources",
+      "source_line": 792,
+      "end_line": 925,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "build_resources",
+      "source_line": 927,
+      "end_line": 994,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "run_dev_container",
+      "source_line": 996,
+      "end_line": 1031,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "docker_compose_manifest",
+      "source_line": 1033,
+      "end_line": 1068,
+      "test_only": false,
+      "body_comments": [
+        "// Normalize upfront so every downstream consumer of",
+        "// `DockerComposeResources.files` (compose fragment reads, project-name",
+        "// derivation, `docker compose -f` invocations, …) sees resolved paths.",
+        "// `dockerComposeFile` entries are joined verbatim with",
+        "// `config_directory`, so raw entries can carry `..` components."
+      ]
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "build_and_extend_compose_files",
+      "source_line": 1070,
+      "end_line": 1325,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "write_runtime_override_file",
+      "source_line": 1327,
+      "end_line": 1352,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "build_runtime_override",
+      "source_line": 1354,
+      "end_line": 1572,
+      "test_only": false,
+      "body_comments": [
+        "// let mut extra_service_port_declarations: Vec<(String, DockerComposeService)> = Vec::new();",
+        "// If the main service uses a different service's network bridge, append to that service's ports instead"
+      ]
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "build_docker_image",
+      "source_line": 1574,
+      "end_line": 1633,
+      "test_only": false,
+      "body_comments": [
+        "// After a successful build, inspect the newly tagged image to get its metadata"
+      ]
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "should_update_remote_user_uid",
+      "source_line": 1636,
+      "end_line": 1641,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "update_remote_user_uid",
+      "source_line": 1644,
+      "end_line": 1650,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "should_update_remote_user_uid",
+      "source_line": 1653,
+      "end_line": 1665,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "update_remote_user_uid",
+      "source_line": 1668,
+      "end_line": 1778,
+      "test_only": false,
+      "body_comments": [
+        "// Without a usable BuildKit, force the classic builder: the build's",
+        "// `FROM $BASE_IMAGE` references the locally-built features image, which",
+        "// only resolves from the daemon's image store under the classic builder."
+      ]
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "generate_update_uid_dockerfile",
+      "source_line": 1781,
+      "end_line": 1832,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "build_feature_content_image",
+      "source_line": 1834,
+      "end_line": 1886,
+      "test_only": false,
+      "body_comments": [
+        "// This path runs only when BuildKit is unavailable, so force the classic",
+        "// builder: the feature content image is consumed by a later multi-stage",
+        "// `FROM`, which requires it to live in the daemon's image store."
+      ]
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "create_docker_build",
+      "source_line": 1888,
+      "end_line": 1995,
+      "test_only": false,
+      "body_comments": [
+        "// --load is short for --output=docker, loading the built image into the local docker images",
+        "// BuildKit build context: provides the features content directory as a named context",
+        "// that the Dockerfile.extended can COPY from via `--from=dev_containers_feature_content_source`",
+        "// Build args matching the CLI reference implementation's `getFeaturesBuildOptions`",
+        "// Use an empty folder as the build context to avoid pulling in unneeded files.",
+        "// The actual feature content is supplied via the BuildKit build context above."
+      ]
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "run_docker_compose",
+      "source_line": 1997,
+      "end_line": 2012,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "start_docker_compose_services",
+      "source_line": 2014,
+      "end_line": 2058,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "run_docker_image",
+      "source_line": 2060,
+      "end_line": 2091,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "local_workspace_folder",
+      "source_line": 2093,
+      "end_line": 2095,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "local_workspace_base_name",
+      "source_line": 2096,
+      "end_line": 2101,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "remote_workspace_folder",
+      "source_line": 2103,
+      "end_line": 2119,
+      "test_only": false,
+      "body_comments": [
+        "// We explicitly use \"/\" here, instead of PathBuf::join",
+        "// because we want remote targets to use unix-style filepaths,",
+        "// even on a Windows host"
+      ]
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "remote_workspace_base_name",
+      "source_line": 2120,
+      "end_line": 2126,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "remote_workspace_mount",
+      "source_line": 2128,
+      "end_line": 2149,
+      "test_only": false,
+      "body_comments": [
+        "// We explicitly use \"/\" here, instead of PathBuf::join",
+        "// because we want the remote target to use unix-style filepaths,",
+        "// even on a Windows host"
+      ]
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "create_docker_run_command",
+      "source_line": 2151,
+      "end_line": 2287,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "extension_ids",
+      "source_line": 2289,
+      "end_line": 2295,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "build_and_run",
+      "source_line": 2297,
+      "end_line": 2312,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "run_remote_scripts",
+      "source_line": 2314,
+      "end_line": 2420,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "run_initialize_commands",
+      "source_line": 2422,
+      "end_line": 2437,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "check_for_existing_devcontainer",
+      "source_line": 2439,
+      "end_line": 2489,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "check_for_existing_container",
+      "source_line": 2491,
+      "end_line": 2500,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "project_name",
+      "source_line": 2502,
+      "end_line": 2576,
+      "test_only": false,
+      "body_comments": [
+        "// Mirrors the CLI's fragment re-parse (dockerCompose.ts 663-673):",
+        "// the whole readFile+yaml.load pair is wrapped in a single",
+        "// try/catch that swallows every failure. The comment there",
+        "// calls out `!reset` custom tags; the behavior is \"on any",
+        "// failure, treat the fragment as not-declared and keep",
+        "// scanning.\" Propagating an I/O error here would diverge",
+        "// from that policy and fail the whole devcontainer flow for",
+        "// a fragment the CLI would have silently skipped.",
+        "// Mirrors the CLI: `getProjectName` only swallows `ENOENT`/",
+        "// `EISDIR` on the `.env` read. Any other error (permission",
+        "// denied, I/O failure, …) must surface so we don't silently",
+        "// fall back to a non-canonical project name and create a",
+        "// second compose project for the same repo."
+      ]
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "expanded_dockerfile_content",
+      "source_line": 2578,
+      "end_line": 2647,
+      "test_only": false,
+      "body_comments": [
+        "// For docker-compose configs the build args live on the primary",
+        "// compose service rather than on dev_container.build.",
+        "// Replace from devcontainer args first, since they take precedence",
+        "// Insert the devcontainer overrides here if needed"
+      ]
+    },
+    {
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "calculate_context_dir",
+      "source_line": 2649,
+      "end_line": 2660,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_devcontainer_configuration",
+      "source_line": 2682,
+      "end_line": 2703,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "spawn_dev_container",
+      "source_line": 2705,
+      "end_line": 2742,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "expand_dockerfile_var",
+      "source_line": 2763,
+      "end_line": 2785,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_primary_service",
+      "source_line": 2787,
+      "end_line": 2799,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compose_service_list",
+      "source_line": 2801,
+      "end_line": 2817,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_compose_dockerfile",
+      "source_line": 2819,
+      "end_line": 2844,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "escape_regex_chars",
+      "source_line": 2850,
+      "end_line": 2860,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sanitize_compose_project_name",
+      "source_line": 2862,
+      "end_line": 2871,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "derive_project_name",
+      "source_line": 2873,
+      "end_line": 2936,
+      "test_only": false,
+      "body_comments": [
+        "// Matches the CLI's `configDir/.devcontainer` branch: use the",
+        "// *workspace root's* basename with the `_devcontainer` suffix,",
+        "// NOT the `.devcontainer` dir's basename."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_missing_file_error",
+      "source_line": 2938,
+      "end_line": 2953,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_dotenv_compose_project_name",
+      "source_line": 2955,
+      "end_line": 2970,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compose_fragment_declares_name",
+      "source_line": 2972,
+      "end_line": 2986,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "extract_feature_id",
+      "source_line": 2988,
+      "end_line": 3010,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_local_feature_ref",
+      "source_line": 3012,
+      "end_line": 3014,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_ent_passwd_shell_command",
+      "source_line": 3016,
+      "end_line": 3028,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_feature_order",
+      "source_line": 3030,
+      "end_line": 3057,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "generate_install_wrapper",
+      "source_line": 3059,
+      "end_line": 3116,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_from_line",
+      "source_line": 3123,
+      "end_line": 3136,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "dockerfile_inject_alias",
+      "source_line": 3138,
+      "end_line": 3199,
+      "test_only": false,
+      "body_comments": [
+        "// Appending ` AS {alias}` to a line ending in a `\\` continuation would",
+        "// corrupt the instruction, so leave the Dockerfile unmodified."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "image_from_dockerfile",
+      "source_line": 3201,
+      "end_line": 3232,
+      "test_only": false,
+      "body_comments": [
+        "// Follow alias chains (`FROM base AS development`) to a concrete image.",
+        "// Docker only resolves names to stages defined earlier in the file, so",
+        "// resolving strictly backwards is correct and cannot cycle."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_remote_user_from_config",
+      "source_line": 3234,
+      "end_line": 3260,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_container_user_from_config",
+      "source_line": 3262,
+      "end_line": 3284,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "push_unique_string",
+      "source_line": 3286,
+      "end_line": 3290,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "append_mount_with_target_override",
+      "source_line": 3292,
+      "end_line": 3295,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "mount_definition_from_metadata",
+      "source_line": 3297,
+      "end_line": 3327,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "escape_compose_interpolation",
+      "source_line": 3329,
+      "end_line": 3331,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "shell_single_quote",
+      "source_line": 3333,
+      "end_line": 3335,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "command_to_shell_string",
+      "source_line": 3337,
+      "end_line": 3341,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "post_start_marker_script",
+      "source_line": 3343,
+      "end_line": 3378,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_devcontainer_metadata_entry",
+      "source_line": 3380,
+      "end_line": 3419,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "normalize_label_path",
+      "source_line": 3421,
+      "end_line": 3437,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "// HOME is user-specific, and we will often not run as the image user",
+      "line": 213
+    },
+    {
+      "text": "// No closing `}` => malformed variable reference => paste as is.",
+      "line": 236
+    },
+    {
+      "text": "// Empty variable name => paste as is.",
+      "line": 251
+    },
+    {
+      "text": "/// Gets the base image from the devcontainer with the following precedence:",
+      "line": 325
+    },
+    {
+      "text": "/// - The devcontainer image if an image is specified",
+      "line": 326
+    },
+    {
+      "text": "/// - The image sourced in the Dockerfile if a Dockerfile is specified",
+      "line": 327
+    },
+    {
+      "text": "/// - The image sourced in the docker-compose main service, if one is specified",
+      "line": 328
+    },
+    {
+      "text": "/// - The image sourced in the docker-compose main service dockerfile, if one is specified",
+      "line": 329
+    },
+    {
+      "text": "/// If no such image is available, return an error",
+      "line": 330
+    },
+    {
+      "text": "// --- Phase 3: Generate extended Dockerfile from the inflated manifests ---",
+      "line": 641
+    },
+    {
+      "text": "// If we're not adding a uid update layer, then we should add env vars to this layer instead",
+      "line": 768
+    },
+    {
+      "text": "// Normalize upfront so every downstream consumer of",
+      "line": 1046
+    },
+    {
+      "text": "// `DockerComposeResources.files` (compose fragment reads, project-name",
+      "line": 1047
+    },
+    {
+      "text": "// derivation, `docker compose -f` invocations, …) sees resolved paths.",
+      "line": 1048
+    },
+    {
+      "text": "// `dockerComposeFile` entries are joined verbatim with",
+      "line": 1049
+    },
+    {
+      "text": "// `config_directory`, so raw entries can carry `..` components.",
+      "line": 1050
+    },
+    {
+      "text": "// let mut extra_service_port_declarations: Vec<(String, DockerComposeService)> = Vec::new();",
+      "line": 1470
+    },
+    {
+      "text": "// If the main service uses a different service's network bridge, append to that service's ports instead",
+      "line": 1494
+    },
+    {
+      "text": "// After a successful build, inspect the newly tagged image to get its metadata",
+      "line": 1622
+    },
+    {
+      "text": "// Without a usable BuildKit, force the classic builder: the build's",
+      "line": 1742
+    },
+    {
+      "text": "// `FROM $BASE_IMAGE` references the locally-built features image, which",
+      "line": 1743
+    },
+    {
+      "text": "// only resolves from the daemon's image store under the classic builder.",
+      "line": 1744
+    },
+    {
+      "text": "// This path runs only when BuildKit is unavailable, so force the classic",
+      "line": 1853
+    },
+    {
+      "text": "// builder: the feature content image is consumed by a later multi-stage",
+      "line": 1854
+    },
+    {
+      "text": "// `FROM`, which requires it to live in the daemon's image store.",
+      "line": 1855
+    },
+    {
+      "text": "// --load is short for --output=docker, loading the built image into the local docker images",
+      "line": 1909
+    },
+    {
+      "text": "// BuildKit build context: provides the features content directory as a named context",
+      "line": 1912
+    },
+    {
+      "text": "// that the Dockerfile.extended can COPY from via `--from=dev_containers_feature_content_source`",
+      "line": 1913
+    },
+    {
+      "text": "// Build args matching the CLI reference implementation's `getFeaturesBuildOptions`",
+      "line": 1922
+    },
+    {
+      "text": "// Use an empty folder as the build context to avoid pulling in unneeded files.",
+      "line": 1989
+    },
+    {
+      "text": "// The actual feature content is supplied via the BuildKit build context above.",
+      "line": 1990
+    },
+    {
+      "text": "// We explicitly use \"/\" here, instead of PathBuf::join",
+      "line": 2109
+    },
+    {
+      "text": "// because we want remote targets to use unix-style filepaths,",
+      "line": 2110
+    },
+    {
+      "text": "// even on a Windows host",
+      "line": 2111
+    },
+    {
+      "text": "// We explicitly use \"/\" here, instead of PathBuf::join",
+      "line": 2138
+    },
+    {
+      "text": "// because we want the remote target to use unix-style filepaths,",
+      "line": 2139
+    },
+    {
+      "text": "// even on a Windows host",
+      "line": 2140
+    },
+    {
+      "text": "/// Matches `@devcontainers/cli`'s `getProjectName` in",
+      "line": 2502
+    },
+    {
+      "text": "/// `src/spec-node/dockerCompose.ts`. See `derive_project_name` for the",
+      "line": 2503
+    },
+    {
+      "text": "/// full precedence. Using the devcontainer.json `name` field here",
+      "line": 2504
+    },
+    {
+      "text": "/// diverges from the reference CLI and creates duplicate compose",
+      "line": 2505
+    },
+    {
+      "text": "/// projects when the same folder is opened by both tools — see #54255.",
+      "line": 2506
+    },
+    {
+      "text": "///",
+      "line": 2507
+    },
+    {
+      "text": "/// Async because the derivation reads both the workspace `.env` file",
+      "line": 2508
+    },
+    {
+      "text": "/// and the merged compose config — neither of which is available",
+      "line": 2509
+    },
+    {
+      "text": "/// synchronously.",
+      "line": 2510
+    },
+    {
+      "text": "// Mirrors the CLI's fragment re-parse (dockerCompose.ts 663-673):",
+      "line": 2526
+    },
+    {
+      "text": "// the whole readFile+yaml.load pair is wrapped in a single",
+      "line": 2527
+    },
+    {
+      "text": "// try/catch that swallows every failure. The comment there",
+      "line": 2528
+    },
+    {
+      "text": "// calls out `!reset` custom tags; the behavior is \"on any",
+      "line": 2529
+    },
+    {
+      "text": "// failure, treat the fragment as not-declared and keep",
+      "line": 2530
+    },
+    {
+      "text": "// scanning.\" Propagating an I/O error here would diverge",
+      "line": 2531
+    },
+    {
+      "text": "// from that policy and fail the whole devcontainer flow for",
+      "line": 2532
+    },
+    {
+      "text": "// a fragment the CLI would have silently skipped.",
+      "line": 2533
+    },
+    {
+      "text": "// Mirrors the CLI: `getProjectName` only swallows `ENOENT`/",
+      "line": 2555
+    },
+    {
+      "text": "// `EISDIR` on the `.env` read. Any other error (permission",
+      "line": 2556
+    },
+    {
+      "text": "// denied, I/O failure, …) must surface so we don't silently",
+      "line": 2557
+    },
+    {
+      "text": "// fall back to a non-canonical project name and create a",
+      "line": 2558
+    },
+    {
+      "text": "// second compose project for the same repo.",
+      "line": 2559
+    },
+    {
+      "text": "// For docker-compose configs the build args live on the primary",
+      "line": 2584
+    },
+    {
+      "text": "// compose service rather than on dev_container.build.",
+      "line": 2585
+    },
+    {
+      "text": "// Replace from devcontainer args first, since they take precedence",
+      "line": 2612
+    },
+    {
+      "text": "// Insert the devcontainer overrides here if needed",
+      "line": 2624
+    },
+    {
+      "text": "/// Holds all the information needed to construct a `docker buildx build` command",
+      "line": 2663
+    },
+    {
+      "text": "/// that extends a base image with dev container features.",
+      "line": 2664
+    },
+    {
+      "text": "///",
+      "line": 2665
+    },
+    {
+      "text": "/// This mirrors the `ImageBuildOptions` interface in the CLI reference implementation",
+      "line": 2666
+    },
+    {
+      "text": "/// (cli/src/spec-node/containerFeatures.ts).",
+      "line": 2667
+    },
+    {
+      "text": "/// Path to the generated Dockerfile.extended",
+      "line": 2670
+    },
+    {
+      "text": "/// Path to the features content directory (used as a BuildKit build context)",
+      "line": 2672
+    },
+    {
+      "text": "/// Path to an empty directory used as the Docker build context",
+      "line": 2674
+    },
+    {
+      "text": "/// The base image name (e.g. \"mcr.microsoft.com/devcontainers/rust:2-1-bookworm\")",
+      "line": 2676
+    },
+    {
+      "text": "/// The tag to apply to the built image (e.g. \"vsc-myproject-features\")",
+      "line": 2678
+    },
+    {
+      "text": "/// Replaces occurrences of `${KEY}` and `$KEY` in `line` with `value`.",
+      "line": 2763
+    },
+    {
+      "text": "/// Bare `$KEY` is only replaced when the character immediately after the key",
+      "line": 2764
+    },
+    {
+      "text": "/// is not a word character (`[A-Za-z0-9_]`), so `$RUBY_VERSION2` is not",
+      "line": 2765
+    },
+    {
+      "text": "/// partially consumed when expanding `$RUBY_VERSION`.",
+      "line": 2766
+    },
+    {
+      "text": "/// The compose service list for `build` and `up`. Per the devcontainer spec",
+      "line": 2801
+    },
+    {
+      "text": "/// `runServices` are *additional*, so the primary `service` is always prepended.",
+      "line": 2802
+    },
+    {
+      "text": "/// `None` (no `runServices`) lets compose operate every service.",
+      "line": 2803
+    },
+    {
+      "text": "/// Resolves a compose service's dockerfile path according to the Docker Compose spec:",
+      "line": 2819
+    },
+    {
+      "text": "/// `dockerfile` is relative to the build `context`, and `context` is relative to",
+      "line": 2820
+    },
+    {
+      "text": "/// the compose file's directory.",
+      "line": 2821
+    },
+    {
+      "text": "/// Destination folder inside the container where feature content is staged during build.",
+      "line": 2846
+    },
+    {
+      "text": "/// Mirrors the CLI's `FEATURES_CONTAINER_TEMP_DEST_FOLDER`.",
+      "line": 2847
+    },
+    {
+      "text": "/// Escapes regex special characters in a string.",
+      "line": 2850
+    },
+    {
+      "text": "/// Sanitize a string for use as a Docker Compose project name, matching",
+      "line": 2862
+    },
+    {
+      "text": "/// `@devcontainers/cli`'s `toProjectName` (modern Compose branch): lowercase",
+      "line": 2863
+    },
+    {
+      "text": "/// the input and strip any character outside `[-_a-z0-9]`.",
+      "line": 2864
+    },
+    {
+      "text": "/// Derive the Docker Compose project name, mirroring `getProjectName` in",
+      "line": 2873
+    },
+    {
+      "text": "/// `@devcontainers/cli`'s `src/spec-node/dockerCompose.ts`. Precedence:",
+      "line": 2874
+    },
+    {
+      "text": "///",
+      "line": 2875
+    },
+    {
+      "text": "/// 1. `COMPOSE_PROJECT_NAME` from the local environment.",
+      "line": 2876
+    },
+    {
+      "text": "/// 2. `COMPOSE_PROJECT_NAME` from the workspace `.env` file.",
+      "line": 2877
+    },
+    {
+      "text": "/// 3. The top-level `name:` field of the merged compose config, but only",
+      "line": 2878
+    },
+    {
+      "text": "///    when at least one compose fragment explicitly declared `name:`.",
+      "line": 2879
+    },
+    {
+      "text": "///    Compose injects a default `name: devcontainer` into its merged",
+      "line": 2880
+    },
+    {
+      "text": "///    output whenever no fragment declared one — that default must NOT be",
+      "line": 2881
+    },
+    {
+      "text": "///    treated as a user-provided name, so rule 4 applies instead.",
+      "line": 2882
+    },
+    {
+      "text": "/// 4. Basename of the first compose file's directory, appending",
+      "line": 2883
+    },
+    {
+      "text": "///    `_devcontainer` only when that directory is",
+      "line": 2884
+    },
+    {
+      "text": "///    `<workspace_root>/.devcontainer`.",
+      "line": 2885
+    },
+    {
+      "text": "///",
+      "line": 2886
+    },
+    {
+      "text": "/// The caller is responsible for computing `compose_name_explicitly_declared`",
+      "line": 2887
+    },
+    {
+      "text": "/// by scanning the original compose fragments for a top-level `name:` key",
+      "line": 2888
+    },
+    {
+      "text": "/// (the reference CLI does the same). This keeps the helper a pure function",
+      "line": 2889
+    },
+    {
+      "text": "/// of its inputs.",
+      "line": 2890
+    },
+    {
+      "text": "///",
+      "line": 2891
+    },
+    {
+      "text": "/// All branches pass through `sanitize_compose_project_name` — the CLI's",
+      "line": 2892
+    },
+    {
+      "text": "/// final normalization step.",
+      "line": 2893
+    },
+    {
+      "text": "// Matches the CLI's `configDir/.devcontainer` branch: use the",
+      "line": 2924
+    },
+    {
+      "text": "// *workspace root's* basename with the `_devcontainer` suffix,",
+      "line": 2925
+    },
+    {
+      "text": "// NOT the `.devcontainer` dir's basename.",
+      "line": 2926
+    },
+    {
+      "text": "/// Classify an anyhow error from `Fs::load` as \"file does not exist\" vs a",
+      "line": 2938
+    },
+    {
+      "text": "/// real I/O failure. Used on the `.env` read in `project_name()`, where the",
+      "line": 2939
+    },
+    {
+      "text": "/// CLI's `getProjectName` catches only `ENOENT`/`EISDIR` and rethrows",
+      "line": 2940
+    },
+    {
+      "text": "/// everything else; any other error must propagate so callers can surface",
+      "line": 2941
+    },
+    {
+      "text": "/// the problem instead of silently falling back to a non-canonical project",
+      "line": 2942
+    },
+    {
+      "text": "/// name. (The fragment-rescan loop uses a different, broader swallow —",
+      "line": 2943
+    },
+    {
+      "text": "/// the CLI wraps its fragment read+parse in one try/catch that ignores",
+      "line": 2944
+    },
+    {
+      "text": "/// every failure.)",
+      "line": 2945
+    },
+    {
+      "text": "/// Extract `COMPOSE_PROJECT_NAME` from a `.env` file's contents. Matches",
+      "line": 2955
+    },
+    {
+      "text": "/// the subset of dotenv syntax that `@devcontainers/cli`'s regex parser",
+      "line": 2956
+    },
+    {
+      "text": "/// recognizes: a bare `COMPOSE_PROJECT_NAME=value` line (no `export` prefix,",
+      "line": 2957
+    },
+    {
+      "text": "/// no quoting, no line continuation). Comment lines are skipped.",
+      "line": 2958
+    },
+    {
+      "text": "/// Detect whether a compose-file fragment declares a top-level `name:` key.",
+      "line": 2972
+    },
+    {
+      "text": "/// Matches the reference CLI's approach: parse the fragment as YAML and check",
+      "line": 2973
+    },
+    {
+      "text": "/// for a `name` key on the root mapping. This handles all valid styles —",
+      "line": 2974
+    },
+    {
+      "text": "/// block mappings, quoted keys (`\"name\":`), flow-style root mappings, anchors,",
+      "line": 2975
+    },
+    {
+      "text": "/// etc. On parse failure we fall through (return `false`), matching the CLI's",
+      "line": 2976
+    },
+    {
+      "text": "/// own behavior when fragment parsing errors.",
+      "line": 2977
+    },
+    {
+      "text": "/// Extracts the short feature ID from a full feature reference string.",
+      "line": 2988
+    },
+    {
+      "text": "///",
+      "line": 2989
+    },
+    {
+      "text": "/// Examples:",
+      "line": 2990
+    },
+    {
+      "text": "/// - `ghcr.io/devcontainers/features/aws-cli:1` → `aws-cli`",
+      "line": 2991
+    },
+    {
+      "text": "/// - `ghcr.io/user/repo/go` → `go`",
+      "line": 2992
+    },
+    {
+      "text": "/// - `ghcr.io/devcontainers/features/rust@sha256:abc` → `rust`",
+      "line": 2993
+    },
+    {
+      "text": "/// - `./myFeature` → `myFeature`",
+      "line": 2994
+    },
+    {
+      "text": "/// Generates a shell command that looks up a user's passwd entry.",
+      "line": 3016
+    },
+    {
+      "text": "///",
+      "line": 3017
+    },
+    {
+      "text": "/// Mirrors the CLI's `getEntPasswdShellCommand` in `commonUtils.ts`.",
+      "line": 3018
+    },
+    {
+      "text": "/// Tries `getent passwd` first, then falls back to grepping `/etc/passwd`.",
+      "line": 3019
+    },
+    {
+      "text": "/// Determines feature installation order, respecting `overrideFeatureInstallOrder`.",
+      "line": 3030
+    },
+    {
+      "text": "///",
+      "line": 3031
+    },
+    {
+      "text": "/// Features listed in the override come first (in the specified order), followed",
+      "line": 3032
+    },
+    {
+      "text": "/// by any remaining features sorted lexicographically by their full reference ID.",
+      "line": 3033
+    },
+    {
+      "text": "/// Generates the `devcontainer-features-install.sh` wrapper script for one feature.",
+      "line": 3059
+    },
+    {
+      "text": "///",
+      "line": 3060
+    },
+    {
+      "text": "/// Mirrors the CLI's `getFeatureInstallWrapperScript` in",
+      "line": 3061
+    },
+    {
+      "text": "/// `containerFeaturesConfiguration.ts`.",
+      "line": 3062
+    },
+    {
+      "text": "/// Parses a `FROM` instruction into its image and optional stage alias,",
+      "line": 3123
+    },
+    {
+      "text": "/// skipping flags like `--platform=...`. Returns `None` for non-`FROM` lines.",
+      "line": 3124
+    },
+    {
+      "text": "// Appending ` AS {alias}` to a line ending in a `\\` continuation would",
+      "line": 3172
+    },
+    {
+      "text": "// corrupt the instruction, so leave the Dockerfile unmodified.",
+      "line": 3173
+    },
+    {
+      "text": "// Follow alias chains (`FROM base AS development`) to a concrete image.",
+      "line": 3216
+    },
+    {
+      "text": "// Docker only resolves names to stages defined earlier in the file, so",
+      "line": 3217
+    },
+    {
+      "text": "// resolving strictly backwards is correct and cannot cycle.",
+      "line": 3218
+    },
+    {
+      "text": "// This should come from spec - see the docs",
+      "line": 3262
+    }
+  ],
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 3438
+    }
+  ],
+  "production_lines": 3438,
+  "production_bytes": 131648,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 3439,
+      "end_line": 9865
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Zed source files in V
 
-Ownership-checked V translations of the production code in **thirteen Zed Rust source files: ranks 1–12 and 14 by on-disk byte size**. The thirteen source files are split into twelve modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, and `nativeagent`. The sixth file, `ThreadView`, extends the existing `conversation` module. Rank 13 has not been translated in this checkout.
+Ownership-checked V translations of the production code in **fourteen Zed Rust source files: ranks 1–12, 14, and 16 by on-disk byte size**. The fourteen source files are split into thirteen modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `nativeagent`, and `devcontainer`. The sixth file, `ThreadView`, extends the existing `conversation` module. Ranks 13 and 15 have not been translated in this checkout.
 
 [top50.txt](top50.txt) records the ranked Rust sources, including byte sizes, line counts, and the pinned source revision. The list has been extended to **100 entries** while retaining its original filename. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed --limit 100 > top50.txt`.
 
@@ -36,7 +36,9 @@ The twelfth source is [`crates/editor/src/editor.rs` at the same revision](https
 
 The fourteenth source is [`crates/agent/src/agent.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent/src/agent.rs): **438,224 bytes and 11,014 lines**. Its production sections are lines **1–4,441** and **10,957–11,014**, including the MCP conversion helpers after the inline test module. The `nativeagent` module maps **143 production function bodies**, **two trait declarations**, and all **342 production comments**. It implements project context and skill discovery, trust checks, slash-command precedence, skill catalogs and body resolvers, native sessions and persistence, submission receipts, cancellation and retries, model selection, MCP dispatch, subagents, sibling threads, terminal ownership, and protocol conversions. Missing filesystem, database, language-model, GPUI, native-thread and terminal services use typed adapters and explicit completions. See [native-agent provenance](docs/native_agent_upstream.json), [function map](docs/native_agent_translation_map.json), [adapter guide](docs/native_agent_adapters.md), and [validation record](docs/native_agent_validation.md). **No tests were added, ported, or run for rank 14.**
 
-Run `python3 scripts/check_translation.py` to verify all thirteen complete function inventories against the V declarations and check every LSP, Git panel, ThreadView, editor element, AgentPanel, Git store, settings-page, outline-panel, editor-core, and native-agent comment against its ledger. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
+The sixteenth source is [`crates/dev_container/src/devcontainer_manifest.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/dev_container/src/devcontainer_manifest.rs): **420,622 bytes and 9,865 lines**. Its production prefix is **131,648 bytes and 3,438 lines**. The `devcontainer` module translates all **80 production entries** (78 distinct functions, including both platform branches for two UID methods) and preserves all **158 production comments**. Configuration substitution, image and Compose selection, local and OCI features, Dockerfile generation, metadata merges, build/run commands, UID updates, existing-container reuse, project naming, lifecycle scripts, and post-start markers execute in V. Missing filesystem, Docker/Podman, OCI, command runner, schema decoder, YAML, and Regex dependencies use explicit typed host adapters. See [provenance](docs/devcontainer_upstream.json), [function map](docs/devcontainer_translation_map.json), [adapter guide](docs/devcontainer_adapters.md), and [validation record](docs/devcontainer_validation.md). **No tests were added, ported, or run for rank 16.**
+
+Run `python3 scripts/check_translation.py` to verify all fourteen complete function inventories against the V declarations and check every LSP, Git panel, ThreadView, editor element, AgentPanel, Git store, settings-page, outline-panel, editor-core, native-agent, and dev-container comment against its ledger. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
 
 ## Build
 
@@ -49,9 +51,9 @@ V_COMPILER=/absolute/path/to/v ./scripts/build.sh
 ./build/zed_acp_thread
 ```
 
-The script checks all twelve whole modules, builds `libacpthread.so`, `libconversation.so`, `libworkspace.so`, `liblspstore.so`, `libgitpanel.so`, `libeditorelement.so`, `libagentpanel.so`, `libgitstore.so`, `libsettingspage.so`, `liboutlinepanel.so`, `libeditorcore.so`, and `libnativeagent.so`, and builds a combined example with **`-ownership -enable-globals`**. The executable and ownership-sensitive constructors reject compilation without ownership checking. Globals retain atomic identity/version counters and the native terminal final-release queue.
+The script checks all thirteen whole modules, builds `libacpthread.so`, `libconversation.so`, `libworkspace.so`, `liblspstore.so`, `libgitpanel.so`, `libeditorelement.so`, `libagentpanel.so`, `libgitstore.so`, `libsettingspage.so`, `liboutlinepanel.so`, `libeditorcore.so`, `libnativeagent.so`, and `libdevcontainer.so`, and builds a combined example with **`-ownership -enable-globals`**. The executable and ownership-sensitive constructors reject compilation without ownership checking. Globals retain atomic identity/version counters and the native terminal final-release queue.
 
-The conversation, workspace, LSP, Git-panel, editor-element, agent-panel, Git-store, settings-page, outline-panel, and editor-core libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds. The AgentPanel, Git-store, settings-page, outline-panel and editor-core libraries and combined executable also use `-no-parallel` to avoid the pinned compiler's parallel ownership-helper generation path. For the combined project, apply the small [compiler allocator patch](scripts/toolchain/v-prealloc-map-rehash.patch) and use the explicit ownership-enabled bootstrap below. The automatic cached ownership compiler uses `-prealloc`, whose reallocation implementation can overread a map's old allocation when the compiler visits this larger source graph. The patch allocates zeroed replacement metadata directly; it changes no ownership checks or map-entry logic.
+The conversation, workspace, LSP, Git-panel, editor-element, agent-panel, Git-store, settings-page, outline-panel, editor-core, native-agent, and dev-container libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds. The AgentPanel, Git-store, settings-page, outline-panel, editor-core, native-agent, and dev-container libraries and combined executable also use `-no-parallel` to avoid the pinned compiler's parallel ownership-helper generation path. For the combined project, apply the small [compiler allocator patch](scripts/toolchain/v-prealloc-map-rehash.patch) and use the explicit ownership-enabled bootstrap below. The automatic cached ownership compiler uses `-prealloc`, whose reallocation implementation can overread a map's old allocation when the compiler visits this larger source graph. The patch allocates zeroed replacement metadata directly; it changes no ownership checks or map-entry logic.
 
 ### Outline panel regression suite
 
@@ -106,6 +108,20 @@ git apply --unidiff-zero /absolute/path/to/zed.v/scripts/toolchain/v-prealloc-ma
 ```
 
 Then set `V_COMPILER=/your/path/v/v_ownership` when running `scripts/build.sh`. The allocator flags apply to the compiler process, and every translated module still compiles with `-ownership`. The standalone settings library also builds with the unpatched compiler. A bootstrap with explicit `-no-prealloc` avoids the faulty allocator path, but its combined build was terminated with exit 137 in this workspace; the minimal patch retains the more efficient preallocated compiler runtime.
+
+## Dev container code layout
+
+| Files in `devcontainer/` | Responsibility |
+| --- | --- |
+| `types.v`, `core.v`, `entrypoints.v` | Configuration, owned values, variable substitution, identity, image selection, read/spawn entry points |
+| `features_*.v` | Local and OCI features, feature ordering, Dockerfile/install-wrapper generation, metadata and resource merging |
+| `compose_*.v` | Compose loading and extension, runtime overrides, volume/env/mount precedence, service startup and project naming |
+| `lifecycle_*.v` | Dockerfile expansion, image builds, platform UID updates, Docker run construction and lifecycle commands |
+| `host.v`, `json_helpers.v` | Typed external adapter requests, service identities, explicit errors, owned JSON cloning |
+| `paths.v`, `hash.v`, `helpers.v`, `post_start.v`, `unicode.v` | Path components, Rust-compatible identity hashing, metadata, shell construction and Unicode identifiers |
+| `source_comments.v` | All 158 indexed production source comments |
+
+Regenerate rank-16 records with `python3 scripts/record_devcontainer_translation.py /path/to/zed/crates/dev_container/src/devcontainer_manifest.rs`. The source's singular `mod test` block is excluded by the balanced-module scanner.
 
 ## Native agent code layout
 
@@ -307,6 +323,8 @@ The support files expose the remaining integration work:
 
 - Native-agent entities use a weak-handle registry and owned session snapshots. Receipt and execution completion have separate identities; cancellation fences queued receipts and drains model events before Idle. Skill loading, database persistence, native Thread operations and terminal creation use typed requests/completions. Terminal and subagent handles release retained resources through ownership destructors and an event-loop drain. See the [native-agent adapter guide](docs/native_agent_adapters.md).
 
+- Dev-container startup retains local orchestration and error handling in V. Typed `Host` calls block for real native results; an unconnected host returns an error. Optional configuration distinguishes absent values from empty or false values. External integration contracts and synchronous scheduling are documented in the [dev-container adapter guide](docs/devcontainer_adapters.md).
+
 A successful ownership compile does not prove equivalence to Zed's full GUI or asynchronous runtime. Pending tasks are never represented as completed remote operations.
 
 See [validation results](docs/validation.md) for current editor build/regression results, source-coverage checks and the separately identified prior port records. Upstream test suites are excluded. The fourth LSP port, its earlier merge, and the sixth ThreadView port were completed without adding or running tests; the seventh-port work adds focused V regressions. Existing Git panel tests and their prior results are retained.
@@ -314,3 +332,5 @@ See [validation results](docs/validation.md) for current editor build/regression
 ## Attribution
 
 Derived from Zed, copyright its contributors, under **GPL-3.0-or-later**, as specified by `crates/acp_thread/Cargo.toml`, `crates/agent_ui/Cargo.toml`, `crates/workspace/Cargo.toml`, `crates/project/Cargo.toml`, `crates/git_ui/Cargo.toml`, `crates/editor/Cargo.toml`, `crates/settings_ui/Cargo.toml`, `crates/outline_panel/Cargo.toml`, and `crates/agent/Cargo.toml`. This modified V derivative is not an upstream Zed release. See [LICENSE](LICENSE).
+
+The dev-container source has no crate-specific license override and follows the upstream README’s GPL-3.0-or-later default. The adapted shlex helper retains its MIT notice, and generated Unicode tables retain Rust/Unicode attribution in their source and provenance record.

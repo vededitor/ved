@@ -1,0 +1,1111 @@
+{
+  "source": "crates/dev_container/src/devcontainer_manifest.rs",
+  "comments": [
+    {
+      "source_line": 213,
+      "text": "// HOME is user-specific, and we will often not run as the image user",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 236,
+      "text": "// No closing `}` => malformed variable reference => paste as is.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 251,
+      "text": "// Empty variable name => paste as is.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 325,
+      "text": "/// Gets the base image from the devcontainer with the following precedence:",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 326,
+      "text": "/// - The devcontainer image if an image is specified",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 327,
+      "text": "/// - The image sourced in the Dockerfile if a Dockerfile is specified",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 328,
+      "text": "/// - The image sourced in the docker-compose main service, if one is specified",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 329,
+      "text": "/// - The image sourced in the docker-compose main service dockerfile, if one is specified",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 330,
+      "text": "/// If no such image is available, return an error",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 641,
+      "text": "// --- Phase 3: Generate extended Dockerfile from the inflated manifests ---",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 768,
+      "text": "// If we're not adding a uid update layer, then we should add env vars to this layer instead",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1046,
+      "text": "// Normalize upfront so every downstream consumer of",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1047,
+      "text": "// `DockerComposeResources.files` (compose fragment reads, project-name",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1048,
+      "text": "// derivation, `docker compose -f` invocations, …) sees resolved paths.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1049,
+      "text": "// `dockerComposeFile` entries are joined verbatim with",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1050,
+      "text": "// `config_directory`, so raw entries can carry `..` components.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1470,
+      "text": "// let mut extra_service_port_declarations: Vec<(String, DockerComposeService)> = Vec::new();",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1494,
+      "text": "// If the main service uses a different service's network bridge, append to that service's ports instead",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1622,
+      "text": "// After a successful build, inspect the newly tagged image to get its metadata",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1742,
+      "text": "// Without a usable BuildKit, force the classic builder: the build's",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1743,
+      "text": "// `FROM $BASE_IMAGE` references the locally-built features image, which",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1744,
+      "text": "// only resolves from the daemon's image store under the classic builder.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1853,
+      "text": "// This path runs only when BuildKit is unavailable, so force the classic",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1854,
+      "text": "// builder: the feature content image is consumed by a later multi-stage",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1855,
+      "text": "// `FROM`, which requires it to live in the daemon's image store.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1909,
+      "text": "// --load is short for --output=docker, loading the built image into the local docker images",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1912,
+      "text": "// BuildKit build context: provides the features content directory as a named context",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1913,
+      "text": "// that the Dockerfile.extended can COPY from via `--from=dev_containers_feature_content_source`",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1922,
+      "text": "// Build args matching the CLI reference implementation's `getFeaturesBuildOptions`",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1989,
+      "text": "// Use an empty folder as the build context to avoid pulling in unneeded files.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1990,
+      "text": "// The actual feature content is supplied via the BuildKit build context above.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2109,
+      "text": "// We explicitly use \"/\" here, instead of PathBuf::join",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2110,
+      "text": "// because we want remote targets to use unix-style filepaths,",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2111,
+      "text": "// even on a Windows host",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2138,
+      "text": "// We explicitly use \"/\" here, instead of PathBuf::join",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2139,
+      "text": "// because we want the remote target to use unix-style filepaths,",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2140,
+      "text": "// even on a Windows host",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2502,
+      "text": "/// Matches `@devcontainers/cli`'s `getProjectName` in",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2503,
+      "text": "/// `src/spec-node/dockerCompose.ts`. See `derive_project_name` for the",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2504,
+      "text": "/// full precedence. Using the devcontainer.json `name` field here",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2505,
+      "text": "/// diverges from the reference CLI and creates duplicate compose",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2506,
+      "text": "/// projects when the same folder is opened by both tools — see #54255.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2507,
+      "text": "///",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2508,
+      "text": "/// Async because the derivation reads both the workspace `.env` file",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2509,
+      "text": "/// and the merged compose config — neither of which is available",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2510,
+      "text": "/// synchronously.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2526,
+      "text": "// Mirrors the CLI's fragment re-parse (dockerCompose.ts 663-673):",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2527,
+      "text": "// the whole readFile+yaml.load pair is wrapped in a single",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2528,
+      "text": "// try/catch that swallows every failure. The comment there",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2529,
+      "text": "// calls out `!reset` custom tags; the behavior is \"on any",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2530,
+      "text": "// failure, treat the fragment as not-declared and keep",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2531,
+      "text": "// scanning.\" Propagating an I/O error here would diverge",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2532,
+      "text": "// from that policy and fail the whole devcontainer flow for",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2533,
+      "text": "// a fragment the CLI would have silently skipped.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2555,
+      "text": "// Mirrors the CLI: `getProjectName` only swallows `ENOENT`/",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2556,
+      "text": "// `EISDIR` on the `.env` read. Any other error (permission",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2557,
+      "text": "// denied, I/O failure, …) must surface so we don't silently",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2558,
+      "text": "// fall back to a non-canonical project name and create a",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2559,
+      "text": "// second compose project for the same repo.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2584,
+      "text": "// For docker-compose configs the build args live on the primary",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2585,
+      "text": "// compose service rather than on dev_container.build.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2612,
+      "text": "// Replace from devcontainer args first, since they take precedence",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2624,
+      "text": "// Insert the devcontainer overrides here if needed",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2663,
+      "text": "/// Holds all the information needed to construct a `docker buildx build` command",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2664,
+      "text": "/// that extends a base image with dev container features.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2665,
+      "text": "///",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2666,
+      "text": "/// This mirrors the `ImageBuildOptions` interface in the CLI reference implementation",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2667,
+      "text": "/// (cli/src/spec-node/containerFeatures.ts).",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2670,
+      "text": "/// Path to the generated Dockerfile.extended",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2672,
+      "text": "/// Path to the features content directory (used as a BuildKit build context)",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2674,
+      "text": "/// Path to an empty directory used as the Docker build context",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2676,
+      "text": "/// The base image name (e.g. \"mcr.microsoft.com/devcontainers/rust:2-1-bookworm\")",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2678,
+      "text": "/// The tag to apply to the built image (e.g. \"vsc-myproject-features\")",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2763,
+      "text": "/// Replaces occurrences of `${KEY}` and `$KEY` in `line` with `value`.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2764,
+      "text": "/// Bare `$KEY` is only replaced when the character immediately after the key",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2765,
+      "text": "/// is not a word character (`[A-Za-z0-9_]`), so `$RUBY_VERSION2` is not",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2766,
+      "text": "/// partially consumed when expanding `$RUBY_VERSION`.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2801,
+      "text": "/// The compose service list for `build` and `up`. Per the devcontainer spec",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2802,
+      "text": "/// `runServices` are *additional*, so the primary `service` is always prepended.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2803,
+      "text": "/// `None` (no `runServices`) lets compose operate every service.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2819,
+      "text": "/// Resolves a compose service's dockerfile path according to the Docker Compose spec:",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2820,
+      "text": "/// `dockerfile` is relative to the build `context`, and `context` is relative to",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2821,
+      "text": "/// the compose file's directory.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2846,
+      "text": "/// Destination folder inside the container where feature content is staged during build.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2847,
+      "text": "/// Mirrors the CLI's `FEATURES_CONTAINER_TEMP_DEST_FOLDER`.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2850,
+      "text": "/// Escapes regex special characters in a string.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2862,
+      "text": "/// Sanitize a string for use as a Docker Compose project name, matching",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2863,
+      "text": "/// `@devcontainers/cli`'s `toProjectName` (modern Compose branch): lowercase",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2864,
+      "text": "/// the input and strip any character outside `[-_a-z0-9]`.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2873,
+      "text": "/// Derive the Docker Compose project name, mirroring `getProjectName` in",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2874,
+      "text": "/// `@devcontainers/cli`'s `src/spec-node/dockerCompose.ts`. Precedence:",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2875,
+      "text": "///",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2876,
+      "text": "/// 1. `COMPOSE_PROJECT_NAME` from the local environment.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2877,
+      "text": "/// 2. `COMPOSE_PROJECT_NAME` from the workspace `.env` file.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2878,
+      "text": "/// 3. The top-level `name:` field of the merged compose config, but only",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2879,
+      "text": "///    when at least one compose fragment explicitly declared `name:`.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2880,
+      "text": "///    Compose injects a default `name: devcontainer` into its merged",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2881,
+      "text": "///    output whenever no fragment declared one — that default must NOT be",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2882,
+      "text": "///    treated as a user-provided name, so rule 4 applies instead.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2883,
+      "text": "/// 4. Basename of the first compose file's directory, appending",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2884,
+      "text": "///    `_devcontainer` only when that directory is",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2885,
+      "text": "///    `<workspace_root>/.devcontainer`.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2886,
+      "text": "///",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2887,
+      "text": "/// The caller is responsible for computing `compose_name_explicitly_declared`",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2888,
+      "text": "/// by scanning the original compose fragments for a top-level `name:` key",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2889,
+      "text": "/// (the reference CLI does the same). This keeps the helper a pure function",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2890,
+      "text": "/// of its inputs.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2891,
+      "text": "///",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2892,
+      "text": "/// All branches pass through `sanitize_compose_project_name` — the CLI's",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2893,
+      "text": "/// final normalization step.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2924,
+      "text": "// Matches the CLI's `configDir/.devcontainer` branch: use the",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2925,
+      "text": "// *workspace root's* basename with the `_devcontainer` suffix,",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2926,
+      "text": "// NOT the `.devcontainer` dir's basename.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2938,
+      "text": "/// Classify an anyhow error from `Fs::load` as \"file does not exist\" vs a",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2939,
+      "text": "/// real I/O failure. Used on the `.env` read in `project_name()`, where the",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2940,
+      "text": "/// CLI's `getProjectName` catches only `ENOENT`/`EISDIR` and rethrows",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2941,
+      "text": "/// everything else; any other error must propagate so callers can surface",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2942,
+      "text": "/// the problem instead of silently falling back to a non-canonical project",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2943,
+      "text": "/// name. (The fragment-rescan loop uses a different, broader swallow —",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2944,
+      "text": "/// the CLI wraps its fragment read+parse in one try/catch that ignores",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2945,
+      "text": "/// every failure.)",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2955,
+      "text": "/// Extract `COMPOSE_PROJECT_NAME` from a `.env` file's contents. Matches",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2956,
+      "text": "/// the subset of dotenv syntax that `@devcontainers/cli`'s regex parser",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2957,
+      "text": "/// recognizes: a bare `COMPOSE_PROJECT_NAME=value` line (no `export` prefix,",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2958,
+      "text": "/// no quoting, no line continuation). Comment lines are skipped.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2972,
+      "text": "/// Detect whether a compose-file fragment declares a top-level `name:` key.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2973,
+      "text": "/// Matches the reference CLI's approach: parse the fragment as YAML and check",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2974,
+      "text": "/// for a `name` key on the root mapping. This handles all valid styles —",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2975,
+      "text": "/// block mappings, quoted keys (`\"name\":`), flow-style root mappings, anchors,",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2976,
+      "text": "/// etc. On parse failure we fall through (return `false`), matching the CLI's",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2977,
+      "text": "/// own behavior when fragment parsing errors.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2988,
+      "text": "/// Extracts the short feature ID from a full feature reference string.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2989,
+      "text": "///",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2990,
+      "text": "/// Examples:",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2991,
+      "text": "/// - `ghcr.io/devcontainers/features/aws-cli:1` → `aws-cli`",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2992,
+      "text": "/// - `ghcr.io/user/repo/go` → `go`",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2993,
+      "text": "/// - `ghcr.io/devcontainers/features/rust@sha256:abc` → `rust`",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2994,
+      "text": "/// - `./myFeature` → `myFeature`",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3016,
+      "text": "/// Generates a shell command that looks up a user's passwd entry.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3017,
+      "text": "///",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3018,
+      "text": "/// Mirrors the CLI's `getEntPasswdShellCommand` in `commonUtils.ts`.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3019,
+      "text": "/// Tries `getent passwd` first, then falls back to grepping `/etc/passwd`.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3030,
+      "text": "/// Determines feature installation order, respecting `overrideFeatureInstallOrder`.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3031,
+      "text": "///",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3032,
+      "text": "/// Features listed in the override come first (in the specified order), followed",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3033,
+      "text": "/// by any remaining features sorted lexicographically by their full reference ID.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3059,
+      "text": "/// Generates the `devcontainer-features-install.sh` wrapper script for one feature.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3060,
+      "text": "///",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3061,
+      "text": "/// Mirrors the CLI's `getFeatureInstallWrapperScript` in",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3062,
+      "text": "/// `containerFeaturesConfiguration.ts`.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3123,
+      "text": "/// Parses a `FROM` instruction into its image and optional stage alias,",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3124,
+      "text": "/// skipping flags like `--platform=...`. Returns `None` for non-`FROM` lines.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3172,
+      "text": "// Appending ` AS {alias}` to a line ending in a `\\` continuation would",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3173,
+      "text": "// corrupt the instruction, so leave the Dockerfile unmodified.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3216,
+      "text": "// Follow alias chains (`FROM base AS development`) to a concrete image.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3217,
+      "text": "// Docker only resolves names to stages defined earlier in the file, so",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3218,
+      "text": "// resolving strictly backwards is correct and cannot cycle.",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3262,
+      "text": "// This should come from spec - see the docs",
+      "v_files": [
+        "devcontainer/source_comments.v"
+      ]
+    }
+  ]
+}

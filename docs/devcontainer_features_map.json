@@ -1,0 +1,90 @@
+{
+  "source": "crates/dev_container/src/devcontainer_manifest.rs",
+  "module": "devcontainer",
+  "functions": [
+    {
+      "source_line": 378,
+      "end_line": 429,
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "copy_local_feature",
+      "v_symbols": [
+        "DevContainerManifest.copy_local_feature"
+      ]
+    },
+    {
+      "source_line": 431,
+      "end_line": 698,
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "download_feature_and_dockerfile_resources",
+      "v_symbols": [
+        "DevContainerManifest.download_feature_and_dockerfile_resources"
+      ]
+    },
+    {
+      "source_line": 700,
+      "end_line": 790,
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "generate_dockerfile_extended",
+      "v_symbols": [
+        "DevContainerManifest.generate_dockerfile_extended"
+      ]
+    },
+    {
+      "source_line": 792,
+      "end_line": 925,
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "build_merged_resources",
+      "v_symbols": [
+        "DevContainerManifest.build_merged_resources"
+      ]
+    },
+    {
+      "source_line": 927,
+      "end_line": 994,
+      "rust_owner": "impl DevContainerManifest",
+      "rust_name": "build_resources",
+      "v_symbols": [
+        "DevContainerManifest.build_resources"
+      ]
+    },
+    {
+      "source_line": 3030,
+      "end_line": 3057,
+      "rust_owner": "free",
+      "rust_name": "resolve_feature_order",
+      "v_symbols": [
+        "resolve_feature_order"
+      ]
+    },
+    {
+      "source_line": 3059,
+      "end_line": 3116,
+      "rust_owner": "free",
+      "rust_name": "generate_install_wrapper",
+      "v_symbols": [
+        "generate_install_wrapper"
+      ]
+    }
+  ],
+  "external_adapters": [
+    "Host.get_oci_token",
+    "Host.get_oci_manifest",
+    "Host.download_oci_tarball",
+    "Host.parse_feature_json"
+  ],
+  "dependency_helpers": [
+    "FeatureManifest.new_feature",
+    "FeatureManifest.generate_dockerfile_feature_layer",
+    "FeatureManifest.generate_dockerfile_env",
+    "FeatureManifest.generate_merged_env",
+    "FeatureManifest.write_feature_env",
+    "FeatureManifest.build_metadata_entry",
+    "parse_oci_feature_ref",
+    "shlex_quote"
+  ],
+  "notes": [
+    "External filesystem, Docker inspection, OCI HTTP/tar extraction and lenient feature deserialization remain typed synchronous Host integration boundaries. Missing adapters return explicit errors.",
+    "Feature option defaults, metadata construction, feature order, complete generated shell/Dockerfile literals, resource merging and build dispatch execute locally in V.",
+    "No inline test functions or test modules were translated or executed."
+  ]
+}
