@@ -1,0 +1,2029 @@
+{
+  "file": "crates/workspace/src/pane.rs",
+  "production_last_line": 5112,
+  "functions": [
+    {
+      "rust_owner": "impl DraggedSelection",
+      "rust_name": "items",
+      "source_line": 73,
+      "end_line": 79,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Default for ActivatePreviousItem",
+      "rust_name": "default",
+      "source_line": 260,
+      "end_line": 262,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Default for ActivateNextItem",
+      "rust_name": "default",
+      "source_line": 276,
+      "end_line": 278,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl fmt::Debug for Event",
+      "rust_name": "fmt",
+      "source_line": 358,
+      "end_line": 392,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "new",
+      "source_line": 543,
+      "end_line": 625,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "alternate_file",
+      "source_line": 627,
+      "end_line": 639,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "track_alternate_file_items",
+      "source_line": 641,
+      "end_line": 656,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "has_focus",
+      "source_line": 658,
+      "end_line": 669,
+      "test_only": false,
+      "body_comments": [
+        "// We not only check whether our focus handle contains focus, but also",
+        "// whether the active item might have focus, because we might have just activated an item",
+        "// that hasn't rendered yet.",
+        "// Before the next render, we might transfer focus",
+        "// to the item, and `focus_handle.contains_focus` returns false because the `active_item`",
+        "// is not hooked up to us in the dispatch tree."
+      ]
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "focus_in",
+      "source_line": 671,
+      "end_line": 717,
+      "test_only": false,
+      "body_comments": [
+        "// Schedule a redraw next frame, so that the focus changes below take effect",
+        "// Pane was focused directly. We need to either focus a view inside the active item,",
+        "// or focus the active item itself"
+      ]
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "context_menu_focused",
+      "source_line": 719,
+      "end_line": 722,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "focus_out",
+      "source_line": 724,
+      "end_line": 731,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "project_events",
+      "source_line": 733,
+      "end_line": 757,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "update_diagnostics",
+      "source_line": 759,
+      "end_line": 783,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "settings_changed",
+      "source_line": 785,
+      "end_line": 812,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "active_item_index",
+      "source_line": 814,
+      "end_line": 816,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "is_active_item_pinned",
+      "source_line": 818,
+      "end_line": 820,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "activation_history",
+      "source_line": 822,
+      "end_line": 824,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "set_should_display_tab_bar",
+      "source_line": 826,
+      "end_line": 831,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "set_should_display_welcome_page",
+      "source_line": 833,
+      "end_line": 835,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "set_can_split",
+      "source_line": 837,
+      "end_line": 844,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "set_can_toggle_zoom",
+      "source_line": 846,
+      "end_line": 849,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "set_render_tab_bar",
+      "source_line": 851,
+      "end_line": 857,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "set_render_tab_bar_buttons",
+      "source_line": 859,
+      "end_line": 870,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "nav_history_for_item",
+      "source_line": 872,
+      "end_line": 877,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "nav_history",
+      "source_line": 879,
+      "end_line": 881,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "nav_history_mut",
+      "source_line": 883,
+      "end_line": 885,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "fork_nav_history",
+      "source_line": 887,
+      "end_line": 890,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "set_nav_history",
+      "source_line": 892,
+      "end_line": 895,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "disable_history",
+      "source_line": 897,
+      "end_line": 899,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "enable_history",
+      "source_line": 901,
+      "end_line": 903,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "can_navigate_backward",
+      "source_line": 905,
+      "end_line": 907,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "can_navigate_forward",
+      "source_line": 909,
+      "end_line": 911,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "navigate_backward",
+      "source_line": 913,
+      "end_line": 922,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "navigate_forward",
+      "source_line": 924,
+      "end_line": 935,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "go_to_older_tag",
+      "source_line": 937,
+      "end_line": 953,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "go_to_newer_tag",
+      "source_line": 955,
+      "end_line": 971,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "history_updated",
+      "source_line": 973,
+      "end_line": 975,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "preview_item_id",
+      "source_line": 977,
+      "end_line": 979,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "preview_item",
+      "source_line": 981,
+      "end_line": 985,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "preview_item_idx",
+      "source_line": 987,
+      "end_line": 995,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "is_active_preview_item",
+      "source_line": 997,
+      "end_line": 999,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "unpreview_item_if_preview",
+      "source_line": 1001,
+      "end_line": 1008,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "replace_preview_item_id",
+      "source_line": 1010,
+      "end_line": 1023,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "set_preview_item_id",
+      "source_line": 1025,
+      "end_line": 1034,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "set_pinned_count",
+      "source_line": 1036,
+      "end_line": 1039,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "pinned_count",
+      "source_line": 1041,
+      "end_line": 1043,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "handle_item_edit",
+      "source_line": 1045,
+      "end_line": 1052,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "open_item",
+      "source_line": 1054,
+      "end_line": 1186,
+      "test_only": false,
+      "body_comments": [
+        "// If the item is being opened as preview and we have an existing preview tab,",
+        "// open the new item in the position of the existing preview tab.",
+        "// A special case that won't ever get a `project_entry_id` but has to be deduplicated nonetheless."
+      ]
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "close_current_preview_item",
+      "source_line": 1188,
+      "end_line": 1210,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "add_item_inner",
+      "source_line": 1212,
+      "end_line": 1340,
+      "test_only": false,
+      "body_comments": [
+        "// If no destination index is specified, add or move the item after the",
+        "// active item (or at the start of tab bar, if the active item is pinned)",
+        "// Does the item already exist?",
+        "// If the item already exists, move it to the desired destination and activate it",
+        "// If the caller didn't specify a destination and the added item is already",
+        "// the active one, don't move it",
+        "// only new adds or replaced items should be treated as \"added\". treating existing items as \"added\" would cause listeners",
+        "// like markdown auto preview to treat a pane move as a new item / fresh open."
+      ]
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "add_item",
+      "source_line": 1342,
+      "end_line": 1364,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "items_len",
+      "source_line": 1366,
+      "end_line": 1368,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "items",
+      "source_line": 1370,
+      "end_line": 1372,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "items_of_type",
+      "source_line": 1374,
+      "end_line": 1378,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "active_item",
+      "source_line": 1380,
+      "end_line": 1382,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "active_item_id",
+      "source_line": 1384,
+      "end_line": 1386,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "pixel_position_of_cursor",
+      "source_line": 1388,
+      "end_line": 1392,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "item_for_entry",
+      "source_line": 1394,
+      "end_line": 1408,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "item_for_path",
+      "source_line": 1410,
+      "end_line": 1424,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "index_for_item",
+      "source_line": 1426,
+      "end_line": 1428,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "index_for_item_id",
+      "source_line": 1430,
+      "end_line": 1432,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "item_for_index",
+      "source_line": 1434,
+      "end_line": 1436,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "toggle_zoom",
+      "source_line": 1438,
+      "end_line": 1449,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "zoom_in",
+      "source_line": 1451,
+      "end_line": 1460,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "zoom_out",
+      "source_line": 1462,
+      "end_line": 1468,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "activate_item",
+      "source_line": 1470,
+      "end_line": 1503,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "update_active_tab",
+      "source_line": 1505,
+      "end_line": 1511,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "update_history",
+      "source_line": 1513,
+      "end_line": 1524,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "activate_previous_item",
+      "source_line": 1526,
+      "end_line": 1539,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "activate_next_item",
+      "source_line": 1541,
+      "end_line": 1554,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "swap_item_left",
+      "source_line": 1556,
+      "end_line": 1569,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "swap_item_right",
+      "source_line": 1571,
+      "end_line": 1584,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "activate_last_item",
+      "source_line": 1586,
+      "end_line": 1594,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "close_active_item",
+      "source_line": 1596,
+      "end_line": 1655,
+      "test_only": false,
+      "body_comments": [
+        "// Close the window when there's no active items to close, if configured",
+        "// Activate any non-pinned tab in same pane",
+        "// Activate any non-pinned tab in different pane"
+      ]
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "close_item_by_id",
+      "source_line": 1657,
+      "end_line": 1667,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "close_items_for_project_path",
+      "source_line": 1669,
+      "end_line": 1687,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "close_other_items",
+      "source_line": 1689,
+      "end_line": 1718,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "close_multibuffer_items",
+      "source_line": 1720,
+      "end_line": 1742,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "close_clean_items",
+      "source_line": 1744,
+      "end_line": 1761,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "close_items_to_the_left_by_id",
+      "source_line": 1763,
+      "end_line": 1771,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "close_items_to_the_right_by_id",
+      "source_line": 1773,
+      "end_line": 1781,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "close_items_to_the_side_by_id",
+      "source_line": 1783,
+      "end_line": 1803,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "close_all_items",
+      "source_line": 1805,
+      "end_line": 1823,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "close_items_on_item_open",
+      "source_line": 1825,
+      "end_line": 1829,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "close_items_on_settings_change",
+      "source_line": 1831,
+      "end_line": 1836,
+      "test_only": false,
+      "body_comments": [
+        "// The active item in this case is the settings.json file, which should be protected from being closed"
+      ]
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "close_items_to_target_count",
+      "source_line": 1838,
+      "end_line": 1893,
+      "test_only": false,
+      "body_comments": [
+        "// Close least recently used items to reach target count.",
+        "// The target count is allowed to be exceeded, as we protect pinned",
+        "// items, dirty items, and sometimes, the active item.",
+        "// The sort and reverse is necessary since we remove items",
+        "// using their index position, hence removing from the end",
+        "// of the list first to avoid changing indexes."
+      ]
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "skip_save_on_close",
+      "source_line": 1895,
+      "end_line": 1920,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "file_names_for_prompt",
+      "source_line": 1922,
+      "end_line": 1947,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "close_items",
+      "source_line": 1949,
+      "end_line": 2073,
+      "test_only": false,
+      "body_comments": [
+        "// Find the items to close.",
+        "// Put the currently active item at the end, because if the currently active item is not closed last",
+        "// closing the currently active item will cause the focus to switch to another item",
+        "// This will cause Zed to expand the content of the currently active item",
+        "//",
+        "// Beyond that sort in order of project path, with untitled files and multibuffers coming last.",
+        "// Remove the item from the pane."
+      ]
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "take_active_item",
+      "source_line": 2075,
+      "end_line": 2083,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "remove_item",
+      "source_line": 2085,
+      "end_line": 2104,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "remove_item_and_focus_on_pane",
+      "source_line": 2106,
+      "end_line": 2122,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "_remove_item",
+      "source_line": 2124,
+      "end_line": 2233,
+      "test_only": false,
+      "body_comments": [
+        "// We didn't have a valid activation history entry, so fallback",
+        "// to activating the item to the left"
+      ]
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "save_item",
+      "source_line": 2235,
+      "end_line": 2526,
+      "test_only": false,
+      "body_comments": [
+        "// when saving a single buffer, we ignore whether or not it's dirty.",
+        "// Don't save this file - reload from disk to discard changes",
+        "// Cancel"
+      ]
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "autosave_item",
+      "source_line": 2528,
+      "end_line": 2552,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "focus_active_item",
+      "source_line": 2554,
+      "end_line": 2559,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "split",
+      "source_line": 2561,
+      "end_line": 2586,
+      "test_only": false,
+      "body_comments": [
+        "// MovePane with only one pane present behaves like a SplitEmpty in the opposite direction",
+        "// ensure that we focus the moved pane",
+        "// in this case we know that the window is the same as the active_item"
+      ]
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "toolbar",
+      "source_line": 2588,
+      "end_line": 2590,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "remove_navigation_history_paths",
+      "source_line": 2592,
+      "end_line": 2614,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "handle_deleted_project_item",
+      "source_line": 2616,
+      "end_line": 2636,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "update_toolbar",
+      "source_line": 2638,
+      "end_line": 2646,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "update_status_bar",
+      "source_line": 2648,
+      "end_line": 2663,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "entry_abs_path",
+      "source_line": 2665,
+      "end_line": 2679,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "icon_color",
+      "source_line": 2681,
+      "end_line": 2687,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "toggle_pin_tab",
+      "source_line": 2689,
+      "end_line": 2699,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "unpin_all_tabs",
+      "source_line": 2701,
+      "end_line": 2713,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "pin_tab_at",
+      "source_line": 2715,
+      "end_line": 2717,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "unpin_tab_at",
+      "source_line": 2719,
+      "end_line": 2721,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "change_tab_pin_state",
+      "source_line": 2723,
+      "end_line": 2779,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "is_tab_pinned",
+      "source_line": 2781,
+      "end_line": 2783,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "has_unpinned_tabs",
+      "source_line": 2785,
+      "end_line": 2787,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "activate_unpinned_tab",
+      "source_line": 2789,
+      "end_line": 2801,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "tab_icon_element",
+      "source_line": 2803,
+      "end_line": 2849,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "render_tab",
+      "source_line": 2851,
+      "end_line": 3480,
+      "test_only": false,
+      "body_comments": [
+        "// Dispatch action directly through the focus handle to avoid",
+        "// relay_action's intermediate focus step which can interfere",
+        "// with inline editors.",
+        "// We make this optional, instead of using disabled as to not overwhelm the context menu unnecessarily",
+        "// Add custom item-specific actions"
+      ]
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "render_tab_bar",
+      "source_line": 3482,
+      "end_line": 3583,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "configure_tab_bar_start",
+      "source_line": 3585,
+      "end_line": 3613,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "render_single_row_tab_bar",
+      "source_line": 3615,
+      "end_line": 3651,
+      "test_only": false,
+      "body_comments": [
+        "// We need to check both because offset returns delta values even when the scroll handle is not scrollable",
+        "// Avoid flickering when max_offset is very small (< 2px).",
+        "// The border adds 1-2px which can push max_offset back to 0, creating a loop."
+      ]
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "render_two_row_tab_bar",
+      "source_line": 3653,
+      "end_line": 3692,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "render_unpinned_tabs_container",
+      "source_line": 3694,
+      "end_line": 3710,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "render_tab_bar_drop_target",
+      "source_line": 3712,
+      "end_line": 3757,
+      "test_only": false,
+      "body_comments": [
+        "// HACK: This empty child is currently necessary to force the drop target to appear",
+        "// despite us setting a min width above."
+      ]
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "render_pinned_tab_bar_drop_target",
+      "source_line": 3759,
+      "end_line": 3803,
+      "test_only": false,
+      "body_comments": [
+        "// HACK: This empty child is currently necessary to force the drop target to appear",
+        "// despite us setting a min width above."
+      ]
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "set_zoomed",
+      "source_line": 3805,
+      "end_line": 3808,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "is_zoomed",
+      "source_line": 3810,
+      "end_line": 3812,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "handle_drag_move",
+      "source_line": 3814,
+      "end_line": 3866,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "handle_tab_drop",
+      "source_line": 3868,
+      "end_line": 3965,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "handle_pinned_tab_bar_drop",
+      "source_line": 3967,
+      "end_line": 4019,
+      "test_only": false,
+      "body_comments": [
+        "// If the tab ended up at or after pinned_tab_count, it's not pinned",
+        "// so we pin it now",
+        "// Move item to pinned area if needed",
+        "// Update active_item_index to follow the moved item",
+        "// Item moved left past the active item",
+        "// Item moved right past the active item"
+      ]
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "handle_dragged_selection_drop",
+      "source_line": 4021,
+      "end_line": 4040,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "handle_project_entry_drop",
+      "source_line": 4042,
+      "end_line": 4118,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "handle_external_paths_drop",
+      "source_line": 4120,
+      "end_line": 4254,
+      "test_only": false,
+      "body_comments": [
+        "// `fs` is the host's file system even for remote projects, so probe the paths as they were dropped, before translating them to the remote's path style."
+      ]
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "display_nav_history_buttons",
+      "source_line": 4256,
+      "end_line": 4258,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "pinned_item_ids",
+      "source_line": 4260,
+      "end_line": 4272,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "clean_item_ids",
+      "source_line": 4274,
+      "end_line": 4284,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "to_the_side_item_ids",
+      "source_line": 4286,
+      "end_line": 4300,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "multibuffer_item_ids",
+      "source_line": 4302,
+      "end_line": 4307,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "drag_split_direction",
+      "source_line": 4309,
+      "end_line": 4311,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Pane",
+      "rust_name": "set_zoom_out_on_close",
+      "source_line": 4313,
+      "end_line": 4315,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "default_render_tab_bar_buttons",
+      "source_line": 4318,
+      "end_line": 4408,
+      "test_only": false,
+      "body_comments": [
+        "// Ideally we would return a vec of elements here to pass directly to the [TabBar]'s",
+        "// `end_slot`, but due to needing a view here that isn't possible.",
+        "// Instead we need to replicate the spacing from the [TabBar]'s `end_slot` here."
+      ]
+    },
+    {
+      "rust_owner": "impl Focusable for Pane",
+      "rust_name": "focus_handle",
+      "source_line": 4411,
+      "end_line": 4413,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Render for Pane",
+      "rust_name": "render",
+      "source_line": 4417,
+      "end_line": 4736,
+      "test_only": false,
+      "body_comments": [
+        "// WSL remotes accept dropped host files too, since their paths can be translated with `wslpath`; see `Pane::handle_external_paths_drop`.",
+        "// When no entry is found, which is the case when",
+        "// working with an unsaved buffer, or the worktree",
+        "// is not visible, for example, a file that doesn't",
+        "// belong to an open project, we can't reveal the",
+        "// entry but we still want to activate the project",
+        "// panel.",
+        "// main content",
+        "// drag target"
+      ]
+    },
+    {
+      "rust_owner": "impl ItemNavHistory",
+      "rust_name": "is_preview_item",
+      "source_line": 4740,
+      "end_line": 4742,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ItemNavHistory",
+      "rust_name": "push",
+      "source_line": 4744,
+      "end_line": 4759,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ItemNavHistory",
+      "rust_name": "navigation_entry",
+      "source_line": 4761,
+      "end_line": 4769,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ItemNavHistory",
+      "rust_name": "push_tag",
+      "source_line": 4771,
+      "end_line": 4775,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ItemNavHistory",
+      "rust_name": "pop_backward",
+      "source_line": 4777,
+      "end_line": 4779,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ItemNavHistory",
+      "rust_name": "push_path",
+      "source_line": 4781,
+      "end_line": 4793,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NavHistory",
+      "rust_name": "for_each_entry",
+      "source_line": 4797,
+      "end_line": 4819,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NavHistory",
+      "rust_name": "set_mode",
+      "source_line": 4821,
+      "end_line": 4823,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NavHistory",
+      "rust_name": "mode",
+      "source_line": 4825,
+      "end_line": 4827,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NavHistory",
+      "rust_name": "disable",
+      "source_line": 4829,
+      "end_line": 4831,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NavHistory",
+      "rust_name": "enable",
+      "source_line": 4833,
+      "end_line": 4835,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NavHistory",
+      "rust_name": "clear",
+      "source_line": 4837,
+      "end_line": 4857,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NavHistory",
+      "rust_name": "pop",
+      "source_line": 4859,
+      "end_line": 4874,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NavHistory",
+      "rust_name": "push",
+      "source_line": 4876,
+      "end_line": 4954,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NavHistory",
+      "rust_name": "remove_item",
+      "source_line": 4956,
+      "end_line": 4960,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NavHistory",
+      "rust_name": "remove_items",
+      "source_line": 4962,
+      "end_line": 4968,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NavHistory",
+      "rust_name": "rename_item",
+      "source_line": 4970,
+      "end_line": 4982,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NavHistory",
+      "rust_name": "path_for_item",
+      "source_line": 4984,
+      "end_line": 4986,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NavHistory",
+      "rust_name": "push_tag",
+      "source_line": 4988,
+      "end_line": 4994,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NavHistory",
+      "rust_name": "pop_tag",
+      "source_line": 4996,
+      "end_line": 5021,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NavHistoryState",
+      "rust_name": "did_update",
+      "source_line": 5025,
+      "end_line": 5031,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl NavHistoryState",
+      "rust_name": "retain_entries",
+      "source_line": 5033,
+      "end_line": 5047,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "dirty_message_for",
+      "source_line": 5050,
+      "end_line": 5065,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "tab_details",
+      "source_line": 5067,
+      "end_line": 5071,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "render_item_indicator",
+      "source_line": 5073,
+      "end_line": 5083,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Render for DraggedTab",
+      "rust_name": "render",
+      "source_line": 5086,
+      "end_line": 5110,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// A selected entry in e.g. project panel.",
+      "line": 58
+    },
+    {
+      "text": "/// A group of selected entries from project panel.",
+      "line": 65
+    },
+    {
+      "text": "/// write all files (even if unchanged)",
+      "line": 85
+    },
+    {
+      "text": "/// prompt before overwriting on-disk changes",
+      "line": 86
+    },
+    {
+      "text": "/// same as Save, but always formats regardless of the format_on_save setting",
+      "line": 88
+    },
+    {
+      "text": "/// same as Save, but without auto formatting",
+      "line": 90
+    },
+    {
+      "text": "/// write any files that have local changes",
+      "line": 92
+    },
+    {
+      "text": "/// prompt before overwriting on-disk changes",
+      "line": 93
+    },
+    {
+      "text": "/// always prompt for a new path",
+      "line": 95
+    },
+    {
+      "text": "/// prompt \"you have unsaved changes\" before writing",
+      "line": 97
+    },
+    {
+      "text": "/// write all dirty files, don't prompt on conflict",
+      "line": 99
+    },
+    {
+      "text": "/// skip all save-related behavior",
+      "line": 101
+    },
+    {
+      "text": "/// Activates a specific item in the pane by its index.",
+      "line": 105
+    },
+    {
+      "text": "/// Closes the currently active item in the pane.",
+      "line": 110
+    },
+    {
+      "text": "/// Closes all inactive items in the pane.",
+      "line": 121
+    },
+    {
+      "text": "/// Closes all multibuffers in the pane.",
+      "line": 133
+    },
+    {
+      "text": "/// Closes all items in the pane.",
+      "line": 144
+    },
+    {
+      "text": "/// Closes all items that have no unsaved changes.",
+      "line": 155
+    },
+    {
+      "text": "/// Closes all items to the right of the current item.",
+      "line": 164
+    },
+    {
+      "text": "/// Closes all items to the left of the current item.",
+      "line": 173
+    },
+    {
+      "text": "/// Reveals the current item in the project panel.",
+      "line": 182
+    },
+    {
+      "text": "/// Opens the search interface with the specified configuration.",
+      "line": 191
+    },
+    {
+      "text": "/// Clone the current pane.",
+      "line": 217
+    },
+    {
+      "text": "/// Create an empty new pane.",
+      "line": 220
+    },
+    {
+      "text": "/// Move the item into a new pane. This will map to nop if only one pane exists.",
+      "line": 222
+    },
+    {
+      "text": "/// Activates the previous item in the pane.",
+      "line": 249
+    },
+    {
+      "text": "/// Whether to wrap from the first item to the last item.",
+      "line": 254
+    },
+    {
+      "text": "/// Activates the next item in the pane.",
+      "line": 265
+    },
+    {
+      "text": "/// Whether to wrap from the last item to the first item.",
+      "line": 270
+    },
+    {
+      "text": "/// Activates the last item in the pane.",
+      "line": 284
+    },
+    {
+      "text": "/// Switches to the alternate file.",
+      "line": 286
+    },
+    {
+      "text": "/// Navigates back in history.",
+      "line": 288
+    },
+    {
+      "text": "/// Navigates forward in history.",
+      "line": 290
+    },
+    {
+      "text": "/// Navigates back in the tag stack.",
+      "line": 292
+    },
+    {
+      "text": "/// Navigates forward in the tag stack.",
+      "line": 294
+    },
+    {
+      "text": "/// Joins this pane into the next pane.",
+      "line": 296
+    },
+    {
+      "text": "/// Joins all panes into one.",
+      "line": 298
+    },
+    {
+      "text": "/// Reopens the most recently closed item.",
+      "line": 300
+    },
+    {
+      "text": "/// Splits the pane to the left, moving the current item.",
+      "line": 302
+    },
+    {
+      "text": "/// Splits the pane upward, moving the current item.",
+      "line": 304
+    },
+    {
+      "text": "/// Splits the pane to the right, moving the current item.",
+      "line": 306
+    },
+    {
+      "text": "/// Splits the pane downward, moving the current item.",
+      "line": 308
+    },
+    {
+      "text": "/// Swaps the current item with the one to the left.",
+      "line": 310
+    },
+    {
+      "text": "/// Swaps the current item with the one to the right.",
+      "line": 312
+    },
+    {
+      "text": "/// Toggles preview mode for the current tab.",
+      "line": 314
+    },
+    {
+      "text": "/// Toggles pin status for the current tab.",
+      "line": 316
+    },
+    {
+      "text": "/// Unpins all tabs in the pane.",
+      "line": 318
+    },
+    {
+      "text": "/// A container for 0 to many items that are open in the workspace.",
+      "line": 395
+    },
+    {
+      "text": "/// Treats all items uniformly via the [`ItemHandle`] trait, whether it's an editor, search results multibuffer, terminal or something else,",
+      "line": 396
+    },
+    {
+      "text": "/// responsible for managing item tabs, focus and zoom states and drag and drop features.",
+      "line": 397
+    },
+    {
+      "text": "/// Can be split, see `PaneGroup` for more details.",
+      "line": 398
+    },
+    {
+      "text": "/// This is set to true if a user scroll has occurred more recently than a system scroll",
+      "line": 437
+    },
+    {
+      "text": "/// We want to suppress certain system scrolls when the user has intentionally scrolled",
+      "line": 438
+    },
+    {
+      "text": "/// Is None if navigation buttons are permanently turned off (and should not react to setting changes).",
+      "line": 440
+    },
+    {
+      "text": "/// Otherwise, when `display_nav_history_buttons` is Some, it determines whether nav buttons should be displayed.",
+      "line": 441
+    },
+    {
+      "text": "/// If a certain project item wants to get recreated with specific data, it can persist its data before the recreation here.",
+      "line": 452
+    },
+    {
+      "text": "/// Row position for Neovim-style deduplication. When set, entries with the",
+      "line": 509
+    },
+    {
+      "text": "/// same item and row are considered duplicates and deduplicated.",
+      "line": 510
+    },
+    {
+      "text": "// We not only check whether our focus handle contains focus, but also",
+      "line": 659
+    },
+    {
+      "text": "// whether the active item might have focus, because we might have just activated an item",
+      "line": 660
+    },
+    {
+      "text": "// that hasn't rendered yet.",
+      "line": 661
+    },
+    {
+      "text": "// Before the next render, we might transfer focus",
+      "line": 662
+    },
+    {
+      "text": "// to the item, and `focus_handle.contains_focus` returns false because the `active_item`",
+      "line": 663
+    },
+    {
+      "text": "// is not hooked up to us in the dispatch tree.",
+      "line": 664
+    },
+    {
+      "text": "// Schedule a redraw next frame, so that the focus changes below take effect",
+      "line": 688
+    },
+    {
+      "text": "// Pane was focused directly. We need to either focus a view inside the active item,",
+      "line": 693
+    },
+    {
+      "text": "// or focus the active item itself",
+      "line": 694
+    },
+    {
+      "text": "/// Promotes the item with the given ID to not be a preview item.",
+      "line": 1001
+    },
+    {
+      "text": "/// This does nothing if it wasn't already a preview item.",
+      "line": 1002
+    },
+    {
+      "text": "/// Marks the item with the given ID as the preview item.",
+      "line": 1010
+    },
+    {
+      "text": "/// This will be ignored if the global setting `preview_tabs` is disabled.",
+      "line": 1011
+    },
+    {
+      "text": "///",
+      "line": 1012
+    },
+    {
+      "text": "/// The old preview item (if there was one) is closed and its index is returned.",
+      "line": 1013
+    },
+    {
+      "text": "/// Marks the item with the given ID as the preview item.",
+      "line": 1025
+    },
+    {
+      "text": "/// This will be ignored if the global setting `preview_tabs` is disabled.",
+      "line": 1026
+    },
+    {
+      "text": "///",
+      "line": 1027
+    },
+    {
+      "text": "/// This is a low-level method. Prefer `unpreview_item_if_preview()` or `set_new_preview_item()`.",
+      "line": 1028
+    },
+    {
+      "text": "/// Should only be used when deserializing a pane.",
+      "line": 1036
+    },
+    {
+      "text": "// If the item is being opened as preview and we have an existing preview tab,",
+      "line": 1134
+    },
+    {
+      "text": "// open the new item in the position of the existing preview tab.",
+      "line": 1135
+    },
+    {
+      "text": "// A special case that won't ever get a `project_entry_id` but has to be deduplicated nonetheless.",
+      "line": 1143
+    },
+    {
+      "text": "// If no destination index is specified, add or move the item after the",
+      "line": 1250
+    },
+    {
+      "text": "// active item (or at the start of tab bar, if the active item is pinned)",
+      "line": 1251
+    },
+    {
+      "text": "// Does the item already exist?",
+      "line": 1263
+    },
+    {
+      "text": "// If the item already exists, move it to the desired destination and activate it",
+      "line": 1285
+    },
+    {
+      "text": "// If the caller didn't specify a destination and the added item is already",
+      "line": 1290
+    },
+    {
+      "text": "// the active one, don't move it",
+      "line": 1291
+    },
+    {
+      "text": "// only new adds or replaced items should be treated as \"added\". treating existing items as \"added\" would cause listeners",
+      "line": 1335
+    },
+    {
+      "text": "// like markdown auto preview to treat a pane move as a new item / fresh open.",
+      "line": 1336
+    },
+    {
+      "text": "// Close the window when there's no active items to close, if configured",
+      "line": 1603
+    },
+    {
+      "text": "// Activate any non-pinned tab in same pane",
+      "line": 1614
+    },
+    {
+      "text": "// Activate any non-pinned tab in different pane",
+      "line": 1625
+    },
+    {
+      "text": "// The active item in this case is the settings.json file, which should be protected from being closed",
+      "line": 1833
+    },
+    {
+      "text": "// Close least recently used items to reach target count.",
+      "line": 1858
+    },
+    {
+      "text": "// The target count is allowed to be exceeded, as we protect pinned",
+      "line": 1859
+    },
+    {
+      "text": "// items, dirty items, and sometimes, the active item.",
+      "line": 1860
+    },
+    {
+      "text": "// The sort and reverse is necessary since we remove items",
+      "line": 1885
+    },
+    {
+      "text": "// using their index position, hence removing from the end",
+      "line": 1886
+    },
+    {
+      "text": "// of the list first to avoid changing indexes.",
+      "line": 1887
+    },
+    {
+      "text": "// Usually when you close an item that has unsaved changes, we prompt you to",
+      "line": 1895
+    },
+    {
+      "text": "// save it. That said, if you still have the buffer open in a different pane",
+      "line": 1896
+    },
+    {
+      "text": "// we can close this one without fear of losing data.",
+      "line": 1897
+    },
+    {
+      "text": "// Find the items to close.",
+      "line": 1956
+    },
+    {
+      "text": "// Put the currently active item at the end, because if the currently active item is not closed last",
+      "line": 1968
+    },
+    {
+      "text": "// closing the currently active item will cause the focus to switch to another item",
+      "line": 1969
+    },
+    {
+      "text": "// This will cause Zed to expand the content of the currently active item",
+      "line": 1970
+    },
+    {
+      "text": "//",
+      "line": 1971
+    },
+    {
+      "text": "// Beyond that sort in order of project path, with untitled files and multibuffers coming last.",
+      "line": 1972
+    },
+    {
+      "text": "// Remove the item from the pane.",
+      "line": 2061
+    },
+    {
+      "text": "// We didn't have a valid activation history entry, so fallback",
+      "line": 2151
+    },
+    {
+      "text": "// to activating the item to the left",
+      "line": 2152
+    },
+    {
+      "text": "// when saving a single buffer, we ignore whether or not it's dirty.",
+      "line": 2288
+    },
+    {
+      "text": "// Don't save this file - reload from disk to discard changes",
+      "line": 2414
+    },
+    {
+      "text": "// Cancel",
+      "line": 2430
+    },
+    {
+      "text": "// MovePane with only one pane present behaves like a SplitEmpty in the opposite direction",
+      "line": 2569
+    },
+    {
+      "text": "// ensure that we focus the moved pane",
+      "line": 2575
+    },
+    {
+      "text": "// in this case we know that the window is the same as the active_item",
+      "line": 2576
+    },
+    {
+      "text": "// Dispatch action directly through the focus handle to avoid",
+      "line": 2945
+    },
+    {
+      "text": "// relay_action's intermediate focus step which can interfere",
+      "line": 2946
+    },
+    {
+      "text": "// with inline editors.",
+      "line": 2947
+    },
+    {
+      "text": "// We make this optional, instead of using disabled as to not overwhelm the context menu unnecessarily",
+      "line": 3175
+    },
+    {
+      "text": "// Add custom item-specific actions",
+      "line": 3469
+    },
+    {
+      "text": "// We need to check both because offset returns delta values even when the scroll handle is not scrollable",
+      "line": 3635
+    },
+    {
+      "text": "// Avoid flickering when max_offset is very small (< 2px).",
+      "line": 3637
+    },
+    {
+      "text": "// The border adds 1-2px which can push max_offset back to 0, creating a loop.",
+      "line": 3638
+    },
+    {
+      "text": "// HACK: This empty child is currently necessary to force the drop target to appear",
+      "line": 3722
+    },
+    {
+      "text": "// despite us setting a min width above.",
+      "line": 3723
+    },
+    {
+      "text": "// HACK: This empty child is currently necessary to force the drop target to appear",
+      "line": 3768
+    },
+    {
+      "text": "// despite us setting a min width above.",
+      "line": 3769
+    },
+    {
+      "text": "// If the tab ended up at or after pinned_tab_count, it's not pinned",
+      "line": 3985
+    },
+    {
+      "text": "// so we pin it now",
+      "line": 3986
+    },
+    {
+      "text": "// Move item to pinned area if needed",
+      "line": 3991
+    },
+    {
+      "text": "// Update active_item_index to follow the moved item",
+      "line": 3996
+    },
+    {
+      "text": "// Item moved left past the active item",
+      "line": 4002
+    },
+    {
+      "text": "// Item moved right past the active item",
+      "line": 4007
+    },
+    {
+      "text": "// `fs` is the host's file system even for remote projects, so probe the paths as they were dropped, before translating them to the remote's path style.",
+      "line": 4166
+    },
+    {
+      "text": "// Ideally we would return a vec of elements here to pass directly to the [TabBar]'s",
+      "line": 4331
+    },
+    {
+      "text": "// `end_slot`, but due to needing a view here that isn't possible.",
+      "line": 4332
+    },
+    {
+      "text": "// Instead we need to replicate the spacing from the [TabBar]'s `end_slot` here.",
+      "line": 4334
+    },
+    {
+      "text": "// WSL remotes accept dropped host files too, since their paths can be translated with `wslpath`; see `Pane::handle_external_paths_drop`.",
+      "line": 4433
+    },
+    {
+      "text": "// When no entry is found, which is the case when",
+      "line": 4584
+    },
+    {
+      "text": "// working with an unsaved buffer, or the worktree",
+      "line": 4585
+    },
+    {
+      "text": "// is not visible, for example, a file that doesn't",
+      "line": 4586
+    },
+    {
+      "text": "// belong to an open project, we can't reveal the",
+      "line": 4587
+    },
+    {
+      "text": "// entry but we still want to activate the project",
+      "line": 4588
+    },
+    {
+      "text": "// panel.",
+      "line": 4589
+    },
+    {
+      "text": "// main content",
+      "line": 4606
+    },
+    {
+      "text": "// drag target",
+      "line": 4658
+    }
+  ],
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 5112
+    }
+  ],
+  "production_lines": 5112,
+  "production_bytes": 198276,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 5113,
+      "end_line": 9963
+    }
+  ]
+}

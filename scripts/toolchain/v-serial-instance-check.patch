@@ -1,0 +1,14 @@
+diff --git a/vlib/v/driver/driver.v b/vlib/v/driver/driver.v
+index fbfedb0f..d772545b 100644
+--- a/vlib/v/driver/driver.v
++++ b/vlib/v/driver/driver.v
+@@ -13571,0 +13572,9 @@ pub fn run(args []string) {
++			if no_parallel {
++				// Keep serial builds from retaining the instance-check child's tree
++				// beside transform. Run the same checks and drain them before proceeding.
++				instance_check_status := program_instance_check.finish()
++				program_instance_check = ProgramInstanceCheck{}
++				if instance_check_status > 0 {
++					exit(instance_check_status)
++				}
++			}

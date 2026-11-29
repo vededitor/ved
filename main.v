@@ -17,11 +17,17 @@ import devcontainer
 import zedapp
 import gpuiwindow
 import acpv1
+import workspacepane
+import acpv2
+import gitgraph
 
 fn main() {
 	$if !ownership ? {
 		$compile_error('Build this port with V -ownership; see scripts/build.sh')
 	}
+	println(workspacepane.example_summary())
+	println(acpv2.example_summary())
+	println(gitgraph.example_summary())
 	acp_defaults := acpv1.AcpConnectionDefaults.new(none, {
 		'model': acpv1.AgentConfigOptionValue{ value_id: 'example-model' }
 		'fast':  acpv1.AgentConfigOptionValue{ kind: .boolean, boolean: true }

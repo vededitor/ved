@@ -1,0 +1,263 @@
+{
+  "source": "crates/agent_servers/src/acp/v2.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "constructors": [
+    {
+      "rust_struct": "SessionInitialization",
+      "fields": [
+        {
+          "rust_field": "task",
+          "v_state": "Operation and caller TaskRecord registry"
+        },
+        {
+          "rust_field": "request_id",
+          "v_state": "request_id"
+        },
+        {
+          "rust_field": "cancellation",
+          "v_state": "RpcRuntime request cancellation record"
+        }
+      ]
+    },
+    {
+      "rust_struct": "SessionContext",
+      "fields": [
+        {
+          "rust_field": "cwd",
+          "v_state": "cwd"
+        },
+        {
+          "rust_field": "additional_directories",
+          "v_state": "additional_directories"
+        },
+        {
+          "rust_field": "mcp_servers",
+          "v_state": "mcp_servers"
+        }
+      ]
+    },
+    {
+      "rust_struct": "SessionOwner",
+      "fields": [
+        {
+          "rust_field": "thread",
+          "v_state": "thread_id and canonical ThreadState native lease"
+        },
+        {
+          "rust_field": "project_entity_id",
+          "v_state": "project_entity_id"
+        },
+        {
+          "rust_field": "context",
+          "v_state": "context"
+        },
+        {
+          "rust_field": "history_loaded",
+          "v_state": "history_loaded"
+        },
+        {
+          "rust_field": "initialization",
+          "v_state": "initialization"
+        },
+        {
+          "rust_field": "closing",
+          "v_state": "closing"
+        }
+      ]
+    },
+    {
+      "rust_struct": "AcpV2Connection",
+      "fields": [
+        {
+          "rust_field": "id",
+          "v_state": "id"
+        },
+        {
+          "rust_field": "connection",
+          "v_state": "rpc and runtime.connection_handle"
+        },
+        {
+          "rust_field": "initialize_request",
+          "v_state": "initialize_request_value"
+        },
+        {
+          "rust_field": "initialize_response",
+          "v_state": "initialize_response_value"
+        },
+        {
+          "rust_field": "auth_status",
+          "v_state": "auth_status_enabled/value/revision/generation"
+        },
+        {
+          "rust_field": "agent_server_store",
+          "v_state": "agent_server_store_id (weak)"
+        },
+        {
+          "rust_field": "request_elicitations",
+          "v_state": "elicitation_store_id/native_lease/strong_refs"
+        },
+        {
+          "rust_field": "debug_log",
+          "v_state": "debug_messages"
+        },
+        {
+          "rust_field": "dispatch_tx",
+          "v_state": "rpc FIFO gates and native requests"
+        },
+        {
+          "rust_field": "sessions",
+          "v_state": "sessions"
+        },
+        {
+          "rust_field": "pending_session_updates",
+          "v_state": "pending_creation_scopes and sibling NativeAdapter pending operations"
+        },
+        {
+          "rust_field": "session_owners",
+          "v_state": "session_owners"
+        },
+        {
+          "rust_field": "runtime",
+          "v_state": "runtime"
+        }
+      ]
+    },
+    {
+      "rust_struct": "ConnectionRuntime",
+      "fields": [
+        {
+          "rust_field": "_client",
+          "v_state": "client_runtime"
+        },
+        {
+          "rust_field": "_stderr_task",
+          "v_state": "stderr_task"
+        },
+        {
+          "rust_field": "_wait_task",
+          "v_state": "wait_task"
+        },
+        {
+          "rust_field": "_child",
+          "v_state": "child and installation_lease"
+        },
+        {
+          "rust_field": "_quit_subscription",
+          "v_state": "quit_subscription"
+        }
+      ]
+    },
+    {
+      "rust_struct": "StdioStartup",
+      "fields": [
+        {
+          "rust_field": "child",
+          "v_state": "child"
+        },
+        {
+          "rust_field": "stderr_task",
+          "v_state": "stderr_task"
+        },
+        {
+          "rust_field": "runtime",
+          "v_state": "runtime"
+        },
+        {
+          "rust_field": "drain",
+          "v_state": "drain_sender"
+        }
+      ]
+    },
+    {
+      "rust_struct": "V2SessionList",
+      "fields": [
+        {
+          "rust_field": "connection",
+          "v_state": "borrowed canonical connection and rpc"
+        },
+        {
+          "rust_field": "dispatch_tx",
+          "v_state": "borrowed canonical rpc/native queues"
+        },
+        {
+          "rust_field": "sessions",
+          "v_state": "borrowed canonical sessions"
+        },
+        {
+          "rust_field": "supports_delete",
+          "v_state": "delete_supported"
+        }
+      ]
+    },
+    {
+      "rust_struct": "V2SessionConfigOptions",
+      "fields": [
+        {
+          "rust_field": "session_id",
+          "v_state": "session_id"
+        },
+        {
+          "rust_field": "thread",
+          "v_state": "thread_id (weak)"
+        },
+        {
+          "rust_field": "sessions",
+          "v_state": "borrowed canonical sessions"
+        },
+        {
+          "rust_field": "owners",
+          "v_state": "borrowed canonical session_owners"
+        },
+        {
+          "rust_field": "options",
+          "v_state": "cell_id in canonical config_cells"
+        },
+        {
+          "rust_field": "connection",
+          "v_state": "borrowed canonical rpc"
+        },
+        {
+          "rust_field": "dispatch_tx",
+          "v_state": "borrowed canonical rpc/native queues"
+        }
+      ]
+    },
+    {
+      "rust_struct": "V2SessionSubmissions",
+      "fields": [
+        {
+          "rust_field": "session_id",
+          "v_state": "session_id"
+        },
+        {
+          "rust_field": "sessions",
+          "v_state": "borrowed canonical sessions"
+        },
+        {
+          "rust_field": "owners",
+          "v_state": "borrowed canonical session_owners"
+        },
+        {
+          "rust_field": "capabilities",
+          "v_state": "capabilities"
+        },
+        {
+          "rust_field": "connection",
+          "v_state": "borrowed canonical rpc"
+        },
+        {
+          "rust_field": "dispatch_tx",
+          "v_state": "borrowed canonical rpc/native queues"
+        }
+      ]
+    }
+  ],
+  "additional_native_constructors": [
+    "ActionLog::new",
+    "AcpThread::new",
+    "ClientContext",
+    "ElicitationStore::default",
+    "Client.v2().name(\"zed-v2\")"
+  ],
+  "constructor_adapter": "NativeKind.create_thread and TransportKind.start_client preserve all source constructor inputs and return actual owned native captures."
+}

@@ -2,13 +2,24 @@
   "repository": "https://github.com/vlang/v",
   "commit": "7fc0a72b4dedc8855ccb539f41831ba0ecb49a76",
   "reported_version": "V 0.5.2 7fc0a72",
-  "required_flags": ["-ownership", "-enable-globals"],
-  "imported_module_build_flags": ["-nocache"],
-  "combined_build_flags": ["-nocache", "-no-parallel"],
-  "ownership_compiler_bootstrap": "./v -d ownership -gc none -prealloc -nocache -no-parallel -o v_ownership cmd/v",
+  "required_flags": [
+    "-ownership",
+    "-enable-globals"
+  ],
+  "imported_module_build_flags": [
+    "-nocache"
+  ],
+  "combined_build_flags": [
+    "-nocache",
+    "-no-parallel"
+  ],
+  "ownership_compiler_bootstrap": "./v -d ownership -gc none -prealloc -nocache -no-parallel -o v_ownership_serial cmd/v",
   "compiler_runtime_patch": "scripts/toolchain/v-prealloc-map-rehash.patch",
   "compiler_runtime_patch_command": "git apply --unidiff-zero /absolute/path/to/zed.v/scripts/toolchain/v-prealloc-map-rehash.patch",
   "ownership_compiler_note": "Apply the recorded minimal runtime patch before the explicit bootstrap. The automatic cached ownership compiler uses -prealloc; its reallocation path copies the new allocation size from the smaller old buffer and can crash while growing the large AST-visited map. The patch allocates fresh zeroed map metadata before rebuilding it from the unchanged dense entries. It changes no ownership checks. Compiler builds enable preallocation by default; an explicit -no-prealloc bootstrap avoided that path but its combined build was terminated with exit 137 in this workspace. The standalone settings library builds without this patch. Target builds retain -ownership.",
   "imported_module_cache_note": "The pinned compiler emits mismatched C optional types while caching the imported ACP module for a conversation shared-library build. Compile the conversation library and example with -nocache; ownership checking remains enabled.",
-  "ownership_documentation": "https://github.com/vlang/v/blob/7fc0a72b4dedc8855ccb539f41831ba0ecb49a76/doc/ownership.md"
+  "ownership_documentation": "https://github.com/vlang/v/blob/7fc0a72b4dedc8855ccb539f41831ba0ecb49a76/doc/ownership.md",
+  "compiler_scheduling_patch": "scripts/toolchain/v-serial-instance-check.patch",
+  "compiler_scheduling_patch_command": "git apply --unidiff-zero /absolute/path/to/zed.v/scripts/toolchain/v-serial-instance-check.patch",
+  "compiler_scheduling_note": "The pinned driver starts a generic-instance check child alongside transformation even under -no-parallel. This scheduling-only patch drains and joins that same child before transformation in serial builds, clears its handle, and propagates every positive nonzero child exit. It retains all generic, library-instance and ownership checks. Other build modes keep their original scheduling."
 }

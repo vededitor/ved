@@ -318,6 +318,39 @@ def check_zed_app_comments_and_actions():
     print('zedapp: all 89 production comments and 17 action declarations preserved.')
     return True
 
+def check_ranked_comments_and_macros(module, prefix, source_name, comment_count, last_line, minimum_macros=0):
+    """Check the next parallel ports' exact source ledgers without running tests."""
+    inventory=json.loads((ROOT/'docs'/f'{prefix}_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'docs'/f'{prefix}_comment_preservation.json').read_text())
+    mapping=json.loads((ROOT/'docs'/f'{prefix}_translation_map.json').read_text())
+    expected=[(c['line'],c['text']) for c in inventory['comments']]
+    actual=[(c['source_line'],c['text']) for c in ledger['comments']]
+    if len(expected)!=comment_count or expected!=actual:
+        print(f'{module}: expected all {comment_count} source comments in order');return False
+    if inventory['production_sections']!=[{'start_line':1,'end_line':last_line}]:
+        print(f'{module}: incorrect production boundary');return False
+    for comment in ledger['comments']:
+        marker=comment.get('marker',f"{source_name}:{comment['source_line']}")
+        files=comment.get('v_files') or [comment['v_file']]
+        block='// '+marker+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
+        if not any(block in (ROOT/path).read_text() for path in files):
+            print(f'{module}: missing preserved comment {marker}');return False
+    source_by_line={f['source_line']:f for f in inventory['functions']}
+    for item in mapping['functions']:
+        original=source_by_line[item['source_line']]
+        if bool(original.get('test_only'))!=(item['status']=='excluded_test'):
+            print(f"{module}: incorrect test exclusion at {item['source_line']}");return False
+        if item['status']!='excluded_test' and not item.get('v_symbols'):
+            print(f"{module}: production function lacks a V mapping at {item['source_line']}");return False
+    macros=mapping.get('macros',[])
+    found=declarations(module)
+    if len(macros)<minimum_macros or any(not macro.get('v_symbols') for macro in macros):
+        print(f'{module}: missing production macro mappings');return False
+    if any(symbol not in found for macro in macros for symbol in macro['v_symbols']):
+        print(f'{module}: missing translated macro symbols');return False
+    print(f'{module}: all {comment_count} source comments, test exclusions and {len(macros)} macro mappings preserved.')
+    return True
+
 if __name__=='__main__':
     results=[
         check('acpthread','translation_map.json','source_inventory.json'),
@@ -351,5 +384,11 @@ if __name__=='__main__':
         check_devcontainer_comments(),
         check('zedapp','zed_app_translation_map.json','zed_app_source_inventory.json',expected_production_count=59),
         check_zed_app_comments_and_actions(),
+        check('workspacepane','workspace_pane_translation_map.json','workspace_pane_source_inventory.json',expected_production_count=165),
+        check_ranked_comments_and_macros('workspacepane','workspace_pane','pane.rs',148,5112,minimum_macros=2),
+        check('acpv2','acpv2_translation_map.json','acpv2_source_inventory.json',expected_production_count=84),
+        check_ranked_comments_and_macros('acpv2','acpv2','v2.rs',30,2118),
+        check('gitgraph','git_graph_translation_map.json','git_graph_source_inventory.json',expected_production_count=151),
+        check_ranked_comments_and_macros('gitgraph','git_graph','git_graph.rs',109,5439,minimum_macros=1),
     ]
     sys.exit(0 if all(results) else 1)
