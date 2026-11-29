@@ -1,0 +1,1146 @@
+{
+  "source": "crates/language_models/src/provider/bedrock.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 98,
+      "marker": "bedrock.rs:L98:C001",
+      "text": "/// Credentials stored in the keychain for static authentication.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 99,
+      "marker": "bedrock.rs:L99:C002",
+      "text": "/// Region is handled separately since it's orthogonal to auth method.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 108,
+      "marker": "bedrock.rs:L108:C003",
+      "text": "/// Resolved authentication configuration for Bedrock.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 109,
+      "marker": "bedrock.rs:L109:C004",
+      "text": "/// Settings take priority over UX-provided credentials.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 112,
+      "marker": "bedrock.rs:L112:C005",
+      "text": "/// Use default AWS credential provider chain (IMDSv2, PodIdentity, env vars, etc.)",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 114,
+      "marker": "bedrock.rs:L114:C006",
+      "text": "/// Use AWS named profile from ~/.aws/credentials or ~/.aws/config",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 116,
+      "marker": "bedrock.rs:L116:C007",
+      "text": "/// Use AWS SSO profile",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 118,
+      "marker": "bedrock.rs:L118:C008",
+      "text": "/// Use IAM credentials (access key + secret + optional session token)",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 124,
+      "marker": "bedrock.rs:L124:C009",
+      "text": "/// Use Bedrock API Key (bearer token authentication)",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 129,
+      "marker": "bedrock.rs:L129:C010",
+      "text": "/// Convert stored credentials to the appropriate auth variant.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 130,
+      "marker": "bedrock.rs:L130:C011",
+      "text": "/// Prefers API key if present, otherwise uses IAM credentials.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 169,
+      "marker": "bedrock.rs:L169:C012",
+      "text": "/// IMDSv2, PodIdentity, env vars, etc.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 210,
+      "marker": "bedrock.rs:L210:C013",
+      "text": "/// The URL of the base AWS service.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 211,
+      "marker": "bedrock.rs:L211:C014",
+      "text": "///",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 212,
+      "marker": "bedrock.rs:L212:C015",
+      "text": "/// Right now we're just using this as the key to store the AWS credentials",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 213,
+      "marker": "bedrock.rs:L213:C016",
+      "text": "/// under in the keychain.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 216,
+      "marker": "bedrock.rs:L216:C017",
+      "text": "// These environment variables all use a `ZED_` prefix because we don't want to overwrite the user's AWS credentials.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 223,
+      "marker": "bedrock.rs:L223:C018",
+      "text": "/// AWS Regions where the `bedrock-mantle` endpoint is available.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 224,
+      "marker": "bedrock.rs:L224:C019",
+      "text": "/// See <https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-mantle.html#regions>.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 246,
+      "marker": "bedrock.rs:L246:C020",
+      "text": "/// Auth resolved for one request, shared by the Converse and Mantle APIs.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 335,
+      "marker": "bedrock.rs:L335:C021",
+      "text": "/// The resolved authentication method. Settings take priority over UX credentials.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 337,
+      "marker": "bedrock.rs:L337:C022",
+      "text": "/// A copy of the provider settings, replaced by the settings observer",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 338,
+      "marker": "bedrock.rs:L338:C023",
+      "text": "/// together with the auth and listing that depend on them.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 340,
+      "marker": "bedrock.rs:L340:C024",
+      "text": "/// Whether credentials came from environment variables (only relevant for static credentials)",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 345,
+      "marker": "bedrock.rs:L345:C025",
+      "text": "/// AWS credentials that expire, such as those from SSO, STS or a credential",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 346,
+      "marker": "bedrock.rs:L346:C026",
+      "text": "/// process, reused until shortly before they expire. Credentials without an",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 347,
+      "marker": "bedrock.rs:L347:C027",
+      "text": "/// expiry are resolved for every request instead, because the AWS SDK never",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 348,
+      "marker": "bedrock.rs:L348:C028",
+      "text": "/// rereads credential files and external tools rewrite them.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 350,
+      "marker": "bedrock.rs:L350:C029",
+      "text": "/// Incremented on every auth change, so credentials resolved for earlier",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 351,
+      "marker": "bedrock.rs:L351:C030",
+      "text": "/// auth are not cached once they arrive.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 356,
+      "marker": "bedrock.rs:L356:C031",
+      "text": "/// The last successful listing for the current auth, Region and endpoint.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 358,
+      "marker": "bedrock.rs:L358:C032",
+      "text": "/// Why the latest listing attempt failed, if it did.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 361,
+      "marker": "bedrock.rs:L361:C033",
+      "text": "/// What the public capability catalog says about Bedrock's models. It is",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 362,
+      "marker": "bedrock.rs:L362:C034",
+      "text": "/// empty until the catalog has loaded.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 376,
+      "marker": "bedrock.rs:L376:C035",
+      "text": "/// How long before expiry cached AWS credentials are replaced, so a request",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 377,
+      "marker": "bedrock.rs:L377:C036",
+      "text": "/// that streams for a while does not outlive them.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 380,
+      "marker": "bedrock.rs:L380:C037",
+      "text": "/// How long resolving AWS credentials may take before the request fails,",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 381,
+      "marker": "bedrock.rs:L381:C038",
+      "text": "/// matching the AWS SDK's default identity cache load timeout. Without it a",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 382,
+      "marker": "bedrock.rs:L382:C039",
+      "text": "/// hung credential process or metadata endpoint would stall the request.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 385,
+      "marker": "bedrock.rs:L385:C040",
+      "text": "/// The Bedrock bearer token the AWS SDK would find in the environment, looked",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 386,
+      "marker": "bedrock.rs:L386:C041",
+      "text": "/// up with `environment_variable`.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 387,
+      "marker": "bedrock.rs:L387:C042",
+      "text": "///",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 388,
+      "marker": "bedrock.rs:L388:C043",
+      "text": "/// Unless a token is configured explicitly, the SDK prefers this token over any",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 389,
+      "marker": "bedrock.rs:L389:C044",
+      "text": "/// AWS credentials when it builds a client, so it is honored before resolving",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 390,
+      "marker": "bedrock.rs:L390:C045",
+      "text": "/// credentials. Like the SDK, this checks the Bedrock-specific variable, then",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 391,
+      "marker": "bedrock.rs:L391:C046",
+      "text": "/// the generic one, and uses a set value even when it is empty.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 449,
+      "marker": "bedrock.rs:L449:C047",
+      "text": "/// Sets the auth method and drops credentials resolved for the old one.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 456,
+      "marker": "bedrock.rs:L456:C048",
+      "text": "/// Switches to `auth` and lists the models it can reach.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 471,
+      "marker": "bedrock.rs:L471:C049",
+      "text": "/// Whether requests go to a custom endpoint, which stands in for",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 472,
+      "marker": "bedrock.rs:L472:C050",
+      "text": "/// `bedrock-runtime` only. It does not serve the listing APIs, and",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 473,
+      "marker": "bedrock.rs:L473:C051",
+      "text": "/// credentials for it need not be valid for AWS.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 481,
+      "marker": "bedrock.rs:L481:C052",
+      "text": "/// Whether the models that the capability catalog names for the Region",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 482,
+      "marker": "bedrock.rs:L482:C053",
+      "text": "/// stand in for Bedrock's own listing: a custom endpoint does not serve",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 483,
+      "marker": "bedrock.rs:L483:C054",
+      "text": "/// one, and the credentials in use may not be allowed to ask for it.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 491,
+      "marker": "bedrock.rs:L491:C055",
+      "text": "// Dropping the previous task cancels its requests, so a listing for",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 492,
+      "marker": "bedrock.rs:L492:C056",
+      "text": "// earlier auth or settings is never applied.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 495,
+      "marker": "bedrock.rs:L495:C057",
+      "text": "// Dropping the catalog task as well cancels its fetch in flight, so",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 496,
+      "marker": "bedrock.rs:L496:C058",
+      "text": "// nothing fetched for the old sign-in is applied afterwards.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 511,
+      "marker": "bedrock.rs:L511:C059",
+      "text": "// One deadline covers every listing call and page, so a stalled call",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 512,
+      "marker": "bedrock.rs:L512:C060",
+      "text": "// cannot leave the model list loading forever.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 555,
+      "marker": "bedrock.rs:L555:C061",
+      "text": "/// Loads the capability catalog from disk, fetches it when that copy is",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 556,
+      "marker": "bedrock.rs:L556:C062",
+      "text": "/// missing or old, and then fetches it again every hour. The catalog is",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 557,
+      "marker": "bedrock.rs:L557:C063",
+      "text": "/// public, so the task does not depend on which credentials are in use.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 629,
+      "marker": "bedrock.rs:L629:C064",
+      "text": "// Reserve the position synchronously, even if the caller drops its result",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 630,
+      "marker": "bedrock.rs:L630:C065",
+      "text": "// or the executor polls a later save first.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 705,
+      "marker": "bedrock.rs:L705:C066",
+      "text": "/// Resolve authentication. Settings take priority over UX-provided credentials.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 717,
+      "marker": "bedrock.rs:L717:C067",
+      "text": "// Step 2: No settings auth method - try to load static credentials",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 721,
+      "marker": "bedrock.rs:L721:C068",
+      "text": "/// Load static credentials from environment variables or keychain.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 729,
+      "marker": "bedrock.rs:L729:C069",
+      "text": "// Try environment variables first",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 767,
+      "marker": "bedrock.rs:L767:C070",
+      "text": "// If we got auth from env vars, use it",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 777,
+      "marker": "bedrock.rs:L777:C071",
+      "text": "// Try keychain",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 781,
+      "marker": "bedrock.rs:L781:C072",
+      "text": "// A sign-out or newer sign-in may have happened while the keychain",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 782,
+      "marker": "bedrock.rs:L782:C073",
+      "text": "// was read.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 810,
+      "marker": "bedrock.rs:L810:C074",
+      "text": "/// Get the resolved region. Checks env var, then settings, then defaults to us-east-1.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 863,
+      "marker": "bedrock.rs:L863:C075",
+      "text": "/// A model this provider offers, served by either the Converse API or Mantle.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 925,
+      "marker": "bedrock.rs:L925:C076",
+      "text": "/// Every model this provider offers, keyed by id: the Converse models",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 926,
+      "marker": "bedrock.rs:L926:C077",
+      "text": "/// Bedrock listed with settings entries added or overriding them, then",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 927,
+      "marker": "bedrock.rs:L927:C078",
+      "text": "/// the Mantle models from settings. A Mantle model replaces a Converse",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 928,
+      "marker": "bedrock.rs:L928:C079",
+      "text": "/// model with the same id, so each id is offered and served exactly once.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 993,
+      "marker": "bedrock.rs:L993:C080",
+      "text": "/// The offered model with the greatest id under `prefix`, which is the",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 994,
+      "marker": "bedrock.rs:L994:C081",
+      "text": "/// newest because Bedrock ids embed the version. Models that Bedrock",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 995,
+      "marker": "bedrock.rs:L995:C082",
+      "text": "/// lists as legacy are skipped.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1028,
+      "marker": "bedrock.rs:L1028:C083",
+      "text": "/// The current configuration of `model`, if this provider still offers it.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1042,
+      "marker": "bedrock.rs:L1042:C084",
+      "text": "/// The Converse model a settings entry describes. The entry's name is sent as",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1043,
+      "marker": "bedrock.rs:L1043:C085",
+      "text": "/// the model id exactly as written. An entry whose name Bedrock listed, or",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1044,
+      "marker": "bedrock.rs:L1044:C086",
+      "text": "/// that the capability catalog knows, takes what it leaves unsaid from that",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1045,
+      "marker": "bedrock.rs:L1045:C087",
+      "text": "/// model. Any other entry has only the capabilities it states.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1160,
+      "marker": "bedrock.rs:L1160:C088",
+      "text": "// The loop is replaced rather than added to: dropping the task",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1161,
+      "marker": "bedrock.rs:L1161:C089",
+      "text": "// cancels its hourly timer.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1219,
+      "marker": "bedrock.rs:L1219:C090",
+      "text": "/// Resolves auth for one request, reusing unexpired cached credentials.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1229,
+      "marker": "bedrock.rs:L1229:C091",
+      "text": "/// [`Self::resolve_request_auth`], reading environment variables with",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1230,
+      "marker": "bedrock.rs:L1230:C092",
+      "text": "/// `environment_variable` and resolving uncached auth with `resolve`.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1274,
+      "marker": "bedrock.rs:L1274:C093",
+      "text": "/// Resolves auth for one request to Bedrock, reusing the unexpired credentials",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1275,
+      "marker": "bedrock.rs:L1275:C094",
+      "text": "/// cached in `state`. Environment variables are read with",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1276,
+      "marker": "bedrock.rs:L1276:C095",
+      "text": "/// `environment_variable` and uncached auth is resolved with `resolve`.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1320,
+      "marker": "bedrock.rs:L1320:C096",
+      "text": "// Dropping `resolve_task` on timeout cancels the Tokio task.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1345,
+      "marker": "bedrock.rs:L1345:C097",
+      "text": "/// Fetches the capability catalog and stores the part that describes",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1346,
+      "marker": "bedrock.rs:L1346:C098",
+      "text": "/// Bedrock's models at `cache_path`.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1361,
+      "marker": "bedrock.rs:L1361:C099",
+      "text": "/// How long listing models may take. Zed's HTTP client applies no timeout of",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1362,
+      "marker": "bedrock.rs:L1362:C100",
+      "text": "/// its own to AWS SDK requests.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1365,
+      "marker": "bedrock.rs:L1365:C101",
+      "text": "/// The AWS SDK configuration for one request from already-resolved auth. The",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1366,
+      "marker": "bedrock.rs:L1366:C102",
+      "text": "/// profile still applies, since it can configure more than credentials.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1386,
+      "marker": "bedrock.rs:L1386:C103",
+      "text": "// https://github.com/smithy-lang/smithy-rs/pull/4241",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1391,
+      "marker": "bedrock.rs:L1391:C104",
+      "text": "/// Builds a client for the Bedrock control plane, which lists models. The",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1392,
+      "marker": "bedrock.rs:L1392:C105",
+      "text": "/// `endpoint_url` setting does not apply to it: that setting names a",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1393,
+      "marker": "bedrock.rs:L1393:C106",
+      "text": "/// `bedrock-runtime` endpoint, which does not serve the listing APIs.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1407,
+      "marker": "bedrock.rs:L1407:C107",
+      "text": "/// Builds a Converse client for one request from already-resolved auth.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1428,
+      "marker": "bedrock.rs:L1428:C108",
+      "text": "/// The id that the `anthropic` crate knows the Claude model behind `model`",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1429,
+      "marker": "bedrock.rs:L1429:C109",
+      "text": "/// by, which is the Bedrock id without its `anthropic.` namespace.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1437,
+      "marker": "bedrock.rs:L1437:C110",
+      "text": "/// Claude models that think when a request has no `thinking` field, so that",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1438,
+      "marker": "bedrock.rs:L1438:C111",
+      "text": "/// turning thinking off takes an explicit `disabled`. Neither listing source",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1439,
+      "marker": "bedrock.rs:L1439:C112",
+      "text": "/// records this.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1446,
+      "marker": "bedrock.rs:L1446:C113",
+      "text": "/// Whether `model` is driven through OpenAI's request conventions.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1455,
+      "marker": "bedrock.rs:L1455:C114",
+      "text": "// Deliberately drop opaque history if discovery later identifies the foundation:",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1456,
+      "marker": "bedrock.rs:L1456:C115",
+      "text": "// a missed replay is preferable to sending a signed block to the wrong model.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1465,
+      "marker": "bedrock.rs:L1465:C116",
+      "text": "/// Whether thinking can be turned off. This does not govern history replay.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1505,
+      "marker": "bedrock.rs:L1505:C117",
+      "text": "// Add support for None - we'll filter tool calls at response",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1677,
+      "marker": "bedrock.rs:L1677:C118",
+      "text": "/// Special-cases Mantle authorization failures with a message that points at",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1678,
+      "marker": "bedrock.rs:L1678:C119",
+      "text": "/// the separate `bedrock-mantle` IAM policy namespace instead of regular",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1679,
+      "marker": "bedrock.rs:L1679:C120",
+      "text": "/// `bedrock-runtime` permissions.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1702,
+      "marker": "bedrock.rs:L1702:C121",
+      "text": "/// The AWS profile named by profile or SSO auth, if any.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1713,
+      "marker": "bedrock.rs:L1713:C122",
+      "text": "/// Resolves provider settings into concrete request auth. A configured Bedrock",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1714,
+      "marker": "bedrock.rs:L1714:C123",
+      "text": "/// API key is sent as bearer auth; every other method resolves AWS",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1715,
+      "marker": "bedrock.rs:L1715:C124",
+      "text": "/// credentials to sign the request with SigV4.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1873,
+      "marker": "bedrock.rs:L1873:C125",
+      "text": "/// The most recently completed message item, used to detect Mantle's cumulative",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1874,
+      "marker": "bedrock.rs:L1874:C126",
+      "text": "/// snapshot replays.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1881,
+      "marker": "bedrock.rs:L1881:C127",
+      "text": "/// Adapts Mantle's cumulative Responses message snapshots to incremental events.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1882,
+      "marker": "bedrock.rs:L1882:C128",
+      "text": "///",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1883,
+      "marker": "bedrock.rs:L1883:C129",
+      "text": "/// Mantle can emit a new message item containing all text produced so far, then",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1884,
+      "marker": "bedrock.rs:L1884:C130",
+      "text": "/// replay the corresponding output deltas. The shared OpenAI mapper assumes each",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1885,
+      "marker": "bedrock.rs:L1885:C131",
+      "text": "/// delta is new text, so forwarding those events directly duplicates the reply.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1886,
+      "marker": "bedrock.rs:L1886:C132",
+      "text": "///",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1887,
+      "marker": "bedrock.rs:L1887:C133",
+      "text": "/// Only adjacent, same-phase, strict-prefix extensions are collapsed. Equal,",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1888,
+      "marker": "bedrock.rs:L1888:C134",
+      "text": "/// shrinking, divergent, or different-phase messages stay visible. Any non-message",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1889,
+      "marker": "bedrock.rs:L1889:C135",
+      "text": "/// output item (reasoning, tool call, etc.) is a hard boundary: it is forwarded",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1890,
+      "marker": "bedrock.rs:L1890:C136",
+      "text": "/// unchanged and clears the snapshot used for collapsing, so a message after a",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 1891,
+      "marker": "bedrock.rs:L1891:C137",
+      "text": "/// tool call is never merged with the one before it.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2060,
+      "marker": "bedrock.rs:L2060:C138",
+      "text": "// The message was merged into the previous one, so the phase/",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2061,
+      "marker": "bedrock.rs:L2061:C139",
+      "text": "// reasoning metadata this `OutputItemDone` would otherwise emit",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2062,
+      "marker": "bedrock.rs:L2062:C140",
+      "text": "// again is already reflected by the metadata emitted earlier.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2128,
+      "marker": "bedrock.rs:L2128:C141",
+      "text": "// Strict same-phase extension: previous text is a proper prefix of",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2129,
+      "marker": "bedrock.rs:L2129:C142",
+      "text": "// the new snapshot. Collapse the replayed prefix and emit only the",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2130,
+      "marker": "bedrock.rs:L2130:C143",
+      "text": "// suffix.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2141,
+      "marker": "bedrock.rs:L2141:C144",
+      "text": "// The snapshot is still a prefix of (or equal to) the previous",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2142,
+      "marker": "bedrock.rs:L2142:C145",
+      "text": "// message. A genuine cumulative replay keeps growing past the",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2143,
+      "marker": "bedrock.rs:L2143:C146",
+      "text": "// previous text, so defer the decision and withhold emission",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2144,
+      "marker": "bedrock.rs:L2144:C147",
+      "text": "// until it either exceeds the previous text or diverges.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2150,
+      "marker": "bedrock.rs:L2150:C148",
+      "text": "// Diverged from the previous message, had a different phase, or there",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2151,
+      "marker": "bedrock.rs:L2151:C149",
+      "text": "// was no previous message: this is an independent message.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2234,
+      "marker": "bedrock.rs:L2234:C150",
+      "text": "// The message never exceeded or diverged from the previous one, so",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2235,
+      "marker": "bedrock.rs:L2235:C151",
+      "text": "// it could not be confirmed as a cumulative replay. Treat it as an",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2236,
+      "marker": "bedrock.rs:L2236:C152",
+      "text": "// independent message: emit the withheld StartMessage and any text",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2237,
+      "marker": "bedrock.rs:L2237:C153",
+      "text": "// accumulated while deferring the decision.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2264,
+      "marker": "bedrock.rs:L2264:C154",
+      "text": "// When merging into the previous message, the phase/reasoning metadata",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2265,
+      "marker": "bedrock.rs:L2265:C155",
+      "text": "// can't have changed since it was last emitted (a merge only happens for",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2266,
+      "marker": "bedrock.rs:L2266:C156",
+      "text": "// adjacent, same-phase messages with no reasoning item in between), so",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2267,
+      "marker": "bedrock.rs:L2267:C157",
+      "text": "// suppress both the StartMessage and the now-redundant ReasoningDetails.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2489,
+      "marker": "bedrock.rs:L2489:C158",
+      "text": "// Convert tool use to an error message if model decided to call it",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2511,
+      "marker": "bedrock.rs:L2511:C159",
+      "text": "// OpenAI expects parallel tool results before their sibling images.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2512,
+      "marker": "bedrock.rs:L2512:C160",
+      "text": "// <https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ToolResultContentBlock.html>",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2565,
+      "marker": "bedrock.rs:L2565:C161",
+      "text": "// Track whether messages contain tool content - Bedrock requires toolConfig",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2566,
+      "marker": "bedrock.rs:L2566:C162",
+      "text": "// when tool blocks are present, so we may need to add a dummy tool",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2620,
+      "marker": "bedrock.rs:L2620:C163",
+      "text": "// DeepSeekR1 doesn't support thinking blocks",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2621,
+      "marker": "bedrock.rs:L2621:C164",
+      "text": "// And the AWS API demands that you strip them",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2625,
+      "marker": "bedrock.rs:L2625:C165",
+      "text": "// Thinking blocks without a signature are invalid",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2626,
+      "marker": "bedrock.rs:L2626:C166",
+      "text": "// (e.g. from cancellation mid-think) and must be",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2627,
+      "marker": "bedrock.rs:L2627:C167",
+      "text": "// stripped to avoid API errors.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2646,
+      "marker": "bedrock.rs:L2646:C168",
+      "text": "// DeepSeekR1 doesn't support thinking blocks",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2647,
+      "marker": "bedrock.rs:L2647:C169",
+      "text": "// And the AWS API demands that you strip them",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2668,
+      "marker": "bedrock.rs:L2668:C170",
+      "text": "// Bedrock API requires valid JsonValue, not null, for tool use input",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2856,
+      "marker": "bedrock.rs:L2856:C171",
+      "text": "// Bedrock requires toolConfig when messages contain tool use/result blocks.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2857,
+      "marker": "bedrock.rs:L2857:C172",
+      "text": "// If no tools are defined but messages contain tool content (e.g., when",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2858,
+      "marker": "bedrock.rs:L2858:C173",
+      "text": "// summarising a conversation that used tools), add a dummy tool to satisfy",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2859,
+      "marker": "bedrock.rs:L2859:C174",
+      "text": "// the API requirement.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2890,
+      "marker": "bedrock.rs:L2890:C175",
+      "text": "// For None, we still use Auto but will filter out tool calls in the response",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2932,
+      "marker": "bedrock.rs:L2932:C176",
+      "text": "// Sonnet 5.5 rejects `disabled`; this is its lowest thinking mode.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2958,
+      "marker": "bedrock.rs:L2958:C177",
+      "text": "// Halving a binding cap leaves room for the answer. Below the 1,024-token",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2959,
+      "marker": "bedrock.rs:L2959:C178",
+      "text": "// minimum, leave budget thinking off for this request.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2960,
+      "marker": "bedrock.rs:L2960:C179",
+      "text": "// https://platform.claude.com/docs/en/build-with-claude/extended-thinking#budget-rules-and-tuning",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2968,
+      "marker": "bedrock.rs:L2968:C180",
+      "text": "// Thinking and sampling controls are incompatible on Anthropic requests.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 2969,
+      "marker": "bedrock.rs:L2969:C181",
+      "text": "// https://platform.claude.com/docs/en/build-with-claude/thinking#sampling-parameters",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 3027,
+      "marker": "bedrock.rs:L3027:C182",
+      "text": "// Preserve opaque reasoning and its source independently of optional catalog",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 3028,
+      "marker": "bedrock.rs:L3028:C183",
+      "text": "// metadata, so a catalog refresh cannot change an existing thread's replay.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 3089,
+      "marker": "bedrock.rs:L3089:C184",
+      "text": "// A reasoning block can span multiple binary deltas.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 3169,
+      "marker": "bedrock.rs:L3169:C185",
+      "text": "// Some models (e.g. Kimi) send EndTurn even when",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 3170,
+      "marker": "bedrock.rs:L3170:C186",
+      "text": "// they've made tool calls. Trust the content over",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 3171,
+      "marker": "bedrock.rs:L3171:C187",
+      "text": "// the stop reason.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 3268,
+      "marker": "bedrock.rs:L3268:C188",
+      "text": "// We don't log an error, because \"not signed in\" is also an error.",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 3414,
+      "marker": "bedrock.rs:L3414:C189",
+      "text": "// Determine if credentials can be reset",
+      "v_file": "bedrock/source_comments.v"
+    },
+    {
+      "source_line": 3415,
+      "marker": "bedrock.rs:L3415:C190",
+      "text": "// Settings-derived auth (non-ApiKey) cannot be reset from UI",
+      "v_file": "bedrock/source_comments.v"
+    }
+  ]
+}

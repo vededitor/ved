@@ -1,0 +1,40 @@
+diff --git a/vlib/builtin/map_d_v3_backend.v b/vlib/builtin/map_d_v3_backend.v
+index 603cd868..3e716e7d 100644
+--- a/vlib/builtin/map_d_v3_backend.v
++++ b/vlib/builtin/map_d_v3_backend.v
+@@ -782,10 +782,11 @@ fn (mut m VMapData) rehash() {
+ 
+ fn (mut m VMapData) reserve_metas(meta_bytes u32) {
+ 	unsafe {
+-		// TODO: use realloc_data here too
+-		x := v_realloc(byteptr(m.metas), int(meta_bytes))
+-		m.metas = &u32(x)
+-		vmemset(m.metas, 0, int(meta_bytes))
++		// Rebuild metadata from dense entries. Preallocated realloc does not
++		// know the old allocation size and cannot safely copy this buffer.
++		old_metas := m.metas
++		m.metas = &u32(vcalloc_noscan(int(meta_bytes)))
++		free(old_metas)
+ 	}
+ 	for i := 0; i < m.key_values.len; i++ {
+ 		if !m.key_values.has_index(i) {
+diff --git a/vlib/v/driver/driver.v b/vlib/v/driver/driver.v
+index ede4c74c..e2f0d7d0 100644
+--- a/vlib/v/driver/driver.v
++++ b/vlib/v/driver/driver.v
+@@ -13802,6 +13802,15 @@ pub fn run(args []string) {
+ 			// It runs beside the transform; C generation waits for it below.
+ 			program_instance_check = start_program_instance_check(mut a, mut pre_tc, args,
+ 				is_checker_fixture, fatal_errors, message_limit, skip_notices)
++			if no_parallel {
++				// Finish the same checks before transform to avoid retaining both
++				// complete trees at once in a serial build. Keep all diagnostics.
++				instance_check_status := program_instance_check.finish()
++				program_instance_check = ProgramInstanceCheck{}
++				if instance_check_status > 0 {
++					exit(instance_check_status)
++				}
++			}
+ 		}
+ 		if pre_tc.has_noalloc_contracts() {
+ 			if cache_state.manager.enabled && !cache_state.force_source {

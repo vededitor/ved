@@ -1,0 +1,2277 @@
+{
+  "source": "crates/zeta_prompt/src/zeta_prompt.rs",
+  "comments": [
+    {
+      "source_line": 20,
+      "text": "/// Use up to this amount of the editable region for prefill.",
+      "marker": "zeta_prompt.rs:20",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 21,
+      "text": "/// Larger values may result in more robust generation, but",
+      "marker": "zeta_prompt.rs:21",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 22,
+      "text": "/// this region becomes non-editable.",
+      "marker": "zeta_prompt.rs:22",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 23,
+      "text": "// 10%",
+      "marker": "zeta_prompt.rs:23",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 29,
+      "text": "/// Leave some slack to avoid overflow.",
+      "marker": "zeta_prompt.rs:29",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 34,
+      "text": "/// Ensure text fits into the tokens budget; trim by line boundaries if needed.",
+      "marker": "zeta_prompt.rs:34",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 65,
+      "text": "/// These ranges let the server select model-appropriate subsets.",
+      "marker": "zeta_prompt.rs:65",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 67,
+      "text": "/// Byte offset ranges within `cursor_excerpt` for all syntax nodes that",
+      "marker": "zeta_prompt.rs:67",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 68,
+      "text": "/// contain `cursor_offset_in_excerpt`, ordered from innermost to outermost.",
+      "marker": "zeta_prompt.rs:68",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 69,
+      "text": "/// When present, the server uses these to compute editable/context ranges",
+      "marker": "zeta_prompt.rs:69",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 70,
+      "text": "/// instead of `excerpt_ranges`.",
+      "marker": "zeta_prompt.rs:70",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 133,
+      "text": "/// Multi-block marker spans with NO_EDITS sentinel.",
+      "marker": "zeta_prompt.rs:133",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 135,
+      "text": "/// Byte-exact marker spans; all intermediate markers emitted; repeated marker means no-edit.",
+      "marker": "zeta_prompt.rs:135",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 137,
+      "text": "/// V0316, but marker numbers are relative to the cursor block (e.g. -1, -0, +1).",
+      "marker": "zeta_prompt.rs:137",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 139,
+      "text": "/// V0316 with larger block sizes.",
+      "marker": "zeta_prompt.rs:139",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 142,
+      "text": "/// V0318-style markers over the full available current file excerpt with no related files.",
+      "marker": "zeta_prompt.rs:142",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 144,
+      "text": "/// V0318-style prompt with buffer diagnostics",
+      "marker": "zeta_prompt.rs:144",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 146,
+      "text": "/// V0318-style multi-region format using Qwen FIM tokens and PSM ordering.",
+      "marker": "zeta_prompt.rs:146",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 149,
+      "text": "/// V0318-style marker-span output, but with content-hashed marker tags over rendered",
+      "marker": "zeta_prompt.rs:149",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 150,
+      "text": "/// related-file context so the model can target jump edits. There is no cursor-centered",
+      "marker": "zeta_prompt.rs:150",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 151,
+      "text": "/// editable region for this format.",
+      "marker": "zeta_prompt.rs:151",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 165,
+      "text": "// Exact case-insensitive match takes priority, bypassing ambiguity checks.",
+      "marker": "zeta_prompt.rs:165",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 561,
+      "text": "/// Returns the (editable_token_limit, context_token_limit) for a given format.",
+      "marker": "zeta_prompt.rs:561",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 611,
+      "text": "/// Delimiters used by response-only SFT (e.g. Unsloth `train_on_responses_only`)",
+      "marker": "zeta_prompt.rs:611",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 612,
+      "text": "/// to mask the prompt and train only on the model's completion.",
+      "marker": "zeta_prompt.rs:612",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 613,
+      "text": "///",
+      "marker": "zeta_prompt.rs:613",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 614,
+      "text": "/// Both strings must appear verbatim in the prompt produced by",
+      "marker": "zeta_prompt.rs:614",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 615,
+      "text": "/// [`format_zeta_prompt`] for the same format: `instruction_part` marks the",
+      "marker": "zeta_prompt.rs:615",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 616,
+      "text": "/// start of an example, and `response_part` is the final marker before the",
+      "marker": "zeta_prompt.rs:616",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 617,
+      "text": "/// completion begins.",
+      "marker": "zeta_prompt.rs:617",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 623,
+      "text": "/// Return the response-only training delimiters for a format.",
+      "marker": "zeta_prompt.rs:623",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 624,
+      "text": "///",
+      "marker": "zeta_prompt.rs:624",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 625,
+      "text": "/// This match is intentionally exhaustive with no wildcard arm so that adding a",
+      "marker": "zeta_prompt.rs:625",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 626,
+      "text": "/// new [`ZetaFormat`] fails to compile until its delimiters are specified.",
+      "marker": "zeta_prompt.rs:626",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 671,
+      "text": "/// Return (editable_range, context_range) for the prompt format",
+      "marker": "zeta_prompt.rs:671",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 704,
+      "text": "// shouldn't be used, only for compat with old data/clients",
+      "marker": "zeta_prompt.rs:704",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1405,
+      "text": "// Only the closest `MAX_DIAGNOSTICS` are rendered below, so select that",
+      "marker": "zeta_prompt.rs:1405",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1406,
+      "text": "// prefix instead of fully sorting every diagnostic.",
+      "marker": "zeta_prompt.rs:1406",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1646,
+      "text": "/// Given a `Zeta2PromptInput`, a format, and a patch (with cursor already",
+      "marker": "zeta_prompt.rs:1646",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1647,
+      "text": "/// extracted), produce the expected model output string for training.",
+      "marker": "zeta_prompt.rs:1647",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1664,
+      "text": "// Formats with their own output encoding (hashline, variable-edit,",
+      "marker": "zeta_prompt.rs:1664",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1665,
+      "text": "// multi-region empty patches) are handled here.",
+      "marker": "zeta_prompt.rs:1665",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1675,
+      "text": "// Multi-region formats: non-empty patches need diff application",
+      "marker": "zeta_prompt.rs:1675",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1676,
+      "text": "// then marker-span encoding.",
+      "marker": "zeta_prompt.rs:1676",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1737,
+      "text": "// V0131-style formats and fallback: produce new editable text with",
+      "marker": "zeta_prompt.rs:1737",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1738,
+      "text": "// cursor marker inserted, followed by the end marker.",
+      "marker": "zeta_prompt.rs:1738",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1781,
+      "text": "/// Compute the cursor position within the new text after diff application.",
+      "marker": "zeta_prompt.rs:1781",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1795,
+      "text": "/// Text that should replace the editable region",
+      "marker": "zeta_prompt.rs:1795",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1797,
+      "text": "/// The byte range within `cursor_excerpt` that this replacement applies to",
+      "marker": "zeta_prompt.rs:1797",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1799,
+      "text": "/// Byte offset of the cursor marker within `new_editable_region`, if present",
+      "marker": "zeta_prompt.rs:1799",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1828,
+      "text": "/// Parse model output for the given zeta format",
+      "marker": "zeta_prompt.rs:1828",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2188,
+      "text": "// Pre-compute file header strings and their token costs.",
+      "marker": "zeta_prompt.rs:2188",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2197,
+      "text": "// Sort the excerpts by their order and determine how many fit within the budget.",
+      "marker": "zeta_prompt.rs:2197",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2225,
+      "text": "// Render all of the files that fit within the token budget, in the original order.",
+      "marker": "zeta_prompt.rs:2225",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2254,
+      "text": "/// Whether rows are omitted between this excerpt and the next rendered",
+      "marker": "zeta_prompt.rs:2254",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2255,
+      "text": "/// excerpt of the same file (or the end of the file), in which case an",
+      "marker": "zeta_prompt.rs:2255",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2256,
+      "text": "/// ellipsis line should be rendered.",
+      "marker": "zeta_prompt.rs:2256",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2396,
+      "text": "//! A prompt that uses git-style merge conflict markers to represent the editable region.",
+      "marker": "zeta_prompt.rs:2396",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2397,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:2397",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2398,
+      "text": "//! Example prompt:",
+      "marker": "zeta_prompt.rs:2398",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2399,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:2399",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2400,
+      "text": "//! <|file_sep|>path/to/target_file.py",
+      "marker": "zeta_prompt.rs:2400",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2401,
+      "text": "//! <|fim_prefix|>",
+      "marker": "zeta_prompt.rs:2401",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2402,
+      "text": "//! code before editable region",
+      "marker": "zeta_prompt.rs:2402",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2403,
+      "text": "//! <|fim_suffix|>",
+      "marker": "zeta_prompt.rs:2403",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2404,
+      "text": "//! code after editable region",
+      "marker": "zeta_prompt.rs:2404",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2405,
+      "text": "//! <|fim_middle|>",
+      "marker": "zeta_prompt.rs:2405",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2406,
+      "text": "//! <<<<<<< CURRENT",
+      "marker": "zeta_prompt.rs:2406",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2407,
+      "text": "//! code that",
+      "marker": "zeta_prompt.rs:2407",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2408,
+      "text": "//! needs to<|user_cursor|>",
+      "marker": "zeta_prompt.rs:2408",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2409,
+      "text": "//! be rewritten",
+      "marker": "zeta_prompt.rs:2409",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2410,
+      "text": "//! =======",
+      "marker": "zeta_prompt.rs:2410",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2411,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:2411",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2412,
+      "text": "//! Expected output (should be generated by the model):",
+      "marker": "zeta_prompt.rs:2412",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2413,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:2413",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2414,
+      "text": "//! updated",
+      "marker": "zeta_prompt.rs:2414",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2415,
+      "text": "//! code with",
+      "marker": "zeta_prompt.rs:2415",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2416,
+      "text": "//! changes applied",
+      "marker": "zeta_prompt.rs:2416",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2417,
+      "text": "//! >>>>>>> UPDATED",
+      "marker": "zeta_prompt.rs:2417",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2470,
+      "text": "//! A prompt that uses git-style merge conflict markers to represent the editable region.",
+      "marker": "zeta_prompt.rs:2470",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2471,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:2471",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2472,
+      "text": "//! Example prompt:",
+      "marker": "zeta_prompt.rs:2472",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2473,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:2473",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2474,
+      "text": "//! <|file_sep|>path/to/target_file.py",
+      "marker": "zeta_prompt.rs:2474",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2475,
+      "text": "//! <|fim_prefix|>",
+      "marker": "zeta_prompt.rs:2475",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2476,
+      "text": "//! code before editable region",
+      "marker": "zeta_prompt.rs:2476",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2477,
+      "text": "//! <<<<<<< CURRENT",
+      "marker": "zeta_prompt.rs:2477",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2478,
+      "text": "//! code that",
+      "marker": "zeta_prompt.rs:2478",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2479,
+      "text": "//! needs to<|user_cursor|>",
+      "marker": "zeta_prompt.rs:2479",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2480,
+      "text": "//! be rewritten",
+      "marker": "zeta_prompt.rs:2480",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2481,
+      "text": "//! =======",
+      "marker": "zeta_prompt.rs:2481",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2482,
+      "text": "//! <|fim_suffix|>",
+      "marker": "zeta_prompt.rs:2482",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2483,
+      "text": "//! code after editable region",
+      "marker": "zeta_prompt.rs:2483",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2484,
+      "text": "//! <|fim_middle|>",
+      "marker": "zeta_prompt.rs:2484",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2485,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:2485",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2486,
+      "text": "//! Expected output (should be generated by the model):",
+      "marker": "zeta_prompt.rs:2486",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2487,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:2487",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2488,
+      "text": "//! updated",
+      "marker": "zeta_prompt.rs:2488",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2489,
+      "text": "//! code with",
+      "marker": "zeta_prompt.rs:2489",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2490,
+      "text": "//! changes applied",
+      "marker": "zeta_prompt.rs:2490",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2491,
+      "text": "//! >>>>>>> UPDATED",
+      "marker": "zeta_prompt.rs:2491",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2556,
+      "text": "// Find a token boundary to avoid splitting tokens in the prefill.",
+      "marker": "zeta_prompt.rs:2556",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2557,
+      "text": "// In Qwen2.5-Coder, \\n is always the END of a token (e.g. `;\\n`,",
+      "marker": "zeta_prompt.rs:2557",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2558,
+      "text": "// ` {\\n`), and \\n\\n / \\n\\n\\n are single tokens, so we must include",
+      "marker": "zeta_prompt.rs:2558",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2559,
+      "text": "// the \\n and consume any consecutive \\n characters after it.",
+      "marker": "zeta_prompt.rs:2559",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2571,
+      "text": "// No newline found. Fall back to splitting before the last space",
+      "marker": "zeta_prompt.rs:2571",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2572,
+      "text": "// (word-level boundary)",
+      "marker": "zeta_prompt.rs:2572",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2608,
+      "text": "/// A parsed line reference like `3:c3` (line index 3 with hash 0xc3).",
+      "marker": "zeta_prompt.rs:2608",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2629,
+      "text": "/// Write the hashline-encoded editable region into `out`. Each line of",
+      "marker": "zeta_prompt.rs:2629",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2630,
+      "text": "/// `editable_text` is prefixed with `{line_index}:{hash}|` and the cursor",
+      "marker": "zeta_prompt.rs:2630",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2631,
+      "text": "/// marker is inserted at `cursor_offset_in_editable` (byte offset relative",
+      "marker": "zeta_prompt.rs:2631",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2632,
+      "text": "/// to the start of `editable_text`).",
+      "marker": "zeta_prompt.rs:2632",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2696,
+      "text": "/// A single edit command parsed from the model output.",
+      "marker": "zeta_prompt.rs:2696",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2699,
+      "text": "/// Replace a range of lines (inclusive on both ends). Single-line set is",
+      "marker": "zeta_prompt.rs:2699",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2700,
+      "text": "/// represented by `start == end`.",
+      "marker": "zeta_prompt.rs:2700",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2706,
+      "text": "/// Insert new lines after the given line, or before the first line if",
+      "marker": "zeta_prompt.rs:2706",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2707,
+      "text": "/// `after` is `None`.",
+      "marker": "zeta_prompt.rs:2707",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2714,
+      "text": "/// Parse a line reference like `3:c3` into a `LineRef`.",
+      "marker": "zeta_prompt.rs:2714",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2722,
+      "text": "/// Parse the model output into a list of `EditCommand`s.",
+      "marker": "zeta_prompt.rs:2722",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2802,
+      "text": "/// Returns `true` if the model output contains `<|set|>` or `<|insert|>` commands",
+      "marker": "zeta_prompt.rs:2802",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2803,
+      "text": "/// (as opposed to being a plain full-replacement output).",
+      "marker": "zeta_prompt.rs:2803",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2804,
+      "text": "/// Strip the `{line_num}:{hash}|` prefixes from each line of a hashline-encoded",
+      "marker": "zeta_prompt.rs:2804",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2805,
+      "text": "/// editable region, returning the plain text content.",
+      "marker": "zeta_prompt.rs:2805",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2824,
+      "text": "/// Apply `<|set|>` and `<|insert|>` edit commands from the model output to the",
+      "marker": "zeta_prompt.rs:2824",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2825,
+      "text": "/// original editable region text.",
+      "marker": "zeta_prompt.rs:2825",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2826,
+      "text": "///",
+      "marker": "zeta_prompt.rs:2826",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2827,
+      "text": "/// `editable_region` is the original text of the editable region (without hash",
+      "marker": "zeta_prompt.rs:2827",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2828,
+      "text": "/// prefixes). `model_output` is the raw model response containing edit commands.",
+      "marker": "zeta_prompt.rs:2828",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2829,
+      "text": "///",
+      "marker": "zeta_prompt.rs:2829",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2830,
+      "text": "/// Returns the full replacement text for the editable region.",
+      "marker": "zeta_prompt.rs:2830",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2847,
+      "text": "// For set operations: indexed by start line → Some((end line index, content))",
+      "marker": "zeta_prompt.rs:2847",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2848,
+      "text": "// For insert operations: indexed by line index → vec of content to insert after",
+      "marker": "zeta_prompt.rs:2848",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2849,
+      "text": "// Insert-before-first is tracked separately.",
+      "marker": "zeta_prompt.rs:2849",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2885,
+      "text": "// Emit any insertions before the first line",
+      "marker": "zeta_prompt.rs:2885",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2896,
+      "text": "// Replace lines i..=end_index with the replacement content",
+      "marker": "zeta_prompt.rs:2896",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2901,
+      "text": "// Emit any insertions after the end of this set range",
+      "marker": "zeta_prompt.rs:2901",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2912,
+      "text": "// Keep the original line",
+      "marker": "zeta_prompt.rs:2912",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2915,
+      "text": "// Emit any insertions after this line",
+      "marker": "zeta_prompt.rs:2915",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2926,
+      "text": "// Preserve trailing newline behavior: if the original ended with a",
+      "marker": "zeta_prompt.rs:2926",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2927,
+      "text": "// newline the result already has one; if it didn't, trim the extra one",
+      "marker": "zeta_prompt.rs:2927",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2928,
+      "text": "// we added.",
+      "marker": "zeta_prompt.rs:2928",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2936,
+      "text": "/// Convert a unified diff patch into hashline edit commands.",
+      "marker": "zeta_prompt.rs:2936",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2937,
+      "text": "///",
+      "marker": "zeta_prompt.rs:2937",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2938,
+      "text": "/// Parses the unified diff `patch` directly to determine which lines of",
+      "marker": "zeta_prompt.rs:2938",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2939,
+      "text": "/// `old_text` are deleted/replaced and what new lines are added, then emits",
+      "marker": "zeta_prompt.rs:2939",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2940,
+      "text": "/// `<|set|>` and `<|insert|>` edit commands referencing old lines by their",
+      "marker": "zeta_prompt.rs:2940",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2941,
+      "text": "/// `{index}:{hash}` identifiers.",
+      "marker": "zeta_prompt.rs:2941",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2942,
+      "text": "///",
+      "marker": "zeta_prompt.rs:2942",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2943,
+      "text": "/// `cursor_offset` is an optional byte offset into the first hunk's new",
+      "marker": "zeta_prompt.rs:2943",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2944,
+      "text": "/// text (context + additions) where the cursor marker should be placed.",
+      "marker": "zeta_prompt.rs:2944",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2965,
+      "text": "// Parse the patch line by line. We only care about hunk headers,",
+      "marker": "zeta_prompt.rs:2965",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2966,
+      "text": "// context, deletions, and additions.",
+      "marker": "zeta_prompt.rs:2966",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2969,
+      "text": "// Byte offset tracking within the hunk's new text for cursor placement.",
+      "marker": "zeta_prompt.rs:2969",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2971,
+      "text": "// The line index of the last old line seen before/in the current hunk",
+      "marker": "zeta_prompt.rs:2971",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2972,
+      "text": "// (used for insert-after reference).",
+      "marker": "zeta_prompt.rs:2972",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2982,
+      "text": "// Pure insertion — reference the old line to insert after when in bounds.",
+      "marker": "zeta_prompt.rs:2982",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3057,
+      "text": "// Flush any pending change hunk from a previous patch hunk.",
+      "marker": "zeta_prompt.rs:3057",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3062,
+      "text": "// Parse hunk header: @@ -old_start[,old_count] +new_start[,new_count] @@",
+      "marker": "zeta_prompt.rs:3062",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3063,
+      "text": "// We intentionally do not trust old_start as a direct local index into `old_text`,",
+      "marker": "zeta_prompt.rs:3063",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3064,
+      "text": "// because some patches are produced against a larger file region and carry",
+      "marker": "zeta_prompt.rs:3064",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3065,
+      "text": "// non-local line numbers. We keep indexing local by advancing from parsed patch lines.",
+      "marker": "zeta_prompt.rs:3065",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3081,
+      "text": "// Extend or start a change hunk with this deleted old line.",
+      "marker": "zeta_prompt.rs:3081",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3096,
+      "text": "// Place cursor marker if cursor_offset falls within this line.",
+      "marker": "zeta_prompt.rs:3096",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3122,
+      "text": "// Context line (starts with ' ' or is empty).",
+      "marker": "zeta_prompt.rs:3122",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3133,
+      "text": "// Flush final group.",
+      "marker": "zeta_prompt.rs:3133",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3138,
+      "text": "// Trim a single trailing newline.",
+      "marker": "zeta_prompt.rs:3138",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4109,
+      "text": "//! Seed-Coder prompt format using SPM (Suffix-Prefix-Middle) FIM mode.",
+      "marker": "zeta_prompt.rs:4109",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4110,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:4110",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4111,
+      "text": "//! Seed-Coder uses different FIM tokens and order than Qwen:",
+      "marker": "zeta_prompt.rs:4111",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4112,
+      "text": "//! - SPM order: suffix comes FIRST, then prefix, then middle",
+      "marker": "zeta_prompt.rs:4112",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4113,
+      "text": "//! - Tokens: `<[fim-suffix]>`, `<[fim-prefix]>`, `<[fim-middle]>`",
+      "marker": "zeta_prompt.rs:4113",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4114,
+      "text": "//! - File markers: StarCoder-style `<filename>path` (single token + path)",
+      "marker": "zeta_prompt.rs:4114",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4115,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:4115",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4116,
+      "text": "//! All context (related files, edit history) goes in the PREFIX section.",
+      "marker": "zeta_prompt.rs:4116",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4117,
+      "text": "//! The suffix contains only code after the editable region.",
+      "marker": "zeta_prompt.rs:4117",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4118,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:4118",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4119,
+      "text": "//! Example prompt:",
+      "marker": "zeta_prompt.rs:4119",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4120,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:4120",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4121,
+      "text": "//! <[fim-suffix]>",
+      "marker": "zeta_prompt.rs:4121",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4122,
+      "text": "//! code after editable region",
+      "marker": "zeta_prompt.rs:4122",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4123,
+      "text": "//! <[fim-prefix]><filename>related/file.py",
+      "marker": "zeta_prompt.rs:4123",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4124,
+      "text": "//! related file content",
+      "marker": "zeta_prompt.rs:4124",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4125,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:4125",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4126,
+      "text": "//! <filename>edit_history",
+      "marker": "zeta_prompt.rs:4126",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4127,
+      "text": "//! --- a/some_file.py",
+      "marker": "zeta_prompt.rs:4127",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4128,
+      "text": "//! +++ b/some_file.py",
+      "marker": "zeta_prompt.rs:4128",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4129,
+      "text": "//! -old",
+      "marker": "zeta_prompt.rs:4129",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4130,
+      "text": "//! +new",
+      "marker": "zeta_prompt.rs:4130",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4131,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:4131",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4132,
+      "text": "//! <filename>path/to/target_file.py",
+      "marker": "zeta_prompt.rs:4132",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4133,
+      "text": "//! code before editable region",
+      "marker": "zeta_prompt.rs:4133",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4134,
+      "text": "//! <<<<<<< CURRENT",
+      "marker": "zeta_prompt.rs:4134",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4135,
+      "text": "//! code that",
+      "marker": "zeta_prompt.rs:4135",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4136,
+      "text": "//! needs to<|user_cursor|>",
+      "marker": "zeta_prompt.rs:4136",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4137,
+      "text": "//! be rewritten",
+      "marker": "zeta_prompt.rs:4137",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4138,
+      "text": "//! =======",
+      "marker": "zeta_prompt.rs:4138",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4139,
+      "text": "//! <[fim-middle]>",
+      "marker": "zeta_prompt.rs:4139",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4140,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:4140",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4141,
+      "text": "//! Expected output (model generates):",
+      "marker": "zeta_prompt.rs:4141",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4142,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:4142",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4143,
+      "text": "//! updated",
+      "marker": "zeta_prompt.rs:4143",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4144,
+      "text": "//! code with",
+      "marker": "zeta_prompt.rs:4144",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4145,
+      "text": "//! changes applied",
+      "marker": "zeta_prompt.rs:4145",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4146,
+      "text": "//! >>>>>>> UPDATED",
+      "marker": "zeta_prompt.rs:4146",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4303,
+      "text": "/// Format patch as containing no changes if it's empty; otherwise return None.",
+      "marker": "zeta_prompt.rs:4303",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4305,
+      "text": "// Count lines in the patch",
+      "marker": "zeta_prompt.rs:4305",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4316,
+      "text": "//! A prompt format with no fixed editable region. The entire context is shown",
+      "marker": "zeta_prompt.rs:4316",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4317,
+      "text": "//! to the model, and it chooses which text to replace by outputting surrounding",
+      "marker": "zeta_prompt.rs:4317",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4318,
+      "text": "//! context lines with `<|fim_middle|>` and `<|fim_suffix|>` delimiting the new",
+      "marker": "zeta_prompt.rs:4318",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4319,
+      "text": "//! text.",
+      "marker": "zeta_prompt.rs:4319",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4320,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:4320",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4321,
+      "text": "//! Example prompt:",
+      "marker": "zeta_prompt.rs:4321",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4322,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:4322",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4323,
+      "text": "//! <|file_sep|>path/to/file.py",
+      "marker": "zeta_prompt.rs:4323",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4324,
+      "text": "//! zero",
+      "marker": "zeta_prompt.rs:4324",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4325,
+      "text": "//! one",
+      "marker": "zeta_prompt.rs:4325",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4326,
+      "text": "//! two",
+      "marker": "zeta_prompt.rs:4326",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4327,
+      "text": "//! three<|user_cursor|>",
+      "marker": "zeta_prompt.rs:4327",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4328,
+      "text": "//! four",
+      "marker": "zeta_prompt.rs:4328",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4329,
+      "text": "//! five",
+      "marker": "zeta_prompt.rs:4329",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4330,
+      "text": "//! <|fim_prefix|>",
+      "marker": "zeta_prompt.rs:4330",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4331,
+      "text": "//",
+      "marker": "zeta_prompt.rs:4331",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4332,
+      "text": "//! Expected output (model generates):",
+      "marker": "zeta_prompt.rs:4332",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4333,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:4333",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4334,
+      "text": "//! two",
+      "marker": "zeta_prompt.rs:4334",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4335,
+      "text": "//! <|fim_middle|>",
+      "marker": "zeta_prompt.rs:4335",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4336,
+      "text": "//! THREE",
+      "marker": "zeta_prompt.rs:4336",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4337,
+      "text": "//! <|fim_suffix|>",
+      "marker": "zeta_prompt.rs:4337",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4338,
+      "text": "//! four",
+      "marker": "zeta_prompt.rs:4338",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4339,
+      "text": "//!",
+      "marker": "zeta_prompt.rs:4339",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4340,
+      "text": "//! The output means: find \"two\\n...\\nfour\" in the context, and replace",
+      "marker": "zeta_prompt.rs:4340",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4341,
+      "text": "//! everything between \"two\\n\" and \"four\" with \"THREE\\n\".",
+      "marker": "zeta_prompt.rs:4341",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4373,
+      "text": "/// Apply a variable-edit model output to the original context text.",
+      "marker": "zeta_prompt.rs:4373",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4374,
+      "text": "///",
+      "marker": "zeta_prompt.rs:4374",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4375,
+      "text": "/// The model output has the form:",
+      "marker": "zeta_prompt.rs:4375",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4376,
+      "text": "///",
+      "marker": "zeta_prompt.rs:4376",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4377,
+      "text": "/// - prefix context lines",
+      "marker": "zeta_prompt.rs:4377",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4378,
+      "text": "/// - `<|fim_middle|>`",
+      "marker": "zeta_prompt.rs:4378",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4379,
+      "text": "/// - new text",
+      "marker": "zeta_prompt.rs:4379",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4380,
+      "text": "/// - `<|fim_suffix|>`",
+      "marker": "zeta_prompt.rs:4380",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4381,
+      "text": "/// - suffix context lines",
+      "marker": "zeta_prompt.rs:4381",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4382,
+      "text": "///",
+      "marker": "zeta_prompt.rs:4382",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4383,
+      "text": "/// We locate the prefix/suffix context lines in the original text and replace",
+      "marker": "zeta_prompt.rs:4383",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4384,
+      "text": "/// everything between them with the new text.",
+      "marker": "zeta_prompt.rs:4384",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4431,
+      "text": "/// Convert a unified diff patch into the variable-edit output format.",
+      "marker": "zeta_prompt.rs:4431",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4432,
+      "text": "///",
+      "marker": "zeta_prompt.rs:4432",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4433,
+      "text": "/// Parses `patch` as a unified diff against `old_text` and produces model",
+      "marker": "zeta_prompt.rs:4433",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4434,
+      "text": "/// output with context lines surrounding `<|fim_middle|>` / `<|fim_suffix|>`",
+      "marker": "zeta_prompt.rs:4434",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4435,
+      "text": "/// delimiters. The diff is resolved by content matching rather than line",
+      "marker": "zeta_prompt.rs:4435",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4436,
+      "text": "/// numbers.",
+      "marker": "zeta_prompt.rs:4436",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4442,
+      "text": "// Parse the unified diff into hunks. Each hunk has an `old_context`",
+      "marker": "zeta_prompt.rs:4442",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4443,
+      "text": "// string (context + deleted lines interleaved in order) and a list of",
+      "marker": "zeta_prompt.rs:4443",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4444,
+      "text": "// edits expressed as byte ranges within that context plus replacement",
+      "marker": "zeta_prompt.rs:4444",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4445,
+      "text": "// text.",
+      "marker": "zeta_prompt.rs:4445",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4451,
+      "text": "// Apply each hunk by finding its old_context in the text and",
+      "marker": "zeta_prompt.rs:4451",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4452,
+      "text": "// performing the edits. We search forward from where the previous",
+      "marker": "zeta_prompt.rs:4452",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4453,
+      "text": "// hunk ended so that hunks are applied in order.",
+      "marker": "zeta_prompt.rs:4453",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4468,
+      "text": "// Apply edits in reverse order so byte offsets remain valid.",
+      "marker": "zeta_prompt.rs:4468",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4475,
+      "text": "// Advance past this hunk's region in the (now modified) text.",
+      "marker": "zeta_prompt.rs:4475",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4483,
+      "text": "// Now we have old_text and new_text. Find the changed line range by",
+      "marker": "zeta_prompt.rs:4483",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4484,
+      "text": "// comparing them.",
+      "marker": "zeta_prompt.rs:4484",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4488,
+      "text": "// Find first differing line.",
+      "marker": "zeta_prompt.rs:4488",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4495,
+      "text": "// Find last differing line (from the end).",
+      "marker": "zeta_prompt.rs:4495",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4512,
+      "text": "// Build the replacement text from new_lines[first_diff..new_end].",
+      "marker": "zeta_prompt.rs:4512",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4519,
+      "text": "// cursor_offset is relative to the first hunk's new content in",
+      "marker": "zeta_prompt.rs:4519",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4520,
+      "text": "// new_text. Translate it to an offset within merged_new_text, which",
+      "marker": "zeta_prompt.rs:4520",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4521,
+      "text": "// only contains lines first_diff..new_end of new_text.",
+      "marker": "zeta_prompt.rs:4521",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4526,
+      "text": "// Byte offset where first_diff starts in new_text.",
+      "marker": "zeta_prompt.rs:4526",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4540,
+      "text": "// Build output with 2 lines of context above and below.",
+      "marker": "zeta_prompt.rs:4540",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4558,
+      "text": "// Expand prefix and suffix until they are unique",
+      "marker": "zeta_prompt.rs:4558",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4600,
+      "text": "/// Parse a unified diff into content-based hunks. Each hunk contains an",
+      "marker": "zeta_prompt.rs:4600",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4601,
+      "text": "/// `old_context` string (context lines + deleted lines, which together",
+      "marker": "zeta_prompt.rs:4601",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4602,
+      "text": "/// form the text that should be found in the original) and a list of edits",
+      "marker": "zeta_prompt.rs:4602",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4603,
+      "text": "/// expressed as byte ranges within that context.",
+      "marker": "zeta_prompt.rs:4603",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5318,
+      "text": "/// The zeta1 prompt format",
+      "marker": "zeta_prompt.rs:5318",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5338,
+      "text": "/// Formats a complete zeta1 prompt from the input events and excerpt.",
+      "marker": "zeta_prompt.rs:5338",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5355,
+      "text": "/// Formats a complete zeta1 prompt from a `Zeta2PromptInput` using the given",
+      "marker": "zeta_prompt.rs:5355",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5356,
+      "text": "/// editable and context byte-offset ranges within `cursor_excerpt`.",
+      "marker": "zeta_prompt.rs:5356",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5367,
+      "text": "/// Formats events in zeta1 style (oldest first).",
+      "marker": "zeta_prompt.rs:5367",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5421,
+      "text": "/// Formats the excerpt section of a zeta1 prompt using byte-offset ranges",
+      "marker": "zeta_prompt.rs:5421",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5422,
+      "text": "/// within `cursor_excerpt`.",
+      "marker": "zeta_prompt.rs:5422",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5455,
+      "text": "/// Cleans zeta1 model output by extracting content between editable region",
+      "marker": "zeta_prompt.rs:5455",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5456,
+      "text": "/// markers and converting the zeta1 cursor marker to the universal one.",
+      "marker": "zeta_prompt.rs:5456",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5457,
+      "text": "/// Returns `None` if the output doesn't contain the expected markers.",
+      "marker": "zeta_prompt.rs:5457",
+      "v_files": [
+        "zetaprompt/source_comments.v"
+      ]
+    }
+  ]
+}

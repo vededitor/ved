@@ -63,7 +63,9 @@ def inventory(path, include_production_suffix=False, include_const_fns=False, cl
     test_module_spans=[]
     test_cfg=r'#\[cfg\((?:test|feature = "test-support"|any\(test, feature = "test-support"\))\)\]\s*$'
     if classify_nested_test_cfg:
-        test_cfg=r'#\[cfg\((?:test|feature = "test-support"|any\(test, feature = "test-support"\)|all\(test,[^\]]*\))\)\]\s*$'
+        # A cfg guard still applies when another item attribute follows it,
+        # e.g. block_map.rs has #[cfg(test)] then #[ztracing::instrument].
+        test_cfg=r'#\[cfg\((?:test|feature = "test-support"|any\(test, feature = "test-support"\)|all\(test,[^\]]*\))\)\](?:\s*#\[[^\n]*\])*\s*$'
     for m in re.finditer(r'^\s*(?:pub(?:\([^)]*\))?\s+)?mod\s+\w+\s*\{',code,re.M):
         prefix=production[max(0,m.start()-200):m.start()]
         cfg_match=re.search(test_cfg,prefix)

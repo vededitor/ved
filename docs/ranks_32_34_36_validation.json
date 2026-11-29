@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-11-29T21:25:51.396262+00:00",
+  "ranks": [
+    32,
+    34,
+    36
+  ],
+  "status": "requested_modules_and_three_module_integration_passed; full_repository_native_build_memory_blocked; separate_compiler_known_gap_observed",
+  "source_repository": "https://github.com/zed-industries/zed",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "repository_scope": {
+    "ranked_source_files": 32,
+    "v_modules": 31
+  },
+  "compiler": {
+    "canonical_binary": "v_ownership_serial",
+    "recorded_equivalent_binary": "v_ownership_complete",
+    "binary_sha256": "014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7",
+    "version": "V 0.5.2 947109a",
+    "commit": "947109a59b33200ab5e6e1c9f9a9eebba63628be",
+    "configuration_record": "docs/toolchain.json"
+  },
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "modules": [
+    {
+      "rank": 32,
+      "module": "bedrock",
+      "source": "crates/language_models/src/provider/bedrock.rs",
+      "source_sha256": "f0e6cec6c5ee5b4bad4ac2ef7da3c9b8ce45c3756b9ff982406b893523e57e75",
+      "production_functions": 101,
+      "exact_production_comments": 190,
+      "native_tests": 18,
+      "asan_tests": 18,
+      "public_negative_checks": 4,
+      "public_positive_checks": 1,
+      "validation_record": "docs/bedrock_validation.json",
+      "ownership_record": "docs/bedrock_ownership_validation.json",
+      "adapter_record": "docs/bedrock_adapters.md",
+      "shared_library": "build/libbedrock.so",
+      "shared_library_sha256": "5989fa57c30ae7e8a4bc255bf05eff1e42dd0a04b92ec5eb79918eb0a21dbb01",
+      "native_passed": true,
+      "asan_passed": true,
+      "public_checks_passed": true,
+      "shared_library_passed": true
+    },
+    {
+      "rank": 34,
+      "module": "zetaprompt",
+      "source": "crates/zeta_prompt/src/zeta_prompt.rs",
+      "source_sha256": "deb2461275eabe5050bb398ccce030abef536e449dd590b7e38ecc74b134b537",
+      "production_functions": 104,
+      "exact_production_comments": 284,
+      "native_tests": 31,
+      "asan_tests": 31,
+      "public_negative_checks": 6,
+      "public_positive_checks": 0,
+      "validation_record": "docs/zeta_prompt_validation.json",
+      "ownership_record": "docs/zeta_prompt_ownership_validation.json",
+      "adapter_record": "docs/zeta_prompt_adapters.md",
+      "shared_library": "build/libzetaprompt.so",
+      "shared_library_sha256": "113e8bb4a1b96923a39af5e44e434944734e81737624571a452767eb1726fea8",
+      "native_passed": true,
+      "asan_passed": true,
+      "public_checks_passed": true,
+      "shared_library_passed": true
+    },
+    {
+      "rank": 36,
+      "module": "blockmap",
+      "source": "crates/editor/src/display_map/block_map.rs",
+      "source_sha256": "82a96225636d684fb91d8f856e3234a9a4c58df748ce45bbe28de4757104f34c",
+      "production_functions": 97,
+      "exact_production_comments": 83,
+      "native_tests": 22,
+      "asan_tests": 22,
+      "public_negative_checks": 5,
+      "public_positive_checks": 1,
+      "validation_record": "docs/block_map_validation.json",
+      "ownership_record": "docs/block_map_ownership_validation.json",
+      "adapter_record": "docs/block_map_adapters.md",
+      "shared_library": "build/libblockmap.so",
+      "shared_library_sha256": "5c168468222ae18d36509db1a26b2ac43427bbf8f8ef43f341b24c5f127b0576",
+      "native_passed": true,
+      "asan_passed": true,
+      "public_checks_passed": true,
+      "shared_library_passed": true
+    }
+  ],
+  "totals": {
+    "production_functions": 302,
+    "exact_production_comments": 557,
+    "native_tests": 71,
+    "asan_tests": 71,
+    "new_public_negative_checks": 15,
+    "new_public_positive_checks": 2,
+    "new_public_checks": 17,
+    "existing_public_rejections": 7,
+    "compiler_regressions": 35,
+    "new_shared_libraries": 3
+  },
+  "coverage": {
+    "passed": true,
+    "shared_checker_log": "build/final_translation_coverage.log",
+    "fresh_pinned_source_inventory_record": "build/fresh_source_audit.json",
+    "rust_inline_tests_excluded_per": "top50.txt",
+    "rust_tests_executed": false,
+    "production_suffixes_included": true,
+    "excluded_block_map_test_helper": {
+      "name": "BlockSnapshot::text",
+      "source_line": 2209
+    }
+  },
+  "existing_public_ownership": {
+    "passed": 7,
+    "total": 7,
+    "runner": "scripts/check_ownership.py",
+    "log": "build/final_existing_ownership.log"
+  },
+  "compiler_regressions": {
+    "passed": 35,
+    "total": 35,
+    "case_kinds": {
+      "reject": 19,
+      "accept": 16
+    },
+    "record": "docs/toolchain_borrowed_fields_validation.json",
+    "restored_from": "build/toolchain_prealloc_validation.json"
+  },
+  "three_module_integration": {
+    "passed": true,
+    "build_exit_code": 0,
+    "run_exit_code": 0,
+    "modules": [
+      "bedrock",
+      "zetaprompt",
+      "blockmap"
+    ],
+    "includes_existing_dependencies": true,
+    "source": "examples/ranks_32_34_36/main.v",
+    "runner": "scripts/build_ranks_32_34_36.sh",
+    "artifact": "build/ranks_32_34_36",
+    "artifact_sha256": "8c93d2c69870017a49dfda30867adb5500c4a4e6cd83ded2edc5d75b52ec4169",
+    "log": "build/ranks_32_34_36_integration.log",
+    "stdout": "Bedrock: 1 Converse message; credential and transport adapters explicit\nZeta prompt: 19 formats; 138 bytes; 46 estimated tokens\nBlock map: 1 display row, ownership-checked transforms\n"
+  },
+  "full_repository_native_build": {
+    "passed": false,
+    "status": "memory_limit_termination",
+    "record": "build/combined_native_build.json",
+    "command": [
+      "v_ownership_complete",
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-o",
+      "build/zed_acp_thread",
+      "."
+    ],
+    "exit_code": 137,
+    "elapsed_seconds": 95.02,
+    "max_rss_kib": 5039364,
+    "canonical_compiler": "v_ownership_serial",
+    "compiler_binary_sha256": "014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7",
+    "current_full_executable_validated": false
+  },
+  "address_sanitizer": {
+    "passed_tests": 71,
+    "total_tests": 71,
+    "gc": "none",
+    "cc": "gcc",
+    "cflags": "-fsanitize=address -fno-omit-frame-pointer -g",
+    "ldflags": "-fsanitize=address",
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "memory_diagnostics_rejected_even_with_zero_exit": true,
+    "leak_detection_claimed": false,
+    "native_lifetime_counters_exercised": true
+  },
+  "known_compiler_gap": {
+    "case": "local_optional_pointer_loop",
+    "passed": false,
+    "expected": "reject borrowed optional pointer escaping local owner through a for-loop element",
+    "observed": "accepted_dangling_return",
+    "compiler_exit_code": 0,
+    "probe_script_exit_code": 1,
+    "program_executed": false,
+    "counted_as_passing_regression": false,
+    "record": "docs/toolchain_known_gaps_validation.json",
+    "restored_from": "build/toolchain_prealloc_known_gap.json",
+    "runner": "scripts/probe_toolchain_known_gaps.py"
+  },
+  "limitations": [
+    "The full 31-module native executable was not produced by the recorded attempt; the build exited 137 at 5,039,364 KiB peak RSS after 95.02 seconds. The successful three-module example is a separate integration gate.",
+    "An optional pointer copied through a for-loop element can escape its local owner despite ownership checking. The invalid probe is only checked and is not executed or counted as a passing safety test.",
+    "External AWS, credential, filesystem, catalog, transport, GPUI, multi-region, hashed-region, diff, wrap/fold/tab/inlay and companion services retain typed adapter boundaries. Missing required adapters fail explicitly.",
+    "Blockmap represents SumTree/TreeMap contracts with ordered arrays and an ID map; linear seeks and summary scans have higher asymptotic costs than balanced trees.",
+    "Rust inline test modules and guarded test-only helpers are excluded according to top50.txt. The focused V regressions do not establish complete equivalence to the upstream Rust suite or native GPUI/AWS integration.",
+    "AddressSanitizer leak scanning is disabled. Native lifetime counters cover the resource-release paths exercised by the regressions; leak freedom is not claimed."
+  ]
+}

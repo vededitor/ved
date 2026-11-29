@@ -1,0 +1,670 @@
+{
+  "source": "crates/editor/src/display_map/block_map.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 35,
+      "text": "/// Tracks custom blocks such as diagnostics that should be displayed within buffer.",
+      "marker": "block_map.rs:L35:C001",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 36,
+      "text": "///",
+      "marker": "block_map.rs:L36:C002",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 37,
+      "text": "/// See the [`display_map` module documentation](crate::display_map) for more information.",
+      "marker": "block_map.rs:L37:C003",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 61,
+      "text": "/// Auxiliary data needed when modifying a BlockMap whose parent DisplayMap has a companion.",
+      "marker": "block_map.rs:L61:C004",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 104,
+      "text": "/// A zero-indexed point in a text buffer consisting of a row and column",
+      "marker": "block_map.rs:L104:C005",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 105,
+      "text": "/// adjusted for inserted blocks, wrapped rows, tabs, folds and inlays.",
+      "marker": "block_map.rs:L105:C006",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 122,
+      "text": "/// Forward-only cursor mapping [`WrapPoint`]s to [`BlockPoint`]s, reusing its",
+      "marker": "block_map.rs:L122:C007",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 123,
+      "text": "/// tree position across calls. This is the streaming equivalent of",
+      "marker": "block_map.rs:L123:C008",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 124,
+      "text": "/// [`BlockSnapshot::to_block_point`]; callers must provide non-decreasing wrap",
+      "marker": "block_map.rs:L124:C009",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 125,
+      "text": "/// points.",
+      "marker": "block_map.rs:L125:C010",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 132,
+      "text": "/// Resets the cursor to the start so it can seek backward again.",
+      "marker": "block_map.rs:L132:C011",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 161,
+      "text": "/// Where to place a block.",
+      "marker": "block_map.rs:L161:C012",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 164,
+      "text": "/// Place the block above the given position.",
+      "marker": "block_map.rs:L164:C013",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 166,
+      "text": "/// Place the block below the given position.",
+      "marker": "block_map.rs:L166:C014",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 168,
+      "text": "/// Place the block next the given position.",
+      "marker": "block_map.rs:L168:C015",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 170,
+      "text": "/// Replace the given range of positions with the block.",
+      "marker": "block_map.rs:L170:C016",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 284,
+      "text": "// None if the block takes up no space",
+      "marker": "block_map.rs:L284:C017",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 285,
+      "text": "// (e.g. a horizontal line)",
+      "marker": "block_map.rs:L285:C018",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 306,
+      "text": "/// Like `Flex` but doesn't use the gutter:",
+      "marker": "block_map.rs:L306:C019",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 307,
+      "text": "/// - block content scrolls with buffer content",
+      "marker": "block_map.rs:L307:C020",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 308,
+      "text": "/// - doesn't paint in gutter",
+      "marker": "block_map.rs:L308:C021",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 371,
+      "text": "/// When `block` is `None`, the transform is isomorphic and passes input",
+      "marker": "block_map.rs:L371:C022",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 372,
+      "text": "/// wrap rows through as normal text.",
+      "marker": "block_map.rs:L372:C023",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 760,
+      "text": "// Warning: doesn't sync the block map, use advisedly",
+      "marker": "block_map.rs:L760:C024",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 786,
+      "text": "// Warning: doesn't sync the block map, use advisedly",
+      "marker": "block_map.rs:L786:C025",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 800,
+      "text": "// Warning: doesn't sync the block map, use advisedly",
+      "marker": "block_map.rs:L800:C026",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 818,
+      "text": "// Handle changing the last excerpt if it is empty.",
+      "marker": "block_map.rs:L818:C027",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 827,
+      "text": "// this is end of file",
+      "marker": "block_map.rs:L827:C028",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 834,
+      "text": "// Pull in companion edits to ensure we recompute spacers in ranges that have changed in the companion.",
+      "marker": "block_map.rs:L834:C029",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 872,
+      "text": "// TODO(split-diff) should use trailing_excerpt_update_count for the second case",
+      "marker": "block_map.rs:L872:C030",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 878,
+      "text": "// Empty edits won't survive Patch::compose, but we still need to make sure",
+      "marker": "block_map.rs:L878:C031",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 879,
+      "text": "// we recompute spacers when we get them.",
+      "marker": "block_map.rs:L879:C032",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 937,
+      "text": "// Only preserve transforms that:",
+      "marker": "block_map.rs:L937:C033",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 938,
+      "text": "// * Strictly precedes this edit",
+      "marker": "block_map.rs:L938:C034",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 939,
+      "text": "// * Isomorphic transforms that end *at* the start of the edit",
+      "marker": "block_map.rs:L939:C035",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 940,
+      "text": "// * Below blocks that end at the start of the edit",
+      "marker": "block_map.rs:L940:C036",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 941,
+      "text": "// However, if we hit a replace block that ends at the start of the edit we want to reconstruct it.",
+      "marker": "block_map.rs:L941:C037",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 948,
+      "text": "// Preserve the transform (push and next)",
+      "marker": "block_map.rs:L948:C038",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 952,
+      "text": "// Preserve below blocks at start of edit",
+      "marker": "block_map.rs:L952:C039",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 963,
+      "text": "// Ensure the edit starts at a transform boundary.",
+      "marker": "block_map.rs:L963:C040",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 964,
+      "text": "// If the edit starts within an isomorphic transform, preserve its prefix",
+      "marker": "block_map.rs:L964:C041",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 965,
+      "text": "// If the edit lands within a replacement block, expand the edit to include the start of the replaced input range",
+      "marker": "block_map.rs:L965:C042",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 966,
+      "text": "// The cursor can sit past the end of the tree when a companion edit",
+      "marker": "block_map.rs:L966:C043",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 967,
+      "text": "// is anchored at the new end-of-file and maps to `old_start` at the",
+      "marker": "block_map.rs:L967:C044",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 968,
+      "text": "// very end of the old transforms; in that case there is no transform",
+      "marker": "block_map.rs:L968:C045",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 969,
+      "text": "// preceding the edit and nothing to preserve.",
+      "marker": "block_map.rs:L969:C046",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 975,
+      "text": "// Preserve any portion of the old isomorphic transform that precedes this edit.",
+      "marker": "block_map.rs:L975:C047",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 982,
+      "text": "// We landed within a block that replaces some lines, so we",
+      "marker": "block_map.rs:L982:C048",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 983,
+      "text": "// extend the edit to start at the beginning of the",
+      "marker": "block_map.rs:L983:C049",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 984,
+      "text": "// replacement.",
+      "marker": "block_map.rs:L984:C050",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 991,
+      "text": "// Decide where the edit ends",
+      "marker": "block_map.rs:L991:C051",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 992,
+      "text": "// * It should end at a transform boundary",
+      "marker": "block_map.rs:L992:C052",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 993,
+      "text": "// * Coalesce edits that intersect the same transform",
+      "marker": "block_map.rs:L993:C053",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 999,
+      "text": "// Seek to the transform starting at or after the end of the edit",
+      "marker": "block_map.rs:L999:C054",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1003,
+      "text": "// Extend edit to the end of the discarded transform so it is reconstructed in full",
+      "marker": "block_map.rs:L1003:C055",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1008,
+      "text": "// Combine this edit with any subsequent edits that intersect the same transform.",
+      "marker": "block_map.rs:L1008:C056",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1026,
+      "text": "// Discard below blocks at the end of the edit. They'll be reconstructed.",
+      "marker": "block_map.rs:L1026:C057",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1039,
+      "text": "// Find the blocks within this edited region.",
+      "marker": "block_map.rs:L1039:C058",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1048,
+      "text": "// Move left until we find the index of the first block starting within this edit",
+      "marker": "block_map.rs:L1048:C059",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1074,
+      "text": "// + 8 is chosen arbitrarily to cover some multibuffer headers",
+      "marker": "block_map.rs:L1074:C060",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1136,
+      "text": "// For each of these blocks, insert a new isomorphic transform preceding the block,",
+      "marker": "block_map.rs:L1136:C061",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1137,
+      "text": "// and then insert the block itself.",
+      "marker": "block_map.rs:L1137:C062",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1185,
+      "text": "// Insert an isomorphic transform after the final block.",
+      "marker": "block_map.rs:L1185:C063",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1210,
+      "text": "/// Guarantees that `wrap_row_for` is called with points in increasing order.",
+      "marker": "block_map.rs:L1210:C064",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1342,
+      "text": "// TODO(split-diff) fix companion points being passed in decreasing order",
+      "marker": "block_map.rs:L1342:C065",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1394,
+      "text": "// Because we calculate spacers based on differences in wrap row",
+      "marker": "block_map.rs:L1394:C066",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1395,
+      "text": "// counts between the RHS and LHS for corresponding buffer points,",
+      "marker": "block_map.rs:L1395:C067",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1396,
+      "text": "// we need to calibrate our expectations based on the difference",
+      "marker": "block_map.rs:L1396:C068",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1397,
+      "text": "// in counts before the start of the edit. This difference in",
+      "marker": "block_map.rs:L1397:C069",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1398,
+      "text": "// counts should have been balanced already by spacers above this",
+      "marker": "block_map.rs:L1398:C070",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1399,
+      "text": "// edit, so we only need to insert spacers for when the difference",
+      "marker": "block_map.rs:L1399:C071",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1400,
+      "text": "// in counts diverges from that baseline value.",
+      "marker": "block_map.rs:L1400:C072",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1402,
+      "text": "// Case 1: We are inside a hunk/group--take the start of the hunk/group on both sides as the baseline.",
+      "marker": "block_map.rs:L1402:C073",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1408,
+      "text": "// Case 2: We are not inside a hunk/group--go back by one row to find the baseline.",
+      "marker": "block_map.rs:L1408:C074",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1413,
+      "text": "// Case 3: We are at the start of the excerpt--no previous row to use as the baseline.",
+      "marker": "block_map.rs:L1413:C075",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1776,
+      "text": "// Not supported for balancing",
+      "marker": "block_map.rs:L1776:C076",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1855,
+      "text": "// Insert a matching custom block in the companion (if any)",
+      "marker": "block_map.rs:L1855:C077",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2634,
+      "text": "/// Go to the next transform",
+      "marker": "block_map.rs:L2634:C078",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2751,
+      "text": "// Not great for multibyte text because to keep cursor math correct we",
+      "marker": "block_map.rs:L2751:C079",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2752,
+      "text": "// need to have the same number of chars in the input as output.",
+      "marker": "block_map.rs:L2752:C080",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2911,
+      "text": "// Not used",
+      "marker": "block_map.rs:L2911:C081",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2931,
+      "text": "// Count the number of bytes prior to a target point. If the string doesn't contain the target",
+      "marker": "block_map.rs:L2931:C082",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2932,
+      "text": "// point, return its total extent. Otherwise return the target point itself.",
+      "marker": "block_map.rs:L2932:C083",
+      "v_files": [
+        "blockmap/source_comments.v"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "validated_at_utc": "2026-11-29T21:07:12.929544+00:00",
+  "rank": 36,
+  "module": "blockmap",
+  "source": {
+    "repository": "https://github.com/zed-industries/zed",
+    "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "path": "crates/editor/src/display_map/block_map.rs",
+    "sha256": "82a96225636d684fb91d8f856e3234a9a4c58df748ce45bbe28de4757104f34c"
+  },
+  "compiler": {
+    "basename": "v_ownership_serial",
+    "sha256": "014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7",
+    "commit": "947109a59b33200ab5e6e1c9f9a9eebba63628be",
+    "reported_version": "V 0.5.2 947109a",
+    "patch_record": "docs/toolchain.json"
+  },
+  "required_build_flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "native_regressions": {
+    "passed": true,
+    "exit_code": 0,
+    "regression_count": 22,
+    "runner": "scripts/test_blockmap.sh",
+    "suites": {
+      "blockmap/behavior_test.v": [
+        "test_placement_borrows_mapping_and_tie_breaks",
+        "test_above_below_zero_height_order_and_text",
+        "test_replacement_merge_and_hidden_blocks",
+        "test_unicode_longest_rows_and_point_clipping",
+        "test_cursor_streaming_and_reset",
+        "test_resize_and_remove_keep_owned_prior_snapshots",
+        "test_chunk_overflow_and_end_block_newline",
+        "test_masking_counts_unicode_scalars_and_offsets_count_bytes",
+        "test_row_infos_for_custom_replacements_and_padding",
+        "test_header_fold_and_unfold",
+        "test_remove_replace_intersections_include_empty_boundary",
+        "test_incremental_eof_edit_and_deferred_change",
+        "test_patch_composition_tracks_insertions_and_invalidations",
+        "test_companion_spacers_calibrate_wrap_row_deltas",
+        "test_balancing_placement_uses_companion_empty_range_bias",
+        "test_companion_writer_propagates_and_retains_its_borrowed_view"
+      ],
+      "blockmap/ownership_test.v": [
+        "test_render_resource_releases_after_final_arc_owner",
+        "test_custom_block_releases_renderer_when_last_snapshot_owner_drops",
+        "test_replaced_renderer_is_shared_with_old_block_and_receives_native_context",
+        "test_missing_renderer_and_spacer_adapter_return_errors",
+        "test_snapshot_arc_keeps_custom_renderer_after_removal",
+        "test_renderer_slot_replacement_drops_previous_callback_once"
+      ]
+    },
+    "memory_diagnostics_rejected": true
+  },
+  "address_sanitizer": {
+    "passed": true,
+    "exit_code": 0,
+    "regression_count": 22,
+    "runner": "scripts/test_blockmap_asan.sh",
+    "gc": "none",
+    "cc": "gcc",
+    "cflags": "-fsanitize=address -fno-omit-frame-pointer -g",
+    "ldflags": "-fsanitize=address",
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "memory_diagnostics_rejected": true,
+    "leak_detection": false
+  },
+  "public_ownership_checks": {
+    "passed": true,
+    "exit_code": 0,
+    "negative_cases": 5,
+    "positive_cases": 1,
+    "runner": "scripts/check_blockmap_ownership.py",
+    "record": "docs/block_map_ownership_validation.json",
+    "negative_diagnostics_must_match": [
+      "fixture_filename",
+      "expected_source_line",
+      "expected_message"
+    ]
+  },
+  "shared_library": {
+    "passed": true,
+    "exit_code": 0,
+    "artifact": "build/libblockmap.so"
+  },
+  "translation_audit": {
+    "passed": true,
+    "production_functions": 97,
+    "excluded_test_helpers": 1,
+    "production_comments": 83,
+    "macros": 1,
+    "production_prefix_end_line": 2948
+  },
+  "limitations": [
+    "Ordered owning vectors preserve the translated SumTree contracts with linear seeks and summary scans; they do not preserve the original balanced-tree performance.",
+    "Wrap/fold/tab/inlay, companion diff projection, and GPUI rendering remain typed native adapters. Required missing callbacks fail explicitly; the identity unwrapped adapter is opt-in.",
+    "The standalone regression suite does not execute the upstream Rust test module or integrate a live GPUI editor.",
+    "AddressSanitizer leak detection is disabled; explicit native callback release counters and Arc/Weak lifecycle assertions verify the translated resource paths exercised by these tests."
+  ]
+}

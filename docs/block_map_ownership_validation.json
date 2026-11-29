@@ -1,0 +1,45 @@
+{
+  "compiler": "v_ownership_serial",
+  "cases": [
+    {
+      "case": "moved_snapshot",
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "expected_line": 7,
+      "passed": true
+    },
+    {
+      "case": "escaped_cursor",
+      "exit_code": 1,
+      "expected_diagnostic": "local storage",
+      "expected_line": 5,
+      "passed": true
+    },
+    {
+      "case": "escaped_writer",
+      "exit_code": 1,
+      "expected_diagnostic": "local storage",
+      "expected_line": 7,
+      "passed": true
+    },
+    {
+      "case": "snapshot_move_while_cursor_borrows",
+      "exit_code": 1,
+      "expected_diagnostic": "borrowed",
+      "expected_line": 7,
+      "passed": true
+    },
+    {
+      "case": "moved_renderer",
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "expected_line": 7,
+      "passed": true
+    },
+    {
+      "case": "valid_scoped_borrows",
+      "exit_code": 0,
+      "passed": true
+    }
+  ]
+}

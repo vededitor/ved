@@ -29,11 +29,17 @@ import multibuffer
 import worktree
 import settingsui
 import workspacepersistence
+import bedrock
+import zetaprompt
+import blockmap
 
 fn main() {
 	$if !ownership ? {
 		$compile_error('Build this port with V -ownership; see scripts/build.sh')
 	}
+	println(bedrock.example_summary())
+	println(zetaprompt.example_summary())
+	println(blockmap.example_summary())
 	println(workspacepane.example_summary())
 	println(acpv2.example_summary())
 	println(gitgraph.example_summary())

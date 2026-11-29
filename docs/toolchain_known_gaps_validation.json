@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "compiler": "v_ownership_serial",
+  "case": "local_optional_pointer_loop",
+  "source": "module main\nstruct PointerEntry[^a] { value ?&^a string }\nfn leak() ?&string {\n    text := 'local'.to_owned()\n    entries := [PointerEntry{value: &text}]\n    for entry in entries {\n        field := &entry\n        if result := field.value { return result }\n    }\n    return none\n}\nfn main() {}\n",
+  "expected_safe_behavior": "reject borrowed pointer escaping its local string owner",
+  "observed": "accepted_dangling_return",
+  "known_gap_observed": true,
+  "program_executed": false,
+  "exit_code": 0,
+  "diagnostic": "build/toolchain_known_gaps/local_optional_pointer_loop.v:3:4: notice: unused function: `leak`\n    1 | module main\n    2 | struct PointerEntry[^a] { value ?&^a string }\n    3 | fn leak() ?&string {\n      |    ~~~~\n    4 |     text := 'local'.to_owned()\n    5 |     entries := [PointerEntry{value: &text}]\n"
+}

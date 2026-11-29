@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/vlang/v",
-  "commit": "7fc0a72b4dedc8855ccb539f41831ba0ecb49a76",
-  "reported_version": "V 0.5.2 7fc0a72",
+  "commit": "947109a59b33200ab5e6e1c9f9a9eebba63628be",
+  "reported_version": "V 0.5.2 947109a",
   "required_flags": [
     "-ownership",
     "-enable-globals"
@@ -14,16 +14,38 @@
     "-no-parallel"
   ],
   "ownership_compiler_bootstrap": "./v -d ownership -gc none -prealloc -nocache -no-parallel -o v_ownership_serial cmd/v",
-  "compiler_runtime_patch": "scripts/toolchain/v-prealloc-map-rehash.patch",
-  "compiler_runtime_patch_command": "git apply --unidiff-zero /absolute/path/to/zed.v/scripts/toolchain/v-prealloc-map-rehash.patch",
-  "ownership_compiler_note": "Apply the recorded minimal runtime patch before the explicit bootstrap. The automatic cached ownership compiler uses -prealloc; its reallocation path copies the new allocation size from the smaller old buffer and can crash while growing the large AST-visited map. The patch allocates fresh zeroed map metadata before rebuilding it from the unchanged dense entries. It changes no ownership checks. Compiler builds enable preallocation by default; an explicit -no-prealloc bootstrap avoided that path but its combined build was terminated with exit 137 in this workspace. The standalone settings library builds without this patch. Target builds retain -ownership.",
-  "imported_module_cache_note": "The pinned compiler emits mismatched C optional types while caching the imported ACP module for a conversation shared-library build. Compile the conversation library and example with -nocache; ownership checking remains enabled.",
-  "ownership_documentation": "https://github.com/vlang/v/blob/c23cc1e8421aef547fe555768709e7408c9e2eea/doc/ownership.md",
-  "compiler_scheduling_patch": "scripts/toolchain/v-serial-instance-check.patch",
-  "compiler_scheduling_patch_command": "git apply --unidiff-zero /absolute/path/to/zed.v/scripts/toolchain/v-serial-instance-check.patch",
-  "compiler_scheduling_note": "The pinned driver starts a generic-instance check child alongside transformation even under -no-parallel. This scheduling-only patch drains and joins that same child before transformation in serial builds, clears its handle, and propagates every positive nonzero child exit. It retains all generic, library-instance and ownership checks. Other build modes keep their original scheduling.",
-  "compiler_ownership_patch": "scripts/toolchain/v-drop-receiver-borrows.patch",
-  "compiler_ownership_patch_command": "git apply /absolute/path/to/zed.v/scripts/toolchain/v-drop-receiver-borrows.patch",
-  "compiler_ownership_patch_source": "https://github.com/vlang/v/commit/c23cc1e8421aef547fe555768709e7408c9e2eea",
-  "compiler_ownership_note": "Backport the upstream Drop-receiver reference-scope check and its regression tests. The original pin accepts references returned from a local Arc.get(), which dangle after the Arc is dropped. The patch ties such borrows to their owner and rejects escape; it does not disable ownership checks. Rebuild the ownership compiler after applying it and run scripts/check_ownership.py."
+  "imported_module_cache_note": "The earlier compiler pin emitted mismatched C optional types when caching an imported ACP module. Builds retain -nocache to compile the complete current sources with ownership checking.",
+  "ownership_documentation": "https://github.com/vlang/v/blob/947109a59b33200ab5e6e1c9f9a9eebba63628be/doc/ownership.md",
+  "previous_commit": "7fc0a72b4dedc8855ccb539f41831ba0ecb49a76",
+  "compiler_build_patch": "scripts/toolchain/v-947109a-build-stability.patch",
+  "compiler_build_patch_command": "git apply /absolute/path/to/zed.v/scripts/toolchain/v-947109a-build-stability.patch",
+  "compiler_build_patch_note": "Rebases the existing allocator and serial generic-instance scheduling fixes onto the recorded compiler revision. The map patch allocates zeroed replacement metadata before rebuilding from dense entries; the serial patch joins the same instance checks before transformation. No ownership, borrow, generic-instance or library checks are disabled. The Drop-receiver borrow-scope fix is included upstream in this revision.",
+  "bootstrap_vc_commit": "75f717d77d72af41f4dc7f9c19ced00bb7c3a345",
+  "bootstrap_tcc_commit": "60d606e37e6afe1ac5801fd88c55036a56b7caae",
+  "historical_patches": {
+    "compiler_runtime_patch": "scripts/toolchain/v-prealloc-map-rehash.patch",
+    "compiler_runtime_patch_command": "git apply --unidiff-zero /absolute/path/to/zed.v/scripts/toolchain/v-prealloc-map-rehash.patch",
+    "ownership_compiler_note": "Apply the recorded minimal runtime patch before the explicit bootstrap. The automatic cached ownership compiler uses -prealloc; its reallocation path copies the new allocation size from the smaller old buffer and can crash while growing the large AST-visited map. The patch allocates fresh zeroed map metadata before rebuilding it from the unchanged dense entries. It changes no ownership checks. Compiler builds enable preallocation by default; an explicit -no-prealloc bootstrap avoided that path but its combined build was terminated with exit 137 in this workspace. The standalone settings library builds without this patch. Target builds retain -ownership.",
+    "compiler_scheduling_patch": "scripts/toolchain/v-serial-instance-check.patch",
+    "compiler_scheduling_patch_command": "git apply --unidiff-zero /absolute/path/to/zed.v/scripts/toolchain/v-serial-instance-check.patch",
+    "compiler_scheduling_note": "The pinned driver starts a generic-instance check child alongside transformation even under -no-parallel. This scheduling-only patch drains and joins that same child before transformation in serial builds, clears its handle, and propagates every positive nonzero child exit. It retains all generic, library-instance and ownership checks. Other build modes keep their original scheduling.",
+    "compiler_ownership_patch": "scripts/toolchain/v-drop-receiver-borrows.patch",
+    "compiler_ownership_patch_command": "git apply /absolute/path/to/zed.v/scripts/toolchain/v-drop-receiver-borrows.patch",
+    "compiler_ownership_patch_source": "https://github.com/vlang/v/commit/c23cc1e8421aef547fe555768709e7408c9e2eea",
+    "compiler_ownership_note": "Backport the upstream Drop-receiver reference-scope check and its regression tests. The original pin accepts references returned from a local Arc.get(), which dangle after the Arc is dropped. The patch ties such borrows to their owner and rejects escape; it does not disable ownership checks. Rebuild the ownership compiler after applying it and run scripts/check_ownership.py."
+  },
+  "compiler_ownership_patch": "scripts/toolchain/v-947109a-borrowed-fields.patch",
+  "compiler_ownership_patch_command": "git apply /absolute/path/to/zed.v/scripts/toolchain/v-947109a-borrowed-fields.patch",
+  "compiler_ownership_patch_note": "Tracks returned aggregate pointer fields back to their argument storage, including addressed fields/ranges and optional/result wrappers. Retains aggregate field loans while the returned view is live. Reference-counted Arc/Weak allocation handles remain independent owners. The regression script checks rejected escapes and owner moves as well as valid caller-backed views and owned/scalar copies.",
+  "compiler_ownership_patch_validation": "scripts/check_toolchain_borrowed_fields.py",
+  "compiler_build_patch_sha256": "c6b51ecd76abbba2a388b3e52f2e00a0a5cbee5a32529d19f0d0ae0819c6899f",
+  "compiler_ownership_patch_sha256": "19f848773dd54943b890670b6185a46c0b7496f7fb05b2f66d2ada3ec1b5be14",
+  "validated_compiler_binary_sha256": "014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7",
+  "combined_build_validation": {
+    "status": "blocked_by_workspace_memory_limit",
+    "exit_code": 137,
+    "max_rss_kib": 5039364,
+    "compiler_binary_sha256": "014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7",
+    "note": "The full 31-module native build did not complete in this workspace. Bedrock, Zeta Prompt and BlockMap each passed native and shared-library compilation and their regression and ownership checks."
+  }
 }

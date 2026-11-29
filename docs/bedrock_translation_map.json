@@ -1,0 +1,1325 @@
+{
+  "source": "crates/language_models/src/provider/bedrock.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "bedrock",
+  "scope": "All 101 production functions in lines 1\u20133620; trailing Rust test module excluded. External SDK, catalog, OpenAI, keychain, filesystem and GPUI calls use typed native adapters.",
+  "functions": [
+    {
+      "source_line": 129,
+      "end_line": 143,
+      "rust_owner": "impl BedrockCredentials",
+      "rust_name": "into_auth",
+      "status": "translated",
+      "v_symbols": [
+        "Credentials.into_auth"
+      ],
+      "v_files": [
+        "bedrock/state.v"
+      ]
+    },
+    {
+      "source_line": 175,
+      "end_line": 182,
+      "rust_owner": "impl From<settings::BedrockAuthMethodContent> for BedrockAuthMethod",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "auth_method_from_settings"
+      ],
+      "v_files": [
+        "bedrock/models.v"
+      ]
+    },
+    {
+      "source_line": 185,
+      "end_line": 201,
+      "rust_owner": "free",
+      "rust_name": "thinking_from_settings",
+      "status": "translated",
+      "v_symbols": [
+        "thinking_from_settings"
+      ],
+      "v_files": [
+        "bedrock/models.v"
+      ]
+    },
+    {
+      "source_line": 203,
+      "end_line": 208,
+      "rust_owner": "free",
+      "rust_name": "mantle_protocol_from_settings",
+      "status": "translated",
+      "v_symbols": [
+        "mantle_protocol_from_settings"
+      ],
+      "v_files": [
+        "bedrock/models.v"
+      ]
+    },
+    {
+      "source_line": 242,
+      "end_line": 244,
+      "rust_owner": "free",
+      "rust_name": "mantle_endpoint_url",
+      "status": "translated",
+      "v_symbols": [
+        "mantle_endpoint_url"
+      ],
+      "v_files": [
+        "bedrock/http.v"
+      ]
+    },
+    {
+      "source_line": 254,
+      "end_line": 267,
+      "rust_owner": "impl BedrockRequestAuth",
+      "rust_name": "apply",
+      "status": "translated",
+      "v_symbols": [
+        "RequestAuth.apply"
+      ],
+      "v_files": [
+        "bedrock/http.v"
+      ]
+    },
+    {
+      "source_line": 270,
+      "end_line": 277,
+      "rust_owner": "free",
+      "rust_name": "sign_mantle_request_sigv4",
+      "status": "translated",
+      "v_symbols": [
+        "sign_mantle_request_sigv4"
+      ],
+      "v_files": [
+        "bedrock/http.v"
+      ]
+    },
+    {
+      "source_line": 279,
+      "end_line": 332,
+      "rust_owner": "free",
+      "rust_name": "sign_mantle_request_sigv4_at",
+      "status": "translated",
+      "v_symbols": [
+        "sign_mantle_request_sigv4_at"
+      ],
+      "v_files": [
+        "bedrock/http.v"
+      ]
+    },
+    {
+      "source_line": 385,
+      "end_line": 397,
+      "rust_owner": "free",
+      "rust_name": "environment_bearer_token",
+      "status": "translated",
+      "v_symbols": [
+        "environment_bearer_token"
+      ],
+      "v_files": [
+        "bedrock/state.v"
+      ]
+    },
+    {
+      "source_line": 400,
+      "end_line": 433,
+      "rust_owner": "impl State",
+      "rust_name": "sync_settings",
+      "status": "translated",
+      "v_symbols": [
+        "State.sync_settings"
+      ],
+      "v_files": [
+        "bedrock/state.v"
+      ]
+    },
+    {
+      "source_line": 435,
+      "end_line": 447,
+      "rust_owner": "impl State",
+      "rust_name": "settings_auth",
+      "status": "translated",
+      "v_symbols": [
+        "State.settings_auth"
+      ],
+      "v_files": [
+        "bedrock/state.v"
+      ]
+    },
+    {
+      "source_line": 449,
+      "end_line": 454,
+      "rust_owner": "impl State",
+      "rust_name": "set_auth",
+      "status": "translated",
+      "v_symbols": [
+        "State.set_auth"
+      ],
+      "v_files": [
+        "bedrock/state.v"
+      ]
+    },
+    {
+      "source_line": 456,
+      "end_line": 469,
+      "rust_owner": "impl State",
+      "rust_name": "change_auth",
+      "status": "translated",
+      "v_symbols": [
+        "State.change_auth"
+      ],
+      "v_files": [
+        "bedrock/state.v"
+      ]
+    },
+    {
+      "source_line": 471,
+      "end_line": 479,
+      "rust_owner": "impl State",
+      "rust_name": "uses_custom_endpoint",
+      "status": "translated",
+      "v_symbols": [
+        "State.uses_custom_endpoint"
+      ],
+      "v_files": [
+        "bedrock/state.v"
+      ]
+    },
+    {
+      "source_line": 481,
+      "end_line": 488,
+      "rust_owner": "impl State",
+      "rust_name": "uses_public_catalog",
+      "status": "translated",
+      "v_symbols": [
+        "State.uses_public_catalog"
+      ],
+      "v_files": [
+        "bedrock/state.v"
+      ]
+    },
+    {
+      "source_line": 490,
+      "end_line": 553,
+      "rust_owner": "impl State",
+      "rust_name": "restart_fetch_models_task",
+      "status": "translated",
+      "v_symbols": [
+        "State.restart_fetch_models_task"
+      ],
+      "v_files": [
+        "bedrock/state.v"
+      ]
+    },
+    {
+      "source_line": 555,
+      "end_line": 627,
+      "rust_owner": "impl State",
+      "rust_name": "refresh_capability_catalog",
+      "status": "translated",
+      "v_symbols": [
+        "State.refresh_capability_catalog"
+      ],
+      "v_files": [
+        "bedrock/state.v"
+      ]
+    },
+    {
+      "source_line": 629,
+      "end_line": 652,
+      "rust_owner": "impl State",
+      "rust_name": "queue_credential_operation",
+      "status": "translated",
+      "v_symbols": [
+        "State.queue_credential_operation"
+      ],
+      "v_files": [
+        "bedrock/auth.v"
+      ]
+    },
+    {
+      "source_line": 654,
+      "end_line": 672,
+      "rust_owner": "impl State",
+      "rust_name": "reset_auth",
+      "status": "translated",
+      "v_symbols": [
+        "State.reset_auth"
+      ],
+      "v_files": [
+        "bedrock/auth.v"
+      ]
+    },
+    {
+      "source_line": 674,
+      "end_line": 699,
+      "rust_owner": "impl State",
+      "rust_name": "set_static_credentials",
+      "status": "translated",
+      "v_symbols": [
+        "State.set_static_credentials"
+      ],
+      "v_files": [
+        "bedrock/auth.v"
+      ]
+    },
+    {
+      "source_line": 701,
+      "end_line": 703,
+      "rust_owner": "impl State",
+      "rust_name": "is_authenticated",
+      "status": "translated",
+      "v_symbols": [
+        "State.is_authenticated"
+      ],
+      "v_files": [
+        "bedrock/state.v"
+      ]
+    },
+    {
+      "source_line": 705,
+      "end_line": 719,
+      "rust_owner": "impl State",
+      "rust_name": "authenticate",
+      "status": "translated",
+      "v_symbols": [
+        "State.authenticate"
+      ],
+      "v_files": [
+        "bedrock/auth.v"
+      ]
+    },
+    {
+      "source_line": 721,
+      "end_line": 808,
+      "rust_owner": "impl State",
+      "rust_name": "load_static_credentials",
+      "status": "translated",
+      "v_symbols": [
+        "State.load_static_credentials"
+      ],
+      "v_files": [
+        "bedrock/auth.v"
+      ]
+    },
+    {
+      "source_line": 810,
+      "end_line": 813,
+      "rust_owner": "impl State",
+      "rust_name": "get_region",
+      "status": "translated",
+      "v_symbols": [
+        "State.get_region"
+      ],
+      "v_files": [
+        "bedrock/state.v"
+      ]
+    },
+    {
+      "source_line": 815,
+      "end_line": 817,
+      "rust_owner": "impl State",
+      "rust_name": "get_allow_global",
+      "status": "translated",
+      "v_symbols": [
+        "State.get_allow_global"
+      ],
+      "v_files": [
+        "bedrock/state.v"
+      ]
+    },
+    {
+      "source_line": 819,
+      "end_line": 824,
+      "rust_owner": "impl State",
+      "rust_name": "get_guardrail_config",
+      "status": "translated",
+      "v_symbols": [
+        "State.get_guardrail_config"
+      ],
+      "v_files": [
+        "bedrock/state.v"
+      ]
+    },
+    {
+      "source_line": 826,
+      "end_line": 843,
+      "rust_owner": "impl State",
+      "rust_name": "listing_message",
+      "status": "translated",
+      "v_symbols": [
+        "State.listing_message"
+      ],
+      "v_files": [
+        "bedrock/state.v"
+      ]
+    },
+    {
+      "source_line": 846,
+      "end_line": 854,
+      "rust_owner": "free",
+      "rust_name": "bedrock_region",
+      "status": "translated",
+      "v_symbols": [
+        "bedrock_region"
+      ],
+      "v_files": [
+        "bedrock/state.v"
+      ]
+    },
+    {
+      "source_line": 870,
+      "end_line": 882,
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "new",
+      "status": "translated",
+      "v_symbols": [
+        "new_provider"
+      ],
+      "v_files": [
+        "bedrock/provider.v"
+      ]
+    },
+    {
+      "source_line": 884,
+      "end_line": 923,
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "new_with_cache",
+      "status": "translated",
+      "v_symbols": [
+        "new_provider_with_cache"
+      ],
+      "v_files": [
+        "bedrock/provider.v"
+      ]
+    },
+    {
+      "source_line": 925,
+      "end_line": 991,
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "bedrock_models",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.bedrock_models"
+      ],
+      "v_files": [
+        "bedrock/provider.v"
+      ]
+    },
+    {
+      "source_line": 993,
+      "end_line": 1006,
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "preferred_model",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.preferred_model"
+      ],
+      "v_files": [
+        "bedrock/provider.v"
+      ]
+    },
+    {
+      "source_line": 1008,
+      "end_line": 1026,
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "offered_language_model",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.offered_language_model"
+      ],
+      "v_files": [
+        "bedrock/provider.v"
+      ]
+    },
+    {
+      "source_line": 1028,
+      "end_line": 1037,
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "config",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.config"
+      ],
+      "v_files": [
+        "bedrock/provider.v"
+      ]
+    },
+    {
+      "source_line": 1042,
+      "end_line": 1112,
+      "rust_owner": "free",
+      "rust_name": "converse_model_from_settings",
+      "status": "translated",
+      "v_symbols": [
+        "converse_model_from_settings"
+      ],
+      "v_files": [
+        "bedrock/models.v"
+      ]
+    },
+    {
+      "source_line": 1114,
+      "end_line": 1119,
+      "rust_owner": "free",
+      "rust_name": "language_model",
+      "status": "translated",
+      "v_symbols": [
+        "language_model"
+      ],
+      "v_files": [
+        "bedrock/models.v"
+      ]
+    },
+    {
+      "source_line": 1122,
+      "end_line": 1124,
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "id",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.id"
+      ],
+      "v_files": [
+        "bedrock/provider.v"
+      ]
+    },
+    {
+      "source_line": 1126,
+      "end_line": 1128,
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "name",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.name"
+      ],
+      "v_files": [
+        "bedrock/provider.v"
+      ]
+    },
+    {
+      "source_line": 1130,
+      "end_line": 1132,
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "icon",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.icon"
+      ],
+      "v_files": [
+        "bedrock/provider.v"
+      ]
+    },
+    {
+      "source_line": 1134,
+      "end_line": 1136,
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "default_model",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.default_model"
+      ],
+      "v_files": [
+        "bedrock/provider.v"
+      ]
+    },
+    {
+      "source_line": 1138,
+      "end_line": 1140,
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "default_fast_model",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.default_fast_model"
+      ],
+      "v_files": [
+        "bedrock/provider.v"
+      ]
+    },
+    {
+      "source_line": 1142,
+      "end_line": 1148,
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "provided_models",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.provided_models"
+      ],
+      "v_files": [
+        "bedrock/provider.v"
+      ]
+    },
+    {
+      "source_line": 1150,
+      "end_line": 1152,
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "is_authenticated",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.is_authenticated"
+      ],
+      "v_files": [
+        "bedrock/provider.v"
+      ]
+    },
+    {
+      "source_line": 1154,
+      "end_line": 1156,
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "authenticate",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.authenticate"
+      ],
+      "v_files": [
+        "bedrock/provider.v"
+      ]
+    },
+    {
+      "source_line": 1158,
+      "end_line": 1170,
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "refresh_models",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.refresh_models"
+      ],
+      "v_files": [
+        "bedrock/provider.v"
+      ]
+    },
+    {
+      "source_line": 1172,
+      "end_line": 1183,
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "settings_view",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.settings_view"
+      ],
+      "v_files": [
+        "bedrock/configuration.v"
+      ]
+    },
+    {
+      "source_line": 1187,
+      "end_line": 1207,
+      "rust_owner": "impl LanguageModelClient for BedrockLanguageModelProvider",
+      "rust_name": "stream_completion",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.stream_completion"
+      ],
+      "v_files": [
+        "bedrock/completions.v"
+      ]
+    },
+    {
+      "source_line": 1213,
+      "end_line": 1215,
+      "rust_owner": "impl LanguageModelProviderState for BedrockLanguageModelProvider",
+      "rust_name": "observable_entity",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.observable_entity"
+      ],
+      "v_files": [
+        "bedrock/provider.v"
+      ]
+    },
+    {
+      "source_line": 1219,
+      "end_line": 1227,
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "resolve_request_auth",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.resolve_request_auth"
+      ],
+      "v_files": [
+        "bedrock/provider.v"
+      ]
+    },
+    {
+      "source_line": 1229,
+      "end_line": 1241,
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "resolve_request_auth_with",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.resolve_request_auth_with"
+      ],
+      "v_files": [
+        "bedrock/provider.v"
+      ]
+    },
+    {
+      "source_line": 1243,
+      "end_line": 1271,
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "stream_bedrock_request",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.stream_bedrock_request"
+      ],
+      "v_files": [
+        "bedrock/completions.v"
+      ]
+    },
+    {
+      "source_line": 1274,
+      "end_line": 1343,
+      "rust_owner": "free",
+      "rust_name": "resolve_cached_request_auth",
+      "status": "translated",
+      "v_symbols": [
+        "State.resolve_cached_request_auth",
+        "State.complete_request_auth",
+        "State.tick"
+      ],
+      "v_files": [
+        "bedrock/auth.v",
+        "bedrock/state.v"
+      ]
+    },
+    {
+      "source_line": 1345,
+      "end_line": 1359,
+      "rust_owner": "free",
+      "rust_name": "fetch_capability_catalog",
+      "status": "translated",
+      "v_symbols": [
+        "State.request_catalog_fetch",
+        "State.complete_capability_fetch"
+      ],
+      "v_files": [
+        "bedrock/state.v"
+      ]
+    },
+    {
+      "source_line": 1365,
+      "end_line": 1389,
+      "rust_owner": "free",
+      "rust_name": "sdk_config_loader",
+      "status": "translated",
+      "v_symbols": [
+        "sdk_config_loader"
+      ],
+      "v_files": [
+        "bedrock/http.v"
+      ]
+    },
+    {
+      "source_line": 1391,
+      "end_line": 1405,
+      "rust_owner": "free",
+      "rust_name": "build_control_plane_client",
+      "status": "translated",
+      "v_symbols": [
+        "build_control_plane_client"
+      ],
+      "v_files": [
+        "bedrock/http.v"
+      ]
+    },
+    {
+      "source_line": 1407,
+      "end_line": 1426,
+      "rust_owner": "free",
+      "rust_name": "build_converse_client",
+      "status": "translated",
+      "v_symbols": [
+        "build_converse_client"
+      ],
+      "v_files": [
+        "bedrock/http.v"
+      ]
+    },
+    {
+      "source_line": 1428,
+      "end_line": 1435,
+      "rust_owner": "free",
+      "rust_name": "anthropic_model_id",
+      "status": "translated",
+      "v_symbols": [
+        "anthropic_model_id"
+      ],
+      "v_files": [
+        "bedrock/models.v"
+      ]
+    },
+    {
+      "source_line": 1442,
+      "end_line": 1444,
+      "rust_owner": "free",
+      "rust_name": "thinks_by_default",
+      "status": "translated",
+      "v_symbols": [
+        "thinks_by_default"
+      ],
+      "v_files": [
+        "bedrock/models.v"
+      ]
+    },
+    {
+      "source_line": 1446,
+      "end_line": 1449,
+      "rust_owner": "free",
+      "rust_name": "is_openai_model",
+      "status": "translated",
+      "v_symbols": [
+        "is_openai_model"
+      ],
+      "v_files": [
+        "bedrock/models.v"
+      ]
+    },
+    {
+      "source_line": 1451,
+      "end_line": 1459,
+      "rust_owner": "free",
+      "rust_name": "reasoning_source",
+      "status": "translated",
+      "v_symbols": [
+        "reasoning_source"
+      ],
+      "v_files": [
+        "bedrock/models.v"
+      ]
+    },
+    {
+      "source_line": 1461,
+      "end_line": 1463,
+      "rust_owner": "free",
+      "rust_name": "supports_forced_tool_use",
+      "status": "translated",
+      "v_symbols": [
+        "supports_forced_tool_use"
+      ],
+      "v_files": [
+        "bedrock/models.v"
+      ]
+    },
+    {
+      "source_line": 1465,
+      "end_line": 1471,
+      "rust_owner": "free",
+      "rust_name": "always_reasons",
+      "status": "translated",
+      "v_symbols": [
+        "always_reasons"
+      ],
+      "v_files": [
+        "bedrock/models.v"
+      ]
+    },
+    {
+      "source_line": 1473,
+      "end_line": 1480,
+      "rust_owner": "free",
+      "rust_name": "converse_telemetry_id",
+      "status": "translated",
+      "v_symbols": [
+        "converse_telemetry_id"
+      ],
+      "v_files": [
+        "bedrock/models.v"
+      ]
+    },
+    {
+      "source_line": 1482,
+      "end_line": 1522,
+      "rust_owner": "free",
+      "rust_name": "converse_language_model",
+      "status": "translated",
+      "v_symbols": [
+        "converse_language_model"
+      ],
+      "v_files": [
+        "bedrock/models.v"
+      ]
+    },
+    {
+      "source_line": 1525,
+      "end_line": 1626,
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "stream_converse_completion",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.stream_converse_completion"
+      ],
+      "v_files": [
+        "bedrock/completions.v"
+      ]
+    },
+    {
+      "source_line": 1636,
+      "end_line": 1638,
+      "rust_owner": "free",
+      "rust_name": "mantle_default_reasoning_effort",
+      "status": "translated",
+      "v_symbols": [
+        "mantle_default_reasoning_effort"
+      ],
+      "v_files": [
+        "bedrock/models.v"
+      ]
+    },
+    {
+      "source_line": 1640,
+      "end_line": 1658,
+      "rust_owner": "free",
+      "rust_name": "mantle_selected_reasoning_effort",
+      "status": "translated",
+      "v_symbols": [
+        "mantle_selected_reasoning_effort"
+      ],
+      "v_files": [
+        "bedrock/models.v"
+      ]
+    },
+    {
+      "source_line": 1660,
+      "end_line": 1675,
+      "rust_owner": "free",
+      "rust_name": "mantle_supported_effort_levels",
+      "status": "translated",
+      "v_symbols": [
+        "mantle_supported_effort_levels"
+      ],
+      "v_files": [
+        "bedrock/models.v"
+      ]
+    },
+    {
+      "source_line": 1677,
+      "end_line": 1700,
+      "rust_owner": "free",
+      "rust_name": "map_mantle_error",
+      "status": "translated",
+      "v_symbols": [
+        "map_mantle_error"
+      ],
+      "v_files": [
+        "bedrock/http.v"
+      ]
+    },
+    {
+      "source_line": 1702,
+      "end_line": 1711,
+      "rust_owner": "free",
+      "rust_name": "aws_profile_name",
+      "status": "translated",
+      "v_symbols": [
+        "aws_profile_name"
+      ],
+      "v_files": [
+        "bedrock/auth.v"
+      ]
+    },
+    {
+      "source_line": 1713,
+      "end_line": 1760,
+      "rust_owner": "free",
+      "rust_name": "resolve_request_auth",
+      "status": "translated",
+      "v_symbols": [
+        "resolve_request_auth"
+      ],
+      "v_files": [
+        "bedrock/auth.v"
+      ]
+    },
+    {
+      "source_line": 1762,
+      "end_line": 1775,
+      "rust_owner": "free",
+      "rust_name": "parse_mantle_chat_stream_line",
+      "status": "translated",
+      "v_symbols": [
+        "parse_mantle_chat_stream_line"
+      ],
+      "v_files": [
+        "bedrock/http.v"
+      ]
+    },
+    {
+      "source_line": 1777,
+      "end_line": 1786,
+      "rust_owner": "free",
+      "rust_name": "parse_mantle_response_stream_line",
+      "status": "translated",
+      "v_symbols": [
+        "parse_mantle_response_stream_line"
+      ],
+      "v_files": [
+        "bedrock/http.v"
+      ]
+    },
+    {
+      "source_line": 1788,
+      "end_line": 1850,
+      "rust_owner": "free",
+      "rust_name": "stream_mantle_sse",
+      "status": "translated",
+      "v_symbols": [
+        "stream_mantle_sse"
+      ],
+      "v_files": [
+        "bedrock/http.v"
+      ]
+    },
+    {
+      "source_line": 1852,
+      "end_line": 1854,
+      "rust_owner": "free",
+      "rust_name": "strip_unsupported_mantle_response_fields",
+      "status": "translated",
+      "v_symbols": [
+        "strip_unsupported_mantle_response_fields"
+      ],
+      "v_files": [
+        "bedrock/http.v"
+      ]
+    },
+    {
+      "source_line": 1900,
+      "end_line": 1907,
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "new",
+      "status": "translated",
+      "v_symbols": [
+        "new_mantle_response_event_mapper"
+      ],
+      "v_files": [
+        "bedrock/streams.v"
+      ]
+    },
+    {
+      "source_line": 1909,
+      "end_line": 1925,
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "map_stream",
+      "status": "translated",
+      "v_symbols": [
+        "MantleResponseEventMapper.map_stream"
+      ],
+      "v_files": [
+        "bedrock/streams.v"
+      ]
+    },
+    {
+      "source_line": 1927,
+      "end_line": 2077,
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "map_event",
+      "status": "translated",
+      "v_symbols": [
+        "MantleResponseEventMapper.map_event"
+      ],
+      "v_files": [
+        "bedrock/streams.v"
+      ]
+    },
+    {
+      "source_line": 2079,
+      "end_line": 2085,
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "map_message_added",
+      "status": "translated",
+      "v_symbols": [
+        "MantleResponseEventMapper.map_message_added"
+      ],
+      "v_files": [
+        "bedrock/streams.v"
+      ]
+    },
+    {
+      "source_line": 2087,
+      "end_line": 2165,
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "map_text_delta",
+      "status": "translated",
+      "v_symbols": [
+        "MantleResponseEventMapper.map_text_delta"
+      ],
+      "v_files": [
+        "bedrock/streams.v"
+      ]
+    },
+    {
+      "source_line": 2167,
+      "end_line": 2187,
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "map_snapshot_suffix",
+      "status": "translated",
+      "v_symbols": [
+        "MantleResponseEventMapper.map_snapshot_suffix"
+      ],
+      "v_files": [
+        "bedrock/streams.v"
+      ]
+    },
+    {
+      "source_line": 2189,
+      "end_line": 2207,
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "map_text_event",
+      "status": "translated",
+      "v_symbols": [
+        "MantleResponseEventMapper.map_text_event"
+      ],
+      "v_files": [
+        "bedrock/streams.v"
+      ]
+    },
+    {
+      "source_line": 2209,
+      "end_line": 2215,
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "finish_current_message",
+      "status": "translated",
+      "v_symbols": [
+        "MantleResponseEventMapper.finish_current_message"
+      ],
+      "v_files": [
+        "bedrock/streams.v"
+      ]
+    },
+    {
+      "source_line": 2217,
+      "end_line": 2256,
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "finish_current_message_into",
+      "status": "translated",
+      "v_symbols": [
+        "MantleResponseEventMapper.finish_current_message_into"
+      ],
+      "v_files": [
+        "bedrock/streams.v"
+      ]
+    },
+    {
+      "source_line": 2258,
+      "end_line": 2279,
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "flush_pending_message",
+      "status": "translated",
+      "v_symbols": [
+        "MantleResponseEventMapper.flush_pending_message"
+      ],
+      "v_files": [
+        "bedrock/streams.v"
+      ]
+    },
+    {
+      "source_line": 2283,
+      "end_line": 2324,
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "stream_mantle_request",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.stream_mantle_request"
+      ],
+      "v_files": [
+        "bedrock/completions.v"
+      ]
+    },
+    {
+      "source_line": 2326,
+      "end_line": 2344,
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "stream_chat_completion",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.stream_chat_completion"
+      ],
+      "v_files": [
+        "bedrock/completions.v"
+      ]
+    },
+    {
+      "source_line": 2346,
+      "end_line": 2369,
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "stream_response",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.stream_response"
+      ],
+      "v_files": [
+        "bedrock/completions.v"
+      ]
+    },
+    {
+      "source_line": 2372,
+      "end_line": 2401,
+      "rust_owner": "free",
+      "rust_name": "mantle_language_model",
+      "status": "translated",
+      "v_symbols": [
+        "mantle_language_model"
+      ],
+      "v_files": [
+        "bedrock/models.v"
+      ]
+    },
+    {
+      "source_line": 2404,
+      "end_line": 2480,
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "stream_mantle_completion",
+      "status": "translated",
+      "v_symbols": [
+        "BedrockLanguageModelProvider.stream_mantle_completion"
+      ],
+      "v_files": [
+        "bedrock/completions.v"
+      ]
+    },
+    {
+      "source_line": 2483,
+      "end_line": 2498,
+      "rust_owner": "free",
+      "rust_name": "deny_tool_use_events",
+      "status": "translated",
+      "v_symbols": [
+        "deny_tool_use_events"
+      ],
+      "v_files": [
+        "bedrock/conversion.v"
+      ]
+    },
+    {
+      "source_line": 2502,
+      "end_line": 2538,
+      "rust_owner": "free",
+      "rust_name": "prepare_bedrock_content",
+      "status": "translated",
+      "v_symbols": [
+        "prepare_bedrock_content"
+      ],
+      "v_files": [
+        "bedrock/conversion.v"
+      ]
+    },
+    {
+      "source_line": 2540,
+      "end_line": 3004,
+      "rust_owner": "free",
+      "rust_name": "into_bedrock",
+      "status": "translated",
+      "v_symbols": [
+        "into_bedrock"
+      ],
+      "v_files": [
+        "bedrock/conversion.v"
+      ]
+    },
+    {
+      "source_line": 3006,
+      "end_line": 3209,
+      "rust_owner": "free",
+      "rust_name": "map_to_language_model_completion_events",
+      "status": "translated",
+      "v_symbols": [
+        "map_to_language_model_completion_events"
+      ],
+      "v_files": [
+        "bedrock/streams.v"
+      ]
+    },
+    {
+      "source_line": 3228,
+      "end_line": 3288,
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "new",
+      "status": "translated",
+      "v_symbols": [
+        "new_configuration_view"
+      ],
+      "v_files": [
+        "bedrock/configuration.v"
+      ]
+    },
+    {
+      "source_line": 3290,
+      "end_line": 3343,
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "save_credentials",
+      "status": "translated",
+      "v_symbols": [
+        "ConfigurationView.save_credentials"
+      ],
+      "v_files": [
+        "bedrock/configuration.v"
+      ]
+    },
+    {
+      "source_line": 3345,
+      "end_line": 3358,
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "reset_credentials",
+      "status": "translated",
+      "v_symbols": [
+        "ConfigurationView.reset_credentials"
+      ],
+      "v_files": [
+        "bedrock/configuration.v"
+      ]
+    },
+    {
+      "source_line": 3360,
+      "end_line": 3362,
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "on_tab",
+      "status": "translated",
+      "v_symbols": [
+        "ConfigurationView.on_tab"
+      ],
+      "v_files": [
+        "bedrock/configuration.v"
+      ]
+    },
+    {
+      "source_line": 3364,
+      "end_line": 3371,
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "on_tab_prev",
+      "status": "translated",
+      "v_symbols": [
+        "ConfigurationView.on_tab_prev"
+      ],
+      "v_files": [
+        "bedrock/configuration.v"
+      ]
+    },
+    {
+      "source_line": 3375,
+      "end_line": 3518,
+      "rust_owner": "impl Render for ConfigurationView",
+      "rust_name": "render",
+      "status": "translated",
+      "v_symbols": [
+        "ConfigurationView.render"
+      ],
+      "v_files": [
+        "bedrock/configuration.v"
+      ]
+    },
+    {
+      "source_line": 3522,
+      "end_line": 3618,
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "render_static_credentials_ui",
+      "status": "translated",
+      "v_symbols": [
+        "ConfigurationView.render_static_credentials_ui"
+      ],
+      "v_files": [
+        "bedrock/configuration.v"
+      ]
+    }
+  ]
+}

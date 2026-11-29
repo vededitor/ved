@@ -1,6 +1,6 @@
 Module {
 	name: 'zed_v'
-	description: 'Ownership-checked V translations of twenty-nine Zed sources, including Project Panel, Sidebar, MultiBuffer, worktrees, settings UI and workspace persistence'
-	version: '0.30.0'
+	description: 'Ownership-checked V translations of thirty-two Zed sources, including Bedrock, Zeta prompts and the editor block map'
+	version: '0.36.0'
 	license: 'GPL-3.0-or-later'
 }

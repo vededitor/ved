@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "module": "zetaprompt",
+  "source": {
+    "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "path": "crates/zeta_prompt/src/zeta_prompt.rs",
+    "sha256": "deb2461275eabe5050bb398ccce030abef536e449dd590b7e38ecc74b134b537",
+    "production_functions": 104,
+    "exact_production_comments": 284,
+    "production_section_lines": 3981
+  },
+  "last_successful_runtime_compiler": "v_ownership_serial",
+  "last_successful_runtime_compiler_sha256": "014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7",
+  "compiler_base_commit": "947109a59b33200ab5e6e1c9f9a9eebba63628be",
+  "ownership_flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "native": {
+    "passed": true,
+    "test_functions": 31,
+    "suites": 3,
+    "memory_warning_scan": "clean",
+    "command": "V_COMPILER=<compiler> ./scripts/test_zetaprompt.sh",
+    "log": "build/zetaprompt_final_native.log",
+    "suite_results": [
+      "PASS zetaprompt/adapters_test",
+      "PASS zetaprompt/core_test",
+      "PASS zetaprompt/edits_test"
+    ]
+  },
+  "address_sanitizer": {
+    "passed": true,
+    "test_functions": 31,
+    "suites": 3,
+    "flags": [
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-fsanitize=address -fno-omit-frame-pointer -g",
+      "-ldflags",
+      "-fsanitize=address"
+    ],
+    "asan_options": "detect_leaks=0:halt_on_error=1",
+    "memory_warning_scan": "clean",
+    "leak_detection_claimed": false,
+    "command": "V_COMPILER=<compiler> ./scripts/test_zetaprompt_asan.sh",
+    "log": "build/zetaprompt_final_asan.log",
+    "suite_results": [
+      "PASS zetaprompt ASAN/adapters_test",
+      "PASS zetaprompt ASAN/core_test",
+      "PASS zetaprompt ASAN/edits_test"
+    ]
+  },
+  "test_functions_by_file": {
+    "adapters_test.v": [
+      "test_missing_sibling_algorithms_fail_explicitly",
+      "test_marker_format_routes_algorithms_and_end_markers",
+      "test_empty_marker_patch_and_nonempty_training_encoding",
+      "test_patch_conversion_normalizes_newlines_and_offsets",
+      "test_zeta3_format_selects_current_file_and_uses_byte_ranges",
+      "test_hash_region_budget_requires_cursor_and_skips_oversized_optional_excerpts"
+    ],
+    "core_test.v": [
+      "test_shared_inputs_clone_the_arc_without_copying_payload",
+      "test_token_clamping_preserves_utf8_and_whole_lines",
+      "test_format_exact_match_and_ambiguous_substrings",
+      "test_line_tokens_do_not_match_comment_substrings",
+      "test_seed_and_legacy_prompt_rendering",
+      "test_prefill_clips_utf8_and_consumes_newline_runs",
+      "test_related_context_order_and_contiguous_rows",
+      "test_history_keeps_newest_six_but_renders_oldest_first",
+      "test_diagnostics_prioritize_distance_and_obey_limit",
+      "test_zeta3_byte_columns_floor_to_utf8_boundary",
+      "test_resolved_views_borrow_and_cursor_output_is_rebased",
+      "test_legacy_zeta1_round_trip_and_absent_markers",
+      "test_shared_text_drop_releases_last_owner_and_clone_retains_payload",
+      "test_path_components_preserve_root_and_native_lexical_equality"
+    ],
+    "edits_test.v": [
+      "test_hashline_checksums_and_encoding",
+      "test_hashline_validates_both_range_endpoints",
+      "test_hashline_preserves_no_final_newline_and_ignores_interior_insertions",
+      "test_hashline_patch_local_coordinates_and_unicode_cursor",
+      "test_hashline_borrowed_command_ranges_and_repeated_targets",
+      "test_variable_edits_find_context_only_on_line_boundaries",
+      "test_variable_edit_empty_prefix_and_optional_suffix",
+      "test_variable_patch_round_trip_with_multiple_hunks",
+      "test_variable_patch_expands_ambiguous_context",
+      "test_variable_patch_error_is_not_reported_as_success",
+      "test_command_whitespace_is_unicode_and_line_references_accept_rust_plus_signs"
+    ]
+  },
+  "source_coverage": {
+    "function_map_passed": true,
+    "exact_comment_ledger_passed": true,
+    "fresh_pinned_source_inventory_passed": true,
+    "command": "python3 scripts/check_zetaprompt.py --source <pinned-zeta-prompt.rs>"
+  },
+  "dependencies": {
+    "typed_callbacks": 17,
+    "external_modules": [
+      "excerpt_ranges",
+      "multi_region",
+      "hashed_regions",
+      "udiff"
+    ],
+    "missing_callback_behavior": "explicit Result error",
+    "source_local_algorithms_stubbed": 0
+  },
+  "source_files_sha256": {
+    "zetaprompt/adapters.v": "ce0a8b2f3b2a394039a212ecb0da120e8cbca02dbaf13fd23b37439fe8b9aa9d",
+    "zetaprompt/adapters_test.v": "1a602a899f203fb8b972825e84234e109e86e13f7417408adfc2b36077aa29d4",
+    "zetaprompt/budgets.v": "7400b1b8371325de1ca6ebb060ab79d689dc810f00c51ecffaa8f16c8308150b",
+    "zetaprompt/core_test.v": "2091b40089edfe3105034c2e69b114c120b1c32df4ee6810b771df97e631c57d",
+    "zetaprompt/cursor_sections.v": "d505601b923d7401495a1dfcd92693273bfd3c61ef4894ec87a9082807c16673",
+    "zetaprompt/edits_test.v": "e2f2c4c281d432cd185b91be4bb014a97c70e76125b4750ffe3e4657f9298a3e",
+    "zetaprompt/example.v": "15387ef31cf4b1c5daa9aa507ce0fcfa1a7e0bec785f87aecbdaccd760759bb1",
+    "zetaprompt/formats.v": "b5f1948e4326d170d3fe0134c2dff3be9a589d210e8a66b2348b067e5198253a",
+    "zetaprompt/hashline.v": "9dc11f32ebed02f6c053d6b94665b36dde25d8c974529e3da35f891647a63775",
+    "zetaprompt/output.v": "7d81ba0ddb8278e03afcdf085bf749d3438a1a7ff72dfb916681a4266d62f37f",
+    "zetaprompt/prompts.v": "6f719b2b0d21b561bbfec93002c0340aee491e6cbcd360b7710a427ea6330421",
+    "zetaprompt/regions.v": "02a23f14a47eb8ad9643476cd9d2dcda92e4b96667afb86c7b40a7bcfe590afe",
+    "zetaprompt/source_comments.v": "bba1032dad9d0531f56a2db95129c99e668fa7b735605869eb3d90b551c50c52",
+    "zetaprompt/types.v": "47eb47298dfadc1b7df5adb85d9f678c9d27ce24204b2a1e7f93fe60ee8542bd",
+    "zetaprompt/variable_edit.v": "185bc3671a6f6cdf04c0e77e1d7d7ecea37d7962ae10ef57856134f7e5ee4ad2",
+    "zetaprompt/zeta1.v": "0493bbf510803483f0874b0dacf85fbad8acb11b28eca434a170b4bbe6ed9124"
+  },
+  "limitations": [
+    "Source Rust test modules are excluded per top50; 31 focused V tests are supplied.",
+    "Sibling-module algorithms remain typed adapters; defaults fail explicitly.",
+    "Native path component behavior currently targets POSIX paths.",
+    "V ownership checker is experimental; compiler regression and known-gap reports are maintained separately."
+  ],
+  "compiler": "v_ownership_serial",
+  "compiler_sha256": "014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7",
+  "validated_at_utc": "2026-11-29T21:07:10.565883+00:00",
+  "public_ownership": {
+    "compiler": "v_ownership_serial",
+    "compiler_sha256": "014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7",
+    "passed": 6,
+    "total": 6,
+    "record": "zeta_prompt_ownership_validation.json",
+    "accepted_invalid_programs": 0,
+    "outstanding": [],
+    "command": "V_COMPILER=<compiler> python3 scripts/check_zetaprompt_ownership.py"
+  },
+  "shared_library": {
+    "passed": true,
+    "artifact": "build/libzetaprompt.so",
+    "artifact_sha256": "113e8bb4a1b96923a39af5e44e434944734e81737624571a452767eb1726fea8",
+    "log": "build/zetaprompt_final_shared.log",
+    "command": "v_ownership_serial -ownership -enable-globals -nocache -no-parallel -shared -o build/libzetaprompt.so zetaprompt"
+  }
+}

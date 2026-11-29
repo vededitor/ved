@@ -1,0 +1,93 @@
+{
+  "module": "bedrock",
+  "rank": 32,
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_function_mappings": 101,
+  "exact_production_comments": 190,
+  "production_source_lines": 3620,
+  "compiler": {
+    "binary": "v_ownership_serial",
+    "version": "V 0.5.2 947109a",
+    "upstream_commit": "947109a59b33200ab5e6e1c9f9a9eebba63628be",
+    "binary_sha256": "014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7",
+    "patch_record": "docs/ranks_32_34_36_validation.md",
+    "validation_status": "All four executable gates rerun successfully with this exact binary; source hashes unchanged."
+  },
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "checks": {
+    "native_regressions": {
+      "passed": true,
+      "tests": 18,
+      "behavior_tests": 13,
+      "lifetime_tests": 5,
+      "command": "V_COMPILER=/path/to/v_ownership_serial ./scripts/test_bedrock.sh",
+      "runtime_diagnostics": []
+    },
+    "asan_regressions": {
+      "passed": true,
+      "tests": 18,
+      "command": "V_COMPILER=/path/to/v_ownership_serial ./scripts/test_bedrock_asan.sh",
+      "extra_flags": [
+        "-gc",
+        "none",
+        "-cc",
+        "gcc",
+        "-cflags",
+        "-fsanitize=address -fno-omit-frame-pointer -g",
+        "-ldflags",
+        "-fsanitize=address"
+      ],
+      "asan_options": "detect_leaks=0:halt_on_error=1",
+      "runtime_diagnostics": []
+    },
+    "ownership_boundaries": {
+      "passed": true,
+      "checks": 5,
+      "negative_checks": 4,
+      "positive_checks": 1,
+      "detail": "bedrock_ownership_validation.json",
+      "diagnostics_must_match_fixture_line": true
+    },
+    "shared_library": {
+      "passed": true,
+      "output": "build/libbedrock.so",
+      "command": "v_ownership_serial -ownership -enable-globals -nocache -no-parallel -shared -o build/libbedrock.so bedrock"
+    },
+    "function_coverage": {
+      "passed": true,
+      "count": 101
+    },
+    "comment_coverage": {
+      "passed": true,
+      "count": 190
+    }
+  },
+  "limitations": [
+    "Native AWS SDK signing/discovery, credential store, filesystem/catalog parsing, timers, rate limiter, OpenAI sibling conversions/mappers and GPUI rendering require documented adapters.",
+    "Partial tool JSON repair requires the language_model utility adapter; complete JSON parsing is available locally.",
+    "No AWS/network/graphical end-to-end test was run.",
+    "Rust inline test module excluded. AddressSanitizer leak scanning is disabled for standard-library GC-managed allocations; native ownership is checked with exact release counters."
+  ],
+  "source_sha256": {
+    "bedrock/auth.v": "e7be84807df4217cc3bd20bc06f30cc2b0073c42ed48eda553a94ea182dc3313",
+    "bedrock/bedrock_regression_test.v": "c3d9fc17a7081aab4c6212d3f4afee09e1933ee09332722e12e059901ace6221",
+    "bedrock/completions.v": "7d8f72e1ad14b7bd8c938432ef2fc5125524279e8aa62f61a9523def53ee048e",
+    "bedrock/configuration.v": "c4b27ec8b7443378a84a766623bbb5c71067303341c4e3460dce2b1a59480991",
+    "bedrock/conversion.v": "207ddacb4837dda302469156f3a466499669f3af2bb76214aea3112ef1710032",
+    "bedrock/host_api.v": "0c2f7e99d834fc724dc1560ce46b0a98680e47f2cefdbbf6fde4252b9eeb6dd0",
+    "bedrock/http.v": "4124957d331301e28a3df63889c9aca40fe420ea704cba5ad7e0ddc1a87f8e40",
+    "bedrock/models.v": "8cef94ea09984155a1ca4028173296b9fe95fa71e6fde646bac4bfbec90283f5",
+    "bedrock/ownership.v": "153c91d53e39b65e277d7ffda3edf5ed2b5035b91610840371792ae4639b4a1e",
+    "bedrock/ownership_regression_test.v": "816a9ff64fcc58f501b7d2910a88b923218af1c9dcf306d6729aa59b4905fcf3",
+    "bedrock/provider.v": "3a4db55ccfc9a4eaabddb4f267530f2dd3f8b9fde43b80ffc904ab78251629e5",
+    "bedrock/source_comments.v": "483fcfddea7c30ef884be19fa8a0da302f6a7d13338dc3a1e50032d5c6fc3453",
+    "bedrock/state.v": "abef3bd669d9f6ffbc7bb7371c3b101cd064cbf5927cd106619e85ca04af2456",
+    "bedrock/streams.v": "08536cf9496823e8b45817148e7fff47af2a4f18042ebe8d4a13fec006991073",
+    "bedrock/types.v": "21a7d4c35c59838c079bdc868febb53b58bda5baacb3939f471a52524d4c7660"
+  }
+}

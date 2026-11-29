@@ -1,6 +1,6 @@
 # Zed source files in V
 
-Ownership-checked V translations of the production code in **twenty-nine Zed Rust source files: ranks 1–28 and 30 by on-disk byte size**. The twenty-nine source files are split into twenty-eight modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, and `workspacepersistence`. The sixth file, `ThreadView`, extends the existing `conversation` module.
+Ownership-checked V translations of the production code in **thirty-two Zed Rust source files: ranks 1–28, 30, 32, 34 and 36 by on-disk byte size**. The thirty-two source files are split into thirty-one modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, and `blockmap`. The sixth file, `ThreadView`, extends the existing `conversation` module.
 
 [top50.txt](top50.txt) records the ranked Rust sources, including byte sizes, line counts, and the pinned source revision. The list has been extended to **100 entries** while retaining its original filename. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed --limit 100 > top50.txt`.
 
@@ -68,23 +68,32 @@ Rank 28 is [`crates/settings_ui/src/settings_ui.rs` at the same revision](https:
 
 Rank 30 is [`crates/workspace/src/persistence.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/workspace/src/persistence.rs): **286,225 bytes and 7,742 lines**. Its production prefix is **110,928 bytes through line 3,044**. The `workspacepersistence` module maps **92 production function bodies**, excludes one helper inside a test-only query macro, and preserves **97 comments**. It translates database migrations and queries, workspace/remote identity, recursive pane persistence, nested transaction ordering, window state, recent workspaces, trust data and filesystem cleanup decisions. Native SQL, filesystem and GPUI access use typed adapters. See [provenance](docs/workspace_persistence_upstream.json), [function map](docs/workspace_persistence_translation_map.json), [adapter guide](docs/workspace_persistence_adapters.md), and [batch validation](docs/ranks_26_28_30_validation.md). **No tests were written, ported, or run for ranks 26, 28 or 30.**
 
-Run `python3 scripts/check_translation.py` to verify all twenty-nine complete function inventories against the V declarations and check the indexed comment ledgers, including all **736 comments** from ranks 26, 28 and 30 and **696 comments** from ranks 23, 25 and 27. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. Test-only interface declarations do not contribute to production counts. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
+Rank 32 is [`crates/language_models/src/provider/bedrock.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/language_models/src/provider/bedrock.rs): **264,266 bytes and 6,684 lines**. The `bedrock` module translates its **101 production functions** through line **3,620** and preserves all **190 production comments**. Its scope includes authentication and credential caching, model discovery and settings, Converse requests and streaming, Mantle requests and cumulative response snapshots, and configuration controls. Missing AWS, HTTP, credential-store, model-catalogue and GUI dependencies use typed adapters. See [provenance](docs/bedrock_upstream.json), [function map](docs/bedrock_translation_map.json), and [adapter guide](docs/bedrock_adapters.md).
+
+Rank 34 is [`crates/zeta_prompt/src/zeta_prompt.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/zeta_prompt/src/zeta_prompt.rs): **243,327 bytes and 7,141 lines**. The `zetaprompt` module translates **104 production functions** and preserves **284 production comments** across lines **1–3,149**, **4,038–4,663**, and **5,316–5,521**. Those sections include production code after two embedded test modules. Its scope includes format selection, prompt budgets, event and related-file rendering, cursor regions, hashline commands, variable edits, FIM assembly and Zeta 1 compatibility. The separate excerpt-range, multi-region, hashed-region and unified-diff modules have typed adapter contracts. See [provenance](docs/zeta_prompt_upstream.json), [function map](docs/zeta_prompt_translation_map.json), and [adapter guide](docs/zeta_prompt_adapters.md).
+
+Rank 36 is [`crates/editor/src/display_map/block_map.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/display_map/block_map.rs): **235,425 bytes and 5,819 lines**. The `blockmap` module translates **97 production functions** through line **2,948**, excluding the test-only `BlockSnapshot::text` helper, and preserves **83 production comments**. Its scope includes custom blocks, placements and transforms, display-coordinate mapping, snapshot cursors, block edits, excerpt headers and companion spacers. The module uses the existing `multibuffer` translation and typed wrap-map, GUI and companion contracts. See [provenance](docs/block_map_upstream.json), [function map](docs/block_map_translation_map.json), and [adapter guide](docs/block_map_adapters.md).
+
+Run `python3 scripts/check_translation.py` to verify all thirty-two complete function inventories against the V declarations and check the indexed comment ledgers, including all **736 comments** from ranks 26, 28 and 30 and **696 comments** from ranks 23, 25 and 27. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. Test-only interface declarations do not contribute to production counts. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
 
 
 ## Build
 
 Use V with ownership support. The compiler revision is pinned in [docs/toolchain.json](docs/toolchain.json).
 
+Bedrock, Zeta Prompt and BlockMap each passed native compilation, shared-library compilation and their regression and ownership checks. The full 31-module native build currently hits this workspace's memory limit: the validated preallocated compiler exited **137** at **5,039,364 KiB** peak RSS. A successful full 31-module build has not been recorded for this batch.
+
 ```sh
 ./scripts/build.sh
 # Or select the compiler explicitly:
-V_COMPILER=/absolute/path/to/v ./scripts/build.sh
+V_COMPILER=/absolute/path/to/v_ownership_serial ./scripts/build.sh
+# Run only after the combined build succeeds:
 ./build/zed_acp_thread
 ```
 
-The script checks all twenty-eight whole modules, builds a shared library for each module (including `libprojectpanel.so`, `libsidebar.so`, `libmultibuffer.so`, `libworktree.so`, `libsettingsui.so`, and `libworkspacepersistence.so`), and builds a combined example with **`-ownership -enable-globals`**. The executable and ownership-sensitive constructors reject compilation without ownership checking. Globals retain atomic identity/version counters, the process-wide quit guard, and the native terminal final-release queue. The example uses production operations only; the earlier project-search self-test invocation has been replaced with glob splitting and Unicode smart-case output.
+The script checks all thirty-one whole modules and builds a shared library for each module, including `libbedrock.so`, `libzetaprompt.so`, and `libblockmap.so`, then attempts a combined example with **`-ownership -enable-globals`**. The executable and ownership-sensitive constructors reject compilation without ownership checking. Globals retain atomic identity/version counters, the process-wide quit guard, and the native terminal final-release queue. The example uses production operations only; the earlier project-search self-test invocation has been replaced with glob splitting and Unicode smart-case output.
 
-The conversation, workspace, LSP, Git-panel, editor-element, agent-panel, Git-store, settings-page, outline-panel, editor-core, GPUI-window, native-agent, ACP-v1, dev-container, Zed-application, workspace-pane, ACP-v2, Git-graph, agent-thread, Markdown, project-search, Project Panel, Sidebar, MultiBuffer, worktree, settings-UI, and workspace-persistence libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds. The AgentPanel, Git-store, settings-page, outline-panel, editor-core, GPUI-window, native-agent, ACP-v1, dev-container, Zed-application, workspace-pane, ACP-v2, Git-graph, agent-thread, Markdown, project-search, Project Panel, Sidebar, MultiBuffer, worktree, settings-UI, and workspace-persistence libraries and combined executable also use `-no-parallel` to avoid the pinned compiler's parallel ownership-helper generation path. For the combined project, apply the [compiler allocator patch](scripts/toolchain/v-prealloc-map-rehash.patch), [serial instance-check scheduling patch](scripts/toolchain/v-serial-instance-check.patch), and [Drop-receiver borrow-scope patch](scripts/toolchain/v-drop-receiver-borrows.patch), then use the explicit ownership-enabled bootstrap below. The automatic cached ownership compiler uses `-prealloc`, whose reallocation implementation can overread a map's old allocation when the compiler visits this larger source graph. The patch allocates zeroed replacement metadata directly; it changes no ownership checks or map-entry logic.
+The imported modules use `-nocache`, and the larger module builds use `-no-parallel`, as recorded in the build script. The current compiler bootstrap below applies the [build-stability patch](scripts/toolchain/v-947109a-build-stability.patch) and [borrowed-field ownership patch](scripts/toolchain/v-947109a-borrowed-fields.patch). The first preserves map metadata and joins generic-instance checks before transformation; the second retains loans and return provenance through aggregate fields. All ownership and generic-instance checks remain enabled. Historical patches in the toolchain record belong to the earlier compiler pin and must not be applied to this revision.
 
 ### Project Panel, Sidebar and MultiBuffer regression suites
 
@@ -172,7 +181,7 @@ The separate fifth-port implementation includes a focused translation regression
 V_COMPILER=/absolute/path/to/v ./scripts/test_gitpanel.sh
 ```
 
-The runner compiles and runs each test file with `-ownership -enable-globals -nocache`. This avoids the pinned compiler's bundled `v test` driver, which fails its own ownership checks. The fifth-port validation record reports 41 tests of the translated model and host continuations; the upstream inline test module is excluded. These are existing tests and prior results. No tests were added or run for the sixth ThreadView or eighth AgentPanel ports. The fourth LSP port and the earlier integration also skipped tests.
+The runner compiles and runs each test file with `-ownership -enable-globals -nocache`. Direct compilation also avoids the earlier compiler pin's bundled test-driver bootstrap issue. The fifth-port validation record reports 41 tests of the translated model and host continuations; the upstream inline test module is excluded. These are existing tests and prior results. No tests were added or run for the sixth ThreadView or eighth AgentPanel ports. The fourth LSP port and the earlier integration also skipped tests.
 
 ### Compiler bootstrap
 
@@ -181,31 +190,72 @@ To bootstrap the pinned compiler:
 ```sh
 git clone --depth 1 https://github.com/vlang/v.git /your/path/v
 cd /your/path/v
-git fetch --depth 1 origin 7fc0a72b4dedc8855ccb539f41831ba0ecb49a76
+git fetch --depth 1 origin 947109a59b33200ab5e6e1c9f9a9eebba63628be
 git checkout --detach FETCH_HEAD
 mkdir -p build-tmp
 export TMPDIR="$PWD/build-tmp"
 make latest_vc latest_tcc
+git -C vc fetch --depth 1 origin 75f717d77d72af41f4dc7f9c19ced00bb7c3a345
+git -C vc checkout --detach FETCH_HEAD
+git -C thirdparty/tcc fetch --depth 1 origin 60d606e37e6afe1ac5801fd88c55036a56b7caae
+git -C thirdparty/tcc checkout --detach FETCH_HEAD
 sh cmd/tools/vc_compat.sh vc/v.c cc -DCUSTOM_DEFINE_v1_fallback -std=c99 -w -o v1 -- -lm -lpthread
 ./v1 -no-parallel -nocache -o v2 -gc none cmd/v
 ./v2 -no-parallel -nocache -o v -gc none cmd/v
-git apply --unidiff-zero /absolute/path/to/zed.v/scripts/toolchain/v-prealloc-map-rehash.patch
-git apply --unidiff-zero /absolute/path/to/zed.v/scripts/toolchain/v-serial-instance-check.patch
-git apply /absolute/path/to/zed.v/scripts/toolchain/v-drop-receiver-borrows.patch
+git apply /absolute/path/to/zed.v/scripts/toolchain/v-947109a-build-stability.patch
+git apply /absolute/path/to/zed.v/scripts/toolchain/v-947109a-borrowed-fields.patch
 ./v -d ownership -gc none -prealloc -nocache -no-parallel -o v_ownership_serial cmd/v
 ```
 
-Then set `V_COMPILER=/your/path/v/v_ownership_serial` when running `scripts/build.sh`. The allocator flags apply to the compiler process, and every translated module still compiles with `-ownership`. The standalone settings library also builds with the unpatched compiler. A bootstrap with explicit `-no-prealloc` avoids the faulty allocator path, but its combined build was terminated with exit 137 in this workspace; the allocator patch retains the more efficient preallocated compiler runtime. The scheduling patch makes `-no-parallel` finish the same generic-instance checks before transformation, avoiding overlap between their retained trees. It preserves all generic, library-instance and ownership checks and propagates child failures. See the [compiler bootstrap record](docs/ranks_20_22_24_compiler_bootstrap.json).
+Then set `V_COMPILER=/your/path/v/v_ownership_serial` when running `scripts/build.sh`. The validated compiler binary has SHA-256 `014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7`. All build commands retain `-ownership`; the combined build remains subject to the memory limit reported above. The recorded patch rebases the repository's two build-stability fixes onto this compiler revision: replacement map metadata is freshly allocated before rehashing, and `-no-parallel` completes the same generic-instance checks before transformation. All ownership, borrow, generic and library-instance checks remain enabled. Bootstrap dependency revisions are recorded in [docs/toolchain.json](docs/toolchain.json).
 
-The third patch backports V's upstream
-[`c23cc1e84`](https://github.com/vlang/v/commit/c23cc1e8421aef547fe555768709e7408c9e2eea)
-ownership check and its regression tests. It prevents a borrowed reference
-returned through a `Drop` owner, including `Arc.get()`, from escaping that
-owner's scope. The original compiler pin accepted this invalid program. Apply
-the patch before rebuilding an existing ownership compiler, and run
-`python3 scripts/check_ownership.py` with that compiler to verify the guard.
+This compiler includes the upstream `Drop`-receiver lifetime check: a reference
+returned through an owner such as `Arc.get()` cannot escape the owner's scope.
+Run `python3 scripts/check_ownership.py` with the ownership compiler to verify
+the existing public-API rejection cases, and
+`python3 scripts/check_toolchain_borrowed_fields.py` to verify the supplemental
+borrowed-field patch against invalid escapes and valid caller-owned views. The former compiler pin and its three
+patches remain recorded as historical metadata for reproducing earlier results.
 
 The production bootstrap stages above omit the Makefile's test-bearing cache target. The restoration record for ranks 26, 28 and 30 is [recorded separately](docs/ranks_26_28_30_compiler_bootstrap.json).
+
+## Bedrock, Zeta prompt and editor block map
+
+Ranks 32, 34 and 36 were translated in parallel from the pinned Zed sources.
+Their ownership boundaries use V owning values and explicit moves, shared
+`sync.arc` owners, borrowed references and named lifetimes. Read-only input
+views borrow their source; retained independent snapshots are cloned. Missing
+sibling and native functions have typed adapters, with missing work reported
+explicitly rather than completed implicitly.
+
+The [combined example](examples/ranks_32_34_36/main.v) compiles these three modules
+and their MultiBuffer dependency together in one V program, then prints examples
+of their translated logic. It built and ran successfully with the validated
+`v_ownership_serial` compiler. The [build-and-run script](scripts/build_ranks_32_34_36.sh)
+uses `-ownership -enable-globals -nocache -no-parallel`:
+
+```sh
+V_COMPILER=/absolute/path/to/v_ownership_serial ./scripts/build_ranks_32_34_36.sh
+```
+
+This successful three-module example is separate from the full 31-module build
+whose memory limit is documented in [Build](#build).
+
+```sh
+V_COMPILER=/absolute/path/to/v_ownership_serial ./scripts/test_bedrock.sh
+V_COMPILER=/absolute/path/to/v_ownership_serial ./scripts/test_zetaprompt.sh
+V_COMPILER=/absolute/path/to/v_ownership_serial ./scripts/test_blockmap.sh
+V_COMPILER=/absolute/path/to/v_ownership_serial python3 scripts/check_bedrock_ownership.py
+V_COMPILER=/absolute/path/to/v_ownership_serial python3 scripts/check_zetaprompt_ownership.py
+V_COMPILER=/absolute/path/to/v_ownership_serial python3 scripts/check_blockmap_ownership.py
+V_COMPILER=/absolute/path/to/v_ownership_serial python3 scripts/check_toolchain_borrowed_fields.py
+```
+
+The runners exercise translated production behavior and ownership boundaries.
+The source coverage checker audits all **302 production function mappings and 557 comments**
+in these ports. The original Rust inline tests remain outside the translation
+scope. See the [batch validation record](docs/ranks_32_34_36_validation.md) for
+the exact compiler, commands, results and external integration boundaries.
 
 ## Worktree, settings UI and workspace persistence
 

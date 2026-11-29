@@ -1,0 +1,2087 @@
+{
+  "file": "crates/zeta_prompt/src/zeta_prompt.rs",
+  "production_last_line": 7141,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "estimate_tokens",
+      "source_line": 25,
+      "end_line": 27,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "apply_prompt_budget_margin",
+      "source_line": 29,
+      "end_line": 32,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "clamp_text_to_token_count",
+      "source_line": 34,
+      "end_line": 51,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::fmt::Display for ZetaFormat",
+      "rust_name": "fmt",
+      "source_line": 156,
+      "end_line": 158,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ZetaFormat",
+      "rust_name": "parse",
+      "source_line": 162,
+      "end_line": 190,
+      "test_only": false,
+      "body_comments": [
+        "// Exact case-insensitive match takes priority, bypassing ambiguity checks."
+      ]
+    },
+    {
+      "rust_owner": "impl ZetaFormat",
+      "rust_name": "options_as_string",
+      "source_line": 192,
+      "end_line": 197,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "empty_range",
+      "source_line": 200,
+      "end_line": 202,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Event",
+      "rust_name": "in_open_source_repo",
+      "source_line": 221,
+      "end_line": 228,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "write_event",
+      "source_line": 231,
+      "end_line": 257,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "write_path_as_unix_str",
+      "source_line": 232,
+      "end_line": 237,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "prompt_input_contains_special_tokens",
+      "source_line": 302,
+      "end_line": 310,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "format_zeta_prompt",
+      "source_line": 312,
+      "end_line": 314,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "format_zeta3_prompt",
+      "source_line": 316,
+      "end_line": 351,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "max_prompt_tokens_for_format",
+      "source_line": 353,
+      "end_line": 375,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "zeta3_current_file_excerpt",
+      "source_line": 377,
+      "end_line": 392,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "offset_for_position_in_excerpt",
+      "source_line": 394,
+      "end_line": 421,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "zeta3_related_files",
+      "source_line": 423,
+      "end_line": 438,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_zeta3_cursor_region",
+      "source_line": 440,
+      "end_line": 456,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "special_tokens_for_format",
+      "source_line": 458,
+      "end_line": 559,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "token_limits_for_format",
+      "source_line": 561,
+      "end_line": 584,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "stop_tokens_for_format",
+      "source_line": 586,
+      "end_line": 609,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "training_delimiters_for_format",
+      "source_line": 623,
+      "end_line": 669,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "excerpt_ranges_for_format",
+      "source_line": 671,
+      "end_line": 728,
+      "test_only": false,
+      "body_comments": [
+        "// shouldn't be used, only for compat with old data/clients"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "write_cursor_excerpt_section_for_format",
+      "source_line": 730,
+      "end_line": 850,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_v0306_cursor_prefix",
+      "source_line": 852,
+      "end_line": 879,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_v0316_cursor_prefix",
+      "source_line": 881,
+      "end_line": 906,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_v0318_cursor_prefix",
+      "source_line": 908,
+      "end_line": 934,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_v0615_cursor_prefix",
+      "source_line": 936,
+      "end_line": 962,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_v0317_cursor_prefix",
+      "source_line": 964,
+      "end_line": 989,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "offset_range_to_row_range",
+      "source_line": 991,
+      "end_line": 998,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "assemble_single_file_fim_prompt",
+      "source_line": 1000,
+      "end_line": 1032,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "format_hash_region_related_files_within_budget",
+      "source_line": 1034,
+      "end_line": 1164,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "format_hash_regions_prompt_with_budget",
+      "source_line": 1166,
+      "end_line": 1198,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "format_prompt_with_budget_for_format",
+      "source_line": 1200,
+      "end_line": 1251,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "format_resolved_prompt_with_budget",
+      "source_line": 1253,
+      "end_line": 1385,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "format_active_buffer_diagnostics_with_budget",
+      "source_line": 1387,
+      "end_line": 1454,
+      "test_only": false,
+      "body_comments": [
+        "// Only the closest `MAX_DIAGNOSTICS` are rendered below, so select that",
+        "// prefix instead of fully sorting every diagnostic."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "filter_redundant_excerpts",
+      "source_line": 1456,
+      "end_line": 1471,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "max_edit_event_count_for_format",
+      "source_line": 1473,
+      "end_line": 1495,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_prefill_for_format",
+      "source_line": 1497,
+      "end_line": 1523,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "output_end_marker_for_format",
+      "source_line": 1525,
+      "end_line": 1548,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "encode_patch_as_output_for_format",
+      "source_line": 1550,
+      "end_line": 1644,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "format_expected_output",
+      "source_line": 1646,
+      "end_line": 1779,
+      "test_only": false,
+      "body_comments": [
+        "// Formats with their own output encoding (hashline, variable-edit,",
+        "// multi-region empty patches) are handled here.",
+        "// Multi-region formats: non-empty patches need diff application",
+        "// then marker-span encoding.",
+        "// V0131-style formats and fallback: produce new editable text with",
+        "// cursor marker inserted, followed by the end marker."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "cursor_in_new_text",
+      "source_line": 1781,
+      "end_line": 1791,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parsed_output_from_editable_region",
+      "source_line": 1812,
+      "end_line": 1826,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_zeta2_model_output",
+      "source_line": 1828,
+      "end_line": 1905,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_zeta2_model_output_as_patch",
+      "source_line": 1907,
+      "end_line": 1918,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_zeta3_model_output_as_patch",
+      "source_line": 1920,
+      "end_line": 1956,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "cursor_position_from_parsed_output",
+      "source_line": 1958,
+      "end_line": 1993,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parsed_output_to_patch",
+      "source_line": 1995,
+      "end_line": 2005,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parsed_output_to_patch_for_excerpt",
+      "source_line": 2007,
+      "end_line": 2045,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "excerpt_range_for_format",
+      "source_line": 2047,
+      "end_line": 2052,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_cursor_region",
+      "source_line": 2054,
+      "end_line": 2086,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "adjust_cursor_region",
+      "source_line": 2088,
+      "end_line": 2106,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_prefill",
+      "source_line": 2108,
+      "end_line": 2111,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "format_edit_history_within_budget",
+      "source_line": 2113,
+      "end_line": 2150,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "excerpt_rendered_tokens",
+      "source_line": 2152,
+      "end_line": 2159,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "format_related_files_within_budget",
+      "source_line": 2161,
+      "end_line": 2252,
+      "test_only": false,
+      "body_comments": [
+        "// Pre-compute file header strings and their token costs.",
+        "// Sort the excerpts by their order and determine how many fit within the budget.",
+        "// Render all of the files that fit within the token budget, in the original order."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "rows_omitted_after_excerpt",
+      "source_line": 2254,
+      "end_line": 2266,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "write_related_files",
+      "source_line": 2268,
+      "end_line": 2294,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "special_tokens",
+      "source_line": 2299,
+      "end_line": 2307,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "write_cursor_excerpt_section",
+      "source_line": 2309,
+      "end_line": 2337,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "special_tokens",
+      "source_line": 2343,
+      "end_line": 2351,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "write_cursor_excerpt_section",
+      "source_line": 2353,
+      "end_line": 2384,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "special_tokens",
+      "source_line": 2390,
+      "end_line": 2392,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "special_tokens",
+      "source_line": 2425,
+      "end_line": 2436,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "write_cursor_excerpt_section",
+      "source_line": 2438,
+      "end_line": 2466,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "special_tokens",
+      "source_line": 2499,
+      "end_line": 2510,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "write_cursor_excerpt_section",
+      "source_line": 2512,
+      "end_line": 2540,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "special_tokens",
+      "source_line": 2546,
+      "end_line": 2548,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_prefill",
+      "source_line": 2550,
+      "end_line": 2578,
+      "test_only": false,
+      "body_comments": [
+        "// Find a token boundary to avoid splitting tokens in the prefill.",
+        "// In Qwen2.5-Coder, \\n is always the END of a token (e.g. `;\\n`,",
+        "// ` {\\n`), and \\n\\n / \\n\\n\\n are single tokens, so we must include",
+        "// the \\n and consume any consecutive \\n characters after it.",
+        "// No newline found. Fall back to splitting before the last space",
+        "// (word-level boundary)"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "special_tokens",
+      "source_line": 2594,
+      "end_line": 2606,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "fmt",
+      "source_line": 2616,
+      "end_line": 2618,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "hash_line",
+      "source_line": 2621,
+      "end_line": 2627,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "write_hashline_editable_region",
+      "source_line": 2629,
+      "end_line": 2662,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "write_cursor_excerpt_section",
+      "source_line": 2664,
+      "end_line": 2694,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_line_ref",
+      "source_line": 2714,
+      "end_line": 2720,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_edit_commands",
+      "source_line": 2722,
+      "end_line": 2800,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "strip_hashline_prefixes",
+      "source_line": 2802,
+      "end_line": 2816,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "output_has_edit_commands",
+      "source_line": 2818,
+      "end_line": 2822,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "apply_edit_commands",
+      "source_line": 2824,
+      "end_line": 2934,
+      "test_only": false,
+      "body_comments": [
+        "// For set operations: indexed by start line → Some((end line index, content))",
+        "// For insert operations: indexed by line index → vec of content to insert after",
+        "// Insert-before-first is tracked separately.",
+        "// Emit any insertions before the first line",
+        "// Replace lines i..=end_index with the replacement content",
+        "// Emit any insertions after the end of this set range",
+        "// Keep the original line",
+        "// Emit any insertions after this line",
+        "// Preserve trailing newline behavior: if the original ended with a",
+        "// newline the result already has one; if it didn't, trim the extra one",
+        "// we added."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "patch_to_edit_commands",
+      "source_line": 2936,
+      "end_line": 3148,
+      "test_only": false,
+      "body_comments": [
+        "// Parse the patch line by line. We only care about hunk headers,",
+        "// context, deletions, and additions.",
+        "// Byte offset tracking within the hunk's new text for cursor placement.",
+        "// The line index of the last old line seen before/in the current hunk",
+        "// (used for insert-after reference).",
+        "// Pure insertion — reference the old line to insert after when in bounds.",
+        "// Flush any pending change hunk from a previous patch hunk.",
+        "// Parse hunk header: @@ -old_start[,old_count] +new_start[,new_count] @@",
+        "// We intentionally do not trust old_start as a direct local index into `old_text`,",
+        "// because some patches are produced against a larger file region and carry",
+        "// non-local line numbers. We keep indexing local by advancing from parsed patch lines.",
+        "// Extend or start a change hunk with this deleted old line.",
+        "// Place cursor marker if cursor_offset falls within this line.",
+        "// Context line (starts with ' ' or is empty).",
+        "// Flush final group.",
+        "// Trim a single trailing newline."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "flush_hunk",
+      "source_line": 2975,
+      "end_line": 3053,
+      "test_only": false,
+      "body_comments": [
+        "// Pure insertion — reference the old line to insert after when in bounds."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "assemble_fim_prompt",
+      "source_line": 4049,
+      "end_line": 4095,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_suffix_section",
+      "source_line": 4097,
+      "end_line": 4105,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "special_tokens",
+      "source_line": 4161,
+      "end_line": 4172,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "write_cursor_excerpt_section",
+      "source_line": 4174,
+      "end_line": 4183,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "format_prompt_with_budget",
+      "source_line": 4185,
+      "end_line": 4207,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "assemble_fim_prompt",
+      "source_line": 4209,
+      "end_line": 4269,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_suffix_section",
+      "source_line": 4271,
+      "end_line": 4279,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_cursor_prefix_section",
+      "source_line": 4281,
+      "end_line": 4301,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "no_edits",
+      "source_line": 4303,
+      "end_line": 4312,
+      "test_only": false,
+      "body_comments": [
+        "// Count lines in the patch"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "special_tokens",
+      "source_line": 4345,
+      "end_line": 4353,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "write_cursor_excerpt_section",
+      "source_line": 4355,
+      "end_line": 4371,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "apply_variable_edit",
+      "source_line": 4373,
+      "end_line": 4418,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_substring_at_line_boundary",
+      "source_line": 4420,
+      "end_line": 4429,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "patch_to_variable_edit_output",
+      "source_line": 4431,
+      "end_line": 4588,
+      "test_only": false,
+      "body_comments": [
+        "// Parse the unified diff into hunks. Each hunk has an `old_context`",
+        "// string (context + deleted lines interleaved in order) and a list of",
+        "// edits expressed as byte ranges within that context plus replacement",
+        "// text.",
+        "// Apply each hunk by finding its old_context in the text and",
+        "// performing the edits. We search forward from where the previous",
+        "// hunk ended so that hunks are applied in order.",
+        "// Apply edits in reverse order so byte offsets remain valid.",
+        "// Advance past this hunk's region in the (now modified) text.",
+        "// Now we have old_text and new_text. Find the changed line range by",
+        "// comparing them.",
+        "// Find first differing line.",
+        "// Find last differing line (from the end).",
+        "// Build the replacement text from new_lines[first_diff..new_end].",
+        "// cursor_offset is relative to the first hunk's new content in",
+        "// new_text. Translate it to an offset within merged_new_text, which",
+        "// only contains lines first_diff..new_end of new_text.",
+        "// Byte offset where first_diff starts in new_text.",
+        "// Build output with 2 lines of context above and below.",
+        "// Expand prefix and suffix until they are unique"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "count_matches",
+      "source_line": 4545,
+      "end_line": 4556,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_hunks",
+      "source_line": 4600,
+      "end_line": 4662,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "format_zeta1_prompt",
+      "source_line": 5338,
+      "end_line": 5353,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "format_zeta1_from_input",
+      "source_line": 5355,
+      "end_line": 5365,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "format_zeta1_events",
+      "source_line": 5367,
+      "end_line": 5387,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "format_zeta1_event",
+      "source_line": 5389,
+      "end_line": 5419,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "format_zeta1_excerpt",
+      "source_line": 5421,
+      "end_line": 5453,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "clean_zeta1_model_output",
+      "source_line": 5455,
+      "end_line": 5519,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Use up to this amount of the editable region for prefill.",
+      "line": 20
+    },
+    {
+      "text": "/// Larger values may result in more robust generation, but",
+      "line": 21
+    },
+    {
+      "text": "/// this region becomes non-editable.",
+      "line": 22
+    },
+    {
+      "text": "// 10%",
+      "line": 23
+    },
+    {
+      "text": "/// Leave some slack to avoid overflow.",
+      "line": 29
+    },
+    {
+      "text": "/// Ensure text fits into the tokens budget; trim by line boundaries if needed.",
+      "line": 34
+    },
+    {
+      "text": "/// These ranges let the server select model-appropriate subsets.",
+      "line": 65
+    },
+    {
+      "text": "/// Byte offset ranges within `cursor_excerpt` for all syntax nodes that",
+      "line": 67
+    },
+    {
+      "text": "/// contain `cursor_offset_in_excerpt`, ordered from innermost to outermost.",
+      "line": 68
+    },
+    {
+      "text": "/// When present, the server uses these to compute editable/context ranges",
+      "line": 69
+    },
+    {
+      "text": "/// instead of `excerpt_ranges`.",
+      "line": 70
+    },
+    {
+      "text": "/// Multi-block marker spans with NO_EDITS sentinel.",
+      "line": 133
+    },
+    {
+      "text": "/// Byte-exact marker spans; all intermediate markers emitted; repeated marker means no-edit.",
+      "line": 135
+    },
+    {
+      "text": "/// V0316, but marker numbers are relative to the cursor block (e.g. -1, -0, +1).",
+      "line": 137
+    },
+    {
+      "text": "/// V0316 with larger block sizes.",
+      "line": 139
+    },
+    {
+      "text": "/// V0318-style markers over the full available current file excerpt with no related files.",
+      "line": 142
+    },
+    {
+      "text": "/// V0318-style prompt with buffer diagnostics",
+      "line": 144
+    },
+    {
+      "text": "/// V0318-style multi-region format using Qwen FIM tokens and PSM ordering.",
+      "line": 146
+    },
+    {
+      "text": "/// V0318-style marker-span output, but with content-hashed marker tags over rendered",
+      "line": 149
+    },
+    {
+      "text": "/// related-file context so the model can target jump edits. There is no cursor-centered",
+      "line": 150
+    },
+    {
+      "text": "/// editable region for this format.",
+      "line": 151
+    },
+    {
+      "text": "// Exact case-insensitive match takes priority, bypassing ambiguity checks.",
+      "line": 165
+    },
+    {
+      "text": "/// Returns the (editable_token_limit, context_token_limit) for a given format.",
+      "line": 561
+    },
+    {
+      "text": "/// Delimiters used by response-only SFT (e.g. Unsloth `train_on_responses_only`)",
+      "line": 611
+    },
+    {
+      "text": "/// to mask the prompt and train only on the model's completion.",
+      "line": 612
+    },
+    {
+      "text": "///",
+      "line": 613
+    },
+    {
+      "text": "/// Both strings must appear verbatim in the prompt produced by",
+      "line": 614
+    },
+    {
+      "text": "/// [`format_zeta_prompt`] for the same format: `instruction_part` marks the",
+      "line": 615
+    },
+    {
+      "text": "/// start of an example, and `response_part` is the final marker before the",
+      "line": 616
+    },
+    {
+      "text": "/// completion begins.",
+      "line": 617
+    },
+    {
+      "text": "/// Return the response-only training delimiters for a format.",
+      "line": 623
+    },
+    {
+      "text": "///",
+      "line": 624
+    },
+    {
+      "text": "/// This match is intentionally exhaustive with no wildcard arm so that adding a",
+      "line": 625
+    },
+    {
+      "text": "/// new [`ZetaFormat`] fails to compile until its delimiters are specified.",
+      "line": 626
+    },
+    {
+      "text": "/// Return (editable_range, context_range) for the prompt format",
+      "line": 671
+    },
+    {
+      "text": "// shouldn't be used, only for compat with old data/clients",
+      "line": 704
+    },
+    {
+      "text": "// Only the closest `MAX_DIAGNOSTICS` are rendered below, so select that",
+      "line": 1405
+    },
+    {
+      "text": "// prefix instead of fully sorting every diagnostic.",
+      "line": 1406
+    },
+    {
+      "text": "/// Given a `Zeta2PromptInput`, a format, and a patch (with cursor already",
+      "line": 1646
+    },
+    {
+      "text": "/// extracted), produce the expected model output string for training.",
+      "line": 1647
+    },
+    {
+      "text": "// Formats with their own output encoding (hashline, variable-edit,",
+      "line": 1664
+    },
+    {
+      "text": "// multi-region empty patches) are handled here.",
+      "line": 1665
+    },
+    {
+      "text": "// Multi-region formats: non-empty patches need diff application",
+      "line": 1675
+    },
+    {
+      "text": "// then marker-span encoding.",
+      "line": 1676
+    },
+    {
+      "text": "// V0131-style formats and fallback: produce new editable text with",
+      "line": 1737
+    },
+    {
+      "text": "// cursor marker inserted, followed by the end marker.",
+      "line": 1738
+    },
+    {
+      "text": "/// Compute the cursor position within the new text after diff application.",
+      "line": 1781
+    },
+    {
+      "text": "/// Text that should replace the editable region",
+      "line": 1795
+    },
+    {
+      "text": "/// The byte range within `cursor_excerpt` that this replacement applies to",
+      "line": 1797
+    },
+    {
+      "text": "/// Byte offset of the cursor marker within `new_editable_region`, if present",
+      "line": 1799
+    },
+    {
+      "text": "/// Parse model output for the given zeta format",
+      "line": 1828
+    },
+    {
+      "text": "// Pre-compute file header strings and their token costs.",
+      "line": 2188
+    },
+    {
+      "text": "// Sort the excerpts by their order and determine how many fit within the budget.",
+      "line": 2197
+    },
+    {
+      "text": "// Render all of the files that fit within the token budget, in the original order.",
+      "line": 2225
+    },
+    {
+      "text": "/// Whether rows are omitted between this excerpt and the next rendered",
+      "line": 2254
+    },
+    {
+      "text": "/// excerpt of the same file (or the end of the file), in which case an",
+      "line": 2255
+    },
+    {
+      "text": "/// ellipsis line should be rendered.",
+      "line": 2256
+    },
+    {
+      "text": "//! A prompt that uses git-style merge conflict markers to represent the editable region.",
+      "line": 2396
+    },
+    {
+      "text": "//!",
+      "line": 2397
+    },
+    {
+      "text": "//! Example prompt:",
+      "line": 2398
+    },
+    {
+      "text": "//!",
+      "line": 2399
+    },
+    {
+      "text": "//! <|file_sep|>path/to/target_file.py",
+      "line": 2400
+    },
+    {
+      "text": "//! <|fim_prefix|>",
+      "line": 2401
+    },
+    {
+      "text": "//! code before editable region",
+      "line": 2402
+    },
+    {
+      "text": "//! <|fim_suffix|>",
+      "line": 2403
+    },
+    {
+      "text": "//! code after editable region",
+      "line": 2404
+    },
+    {
+      "text": "//! <|fim_middle|>",
+      "line": 2405
+    },
+    {
+      "text": "//! <<<<<<< CURRENT",
+      "line": 2406
+    },
+    {
+      "text": "//! code that",
+      "line": 2407
+    },
+    {
+      "text": "//! needs to<|user_cursor|>",
+      "line": 2408
+    },
+    {
+      "text": "//! be rewritten",
+      "line": 2409
+    },
+    {
+      "text": "//! =======",
+      "line": 2410
+    },
+    {
+      "text": "//!",
+      "line": 2411
+    },
+    {
+      "text": "//! Expected output (should be generated by the model):",
+      "line": 2412
+    },
+    {
+      "text": "//!",
+      "line": 2413
+    },
+    {
+      "text": "//! updated",
+      "line": 2414
+    },
+    {
+      "text": "//! code with",
+      "line": 2415
+    },
+    {
+      "text": "//! changes applied",
+      "line": 2416
+    },
+    {
+      "text": "//! >>>>>>> UPDATED",
+      "line": 2417
+    },
+    {
+      "text": "//! A prompt that uses git-style merge conflict markers to represent the editable region.",
+      "line": 2470
+    },
+    {
+      "text": "//!",
+      "line": 2471
+    },
+    {
+      "text": "//! Example prompt:",
+      "line": 2472
+    },
+    {
+      "text": "//!",
+      "line": 2473
+    },
+    {
+      "text": "//! <|file_sep|>path/to/target_file.py",
+      "line": 2474
+    },
+    {
+      "text": "//! <|fim_prefix|>",
+      "line": 2475
+    },
+    {
+      "text": "//! code before editable region",
+      "line": 2476
+    },
+    {
+      "text": "//! <<<<<<< CURRENT",
+      "line": 2477
+    },
+    {
+      "text": "//! code that",
+      "line": 2478
+    },
+    {
+      "text": "//! needs to<|user_cursor|>",
+      "line": 2479
+    },
+    {
+      "text": "//! be rewritten",
+      "line": 2480
+    },
+    {
+      "text": "//! =======",
+      "line": 2481
+    },
+    {
+      "text": "//! <|fim_suffix|>",
+      "line": 2482
+    },
+    {
+      "text": "//! code after editable region",
+      "line": 2483
+    },
+    {
+      "text": "//! <|fim_middle|>",
+      "line": 2484
+    },
+    {
+      "text": "//!",
+      "line": 2485
+    },
+    {
+      "text": "//! Expected output (should be generated by the model):",
+      "line": 2486
+    },
+    {
+      "text": "//!",
+      "line": 2487
+    },
+    {
+      "text": "//! updated",
+      "line": 2488
+    },
+    {
+      "text": "//! code with",
+      "line": 2489
+    },
+    {
+      "text": "//! changes applied",
+      "line": 2490
+    },
+    {
+      "text": "//! >>>>>>> UPDATED",
+      "line": 2491
+    },
+    {
+      "text": "// Find a token boundary to avoid splitting tokens in the prefill.",
+      "line": 2556
+    },
+    {
+      "text": "// In Qwen2.5-Coder, \\n is always the END of a token (e.g. `;\\n`,",
+      "line": 2557
+    },
+    {
+      "text": "// ` {\\n`), and \\n\\n / \\n\\n\\n are single tokens, so we must include",
+      "line": 2558
+    },
+    {
+      "text": "// the \\n and consume any consecutive \\n characters after it.",
+      "line": 2559
+    },
+    {
+      "text": "// No newline found. Fall back to splitting before the last space",
+      "line": 2571
+    },
+    {
+      "text": "// (word-level boundary)",
+      "line": 2572
+    },
+    {
+      "text": "/// A parsed line reference like `3:c3` (line index 3 with hash 0xc3).",
+      "line": 2608
+    },
+    {
+      "text": "/// Write the hashline-encoded editable region into `out`. Each line of",
+      "line": 2629
+    },
+    {
+      "text": "/// `editable_text` is prefixed with `{line_index}:{hash}|` and the cursor",
+      "line": 2630
+    },
+    {
+      "text": "/// marker is inserted at `cursor_offset_in_editable` (byte offset relative",
+      "line": 2631
+    },
+    {
+      "text": "/// to the start of `editable_text`).",
+      "line": 2632
+    },
+    {
+      "text": "/// A single edit command parsed from the model output.",
+      "line": 2696
+    },
+    {
+      "text": "/// Replace a range of lines (inclusive on both ends). Single-line set is",
+      "line": 2699
+    },
+    {
+      "text": "/// represented by `start == end`.",
+      "line": 2700
+    },
+    {
+      "text": "/// Insert new lines after the given line, or before the first line if",
+      "line": 2706
+    },
+    {
+      "text": "/// `after` is `None`.",
+      "line": 2707
+    },
+    {
+      "text": "/// Parse a line reference like `3:c3` into a `LineRef`.",
+      "line": 2714
+    },
+    {
+      "text": "/// Parse the model output into a list of `EditCommand`s.",
+      "line": 2722
+    },
+    {
+      "text": "/// Returns `true` if the model output contains `<|set|>` or `<|insert|>` commands",
+      "line": 2802
+    },
+    {
+      "text": "/// (as opposed to being a plain full-replacement output).",
+      "line": 2803
+    },
+    {
+      "text": "/// Strip the `{line_num}:{hash}|` prefixes from each line of a hashline-encoded",
+      "line": 2804
+    },
+    {
+      "text": "/// editable region, returning the plain text content.",
+      "line": 2805
+    },
+    {
+      "text": "/// Apply `<|set|>` and `<|insert|>` edit commands from the model output to the",
+      "line": 2824
+    },
+    {
+      "text": "/// original editable region text.",
+      "line": 2825
+    },
+    {
+      "text": "///",
+      "line": 2826
+    },
+    {
+      "text": "/// `editable_region` is the original text of the editable region (without hash",
+      "line": 2827
+    },
+    {
+      "text": "/// prefixes). `model_output` is the raw model response containing edit commands.",
+      "line": 2828
+    },
+    {
+      "text": "///",
+      "line": 2829
+    },
+    {
+      "text": "/// Returns the full replacement text for the editable region.",
+      "line": 2830
+    },
+    {
+      "text": "// For set operations: indexed by start line → Some((end line index, content))",
+      "line": 2847
+    },
+    {
+      "text": "// For insert operations: indexed by line index → vec of content to insert after",
+      "line": 2848
+    },
+    {
+      "text": "// Insert-before-first is tracked separately.",
+      "line": 2849
+    },
+    {
+      "text": "// Emit any insertions before the first line",
+      "line": 2885
+    },
+    {
+      "text": "// Replace lines i..=end_index with the replacement content",
+      "line": 2896
+    },
+    {
+      "text": "// Emit any insertions after the end of this set range",
+      "line": 2901
+    },
+    {
+      "text": "// Keep the original line",
+      "line": 2912
+    },
+    {
+      "text": "// Emit any insertions after this line",
+      "line": 2915
+    },
+    {
+      "text": "// Preserve trailing newline behavior: if the original ended with a",
+      "line": 2926
+    },
+    {
+      "text": "// newline the result already has one; if it didn't, trim the extra one",
+      "line": 2927
+    },
+    {
+      "text": "// we added.",
+      "line": 2928
+    },
+    {
+      "text": "/// Convert a unified diff patch into hashline edit commands.",
+      "line": 2936
+    },
+    {
+      "text": "///",
+      "line": 2937
+    },
+    {
+      "text": "/// Parses the unified diff `patch` directly to determine which lines of",
+      "line": 2938
+    },
+    {
+      "text": "/// `old_text` are deleted/replaced and what new lines are added, then emits",
+      "line": 2939
+    },
+    {
+      "text": "/// `<|set|>` and `<|insert|>` edit commands referencing old lines by their",
+      "line": 2940
+    },
+    {
+      "text": "/// `{index}:{hash}` identifiers.",
+      "line": 2941
+    },
+    {
+      "text": "///",
+      "line": 2942
+    },
+    {
+      "text": "/// `cursor_offset` is an optional byte offset into the first hunk's new",
+      "line": 2943
+    },
+    {
+      "text": "/// text (context + additions) where the cursor marker should be placed.",
+      "line": 2944
+    },
+    {
+      "text": "// Parse the patch line by line. We only care about hunk headers,",
+      "line": 2965
+    },
+    {
+      "text": "// context, deletions, and additions.",
+      "line": 2966
+    },
+    {
+      "text": "// Byte offset tracking within the hunk's new text for cursor placement.",
+      "line": 2969
+    },
+    {
+      "text": "// The line index of the last old line seen before/in the current hunk",
+      "line": 2971
+    },
+    {
+      "text": "// (used for insert-after reference).",
+      "line": 2972
+    },
+    {
+      "text": "// Pure insertion — reference the old line to insert after when in bounds.",
+      "line": 2982
+    },
+    {
+      "text": "// Flush any pending change hunk from a previous patch hunk.",
+      "line": 3057
+    },
+    {
+      "text": "// Parse hunk header: @@ -old_start[,old_count] +new_start[,new_count] @@",
+      "line": 3062
+    },
+    {
+      "text": "// We intentionally do not trust old_start as a direct local index into `old_text`,",
+      "line": 3063
+    },
+    {
+      "text": "// because some patches are produced against a larger file region and carry",
+      "line": 3064
+    },
+    {
+      "text": "// non-local line numbers. We keep indexing local by advancing from parsed patch lines.",
+      "line": 3065
+    },
+    {
+      "text": "// Extend or start a change hunk with this deleted old line.",
+      "line": 3081
+    },
+    {
+      "text": "// Place cursor marker if cursor_offset falls within this line.",
+      "line": 3096
+    },
+    {
+      "text": "// Context line (starts with ' ' or is empty).",
+      "line": 3122
+    },
+    {
+      "text": "// Flush final group.",
+      "line": 3133
+    },
+    {
+      "text": "// Trim a single trailing newline.",
+      "line": 3138
+    },
+    {
+      "text": "//! Seed-Coder prompt format using SPM (Suffix-Prefix-Middle) FIM mode.",
+      "line": 4109
+    },
+    {
+      "text": "//!",
+      "line": 4110
+    },
+    {
+      "text": "//! Seed-Coder uses different FIM tokens and order than Qwen:",
+      "line": 4111
+    },
+    {
+      "text": "//! - SPM order: suffix comes FIRST, then prefix, then middle",
+      "line": 4112
+    },
+    {
+      "text": "//! - Tokens: `<[fim-suffix]>`, `<[fim-prefix]>`, `<[fim-middle]>`",
+      "line": 4113
+    },
+    {
+      "text": "//! - File markers: StarCoder-style `<filename>path` (single token + path)",
+      "line": 4114
+    },
+    {
+      "text": "//!",
+      "line": 4115
+    },
+    {
+      "text": "//! All context (related files, edit history) goes in the PREFIX section.",
+      "line": 4116
+    },
+    {
+      "text": "//! The suffix contains only code after the editable region.",
+      "line": 4117
+    },
+    {
+      "text": "//!",
+      "line": 4118
+    },
+    {
+      "text": "//! Example prompt:",
+      "line": 4119
+    },
+    {
+      "text": "//!",
+      "line": 4120
+    },
+    {
+      "text": "//! <[fim-suffix]>",
+      "line": 4121
+    },
+    {
+      "text": "//! code after editable region",
+      "line": 4122
+    },
+    {
+      "text": "//! <[fim-prefix]><filename>related/file.py",
+      "line": 4123
+    },
+    {
+      "text": "//! related file content",
+      "line": 4124
+    },
+    {
+      "text": "//!",
+      "line": 4125
+    },
+    {
+      "text": "//! <filename>edit_history",
+      "line": 4126
+    },
+    {
+      "text": "//! --- a/some_file.py",
+      "line": 4127
+    },
+    {
+      "text": "//! +++ b/some_file.py",
+      "line": 4128
+    },
+    {
+      "text": "//! -old",
+      "line": 4129
+    },
+    {
+      "text": "//! +new",
+      "line": 4130
+    },
+    {
+      "text": "//!",
+      "line": 4131
+    },
+    {
+      "text": "//! <filename>path/to/target_file.py",
+      "line": 4132
+    },
+    {
+      "text": "//! code before editable region",
+      "line": 4133
+    },
+    {
+      "text": "//! <<<<<<< CURRENT",
+      "line": 4134
+    },
+    {
+      "text": "//! code that",
+      "line": 4135
+    },
+    {
+      "text": "//! needs to<|user_cursor|>",
+      "line": 4136
+    },
+    {
+      "text": "//! be rewritten",
+      "line": 4137
+    },
+    {
+      "text": "//! =======",
+      "line": 4138
+    },
+    {
+      "text": "//! <[fim-middle]>",
+      "line": 4139
+    },
+    {
+      "text": "//!",
+      "line": 4140
+    },
+    {
+      "text": "//! Expected output (model generates):",
+      "line": 4141
+    },
+    {
+      "text": "//!",
+      "line": 4142
+    },
+    {
+      "text": "//! updated",
+      "line": 4143
+    },
+    {
+      "text": "//! code with",
+      "line": 4144
+    },
+    {
+      "text": "//! changes applied",
+      "line": 4145
+    },
+    {
+      "text": "//! >>>>>>> UPDATED",
+      "line": 4146
+    },
+    {
+      "text": "/// Format patch as containing no changes if it's empty; otherwise return None.",
+      "line": 4303
+    },
+    {
+      "text": "// Count lines in the patch",
+      "line": 4305
+    },
+    {
+      "text": "//! A prompt format with no fixed editable region. The entire context is shown",
+      "line": 4316
+    },
+    {
+      "text": "//! to the model, and it chooses which text to replace by outputting surrounding",
+      "line": 4317
+    },
+    {
+      "text": "//! context lines with `<|fim_middle|>` and `<|fim_suffix|>` delimiting the new",
+      "line": 4318
+    },
+    {
+      "text": "//! text.",
+      "line": 4319
+    },
+    {
+      "text": "//!",
+      "line": 4320
+    },
+    {
+      "text": "//! Example prompt:",
+      "line": 4321
+    },
+    {
+      "text": "//!",
+      "line": 4322
+    },
+    {
+      "text": "//! <|file_sep|>path/to/file.py",
+      "line": 4323
+    },
+    {
+      "text": "//! zero",
+      "line": 4324
+    },
+    {
+      "text": "//! one",
+      "line": 4325
+    },
+    {
+      "text": "//! two",
+      "line": 4326
+    },
+    {
+      "text": "//! three<|user_cursor|>",
+      "line": 4327
+    },
+    {
+      "text": "//! four",
+      "line": 4328
+    },
+    {
+      "text": "//! five",
+      "line": 4329
+    },
+    {
+      "text": "//! <|fim_prefix|>",
+      "line": 4330
+    },
+    {
+      "text": "//",
+      "line": 4331
+    },
+    {
+      "text": "//! Expected output (model generates):",
+      "line": 4332
+    },
+    {
+      "text": "//!",
+      "line": 4333
+    },
+    {
+      "text": "//! two",
+      "line": 4334
+    },
+    {
+      "text": "//! <|fim_middle|>",
+      "line": 4335
+    },
+    {
+      "text": "//! THREE",
+      "line": 4336
+    },
+    {
+      "text": "//! <|fim_suffix|>",
+      "line": 4337
+    },
+    {
+      "text": "//! four",
+      "line": 4338
+    },
+    {
+      "text": "//!",
+      "line": 4339
+    },
+    {
+      "text": "//! The output means: find \"two\\n...\\nfour\" in the context, and replace",
+      "line": 4340
+    },
+    {
+      "text": "//! everything between \"two\\n\" and \"four\" with \"THREE\\n\".",
+      "line": 4341
+    },
+    {
+      "text": "/// Apply a variable-edit model output to the original context text.",
+      "line": 4373
+    },
+    {
+      "text": "///",
+      "line": 4374
+    },
+    {
+      "text": "/// The model output has the form:",
+      "line": 4375
+    },
+    {
+      "text": "///",
+      "line": 4376
+    },
+    {
+      "text": "/// - prefix context lines",
+      "line": 4377
+    },
+    {
+      "text": "/// - `<|fim_middle|>`",
+      "line": 4378
+    },
+    {
+      "text": "/// - new text",
+      "line": 4379
+    },
+    {
+      "text": "/// - `<|fim_suffix|>`",
+      "line": 4380
+    },
+    {
+      "text": "/// - suffix context lines",
+      "line": 4381
+    },
+    {
+      "text": "///",
+      "line": 4382
+    },
+    {
+      "text": "/// We locate the prefix/suffix context lines in the original text and replace",
+      "line": 4383
+    },
+    {
+      "text": "/// everything between them with the new text.",
+      "line": 4384
+    },
+    {
+      "text": "/// Convert a unified diff patch into the variable-edit output format.",
+      "line": 4431
+    },
+    {
+      "text": "///",
+      "line": 4432
+    },
+    {
+      "text": "/// Parses `patch` as a unified diff against `old_text` and produces model",
+      "line": 4433
+    },
+    {
+      "text": "/// output with context lines surrounding `<|fim_middle|>` / `<|fim_suffix|>`",
+      "line": 4434
+    },
+    {
+      "text": "/// delimiters. The diff is resolved by content matching rather than line",
+      "line": 4435
+    },
+    {
+      "text": "/// numbers.",
+      "line": 4436
+    },
+    {
+      "text": "// Parse the unified diff into hunks. Each hunk has an `old_context`",
+      "line": 4442
+    },
+    {
+      "text": "// string (context + deleted lines interleaved in order) and a list of",
+      "line": 4443
+    },
+    {
+      "text": "// edits expressed as byte ranges within that context plus replacement",
+      "line": 4444
+    },
+    {
+      "text": "// text.",
+      "line": 4445
+    },
+    {
+      "text": "// Apply each hunk by finding its old_context in the text and",
+      "line": 4451
+    },
+    {
+      "text": "// performing the edits. We search forward from where the previous",
+      "line": 4452
+    },
+    {
+      "text": "// hunk ended so that hunks are applied in order.",
+      "line": 4453
+    },
+    {
+      "text": "// Apply edits in reverse order so byte offsets remain valid.",
+      "line": 4468
+    },
+    {
+      "text": "// Advance past this hunk's region in the (now modified) text.",
+      "line": 4475
+    },
+    {
+      "text": "// Now we have old_text and new_text. Find the changed line range by",
+      "line": 4483
+    },
+    {
+      "text": "// comparing them.",
+      "line": 4484
+    },
+    {
+      "text": "// Find first differing line.",
+      "line": 4488
+    },
+    {
+      "text": "// Find last differing line (from the end).",
+      "line": 4495
+    },
+    {
+      "text": "// Build the replacement text from new_lines[first_diff..new_end].",
+      "line": 4512
+    },
+    {
+      "text": "// cursor_offset is relative to the first hunk's new content in",
+      "line": 4519
+    },
+    {
+      "text": "// new_text. Translate it to an offset within merged_new_text, which",
+      "line": 4520
+    },
+    {
+      "text": "// only contains lines first_diff..new_end of new_text.",
+      "line": 4521
+    },
+    {
+      "text": "// Byte offset where first_diff starts in new_text.",
+      "line": 4526
+    },
+    {
+      "text": "// Build output with 2 lines of context above and below.",
+      "line": 4540
+    },
+    {
+      "text": "// Expand prefix and suffix until they are unique",
+      "line": 4558
+    },
+    {
+      "text": "/// Parse a unified diff into content-based hunks. Each hunk contains an",
+      "line": 4600
+    },
+    {
+      "text": "/// `old_context` string (context lines + deleted lines, which together",
+      "line": 4601
+    },
+    {
+      "text": "/// form the text that should be found in the original) and a list of edits",
+      "line": 4602
+    },
+    {
+      "text": "/// expressed as byte ranges within that context.",
+      "line": 4603
+    },
+    {
+      "text": "/// The zeta1 prompt format",
+      "line": 5318
+    },
+    {
+      "text": "/// Formats a complete zeta1 prompt from the input events and excerpt.",
+      "line": 5338
+    },
+    {
+      "text": "/// Formats a complete zeta1 prompt from a `Zeta2PromptInput` using the given",
+      "line": 5355
+    },
+    {
+      "text": "/// editable and context byte-offset ranges within `cursor_excerpt`.",
+      "line": 5356
+    },
+    {
+      "text": "/// Formats events in zeta1 style (oldest first).",
+      "line": 5367
+    },
+    {
+      "text": "/// Formats the excerpt section of a zeta1 prompt using byte-offset ranges",
+      "line": 5421
+    },
+    {
+      "text": "/// within `cursor_excerpt`.",
+      "line": 5422
+    },
+    {
+      "text": "/// Cleans zeta1 model output by extracting content between editable region",
+      "line": 5455
+    },
+    {
+      "text": "/// markers and converting the zeta1 cursor marker to the universal one.",
+      "line": 5456
+    },
+    {
+      "text": "/// Returns `None` if the output doesn't contain the expected markers.",
+      "line": 5457
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 3149
+    },
+    {
+      "start_line": 4038,
+      "end_line": 4663
+    },
+    {
+      "start_line": 5316,
+      "end_line": 5521
+    }
+  ],
+  "production_lines": 3981,
+  "production_bytes": 137893,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 3150,
+      "end_line": 4037
+    },
+    {
+      "start_line": 4664,
+      "end_line": 5315
+    },
+    {
+      "start_line": 5522,
+      "end_line": 7141
+    }
+  ]
+}

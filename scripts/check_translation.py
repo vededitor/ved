@@ -434,5 +434,11 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('settingsui','settings_ui','settings_ui.rs',189,5448,minimum_macros=2,production_sections=[{'start_line':1,'end_line':5448},{'start_line':7796,'end_line':7796}]),
         check('workspacepersistence','workspace_persistence_translation_map.json','workspace_persistence_source_inventory.json',expected_production_count=92),
         check_ranked_comments_and_macros('workspacepersistence','workspace_persistence','persistence.rs',97,3044,minimum_macros=90),
+        check('bedrock','bedrock_translation_map.json','bedrock_source_inventory.json',expected_production_count=101),
+        check_ranked_comments_and_macros('bedrock','bedrock','bedrock.rs',190,3620),
+        check('zetaprompt','zeta_prompt_translation_map.json','zeta_prompt_source_inventory.json',expected_production_count=104),
+        check_ranked_comments_and_macros('zetaprompt','zeta_prompt','zeta_prompt.rs',284,5521,production_sections=[{'start_line':1,'end_line':3149},{'start_line':4038,'end_line':4663},{'start_line':5316,'end_line':5521}]),
+        check('blockmap','block_map_translation_map.json','block_map_source_inventory.json',expected_production_count=97),
+        check_ranked_comments_and_macros('blockmap','block_map','block_map.rs',83,2948,minimum_macros=1),
     ]
     sys.exit(0 if all(results) else 1)

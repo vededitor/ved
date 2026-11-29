@@ -1,0 +1,51 @@
+{
+  "compiler": "v_ownership_serial",
+  "checks": [
+    {
+      "case": "shared_owner_move",
+      "expected": "use of moved value",
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": "build/tmp/zetaprompt-ownership-22eta_ze/shared_owner_move.v:3:4: notice: unused function: `make_input`\n    1 | module main\n    2 | import zetaprompt\n    3 | fn make_input() zetaprompt.Zeta2PromptInput {\n      |    ~~~~~~~~~~\n    4 |  return zetaprompt.Zeta2PromptInput{\n    5 |   cursor_path: zetaprompt.shared_text('a.v')\nbuild/tmp/zetaprompt-ownership-22eta_ze/shared_owner_move.v:19:10: error: use of moved value: `value`; move occurs because `value` has type `zetaprompt.SharedText`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value\n   17 |  value := zetaprompt.shared_text('owned')\n   18 |  consume(value)\n   19 |  println(value.get().len)\n      |          ~~~~~\n   20 | }\n"
+    },
+    {
+      "case": "input_move",
+      "expected": "use of moved value",
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": "build/tmp/zetaprompt-ownership-22eta_ze/input_move.v:19:10: error: use of moved value: `input`; move occurs because `input` has type `zetaprompt.Zeta2PromptInput`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value\n   17 |  input := make_input()\n   18 |  consume(input)\n   19 |  println(input.cursor_offset_in_excerpt)\n      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n   20 | }\n"
+    },
+    {
+      "case": "arc_borrow_escape",
+      "expected": "cannot return a reference to local storage",
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": "build/tmp/zetaprompt-ownership-22eta_ze/arc_borrow_escape.v:3:4: notice: unused function: `make_input`\n    1 | module main\n    2 | import zetaprompt\n    3 | fn make_input() zetaprompt.Zeta2PromptInput {\n      |    ~~~~~~~~~~\n    4 |  return zetaprompt.Zeta2PromptInput{\n    5 |   cursor_path: zetaprompt.shared_text('a.v')\nbuild/tmp/zetaprompt-ownership-22eta_ze/arc_borrow_escape.v:17:9: error: cannot return a reference to local storage `owner`\n   15 | fn leak() &string {\n   16 |  owner := zetaprompt.shared_text('owned')\n   17 |  return owner.get()\n      |         ~~~~~~~~~~~\n   18 | }\n   19 | fn main() { println(leak().len) }\n"
+    },
+    {
+      "case": "resolved_borrow_escape",
+      "expected": "cannot return a reference to local storage",
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": "build/tmp/zetaprompt-ownership-22eta_ze/resolved_borrow_escape.v:19:9: error: cannot return a reference to local storage `input`\n   17 |  adapters := zetaprompt.Adapters{}\n   18 |  region := zetaprompt.resolve_cursor_region(&input,.v0131_git_merge_markers_prefix,&adapters)!\n   19 |  return region.context\n      |         ~~~~~~~~~~~~~~\n   20 | }\n   21 | fn main() { result := leak() or {panic(err)}; println(result.len) }\n"
+    },
+    {
+      "case": "parsed_commands_borrow_escape",
+      "expected": "cannot return a reference to local storage",
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": "build/tmp/zetaprompt-ownership-22eta_ze/parsed_commands_borrow_escape.v:3:4: notice: unused function: `make_input`\n    1 | module main\n    2 | import zetaprompt\n    3 | fn make_input() zetaprompt.Zeta2PromptInput {\n      |    ~~~~~~~~~~\n    4 |  return zetaprompt.Zeta2PromptInput{\n    5 |   cursor_path: zetaprompt.shared_text('a.v')\nbuild/tmp/zetaprompt-ownership-22eta_ze/parsed_commands_borrow_escape.v:20:9: error: cannot return a reference to local storage `output`\n   18 | '.to_owned()\n   19 |  parsed := zetaprompt.parse_edit_commands(&output)\n   20 |  return parsed.source\n      |         ~~~~~~~~~~~~~\n   21 | }\n   22 | fn main() { println(leak().len) }\n"
+    },
+    {
+      "case": "clamped_borrow_escape",
+      "expected": "cannot return a reference to local storage",
+      "passed": true,
+      "exit_code": 1,
+      "diagnostics": "build/tmp/zetaprompt-ownership-22eta_ze/clamped_borrow_escape.v:3:4: notice: unused function: `make_input`\n    1 | module main\n    2 | import zetaprompt\n    3 | fn make_input() zetaprompt.Zeta2PromptInput {\n      |    ~~~~~~~~~~\n    4 |  return zetaprompt.Zeta2PromptInput{\n    5 |   cursor_path: zetaprompt.shared_text('a.v')\nbuild/tmp/zetaprompt-ownership-22eta_ze/clamped_borrow_escape.v:19:9: error: cannot return a reference to local storage `text`\n   17 | line two\n   18 | '.to_owned()\n   19 |  return zetaprompt.clamp_text_to_token_count(&text,3)\n      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n   20 | }\n   21 | fn main() { println(leak().len) }\n"
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "compiler_sha256": "014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7",
+  "validated_at_utc": "2026-11-29T21:07:10.565883+00:00"
+}

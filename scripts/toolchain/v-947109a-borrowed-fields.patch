@@ -1,0 +1,492 @@
+diff --git a/vlib/v/types/checker_ownership_d_ownership.v b/vlib/v/types/checker_ownership_d_ownership.v
+index e8b5860f..e49fecd8 100644
+--- a/vlib/v/types/checker_ownership_d_ownership.v
++++ b/vlib/v/types/checker_ownership_d_ownership.v
+@@ -3580,7 +3580,7 @@ fn (mut tc TypeChecker) ownership_prescan_add_return_param_descendant_from_expr(
+ 	if fn_name == '' || slot_idx < 0 || target_suffix == '' {
+ 		return false
+ 	}
+-	source_name := tc.ownership_expr_ident_name(expr_id)
++	source_name := tc.ownership_return_borrow_source_name(expr_id)
+ 	if source_name.len == 0 {
+ 		call_id := tc.ownership_unwrap_expr(expr_id)
+ 		if !tc.valid_node_id(call_id) {
+@@ -3628,7 +3628,7 @@ fn (mut tc TypeChecker) ownership_prescan_add_return_param_descendant_from_expr(
+ 						target_suffix + slot_suffix + desc.target_suffix
+ 					}
+ 					source_is_prefix: desc.source_is_prefix || cycle
+-				}, slot_idx, param_names) {
++				}, slot_idx, param_names, local_types) {
+ 				marked = true
+ 			}
+ 		}
+@@ -3646,7 +3646,8 @@ fn (mut tc TypeChecker) ownership_prescan_add_return_param_descendant_from_expr(
+ 			return true
+ 		}
+ 	}
+-	return false
++	return tc.ownership_prescan_add_return_param_from_source(fn_name, slot_idx,
++		target_suffix, expr_id, '', param_names, local_types, [], false, [])
+ }
+ 
+ fn (mut tc TypeChecker) ownership_prescan_add_return_descendant_from_expr(fn_name string, slot_idx int, suffix string, expr_id flat.NodeId, mut owned_locals map[string]bool, mut local_types map[string]Type) bool {
+@@ -3971,7 +3972,7 @@ fn (tc &TypeChecker) ownership_sum_return_array_paths(typ &Type, array_type &Typ
+ }
+ 
+ fn (mut tc TypeChecker) ownership_prescan_return_param_sources(fn_name string, expr_id flat.NodeId, slot_idx int, param_names []string, local_types map[string]Type) {
+-	name := tc.ownership_expr_ident_name(expr_id)
++	name := tc.ownership_return_borrow_source_name(expr_id)
+ 	if name.len > 0 {
+ 		for pi, pname in param_names {
+ 			if name == pname {
+@@ -3984,6 +3985,8 @@ fn (mut tc TypeChecker) ownership_prescan_return_param_sources(fn_name string, e
+ 					'', false, [fn_name])
+ 			}
+ 		}
++		tc.ownership_prescan_add_return_param_from_source(fn_name, slot_idx, '', expr_id,
++			'', param_names, local_types, [], false, [])
+ 		return
+ 	}
+ 	call_id := tc.ownership_unwrap_expr(expr_id)
+@@ -4035,7 +4038,7 @@ fn (mut tc TypeChecker) ownership_prescan_return_param_sources(fn_name string, e
+ 		} else {
+ 			slot_idx
+ 		}
+-		tc.ownership_prescan_add_return_param_descendant_from_call_arg(fn_name, node, info, param_desc, target_slot_idx, param_names)
++		tc.ownership_prescan_add_return_param_descendant_from_call_arg(fn_name, node, info, param_desc, target_slot_idx, param_names, local_types)
+ 	}
+ 	if param_slots.len > 0 {
+ 		for param_slot in param_slots {
+@@ -4044,13 +4047,13 @@ fn (mut tc TypeChecker) ownership_prescan_return_param_sources(fn_name string, e
+ 			} else {
+ 				slot_idx
+ 			}
+-			tc.ownership_prescan_add_return_param_from_call_arg(fn_name, node, info, param_slot.param_idx, target_slot_idx, param_names)
++			tc.ownership_prescan_add_return_param_from_call_arg(fn_name, node, info, param_slot.param_idx, target_slot_idx, param_names, local_types)
+ 		}
+ 		return
+ 	}
+ 	return_param_idxs := tc.ownership_state().ownership_fn_returns_param[info.name] or { []int{} }
+ 	for callee_param_idx in return_param_idxs {
+-		tc.ownership_prescan_add_return_param_from_call_arg(fn_name, node, info, callee_param_idx, slot_idx, param_names)
++		tc.ownership_prescan_add_return_param_from_call_arg(fn_name, node, info, callee_param_idx, slot_idx, param_names, local_types)
+ 	}
+ }
+ 
+@@ -4101,49 +4104,114 @@ fn (mut tc TypeChecker) ownership_prescan_conditional_return_param_sources(fn_na
+ 	}
+ }
+ 
+-fn (mut tc TypeChecker) ownership_prescan_add_return_param_from_call_arg(fn_name string, node flat.Node, info CallInfo, callee_param_idx int, slot_idx int, param_names []string) {
+-	arg_id := tc.ownership_call_arg_for_return_param_info(node, info, callee_param_idx) or {
+-		return
+-	}
+-	if tc.ownership_call_returns_detached_array_header(info.name, callee_param_idx, arg_id) {
+-		return
+-	}
+-	arg_name := tc.ownership_expr_ident_name(arg_id)
+-	if arg_name.len == 0 {
+-		return
+-	}
+-	for pi, pname in param_names {
+-		if arg_name == pname {
+-			tc.ownership_add_fn_return_param(fn_name, pi)
+-			tc.ownership_add_fn_return_param_slot(fn_name, pi, slot_idx)
+-		}
+-	}
++fn (mut tc TypeChecker) ownership_prescan_add_return_param_from_call_arg(fn_name string, node flat.Node, info CallInfo, callee_param_idx int, slot_idx int, param_names []string, local_types map[string]Type) {
++	arg_id := tc.ownership_call_arg_for_return_param_info(node, info, callee_param_idx) or { return }
++	if tc.ownership_call_returns_detached_array_header(info.name, callee_param_idx, arg_id) { return }
++	tc.ownership_prescan_add_return_param_from_source(fn_name, slot_idx, '', arg_id, '',
++		param_names, local_types, [], false, [info.name])
+ }
+ 
+-fn (mut tc TypeChecker) ownership_prescan_add_return_param_descendant_from_call_arg(fn_name string, node flat.Node, info CallInfo, callee_desc OwnershipReturnParamDescendant, slot_idx int, param_names []string) bool {
++fn (mut tc TypeChecker) ownership_prescan_add_return_param_descendant_from_call_arg(fn_name string, node flat.Node, info CallInfo, callee_desc OwnershipReturnParamDescendant, slot_idx int, param_names []string, local_types map[string]Type) bool {
+ 	source := tc.ownership_call_arg_for_return_param_source_info(node, info, callee_desc.param_idx, callee_desc.source_suffix) or { return false }
+-	arg_name := tc.ownership_expr_ident_name(source.arg_id)
+-	if arg_name.len == 0 {
++	return tc.ownership_prescan_add_return_param_from_source(fn_name, slot_idx,
++		callee_desc.target_suffix, source.arg_id, source.source_suffix, param_names,
++		local_types, [], callee_desc.source_is_prefix, callee_desc.via)
++}
++
++// Compose return loans through nested call arguments and local aliases. The
++// visited expression list bounds local cycles; existing summary paths bound
++// recursion across functions.
++fn (mut tc TypeChecker) ownership_prescan_add_return_param_from_source(fn_name string, slot_idx int, target_suffix string, expr_id flat.NodeId, source_suffix string, param_names []string, local_types map[string]Type, visited []flat.NodeId, source_is_prefix bool, via []string) bool {
++	if !tc.valid_node_id(expr_id) || expr_id in visited { return false }
++	mut ancestors := visited.clone()
++	ancestors << expr_id
++	name := tc.ownership_return_borrow_source_name(expr_id)
++	if name.len > 0 {
++		for pi, pname in param_names {
++			if name == pname || ownership_storage_key_is_descendant(name, pname) {
++				mut suffix := source_suffix
++				mut prefix := source_is_prefix
++				mut path := ownership_return_param_via(via, fn_name)
++				if name != pname {
++					suffix, prefix, path = ownership_return_param_call_source(fn_name,
++						name[pname.len..], source_suffix, source_is_prefix, via)
++				}
++				if suffix.len == 0 && target_suffix.len == 0 && !prefix {
++					tc.ownership_add_fn_return_param(fn_name, pi)
++					tc.ownership_add_fn_return_param_slot(fn_name, pi, slot_idx)
++				} else {
++					tc.ownership_add_fn_return_param_descendant(fn_name, pi, slot_idx,
++						suffix, target_suffix, prefix, path)
++				}
++				return true
++			}
++		}
++		root := name.all_before('.').all_before('[')
++		if decl := tc.visible_mutation_fn_decl(fn_name, tc.cur_module) {
++			mut marked := false
++			for rhs in tc.visible_fn_local_binding_rhs_before(decl, root, expr_id) {
++				if tc.ownership_prescan_add_return_param_from_source(fn_name, slot_idx,
++					target_suffix, rhs, name[root.len..] + source_suffix, param_names,
++					local_types, ancestors, source_is_prefix, via) { marked = true }
++			}
++			return marked
++		}
+ 		return false
+ 	}
+-	for pi, pname in param_names {
+-		if arg_name == pname {
+-			// Passing the parameter itself does not grow the path, so it cannot diverge.
+-			tc.ownership_add_fn_return_param_descendant(fn_name, pi, slot_idx, source.source_suffix,
+-				callee_desc.target_suffix, callee_desc.source_is_prefix, ownership_return_param_via(callee_desc.via,
+-					fn_name))
+-			return true
++	id := tc.ownership_unwrap_expr(expr_id)
++	if !tc.valid_node_id(id) { return false }
++	node := tc.a.node(id)
++	if node.kind in [.or_expr, .if_expr, .match_stmt] {
++		mut marked := false
++		start := if node.kind == .or_expr { 0 } else { 1 }
++		for i in start .. int(node.children_count) {
++			if node.kind == .or_expr && i > 0 && node.value in ['!', '?'] { continue }
++			child_id := tc.a.child(node, i)
++			child := tc.a.node(child_id)
++			branch_id := if (node.kind == .or_expr && i == 0) || child.kind == .if_expr {
++				child_id
++			} else { tc.branch_tail_expr_id(child_id) }
++			if tc.ownership_prescan_add_return_param_from_source(fn_name, slot_idx,
++				target_suffix, branch_id, source_suffix, param_names, local_types,
++				ancestors, source_is_prefix, via) { marked = true }
+ 		}
+-		if ownership_storage_key_is_descendant(arg_name, pname) {
+-			source_suffix, source_is_prefix, via := ownership_return_param_call_source(fn_name,
+-				arg_name[pname.len..], source.source_suffix, callee_desc.source_is_prefix,
+-				callee_desc.via)
+-			tc.ownership_add_fn_return_param_descendant(fn_name, pi, slot_idx, source_suffix, callee_desc.target_suffix,
+-				source_is_prefix, via)
+-			return true
++		return marked
++	}
++	if node.kind != .call { return false }
++	info := tc.ownership_prescan_call_info(*node, local_types) or { return false }
++	mut descs := (tc.ownership_state().ownership_fn_return_param_descs[info.name] or { []OwnershipReturnParamDescendant{} }).clone()
++	param_slots := tc.ownership_state().ownership_fn_return_params[info.name]
++	for slot in param_slots {
++		if slot.slot_idx == 0 { descs << OwnershipReturnParamDescendant{param_idx: slot.param_idx, via: [info.name]} }
++	}
++	// The slot table and legacy single-return table describe the same aliases.
++	// Traversing both doubles every nested forwarding step.
++	if param_slots.len == 0 {
++		for param_idx in tc.ownership_state().ownership_fn_returns_param[info.name] {
++			descs << OwnershipReturnParamDescendant{param_idx: param_idx, via: [info.name]}
+ 		}
+ 	}
+-	return false
++	mut marked := false
++	for desc in descs {
++		if desc.slot_idx != 0 { continue }
++		mut nested_source := desc.source_suffix
++		mut nested_target := target_suffix
++		if ownership_storage_suffix_contains(desc.target_suffix, source_suffix) {
++			nested_source += source_suffix[desc.target_suffix.len..]
++		} else if ownership_storage_suffix_contains(source_suffix, desc.target_suffix) {
++			nested_target += desc.target_suffix[source_suffix.len..]
++		} else { continue }
++		arg := tc.ownership_call_arg_for_return_param_source_info(*node, info, desc.param_idx, nested_source) or { continue }
++		if tc.ownership_call_returns_detached_array_header(info.name, desc.param_idx, arg.arg_id) { continue }
++		mut path := desc.via.clone()
++		for step in via { path = ownership_return_param_via(path, step) }
++		cycle := fn_name in desc.via
++		if cycle { nested_target = target_suffix }
++		if tc.ownership_prescan_add_return_param_from_source(fn_name, slot_idx,
++			nested_target, arg.arg_id, arg.source_suffix, param_names, local_types,
++			ancestors, source_is_prefix || desc.source_is_prefix || cycle, path) { marked = true }
++	}
++	return marked
+ }
+ 
+ fn (mut tc TypeChecker) ownership_prescan_return_call_name(expr_id flat.NodeId, local_types map[string]Type) string {
+@@ -5387,8 +5455,18 @@ fn (mut tc TypeChecker) ownership_prescan_call_info(node flat.Node, local_types
+ 			if fn_node.children_count == 0 {
+ 				return none
+ 			}
+-			base_node := tc.a.child_node(fn_node, 0)
++			base_id := tc.a.child(fn_node, 0)
++			base_node := tc.a.node(base_id)
+ 			if base_node.kind != .ident {
++				// A receiver such as `owner.value` is still rooted in a known
++				// parameter/local type during the return-alias prescan.
++				name := tc.ownership_expr_ident_name(base_id)
++				root := name.all_before('.').all_before('[')
++				if root_type := local_types[root] {
++					if recv_type := tc.returned_receiver_projection_type(root_type, name[root.len..]) {
++						return tc.ownership_prescan_receiver_call_info(recv_type, fn_node.value)
++					}
++				}
+ 				return none
+ 			}
+ 			if resolved_mod := tc.resolve_import_alias(base_node.value) {
+@@ -5417,17 +5495,7 @@ fn (mut tc TypeChecker) ownership_prescan_call_info(node flat.Node, local_types
+ 				return info
+ 			}
+ 			if recv_type := local_types[base_node.value] {
+-				for mname in receiver_method_name_candidates(unwrap_pointer(recv_type), fn_node.value, tc.cur_module) {
+-					if mname !in tc.fn_ret_types {
+-						continue
+-					}
+-					if !tc.method_can_be_called_on_receiver(recv_type, fn_node.value, mname) {
+-						continue
+-					}
+-					info := tc.call_info(mname, true)
+-					tc.ownership_record_return_dependency(info.name)
+-					return info
+-				}
++				return tc.ownership_prescan_receiver_call_info(recv_type, fn_node.value)
+ 			}
+ 		}
+ 		else {}
+@@ -5436,6 +5504,25 @@ fn (mut tc TypeChecker) ownership_prescan_call_info(node flat.Node, local_types
+ 	return none
+ }
+ 
++// Prescans need the generic declaration's summary before monomorphization.
++fn (mut tc TypeChecker) ownership_prescan_receiver_call_info(recv_type Type, method string) ?CallInfo {
++	for mname in receiver_method_name_candidates(unwrap_pointer(recv_type), method, tc.cur_module) {
++		if mname in tc.fn_ret_types && tc.method_can_be_called_on_receiver(recv_type, method, mname) {
++			info := tc.call_info(mname, true)
++			tc.ownership_record_return_dependency(info.name)
++			return info
++		}
++	}
++	receiver := unwrap_all_pointers(unalias_type(recv_type))
++	if receiver is Struct {
++		if info := tc.resolve_generic_struct_method(receiver.source_type_id(), method) {
++			tc.ownership_record_return_dependency(info.name)
++			return info
++		}
++	}
++	return none
++}
++
+ fn (mut tc TypeChecker) ownership_record_return_dependency(callee_name string) {
+ 	if !tc.ownership_return_record_calls || callee_name == '' {
+ 		return
+@@ -10725,8 +10812,13 @@ fn (mut tc TypeChecker) ownership_after_return(id flat.NodeId, node flat.Node) {
+ 				tc.ownership_borrowed_name(expr_id)
+ 			}
+ 		}
+-		// A reference to caller storage does not transfer ownership of its fields.
+-		if name.len > 0 && tc.current_fn_can_return_borrowed_mut_receiver(name) {
++		// A checked reference to caller storage does not transfer ownership of
++		// its fields, including a reference projected from a returned view.
++		expr_return_type := unalias_type(tc.resolve_type(expr_id))
++		expr_payload := contextual_payload_type(expr_return_type) or { expr_return_type }
++		if name.len > 0 && (tc.current_fn_can_return_borrowed_mut_receiver(name)
++			|| (unalias_type(expr_payload) is Pointer
++				&& tc.ownership_borrowed_alias_source(name, false) != none)) {
+ 			return_type := unalias_type(tc.fn_context.return_type)
+ 			payload := contextual_payload_type(return_type) or { return_type }
+ 			if unalias_type(payload) is Pointer {
+@@ -11571,6 +11663,9 @@ fn (tc &TypeChecker) ownership_call_projection(id flat.NodeId) ?OwnershipCallPro
+ }
+ 
+ fn (mut tc TypeChecker) ownership_mark_from_call(lhs_name string, rhs_id flat.NodeId, pos flat.NodeId) bool {
++	defer {
++		tc.ownership_mark_call_return_borrowed_fields(lhs_name, rhs_id, pos)
++	}
+ 	if !tc.valid_node_id(rhs_id) {
+ 		return false
+ 	}
+@@ -11616,6 +11711,74 @@ fn (mut tc TypeChecker) ownership_mark_from_call(lhs_name string, rhs_id flat.No
+ 	return false
+ }
+ 
++// A returned aggregate can retain argument storage in borrowed pointer fields.
++// Keep those loans alive for the aggregate's uses, just as for a struct literal.
++fn (mut tc TypeChecker) ownership_mark_call_return_borrowed_fields(lhs_name string, rhs_id flat.NodeId, pos flat.NodeId) {
++	call_id := tc.ownership_unwrap_expr(rhs_id)
++	if !tc.valid_node_id(call_id) { return }
++	node := tc.a.nodes[int(call_id)]
++	if node.kind != .call { return }
++	info := tc.resolve_call_info(call_id, node) or { return }
++	mut result_type := unalias_type(tc.resolve_type(call_id))
++	for {
++		if result_type is ResultType { result_type = unalias_type(result_type.base_type) }
++		else if result_type is OptionType { result_type = unalias_type(result_type.base_type) }
++		else { break }
++	}
++	if result_type is Pointer { return }
++	for source in tc.ownership_call_result_sources(call_id) {
++		if source.target_suffix.len == 0 { continue }
++		field_type := tc.returned_receiver_projection_type(result_type, source.target_suffix) or { continue }
++		if unalias_type(field_type) !is Pointer { continue }
++		// Arc and Weak retain their own allocation counts. Their internal pointer
++		// aliases are owning handles, including when nested in returned records.
++		if source.target_suffix.ends_with('.inner') {
++			owner_suffix := source.target_suffix[..source.target_suffix.len - 6]
++			if owner_type := tc.returned_receiver_projection_type(result_type, owner_suffix) {
++				owner_name := owner_type.name()
++				if owner_name.starts_with('sync.arc.Arc[') || owner_name.starts_with('sync.arc.Weak[')
++					|| owner_name.starts_with('arc.Arc[') || owner_name.starts_with('arc.Weak[') {
++					continue
++				}
++			}
++		}
++		mut source_name := tc.ownership_borrowed_name(source.arg_id)
++		if source_name.len == 0 { source_name = tc.ownership_expr_ident_name(source.arg_id) }
++		if source_name.len == 0 { continue }
++		source_name += source.source_suffix
++		// Borrowed parameters also carry provenance. Retain their field aliases
++		// even when they do not own storage in this function's local owner set.
++		mut is_mut := false
++		for param_idx, _ in info.params {
++			arg_id := tc.ownership_call_arg_for_return_param_info(node, info, param_idx) or { continue }
++			if arg_id == source.arg_id {
++				is_mut = tc.ownership_call_param_is_mut(info.name, param_idx)
++				break
++			}
++		}
++		tc.ownership_add_borrow(source_name, lhs_name + source.target_suffix, pos, is_mut)
++	}
++}
++
++// Addressed fields and ranges retain their source storage, including when a
++// function puts the reference inside a returned view instead of returning it.
++fn (tc &TypeChecker) ownership_return_borrow_source_name(id flat.NodeId) string {
++	name := tc.ownership_expr_ident_name(id)
++	if name.len > 0 { return name }
++	clean_id := tc.ownership_unwrap_expr(id)
++	if !tc.valid_node_id(clean_id) { return '' }
++	node := tc.a.nodes[int(clean_id)]
++	if node.kind != .prefix || node.op != .amp || node.children_count != 1 { return '' }
++	child_id := tc.ownership_unwrap_expr(tc.a.child(&node, 0))
++	if !tc.valid_node_id(child_id) { return '' }
++	child := tc.a.node(child_id)
++	if child.kind == .index && (child.value == 'range' || (child.children_count > 1
++		&& tc.a.child_node(child, 1).kind == .range)) {
++		return tc.ownership_expr_ident_name(tc.a.child(child, 0))
++	}
++	return tc.ownership_expr_ident_name(child_id)
++}
++
+ fn (mut tc TypeChecker) ownership_mark_from_array_element_method(lhs_name string, node flat.Node, pos flat.NodeId) bool {
+ 	if lhs_name == '' || node.children_count == 0 {
+ 		return false
+diff --git a/vlib/v/types/checker_tail.v b/vlib/v/types/checker_tail.v
+index a7527629..3a58acc0 100644
+--- a/vlib/v/types/checker_tail.v
++++ b/vlib/v/types/checker_tail.v
+@@ -2374,6 +2374,15 @@ fn (mut tc TypeChecker) returned_receiver_local_storage_with_entry_guard(id flat
+ 			}
+ 			return none
+ 		}
++		// A borrowed field can be reached through a local aggregate returned by a
++		// call. Follow that field's initializer/return provenance, not just direct
++		// call projections such as `make_view(&text).source`.
++		if node.kind == .selector && node.children_count > 0 && node.value.len > 0 {
++			if local := tc.returned_receiver_local_storage_source(tc.a.child(node, 0),
++				'.' + node.value, ancestors, local_sources) {
++				return local
++			}
++		}
+ 		if node.kind in [.call, .selector, .index] {
+ 			mut sources := tc.ownership_call_result_sources(id)
+ 			if projection := tc.ownership_call_projection(id) {
+@@ -2453,6 +2462,11 @@ fn (mut tc TypeChecker) returned_receiver_local_storage_with_entry_guard(id flat
+ fn (mut tc TypeChecker) returned_receiver_local_storage_source(id flat.NodeId, suffix string, visited []flat.NodeId, local_sources map[string]flat.NodeId) ?string {
+ 	$if ownership ? {
+ 		if !tc.storage_query_probe_can_observe() { return none }
++		// Mutation histories can mention scalar inputs used only to select a
++		// field or index. Such copies cannot lend storage to a returned pointer.
++		if tc.valid_node_id(id) && returned_value_is_scalar_copy(tc.resolve_type(id)) {
++			return none
++		}
+ 		if suffix.len == 0 {
+ 			return tc.returned_receiver_local_storage(id, visited, true, local_sources)
+ 		}
+@@ -2469,6 +2483,45 @@ fn (mut tc TypeChecker) returned_receiver_local_storage_source(id flat.NodeId, s
+ 		mut ancestors := visited.clone()
+ 		ancestors << id
+ 		node := tc.a.node(id)
++		// Field projections preserve wrapper payloads, addressed aggregates,
++		// and the selected branch of an expression.
++		if node.kind in [.paren, .cast_expr, .as_expr, .expr_stmt, .field_init]
++			&& node.children_count > 0 {
++			return tc.returned_receiver_local_storage_source(tc.a.child(node, 0), suffix,
++				ancestors, local_sources)
++		}
++		if node.kind == .prefix && node.op in [.amp, .mul] && node.children_count == 1 {
++			return tc.returned_receiver_local_storage_source(tc.a.child(node, 0), suffix,
++				ancestors, local_sources)
++		}
++		if node.kind in [.or_expr, .if_expr, .match_stmt] {
++			start := if node.kind == .or_expr { 0 } else { 1 }
++			for i in start .. int(node.children_count) {
++				if local := tc.returned_receiver_local_storage_source(tc.a.child(node, i), suffix,
++					ancestors, local_sources) {
++					return local
++				}
++			}
++			return none
++		}
++		if node.kind in [.block, .match_branch] {
++			mut branch_sources := local_sources.clone()
++			body_start := if node.kind == .match_branch && node.value != 'else' {
++				node.value.int()
++			} else { 0 }
++			if int(node.children_count) <= body_start { return none }
++			for i in body_start .. int(node.children_count) - 1 {
++				statement := tc.a.child_node(node, i)
++				if statement.kind in [.decl_assign, .assign] && statement.children_count == 2 {
++					lhs := tc.a.child_node(statement, 0)
++					if lhs.kind == .ident && (statement.kind == .decl_assign || lhs.value in branch_sources) {
++						branch_sources[lhs.value] = tc.a.child(statement, 1)
++					}
++				}
++			}
++			return tc.returned_receiver_local_storage_source(tc.a.child(node, node.children_count - 1),
++				suffix, ancestors, branch_sources)
++		}
+ 		if node.kind == .call {
+ 			for source in tc.ownership_call_result_projection_sources(id, suffix) {
+ 				if source.target_suffix.len == 0 {
+@@ -2494,13 +2547,19 @@ fn (mut tc TypeChecker) returned_receiver_local_storage_source(id flat.NodeId, s
+ 			return none
+ 		}
+ 		name := source_name + suffix
+-		if tc.ownership_borrowed_alias_source(name, false) != none {
+-			return tc.returned_receiver_local_storage_name(name)
+-		}
+ 		projected_type := tc.returned_receiver_projection_type(tc.resolve_type(id), suffix) or {
+ 			return tc.returned_receiver_local_storage_name(name)
+ 		}
+ 		if projected_type is Pointer {
++			// A pointer copied from a borrowed aggregate does not borrow that
++			// aggregate's header. Follow only a loan recorded for this exact field.
++			for _, borrows in tc.ownership_state().borrowed_vars {
++				for borrow in borrows {
++					if borrow.borrower == name {
++						return tc.returned_receiver_local_storage_name(name)
++					}
++				}
++			}
+ 			return none
+ 		}
+ 		return tc.returned_receiver_local_storage_name(name)

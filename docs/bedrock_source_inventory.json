@@ -1,0 +1,1682 @@
+{
+  "file": "crates/language_models/src/provider/bedrock.rs",
+  "production_last_line": 6684,
+  "functions": [
+    {
+      "rust_owner": "impl BedrockCredentials",
+      "rust_name": "into_auth",
+      "source_line": 129,
+      "end_line": 143,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<settings::BedrockAuthMethodContent> for BedrockAuthMethod",
+      "rust_name": "from",
+      "source_line": 175,
+      "end_line": 182,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "thinking_from_settings",
+      "source_line": 185,
+      "end_line": 201,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "mantle_protocol_from_settings",
+      "source_line": 203,
+      "end_line": 208,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "mantle_endpoint_url",
+      "source_line": 242,
+      "end_line": 244,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BedrockRequestAuth",
+      "rust_name": "apply",
+      "source_line": 254,
+      "end_line": 267,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sign_mantle_request_sigv4",
+      "source_line": 270,
+      "end_line": 277,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sign_mantle_request_sigv4_at",
+      "source_line": 279,
+      "end_line": 332,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "environment_bearer_token",
+      "source_line": 385,
+      "end_line": 397,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "sync_settings",
+      "source_line": 400,
+      "end_line": 433,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "settings_auth",
+      "source_line": 435,
+      "end_line": 447,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "set_auth",
+      "source_line": 449,
+      "end_line": 454,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "change_auth",
+      "source_line": 456,
+      "end_line": 469,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "uses_custom_endpoint",
+      "source_line": 471,
+      "end_line": 479,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "uses_public_catalog",
+      "source_line": 481,
+      "end_line": 488,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "restart_fetch_models_task",
+      "source_line": 490,
+      "end_line": 553,
+      "test_only": false,
+      "body_comments": [
+        "// Dropping the previous task cancels its requests, so a listing for",
+        "// earlier auth or settings is never applied.",
+        "// Dropping the catalog task as well cancels its fetch in flight, so",
+        "// nothing fetched for the old sign-in is applied afterwards.",
+        "// One deadline covers every listing call and page, so a stalled call",
+        "// cannot leave the model list loading forever."
+      ]
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "refresh_capability_catalog",
+      "source_line": 555,
+      "end_line": 627,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "queue_credential_operation",
+      "source_line": 629,
+      "end_line": 652,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "reset_auth",
+      "source_line": 654,
+      "end_line": 672,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "set_static_credentials",
+      "source_line": 674,
+      "end_line": 699,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "is_authenticated",
+      "source_line": 701,
+      "end_line": 703,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "authenticate",
+      "source_line": 705,
+      "end_line": 719,
+      "test_only": false,
+      "body_comments": [
+        "// Step 2: No settings auth method - try to load static credentials"
+      ]
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "load_static_credentials",
+      "source_line": 721,
+      "end_line": 808,
+      "test_only": false,
+      "body_comments": [
+        "// Try environment variables first",
+        "// If we got auth from env vars, use it",
+        "// Try keychain",
+        "// A sign-out or newer sign-in may have happened while the keychain",
+        "// was read."
+      ]
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "get_region",
+      "source_line": 810,
+      "end_line": 813,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "get_allow_global",
+      "source_line": 815,
+      "end_line": 817,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "get_guardrail_config",
+      "source_line": 819,
+      "end_line": 824,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "listing_message",
+      "source_line": 826,
+      "end_line": 843,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "bedrock_region",
+      "source_line": 846,
+      "end_line": 854,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "new",
+      "source_line": 870,
+      "end_line": 882,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "new_with_cache",
+      "source_line": 884,
+      "end_line": 923,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "bedrock_models",
+      "source_line": 925,
+      "end_line": 991,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "preferred_model",
+      "source_line": 993,
+      "end_line": 1006,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "offered_language_model",
+      "source_line": 1008,
+      "end_line": 1026,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "config",
+      "source_line": 1028,
+      "end_line": 1037,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "converse_model_from_settings",
+      "source_line": 1042,
+      "end_line": 1112,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "language_model",
+      "source_line": 1114,
+      "end_line": 1119,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "id",
+      "source_line": 1122,
+      "end_line": 1124,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "name",
+      "source_line": 1126,
+      "end_line": 1128,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "icon",
+      "source_line": 1130,
+      "end_line": 1132,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "default_model",
+      "source_line": 1134,
+      "end_line": 1136,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "default_fast_model",
+      "source_line": 1138,
+      "end_line": 1140,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "provided_models",
+      "source_line": 1142,
+      "end_line": 1148,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "is_authenticated",
+      "source_line": 1150,
+      "end_line": 1152,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "authenticate",
+      "source_line": 1154,
+      "end_line": 1156,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "refresh_models",
+      "source_line": 1158,
+      "end_line": 1170,
+      "test_only": false,
+      "body_comments": [
+        "// The loop is replaced rather than added to: dropping the task",
+        "// cancels its hourly timer."
+      ]
+    },
+    {
+      "rust_owner": "impl LanguageModelProvider for BedrockLanguageModelProvider",
+      "rust_name": "settings_view",
+      "source_line": 1172,
+      "end_line": 1183,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageModelClient for BedrockLanguageModelProvider",
+      "rust_name": "stream_completion",
+      "source_line": 1187,
+      "end_line": 1207,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LanguageModelProviderState for BedrockLanguageModelProvider",
+      "rust_name": "observable_entity",
+      "source_line": 1213,
+      "end_line": 1215,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "resolve_request_auth",
+      "source_line": 1219,
+      "end_line": 1227,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "resolve_request_auth_with",
+      "source_line": 1229,
+      "end_line": 1241,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "stream_bedrock_request",
+      "source_line": 1243,
+      "end_line": 1271,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_cached_request_auth",
+      "source_line": 1274,
+      "end_line": 1343,
+      "test_only": false,
+      "body_comments": [
+        "// Dropping `resolve_task` on timeout cancels the Tokio task."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "fetch_capability_catalog",
+      "source_line": 1345,
+      "end_line": 1359,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sdk_config_loader",
+      "source_line": 1365,
+      "end_line": 1389,
+      "test_only": false,
+      "body_comments": [
+        "// https://github.com/smithy-lang/smithy-rs/pull/4241"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_control_plane_client",
+      "source_line": 1391,
+      "end_line": 1405,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_converse_client",
+      "source_line": 1407,
+      "end_line": 1426,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "anthropic_model_id",
+      "source_line": 1428,
+      "end_line": 1435,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "thinks_by_default",
+      "source_line": 1442,
+      "end_line": 1444,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_openai_model",
+      "source_line": 1446,
+      "end_line": 1449,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "reasoning_source",
+      "source_line": 1451,
+      "end_line": 1459,
+      "test_only": false,
+      "body_comments": [
+        "// Deliberately drop opaque history if discovery later identifies the foundation:",
+        "// a missed replay is preferable to sending a signed block to the wrong model."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "supports_forced_tool_use",
+      "source_line": 1461,
+      "end_line": 1463,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "always_reasons",
+      "source_line": 1465,
+      "end_line": 1471,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "converse_telemetry_id",
+      "source_line": 1473,
+      "end_line": 1480,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "converse_language_model",
+      "source_line": 1482,
+      "end_line": 1522,
+      "test_only": false,
+      "body_comments": [
+        "// Add support for None - we'll filter tool calls at response"
+      ]
+    },
+    {
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "stream_converse_completion",
+      "source_line": 1525,
+      "end_line": 1626,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "mantle_default_reasoning_effort",
+      "source_line": 1636,
+      "end_line": 1638,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "mantle_selected_reasoning_effort",
+      "source_line": 1640,
+      "end_line": 1658,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "mantle_supported_effort_levels",
+      "source_line": 1660,
+      "end_line": 1675,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "map_mantle_error",
+      "source_line": 1677,
+      "end_line": 1700,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "aws_profile_name",
+      "source_line": 1702,
+      "end_line": 1711,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_request_auth",
+      "source_line": 1713,
+      "end_line": 1760,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_mantle_chat_stream_line",
+      "source_line": 1762,
+      "end_line": 1775,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_mantle_response_stream_line",
+      "source_line": 1777,
+      "end_line": 1786,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "stream_mantle_sse",
+      "source_line": 1788,
+      "end_line": 1850,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "strip_unsupported_mantle_response_fields",
+      "source_line": 1852,
+      "end_line": 1854,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "new",
+      "source_line": 1900,
+      "end_line": 1907,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "map_stream",
+      "source_line": 1909,
+      "end_line": 1925,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "map_event",
+      "source_line": 1927,
+      "end_line": 2077,
+      "test_only": false,
+      "body_comments": [
+        "// The message was merged into the previous one, so the phase/",
+        "// reasoning metadata this `OutputItemDone` would otherwise emit",
+        "// again is already reflected by the metadata emitted earlier."
+      ]
+    },
+    {
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "map_message_added",
+      "source_line": 2079,
+      "end_line": 2085,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "map_text_delta",
+      "source_line": 2087,
+      "end_line": 2165,
+      "test_only": false,
+      "body_comments": [
+        "// Strict same-phase extension: previous text is a proper prefix of",
+        "// the new snapshot. Collapse the replayed prefix and emit only the",
+        "// suffix.",
+        "// The snapshot is still a prefix of (or equal to) the previous",
+        "// message. A genuine cumulative replay keeps growing past the",
+        "// previous text, so defer the decision and withhold emission",
+        "// until it either exceeds the previous text or diverges.",
+        "// Diverged from the previous message, had a different phase, or there",
+        "// was no previous message: this is an independent message."
+      ]
+    },
+    {
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "map_snapshot_suffix",
+      "source_line": 2167,
+      "end_line": 2187,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "map_text_event",
+      "source_line": 2189,
+      "end_line": 2207,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "finish_current_message",
+      "source_line": 2209,
+      "end_line": 2215,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "finish_current_message_into",
+      "source_line": 2217,
+      "end_line": 2256,
+      "test_only": false,
+      "body_comments": [
+        "// The message never exceeded or diverged from the previous one, so",
+        "// it could not be confirmed as a cumulative replay. Treat it as an",
+        "// independent message: emit the withheld StartMessage and any text",
+        "// accumulated while deferring the decision."
+      ]
+    },
+    {
+      "rust_owner": "impl MantleResponseEventMapper",
+      "rust_name": "flush_pending_message",
+      "source_line": 2258,
+      "end_line": 2279,
+      "test_only": false,
+      "body_comments": [
+        "// When merging into the previous message, the phase/reasoning metadata",
+        "// can't have changed since it was last emitted (a merge only happens for",
+        "// adjacent, same-phase messages with no reasoning item in between), so",
+        "// suppress both the StartMessage and the now-redundant ReasoningDetails."
+      ]
+    },
+    {
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "stream_mantle_request",
+      "source_line": 2283,
+      "end_line": 2324,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "stream_chat_completion",
+      "source_line": 2326,
+      "end_line": 2344,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "stream_response",
+      "source_line": 2346,
+      "end_line": 2369,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "mantle_language_model",
+      "source_line": 2372,
+      "end_line": 2401,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BedrockLanguageModelProvider",
+      "rust_name": "stream_mantle_completion",
+      "source_line": 2404,
+      "end_line": 2480,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "deny_tool_use_events",
+      "source_line": 2483,
+      "end_line": 2498,
+      "test_only": false,
+      "body_comments": [
+        "// Convert tool use to an error message if model decided to call it"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "prepare_bedrock_content",
+      "source_line": 2502,
+      "end_line": 2538,
+      "test_only": false,
+      "body_comments": [
+        "// OpenAI expects parallel tool results before their sibling images.",
+        "// <https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ToolResultContentBlock.html>"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "into_bedrock",
+      "source_line": 2540,
+      "end_line": 3004,
+      "test_only": false,
+      "body_comments": [
+        "// Track whether messages contain tool content - Bedrock requires toolConfig",
+        "// when tool blocks are present, so we may need to add a dummy tool",
+        "// DeepSeekR1 doesn't support thinking blocks",
+        "// And the AWS API demands that you strip them",
+        "// Thinking blocks without a signature are invalid",
+        "// (e.g. from cancellation mid-think) and must be",
+        "// stripped to avoid API errors.",
+        "// DeepSeekR1 doesn't support thinking blocks",
+        "// And the AWS API demands that you strip them",
+        "// Bedrock API requires valid JsonValue, not null, for tool use input",
+        "// Bedrock requires toolConfig when messages contain tool use/result blocks.",
+        "// If no tools are defined but messages contain tool content (e.g., when",
+        "// summarising a conversation that used tools), add a dummy tool to satisfy",
+        "// the API requirement.",
+        "// For None, we still use Auto but will filter out tool calls in the response",
+        "// Sonnet 5.5 rejects `disabled`; this is its lowest thinking mode.",
+        "// Halving a binding cap leaves room for the answer. Below the 1,024-token",
+        "// minimum, leave budget thinking off for this request.",
+        "// https://platform.claude.com/docs/en/build-with-claude/extended-thinking#budget-rules-and-tuning",
+        "// Thinking and sampling controls are incompatible on Anthropic requests.",
+        "// https://platform.claude.com/docs/en/build-with-claude/thinking#sampling-parameters"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "map_to_language_model_completion_events",
+      "source_line": 3006,
+      "end_line": 3209,
+      "test_only": false,
+      "body_comments": [
+        "// Preserve opaque reasoning and its source independently of optional catalog",
+        "// metadata, so a catalog refresh cannot change an existing thread's replay.",
+        "// A reasoning block can span multiple binary deltas.",
+        "// Some models (e.g. Kimi) send EndTurn even when",
+        "// they've made tool calls. Trust the content over",
+        "// the stop reason."
+      ]
+    },
+    {
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "new",
+      "source_line": 3228,
+      "end_line": 3288,
+      "test_only": false,
+      "body_comments": [
+        "// We don't log an error, because \"not signed in\" is also an error."
+      ]
+    },
+    {
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "save_credentials",
+      "source_line": 3290,
+      "end_line": 3343,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "reset_credentials",
+      "source_line": 3345,
+      "end_line": 3358,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "on_tab",
+      "source_line": 3360,
+      "end_line": 3362,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "on_tab_prev",
+      "source_line": 3364,
+      "end_line": 3371,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Render for ConfigurationView",
+      "rust_name": "render",
+      "source_line": 3375,
+      "end_line": 3518,
+      "test_only": false,
+      "body_comments": [
+        "// Determine if credentials can be reset",
+        "// Settings-derived auth (non-ApiKey) cannot be reset from UI"
+      ]
+    },
+    {
+      "rust_owner": "impl ConfigurationView",
+      "rust_name": "render_static_credentials_ui",
+      "source_line": 3522,
+      "end_line": 3618,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Credentials stored in the keychain for static authentication.",
+      "line": 98
+    },
+    {
+      "text": "/// Region is handled separately since it's orthogonal to auth method.",
+      "line": 99
+    },
+    {
+      "text": "/// Resolved authentication configuration for Bedrock.",
+      "line": 108
+    },
+    {
+      "text": "/// Settings take priority over UX-provided credentials.",
+      "line": 109
+    },
+    {
+      "text": "/// Use default AWS credential provider chain (IMDSv2, PodIdentity, env vars, etc.)",
+      "line": 112
+    },
+    {
+      "text": "/// Use AWS named profile from ~/.aws/credentials or ~/.aws/config",
+      "line": 114
+    },
+    {
+      "text": "/// Use AWS SSO profile",
+      "line": 116
+    },
+    {
+      "text": "/// Use IAM credentials (access key + secret + optional session token)",
+      "line": 118
+    },
+    {
+      "text": "/// Use Bedrock API Key (bearer token authentication)",
+      "line": 124
+    },
+    {
+      "text": "/// Convert stored credentials to the appropriate auth variant.",
+      "line": 129
+    },
+    {
+      "text": "/// Prefers API key if present, otherwise uses IAM credentials.",
+      "line": 130
+    },
+    {
+      "text": "/// IMDSv2, PodIdentity, env vars, etc.",
+      "line": 169
+    },
+    {
+      "text": "/// The URL of the base AWS service.",
+      "line": 210
+    },
+    {
+      "text": "///",
+      "line": 211
+    },
+    {
+      "text": "/// Right now we're just using this as the key to store the AWS credentials",
+      "line": 212
+    },
+    {
+      "text": "/// under in the keychain.",
+      "line": 213
+    },
+    {
+      "text": "// These environment variables all use a `ZED_` prefix because we don't want to overwrite the user's AWS credentials.",
+      "line": 216
+    },
+    {
+      "text": "/// AWS Regions where the `bedrock-mantle` endpoint is available.",
+      "line": 223
+    },
+    {
+      "text": "/// See <https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-mantle.html#regions>.",
+      "line": 224
+    },
+    {
+      "text": "/// Auth resolved for one request, shared by the Converse and Mantle APIs.",
+      "line": 246
+    },
+    {
+      "text": "/// The resolved authentication method. Settings take priority over UX credentials.",
+      "line": 335
+    },
+    {
+      "text": "/// A copy of the provider settings, replaced by the settings observer",
+      "line": 337
+    },
+    {
+      "text": "/// together with the auth and listing that depend on them.",
+      "line": 338
+    },
+    {
+      "text": "/// Whether credentials came from environment variables (only relevant for static credentials)",
+      "line": 340
+    },
+    {
+      "text": "/// AWS credentials that expire, such as those from SSO, STS or a credential",
+      "line": 345
+    },
+    {
+      "text": "/// process, reused until shortly before they expire. Credentials without an",
+      "line": 346
+    },
+    {
+      "text": "/// expiry are resolved for every request instead, because the AWS SDK never",
+      "line": 347
+    },
+    {
+      "text": "/// rereads credential files and external tools rewrite them.",
+      "line": 348
+    },
+    {
+      "text": "/// Incremented on every auth change, so credentials resolved for earlier",
+      "line": 350
+    },
+    {
+      "text": "/// auth are not cached once they arrive.",
+      "line": 351
+    },
+    {
+      "text": "/// The last successful listing for the current auth, Region and endpoint.",
+      "line": 356
+    },
+    {
+      "text": "/// Why the latest listing attempt failed, if it did.",
+      "line": 358
+    },
+    {
+      "text": "/// What the public capability catalog says about Bedrock's models. It is",
+      "line": 361
+    },
+    {
+      "text": "/// empty until the catalog has loaded.",
+      "line": 362
+    },
+    {
+      "text": "/// How long before expiry cached AWS credentials are replaced, so a request",
+      "line": 376
+    },
+    {
+      "text": "/// that streams for a while does not outlive them.",
+      "line": 377
+    },
+    {
+      "text": "/// How long resolving AWS credentials may take before the request fails,",
+      "line": 380
+    },
+    {
+      "text": "/// matching the AWS SDK's default identity cache load timeout. Without it a",
+      "line": 381
+    },
+    {
+      "text": "/// hung credential process or metadata endpoint would stall the request.",
+      "line": 382
+    },
+    {
+      "text": "/// The Bedrock bearer token the AWS SDK would find in the environment, looked",
+      "line": 385
+    },
+    {
+      "text": "/// up with `environment_variable`.",
+      "line": 386
+    },
+    {
+      "text": "///",
+      "line": 387
+    },
+    {
+      "text": "/// Unless a token is configured explicitly, the SDK prefers this token over any",
+      "line": 388
+    },
+    {
+      "text": "/// AWS credentials when it builds a client, so it is honored before resolving",
+      "line": 389
+    },
+    {
+      "text": "/// credentials. Like the SDK, this checks the Bedrock-specific variable, then",
+      "line": 390
+    },
+    {
+      "text": "/// the generic one, and uses a set value even when it is empty.",
+      "line": 391
+    },
+    {
+      "text": "/// Sets the auth method and drops credentials resolved for the old one.",
+      "line": 449
+    },
+    {
+      "text": "/// Switches to `auth` and lists the models it can reach.",
+      "line": 456
+    },
+    {
+      "text": "/// Whether requests go to a custom endpoint, which stands in for",
+      "line": 471
+    },
+    {
+      "text": "/// `bedrock-runtime` only. It does not serve the listing APIs, and",
+      "line": 472
+    },
+    {
+      "text": "/// credentials for it need not be valid for AWS.",
+      "line": 473
+    },
+    {
+      "text": "/// Whether the models that the capability catalog names for the Region",
+      "line": 481
+    },
+    {
+      "text": "/// stand in for Bedrock's own listing: a custom endpoint does not serve",
+      "line": 482
+    },
+    {
+      "text": "/// one, and the credentials in use may not be allowed to ask for it.",
+      "line": 483
+    },
+    {
+      "text": "// Dropping the previous task cancels its requests, so a listing for",
+      "line": 491
+    },
+    {
+      "text": "// earlier auth or settings is never applied.",
+      "line": 492
+    },
+    {
+      "text": "// Dropping the catalog task as well cancels its fetch in flight, so",
+      "line": 495
+    },
+    {
+      "text": "// nothing fetched for the old sign-in is applied afterwards.",
+      "line": 496
+    },
+    {
+      "text": "// One deadline covers every listing call and page, so a stalled call",
+      "line": 511
+    },
+    {
+      "text": "// cannot leave the model list loading forever.",
+      "line": 512
+    },
+    {
+      "text": "/// Loads the capability catalog from disk, fetches it when that copy is",
+      "line": 555
+    },
+    {
+      "text": "/// missing or old, and then fetches it again every hour. The catalog is",
+      "line": 556
+    },
+    {
+      "text": "/// public, so the task does not depend on which credentials are in use.",
+      "line": 557
+    },
+    {
+      "text": "// Reserve the position synchronously, even if the caller drops its result",
+      "line": 629
+    },
+    {
+      "text": "// or the executor polls a later save first.",
+      "line": 630
+    },
+    {
+      "text": "/// Resolve authentication. Settings take priority over UX-provided credentials.",
+      "line": 705
+    },
+    {
+      "text": "// Step 2: No settings auth method - try to load static credentials",
+      "line": 717
+    },
+    {
+      "text": "/// Load static credentials from environment variables or keychain.",
+      "line": 721
+    },
+    {
+      "text": "// Try environment variables first",
+      "line": 729
+    },
+    {
+      "text": "// If we got auth from env vars, use it",
+      "line": 767
+    },
+    {
+      "text": "// Try keychain",
+      "line": 777
+    },
+    {
+      "text": "// A sign-out or newer sign-in may have happened while the keychain",
+      "line": 781
+    },
+    {
+      "text": "// was read.",
+      "line": 782
+    },
+    {
+      "text": "/// Get the resolved region. Checks env var, then settings, then defaults to us-east-1.",
+      "line": 810
+    },
+    {
+      "text": "/// A model this provider offers, served by either the Converse API or Mantle.",
+      "line": 863
+    },
+    {
+      "text": "/// Every model this provider offers, keyed by id: the Converse models",
+      "line": 925
+    },
+    {
+      "text": "/// Bedrock listed with settings entries added or overriding them, then",
+      "line": 926
+    },
+    {
+      "text": "/// the Mantle models from settings. A Mantle model replaces a Converse",
+      "line": 927
+    },
+    {
+      "text": "/// model with the same id, so each id is offered and served exactly once.",
+      "line": 928
+    },
+    {
+      "text": "/// The offered model with the greatest id under `prefix`, which is the",
+      "line": 993
+    },
+    {
+      "text": "/// newest because Bedrock ids embed the version. Models that Bedrock",
+      "line": 994
+    },
+    {
+      "text": "/// lists as legacy are skipped.",
+      "line": 995
+    },
+    {
+      "text": "/// The current configuration of `model`, if this provider still offers it.",
+      "line": 1028
+    },
+    {
+      "text": "/// The Converse model a settings entry describes. The entry's name is sent as",
+      "line": 1042
+    },
+    {
+      "text": "/// the model id exactly as written. An entry whose name Bedrock listed, or",
+      "line": 1043
+    },
+    {
+      "text": "/// that the capability catalog knows, takes what it leaves unsaid from that",
+      "line": 1044
+    },
+    {
+      "text": "/// model. Any other entry has only the capabilities it states.",
+      "line": 1045
+    },
+    {
+      "text": "// The loop is replaced rather than added to: dropping the task",
+      "line": 1160
+    },
+    {
+      "text": "// cancels its hourly timer.",
+      "line": 1161
+    },
+    {
+      "text": "/// Resolves auth for one request, reusing unexpired cached credentials.",
+      "line": 1219
+    },
+    {
+      "text": "/// [`Self::resolve_request_auth`], reading environment variables with",
+      "line": 1229
+    },
+    {
+      "text": "/// `environment_variable` and resolving uncached auth with `resolve`.",
+      "line": 1230
+    },
+    {
+      "text": "/// Resolves auth for one request to Bedrock, reusing the unexpired credentials",
+      "line": 1274
+    },
+    {
+      "text": "/// cached in `state`. Environment variables are read with",
+      "line": 1275
+    },
+    {
+      "text": "/// `environment_variable` and uncached auth is resolved with `resolve`.",
+      "line": 1276
+    },
+    {
+      "text": "// Dropping `resolve_task` on timeout cancels the Tokio task.",
+      "line": 1320
+    },
+    {
+      "text": "/// Fetches the capability catalog and stores the part that describes",
+      "line": 1345
+    },
+    {
+      "text": "/// Bedrock's models at `cache_path`.",
+      "line": 1346
+    },
+    {
+      "text": "/// How long listing models may take. Zed's HTTP client applies no timeout of",
+      "line": 1361
+    },
+    {
+      "text": "/// its own to AWS SDK requests.",
+      "line": 1362
+    },
+    {
+      "text": "/// The AWS SDK configuration for one request from already-resolved auth. The",
+      "line": 1365
+    },
+    {
+      "text": "/// profile still applies, since it can configure more than credentials.",
+      "line": 1366
+    },
+    {
+      "text": "// https://github.com/smithy-lang/smithy-rs/pull/4241",
+      "line": 1386
+    },
+    {
+      "text": "/// Builds a client for the Bedrock control plane, which lists models. The",
+      "line": 1391
+    },
+    {
+      "text": "/// `endpoint_url` setting does not apply to it: that setting names a",
+      "line": 1392
+    },
+    {
+      "text": "/// `bedrock-runtime` endpoint, which does not serve the listing APIs.",
+      "line": 1393
+    },
+    {
+      "text": "/// Builds a Converse client for one request from already-resolved auth.",
+      "line": 1407
+    },
+    {
+      "text": "/// The id that the `anthropic` crate knows the Claude model behind `model`",
+      "line": 1428
+    },
+    {
+      "text": "/// by, which is the Bedrock id without its `anthropic.` namespace.",
+      "line": 1429
+    },
+    {
+      "text": "/// Claude models that think when a request has no `thinking` field, so that",
+      "line": 1437
+    },
+    {
+      "text": "/// turning thinking off takes an explicit `disabled`. Neither listing source",
+      "line": 1438
+    },
+    {
+      "text": "/// records this.",
+      "line": 1439
+    },
+    {
+      "text": "/// Whether `model` is driven through OpenAI's request conventions.",
+      "line": 1446
+    },
+    {
+      "text": "// Deliberately drop opaque history if discovery later identifies the foundation:",
+      "line": 1455
+    },
+    {
+      "text": "// a missed replay is preferable to sending a signed block to the wrong model.",
+      "line": 1456
+    },
+    {
+      "text": "/// Whether thinking can be turned off. This does not govern history replay.",
+      "line": 1465
+    },
+    {
+      "text": "// Add support for None - we'll filter tool calls at response",
+      "line": 1505
+    },
+    {
+      "text": "/// Special-cases Mantle authorization failures with a message that points at",
+      "line": 1677
+    },
+    {
+      "text": "/// the separate `bedrock-mantle` IAM policy namespace instead of regular",
+      "line": 1678
+    },
+    {
+      "text": "/// `bedrock-runtime` permissions.",
+      "line": 1679
+    },
+    {
+      "text": "/// The AWS profile named by profile or SSO auth, if any.",
+      "line": 1702
+    },
+    {
+      "text": "/// Resolves provider settings into concrete request auth. A configured Bedrock",
+      "line": 1713
+    },
+    {
+      "text": "/// API key is sent as bearer auth; every other method resolves AWS",
+      "line": 1714
+    },
+    {
+      "text": "/// credentials to sign the request with SigV4.",
+      "line": 1715
+    },
+    {
+      "text": "/// The most recently completed message item, used to detect Mantle's cumulative",
+      "line": 1873
+    },
+    {
+      "text": "/// snapshot replays.",
+      "line": 1874
+    },
+    {
+      "text": "/// Adapts Mantle's cumulative Responses message snapshots to incremental events.",
+      "line": 1881
+    },
+    {
+      "text": "///",
+      "line": 1882
+    },
+    {
+      "text": "/// Mantle can emit a new message item containing all text produced so far, then",
+      "line": 1883
+    },
+    {
+      "text": "/// replay the corresponding output deltas. The shared OpenAI mapper assumes each",
+      "line": 1884
+    },
+    {
+      "text": "/// delta is new text, so forwarding those events directly duplicates the reply.",
+      "line": 1885
+    },
+    {
+      "text": "///",
+      "line": 1886
+    },
+    {
+      "text": "/// Only adjacent, same-phase, strict-prefix extensions are collapsed. Equal,",
+      "line": 1887
+    },
+    {
+      "text": "/// shrinking, divergent, or different-phase messages stay visible. Any non-message",
+      "line": 1888
+    },
+    {
+      "text": "/// output item (reasoning, tool call, etc.) is a hard boundary: it is forwarded",
+      "line": 1889
+    },
+    {
+      "text": "/// unchanged and clears the snapshot used for collapsing, so a message after a",
+      "line": 1890
+    },
+    {
+      "text": "/// tool call is never merged with the one before it.",
+      "line": 1891
+    },
+    {
+      "text": "// The message was merged into the previous one, so the phase/",
+      "line": 2060
+    },
+    {
+      "text": "// reasoning metadata this `OutputItemDone` would otherwise emit",
+      "line": 2061
+    },
+    {
+      "text": "// again is already reflected by the metadata emitted earlier.",
+      "line": 2062
+    },
+    {
+      "text": "// Strict same-phase extension: previous text is a proper prefix of",
+      "line": 2128
+    },
+    {
+      "text": "// the new snapshot. Collapse the replayed prefix and emit only the",
+      "line": 2129
+    },
+    {
+      "text": "// suffix.",
+      "line": 2130
+    },
+    {
+      "text": "// The snapshot is still a prefix of (or equal to) the previous",
+      "line": 2141
+    },
+    {
+      "text": "// message. A genuine cumulative replay keeps growing past the",
+      "line": 2142
+    },
+    {
+      "text": "// previous text, so defer the decision and withhold emission",
+      "line": 2143
+    },
+    {
+      "text": "// until it either exceeds the previous text or diverges.",
+      "line": 2144
+    },
+    {
+      "text": "// Diverged from the previous message, had a different phase, or there",
+      "line": 2150
+    },
+    {
+      "text": "// was no previous message: this is an independent message.",
+      "line": 2151
+    },
+    {
+      "text": "// The message never exceeded or diverged from the previous one, so",
+      "line": 2234
+    },
+    {
+      "text": "// it could not be confirmed as a cumulative replay. Treat it as an",
+      "line": 2235
+    },
+    {
+      "text": "// independent message: emit the withheld StartMessage and any text",
+      "line": 2236
+    },
+    {
+      "text": "// accumulated while deferring the decision.",
+      "line": 2237
+    },
+    {
+      "text": "// When merging into the previous message, the phase/reasoning metadata",
+      "line": 2264
+    },
+    {
+      "text": "// can't have changed since it was last emitted (a merge only happens for",
+      "line": 2265
+    },
+    {
+      "text": "// adjacent, same-phase messages with no reasoning item in between), so",
+      "line": 2266
+    },
+    {
+      "text": "// suppress both the StartMessage and the now-redundant ReasoningDetails.",
+      "line": 2267
+    },
+    {
+      "text": "// Convert tool use to an error message if model decided to call it",
+      "line": 2489
+    },
+    {
+      "text": "// OpenAI expects parallel tool results before their sibling images.",
+      "line": 2511
+    },
+    {
+      "text": "// <https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ToolResultContentBlock.html>",
+      "line": 2512
+    },
+    {
+      "text": "// Track whether messages contain tool content - Bedrock requires toolConfig",
+      "line": 2565
+    },
+    {
+      "text": "// when tool blocks are present, so we may need to add a dummy tool",
+      "line": 2566
+    },
+    {
+      "text": "// DeepSeekR1 doesn't support thinking blocks",
+      "line": 2620
+    },
+    {
+      "text": "// And the AWS API demands that you strip them",
+      "line": 2621
+    },
+    {
+      "text": "// Thinking blocks without a signature are invalid",
+      "line": 2625
+    },
+    {
+      "text": "// (e.g. from cancellation mid-think) and must be",
+      "line": 2626
+    },
+    {
+      "text": "// stripped to avoid API errors.",
+      "line": 2627
+    },
+    {
+      "text": "// DeepSeekR1 doesn't support thinking blocks",
+      "line": 2646
+    },
+    {
+      "text": "// And the AWS API demands that you strip them",
+      "line": 2647
+    },
+    {
+      "text": "// Bedrock API requires valid JsonValue, not null, for tool use input",
+      "line": 2668
+    },
+    {
+      "text": "// Bedrock requires toolConfig when messages contain tool use/result blocks.",
+      "line": 2856
+    },
+    {
+      "text": "// If no tools are defined but messages contain tool content (e.g., when",
+      "line": 2857
+    },
+    {
+      "text": "// summarising a conversation that used tools), add a dummy tool to satisfy",
+      "line": 2858
+    },
+    {
+      "text": "// the API requirement.",
+      "line": 2859
+    },
+    {
+      "text": "// For None, we still use Auto but will filter out tool calls in the response",
+      "line": 2890
+    },
+    {
+      "text": "// Sonnet 5.5 rejects `disabled`; this is its lowest thinking mode.",
+      "line": 2932
+    },
+    {
+      "text": "// Halving a binding cap leaves room for the answer. Below the 1,024-token",
+      "line": 2958
+    },
+    {
+      "text": "// minimum, leave budget thinking off for this request.",
+      "line": 2959
+    },
+    {
+      "text": "// https://platform.claude.com/docs/en/build-with-claude/extended-thinking#budget-rules-and-tuning",
+      "line": 2960
+    },
+    {
+      "text": "// Thinking and sampling controls are incompatible on Anthropic requests.",
+      "line": 2968
+    },
+    {
+      "text": "// https://platform.claude.com/docs/en/build-with-claude/thinking#sampling-parameters",
+      "line": 2969
+    },
+    {
+      "text": "// Preserve opaque reasoning and its source independently of optional catalog",
+      "line": 3027
+    },
+    {
+      "text": "// metadata, so a catalog refresh cannot change an existing thread's replay.",
+      "line": 3028
+    },
+    {
+      "text": "// A reasoning block can span multiple binary deltas.",
+      "line": 3089
+    },
+    {
+      "text": "// Some models (e.g. Kimi) send EndTurn even when",
+      "line": 3169
+    },
+    {
+      "text": "// they've made tool calls. Trust the content over",
+      "line": 3170
+    },
+    {
+      "text": "// the stop reason.",
+      "line": 3171
+    },
+    {
+      "text": "// We don't log an error, because \"not signed in\" is also an error.",
+      "line": 3268
+    },
+    {
+      "text": "// Determine if credentials can be reset",
+      "line": 3414
+    },
+    {
+      "text": "// Settings-derived auth (non-ApiKey) cannot be reset from UI",
+      "line": 3415
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 3620
+    }
+  ],
+  "production_lines": 3620,
+  "production_bytes": 147356,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 3621,
+      "end_line": 6684
+    }
+  ]
+}

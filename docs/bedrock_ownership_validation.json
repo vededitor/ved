@@ -1,0 +1,52 @@
+{
+  "compiler": "v_ownership_serial",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-check"
+  ],
+  "checks": [
+    {
+      "name": "request_move",
+      "expected_compile": false,
+      "passed": true,
+      "exit_code": 1,
+      "fixture": "build/bedrock_ownership_request_move.v",
+      "output": "build/bedrock_ownership_request_move.v:6:10: error: use of moved value: `request`; move occurs because `request` has type `bedrock.LanguageModelRequest`, which does not implement `Copy`; value moved into function `bedrock.into_bedrock`; consider cloning the value\n    4 |  model := bedrock.ConverseModel{id:'m',request_id:'m'}\n    5 |  bedrock.into_bedrock(request, &model, none, none) or {panic(err)}\n    6 |  println(request.messages.len)\n      |          ~~~~~~~~~~~~~~~~~~~~\n    7 | }\n"
+    },
+    {
+      "name": "handle_move",
+      "expected_compile": false,
+      "passed": true,
+      "exit_code": 1,
+      "fixture": "build/bedrock_ownership_handle_move.v",
+      "output": "build/bedrock_ownership_handle_move.v:7:10: error: use of moved value: `handle`; move occurs because `handle` has type `bedrock.StateHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value\n    5 |  handle := provider.observable_entity()\n    6 |  consume(handle)\n    7 |  println(handle.snapshot().auth_generation)\n      |          ~~~~~~\n    8 | }\n"
+    },
+    {
+      "name": "snapshot_escape",
+      "expected_compile": false,
+      "passed": true,
+      "exit_code": 1,
+      "fixture": "build/bedrock_ownership_snapshot_escape.v",
+      "output": "build/bedrock_ownership_snapshot_escape.v:4:9: error: cannot return a reference to local storage `snapshot`\n    2 | fn invalid() &bedrock.Settings {\n    3 |  snapshot := bedrock.StateSnapshot{settings:bedrock.Settings{region:'owned'.to_owned()}}\n    4 |  return snapshot.settings_view()\n      |         ~~~~~~~~~~~~~~~~~~~~~~~~\n    5 | }\n    6 | fn main() { println(invalid().region) }\n"
+    },
+    {
+      "name": "private_mutation",
+      "expected_compile": false,
+      "passed": true,
+      "exit_code": 1,
+      "fixture": "build/bedrock_ownership_private_mutation.v",
+      "output": "build/bedrock_ownership_private_mutation.v:4:2: error: function `bedrock.StateHandle.update` is private\n    2 | fn main() {\n    3 |  provider := bedrock.new_provider_with_cache(bedrock.Settings{}, bedrock.NativeServices{}, map[string]string{}, 'cache')\n    4 |  provider.state.update[int](fn (mut state bedrock.State) int {return 1})\n      |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    5 | }\n"
+    },
+    {
+      "name": "clone_and_borrow",
+      "expected_compile": true,
+      "passed": true,
+      "exit_code": 0,
+      "fixture": "build/bedrock_ownership_clone_and_borrow.v",
+      "output": ""
+    }
+  ]
+}
