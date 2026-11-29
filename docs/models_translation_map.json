@@ -1,0 +1,974 @@
+{
+  "source": "crates/acp_thread/src/acp_thread.rs",
+  "functions": [
+    {
+      "rust_owner": "impl MetadataUpdate",
+      "rust_name": "apply",
+      "source_line": 68,
+      "end_line": 90,
+      "v_symbol": "MetadataUpdate.apply",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl std::fmt::Display for MaxOutputTokensError",
+      "rust_name": "fmt",
+      "source_line": 98,
+      "end_line": 100,
+      "v_symbol": "MaxOutputTokensError.str",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "tool_name_from_meta",
+      "source_line": 108,
+      "end_line": 114,
+      "v_symbol": "tool_name_from_meta",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "meta_with_tool_name",
+      "source_line": 116,
+      "end_line": 119,
+      "v_symbol": "meta_with_tool_name",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl CommandCategory",
+      "rust_name": "as_str",
+      "source_line": 137,
+      "end_line": 142,
+      "v_symbol": "CommandCategory.as_str",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl CommandCategory",
+      "rust_name": "from_str",
+      "source_line": 144,
+      "end_line": 150,
+      "v_symbol": "command_category_from_str",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "meta_with_command_category",
+      "source_line": 153,
+      "end_line": 155,
+      "v_symbol": "meta_with_command_category",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "command_category_from_meta",
+      "source_line": 157,
+      "end_line": 161,
+      "v_symbol": "command_category_from_meta",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl SandboxPermission",
+      "rust_name": "as_id",
+      "source_line": 183,
+      "end_line": 190,
+      "v_symbol": "SandboxPermission.as_id",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl SandboxPermission",
+      "rust_name": "from_id",
+      "source_line": 192,
+      "end_line": 200,
+      "v_symbol": "sandbox_permission_from_id",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "meta_with_sandbox_authorization",
+      "source_line": 231,
+      "end_line": 236,
+      "v_symbol": "meta_with_sandbox_authorization",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sandbox_authorization_details_from_meta",
+      "source_line": 238,
+      "end_line": 244,
+      "v_symbol": "sandbox_authorization_details_from_meta",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "meta_with_sandbox_fallback_authorization",
+      "source_line": 273,
+      "end_line": 280,
+      "v_symbol": "meta_with_sandbox_fallback_authorization",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sandbox_fallback_authorization_details_from_meta",
+      "source_line": 282,
+      "end_line": 288,
+      "v_symbol": "sandbox_fallback_authorization_details_from_meta",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "meta_with_sandbox_not_applied",
+      "source_line": 296,
+      "end_line": 301,
+      "v_symbol": "meta_with_sandbox_not_applied",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sandbox_not_applied_from_meta",
+      "source_line": 303,
+      "end_line": 309,
+      "v_symbol": "sandbox_not_applied_from_meta",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "subagent_session_info_from_meta",
+      "source_line": 322,
+      "end_line": 327,
+      "v_symbol": "subagent_session_info_from_meta",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl UserMessage",
+      "rust_name": "to_markdown",
+      "source_line": 356,
+      "end_line": 363,
+      "v_symbol": "UserMessage.to_markdown",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl SessionMessage",
+      "rust_name": "side",
+      "source_line": 396,
+      "end_line": 411,
+      "v_symbol": "SessionMessage.side",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl SessionMessage",
+      "rust_name": "to_markdown",
+      "source_line": 413,
+      "end_line": 423,
+      "v_symbol": "SessionMessage.to_markdown",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl AssistantMessage",
+      "rust_name": "to_markdown",
+      "source_line": 434,
+      "end_line": 442,
+      "v_symbol": "AssistantMessage.to_markdown",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl AssistantMessageChunk",
+      "rust_name": "from_str",
+      "source_line": 460,
+      "end_line": 471,
+      "v_symbol": "assistant_message_chunk_from_str",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl AssistantMessageChunk",
+      "rust_name": "identity",
+      "source_line": 473,
+      "end_line": 477,
+      "v_symbol": "AssistantMessageChunk.identity_ref",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl AssistantMessageChunk",
+      "rust_name": "kind",
+      "source_line": 479,
+      "end_line": 484,
+      "v_symbol": "AssistantMessageChunk.kind",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl AssistantMessageChunk",
+      "rust_name": "to_markdown",
+      "source_line": 486,
+      "end_line": 493,
+      "v_symbol": "AssistantMessageChunk.to_markdown",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "can_merge_message_chunks",
+      "source_line": 496,
+      "end_line": 504,
+      "v_symbol": "can_merge_message_chunks",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl MessageLocation",
+      "rust_name": "entry_index",
+      "source_line": 521,
+      "end_line": 527,
+      "v_symbol": "MessageLocation.entry_index",
+      "v_file": "acpthread/models.v",
+      "mapping": "scalar field replaces trivial getter"
+    },
+    {
+      "rust_owner": "impl MessageLocation",
+      "rust_name": "fields_mut",
+      "source_line": 529,
+      "end_line": 548,
+      "v_symbol": "MessageLocation.fields_mut",
+      "v_file": "acpthread/models.v",
+      "mapping": "Validates and returns field coordinates; callers retain exclusive borrows while mutating indexed fields."
+    },
+    {
+      "rust_owner": "impl MessageLocation",
+      "rust_name": "is_streaming_target",
+      "source_line": 550,
+      "end_line": 556,
+      "v_symbol": "MessageLocation.is_streaming_target",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "elicitations",
+      "source_line": 612,
+      "end_line": 614,
+      "v_symbol": "ElicitationStore.elicitations",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "validate_request",
+      "source_line": 616,
+      "end_line": 633,
+      "v_symbol": "validate_elicitation_request",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "insert_pending_elicitation",
+      "source_line": 635,
+      "end_line": 651,
+      "v_symbol": "ElicitationStore.insert_pending_elicitation",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "response_task",
+      "source_line": 653,
+      "end_line": 662,
+      "v_symbol": "elicitation_response_task",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "emit_change",
+      "source_line": 664,
+      "end_line": 669,
+      "v_symbol": "emit_elicitation_change",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "respond_to_elicitation_entry",
+      "source_line": 671,
+      "end_line": 688,
+      "v_symbol": "respond_to_elicitation_entry",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "complete_url_elicitation_entry",
+      "source_line": 690,
+      "end_line": 702,
+      "v_symbol": "complete_url_elicitation_entry",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "cancel_elicitation_entry",
+      "source_line": 704,
+      "end_line": 727,
+      "v_symbol": "cancel_elicitation_entry",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "respond_to_elicitation_by_id",
+      "source_line": 729,
+      "end_line": 738,
+      "v_symbol": "ElicitationStore.respond_to_elicitation_by_id",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "complete_url_elicitation_by_id",
+      "source_line": 740,
+      "end_line": 745,
+      "v_symbol": "ElicitationStore.complete_url_elicitation_by_id",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "cancel_elicitation_by_id",
+      "source_line": 747,
+      "end_line": 750,
+      "v_symbol": "ElicitationStore.cancel_elicitation_by_id",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "request_elicitation",
+      "source_line": 752,
+      "end_line": 759,
+      "v_symbol": "ElicitationStore.request_elicitation",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "request_elicitation_with_id",
+      "source_line": 761,
+      "end_line": 774,
+      "v_symbol": "ElicitationStore.request_elicitation_with_id",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "respond_to_elicitation",
+      "source_line": 776,
+      "end_line": 788,
+      "v_symbol": "ElicitationStore.respond_to_elicitation",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "complete_url_elicitation",
+      "source_line": 790,
+      "end_line": 804,
+      "v_symbol": "ElicitationStore.complete_url_elicitation",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "cancel_elicitation",
+      "source_line": 806,
+      "end_line": 813,
+      "v_symbol": "ElicitationStore.cancel_elicitation",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "cancel_all",
+      "source_line": 815,
+      "end_line": 820,
+      "v_symbol": "ElicitationStore.cancel_all",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "clear",
+      "source_line": 822,
+      "end_line": 829,
+      "v_symbol": "ElicitationStore.clear",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "clear_resolved",
+      "source_line": 831,
+      "end_line": 853,
+      "v_symbol": "ElicitationStore.clear_resolved",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "cancel_request",
+      "source_line": 855,
+      "end_line": 857,
+      "v_symbol": "ElicitationStore.cancel_request",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "finish_request",
+      "source_line": 859,
+      "end_line": 861,
+      "v_symbol": "ElicitationStore.finish_request",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "cancel_request_entries",
+      "source_line": 863,
+      "end_line": 880,
+      "v_symbol": "ElicitationStore.cancel_request_entries",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "elicitation",
+      "source_line": 882,
+      "end_line": 890,
+      "v_symbol": "ElicitationStore.elicitation",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "entry_id_for_url_elicitation",
+      "source_line": 892,
+      "end_line": 905,
+      "v_symbol": "ElicitationStore.entry_id_for_url_elicitation",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "elicitation_mut",
+      "source_line": 907,
+      "end_line": 915,
+      "v_symbol": "ElicitationStore.elicitation_mut",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ElicitationStore",
+      "rust_name": "cancel_pending",
+      "source_line": 917,
+      "end_line": 930,
+      "v_symbol": "ElicitationStore.cancel_pending",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl From<acp_v2::CompactionStatus> for ContextCompactionStatus",
+      "rust_name": "from",
+      "source_line": 946,
+      "end_line": 955,
+      "v_symbol": "context_compaction_status_from_acp",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ContextCompaction",
+      "rust_name": "is_in_progress",
+      "source_line": 971,
+      "end_line": 973,
+      "v_symbol": "ContextCompaction.is_in_progress",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ContextCompaction",
+      "rust_name": "apply_update",
+      "source_line": 975,
+      "end_line": 1009,
+      "v_symbol": "ContextCompaction.apply_update",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl ContextCompaction",
+      "rust_name": "append_summary",
+      "source_line": 1011,
+      "end_line": 1019,
+      "v_symbol": "ContextCompaction.append_summary",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl AgentThreadEntry",
+      "rust_name": "is_indented",
+      "source_line": 1030,
+      "end_line": 1039,
+      "v_symbol": "AgentThreadEntry.is_indented",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl AgentThreadEntry",
+      "rust_name": "has_pending_markdown_render",
+      "source_line": 1041,
+      "end_line": 1070,
+      "v_symbol": "AgentThreadEntry.has_pending_markdown_render",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl AgentThreadEntry",
+      "rust_name": "to_markdown",
+      "source_line": 1072,
+      "end_line": 1101,
+      "v_symbol": "AgentThreadEntry.to_markdown",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl AgentThreadEntry",
+      "rust_name": "user_message",
+      "source_line": 1103,
+      "end_line": 1109,
+      "v_symbol": "AgentThreadEntry.user_message",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl AgentThreadEntry",
+      "rust_name": "diffs",
+      "source_line": 1111,
+      "end_line": 1117,
+      "v_symbol": "AgentThreadEntry.diffs",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl AgentThreadEntry",
+      "rust_name": "terminals",
+      "source_line": 1119,
+      "end_line": 1125,
+      "v_symbol": "AgentThreadEntry.terminals",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl AgentThreadEntry",
+      "rust_name": "location",
+      "source_line": 1127,
+      "end_line": 1141,
+      "v_symbol": "AgentThreadEntry.location",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl PartialEq for ToolCallLocation",
+      "rust_name": "eq",
+      "source_line": 1154,
+      "end_line": 1159,
+      "v_symbol": "ToolCallLocation.equals",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl From<acp_v1::ToolCallLocation> for ToolCallLocation",
+      "rust_name": "from",
+      "source_line": 1163,
+      "end_line": 1169,
+      "v_symbol": "tool_call_location_from_v1",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl From<acp_v2::ToolCallLocation> for ToolCallLocation",
+      "rust_name": "from",
+      "source_line": 1173,
+      "end_line": 1179,
+      "v_symbol": "tool_call_location_from_v2",
+      "v_file": "acpthread/models.v"
+    },
+    {
+      "rust_owner": "impl TextCursor",
+      "rust_name": "take",
+      "source_line": 3915,
+      "end_line": 3933,
+      "v_symbol": "TextCursor.take",
+      "v_file": "acpthread/thread_streaming.v"
+    },
+    {
+      "rust_owner": "impl StreamingTextTarget",
+      "rust_name": "content",
+      "source_line": 3944,
+      "end_line": 3952,
+      "v_symbol": "StreamingTextTarget.content",
+      "v_file": "acpthread/thread_streaming.v",
+      "mapping": "Returns an owned content snapshot after validating shared Markdown entity identity."
+    },
+    {
+      "rust_owner": "impl StreamingTextBuffer",
+      "rust_name": "reveal",
+      "source_line": 3970,
+      "end_line": 3984,
+      "v_symbol": "StreamingTextBuffer.reveal",
+      "v_file": "acpthread/thread_streaming.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "upsert_user_message",
+      "source_line": 5354,
+      "end_line": 5366,
+      "v_symbol": "AcpThread.upsert_user_message",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "upsert_assistant_message",
+      "source_line": 5368,
+      "end_line": 5380,
+      "v_symbol": "AcpThread.upsert_assistant_message",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "upsert_thought",
+      "source_line": 5382,
+      "end_line": 5394,
+      "v_symbol": "AcpThread.upsert_thought",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "upsert_session_message",
+      "source_line": 5396,
+      "end_line": 5402,
+      "v_symbol": "AcpThread.upsert_session_message",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "upsert_session_message_inner",
+      "source_line": 5404,
+      "end_line": 5438,
+      "v_symbol": "AcpThread.upsert_session_message_inner",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "linked_session_message",
+      "source_line": 5440,
+      "end_line": 5515,
+      "v_symbol": "AcpThread.linked_session_message",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "other_view",
+      "source_line": 5467,
+      "end_line": 5487,
+      "v_symbol": "other_session_message_view",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "append_session_message_chunk",
+      "source_line": 5517,
+      "end_line": 5532,
+      "v_symbol": "AcpThread.append_session_message_chunk",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "update_keyed_message",
+      "source_line": 5534,
+      "end_line": 5545,
+      "v_symbol": "AcpThread.update_keyed_message",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "replace_message_content",
+      "source_line": 5547,
+      "end_line": 5587,
+      "v_symbol": "AcpThread.replace_message_content",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "append_message_chunk",
+      "source_line": 5589,
+      "end_line": 5604,
+      "v_symbol": "AcpThread.append_message_chunk",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "append_message_content",
+      "source_line": 5606,
+      "end_line": 5664,
+      "v_symbol": "AcpThread.append_message_content",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "keyed_message_location",
+      "source_line": 5666,
+      "end_line": 5770,
+      "v_symbol": "AcpThread.keyed_message_location",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "emit_message_update",
+      "source_line": 5772,
+      "end_line": 5791,
+      "v_symbol": "AcpThread.emit_message_update",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "push_user_content_block",
+      "source_line": 5793,
+      "end_line": 5800,
+      "v_symbol": "AcpThread.push_user_content_block",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "push_user_content_block_with_indent",
+      "source_line": 5802,
+      "end_line": 5817,
+      "v_symbol": "AcpThread.push_user_content_block_with_indent",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "push_user_content_block_from_agent",
+      "source_line": 5819,
+      "end_line": 5826,
+      "v_symbol": "AcpThread.push_user_content_block_from_agent",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "push_user_content_block_with_protocol_id",
+      "source_line": 5828,
+      "end_line": 5883,
+      "v_symbol": "AcpThread.push_user_content_block_with_protocol_id",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "push_assistant_content_block",
+      "source_line": 5885,
+      "end_line": 5892,
+      "v_symbol": "AcpThread.push_assistant_content_block",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "push_assistant_content_block_with_indent",
+      "source_line": 5894,
+      "end_line": 5902,
+      "v_symbol": "AcpThread.push_assistant_content_block_with_indent",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "push_assistant_content_block_with_message_id",
+      "source_line": 5904,
+      "end_line": 6009,
+      "v_symbol": "AcpThread.push_assistant_content_block_with_message_id",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "streaming_content_target",
+      "source_line": 6011,
+      "end_line": 6061,
+      "v_symbol": "AcpThread.streaming_content_target",
+      "v_file": "acpthread/thread_streaming.v",
+      "mapping": "Returns target coordinates; caller mutates indexed content rather than escaping a mutable array borrow."
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "buffer_streaming_text",
+      "source_line": 6063,
+      "end_line": 6098,
+      "v_symbol": "AcpThread.buffer_streaming_text",
+      "v_file": "acpthread/thread_streaming.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "flush_streaming_text",
+      "source_line": 6100,
+      "end_line": 6105,
+      "v_symbol": "AcpThread.flush_streaming_text",
+      "v_file": "acpthread/thread_streaming.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "shrink_message_source_capacity",
+      "source_line": 6107,
+      "end_line": 6121,
+      "v_symbol": "AcpThread.shrink_message_source_capacity",
+      "v_file": "acpthread/thread_streaming.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "start_streaming_reveal",
+      "source_line": 6123,
+      "end_line": 6151,
+      "v_symbol": "AcpThread.start_streaming_reveal",
+      "v_file": "acpthread/thread_streaming.v",
+      "completion_symbols": [
+        "AcpThread.reveal_tick",
+        "AcpThread.reveal_tick_for_task"
+      ]
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "push_entry",
+      "source_line": 6153,
+      "end_line": 6157,
+      "v_symbol": "AcpThread.push_entry",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "truncate_entries",
+      "source_line": 6159,
+      "end_line": 6175,
+      "v_symbol": "AcpThread.truncate_entries",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "push_context_compaction",
+      "source_line": 6177,
+      "end_line": 6197,
+      "v_symbol": "AcpThread.push_context_compaction",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "upsert_context_compaction_update",
+      "source_line": 6199,
+      "end_line": 6206,
+      "v_symbol": "AcpThread.upsert_context_compaction_update",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "upsert_context_compaction_update_inner",
+      "source_line": 6208,
+      "end_line": 6243,
+      "v_symbol": "AcpThread.upsert_context_compaction_update_inner",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "append_context_compaction_summary",
+      "source_line": 6245,
+      "end_line": 6279,
+      "v_symbol": "AcpThread.append_context_compaction_summary",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "update_context_compaction",
+      "source_line": 6281,
+      "end_line": 6313,
+      "v_symbol": "AcpThread.update_context_compaction",
+      "v_file": "acpthread/thread_messages.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "cancel",
+      "source_line": 7923,
+      "end_line": 7929,
+      "v_symbol": "AcpThread.cancel",
+      "v_file": "acpthread/thread_cancel.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "cancel_tool_call",
+      "source_line": 7931,
+      "end_line": 7946,
+      "v_symbol": "AcpThread.cancel_tool_call",
+      "v_file": "acpthread/thread_cancel.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "cancel_terminal",
+      "source_line": 7948,
+      "end_line": 7964,
+      "v_symbol": "AcpThread.cancel_terminal",
+      "v_file": "acpthread/thread_cancel.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "request_cancellation",
+      "source_line": 7966,
+      "end_line": 8043,
+      "v_symbol": "AcpThread.request_cancellation",
+      "v_file": "acpthread/thread_cancel.v",
+      "completion_symbols": [
+        "AcpThread.complete_cancellation"
+      ]
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "update_idle_sleep_prevention",
+      "source_line": 8045,
+      "end_line": 8074,
+      "v_symbol": "AcpThread.update_idle_sleep_prevention",
+      "v_file": "acpthread/thread_cancel.v",
+      "completion_symbols": [
+        "AcpThread.complete_idle_sleep_prevention"
+      ]
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "cleanup_local_turn",
+      "source_line": 8076,
+      "end_line": 8113,
+      "v_symbol": "AcpThread.cleanup_local_turn",
+      "v_file": "acpthread/thread_cancel.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "cancel_pending_turn_entries",
+      "source_line": 8115,
+      "end_line": 8118,
+      "v_symbol": "AcpThread.cancel_pending_turn_entries",
+      "v_file": "acpthread/thread_cancel.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "cancel_local_actions",
+      "source_line": 8120,
+      "end_line": 8131,
+      "v_symbol": "AcpThread.cancel_local_actions",
+      "v_file": "acpthread/thread_cancel.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "mark_foreground_tool_calls_cancelled",
+      "source_line": 8133,
+      "end_line": 8164,
+      "v_symbol": "AcpThread.mark_foreground_tool_calls_cancelled",
+      "v_file": "acpthread/thread_cancel.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "mark_pending_entries_as_canceled",
+      "source_line": 8166,
+      "end_line": 8202,
+      "v_symbol": "AcpThread.mark_pending_entries_as_canceled",
+      "v_file": "acpthread/thread_cancel.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "cancel_outstanding_elicitations",
+      "source_line": 8204,
+      "end_line": 8213,
+      "v_symbol": "AcpThread.cancel_outstanding_elicitations",
+      "v_file": "acpthread/thread_cancel.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "rewind",
+      "source_line": 8215,
+      "end_line": 8260,
+      "v_symbol": "AcpThread.rewind",
+      "v_file": "acpthread/thread_cancel.v",
+      "completion_symbols": [
+        "AcpThread.complete_rewind"
+      ]
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "last_user_message",
+      "source_line": 8262,
+      "end_line": 8274,
+      "v_symbol": "AcpThread.last_user_message",
+      "v_file": "acpthread/thread_cancel.v"
+    },
+    {
+      "rust_owner": "impl AcpThread",
+      "rust_name": "user_message_mut",
+      "source_line": 8276,
+      "end_line": 8291,
+      "v_symbol": "AcpThread.user_message_mut",
+      "v_file": "acpthread/thread_cancel.v"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Inventory only: this does not translate or execute Rust.
+Usage: python scripts/source_inventory.py PATH/TO/acp_thread.rs > inventory.json
+"""
+from pathlib import Path
+import json, re, sys
+
+
+def mask_rust(text):
+    chars=list(text); comments=[]; i=0
+    def hide(a,b):
+        for k in range(a,b):
+            if chars[k]!='\n': chars[k]=' '
+    raw_re=re.compile(r'(?:b?r)(#+)?"')
+    char_re=re.compile(r"'(?:\\(?:u\{[0-9a-fA-F]+\}|x[0-9a-fA-F]{2}|.)|[^'\\\n])'")
+    while i<len(text):
+        start=i
+        if text.startswith('//',i):
+            end=text.find('\n',i)
+            if end<0: end=len(text)
+            comments.append({'start':i,'end':end,'text':text[i:end]})
+            hide(i,end);i=end;continue
+        if text.startswith('/*',i):
+            depth=1;i+=2
+            while i<len(text) and depth:
+                if text.startswith('/*',i):depth+=1;i+=2
+                elif text.startswith('*/',i):depth-=1;i+=2
+                else:i+=1
+            comments.append({'start':start,'end':i,'text':text[start:i]})
+            hide(start,i);continue
+        raw=raw_re.match(text,i)
+        if raw:
+            marker='"'+(raw[1] or '')
+            end=text.find(marker,raw.end());i=len(text) if end<0 else end+len(marker)
+            hide(start,i);continue
+        if text[i]=='"':
+            i+=1
+            while i<len(text):
+                if text[i]=='\\':i+=2
+                elif text[i]=='"':i+=1;break
+                else:i+=1
+            hide(start,i);continue
+        if text[i]=="'":
+            char=char_re.match(text,i)
+            if char:i=char.end();hide(start,i);continue
+        i+=1
+    return ''.join(chars),comments
+
+
+def inventory(path):
+    original=Path(path).read_text()
+    marker='#[cfg(test)]\nmod tests'
+    production=original[:original.index(marker)]
+    code,comments=mask_rust(production)
+    stack=[];pairs={}
+    for pos,c in enumerate(code):
+        if c=='{':stack.append(pos)
+        elif c=='}':
+            begin=stack.pop();pairs[begin]=pos
+    impls=[]
+    for m in re.finditer(r'^impl(?:\s|<)',code,re.M):
+        begin=code.index('{',m.end())
+        header=production[m.start():begin].strip()
+        impls.append((m.start(),pairs[begin],header))
+    records=[]
+    pattern=r'^\s*(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?fn\s+(\w+)'
+    for match in re.finditer(pattern,code,re.M):
+        begin=code.index('{',match.end());end=pairs[begin]
+        owner=next((head for a,b,head in reversed(impls) if a<match.start()<b),'free')
+        name=match[1]
+        line=production.count('\n',0,match.start())+1
+        while line<=len(production.splitlines()) and not production.splitlines()[line-1].strip():line+=1
+        prefix=production[max(0,match.start()-120):match.start()]
+        test_only=bool(re.search(r'#\[cfg\((?:test|any\(test, feature = "test-support"\))\)\]\s*$',prefix))
+        records.append({'rust_owner':owner,'rust_name':name,'source_line':line,'end_line':production.count('\n',0,end)+1,'test_only':test_only,'body_comments':[c['text'] for c in comments if begin<c['start']<end]})
+    for c in comments:
+        c['line']=production.count('\n',0,c['start'])+1
+        del c['start'];del c['end']
+    return {'file':str(path),'production_last_line':production.count('\n'),'functions':records,'comments':comments}
+
+if __name__=='__main__':
+    print(json.dumps(inventory(sys.argv[1]),indent=2,ensure_ascii=False))
