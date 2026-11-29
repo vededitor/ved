@@ -1,0 +1,2768 @@
+{
+  "source": "crates/settings_ui/src/page_data.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_first_line": 7344,
+  "source_last_line": 9832,
+  "field_count": 87,
+  "closure_count": 191,
+  "fields": [
+    {
+      "source_line": 7349,
+      "v_name": "services_setting_7349",
+      "title": "Shell",
+      "description": "What shell to use when opening a terminal.",
+      "json_path": "terminal.shell$",
+      "storage_path": "terminal.project.shell",
+      "files": "user | project",
+      "rust_pick": "{\n                                Some(&dynamic_variants::<settings::Shell>()[\n                                    settings_content\n                                        .terminal\n                                        .as_ref()?\n                                        .project\n                                        .shell\n                                        .as_ref()?\n                                        .discriminant() as usize\n                                ])\n                            }",
+      "rust_write": "{\n                                let Some(value) = value else {\n                                    if let Some(terminal) = settings_content.terminal.as_mut() {\n                                        terminal.project.shell = None;\n                                    }\n                                    return;\n                                };\n                                let settings_value = settings_content\n                                    .terminal\n                                    .get_or_insert_default()\n                                    .project\n                                    .shell\n                                    .get_or_insert_with(|| settings::Shell::default());\n                                let default_shell = if cfg!(target_os = \"windows\") {\n                                    \"powershell.exe\"\n                                } else {\n                                    \"sh\"\n                                };\n                                *settings_value = match value {\n                                    settings::ShellDiscriminants::System => settings::Shell::System,\n                                    settings::ShellDiscriminants::Program => {\n                                        let program = match settings_value {\n                                            settings::Shell::Program(program) => program.clone(),\n                                            settings::Shell::WithArguments { program, .. } => program.clone(),\n                                            _ => String::from(default_shell),\n                                        };\n                                        settings::Shell::Program(program)\n                                    }\n                                    settings::ShellDiscriminants::WithArguments => {\n                                        let (program, args, title_override) = match settings_value {\n                                            settings::Shell::Program(program) => (program.clone(), vec![], None),\n                                            settings::Shell::WithArguments {\n                                                program,\n                                                args,\n                                                title_override,\n                                            } => (program.clone(), args.clone(), title_override.clone()),\n                                            _ => (String::from(default_shell), vec![], None),\n                                        };\n                                        settings::Shell::WithArguments {\n                                            program,\n                                            args,\n                                            title_override,\n                                        }\n                                    }\n                                };\n                            }",
+      "pick_implementation": "terminal_pick_shell_discriminant",
+      "write_implementation": "terminal_write_shell_discriminant",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7431,
+      "v_name": "services_setting_7431",
+      "title": "Program",
+      "description": "The shell program to use.",
+      "json_path": "terminal.shell",
+      "storage_path": "terminal.project.shell",
+      "files": "user | project",
+      "rust_pick": "match settings_content.terminal.as_ref()?.project.shell.as_ref()\n                                    {\n                                        Some(settings::Shell::Program(program)) => Some(program),\n                                        _ => None,\n                                    }",
+      "rust_write": "{\n                                        let Some(value) = value else {\n                                            return;\n                                        };\n                                        match settings_content\n                                            .terminal\n                                            .get_or_insert_default()\n                                            .project\n                                            .shell\n                                            .as_mut()\n                                        {\n                                            Some(settings::Shell::Program(program)) => *program = value,\n                                            _ => return,\n                                        }\n                                    }",
+      "pick_implementation": "terminal_pick_shell_program",
+      "write_implementation": "terminal_write_shell_program",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7462,
+      "v_name": "services_setting_7462",
+      "title": "Program",
+      "description": "The shell program to run.",
+      "json_path": "terminal.shell.program",
+      "storage_path": "terminal.project.shell",
+      "files": "user | project",
+      "rust_pick": "{\n                                            match settings_content.terminal.as_ref()?.project.shell.as_ref() {\n                                                Some(settings::Shell::WithArguments { program, .. }) => Some(program),\n                                                _ => None,\n                                            }\n                                        }",
+      "rust_write": "{\n                                            let Some(value) = value else {\n                                                return;\n                                            };\n                                            match settings_content\n                                                .terminal\n                                                .get_or_insert_default()\n                                                .project\n                                                .shell\n                                                .as_mut()\n                                            {\n                                                Some(settings::Shell::WithArguments { program, .. }) => {\n                                                    *program = value\n                                                }\n                                                _ => return,\n                                            }\n                                        }",
+      "pick_implementation": "terminal_pick_shell_with_arguments_program",
+      "write_implementation": "terminal_write_shell_with_arguments_program",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7495,
+      "v_name": "services_setting_7495",
+      "title": "Arguments",
+      "description": "The arguments to pass to the shell program.",
+      "json_path": "terminal.shell.args",
+      "storage_path": "terminal.project.shell",
+      "files": "user | project",
+      "rust_pick": "{\n                                                match settings_content.terminal.as_ref()?.project.shell.as_ref() {\n                                                    Some(settings::Shell::WithArguments { args, .. }) => Some(args),\n                                                    _ => None,\n                                                }\n                                            }",
+      "rust_write": "{\n                                                let Some(value) = value else {\n                                                    return;\n                                                };\n                                                match settings_content\n                                                    .terminal\n                                                    .get_or_insert_default()\n                                                    .project\n                                                    .shell\n                                                    .as_mut()\n                                                {\n                                                    Some(settings::Shell::WithArguments { args, .. }) => *args = value,\n                                                    _ => return,\n                                                }\n                                            }",
+      "pick_implementation": "terminal_pick_shell_arguments",
+      "write_implementation": "terminal_write_shell_arguments",
+      "unimplemented": true,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7529,
+      "v_name": "services_setting_7529",
+      "title": "Title Override",
+      "description": "An optional string to override the title of the terminal tab.",
+      "json_path": "terminal.shell.title_override",
+      "storage_path": "terminal.project.shell",
+      "files": "user | project",
+      "rust_pick": "{\n                                            match settings_content.terminal.as_ref()?.project.shell.as_ref() {\n                                                Some(settings::Shell::WithArguments { title_override, .. }) => {\n                                                    title_override.as_ref().or(DEFAULT_EMPTY_STRING)\n                                                }\n                                                _ => None,\n                                            }\n                                        }",
+      "rust_write": "{\n                                            match settings_content\n                                                .terminal\n                                                .get_or_insert_default()\n                                                .project\n                                                .shell\n                                                .as_mut()\n                                            {\n                                                Some(settings::Shell::WithArguments { title_override, .. }) => {\n                                                    *title_override = value.filter(|s| !s.is_empty())\n                                                }\n                                                _ => return,\n                                            }\n                                        }",
+      "pick_implementation": "terminal_pick_shell_title",
+      "write_implementation": "terminal_write_shell_title",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7566,
+      "v_name": "services_setting_7566",
+      "title": "Working Directory",
+      "description": "What working directory to use when launching the terminal.",
+      "json_path": "terminal.working_directory$",
+      "storage_path": "terminal.project.working_directory",
+      "files": "user | project",
+      "rust_pick": "{\n                                Some(&dynamic_variants::<settings::WorkingDirectory>()[\n                                    settings_content\n                                        .terminal\n                                        .as_ref()?\n                                        .project\n                                        .working_directory\n                                        .as_ref()?\n                                        .discriminant() as usize\n                                ])\n                            }",
+      "rust_write": "{\n                                let Some(value) = value else {\n                                    if let Some(terminal) = settings_content.terminal.as_mut() {\n                                        terminal.project.working_directory = None;\n                                    }\n                                    return;\n                                };\n                                let settings_value = settings_content\n                                    .terminal\n                                    .get_or_insert_default()\n                                    .project\n                                    .working_directory\n                                    .get_or_insert_with(|| settings::WorkingDirectory::CurrentProjectDirectory);\n                                *settings_value = match value {\n                                    settings::WorkingDirectoryDiscriminants::CurrentFileDirectory => {\n                                        settings::WorkingDirectory::CurrentFileDirectory\n                                    },\n                                    settings::WorkingDirectoryDiscriminants::CurrentProjectDirectory => {\n                                        settings::WorkingDirectory::CurrentProjectDirectory\n                                    }\n                                    settings::WorkingDirectoryDiscriminants::FirstProjectDirectory => {\n                                        settings::WorkingDirectory::FirstProjectDirectory\n                                    }\n                                    settings::WorkingDirectoryDiscriminants::AlwaysHome => {\n                                        settings::WorkingDirectory::AlwaysHome\n                                    }\n                                    settings::WorkingDirectoryDiscriminants::Always => {\n                                        let directory = match settings_value {\n                                            settings::WorkingDirectory::Always { .. } => return,\n                                            _ => String::new(),\n                                        };\n                                        settings::WorkingDirectory::Always { directory }\n                                    }\n                                };\n                            }",
+      "pick_implementation": "terminal_pick_working_directory_discriminant",
+      "write_implementation": "terminal_write_working_directory_discriminant",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7640,
+      "v_name": "services_setting_7640",
+      "title": "Directory",
+      "description": "The directory path to use (will be shell expanded).",
+      "json_path": "terminal.working_directory.always",
+      "storage_path": "terminal.project.working_directory",
+      "files": "user | project",
+      "rust_pick": "{\n                                        match settings_content.terminal.as_ref()?.project.working_directory.as_ref() {\n                                            Some(settings::WorkingDirectory::Always { directory }) => Some(directory),\n                                            _ => None,\n                                        }\n                                    }",
+      "rust_write": "{\n                                        let value = value.unwrap_or_default();\n                                        match settings_content\n                                            .terminal\n                                            .get_or_insert_default()\n                                            .project\n                                            .working_directory\n                                            .as_mut()\n                                        {\n                                            Some(settings::WorkingDirectory::Always { directory }) => *directory = value,\n                                            _ => return,\n                                        }\n                                    }",
+      "pick_implementation": "terminal_pick_always_directory",
+      "write_implementation": "terminal_write_always_directory",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7672,
+      "v_name": "services_setting_7672",
+      "title": "Environment Variables",
+      "description": "Key-value pairs to add to the terminal's environment.",
+      "json_path": "terminal.env",
+      "storage_path": "terminal.project.env",
+      "files": "user | project",
+      "rust_pick": "settings_content.terminal.as_ref()?.project.env.as_ref()",
+      "rust_write": "{\n                                settings_content.terminal.get_or_insert_default().project.env = value;\n                            }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": true,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7689,
+      "v_name": "services_setting_7689",
+      "title": "Detect Virtual Environment",
+      "description": "Activates the Python virtual environment, if one is found, in the terminal's working directory.",
+      "json_path": "terminal.detect_venv",
+      "storage_path": "terminal.project.detect_venv",
+      "files": "user | project",
+      "rust_pick": "settings_content.terminal.as_ref()?.project.detect_venv.as_ref()",
+      "rust_write": "{\n                                settings_content\n                                    .terminal\n                                    .get_or_insert_default()\n                                    .project\n                                    .detect_venv = value;\n                            }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": true,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7716,
+      "v_name": "services_setting_7716",
+      "title": "Font Size",
+      "description": "Font size for terminal text. If not set, defaults to buffer font size.",
+      "json_path": "terminal.font_size",
+      "storage_path": "terminal.font_size",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .terminal\n                            .as_ref()\n                            .and_then(|terminal| terminal.font_size.as_ref())\n                            .or(settings_content.theme.buffer_font_size.as_ref())\n                    }",
+      "rust_write": "{\n                        settings_content.terminal.get_or_insert_default().font_size = value;\n                    }",
+      "pick_implementation": "SettingField.pick fallback_paths",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7736,
+      "v_name": "services_setting_7736",
+      "title": "Font Family",
+      "description": "Font family for terminal text. If not set, defaults to buffer font family.",
+      "json_path": "terminal.font_family",
+      "storage_path": "terminal.font_family",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .terminal\n                            .as_ref()\n                            .and_then(|terminal| terminal.font_family.as_ref())\n                            .or(settings_content.theme.buffer_font_family.as_ref())\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .terminal\n                            .get_or_insert_default()\n                            .font_family = value;\n                    }",
+      "pick_implementation": "SettingField.pick fallback_paths",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7759,
+      "v_name": "services_setting_7759",
+      "title": "Font Fallbacks",
+      "description": "Font fallbacks for terminal text. If not set, defaults to buffer font fallbacks.",
+      "json_path": "terminal.font_fallbacks",
+      "storage_path": "terminal.font_fallbacks",
+      "files": "user",
+      "rust_pick": "{\n                            settings_content\n                                .terminal\n                                .as_ref()\n                                .and_then(|terminal| terminal.font_fallbacks.as_ref())\n                                .or(settings_content.theme.buffer_font_fallbacks.as_ref())\n                        }",
+      "rust_write": "{\n                            settings_content\n                                .terminal\n                                .get_or_insert_default()\n                                .font_fallbacks = value;\n                        }",
+      "pick_implementation": "SettingField.pick fallback_paths",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": true,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7785,
+      "v_name": "services_setting_7785",
+      "title": "Font Weight",
+      "description": "Font weight for terminal text in CSS weight units (100-900).",
+      "json_path": "terminal.font_weight",
+      "storage_path": "terminal.font_weight",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content.terminal.as_ref()?.font_weight.as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .terminal\n                            .get_or_insert_default()\n                            .font_weight = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7804,
+      "v_name": "services_setting_7804",
+      "title": "Font Features",
+      "description": "Font features for terminal text.",
+      "json_path": "terminal.font_features",
+      "storage_path": "terminal.font_features",
+      "files": "user",
+      "rust_pick": "{\n                            settings_content\n                                .terminal\n                                .as_ref()\n                                .and_then(|terminal| terminal.font_features.as_ref())\n                                .or(settings_content.theme.buffer_font_features.as_ref())\n                        }",
+      "rust_write": "{\n                            settings_content\n                                .terminal\n                                .get_or_insert_default()\n                                .font_features = value;\n                        }",
+      "pick_implementation": "SettingField.pick fallback_paths",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": true,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7836,
+      "v_name": "services_setting_7836",
+      "title": "Line Height",
+      "description": "Line height for terminal text.",
+      "json_path": "terminal.line_height",
+      "storage_path": "terminal.line_height",
+      "files": "user",
+      "rust_pick": "{\n                            settings_content.terminal.as_ref()?.line_height.as_ref()\n                        }",
+      "rust_write": "{\n                            settings_content\n                                .terminal\n                                .get_or_insert_default()\n                                .line_height = value;\n                        }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": true,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7858,
+      "v_name": "services_setting_7858",
+      "title": "Cursor Shape",
+      "description": "Default cursor shape for the terminal (bar, block, underline, or hollow).",
+      "json_path": "terminal.cursor_shape",
+      "storage_path": "terminal.cursor_shape",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content.terminal.as_ref()?.cursor_shape.as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .terminal\n                            .get_or_insert_default()\n                            .cursor_shape = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7877,
+      "v_name": "services_setting_7877",
+      "title": "Cursor Blinking",
+      "description": "Sets the cursor blinking behavior in the terminal.",
+      "json_path": "terminal.blinking",
+      "storage_path": "terminal.blinking",
+      "files": "user",
+      "rust_pick": "settings_content.terminal.as_ref()?.blinking.as_ref()",
+      "rust_write": "{\n                        settings_content.terminal.get_or_insert_default().blinking = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7891,
+      "v_name": "services_setting_7891",
+      "title": "Alternate Scroll",
+      "description": "Whether alternate scroll mode is active by default (converts mouse scroll to arrow keys in apps like Vim).",
+      "json_path": "terminal.alternate_scroll",
+      "storage_path": "terminal.alternate_scroll",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .terminal\n                            .as_ref()?\n                            .alternate_scroll\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .terminal\n                            .get_or_insert_default()\n                            .alternate_scroll = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7914,
+      "v_name": "services_setting_7914",
+      "title": "Minimum Contrast",
+      "description": "The minimum APCA perceptual contrast between foreground and background colors (0-106).",
+      "json_path": "terminal.minimum_contrast",
+      "storage_path": "terminal.minimum_contrast",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .terminal\n                            .as_ref()?\n                            .minimum_contrast\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .terminal\n                            .get_or_insert_default()\n                            .minimum_contrast = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7943,
+      "v_name": "services_setting_7943",
+      "title": "Option As Meta",
+      "description": "Whether the option key behaves as the meta key.",
+      "json_path": "terminal.option_as_meta",
+      "storage_path": "terminal.option_as_meta",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content.terminal.as_ref()?.option_as_meta.as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .terminal\n                            .get_or_insert_default()\n                            .option_as_meta = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7962,
+      "v_name": "services_setting_7962",
+      "title": "Copy On Select",
+      "description": "Whether selecting text in the terminal automatically copies to the system clipboard.",
+      "json_path": "terminal.copy_on_select",
+      "storage_path": "terminal.copy_on_select",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content.terminal.as_ref()?.copy_on_select.as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .terminal\n                            .get_or_insert_default()\n                            .copy_on_select = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 7981,
+      "v_name": "services_setting_7981",
+      "title": "Keep Selection On Copy",
+      "description": "Whether to keep the text selection after copying it to the clipboard.",
+      "json_path": "terminal.keep_selection_on_copy",
+      "storage_path": "terminal.keep_selection_on_copy",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .terminal\n                            .as_ref()?\n                            .keep_selection_on_copy\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .terminal\n                            .get_or_insert_default()\n                            .keep_selection_on_copy = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8004,
+      "v_name": "services_setting_8004",
+      "title": "Open Links In Mouse Mode",
+      "description": "Whether cmd-click (ctrl-click on Linux and Windows) opens hyperlinks even when the terminal application has enabled mouse reporting. When disabled, these clicks are forwarded to the application; links can still be opened with shift-cmd-click.",
+      "json_path": "terminal.open_links_in_mouse_mode",
+      "storage_path": "terminal.open_links_in_mouse_mode",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .terminal\n                            .as_ref()?\n                            .open_links_in_mouse_mode\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .terminal\n                            .get_or_insert_default()\n                            .open_links_in_mouse_mode = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8027,
+      "v_name": "services_setting_8027",
+      "title": "Audible Bell",
+      "description": "Whether to play a sound when the BEL character (`\\a`, `0x07`) is printed",
+      "json_path": "terminal.bell",
+      "storage_path": "terminal.bell",
+      "files": "user",
+      "rust_pick": "settings_content.terminal.as_ref()?.bell.as_ref()",
+      "rust_write": "{\n                        settings_content.terminal.get_or_insert_default().bell = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8047,
+      "v_name": "services_setting_8047",
+      "title": "Default Width",
+      "description": "Default width when the terminal is docked to the left or right (in pixels).",
+      "json_path": "terminal.default_width",
+      "storage_path": "terminal.default_width",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content.terminal.as_ref()?.default_width.as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .terminal\n                            .get_or_insert_default()\n                            .default_width = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8066,
+      "v_name": "services_setting_8066",
+      "title": "Default Height",
+      "description": "Default height when the terminal is docked to the bottom (in pixels).",
+      "json_path": "terminal.default_height",
+      "storage_path": "terminal.default_height",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content.terminal.as_ref()?.default_height.as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .terminal\n                            .get_or_insert_default()\n                            .default_height = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8091,
+      "v_name": "services_setting_8091",
+      "title": "Max Scroll History Lines",
+      "description": "Maximum number of lines to keep in scrollback history (max: 100,000; 0 disables scrolling).",
+      "json_path": "terminal.max_scroll_history_lines",
+      "storage_path": "terminal.max_scroll_history_lines",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .terminal\n                            .as_ref()?\n                            .max_scroll_history_lines\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .terminal\n                            .get_or_insert_default()\n                            .max_scroll_history_lines = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8114,
+      "v_name": "services_setting_8114",
+      "title": "Scroll Multiplier",
+      "description": "The multiplier for scrolling in the terminal with the mouse wheel",
+      "json_path": "terminal.scroll_multiplier",
+      "storage_path": "terminal.scroll_multiplier",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .terminal\n                            .as_ref()?\n                            .scroll_multiplier\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .terminal\n                            .get_or_insert_default()\n                            .scroll_multiplier = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8143,
+      "v_name": "services_setting_8143",
+      "title": "Breadcrumbs",
+      "description": "Display the terminal title in breadcrumbs inside the terminal pane.",
+      "json_path": "terminal.toolbar.breadcrumbs",
+      "storage_path": "terminal.toolbar.breadcrumbs",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .terminal\n                            .as_ref()?\n                            .toolbar\n                            .as_ref()?\n                            .breadcrumbs\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .terminal\n                            .get_or_insert_default()\n                            .toolbar\n                            .get_or_insert_default()\n                            .breadcrumbs = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8176,
+      "v_name": "services_setting_8176",
+      "title": "Show Scrollbar",
+      "description": "When to show the scrollbar in the terminal.",
+      "json_path": "terminal.scrollbar.show",
+      "storage_path": "terminal.scrollbar.show",
+      "files": "user",
+      "rust_pick": "{\n                        show_scrollbar_or_editor(settings_content, |settings_content| {\n                            settings_content\n                                .terminal\n                                .as_ref()?\n                                .scrollbar\n                                .as_ref()?\n                                .show\n                                .as_ref()\n                        })\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .terminal\n                            .get_or_insert_default()\n                            .scrollbar\n                            .get_or_insert_default()\n                            .show = value;\n                    }",
+      "pick_implementation": "terminal_pick_show_scrollbar",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8227,
+      "v_name": "services_setting_8227",
+      "title": "Date Format",
+      "description": "Format absolute dates using locale, iso (YYYY-MM-DD HH:MM), or a strftime format such as %Y-%m-%d %H:%M.",
+      "json_path": "git.date_format",
+      "storage_path": "git.date_format",
+      "files": "user",
+      "rust_pick": "content.git.as_ref()?.date_format.as_ref()",
+      "rust_write": "{\n                        content.git.get_or_insert_default().date_format = value\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8242,
+      "v_name": "services_setting_8242",
+      "title": "Disable Git Integration",
+      "description": "Disable all Git integration features in Zed.",
+      "json_path": "git.disable_git",
+      "storage_path": "git.enabled.disable_git",
+      "files": "user",
+      "rust_pick": "{\n                            settings_content\n                                .git\n                                .as_ref()?\n                                .enabled\n                                .as_ref()?\n                                .disable_git\n                                .as_ref()\n                        }",
+      "rust_write": "{\n                            settings_content\n                                .git\n                                .get_or_insert_default()\n                                .enabled\n                                .get_or_insert_default()\n                                .disable_git = value;\n                        }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": "bool",
+      "metadata": null
+    },
+    {
+      "source_line": 8282,
+      "v_name": "services_setting_8282",
+      "title": "Enable Git Status",
+      "description": "Show Git status information in the editor.",
+      "json_path": "git.enable_status",
+      "storage_path": "git.enabled.enable_status",
+      "files": "user",
+      "rust_pick": "{\n                                    settings_content\n                                        .git\n                                        .as_ref()?\n                                        .enabled\n                                        .as_ref()?\n                                        .enable_status\n                                        .as_ref()\n                                }",
+      "rust_write": "{\n                                    settings_content\n                                        .git\n                                        .get_or_insert_default()\n                                        .enabled\n                                        .get_or_insert_default()\n                                        .enable_status = value;\n                                }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": "bool",
+      "metadata": null
+    },
+    {
+      "source_line": 8309,
+      "v_name": "services_setting_8309",
+      "title": "Enable Git Diff",
+      "description": "Show Git diff information in the editor.",
+      "json_path": "git.enable_diff",
+      "storage_path": "git.enabled.enable_diff",
+      "files": "user",
+      "rust_pick": "{\n                                    settings_content\n                                        .git\n                                        .as_ref()?\n                                        .enabled\n                                        .as_ref()?\n                                        .enable_diff\n                                        .as_ref()\n                                }",
+      "rust_write": "{\n                                    settings_content\n                                        .git\n                                        .get_or_insert_default()\n                                        .enabled\n                                        .get_or_insert_default()\n                                        .enable_diff = value;\n                                }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": "bool",
+      "metadata": null
+    },
+    {
+      "source_line": 8340,
+      "v_name": "services_setting_8340",
+      "title": "Auto Fetch",
+      "description": "Automatically fetch the default branch's remote and the current branch's upstream remote.",
+      "json_path": "git.auto_fetch.enabled",
+      "storage_path": "git.auto_fetch.enabled",
+      "files": "user",
+      "rust_pick": "{\n                            settings_content\n                                .git\n                                .as_ref()?\n                                .auto_fetch\n                                .as_ref()?\n                                .enabled\n                                .as_ref()\n                        }",
+      "rust_write": "{\n                            settings_content\n                                .git\n                                .get_or_insert_default()\n                                .auto_fetch\n                                .get_or_insert_default()\n                                .enabled = value;\n                        }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": "bool",
+      "metadata": null
+    },
+    {
+      "source_line": 8380,
+      "v_name": "services_setting_8380",
+      "title": "Auto Fetch Interval",
+      "description": "How long to wait between automatic fetches, in seconds. (min: 15)",
+      "json_path": "git.auto_fetch.interval_secs",
+      "storage_path": "git.auto_fetch.interval_secs",
+      "files": "user",
+      "rust_pick": "{\n                                settings_content\n                                    .git\n                                    .as_ref()?\n                                    .auto_fetch\n                                    .as_ref()?\n                                    .interval_secs\n                                    .as_ref()\n                            }",
+      "rust_write": "{\n                                settings_content\n                                    .git\n                                    .get_or_insert_default()\n                                    .auto_fetch\n                                    .get_or_insert_default()\n                                    .interval_secs = value;\n                            }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": "u64",
+      "metadata": null
+    },
+    {
+      "source_line": 8415,
+      "v_name": "services_setting_8415",
+      "title": "Visibility",
+      "description": "Control whether Git status is shown in the editor's gutter.",
+      "json_path": "git.git_gutter",
+      "storage_path": "git.git_gutter",
+      "files": "user",
+      "rust_pick": "settings_content.git.as_ref()?.git_gutter.as_ref()",
+      "rust_write": "{\n                        settings_content.git.get_or_insert_default().git_gutter = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8430,
+      "v_name": "services_setting_8430",
+      "title": "Debounce",
+      "description": "Debounce threshold in milliseconds after which changes are reflected in the Git gutter.",
+      "json_path": "git.gutter_debounce",
+      "storage_path": "git.gutter_debounce",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content.git.as_ref()?.gutter_debounce.as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content.git.get_or_insert_default().gutter_debounce = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8452,
+      "v_name": "services_setting_8452",
+      "title": "Date Style",
+      "description": "Show relative or absolute dates inline and in the status bar.",
+      "json_path": "git.inline_blame.date_style",
+      "storage_path": "git.inline_blame.date_style",
+      "files": "user",
+      "rust_pick": "{\n                        content\n                            .git\n                            .as_ref()?\n                            .inline_blame\n                            .as_ref()?\n                            .date_style\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        content\n                            .git\n                            .get_or_insert_default()\n                            .inline_blame\n                            .get_or_insert_default()\n                            .date_style = value\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8480,
+      "v_name": "services_setting_8480",
+      "title": "Enabled",
+      "description": "Whether or not to show Git blame data for the currently focused line.",
+      "json_path": "git.inline_blame.enabled",
+      "storage_path": "git.inline_blame.enabled",
+      "files": "user",
+      "rust_pick": "{\n                            settings_content\n                                .git\n                                .as_ref()?\n                                .inline_blame\n                                .as_ref()?\n                                .enabled\n                                .as_ref()\n                        }",
+      "rust_write": "{\n                            settings_content\n                                .git\n                                .get_or_insert_default()\n                                .inline_blame\n                                .get_or_insert_default()\n                                .enabled = value;\n                        }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8520,
+      "v_name": "services_setting_8520",
+      "title": "Location",
+      "description": "Where to render Git blame when it is enabled.",
+      "json_path": "git.inline_blame.location",
+      "storage_path": "git.inline_blame.location",
+      "files": "user",
+      "rust_pick": "{\n                                settings_content\n                                    .git\n                                    .as_ref()?\n                                    .inline_blame\n                                    .as_ref()?\n                                    .location\n                                    .as_ref()\n                            }",
+      "rust_write": "{\n                                settings_content\n                                    .git\n                                    .get_or_insert_default()\n                                    .inline_blame\n                                    .get_or_insert_default()\n                                    .location = value;\n                            }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8549,
+      "v_name": "services_setting_8549",
+      "title": "Delay",
+      "description": "The delay after which the inline blame information is shown.",
+      "json_path": "git.inline_blame.delay_ms",
+      "storage_path": "git.inline_blame.delay_ms",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .git\n                            .as_ref()?\n                            .inline_blame\n                            .as_ref()?\n                            .delay_ms\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .git\n                            .get_or_insert_default()\n                            .inline_blame\n                            .get_or_insert_default()\n                            .delay_ms = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8576,
+      "v_name": "services_setting_8576",
+      "title": "Padding",
+      "description": "Padding between the end of the source line and the start of the inline blame in columns.",
+      "json_path": "git.inline_blame.padding",
+      "storage_path": "git.inline_blame.padding",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .git\n                            .as_ref()?\n                            .inline_blame\n                            .as_ref()?\n                            .padding\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .git\n                            .get_or_insert_default()\n                            .inline_blame\n                            .get_or_insert_default()\n                            .padding = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8603,
+      "v_name": "services_setting_8603",
+      "title": "Minimum Column",
+      "description": "The minimum column number at which to show the inline blame information.",
+      "json_path": "git.inline_blame.min_column",
+      "storage_path": "git.inline_blame.min_column",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .git\n                            .as_ref()?\n                            .inline_blame\n                            .as_ref()?\n                            .min_column\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .git\n                            .get_or_insert_default()\n                            .inline_blame\n                            .get_or_insert_default()\n                            .min_column = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8630,
+      "v_name": "services_setting_8630",
+      "title": "Show Commit Summary",
+      "description": "Show commit summary as part of the inline blame.",
+      "json_path": "git.inline_blame.show_commit_summary",
+      "storage_path": "git.inline_blame.show_commit_summary",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .git\n                            .as_ref()?\n                            .inline_blame\n                            .as_ref()?\n                            .show_commit_summary\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .git\n                            .get_or_insert_default()\n                            .inline_blame\n                            .get_or_insert_default()\n                            .show_commit_summary = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8663,
+      "v_name": "services_setting_8663",
+      "title": "Date Style",
+      "description": "Show relative or absolute dates in the blame gutter.",
+      "json_path": "git.blame.date_style",
+      "storage_path": "git.blame.date_style",
+      "files": "user",
+      "rust_pick": "content.git.as_ref()?.blame.as_ref()?.date_style.as_ref()",
+      "rust_write": "{\n                        content\n                            .git\n                            .get_or_insert_default()\n                            .blame\n                            .get_or_insert_default()\n                            .date_style = value\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8682,
+      "v_name": "services_setting_8682",
+      "title": "Show Avatar",
+      "description": "Show the avatar of the author of the commit.",
+      "json_path": "git.blame.show_avatar",
+      "storage_path": "git.blame.show_avatar",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .git\n                            .as_ref()?\n                            .blame\n                            .as_ref()?\n                            .show_avatar\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .git\n                            .get_or_insert_default()\n                            .blame\n                            .get_or_insert_default()\n                            .show_avatar = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8715,
+      "v_name": "services_setting_8715",
+      "title": "Date Style",
+      "description": "Show relative or absolute dates in the branch picker.",
+      "json_path": "git.branch_picker.date_style",
+      "storage_path": "git.branch_picker.date_style",
+      "files": "user",
+      "rust_pick": "{\n                        content\n                            .git\n                            .as_ref()?\n                            .branch_picker\n                            .as_ref()?\n                            .date_style\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        content\n                            .git\n                            .get_or_insert_default()\n                            .branch_picker\n                            .get_or_insert_default()\n                            .date_style = value\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8742,
+      "v_name": "services_setting_8742",
+      "title": "Show Author Name",
+      "description": "Show author name as part of the commit information in branch picker.",
+      "json_path": "git.branch_picker.show_author_name",
+      "storage_path": "git.branch_picker.show_author_name",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .git\n                            .as_ref()?\n                            .branch_picker\n                            .as_ref()?\n                            .show_author_name\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .git\n                            .get_or_insert_default()\n                            .branch_picker\n                            .get_or_insert_default()\n                            .show_author_name = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8775,
+      "v_name": "services_setting_8775",
+      "title": "Date Style",
+      "description": "Show relative or absolute dates in the stash picker.",
+      "json_path": "git.stash_picker.date_style",
+      "storage_path": "git.stash_picker.date_style",
+      "files": "user",
+      "rust_pick": "{\n                        content\n                            .git\n                            .as_ref()?\n                            .stash_picker\n                            .as_ref()?\n                            .date_style\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        content\n                            .git\n                            .get_or_insert_default()\n                            .stash_picker\n                            .get_or_insert_default()\n                            .date_style = value\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8808,
+      "v_name": "services_setting_8808",
+      "title": "Date Style",
+      "description": "Show relative or absolute dates in graph rows.",
+      "json_path": "git_graph.date_style",
+      "storage_path": "git_graph.date_style",
+      "files": "user",
+      "rust_pick": "content.git_graph.as_ref()?.date_style.as_ref()",
+      "rust_write": "{\n                        content.git_graph.get_or_insert_default().date_style = value\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8828,
+      "v_name": "services_setting_8828",
+      "title": "Hunk Style",
+      "description": "How Git hunks are displayed visually in the editor.",
+      "json_path": "git.hunk_style",
+      "storage_path": "git.hunk_style",
+      "files": "user",
+      "rust_pick": "settings_content.git.as_ref()?.hunk_style.as_ref()",
+      "rust_write": "{\n                        settings_content.git.get_or_insert_default().hunk_style = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8842,
+      "v_name": "services_setting_8842",
+      "title": "Diff Base",
+      "description": "Whether git features show changes relative to HEAD (uncommitted changes) or to the default branch (all changes on the current branch).",
+      "json_path": "git.diff_base",
+      "storage_path": "git.diff_base",
+      "files": "user",
+      "rust_pick": "settings_content.git.as_ref()?.diff_base.as_ref()",
+      "rust_write": "{\n                        settings_content.git.get_or_insert_default().diff_base = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8856,
+      "v_name": "services_setting_8856",
+      "title": "Path Style",
+      "description": "Should the name or path be displayed first in the git view.",
+      "json_path": "git.path_style",
+      "storage_path": "git.path_style",
+      "files": "user",
+      "rust_pick": "settings_content.git.as_ref()?.path_style.as_ref()",
+      "rust_write": "{\n                        settings_content.git.get_or_insert_default().path_style = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8870,
+      "v_name": "services_setting_8870",
+      "title": "Show Stage/Restore Buttons",
+      "description": "Whether to show the stage and restore buttons on diff hunks.",
+      "json_path": "git.show_stage_restore_buttons",
+      "storage_path": "git.show_stage_restore_buttons",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .git\n                            .as_ref()?\n                            .show_stage_restore_buttons\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .git\n                            .get_or_insert_default()\n                            .show_stage_restore_buttons = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8899,
+      "v_name": "services_setting_8899",
+      "title": "Expand Description by Default",
+      "description": "Whether newly opened commit views show the full commit description.",
+      "json_path": "git.commit_view.expand_description",
+      "storage_path": "git.commit_view.expand_description",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .git\n                            .as_ref()?\n                            .commit_view\n                            .as_ref()?\n                            .expand_description\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .git\n                            .get_or_insert_default()\n                            .commit_view\n                            .get_or_insert_default()\n                            .expand_description = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8926,
+      "v_name": "services_setting_8926",
+      "title": "Expand Files by Default",
+      "description": "Whether newly opened commit views expand every changed file.",
+      "json_path": "git.commit_view.expand_files",
+      "storage_path": "git.commit_view.expand_files",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .git\n                            .as_ref()?\n                            .commit_view\n                            .as_ref()?\n                            .expand_files\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .git\n                            .get_or_insert_default()\n                            .commit_view\n                            .get_or_insert_default()\n                            .expand_files = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 8953,
+      "v_name": "services_setting_8953",
+      "title": "Show Full File by Default",
+      "description": "Whether newly opened file diffs show the full file instead of changes only.",
+      "json_path": "git.file_diff.show_full_file",
+      "storage_path": "git.file_diff.show_full_file",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .git\n                            .as_ref()?\n                            .file_diff\n                            .as_ref()?\n                            .show_full_file\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .git\n                            .get_or_insert_default()\n                            .file_diff\n                            .get_or_insert_default()\n                            .show_full_file = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9003,
+      "v_name": "services_setting_9003",
+      "title": "Mute On Join",
+      "description": "Whether the microphone should be muted when joining a channel or a call.",
+      "json_path": "calls.mute_on_join",
+      "storage_path": "calls.mute_on_join",
+      "files": "user",
+      "rust_pick": "settings_content.calls.as_ref()?.mute_on_join.as_ref()",
+      "rust_write": "{\n                        settings_content.calls.get_or_insert_default().mute_on_join = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9017,
+      "v_name": "services_setting_9017",
+      "title": "Share On Join",
+      "description": "Whether your current project should be shared when joining an empty channel.",
+      "json_path": "calls.share_on_join",
+      "storage_path": "calls.share_on_join",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content.calls.as_ref()?.share_on_join.as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content.calls.get_or_insert_default().share_on_join = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9047,
+      "v_name": "services_setting_9047",
+      "title": "Output Audio Device",
+      "description": "Select output audio device",
+      "json_path": "audio.experimental.output_audio_device",
+      "storage_path": "audio.output_audio_device",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .audio\n                            .as_ref()?\n                            .output_audio_device\n                            .as_ref()\n                            .or(DEFAULT_EMPTY_AUDIO_OUTPUT)\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .audio\n                            .get_or_insert_default()\n                            .output_audio_device = value;\n                    }",
+      "pick_implementation": "collaboration_pick_audio_output",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9071,
+      "v_name": "services_setting_9071",
+      "title": "Input Audio Device",
+      "description": "Select input audio device",
+      "json_path": "audio.experimental.input_audio_device",
+      "storage_path": "audio.input_audio_device",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .audio\n                            .as_ref()?\n                            .input_audio_device\n                            .as_ref()\n                            .or(DEFAULT_EMPTY_AUDIO_INPUT)\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .audio\n                            .get_or_insert_default()\n                            .input_audio_device = value;\n                    }",
+      "pick_implementation": "collaboration_pick_audio_input",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9108,
+      "v_name": "services_setting_9108",
+      "title": "Disable AI",
+      "description": "Whether to disable all AI features in Zed.",
+      "json_path": "disable_ai",
+      "storage_path": "project.disable_ai",
+      "files": "user | project",
+      "rust_pick": "settings_content.project.disable_ai.as_ref()",
+      "rust_write": "{\n                        settings_content.project.disable_ai = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9122,
+      "v_name": "services_setting_9122",
+      "title": "Threads Sidebar Position",
+      "description": "Which side of the window the Threads Sidebar appears on.",
+      "json_path": "agent.threads_sidebar.position",
+      "storage_path": "agent.threads_sidebar.position",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .agent\n                            .as_ref()?\n                            .threads_sidebar\n                            .as_ref()?\n                            .position\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .set_threads_sidebar_position(value);\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "ai_write_threads_sidebar_position",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9147,
+      "v_name": "services_setting_9147",
+      "title": "Threads Sidebar Default Width",
+      "description": "Default width of the Threads Sidebar. Changing this setting also updates a manually resized sidebar. Double-click the divider to reset to this width.",
+      "json_path": "agent.threads_sidebar.default_width",
+      "storage_path": "agent.threads_sidebar.default_width",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .agent\n                            .as_ref()?\n                            .threads_sidebar\n                            .as_ref()?\n                            .default_width\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .set_threads_sidebar_default_width(value);\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "ai_write_threads_sidebar_default_width",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9172,
+      "v_name": "services_setting_9172",
+      "title": "Threads Sidebar Auto Open",
+      "description": "Whether opening a folder in an existing window automatically opens the Threads Sidebar.",
+      "json_path": "agent.threads_sidebar.auto_open",
+      "storage_path": "agent.threads_sidebar.auto_open",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .agent\n                            .as_ref()?\n                            .threads_sidebar\n                            .as_ref()?\n                            .auto_open\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .set_threads_sidebar_auto_open(value);\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "ai_write_threads_sidebar_auto_open",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9323,
+      "v_name": "services_setting_9323",
+      "title": "Single File Review",
+      "description": "When enabled, agent edits will also be displayed in single-file buffers for review.",
+      "json_path": "agent.single_file_review",
+      "storage_path": "agent.single_file_review",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content.agent.as_ref()?.single_file_review.as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .single_file_review = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9342,
+      "v_name": "services_setting_9342",
+      "title": "Enable Feedback",
+      "description": "Show voting thumbs up/down icon buttons for feedback on agent edits.",
+      "json_path": "agent.enable_feedback",
+      "storage_path": "agent.enable_feedback",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content.agent.as_ref()?.enable_feedback.as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .enable_feedback = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9365,
+      "v_name": "services_setting_9365",
+      "title": "Notify When Agent Waiting",
+      "description": "Where to show notifications when the agent has completed its response or needs confirmation before running a tool action.",
+      "json_path": "agent.notify_when_agent_waiting",
+      "storage_path": "agent.notify_when_agent_waiting",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .agent\n                            .as_ref()?\n                            .notify_when_agent_waiting\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .notify_when_agent_waiting = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9388,
+      "v_name": "services_setting_9388",
+      "title": "Play Sound When Agent Done",
+      "description": "When to play a sound when the agent has either completed its response, or needs user input.",
+      "json_path": "agent.play_sound_when_agent_done",
+      "storage_path": "agent.play_sound_when_agent_done",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .agent\n                            .as_ref()?\n                            .play_sound_when_agent_done\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .play_sound_when_agent_done = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9411,
+      "v_name": "services_setting_9411",
+      "title": "Prevent Idle Sleep",
+      "description": "Whether to keep the system awake while agent threads are running.",
+      "json_path": "agent.prevent_idle_sleep",
+      "storage_path": "agent.prevent_idle_sleep",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content.agent.as_ref()?.prevent_idle_sleep.as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .prevent_idle_sleep = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9430,
+      "v_name": "services_setting_9430",
+      "title": "Max Idle Threads",
+      "description": "Maximum number of idle agent threads with loadable sessions to keep loaded. When the limit is exceeded, the least recently updated threads are unloaded.",
+      "json_path": "agent.max_idle_retained_threads",
+      "storage_path": "agent.max_idle_retained_threads",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .agent\n                            .as_ref()?\n                            .max_idle_retained_threads\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .max_idle_retained_threads = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9453,
+      "v_name": "services_setting_9453",
+      "title": "Expand Edit Card",
+      "description": "Whether to have edit cards in the agent panel expanded, showing a Preview of the diff.",
+      "json_path": "agent.expand_edit_card",
+      "storage_path": "agent.expand_edit_card",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content.agent.as_ref()?.expand_edit_card.as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .expand_edit_card = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9472,
+      "v_name": "services_setting_9472",
+      "title": "Expand Terminal Card",
+      "description": "Whether to have terminal cards in the agent panel expanded, showing the whole command output.",
+      "json_path": "agent.expand_terminal_card",
+      "storage_path": "agent.expand_terminal_card",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .agent\n                            .as_ref()?\n                            .expand_terminal_card\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .expand_terminal_card = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9495,
+      "v_name": "services_setting_9495",
+      "title": "Terminal Thread Init Command",
+      "description": "Command to automatically run when Zed creates a Terminal Thread shell in the agent panel. Runs in your configured shell.",
+      "json_path": "agent.terminal_init_command",
+      "storage_path": "agent.terminal_init_command",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .agent\n                            .as_ref()?\n                            .terminal_init_command\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .terminal_init_command = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": {
+        "placeholder": "e.g. claude",
+        "display_confirm_button": true,
+        "display_clear_button": true,
+        "confirm_on_focus_out": true,
+        "treat_missing_text_as_empty": true
+      }
+    },
+    {
+      "source_line": 9525,
+      "v_name": "services_setting_9525",
+      "title": "Thinking Display",
+      "description": "How thinking blocks should be displayed by default. 'Auto' fully expands during streaming, then auto-collapses when done. 'Preview' auto-expands with a height constraint during streaming. 'Always Expanded' shows full content. 'Always Collapsed' keeps them collapsed.",
+      "json_path": "agent.thinking_display",
+      "storage_path": "agent.thinking_display",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .agent\n                            .as_ref()?\n                            .thinking_display\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .thinking_display = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9548,
+      "v_name": "services_setting_9548",
+      "title": "Cancel Generation On Terminal Stop",
+      "description": "Whether clicking the stop button on a running terminal tool should also cancel the agent's generation. Note that this only applies to the stop button, not to ctrl+c inside the terminal.",
+      "json_path": "agent.cancel_generation_on_terminal_stop",
+      "storage_path": "agent.cancel_generation_on_terminal_stop",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .agent\n                            .as_ref()?\n                            .cancel_generation_on_terminal_stop\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .cancel_generation_on_terminal_stop = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9571,
+      "v_name": "services_setting_9571",
+      "title": "Use Modifier To Send",
+      "description": "Whether to always use cmd-enter (or ctrl-enter on Linux or Windows) to send messages.",
+      "json_path": "agent.use_modifier_to_send",
+      "storage_path": "agent.use_modifier_to_send",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .agent\n                            .as_ref()?\n                            .use_modifier_to_send\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .use_modifier_to_send = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9594,
+      "v_name": "services_setting_9594",
+      "title": "Message Editor Min Lines",
+      "description": "Minimum number of lines to display in the agent message editor.",
+      "json_path": "agent.message_editor_min_lines",
+      "storage_path": "agent.message_editor_min_lines",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .agent\n                            .as_ref()?\n                            .message_editor_min_lines\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .message_editor_min_lines = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9617,
+      "v_name": "services_setting_9617",
+      "title": "Show Turn Stats",
+      "description": "Whether to show turn statistics like elapsed time during generation and final turn duration.",
+      "json_path": "agent.show_turn_stats",
+      "storage_path": "agent.show_turn_stats",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content.agent.as_ref()?.show_turn_stats.as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .show_turn_stats = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9636,
+      "v_name": "services_setting_9636",
+      "title": "Show Merge Conflict Indicator",
+      "description": "Whether to show the merge conflict indicator in the status bar that offers to resolve conflicts using the agent.",
+      "json_path": "agent.show_merge_conflict_indicator",
+      "storage_path": "agent.show_merge_conflict_indicator",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content.agent.as_ref()?.show_merge_conflict_indicator.as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .show_merge_conflict_indicator = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9655,
+      "v_name": "services_setting_9655",
+      "title": "Auto-Generate Thread Titles",
+      "description": "Whether to automatically generate a title for Zed Agent threads using the summary model. When disabled, titles are only created when manually requested.",
+      "json_path": "agent.auto_generate_thread_titles",
+      "storage_path": "agent.auto_generate_thread_titles",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .agent\n                            .as_ref()?\n                            .auto_generate_thread_titles\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .auto_generate_thread_titles = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9681,
+      "v_name": "services_setting_9681",
+      "title": "Auto Compact",
+      "description": "Automatically compact the agent's context when it grows too large, summarizing earlier messages to free up room in the model's context window.",
+      "json_path": "agent.auto_compact.enabled",
+      "storage_path": "agent.auto_compact.enabled",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .agent\n                            .as_ref()?\n                            .auto_compact\n                            .as_ref()?\n                            .enabled\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .auto_compact\n                            .get_or_insert_default()\n                            .enabled = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9708,
+      "v_name": "services_setting_9708",
+      "title": "Auto Compact Threshold",
+      "description": "When auto compaction runs. A percentage string like \"90%\" is measured against the context window. A positive integer is the number of used tokens to compact after. A negative integer is the number of tokens remaining in the context window before compacting.",
+      "json_path": "agent.auto_compact.threshold",
+      "storage_path": "agent.auto_compact.threshold",
+      "files": "user",
+      "rust_pick": "{\n                        settings_content\n                            .agent\n                            .as_ref()?\n                            .auto_compact\n                            .as_ref()?\n                            .threshold\n                            .as_ref()\n                    }",
+      "rust_write": "{\n                        settings_content\n                            .agent\n                            .get_or_insert_default()\n                            .auto_compact\n                            .get_or_insert_default()\n                            .threshold = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": {
+        "placeholder": "90%"
+      }
+    },
+    {
+      "source_line": 9744,
+      "v_name": "services_setting_9744",
+      "title": "Display Mode",
+      "description": "When to show edit predictions previews in buffer. The eager mode displays them inline, while the subtle mode displays them only when holding a modifier key.",
+      "json_path": "edit_prediction.display_mode",
+      "storage_path": "project.all_languages.edit_predictions.mode",
+      "files": "user",
+      "rust_pick": "{\n                    settings_content\n                        .project\n                        .all_languages\n                        .edit_predictions\n                        .as_ref()?\n                        .mode\n                        .as_ref()\n                }",
+      "rust_write": "{\n                    settings_content\n                        .project\n                        .all_languages\n                        .edit_predictions\n                        .get_or_insert_default()\n                        .mode = value;\n                }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": null
+    },
+    {
+      "source_line": 9790,
+      "v_name": "services_setting_9790",
+      "title": "Proxy",
+      "description": "The proxy to use for network requests.",
+      "json_path": "proxy",
+      "storage_path": "proxy",
+      "files": "user",
+      "rust_pick": "settings_content.proxy.as_ref()",
+      "rust_write": "{\n                        settings_content.proxy = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": {
+        "placeholder": "socks5h://localhost:10808"
+      }
+    },
+    {
+      "source_line": 9807,
+      "v_name": "services_setting_9807",
+      "title": "Server URL",
+      "description": "The URL of the Zed server to connect to.",
+      "json_path": "server_url",
+      "storage_path": "server_url",
+      "files": "user",
+      "rust_pick": "settings_content.server_url.as_ref()",
+      "rust_write": "{\n                        settings_content.server_url = value;\n                    }",
+      "pick_implementation": "SettingField.pick path",
+      "write_implementation": "SettingField.write path",
+      "unimplemented": false,
+      "source_explicit_type": null,
+      "metadata": {
+        "placeholder": "https://zed.dev"
+      }
+    }
+  ],
+  "closures": [
+    {
+      "source_line": 7356,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "terminal_pick_shell_discriminant",
+      "setting_json_path": "terminal.shell$"
+    },
+    {
+      "source_line": 7367,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "terminal_write_shell_discriminant",
+      "setting_json_path": "terminal.shell$"
+    },
+    {
+      "source_line": 7379,
+      "source_signature": "||",
+      "role": "enum_default",
+      "v_implementation": "terminal_write_shell_discriminant",
+      "setting_json_path": "terminal.shell$"
+    },
+    {
+      "source_line": 7416,
+      "source_signature": "|settings_content|",
+      "role": "dynamic_discriminant",
+      "v_implementation": "terminal_shell_discriminant",
+      "setting_json_path": null
+    },
+    {
+      "source_line": 7429,
+      "source_signature": "|variant|",
+      "role": "enum_variant_fields",
+      "v_implementation": "terminal_environment_section DynamicItem.fields for Shell",
+      "setting_json_path": null
+    },
+    {
+      "source_line": 7438,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "terminal_pick_shell_program",
+      "setting_json_path": "terminal.shell"
+    },
+    {
+      "source_line": 7443,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "terminal_write_shell_program",
+      "setting_json_path": "terminal.shell"
+    },
+    {
+      "source_line": 7469,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "terminal_pick_shell_with_arguments_program",
+      "setting_json_path": "terminal.shell.program"
+    },
+    {
+      "source_line": 7475,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "terminal_write_shell_with_arguments_program",
+      "setting_json_path": "terminal.shell.program"
+    },
+    {
+      "source_line": 7503,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "terminal_pick_shell_arguments",
+      "setting_json_path": "terminal.shell.args"
+    },
+    {
+      "source_line": 7509,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "terminal_write_shell_arguments",
+      "setting_json_path": "terminal.shell.args"
+    },
+    {
+      "source_line": 7536,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "terminal_pick_shell_title",
+      "setting_json_path": "terminal.shell.title_override"
+    },
+    {
+      "source_line": 7544,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "terminal_write_shell_title",
+      "setting_json_path": "terminal.shell.title_override"
+    },
+    {
+      "source_line": 7553,
+      "source_signature": "|s|",
+      "role": "nonempty_title_filter",
+      "v_implementation": "terminal_write_shell_title",
+      "setting_json_path": "terminal.shell.title_override"
+    },
+    {
+      "source_line": 7573,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "terminal_pick_working_directory_discriminant",
+      "setting_json_path": "terminal.working_directory$"
+    },
+    {
+      "source_line": 7584,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "terminal_write_working_directory_discriminant",
+      "setting_json_path": "terminal.working_directory$"
+    },
+    {
+      "source_line": 7596,
+      "source_signature": "||",
+      "role": "enum_default",
+      "v_implementation": "terminal_write_working_directory_discriminant",
+      "setting_json_path": "terminal.working_directory$"
+    },
+    {
+      "source_line": 7622,
+      "source_signature": "|settings_content|",
+      "role": "dynamic_discriminant",
+      "v_implementation": "terminal_working_directory_discriminant",
+      "setting_json_path": null
+    },
+    {
+      "source_line": 7635,
+      "source_signature": "|variant|",
+      "role": "enum_variant_fields",
+      "v_implementation": "terminal_environment_section DynamicItem.fields for Working Directory",
+      "setting_json_path": null
+    },
+    {
+      "source_line": 7647,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "terminal_pick_always_directory",
+      "setting_json_path": "terminal.working_directory.always"
+    },
+    {
+      "source_line": 7653,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "terminal_write_always_directory",
+      "setting_json_path": "terminal.working_directory.always"
+    },
+    {
+      "source_line": 7679,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "terminal.env"
+    },
+    {
+      "source_line": 7680,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.env"
+    },
+    {
+      "source_line": 7696,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "terminal.detect_venv"
+    },
+    {
+      "source_line": 7697,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.detect_venv"
+    },
+    {
+      "source_line": 7722,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick fallback_paths",
+      "setting_json_path": "terminal.font_size"
+    },
+    {
+      "source_line": 7726,
+      "source_signature": "|terminal|",
+      "role": "terminal_font_optional_field",
+      "v_implementation": "SettingField.pick fallback_paths",
+      "setting_json_path": "terminal.font_size"
+    },
+    {
+      "source_line": 7729,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.font_size"
+    },
+    {
+      "source_line": 7742,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick fallback_paths",
+      "setting_json_path": "terminal.font_family"
+    },
+    {
+      "source_line": 7746,
+      "source_signature": "|terminal|",
+      "role": "terminal_font_optional_field",
+      "v_implementation": "SettingField.pick fallback_paths",
+      "setting_json_path": "terminal.font_family"
+    },
+    {
+      "source_line": 7749,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.font_family"
+    },
+    {
+      "source_line": 7766,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick fallback_paths",
+      "setting_json_path": "terminal.font_fallbacks"
+    },
+    {
+      "source_line": 7770,
+      "source_signature": "|terminal|",
+      "role": "terminal_font_optional_field",
+      "v_implementation": "SettingField.pick fallback_paths",
+      "setting_json_path": "terminal.font_fallbacks"
+    },
+    {
+      "source_line": 7773,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.font_fallbacks"
+    },
+    {
+      "source_line": 7791,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "terminal.font_weight"
+    },
+    {
+      "source_line": 7794,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.font_weight"
+    },
+    {
+      "source_line": 7811,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick fallback_paths",
+      "setting_json_path": "terminal.font_features"
+    },
+    {
+      "source_line": 7815,
+      "source_signature": "|terminal|",
+      "role": "terminal_font_optional_field",
+      "v_implementation": "SettingField.pick fallback_paths",
+      "setting_json_path": "terminal.font_features"
+    },
+    {
+      "source_line": 7818,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.font_features"
+    },
+    {
+      "source_line": 7843,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "terminal.line_height"
+    },
+    {
+      "source_line": 7846,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.line_height"
+    },
+    {
+      "source_line": 7864,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "terminal.cursor_shape"
+    },
+    {
+      "source_line": 7867,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.cursor_shape"
+    },
+    {
+      "source_line": 7883,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "terminal.blinking"
+    },
+    {
+      "source_line": 7884,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.blinking"
+    },
+    {
+      "source_line": 7897,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "terminal.alternate_scroll"
+    },
+    {
+      "source_line": 7904,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.alternate_scroll"
+    },
+    {
+      "source_line": 7920,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "terminal.minimum_contrast"
+    },
+    {
+      "source_line": 7927,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.minimum_contrast"
+    },
+    {
+      "source_line": 7949,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "terminal.option_as_meta"
+    },
+    {
+      "source_line": 7952,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.option_as_meta"
+    },
+    {
+      "source_line": 7968,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "terminal.copy_on_select"
+    },
+    {
+      "source_line": 7971,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.copy_on_select"
+    },
+    {
+      "source_line": 7987,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "terminal.keep_selection_on_copy"
+    },
+    {
+      "source_line": 7994,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.keep_selection_on_copy"
+    },
+    {
+      "source_line": 8010,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "terminal.open_links_in_mouse_mode"
+    },
+    {
+      "source_line": 8017,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.open_links_in_mouse_mode"
+    },
+    {
+      "source_line": 8033,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "terminal.bell"
+    },
+    {
+      "source_line": 8034,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.bell"
+    },
+    {
+      "source_line": 8053,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "terminal.default_width"
+    },
+    {
+      "source_line": 8056,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.default_width"
+    },
+    {
+      "source_line": 8072,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "terminal.default_height"
+    },
+    {
+      "source_line": 8075,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.default_height"
+    },
+    {
+      "source_line": 8097,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "terminal.max_scroll_history_lines"
+    },
+    {
+      "source_line": 8104,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.max_scroll_history_lines"
+    },
+    {
+      "source_line": 8120,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "terminal.scroll_multiplier"
+    },
+    {
+      "source_line": 8127,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.scroll_multiplier"
+    },
+    {
+      "source_line": 8149,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "terminal.toolbar.breadcrumbs"
+    },
+    {
+      "source_line": 8158,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.toolbar.breadcrumbs"
+    },
+    {
+      "source_line": 8182,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "terminal_pick_show_scrollbar",
+      "setting_json_path": "terminal.scrollbar.show"
+    },
+    {
+      "source_line": 8183,
+      "source_signature": "|settings_content|",
+      "role": "terminal_scrollbar_direct_pick",
+      "v_implementation": "terminal_pick_direct_scrollbar",
+      "setting_json_path": "terminal.scrollbar.show"
+    },
+    {
+      "source_line": 8193,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "terminal.scrollbar.show"
+    },
+    {
+      "source_line": 8233,
+      "source_signature": "|content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.date_format"
+    },
+    {
+      "source_line": 8234,
+      "source_signature": "|content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.date_format"
+    },
+    {
+      "source_line": 8249,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.disable_git"
+    },
+    {
+      "source_line": 8258,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.disable_git"
+    },
+    {
+      "source_line": 8269,
+      "source_signature": "|settings_content|",
+      "role": "dynamic_discriminant",
+      "v_implementation": "version_control_git_integration_discriminant",
+      "setting_json_path": null
+    },
+    {
+      "source_line": 8289,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.enable_status"
+    },
+    {
+      "source_line": 8298,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.enable_status"
+    },
+    {
+      "source_line": 8316,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.enable_diff"
+    },
+    {
+      "source_line": 8325,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.enable_diff"
+    },
+    {
+      "source_line": 8347,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.auto_fetch.enabled"
+    },
+    {
+      "source_line": 8356,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.auto_fetch.enabled"
+    },
+    {
+      "source_line": 8367,
+      "source_signature": "|settings_content|",
+      "role": "dynamic_discriminant",
+      "v_implementation": "version_control_auto_fetch_discriminant",
+      "setting_json_path": null
+    },
+    {
+      "source_line": 8387,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.auto_fetch.interval_secs"
+    },
+    {
+      "source_line": 8396,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.auto_fetch.interval_secs"
+    },
+    {
+      "source_line": 8421,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.git_gutter"
+    },
+    {
+      "source_line": 8422,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.git_gutter"
+    },
+    {
+      "source_line": 8436,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.gutter_debounce"
+    },
+    {
+      "source_line": 8439,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.gutter_debounce"
+    },
+    {
+      "source_line": 8458,
+      "source_signature": "|content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.inline_blame.date_style"
+    },
+    {
+      "source_line": 8467,
+      "source_signature": "|content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.inline_blame.date_style"
+    },
+    {
+      "source_line": 8486,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.inline_blame.enabled"
+    },
+    {
+      "source_line": 8495,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.inline_blame.enabled"
+    },
+    {
+      "source_line": 8507,
+      "source_signature": "|settings_content|",
+      "role": "dynamic_discriminant",
+      "v_implementation": "version_control_inline_blame_discriminant",
+      "setting_json_path": null
+    },
+    {
+      "source_line": 8526,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.inline_blame.location"
+    },
+    {
+      "source_line": 8535,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.inline_blame.location"
+    },
+    {
+      "source_line": 8555,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.inline_blame.delay_ms"
+    },
+    {
+      "source_line": 8564,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.inline_blame.delay_ms"
+    },
+    {
+      "source_line": 8582,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.inline_blame.padding"
+    },
+    {
+      "source_line": 8591,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.inline_blame.padding"
+    },
+    {
+      "source_line": 8609,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.inline_blame.min_column"
+    },
+    {
+      "source_line": 8618,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.inline_blame.min_column"
+    },
+    {
+      "source_line": 8636,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.inline_blame.show_commit_summary"
+    },
+    {
+      "source_line": 8645,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.inline_blame.show_commit_summary"
+    },
+    {
+      "source_line": 8669,
+      "source_signature": "|content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.blame.date_style"
+    },
+    {
+      "source_line": 8670,
+      "source_signature": "|content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.blame.date_style"
+    },
+    {
+      "source_line": 8688,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.blame.show_avatar"
+    },
+    {
+      "source_line": 8697,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.blame.show_avatar"
+    },
+    {
+      "source_line": 8721,
+      "source_signature": "|content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.branch_picker.date_style"
+    },
+    {
+      "source_line": 8730,
+      "source_signature": "|content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.branch_picker.date_style"
+    },
+    {
+      "source_line": 8748,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.branch_picker.show_author_name"
+    },
+    {
+      "source_line": 8757,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.branch_picker.show_author_name"
+    },
+    {
+      "source_line": 8781,
+      "source_signature": "|content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.stash_picker.date_style"
+    },
+    {
+      "source_line": 8790,
+      "source_signature": "|content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.stash_picker.date_style"
+    },
+    {
+      "source_line": 8814,
+      "source_signature": "|content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git_graph.date_style"
+    },
+    {
+      "source_line": 8815,
+      "source_signature": "|content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git_graph.date_style"
+    },
+    {
+      "source_line": 8834,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.hunk_style"
+    },
+    {
+      "source_line": 8835,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.hunk_style"
+    },
+    {
+      "source_line": 8848,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.diff_base"
+    },
+    {
+      "source_line": 8849,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.diff_base"
+    },
+    {
+      "source_line": 8862,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.path_style"
+    },
+    {
+      "source_line": 8863,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.path_style"
+    },
+    {
+      "source_line": 8876,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.show_stage_restore_buttons"
+    },
+    {
+      "source_line": 8883,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.show_stage_restore_buttons"
+    },
+    {
+      "source_line": 8905,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.commit_view.expand_description"
+    },
+    {
+      "source_line": 8914,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.commit_view.expand_description"
+    },
+    {
+      "source_line": 8932,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.commit_view.expand_files"
+    },
+    {
+      "source_line": 8941,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.commit_view.expand_files"
+    },
+    {
+      "source_line": 8959,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "git.file_diff.show_full_file"
+    },
+    {
+      "source_line": 8968,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "git.file_diff.show_full_file"
+    },
+    {
+      "source_line": 9009,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "calls.mute_on_join"
+    },
+    {
+      "source_line": 9010,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "calls.mute_on_join"
+    },
+    {
+      "source_line": 9023,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "calls.share_on_join"
+    },
+    {
+      "source_line": 9026,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "calls.share_on_join"
+    },
+    {
+      "source_line": 9042,
+      "source_signature": "|_settings_window, window, cx|",
+      "role": "audio_action",
+      "v_implementation": "collaboration_test_audio",
+      "setting_json_path": null
+    },
+    {
+      "source_line": 9053,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "collaboration_pick_audio_output",
+      "setting_json_path": "audio.experimental.output_audio_device"
+    },
+    {
+      "source_line": 9061,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "audio.experimental.output_audio_device"
+    },
+    {
+      "source_line": 9077,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "collaboration_pick_audio_input",
+      "setting_json_path": "audio.experimental.input_audio_device"
+    },
+    {
+      "source_line": 9085,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "audio.experimental.input_audio_device"
+    },
+    {
+      "source_line": 9114,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "disable_ai"
+    },
+    {
+      "source_line": 9115,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "disable_ai"
+    },
+    {
+      "source_line": 9128,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.threads_sidebar.position"
+    },
+    {
+      "source_line": 9137,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "ai_write_threads_sidebar_position",
+      "setting_json_path": "agent.threads_sidebar.position"
+    },
+    {
+      "source_line": 9153,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.threads_sidebar.default_width"
+    },
+    {
+      "source_line": 9162,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "ai_write_threads_sidebar_default_width",
+      "setting_json_path": "agent.threads_sidebar.default_width"
+    },
+    {
+      "source_line": 9178,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.threads_sidebar.auto_open"
+    },
+    {
+      "source_line": 9187,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "ai_write_threads_sidebar_auto_open",
+      "setting_json_path": "agent.threads_sidebar.auto_open"
+    },
+    {
+      "source_line": 9329,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.single_file_review"
+    },
+    {
+      "source_line": 9332,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "agent.single_file_review"
+    },
+    {
+      "source_line": 9346,
+      "source_signature": "|org_config|",
+      "role": "organization_override",
+      "v_implementation": "ai_agent_feedback_organization_override",
+      "setting_json_path": "agent.enable_feedback"
+    },
+    {
+      "source_line": 9352,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.enable_feedback"
+    },
+    {
+      "source_line": 9355,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "agent.enable_feedback"
+    },
+    {
+      "source_line": 9371,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.notify_when_agent_waiting"
+    },
+    {
+      "source_line": 9378,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "agent.notify_when_agent_waiting"
+    },
+    {
+      "source_line": 9394,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.play_sound_when_agent_done"
+    },
+    {
+      "source_line": 9401,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "agent.play_sound_when_agent_done"
+    },
+    {
+      "source_line": 9417,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.prevent_idle_sleep"
+    },
+    {
+      "source_line": 9420,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "agent.prevent_idle_sleep"
+    },
+    {
+      "source_line": 9436,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.max_idle_retained_threads"
+    },
+    {
+      "source_line": 9443,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "agent.max_idle_retained_threads"
+    },
+    {
+      "source_line": 9459,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.expand_edit_card"
+    },
+    {
+      "source_line": 9462,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "agent.expand_edit_card"
+    },
+    {
+      "source_line": 9478,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.expand_terminal_card"
+    },
+    {
+      "source_line": 9485,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "agent.expand_terminal_card"
+    },
+    {
+      "source_line": 9501,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.terminal_init_command"
+    },
+    {
+      "source_line": 9508,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "agent.terminal_init_command"
+    },
+    {
+      "source_line": 9531,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.thinking_display"
+    },
+    {
+      "source_line": 9538,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "agent.thinking_display"
+    },
+    {
+      "source_line": 9554,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.cancel_generation_on_terminal_stop"
+    },
+    {
+      "source_line": 9561,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "agent.cancel_generation_on_terminal_stop"
+    },
+    {
+      "source_line": 9577,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.use_modifier_to_send"
+    },
+    {
+      "source_line": 9584,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "agent.use_modifier_to_send"
+    },
+    {
+      "source_line": 9600,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.message_editor_min_lines"
+    },
+    {
+      "source_line": 9607,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "agent.message_editor_min_lines"
+    },
+    {
+      "source_line": 9623,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.show_turn_stats"
+    },
+    {
+      "source_line": 9626,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "agent.show_turn_stats"
+    },
+    {
+      "source_line": 9642,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.show_merge_conflict_indicator"
+    },
+    {
+      "source_line": 9645,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "agent.show_merge_conflict_indicator"
+    },
+    {
+      "source_line": 9661,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.auto_generate_thread_titles"
+    },
+    {
+      "source_line": 9668,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "agent.auto_generate_thread_titles"
+    },
+    {
+      "source_line": 9687,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.auto_compact.enabled"
+    },
+    {
+      "source_line": 9696,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "agent.auto_compact.enabled"
+    },
+    {
+      "source_line": 9714,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "agent.auto_compact.threshold"
+    },
+    {
+      "source_line": 9723,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "agent.auto_compact.threshold"
+    },
+    {
+      "source_line": 9750,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "edit_prediction.display_mode"
+    },
+    {
+      "source_line": 9759,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "edit_prediction.display_mode"
+    },
+    {
+      "source_line": 9796,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "proxy"
+    },
+    {
+      "source_line": 9797,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "proxy"
+    },
+    {
+      "source_line": 9813,
+      "source_signature": "|settings_content|",
+      "role": "field_pick",
+      "v_implementation": "SettingField.pick path",
+      "setting_json_path": "server_url"
+    },
+    {
+      "source_line": 9814,
+      "source_signature": "|settings_content, value, _|",
+      "role": "field_write",
+      "v_implementation": "SettingField.write path",
+      "setting_json_path": "server_url"
+    }
+  ],
+  "dynamic_variant_order": {
+    "Shell": [
+      "System",
+      "Program",
+      "WithArguments"
+    ],
+    "WorkingDirectory": [
+      "CurrentFileDirectory",
+      "CurrentProjectDirectory",
+      "FirstProjectDirectory",
+      "AlwaysHome",
+      "Always"
+    ]
+  },
+  "variant_order_source": "crates/settings_content/src/terminal.rs:268-318"
+}

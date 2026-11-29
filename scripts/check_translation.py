@@ -134,6 +134,25 @@ def check_agent_panel_comments():
     print(f'agentpanel: all {len(actual)} source-prefix comments preserved.')
     return True
 
+def check_page_data_comments():
+    """Verify the tenth source's comments and its local concatenation macro."""
+    inventory=json.loads((ROOT/'docs/page_data_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'docs/page_data_comment_preservation.json').read_text())
+    expected=[(c['line'],c['text']) for c in inventory['comments']]
+    actual=[(c['source_line'],c['text']) for c in ledger['comments']]
+    if len(expected) != 24 or expected != actual:
+        print('settingspage: comment ledger differs from source inventory');return False
+    for comment in ledger['comments']:
+        block='// page_data.rs:'+str(comment['source_line'])+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
+        if not any(block in (ROOT/path).read_text() for path in comment['v_files']):
+            print('settingspage: missing comment at source line',comment['source_line']);return False
+    mapping=json.loads((ROOT/'docs/page_data_translation_map.json').read_text())
+    found=declarations('settingspage')
+    if not all(symbol in found for macro in mapping['macros'] for symbol in macro['v_symbols']):
+        print('settingspage: missing translated macro');return False
+    print('settingspage: all 24 production-prefix comments and concatenation macro preserved.')
+    return True
+
 if __name__=='__main__':
     results=[
         check('acpthread','translation_map.json','source_inventory.json'),
@@ -149,5 +168,7 @@ if __name__=='__main__':
         check_agent_panel_comments(),
         check('editorelement','editor_element_translation_map.json','editor_element_source_inventory.json',expected_production_count=168),
         check_editorelement_comments(),
+        check('settingspage','page_data_translation_map.json','page_data_source_inventory.json',expected_production_count=124),
+        check_page_data_comments(),
     ]
     sys.exit(0 if all(results) else 1)

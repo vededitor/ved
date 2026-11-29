@@ -1,6 +1,6 @@
 # Zed source files in V
 
-Ownership-checked V translations of the production code in **Zed's eight largest non-test Rust source files by on-disk byte size**. The eight source files are split into seven modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, and `agentpanel`. The sixth file, `ThreadView`, extends the existing `conversation` module.
+Ownership-checked V translations of **nine Zed Rust source files: ranks 1–8 and 10 by on-disk byte size**. The nine source files are split into eight modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, and `settingspage`. The sixth file, `ThreadView`, extends the existing `conversation` module. The ninth-ranked source has not been translated in this checkout.
 
 [top50.txt](top50.txt) records the ranked Rust sources, including byte sizes, line counts, and the pinned source revision. The list has been extended to **100 entries** while retaining its original filename. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed --limit 100 > top50.txt`.
 
@@ -26,7 +26,9 @@ The seventh source is [`crates/editor/src/element.rs` at the same revision](http
 
 The eighth source is [`crates/agent_ui/src/agent_panel.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_ui/src/agent_panel.rs): **582,478 bytes and 15,254 lines**. Its prefix through line **7,113** is **272,232 bytes**, with **238 production function entries** and **14 excluded test-only helpers**. The `agentpanel` module translates workspace action registration, saved panel restoration, draft and running-thread retention, agent selection, terminal startup and restoration, notifications, sibling worktree threads, clipboard import/export, menus, onboarding, drag/drop, and rendering. All **233 source-prefix comment entries** are preserved in indexed V ledgers. The trailing test module and test-only helpers are omitted; no tests were written or run for this port. See [AgentPanel provenance](docs/agent_panel_upstream.json), [inventory](docs/agent_panel_source_inventory.json), [translation map](docs/agent_panel_translation_map.json), and [adapter guide](docs/agent_panel_adapters.md), and [validation record](docs/agent_panel_validation.md).
 
-Run `python3 scripts/check_translation.py` to verify all eight complete function inventories against the V declarations and check every LSP, Git panel, ThreadView, editor element, and AgentPanel comment against its ledger. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. This checks source coverage; it is not a behavioral test suite.
+The tenth source is [`crates/settings_ui/src/page_data.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/settings_ui/src/page_data.rs): **544,887 bytes and 11,892 lines**. Its production prefix ends at line **11,847** and occupies **543,049 bytes**. The `settingspage` module translates the complete 15-page catalogue, **124 named functions**, **481 settings**, **14 dynamic groups**, **nine subpage links**, **two action links**, **97 section headers**, and **1,178 anonymous closures**. All **24 production-prefix comments** are retained in indexed V ledgers. Language inheritance, field writes, enum payload transitions, organization policy overrides, defaults, metadata, file scopes, and local rendering/action callbacks execute in V. The trailing test module is excluded, and no tests were written or run for this port. See [settings provenance](docs/page_data_upstream.json), [function map](docs/page_data_translation_map.json), [item and closure inventory](docs/page_data_items.json), [adapter guide](docs/page_data_adapters.md), and [validation record](docs/page_data_validation.md).
+
+Run `python3 scripts/check_translation.py` to verify all nine complete function inventories against the V declarations and check every LSP, Git panel, ThreadView, editor element, AgentPanel, and settings-page comment against its ledger. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
 
 ## Build
 
@@ -39,9 +41,9 @@ V_COMPILER=/absolute/path/to/v ./scripts/build.sh
 ./build/zed_acp_thread
 ```
 
-The script checks all seven whole modules, builds `libacpthread.so`, `libconversation.so`, `libworkspace.so`, `liblspstore.so`, `libgitpanel.so`, `libeditorelement.so`, and `libagentpanel.so`, and builds a combined transcript/conversation/ThreadView/workspace/LSP/Git-panel/editor-element/agent-panel example with **`-ownership -enable-globals`**. The executable and the Git-panel and editor-element constructors reject compilation without ownership checking. Globals are atomic identity, version, prompt, and fetch counters.
+The script checks all eight whole modules, builds `libacpthread.so`, `libconversation.so`, `libworkspace.so`, `liblspstore.so`, `libgitpanel.so`, `libeditorelement.so`, `libagentpanel.so`, and `libsettingspage.so`, and builds a combined transcript/conversation/ThreadView/workspace/LSP/Git-panel/editor-element/agent-panel/settings-catalogue example with **`-ownership -enable-globals`**. The executable, settings catalogue, and Git-panel and editor-element constructors reject compilation without ownership checking. Globals are atomic identity, version, prompt, and fetch counters.
 
-The conversation, workspace, LSP, Git-panel, editor-element and agent-panel libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds. The AgentPanel library and combined executable also use `-no-parallel` to avoid a crash in the pinned compiler's parallel ownership-helper generation.
+The conversation, workspace, LSP, Git-panel, editor-element, agent-panel, and settings-page libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds. The AgentPanel and settings-page libraries and combined executable also use `-no-parallel` to avoid the pinned compiler's parallel ownership-helper generation path. For the combined project, apply the small [compiler allocator patch](scripts/toolchain/v-prealloc-map-rehash.patch) and use the explicit ownership-enabled bootstrap below. The automatic cached ownership compiler uses `-prealloc`, whose reallocation implementation can overread a map's old allocation when the compiler visits this larger source graph. The patch allocates zeroed replacement metadata directly; it changes no ownership checks or map-entry logic.
 
 ### Editor element regression suite
 
@@ -75,8 +77,11 @@ cd /your/path/v
 git fetch --depth 1 origin 7fc0a72b4dedc8855ccb539f41831ba0ecb49a76
 git checkout --detach FETCH_HEAD
 make
-./v -d ownership -o v_ownership vlib/v/v.v
+git apply --unidiff-zero /absolute/path/to/zed.v/scripts/toolchain/v-prealloc-map-rehash.patch
+./v -d ownership -gc none -prealloc -nocache -no-parallel -o v_ownership cmd/v
 ```
+
+Then set `V_COMPILER=/your/path/v/v_ownership` when running `scripts/build.sh`. The allocator flags apply to the compiler process, and every translated module still compiles with `-ownership`. The standalone settings library also builds with the unpatched compiler. A bootstrap with explicit `-no-prealloc` avoids the faulty allocator path, but its combined build was terminated with exit 137 in this workspace; the minimal patch retains the more efficient preallocated compiler runtime.
 
 ## ACP thread code layout
 
@@ -131,6 +136,19 @@ The `agentpanel` module calls the translated conversation, ThreadView, and ACP t
 | `terminal*.v` | Terminal identity, startup, title editing, metadata, bell notifications and visibility |
 | `panel_traits.v`, `ui*.v`, `rendering*.v`, `imports_exports.v` | Dock behavior, menu callbacks, font settings, clipboard/JSON/drop continuations, onboarding and element trees |
 | `*_comments.v` | Exact source-indexed comment ledgers |
+
+## Settings-page code layout
+
+| Files in `settingspage/` | Responsibility |
+| --- | --- |
+| `types.v`, `runtime.v`, `pages.v` | Owned settings values, executable field lenses, host/window contracts, language inheritance, mode exclusion, page order, and enum discriminants |
+| `general_*`, `appearance_*`, `editor_*` | General, Developer, Appearance, Keymap, and Editor pages; theme, font, autosave, gutter, and keymap callbacks |
+| `languages_*`, `search_*`, `layout_*`, `panels_*`, `debugger_*` | Language navigation, files/search, window layout, panel controls, debugger settings, and specialized field callbacks |
+| `terminal*`, `version_control*`, `collaboration*`, `ai*`, `network.v` | Terminal enums, Git controls, audio settings/actions, AI configuration, sidebar migration, and network settings |
+| `language_data.v`, `language_behavior.v` | Language/editor sections, global-only controls, LSP/Prettier settings, semantic-token descriptions, and edit-prediction policy |
+| `*_comments.v` | Exact production-prefix source comments, indexed by Rust line number |
+
+The `emit_settings_*.py` scripts preserve declarative literals and record the source closures. Nontrivial callbacks remain explicit V code. The module does not execute Rust or require a Rust compiler.
 
 ## Workspace code layout
 
@@ -212,10 +230,12 @@ The support files expose the remaining integration work:
 - Editor-element arrays, strings and captured frame snapshots are owning V values in `implements IClone` records. Read helpers borrow; native elements that Rust takes during prepaint/paint are explicitly consumed. Retained actions, mouse listeners and paint completions keep independent snapshots and request identities.
 - `ElementContext` receives native editor/display-map, font, layout, theme and geometry snapshots. Missing shaping, measurement and predicate results emit typed requests and keep the frame pending. Reflow uses fresh snapshots and a five-level recursion guard. Only a complete candidate frame may publish paint commands and listeners; native deferred draws retain their original priorities. See the [editor adapter guide](docs/editor_element_adapters.md) for frame, callback and completion contracts.
 
+- Settings-page field readers borrow `SettingsContent`; writes use `mut` and own their replacement values. `None` removes an optional field, while an explicit enum `None` remains present. Nested updates clone a map child before replacing its previous owned entry. Per-language keys remain whole strings, including names containing dots. Source-local callbacks run in V; native settings serialization/schema validation, GPUI rendering, provider setup pages, and platform window/audio actions use the documented host contracts.
+
 A successful ownership compile does not prove equivalence to Zed's full GUI or asynchronous runtime. Pending tasks are never represented as completed remote operations.
 
 See [validation results](docs/validation.md) for current editor build/regression results, source-coverage checks and the separately identified prior port records. Upstream test suites are excluded. The fourth LSP port, its earlier merge, and the sixth ThreadView port were completed without adding or running tests; the seventh-port work adds focused V regressions. Existing Git panel tests and their prior results are retained.
 
 ## Attribution
 
-Derived from Zed, copyright its contributors, under **GPL-3.0-or-later**, as specified by `crates/acp_thread/Cargo.toml`, `crates/agent_ui/Cargo.toml`, `crates/workspace/Cargo.toml`, `crates/project/Cargo.toml`, `crates/git_ui/Cargo.toml`, and `crates/editor/Cargo.toml`. This modified V derivative is not an upstream Zed release. See [LICENSE](LICENSE).
+Derived from Zed, copyright its contributors, under **GPL-3.0-or-later**, as specified by `crates/acp_thread/Cargo.toml`, `crates/agent_ui/Cargo.toml`, `crates/workspace/Cargo.toml`, `crates/project/Cargo.toml`, `crates/git_ui/Cargo.toml`, `crates/editor/Cargo.toml`, and `crates/settings_ui/Cargo.toml`. This modified V derivative is not an upstream Zed release. See [LICENSE](LICENSE).

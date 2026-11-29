@@ -8,11 +8,17 @@ import agentpanel
 import gitpanel
 import workspace
 import lspstore
+import settingspage
 
 fn main() {
 	$if !ownership ? {
 		$compile_error('Build this port with V -ownership; see scripts/build.sh')
 	}
+	settings_context := settingspage.PageContext{
+		language_names: ['Rust', 'V']
+	}
+	settings_pages := settingspage.settings_data(&settings_context)
+	println('Settings catalogue: ${settings_pages.len} pages; language pages: ${settingspage.all_language_names(&settings_context).len}')
 	mut cx := acpthread.App{}
 	mut demo := acpthread.new_acp_thread(none, 'Ownership-checked ACP thread', none,
 		acpthread.AgentConnection{}, acpthread.Project{}, acpthread.ActionLog{},

@@ -1,5 +1,11 @@
 # Validation
 
+## Tenth source: settings pages
+
+The rank-10 translation adds `settingspage`, covering all 15 pages, 124 named functions, 481 settings, 14 dynamic groups, 1,178 anonymous closures, and 24 source comments. The complete source/item/comment audits passed. The settings shared library and the combined executable compiled with `-ownership`, and the combined example ran successfully. **No tests were written, ported, or run for this work.**
+
+The [tenth-source validation record](page_data_validation.md) contains the exact source boundaries, build results, example output, and the minimal pinned-compiler allocator patch needed by the enlarged combined build. The [eighth-source record](agent_panel_validation.md) covers the earlier AgentPanel work. Historical results below retain their original scope and do not represent new test runs.
+
 ## Seventh source: editor element
 
 Validated on **2026-11-29** with **V 0.5.2 7fc0a72**, pinned at `7fc0a72b4dedc8855ccb539f41831ba0ecb49a76`. The seventh entry in `top50.txt` is `crates/editor/src/element.rs`, at Zed commit `1ee5d079e0c70319134f3579db345be210b808bb`. The complete source has **586,974 bytes and 14,365 lines**; the translated production prefix has **473,022 bytes and 11,440 lines**. Its inventory contains **168 production function entries and 262 comment entries**. The trailing inline Rust test module remains outside the ranking's translation scope.

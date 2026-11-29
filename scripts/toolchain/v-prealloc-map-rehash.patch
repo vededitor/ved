@@ -1,0 +1,14 @@
+diff --git a/vlib/builtin/map_d_v3_backend.v b/vlib/builtin/map_d_v3_backend.v
+index 603cd868..b62adb01 100644
+--- a/vlib/builtin/map_d_v3_backend.v
++++ b/vlib/builtin/map_d_v3_backend.v
+@@ -785,4 +785,5 @@ fn (mut m VMapData) reserve_metas(meta_bytes u32) {
+-		// TODO: use realloc_data here too
+-		x := v_realloc(byteptr(m.metas), int(meta_bytes))
+-		m.metas = &u32(x)
+-		vmemset(m.metas, 0, int(meta_bytes))
++		// Rebuild metadata from the dense entries; no old metadata is retained.
++		// v_realloc under -prealloc copies the new size from the old allocation.
++		old_metas := m.metas
++		m.metas = &u32(vcalloc_noscan(int(meta_bytes)))
++		free(old_metas)
