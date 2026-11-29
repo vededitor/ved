@@ -1,0 +1,227 @@
+{
+  "source": "crates/zed/src/zed.rs",
+  "module": "zedapp",
+  "functions": [
+    {
+      "source_line": 911,
+      "end_line": 1465,
+      "rust_owner": "free",
+      "rust_name": "register_actions",
+      "v_symbols": [
+        "register_actions",
+        "dispatch_workspace_action",
+        "advance_registered_actions",
+        "action_font_patch",
+        "emit_transient_font_action",
+        "action_attach_editor",
+        "adjust_ui_font_size_callback"
+      ],
+      "v_files": [
+        "zedapp/actions_dispatch.v",
+        "zedapp/actions_runtime.v"
+      ]
+    },
+    {
+      "source_line": 1433,
+      "end_line": 1437,
+      "rust_owner": "free",
+      "rust_name": "primary_message",
+      "v_symbols": [
+        "DebugError.primary_message"
+      ],
+      "v_files": [
+        "zedapp/actions_types.v"
+      ]
+    },
+    {
+      "source_line": 1439,
+      "end_line": 1441,
+      "rust_owner": "free",
+      "rust_name": "severity",
+      "v_symbols": [
+        "DebugError.severity"
+      ],
+      "v_files": [
+        "zedapp/actions_types.v"
+      ]
+    },
+    {
+      "source_line": 1443,
+      "end_line": 1445,
+      "rust_owner": "free",
+      "rust_name": "primary_action",
+      "v_symbols": [
+        "DebugError.primary_action"
+      ],
+      "v_files": [
+        "zedapp/actions_types.v"
+      ]
+    },
+    {
+      "source_line": 1449,
+      "end_line": 1451,
+      "rust_owner": "free",
+      "rust_name": "primary_message",
+      "v_symbols": [
+        "SecondDebugError.primary_message"
+      ],
+      "v_files": [
+        "zedapp/actions_types.v"
+      ]
+    },
+    {
+      "source_line": 1453,
+      "end_line": 1455,
+      "rust_owner": "free",
+      "rust_name": "severity",
+      "v_symbols": [
+        "SecondDebugError.severity"
+      ],
+      "v_files": [
+        "zedapp/actions_types.v"
+      ]
+    },
+    {
+      "source_line": 1457,
+      "end_line": 1459,
+      "rust_owner": "free",
+      "rust_name": "primary_action",
+      "v_symbols": [
+        "SecondDebugError.primary_action"
+      ],
+      "v_files": [
+        "zedapp/actions_types.v"
+      ]
+    },
+    {
+      "source_line": 1538,
+      "end_line": 1752,
+      "rust_owner": "free",
+      "rust_name": "open_about_window",
+      "v_symbols": [
+        "open_about_window",
+        "advance_about_tasks",
+        "dispatch_about_action",
+        "close_about_window"
+      ],
+      "v_files": [
+        "zedapp/actions_about.v"
+      ]
+    },
+    {
+      "source_line": 1539,
+      "end_line": 1552,
+      "rust_owner": "free",
+      "rust_name": "about_window_icon",
+      "v_symbols": [
+        "about_window_icon"
+      ],
+      "v_files": [
+        "zedapp/actions_about.v"
+      ]
+    },
+    {
+      "source_line": 1565,
+      "end_line": 1591,
+      "rust_owner": "free",
+      "rust_name": "new",
+      "v_symbols": [
+        "AboutWindow.new_window"
+      ],
+      "v_files": [
+        "zedapp/actions_about.v"
+      ]
+    },
+    {
+      "source_line": 1593,
+      "end_line": 1605,
+      "rust_owner": "free",
+      "rust_name": "copy_details",
+      "v_symbols": [
+        "AboutWindow.copy_details"
+      ],
+      "v_files": [
+        "zedapp/actions_about.v"
+      ]
+    },
+    {
+      "source_line": 1609,
+      "end_line": 1698,
+      "rust_owner": "free",
+      "rust_name": "render",
+      "v_symbols": [
+        "AboutWindow.render"
+      ],
+      "v_files": [
+        "zedapp/actions_about.v"
+      ]
+    },
+    {
+      "source_line": 1702,
+      "end_line": 1704,
+      "rust_owner": "free",
+      "rust_name": "focus_handle",
+      "v_symbols": [
+        "AboutWindow.focus_handle"
+      ],
+      "v_files": [
+        "zedapp/actions_about.v"
+      ]
+    },
+    {
+      "source_line": 1755,
+      "end_line": 1762,
+      "rust_owner": "free",
+      "rust_name": "install_cli",
+      "v_symbols": [
+        "install_cli"
+      ],
+      "v_files": [
+        "zedapp/actions_dispatch.v"
+      ]
+    },
+    {
+      "source_line": 1765,
+      "end_line": 1816,
+      "rust_owner": "free",
+      "rust_name": "quit",
+      "v_symbols": [
+        "quit",
+        "advance_quit_tasks"
+      ],
+      "v_files": [
+        "zedapp/actions_quit_log.v"
+      ]
+    },
+    {
+      "source_line": 1818,
+      "end_line": 1926,
+      "rust_owner": "free",
+      "rust_name": "open_log_file",
+      "v_symbols": [
+        "open_log_file",
+        "advance_log_tasks",
+        "log_tail",
+        "action_rust_lines"
+      ],
+      "v_files": [
+        "zedapp/actions_quit_log.v"
+      ]
+    }
+  ],
+  "callback_coverage": {
+    "register_actions": "All 40 source registrations have local dispatch handlers, including captured fs/app state and native continuations.",
+    "about": "Every Cancel, Confirm and click callback dispatches close/copy; both navigable focus entries and their style toggles remain in the UI tree.",
+    "quit": "A process-wide atomic guard distinguishes prompt creation failure from canceled/failed answers; native preparation retains active-window-first ordering.",
+    "log": "The old file, new file and language requests start together; the merge retains the last 1000 Rust lines and ignores language failure."
+  },
+  "native_boundary_notes": {
+    "input_latency": "Snapshot and formatting are external dependency calls with separately retained native report identity.",
+    "font_settings": "Native settings-update begin/apply retains the file update handle; the local callback computes current clamped font patches, including optional-field removal.",
+    "window_open": "Native workspace.open_new returns HostRecord.ids [workspace_id,window_id] after native snapshots are populated.",
+    "server_settings": "Native project.open_server_settings returns HostRecord with data.path and ids[0] worktree ID; missing path preserves the source invariant failure.",
+    "about_assets": "AboutIcon retains exact bundled PNG resource identity; the native image adapter supplies embedded image bytes.",
+    "prompt": "window.prompt.start returns HostId; prompt.await returns HostRecord.ints.answer. The shared atomic is set only after a real prompt exists.",
+    "transient_ui_font": "The native theme.adjust_ui_font_size helper invokes adjust_ui_font_size_callback(size,increase) using its current effective size; the callback arithmetic remains V."
+  }
+}

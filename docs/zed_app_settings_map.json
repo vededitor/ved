@@ -1,0 +1,225 @@
+{
+  "source": "crates/zed/src/zed.rs",
+  "module": "zedapp",
+  "functions": [
+    {
+      "source_line": 1928,
+      "end_line": 1999,
+      "rust_owner": "free",
+      "rust_name": "notify_settings_errors",
+      "v_symbols": [
+        "notify_settings_errors",
+        "show_settings_notification",
+        "dismiss_settings_notification",
+        "activate_settings_notification"
+      ]
+    },
+    {
+      "source_line": 2001,
+      "end_line": 2039,
+      "rust_owner": "free",
+      "rust_name": "init_global_config_error_notifications",
+      "v_symbols": [
+        "init_global_config_error_notifications",
+        "on_global_settings_observer_created",
+        "on_global_config_event"
+      ]
+    },
+    {
+      "source_line": 2045,
+      "end_line": 2051,
+      "rust_owner": "impl Settings for CursorHideModeSetting",
+      "rust_name": "from_settings",
+      "v_symbols": [
+        "CursorHideModeSetting.from_settings"
+      ]
+    },
+    {
+      "source_line": 2054,
+      "end_line": 2058,
+      "rust_owner": "free",
+      "rust_name": "init_cursor_hide_mode",
+      "v_symbols": [
+        "init_cursor_hide_mode",
+        "apply_cursor_hide_mode"
+      ]
+    },
+    {
+      "source_line": 2060,
+      "end_line": 2076,
+      "rust_owner": "free",
+      "rust_name": "init_app_appearance",
+      "v_symbols": [
+        "init_app_appearance",
+        "apply_app_appearance"
+      ]
+    },
+    {
+      "source_line": 2082,
+      "end_line": 2084,
+      "rust_owner": "impl Settings for ReduceMotionSetting",
+      "rust_name": "from_settings",
+      "v_symbols": [
+        "ReduceMotionSetting.from_settings"
+      ]
+    },
+    {
+      "source_line": 2087,
+      "end_line": 2094,
+      "rust_owner": "free",
+      "rust_name": "init_reduce_motion",
+      "v_symbols": [
+        "init_reduce_motion",
+        "apply_reduce_motion"
+      ]
+    },
+    {
+      "source_line": 2096,
+      "end_line": 2120,
+      "rust_owner": "free",
+      "rust_name": "watch_user_agents_md",
+      "v_symbols": [
+        "watch_user_agents_md",
+        "on_user_agents_md_changed"
+      ]
+    },
+    {
+      "source_line": 2122,
+      "end_line": 2141,
+      "rust_owner": "free",
+      "rust_name": "watch_settings_files",
+      "v_symbols": [
+        "watch_settings_files",
+        "on_settings_file_changed",
+        "emit_migration_changed"
+      ]
+    },
+    {
+      "source_line": 2143,
+      "end_line": 2263,
+      "rust_owner": "free",
+      "rust_name": "handle_keymap_file_changes",
+      "v_symbols": [
+        "handle_keymap_file_changes",
+        "on_keymap_settings_changed",
+        "on_keyboard_layout_changed",
+        "enqueue_user_keymap_content",
+        "close_user_keymap_channel",
+        "advance_keymap_workers",
+        "request_user_keymap_parse",
+        "report_keymap_result"
+      ]
+    },
+    {
+      "source_line": 2265,
+      "end_line": 2283,
+      "rust_owner": "free",
+      "rust_name": "show_keymap_file_json_error",
+      "v_symbols": [
+        "show_keymap_file_json_error"
+      ]
+    },
+    {
+      "source_line": 2285,
+      "end_line": 2300,
+      "rust_owner": "free",
+      "rust_name": "show_keymap_file_load_error",
+      "v_symbols": [
+        "show_keymap_file_load_error"
+      ]
+    },
+    {
+      "source_line": 2302,
+      "end_line": 2333,
+      "rust_owner": "free",
+      "rust_name": "show_markdown_app_notification",
+      "v_symbols": [
+        "show_markdown_app_notification",
+        "show_settings_notification",
+        "activate_settings_notification"
+      ]
+    },
+    {
+      "source_line": 2335,
+      "end_line": 2338,
+      "rust_owner": "free",
+      "rust_name": "reload_menus",
+      "v_symbols": [
+        "reload_menus"
+      ]
+    },
+    {
+      "source_line": 2340,
+      "end_line": 2357,
+      "rust_owner": "free",
+      "rust_name": "reload_keymaps",
+      "v_symbols": [
+        "reload_keymaps",
+        "start_keymap_reload",
+        "finish_keymap_reload"
+      ]
+    },
+    {
+      "source_line": 2359,
+      "end_line": 2392,
+      "rust_owner": "free",
+      "rust_name": "load_default_keymap",
+      "v_symbols": [
+        "load_default_keymap",
+        "keymap_layers",
+        "request_keymap_layer",
+        "advance_keymap_reloads"
+      ]
+    },
+    {
+      "source_line": 2408,
+      "end_line": 2413,
+      "rust_owner": "free",
+      "rust_name": "is_ai_keybinding",
+      "v_symbols": [
+        "is_ai_keybinding"
+      ]
+    },
+    {
+      "source_line": 2415,
+      "end_line": 2423,
+      "rust_owner": "free",
+      "rust_name": "filter_disabled_ai_bindings",
+      "v_symbols": [
+        "filter_disabled_ai_bindings",
+        "filter_ai_bindings"
+      ]
+    },
+    {
+      "source_line": 2784,
+      "end_line": 2883,
+      "rust_owner": "free",
+      "rust_name": "eager_load_active_theme_and_icon_theme",
+      "v_symbols": [
+        "eager_load_active_theme_and_icon_theme",
+        "advance_theme_load_groups"
+      ]
+    }
+  ],
+  "async_adaptations": [
+    "Keymap workers retain the original watcher Task handle and queue events in base-keymap, keyboard-layout, then user-file priority order.",
+    "Migration returns Some, None or error through a typed native reply; only Some replaces content and sets migrating_in_memory.",
+    "Default/base/Vim/override keymaps load in source order, user metadata is applied last, and specific-overrides deliberately bypass AI filtering.",
+    "Settings and keymap notification callbacks execute translated dispatch/dismiss logic; Markdown builder styling is retained in SettingsNotification render data.",
+    "Eager theme and icon byte loads are both issued before polling; successful reloads are emitted in native completion order after every load task finishes.",
+    "Native foreground block_on is exposed as a Task barrier. The embedding must await it before continuing startup."
+  ],
+  "native_operations": {
+    "keymap.load_asset": "path plus source metadata; HostKeyBindings. Failure preserves the source unwrap failure through a failed Task and native app.panic effect.",
+    "migrator.migrate_keymap": "content; HostOptionalText. An error or None retains original content.",
+    "keymap.load_content": "content; HostKeymapResult retaining success/partial/JSON-failure distinction.",
+    "keymap.bind_keys": "owned KeyBinding snapshots in content JSON. Native IDs preserve external action/context identity; source metadata patches remain local.",
+    "menus.build_and_set": "unported app_menus and GPUI set_menus dependency call, emitted at each source call site.",
+    "agent_settings.init_user_agents_md": "fs_id plus watcher identity; native changes return through on_user_agents_md_changed.",
+    "settings.watch_files": "fs_id plus watcher identity; native changes return through on_settings_file_changed.",
+    "theme.load_user_theme": "raw bytes; HostUnit after actual ThemeRegistry mutation.",
+    "theme.load_icon_theme": "raw bytes, theme path and icons root; HostUnit after actual ThemeRegistry mutation.",
+    "fs.load_bytes": "path and filesystem identity; HostBytes preserving raw bytes.",
+    "notification.show": "SettingsNotification render/callback descriptor; all conditional construction stays in V."
+  }
+}

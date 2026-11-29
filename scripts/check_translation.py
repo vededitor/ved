@@ -291,6 +291,33 @@ def check_acpv1_comments():
     print('acpv1: all 55 comments preserved, including the production suffix.')
     return True
 
+def check_zed_app_comments_and_actions():
+    inventory=json.loads((ROOT/'docs/zed_app_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'docs/zed_app_comment_preservation.json').read_text())
+    expected=[(c['line'],c['text']) for c in inventory['comments']]
+    actual=[(c['source_line'],c['text']) for c in ledger['comments']]
+    if len(expected)!=89 or expected!=actual:
+        print('zedapp: expected all 89 production comments');return False
+    if inventory['production_sections']!=[{'start_line':1,'end_line':2884}]:
+        print('zedapp: incorrect production boundary');return False
+    for comment in ledger['comments']:
+        block='// zed.rs:'+str(comment['source_line'])+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
+        if not any(block in (ROOT/path).read_text() for path in comment['v_files']):
+            print('zedapp: missing comment at source line',comment['source_line']);return False
+    mapping=json.loads((ROOT/'docs/zed_app_translation_map.json').read_text())
+    if [m['action_count'] for m in mapping['macros']]!=[13,3,1]:
+        print('zedapp: expected 17 action declarations in three macros');return False
+    found=declarations('zedapp')
+    if not all(symbol in found for macro in mapping['macros'] for symbol in macro['v_symbols']):
+        print('zedapp: missing action definition functions');return False
+    action_source=(ROOT/'zedapp/actions_definitions.v').read_text()
+    names=re.findall(r"name:\s*'([^']+)'",action_source)
+    expected_names=[action['name'] for macro in mapping['macros'] for action in macro['actions']]
+    if names!=expected_names:
+        print('zedapp: action type names differ from source macros');return False
+    print('zedapp: all 89 production comments and 17 action declarations preserved.')
+    return True
+
 if __name__=='__main__':
     results=[
         check('acpthread','translation_map.json','source_inventory.json'),
@@ -322,5 +349,7 @@ if __name__=='__main__':
         check_acpv1_comments(),
         check('devcontainer','devcontainer_translation_map.json','devcontainer_source_inventory.json',expected_production_count=80),
         check_devcontainer_comments(),
+        check('zedapp','zed_app_translation_map.json','zed_app_source_inventory.json',expected_production_count=59),
+        check_zed_app_comments_and_actions(),
     ]
     sys.exit(0 if all(results) else 1)

@@ -1,0 +1,912 @@
+{
+  "file": "crates/zed/src/zed.rs",
+  "production_last_line": 2884,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "accessibility_tree_dump",
+      "source_line": 168,
+      "end_line": 178,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "init",
+      "source_line": 189,
+      "end_line": 330,
+      "test_only": false,
+      "body_comments": [
+        "// When Zed logs to stdout rather than the log file, avoid registering",
+        "// handlers for both `OpenLog` and `RevealLogInFileManager`, as the log file",
+        "// does not exist in that scenario and these actions would error."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "puts",
+      "source_line": 210,
+      "end_line": 210,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "bind_on_window_closed",
+      "source_line": 332,
+      "end_line": 354,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_window_options",
+      "source_line": 356,
+      "end_line": 424,
+      "test_only": false,
+      "body_comments": [
+        "// this shouldn't fail since decode is checked in build.rs",
+        "// Zed draws its own titlebar and moves the window via [`Window::start_window_move`],",
+        "// so on macOS AppKit should not own titlebar dragging. This avoids the titlebar",
+        "// click delay from AppKit's drag disambiguation (first observed on macOS 27) while",
+        "// keeping the window movable and the Window-menu tiling items enabled. No-op on",
+        "// other platforms."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "initialize_workspace",
+      "source_line": 426,
+      "end_line": 660,
+      "test_only": false,
+      "body_comments": [
+        "// A 1.92 regression causes unused-assignment to trigger on this variable.",
+        "// We'll handle closing asynchronously",
+        "// Keep these last so they stay leftmost and can change without moving the other items."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "initialize_file_watcher",
+      "source_line": 664,
+      "end_line": 691,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "initialize_file_watcher",
+      "source_line": 695,
+      "end_line": 722,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "show_software_emulation_warning_if_needed",
+      "source_line": 724,
+      "end_line": 772,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "initialize_panels",
+      "source_line": 774,
+      "end_line": 815,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "add_panel_when_ready",
+      "source_line": 784,
+      "end_line": 797,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "setup_or_teardown_ai_panel",
+      "source_line": 817,
+      "end_line": 851,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "ensure_agent_panel_for_workspace",
+      "source_line": 853,
+      "end_line": 875,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "initialize_agent_panel",
+      "source_line": 877,
+      "end_line": 909,
+      "test_only": false,
+      "body_comments": [
+        "// Register the actions that are shared between `assistant` and `assistant2`.",
+        "//",
+        "// We need to do this here instead of within the individual `init`",
+        "// functions so that we only register the actions once.",
+        "//",
+        "// Once we ship `assistant2` we can push this back down into `agent::agent_panel::init`."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "register_actions",
+      "source_line": 911,
+      "end_line": 1465,
+      "test_only": false,
+      "body_comments": [
+        "// In a collab session the report buffer is visible to other",
+        "// participants, so attribute the data to this user's machine.",
+        "// Parse and validate the URL to ensure it's properly formatted",
+        "// Use the parsed URL's string representation which is properly escaped",
+        "// You need existing remote connection to open it this way"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "primary_message",
+      "source_line": 1433,
+      "end_line": 1437,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "severity",
+      "source_line": 1439,
+      "end_line": 1441,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "primary_action",
+      "source_line": 1443,
+      "end_line": 1445,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "primary_message",
+      "source_line": 1449,
+      "end_line": 1451,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "severity",
+      "source_line": 1453,
+      "end_line": 1455,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "primary_action",
+      "source_line": 1457,
+      "end_line": 1459,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "initialize_pane",
+      "source_line": 1467,
+      "end_line": 1536,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_about_window",
+      "source_line": 1538,
+      "end_line": 1752,
+      "test_only": false,
+      "body_comments": [
+        "// Don't open about window twice"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "about_window_icon",
+      "source_line": 1539,
+      "end_line": 1552,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "new",
+      "source_line": 1565,
+      "end_line": 1591,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "copy_details",
+      "source_line": 1593,
+      "end_line": 1605,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "render",
+      "source_line": 1609,
+      "end_line": 1698,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "focus_handle",
+      "source_line": 1702,
+      "end_line": 1704,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "install_cli",
+      "source_line": 1755,
+      "end_line": 1762,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "quit",
+      "source_line": 1765,
+      "end_line": 1816,
+      "test_only": false,
+      "body_comments": [
+        "// If multiple windows have unsaved changes, and need a save prompt,",
+        "// prompt in the active window before switching to a different window."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_log_file",
+      "source_line": 1818,
+      "end_line": 1926,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "notify_settings_errors",
+      "source_line": 1928,
+      "end_line": 1999,
+      "test_only": false,
+      "body_comments": [
+        "// Local settings errors are displayed by the projects"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "init_global_config_error_notifications",
+      "source_line": 2001,
+      "end_line": 2039,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Settings for CursorHideModeSetting",
+      "rust_name": "from_settings",
+      "source_line": 2045,
+      "end_line": 2051,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "init_cursor_hide_mode",
+      "source_line": 2054,
+      "end_line": 2058,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "init_app_appearance",
+      "source_line": 2060,
+      "end_line": 2076,
+      "test_only": false,
+      "body_comments": [
+        "// Force the native window chrome (border + titlebar) to match the selected theme.",
+        "// `System` follows the OS (no override); any other theme forces its appearance, so a",
+        "// dark theme doesn't render a light window border when the system is in light mode."
+      ]
+    },
+    {
+      "rust_owner": "impl Settings for ReduceMotionSetting",
+      "rust_name": "from_settings",
+      "source_line": 2082,
+      "end_line": 2084,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "init_reduce_motion",
+      "source_line": 2087,
+      "end_line": 2094,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "watch_user_agents_md",
+      "source_line": 2096,
+      "end_line": 2120,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "watch_settings_files",
+      "source_line": 2122,
+      "end_line": 2141,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_keymap_file_changes",
+      "source_line": 2143,
+      "end_line": 2263,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "show_keymap_file_json_error",
+      "source_line": 2265,
+      "end_line": 2283,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "show_keymap_file_load_error",
+      "source_line": 2285,
+      "end_line": 2300,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "show_markdown_app_notification",
+      "source_line": 2302,
+      "end_line": 2333,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "reload_menus",
+      "source_line": 2335,
+      "end_line": 2338,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "reload_keymaps",
+      "source_line": 2340,
+      "end_line": 2357,
+      "test_only": false,
+      "body_comments": [
+        "// On Windows, this is set in the `update_jump_list` method of the `HistoryManager`.",
+        "// todo: nicer api here?"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "load_default_keymap",
+      "source_line": 2359,
+      "end_line": 2392,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_ai_keybinding",
+      "source_line": 2408,
+      "end_line": 2413,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "filter_disabled_ai_bindings",
+      "source_line": 2415,
+      "end_line": 2423,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "initialize_new_window",
+      "source_line": 2425,
+      "end_line": 2447,
+      "test_only": false,
+      "body_comments": [
+        "// Create buffer synchronously to avoid flicker"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_new_ssh_project_from_project",
+      "source_line": 2449,
+      "end_line": 2481,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_project_settings_file",
+      "source_line": 2483,
+      "end_line": 2498,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_project_tasks_file",
+      "source_line": 2500,
+      "end_line": 2515,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_worktree_setup_tasks_file",
+      "source_line": 2517,
+      "end_line": 2564,
+      "test_only": false,
+      "body_comments": [
+        "// Kept harmless on purpose: tasks with the `create_worktree` hook run automatically",
+        "// when a worktree is created, so the example must be safe to save unedited.",
+        "// Skip insertion if the file already mentions the hook (even in a comment,",
+        "// like the seeded template's example — uncommenting it beats duplicating it).",
+        "// `create_git_worktree` is a serde alias for the same hook."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_project_debug_tasks_file",
+      "source_line": 2566,
+      "end_line": 2581,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_local_file",
+      "source_line": 2583,
+      "end_line": 2665,
+      "test_only": false,
+      "body_comments": [
+        "// Check if the file actually exists on disk (even if it's excluded from worktree)"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_bundled_file",
+      "source_line": 2667,
+      "end_line": 2733,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_settings_file",
+      "source_line": 2735,
+      "end_line": 2782,
+      "test_only": false,
+      "body_comments": [
+        "// Set up a dedicated worktree for settings, since",
+        "// otherwise we're dropping and re-starting LSP servers",
+        "// for each file inside on every settings file",
+        "// close/open",
+        "// TODO: Do note that all other external files (e.g.",
+        "// drag and drop from OS) still have their worktrees",
+        "// released on file close, causing LSP servers'",
+        "// restarts."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "eager_load_active_theme_and_icon_theme",
+      "source_line": 2784,
+      "end_line": 2883,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Hides the application window.",
+      "line": 124
+    },
+    {
+      "text": "/// Hides all other application windows.",
+      "line": 126
+    },
+    {
+      "text": "/// Minimizes the current window.",
+      "line": 128
+    },
+    {
+      "text": "/// Opens the default settings file.",
+      "line": 130
+    },
+    {
+      "text": "/// Opens project-specific settings file.",
+      "line": 132
+    },
+    {
+      "text": "/// Opens the tasks panel.",
+      "line": 134
+    },
+    {
+      "text": "/// Opens debug tasks configuration.",
+      "line": 136
+    },
+    {
+      "text": "/// Shows the default semantic token rules (read-only).",
+      "line": 138
+    },
+    {
+      "text": "/// Shows all hidden windows.",
+      "line": 140
+    },
+    {
+      "text": "/// Toggles fullscreen mode.",
+      "line": 142
+    },
+    {
+      "text": "/// Zooms the window.",
+      "line": 144
+    },
+    {
+      "text": "/// Triggers a test panic for debugging.",
+      "line": 146
+    },
+    {
+      "text": "/// Triggers a hard crash for debugging.",
+      "line": 148
+    },
+    {
+      "text": "/// Opens a prompt to enter a URL to open.",
+      "line": 156
+    },
+    {
+      "text": "/// Dumps the current accessibility tree (the last update sent to the",
+      "line": 158
+    },
+    {
+      "text": "/// platform adapter) to a new buffer as JSON, for debugging what is",
+      "line": 159
+    },
+    {
+      "text": "/// exposed to assistive technology.",
+      "line": 160
+    },
+    {
+      "text": "/// Copies the current accessibility tree to the clipboard as JSON,",
+      "line": 162
+    },
+    {
+      "text": "/// without opening a buffer. See [`DumpAccessibilityTree`].",
+      "line": 163
+    },
+    {
+      "text": "/// Serializes the window's most recent accessibility tree to JSON for the",
+      "line": 168
+    },
+    {
+      "text": "/// `dev: dump/copy accessibility tree` actions, falling back to a friendly",
+      "line": 169
+    },
+    {
+      "text": "/// placeholder when no tree has been built yet.",
+      "line": 170
+    },
+    {
+      "text": "/// Show an error on the workspace level.",
+      "line": 184
+    },
+    {
+      "text": "// When Zed logs to stdout rather than the log file, avoid registering",
+      "line": 220
+    },
+    {
+      "text": "// handlers for both `OpenLog` and `RevealLogInFileManager`, as the log file",
+      "line": 221
+    },
+    {
+      "text": "// does not exist in that scenario and these actions would error.",
+      "line": 222
+    },
+    {
+      "text": "// this shouldn't fail since decode is checked in build.rs",
+      "line": 377
+    },
+    {
+      "text": "// Zed draws its own titlebar and moves the window via [`Window::start_window_move`],",
+      "line": 400
+    },
+    {
+      "text": "// so on macOS AppKit should not own titlebar dragging. This avoids the titlebar",
+      "line": 401
+    },
+    {
+      "text": "// click delay from AppKit's drag disambiguation (first observed on macOS 27) while",
+      "line": 402
+    },
+    {
+      "text": "// keeping the window movable and the Window-menu tiling items enabled. No-op on",
+      "line": 403
+    },
+    {
+      "text": "// other platforms.",
+      "line": 404
+    },
+    {
+      "text": "// A 1.92 regression causes unused-assignment to trigger on this variable.",
+      "line": 429
+    },
+    {
+      "text": "// We'll handle closing asynchronously",
+      "line": 493
+    },
+    {
+      "text": "// Keep these last so they stay leftmost and can change without moving the other items.",
+      "line": 646
+    },
+    {
+      "text": "// Register the actions that are shared between `assistant` and `assistant2`.",
+      "line": 893
+    },
+    {
+      "text": "//",
+      "line": 894
+    },
+    {
+      "text": "// We need to do this here instead of within the individual `init`",
+      "line": 895
+    },
+    {
+      "text": "// functions so that we only register the actions once.",
+      "line": 896
+    },
+    {
+      "text": "//",
+      "line": 897
+    },
+    {
+      "text": "// Once we ship `assistant2` we can push this back down into `agent::agent_panel::init`.",
+      "line": 898
+    },
+    {
+      "text": "// In a collab session the report buffer is visible to other",
+      "line": 927
+    },
+    {
+      "text": "// participants, so attribute the data to this user's machine.",
+      "line": 928
+    },
+    {
+      "text": "// Parse and validate the URL to ensure it's properly formatted",
+      "line": 1059
+    },
+    {
+      "text": "// Use the parsed URL's string representation which is properly escaped",
+      "line": 1062
+    },
+    {
+      "text": "// You need existing remote connection to open it this way",
+      "line": 1126
+    },
+    {
+      "text": "// Don't open about window twice",
+      "line": 1707
+    },
+    {
+      "text": "// If multiple windows have unsaved changes, and need a save prompt,",
+      "line": 1779
+    },
+    {
+      "text": "// prompt in the active window before switching to a different window.",
+      "line": 1780
+    },
+    {
+      "text": "// Local settings errors are displayed by the projects",
+      "line": 1947
+    },
+    {
+      "text": "// Force the native window chrome (border + titlebar) to match the selected theme.",
+      "line": 2061
+    },
+    {
+      "text": "// `System` follows the OS (no override); any other theme forces its appearance, so a",
+      "line": 2062
+    },
+    {
+      "text": "// dark theme doesn't render a light window border when the system is in light mode.",
+      "line": 2063
+    },
+    {
+      "text": "/// Starts watching `~/.config/zed/AGENTS.md` (or the platform equivalent) and",
+      "line": 2096
+    },
+    {
+      "text": "/// surfaces any read errors using the same notification UI as settings errors.",
+      "line": 2097
+    },
+    {
+      "text": "///",
+      "line": 2098
+    },
+    {
+      "text": "/// The file itself is loaded into [`agent_settings::UserAgentsMd`] for inclusion",
+      "line": 2099
+    },
+    {
+      "text": "/// in prompts.",
+      "line": 2100
+    },
+    {
+      "text": "// On Windows, this is set in the `update_jump_list` method of the `HistoryManager`.",
+      "line": 2349
+    },
+    {
+      "text": "// todo: nicer api here?",
+      "line": 2355
+    },
+    {
+      "text": "/// Namespaces of actions that are part of an AI feature. When the user opts out",
+      "line": 2394
+    },
+    {
+      "text": "/// of AI via the `disable_ai` setting, bindings to these actions are dropped so",
+      "line": 2395
+    },
+    {
+      "text": "/// that lower-precedence editor defaults (e.g. `editor::NewlineBelow` for",
+      "line": 2396
+    },
+    {
+      "text": "/// `ctrl-enter`) can fire instead of being shadowed by an action whose handler",
+      "line": 2397
+    },
+    {
+      "text": "/// silently no-ops.",
+      "line": 2398
+    },
+    {
+      "text": "/// Populates a freshly opened window according to the `on_new_window` setting.",
+      "line": 2425
+    },
+    {
+      "text": "///",
+      "line": 2426
+    },
+    {
+      "text": "/// For `EmptyTab` this opens an empty buffer. For `Launchpad` the window is left",
+      "line": 2427
+    },
+    {
+      "text": "/// without any items so the pane falls back to displaying the Launchpad.",
+      "line": 2428
+    },
+    {
+      "text": "// Create buffer synchronously to avoid flicker",
+      "line": 2437
+    },
+    {
+      "text": "// Kept harmless on purpose: tasks with the `create_worktree` hook run automatically",
+      "line": 2523
+    },
+    {
+      "text": "// when a worktree is created, so the example must be safe to save unedited.",
+      "line": 2524
+    },
+    {
+      "text": "// Skip insertion if the file already mentions the hook (even in a comment,",
+      "line": 2548
+    },
+    {
+      "text": "// like the seeded template's example — uncommenting it beats duplicating it).",
+      "line": 2549
+    },
+    {
+      "text": "// `create_git_worktree` is a serde alias for the same hook.",
+      "line": 2550
+    },
+    {
+      "text": "// Check if the file actually exists on disk (even if it's excluded from worktree)",
+      "line": 2598
+    },
+    {
+      "text": "// Set up a dedicated worktree for settings, since",
+      "line": 2753
+    },
+    {
+      "text": "// otherwise we're dropping and re-starting LSP servers",
+      "line": 2754
+    },
+    {
+      "text": "// for each file inside on every settings file",
+      "line": 2755
+    },
+    {
+      "text": "// close/open",
+      "line": 2756
+    },
+    {
+      "text": "// TODO: Do note that all other external files (e.g.",
+      "line": 2758
+    },
+    {
+      "text": "// drag and drop from OS) still have their worktrees",
+      "line": 2759
+    },
+    {
+      "text": "// released on file close, causing LSP servers'",
+      "line": 2760
+    },
+    {
+      "text": "// restarts.",
+      "line": 2761
+    },
+    {
+      "text": "/// Eagerly loads the active theme and icon theme based on the selections in the",
+      "line": 2784
+    },
+    {
+      "text": "/// theme settings.",
+      "line": 2785
+    },
+    {
+      "text": "///",
+      "line": 2786
+    },
+    {
+      "text": "/// This fast path exists to load these themes as soon as possible so the user",
+      "line": 2787
+    },
+    {
+      "text": "/// doesn't see the default themes while waiting on extensions to load.",
+      "line": 2788
+    }
+  ],
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 2884
+    }
+  ],
+  "production_lines": 2884,
+  "production_bytes": 112258,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 2885,
+      "end_line": 10686
+    }
+  ]
+}

@@ -1,0 +1,628 @@
+{
+  "source": "crates/zed/src/zed.rs",
+  "comments": [
+    {
+      "source_line": 124,
+      "text": "/// Hides the application window.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 126,
+      "text": "/// Hides all other application windows.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 128,
+      "text": "/// Minimizes the current window.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 130,
+      "text": "/// Opens the default settings file.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 132,
+      "text": "/// Opens project-specific settings file.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 134,
+      "text": "/// Opens the tasks panel.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 136,
+      "text": "/// Opens debug tasks configuration.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 138,
+      "text": "/// Shows the default semantic token rules (read-only).",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 140,
+      "text": "/// Shows all hidden windows.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 142,
+      "text": "/// Toggles fullscreen mode.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 144,
+      "text": "/// Zooms the window.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 146,
+      "text": "/// Triggers a test panic for debugging.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 148,
+      "text": "/// Triggers a hard crash for debugging.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 156,
+      "text": "/// Opens a prompt to enter a URL to open.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 158,
+      "text": "/// Dumps the current accessibility tree (the last update sent to the",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 159,
+      "text": "/// platform adapter) to a new buffer as JSON, for debugging what is",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 160,
+      "text": "/// exposed to assistive technology.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 162,
+      "text": "/// Copies the current accessibility tree to the clipboard as JSON,",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 163,
+      "text": "/// without opening a buffer. See [`DumpAccessibilityTree`].",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 168,
+      "text": "/// Serializes the window's most recent accessibility tree to JSON for the",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 169,
+      "text": "/// `dev: dump/copy accessibility tree` actions, falling back to a friendly",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 170,
+      "text": "/// placeholder when no tree has been built yet.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 184,
+      "text": "/// Show an error on the workspace level.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 220,
+      "text": "// When Zed logs to stdout rather than the log file, avoid registering",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 221,
+      "text": "// handlers for both `OpenLog` and `RevealLogInFileManager`, as the log file",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 222,
+      "text": "// does not exist in that scenario and these actions would error.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 377,
+      "text": "// this shouldn't fail since decode is checked in build.rs",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 400,
+      "text": "// Zed draws its own titlebar and moves the window via [`Window::start_window_move`],",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 401,
+      "text": "// so on macOS AppKit should not own titlebar dragging. This avoids the titlebar",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 402,
+      "text": "// click delay from AppKit's drag disambiguation (first observed on macOS 27) while",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 403,
+      "text": "// keeping the window movable and the Window-menu tiling items enabled. No-op on",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 404,
+      "text": "// other platforms.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 429,
+      "text": "// A 1.92 regression causes unused-assignment to trigger on this variable.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 493,
+      "text": "// We'll handle closing asynchronously",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 646,
+      "text": "// Keep these last so they stay leftmost and can change without moving the other items.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 893,
+      "text": "// Register the actions that are shared between `assistant` and `assistant2`.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 894,
+      "text": "//",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 895,
+      "text": "// We need to do this here instead of within the individual `init`",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 896,
+      "text": "// functions so that we only register the actions once.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 897,
+      "text": "//",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 898,
+      "text": "// Once we ship `assistant2` we can push this back down into `agent::agent_panel::init`.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 927,
+      "text": "// In a collab session the report buffer is visible to other",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 928,
+      "text": "// participants, so attribute the data to this user's machine.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1059,
+      "text": "// Parse and validate the URL to ensure it's properly formatted",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1062,
+      "text": "// Use the parsed URL's string representation which is properly escaped",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1126,
+      "text": "// You need existing remote connection to open it this way",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1707,
+      "text": "// Don't open about window twice",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1779,
+      "text": "// If multiple windows have unsaved changes, and need a save prompt,",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1780,
+      "text": "// prompt in the active window before switching to a different window.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1947,
+      "text": "// Local settings errors are displayed by the projects",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2061,
+      "text": "// Force the native window chrome (border + titlebar) to match the selected theme.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2062,
+      "text": "// `System` follows the OS (no override); any other theme forces its appearance, so a",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2063,
+      "text": "// dark theme doesn't render a light window border when the system is in light mode.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2096,
+      "text": "/// Starts watching `~/.config/zed/AGENTS.md` (or the platform equivalent) and",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2097,
+      "text": "/// surfaces any read errors using the same notification UI as settings errors.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2098,
+      "text": "///",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2099,
+      "text": "/// The file itself is loaded into [`agent_settings::UserAgentsMd`] for inclusion",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2100,
+      "text": "/// in prompts.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2349,
+      "text": "// On Windows, this is set in the `update_jump_list` method of the `HistoryManager`.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2355,
+      "text": "// todo: nicer api here?",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2394,
+      "text": "/// Namespaces of actions that are part of an AI feature. When the user opts out",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2395,
+      "text": "/// of AI via the `disable_ai` setting, bindings to these actions are dropped so",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2396,
+      "text": "/// that lower-precedence editor defaults (e.g. `editor::NewlineBelow` for",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2397,
+      "text": "/// `ctrl-enter`) can fire instead of being shadowed by an action whose handler",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2398,
+      "text": "/// silently no-ops.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2425,
+      "text": "/// Populates a freshly opened window according to the `on_new_window` setting.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2426,
+      "text": "///",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2427,
+      "text": "/// For `EmptyTab` this opens an empty buffer. For `Launchpad` the window is left",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2428,
+      "text": "/// without any items so the pane falls back to displaying the Launchpad.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2437,
+      "text": "// Create buffer synchronously to avoid flicker",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2523,
+      "text": "// Kept harmless on purpose: tasks with the `create_worktree` hook run automatically",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2524,
+      "text": "// when a worktree is created, so the example must be safe to save unedited.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2548,
+      "text": "// Skip insertion if the file already mentions the hook (even in a comment,",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2549,
+      "text": "// like the seeded template's example — uncommenting it beats duplicating it).",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2550,
+      "text": "// `create_git_worktree` is a serde alias for the same hook.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2598,
+      "text": "// Check if the file actually exists on disk (even if it's excluded from worktree)",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2753,
+      "text": "// Set up a dedicated worktree for settings, since",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2754,
+      "text": "// otherwise we're dropping and re-starting LSP servers",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2755,
+      "text": "// for each file inside on every settings file",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2756,
+      "text": "// close/open",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2758,
+      "text": "// TODO: Do note that all other external files (e.g.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2759,
+      "text": "// drag and drop from OS) still have their worktrees",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2760,
+      "text": "// released on file close, causing LSP servers'",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2761,
+      "text": "// restarts.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2784,
+      "text": "/// Eagerly loads the active theme and icon theme based on the selections in the",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2785,
+      "text": "/// theme settings.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2786,
+      "text": "///",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2787,
+      "text": "/// This fast path exists to load these themes as soon as possible so the user",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2788,
+      "text": "/// doesn't see the default themes while waiting on extensions to load.",
+      "v_files": [
+        "zedapp/source_comments.v"
+      ]
+    }
+  ]
+}

@@ -14,6 +14,7 @@ import outlinepanel
 import editorcore
 import nativeagent
 import devcontainer
+import zedapp
 import gpuiwindow
 import acpv1
 
@@ -27,6 +28,32 @@ fn main() {
 	})
 	acp_builder := acpv1.client_builder('zed')
 	println('ACP v1: ${acp_builder.request_handlers.len} client request handlers; ${acp_defaults.initial_config_options().len} sorted initial config options; transport version ${acp_builder.transport_version}')
+	mut application_context := zedapp.AppContext{
+		next_id:         1800
+		package_version: '1.32.0'
+		full_version:    '1.32.0'
+		settings:        zedapp.AppSettings{ on_new_window: 'empty_tab' }
+		app_states:      {
+			u64(18): zedapp.AppState{ id: 18, fs_id: 18, languages_id: 18 }
+		}
+		windows:         {
+			u64(18): zedapp.WindowState{ id: 18, workspace_id: 18, multi_workspace_id: 18 }
+		}
+		window_order:    [u64(18)]
+		workspaces:      {
+			u64(18): zedapp.WorkspaceState{ id: 18, window_id: 18, project_id: 18, app_state_id: 18, active_pane_id: 18 }
+		}
+		panes:           {
+			u64(18): zedapp.PaneState{ id: 18, workspace_id: 18 }
+		}
+		projects:        {
+			u64(18): zedapp.ProjectState{ id: 18, fs_id: 18, languages_id: 18 }
+		}
+	}
+	zedapp.init(mut application_context)
+	zedapp.initialize_new_window(18, 18, mut application_context)
+	application_window_options := zedapp.build_window_options(none, mut application_context)
+	println('Zed application: ${zedapp.builtin_action_definitions(application_context.debug_build).len} action types; ${application_context.workspace_runtime.global_actions.len} global handlers; ${application_context.editors.len} empty editor; window options pending: ${application_context.task_result(application_window_options) == none}')
 	container_manifest := devcontainer.DevContainerManifest{
 		config:                  devcontainer.DevContainer{
 			name:       'Zed V'
