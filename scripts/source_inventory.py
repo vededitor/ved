@@ -47,10 +47,10 @@ def mask_rust(text):
     return ''.join(chars),comments
 
 
-def inventory(path):
+def inventory(path, include_production_suffix=False):
     original=Path(path).read_text()
     marker=re.search(r'^#\[cfg\(test\)\]\s*\n(?:pub(?:\([^)]*\))?\s+)?mod tests\b', original, re.M)
-    production=original[:marker.start()] if marker else original
+    production=original if include_production_suffix else (original[:marker.start()] if marker else original)
     code,comments=mask_rust(production)
     stack=[];pairs={}
     for pos,c in enumerate(code):
@@ -60,12 +60,19 @@ def inventory(path):
     # A source may contain an inline test module before its final `mod tests`.
     # Its helper methods inherit the module's cfg even without their own attr.
     test_modules=[]
+    test_module_spans=[]
     test_cfg=r'#\[cfg\((?:test|feature = "test-support"|any\(test, feature = "test-support"\))\)\]\s*$'
     for m in re.finditer(r'^\s*(?:pub(?:\([^)]*\))?\s+)?mod\s+\w+\s*\{',code,re.M):
         prefix=production[max(0,m.start()-200):m.start()]
-        if re.search(test_cfg,prefix):
+        cfg_match=re.search(test_cfg,prefix)
+        if cfg_match:
             begin=code.index('{',m.start())
             test_modules.append((begin,pairs[begin]))
+            span_end=pairs[begin]+1
+            if span_end<len(production) and production[span_end]=='\n':span_end+=1
+            test_module_spans.append((max(0,m.start()-200)+cfg_match.start(),span_end))
+    if include_production_suffix:
+        comments=[c for c in comments if not any(a<=c['start']<b for a,b in test_module_spans)]
     impls=[]
     for m in re.finditer(r'^(?:impl(?:\s|<)|(?:pub(?:\([^)]*\))?\s+)?trait\s+)',code,re.M):
         begin=code.index('{',m.end())
@@ -76,6 +83,7 @@ def inventory(path):
     records=[]
     pattern=r'^\s*(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?fn\s+(\w+)'
     for match in re.finditer(pattern,code,re.M):
+        if include_production_suffix and any(a<match.start()<b for a,b in test_modules):continue
         # Semicolons inside array return types, e.g. [&Dock; 3], are not
         # trait-declaration terminators. Scan the signature's bracket depth.
         nesting=[]
@@ -100,7 +108,23 @@ def inventory(path):
     for c in comments:
         c['line']=production.count('\n',0,c['start'])+1
         del c['start'];del c['end']
-    return {'file':str(path),'production_last_line':production.count('\n'),'functions':records,'comments':comments}
+    result={'file':str(path),'production_last_line':production.count('\n'),'functions':records,'comments':comments}
+    if include_production_suffix:
+        spans=[];cursor=0
+        for begin,end in sorted(test_module_spans):
+            if begin>cursor:spans.append((cursor,begin))
+            cursor=max(cursor,end)
+        if cursor<len(production):spans.append((cursor,len(production)))
+        result['production_sections']=[{'start_line':production.count('\n',0,a)+1,'end_line':production.count('\n',0,b)} for a,b in spans]
+        result['production_lines']=sum(production[a:b].count('\n') for a,b in spans)
+        result['production_bytes']=sum(len(production[a:b].encode()) for a,b in spans)
+        result['excluded_inline_test_modules']=[{'start_line':production.count('\n',0,a)+1,'end_line':production.count('\n',0,b)} for a,b in test_module_spans]
+    return result
 
 if __name__=='__main__':
-    print(json.dumps(inventory(sys.argv[1]),indent=2,ensure_ascii=False))
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('path')
+    parser.add_argument('--include-production-suffix',action='store_true',help='Exclude inline test modules in place and include production functions after them.')
+    args=parser.parse_args()
+    print(json.dumps(inventory(args.path,args.include_production_suffix),indent=2,ensure_ascii=False))

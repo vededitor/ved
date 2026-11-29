@@ -153,6 +153,26 @@ def check_page_data_comments():
     print('settingspage: all 24 production-prefix comments and concatenation macro preserved.')
     return True
 
+def check_gitstore_comments():
+    """The ninth source has production code after its inline test module."""
+    inventory=json.loads((ROOT/'docs/git_store_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'docs/git_store_comment_preservation.json').read_text())
+    expected=[(c['line'],c['text']) for c in inventory['comments']]
+    actual=[(c['source_line'],c['text']) for c in ledger['comments']]
+    if len(expected)!=304 or expected!=actual:
+        print('gitstore: expected all 304 production comments');return False
+    suffix={'compute_snapshot','status_from_proto','status_to_proto','unmerged_status_to_proto','tracked_status_to_proto'}
+    actual_suffix={f['rust_name'] for f in inventory['functions'] if f['source_line']>13863 and not f['test_only']}
+    if suffix!=actual_suffix:
+        print('gitstore: production functions after the inline test module are missing');return False
+    for index,comment in enumerate(ledger['comments'],start=1):
+        marker=f"git_store.rs:L{comment['source_line']}:C{index:03d}"
+        block='// '+marker+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
+        if comment['marker']!=marker or block not in (ROOT/comment['v_file']).read_text():
+            print('gitstore: missing comment',marker);return False
+    print('gitstore: all 304 production comments preserved, including the production suffix.')
+    return True
+
 if __name__=='__main__':
     results=[
         check('acpthread','translation_map.json','source_inventory.json'),
@@ -170,5 +190,7 @@ if __name__=='__main__':
         check_editorelement_comments(),
         check('settingspage','page_data_translation_map.json','page_data_source_inventory.json',expected_production_count=124),
         check_page_data_comments(),
+        check('gitstore','git_store_translation_map.json','git_store_source_inventory.json',expected_production_count=386),
+        check_gitstore_comments(),
     ]
     sys.exit(0 if all(results) else 1)

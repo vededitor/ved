@@ -1,5 +1,11 @@
 # Validation
 
+## Ninth source: Git store
+
+The rank-9 translation adds `gitstore`, covering all **386 production function entries**, **58 RPC registrations**, and **304 source comments**. Production code after the inline Rust test module is included; six test/test-support helpers and the inline tests are excluded. All ten source coverage checks pass. The GitStore shared library and combined nine-module executable compile with `-ownership`, and the combined example runs successfully. **All 82 focused GitStore tests pass across five directly compiled suites.**
+
+The [ninth-source validation record](git_store_validation.md) contains source boundaries, compiler and allocator-patch identities, test coverage, native adapter limits, and build results. The independently completed tenth translation and its earlier record below were preserved. The repository now covers ranks 1–10; historical records retain their original scope.
+
 ## Tenth source: settings pages
 
 The rank-10 translation adds `settingspage`, covering all 15 pages, 124 named functions, 481 settings, 14 dynamic groups, 1,178 anonymous closures, and 24 source comments. The complete source/item/comment audits passed. The settings shared library and the combined executable compiled with `-ownership`, and the combined example ran successfully. **No tests were written, ported, or run for this work.**

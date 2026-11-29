@@ -1,0 +1,1829 @@
+{
+  "source": "crates/project/src/git_store.rs",
+  "comments": [
+    {
+      "source_line": 130,
+      "text": "/// Git matches every pathspec against every index entry, so the cost of a",
+      "marker": "git_store.rs:L130:C001",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 131,
+      "text": "/// scoped `git status`/`git diff` grows with the number of paths. On large",
+      "marker": "git_store.rs:L131:C002",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 132,
+      "text": "/// repositories a scan of the whole repository is cheaper than this many paths.",
+      "marker": "git_store.rs:L132:C003",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 176,
+      "text": "/// These operation counts are used to ensure that head and index text",
+      "marker": "git_store.rs:L176:C004",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 177,
+      "text": "/// values read from the git repository are up-to-date with any hunk staging",
+      "marker": "git_store.rs:L177:C005",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 178,
+      "text": "/// operations that have been performed on the BufferDiff.",
+      "marker": "git_store.rs:L178:C006",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 179,
+      "text": "///",
+      "marker": "git_store.rs:L179:C007",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 180,
+      "text": "/// The operation count is incremented immediately when the user initiates a",
+      "marker": "git_store.rs:L180:C008",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 181,
+      "text": "/// hunk stage/unstage operation. Then, upon finishing writing the new index",
+      "marker": "git_store.rs:L181:C009",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 182,
+      "text": "/// text do disk, the `operation count as of write` is updated to reflect",
+      "marker": "git_store.rs:L182:C010",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 183,
+      "text": "/// the operation count that prompted the write.",
+      "marker": "git_store.rs:L183:C011",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 189,
+      "text": "/// The optimistic, in-flight index state: the sole input to the index write,",
+      "marker": "git_store.rs:L189:C012",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 190,
+      "text": "/// expressed relative to the currently-loaded index text (`I0`). Never shown",
+      "marker": "git_store.rs:L190:C013",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 191,
+      "text": "/// to any view (views use per-diff pending hunks). Cleared when a",
+      "marker": "git_store.rs:L191:C014",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 192,
+      "text": "/// recalculation settles.",
+      "marker": "git_store.rs:L192:C015",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 193,
+      "text": "///",
+      "marker": "git_store.rs:L193:C016",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 194,
+      "text": "/// `I0` is immutable for the lifetime of any pending edit (the index text",
+      "marker": "git_store.rs:L194:C017",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 195,
+      "text": "/// buffer is only fast-forwarded when a recalculation settles, which clears",
+      "marker": "git_store.rs:L195:C018",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 196,
+      "text": "/// this state in the same update), so byte offsets stay valid for the whole",
+      "marker": "git_store.rs:L196:C019",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 197,
+      "text": "/// window.",
+      "marker": "git_store.rs:L197:C020",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 233,
+      "text": "/// HEAD and index text.",
+      "marker": "git_store.rs:L233:C021",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 235,
+      "text": "/// Index text.",
+      "marker": "git_store.rs:L235:C022",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 248,
+      "text": "/// Sends this load's result, given the result of loading its `revisions`.",
+      "marker": "git_store.rs:L248:C023",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 264,
+      "text": "// Like `GitRepository::load_index_text`, treats an unreadable index entry as a",
+      "marker": "git_store.rs:L264:C024",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 265,
+      "text": "// missing one, so the unstaged diff still opens.",
+      "marker": "git_store.rs:L265:C025",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 277,
+      "text": "/// Loads all groups' revisions with one `git cat-file` process. One unreadable revision fails the",
+      "marker": "git_store.rs:L277:C026",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 278,
+      "text": "/// whole batch, so after a failure each group is retried in its own process.",
+      "marker": "git_store.rs:L278:C027",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 283,
+      "text": "// `git cat-file --batch` reads one revision per line, so `load_revisions` fails any batch with",
+      "marker": "git_store.rs:L283:C028",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 284,
+      "text": "// a newline in a revision. Loading those groups on their own keeps them from sending every",
+      "marker": "git_store.rs:L284:C029",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 285,
+      "text": "// other group to the retries below.",
+      "marker": "git_store.rs:L285:C030",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 324,
+      "text": "// A batch can hold many texts, so decode them off the main thread.",
+      "marker": "git_store.rs:L324:C031",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 619,
+      "text": "/// Either:",
+      "marker": "git_store.rs:L619:C032",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 620,
+      "text": "/// - the user owns `.git`",
+      "marker": "git_store.rs:L620:C033",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 621,
+      "text": "/// - the user doesn't own `.git`, but has both of:",
+      "marker": "git_store.rs:L621:C034",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 622,
+      "text": "///   - OS-level read permissions",
+      "marker": "git_store.rs:L622:C035",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 623,
+      "text": "///   - the directory is marked as safe (git config safe.directory)",
+      "marker": "git_store.rs:L623:C036",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 626,
+      "text": "/// The user is not the owner of `.git`, and one of the following is true:",
+      "marker": "git_store.rs:L626:C037",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 627,
+      "text": "/// - the directory is not marked as safe (git config safe.directory)",
+      "marker": "git_store.rs:L627:C038",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 628,
+      "text": "/// - the user does not have OS-level read permissions to `.git`",
+      "marker": "git_store.rs:L628:C039",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 769,
+      "text": "/// Absolute path to the directory holding this worktree's Git state.",
+      "marker": "git_store.rs:L769:C040",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 770,
+      "text": "///",
+      "marker": "git_store.rs:L770:C041",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 771,
+      "text": "/// For a linked worktree this is the worktree-specific directory under the",
+      "marker": "git_store.rs:L771:C042",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 772,
+      "text": "/// common Git directory, such as `<main>/.git/worktrees/<name>`.",
+      "marker": "git_store.rs:L772:C043",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 774,
+      "text": "/// Absolute path to the repository's common Git directory.",
+      "marker": "git_store.rs:L774:C044",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 775,
+      "text": "///",
+      "marker": "git_store.rs:L775:C045",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 776,
+      "text": "/// For a normal checkout this is `<work_directory>/.git`. For a linked",
+      "marker": "git_store.rs:L776:C046",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 777,
+      "text": "/// worktree this is the common Git directory shared by all worktrees. If",
+      "marker": "git_store.rs:L777:C047",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 778,
+      "text": "/// that common directory is a bare repository, there may be no main",
+      "marker": "git_store.rs:L778:C048",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 779,
+      "text": "/// worktree path to derive from it.",
+      "marker": "git_store.rs:L779:C049",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 810,
+      "text": "/// Represents the handler of a git cat-file --batch process within Zed",
+      "marker": "git_store.rs:L810:C050",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 811,
+      "text": "/// It's used to lazily fetch commit data as needed (whatever a user is viewing)",
+      "marker": "git_store.rs:L811:C051",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 813,
+      "text": "/// The handler is open and processing requests",
+      "marker": "git_store.rs:L813:C052",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 815,
+      "text": "/// The handler closed because it didn't receive any requests in the last 10s",
+      "marker": "git_store.rs:L815:C053",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 816,
+      "text": "/// or hasn't been open before",
+      "marker": "git_store.rs:L816:C054",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 855,
+      "text": "// For a local repository, holds paths that have had worktree events since the last status scan completed,",
+      "marker": "git_store.rs:L855:C055",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 856,
+      "text": "// and that should be examined during the next status scan.",
+      "marker": "git_store.rs:L856:C056",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 864,
+      "text": "// The most recent diff base load job's loads, and `job_id` just after that job was queued.",
+      "marker": "git_store.rs:L864:C057",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1039,
+      "text": "/// Bool is true when the repository that's updated is the active repository",
+      "marker": "git_store.rs:L1039:C058",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1315,
+      "text": "// The folder opened in Zed isn't necessarily the repo root; it may be",
+      "marker": "git_store.rs:L1315:C059",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1316,
+      "text": "// a subdirectory of it, e.g. opening `~/code/myrepo/backend` when the",
+      "marker": "git_store.rs:L1316:C060",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1317,
+      "text": "// repo lives at `~/code/myrepo`. So match any repo whose work directory",
+      "marker": "git_store.rs:L1317:C061",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1318,
+      "text": "// contains the folder. Nested repos can produce multiple matches, e.g.",
+      "marker": "git_store.rs:L1318:C062",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1319,
+      "text": "// opening `~/code/myrepo/vendor/lib` where `vendor/lib` is a submodule",
+      "marker": "git_store.rs:L1319:C063",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1320,
+      "text": "// matches both `myrepo` and the submodule; `max_by_key` then picks the",
+      "marker": "git_store.rs:L1320:C064",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1321,
+      "text": "// innermost match (the submodule), which the folder actually belongs to.",
+      "marker": "git_store.rs:L1321:C065",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1466,
+      "text": "// If this unstaged diff was first opened as the uncommitted diff's",
+      "marker": "git_store.rs:L1466:C066",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1467,
+      "text": "// secondary, its index text wasn't highlighted. Enable it now and",
+      "marker": "git_store.rs:L1467:C067",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1468,
+      "text": "// recalc so the language gets applied to the deleted (base) side.",
+      "marker": "git_store.rs:L1468:C068",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1523,
+      "text": "/// Opens the staged (HEAD-vs-index) diff for the given buffer, along with",
+      "marker": "git_store.rs:L1523:C069",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1524,
+      "text": "/// the index text buffer that is the diff's main buffer.",
+      "marker": "git_store.rs:L1524:C070",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1585,
+      "text": "/// Stages the worktree changes covered by `worktree_ranges`, acting on the",
+      "marker": "git_store.rs:L1585:C071",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1586,
+      "text": "/// given unstaged (index-vs-worktree) diff. Used by both the unstaged-changes",
+      "marker": "git_store.rs:L1586:C072",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1587,
+      "text": "/// view and the uncommitted (gutter) controls: \"stage\" means the same index",
+      "marker": "git_store.rs:L1587:C073",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1588,
+      "text": "/// change regardless of which view it was invoked from, so callers holding an",
+      "marker": "git_store.rs:L1588:C074",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1589,
+      "text": "/// uncommitted diff pass its unstaged secondary.",
+      "marker": "git_store.rs:L1589:C075",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1590,
+      "text": "///",
+      "marker": "git_store.rs:L1590:C076",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1591,
+      "text": "/// Decomposes the worktree region into the unstaged hunks it covers, so no",
+      "marker": "git_store.rs:L1591:C077",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1592,
+      "text": "/// worktree->index projection is needed. Optimistically suppresses the staged",
+      "marker": "git_store.rs:L1592:C078",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1593,
+      "text": "/// hunks from the unstaged diff and, if the uncommitted diff happens to be",
+      "marker": "git_store.rs:L1593:C079",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1594,
+      "text": "/// open, marks the corresponding uncommitted hunks as staging.",
+      "marker": "git_store.rs:L1594:C080",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1613,
+      "text": "// Decompose: the unstaged hunks the worktree region covers carry the",
+      "marker": "git_store.rs:L1613:C081",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1614,
+      "text": "// index range directly. Sorting by buffer offset also sorts by index",
+      "marker": "git_store.rs:L1614:C082",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1615,
+      "text": "// offset, since the hunks are non-overlapping. We read the raw hunks",
+      "marker": "git_store.rs:L1615:C083",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1616,
+      "text": "// (ignoring optimistic suppression) so that re-staging a hunk that was",
+      "marker": "git_store.rs:L1616:C084",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1617,
+      "text": "// optimistically staged and then unstaged still finds it. The footprints",
+      "marker": "git_store.rs:L1617:C085",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1618,
+      "text": "// let the patch drop earlier edits the region covers even where the raw",
+      "marker": "git_store.rs:L1618:C086",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1619,
+      "text": "// diff is empty (re-staging a hunk that is staged on disk but",
+      "marker": "git_store.rs:L1619:C087",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1620,
+      "text": "// optimistically unstaged).",
+      "marker": "git_store.rs:L1620:C088",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1634,
+      "text": "// The uncommitted hunks the region covers get the optimistic",
+      "marker": "git_store.rs:L1634:C089",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1635,
+      "text": "// \"staging\" secondary status (free cross-view update).",
+      "marker": "git_store.rs:L1635:C090",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1655,
+      "text": "// The worktree file is gone: staging removes it from the index.",
+      "marker": "git_store.rs:L1655:C091",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1706,
+      "text": "/// Unstages the worktree changes covered by `worktree_ranges`, acting on the",
+      "marker": "git_store.rs:L1706:C092",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1707,
+      "text": "/// given uncommitted (HEAD-vs-worktree) diff, invoked from the uncommitted",
+      "marker": "git_store.rs:L1707:C093",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1708,
+      "text": "/// (gutter) controls. Uses the worktree->index projection (the hard part)",
+      "marker": "git_store.rs:L1708:C094",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1709,
+      "text": "/// because the acted-on hunks are HEAD-vs-worktree.",
+      "marker": "git_store.rs:L1709:C095",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1766,
+      "text": "/// Unstages staged (HEAD-vs-index) hunks covered by `index_ranges` (in the",
+      "marker": "git_store.rs:L1766:C096",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1767,
+      "text": "/// index text buffer's coordinates), acting on the given staged diff,",
+      "marker": "git_store.rs:L1767:C097",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1768,
+      "text": "/// invoked from the staged-changes view. The acted-on hunks already carry",
+      "marker": "git_store.rs:L1768:C098",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1769,
+      "text": "/// an index range, so no projection is needed; optimistically suppresses",
+      "marker": "git_store.rs:L1769:C099",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1770,
+      "text": "/// them from the staged diff.",
+      "marker": "git_store.rs:L1770:C100",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1822,
+      "text": "/// Derives the desired index text from the buffer's optimistic patch and",
+      "marker": "git_store.rs:L1822:C101",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1823,
+      "text": "/// schedules the write.",
+      "marker": "git_store.rs:L1823:C102",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1930,
+      "text": "// Remove the entry on failure too, so the next call retries the load.",
+      "marker": "git_store.rs:L1930:C103",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1944,
+      "text": "/// Opens the diff that editors display in the gutter: the uncommitted diff",
+      "marker": "git_store.rs:L1944:C104",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1945,
+      "text": "/// when the diff base is HEAD, otherwise a diff against the base blob.",
+      "marker": "git_store.rs:L1945:C105",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1961,
+      "text": "// The inner `None` means the file was added since the base and",
+      "marker": "git_store.rs:L1961:C106",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 1962,
+      "text": "// diffs against empty content.",
+      "marker": "git_store.rs:L1962:C107",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 2024,
+      "text": "// todo(lw): hot foreground spawn",
+      "marker": "git_store.rs:L2024:C108",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 2160,
+      "text": "// The deleted (base) side of a standalone unstaged diff",
+      "marker": "git_store.rs:L2160:C109",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 2161,
+      "text": "// is the index, so highlight it. The recalc kicked off by",
+      "marker": "git_store.rs:L2161:C110",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 2162,
+      "text": "// `diff_bases_changed` below applies the language.",
+      "marker": "git_store.rs:L2162:C111",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 2240,
+      "text": "/// Whether this buffer's index text is known to match its committed text",
+      "marker": "git_store.rs:L2240:C112",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 2241,
+      "text": "/// without comparing contents, i.e. whether the texts share one allocation.",
+      "marker": "git_store.rs:L2241:C113",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 2242,
+      "text": "/// In a downstream project, this can only be true if the upstream sent",
+      "marker": "git_store.rs:L2242:C114",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 2243,
+      "text": "/// `Mode::IndexMatchesHead`.",
+      "marker": "git_store.rs:L2243:C115",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 2314,
+      "text": "/// Blames a buffer.",
+      "marker": "git_store.rs:L2314:C116",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 2390,
+      "text": "// If we're not in a Git repo, check whether this is a Rust source",
+      "marker": "git_store.rs:L2390:C117",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 2391,
+      "text": "// file in the Cargo registry (presumably opened with go-to-definition",
+      "marker": "git_store.rs:L2391:C118",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 2392,
+      "text": "// from a normal Rust file). If so, we can put together a permalink",
+      "marker": "git_store.rs:L2392:C119",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 2393,
+      "text": "// using crate metadata.",
+      "marker": "git_store.rs:L2393:C120",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 2699,
+      "text": "/// Update our list of repositories and schedule git scans in response to a notification from a worktree,",
+      "marker": "git_store.rs:L2699:C121",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 3035,
+      "text": "// trigger an empty `UpdateRepository` to ensure remote active_repo_id is set correctly",
+      "marker": "git_store.rs:L3035:C122",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 3172,
+      "text": "// Whenever a buffer's file path changes, it's possible that the",
+      "marker": "git_store.rs:L3172:C123",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 3173,
+      "text": "// new path is actually a path that is being tracked by a git",
+      "marker": "git_store.rs:L3173:C124",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 3174,
+      "text": "// repository. In that case, we'll want to update the buffer's",
+      "marker": "git_store.rs:L3174:C125",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 3175,
+      "text": "// `BufferDiffState`, in case it already has one.",
+      "marker": "git_store.rs:L3175:C126",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 3321,
+      "text": "/// The label to show for each repository, disambiguated against every other",
+      "marker": "git_store.rs:L3321:C127",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 3322,
+      "text": "/// repository in the workspace. See [`disambiguated_display_names`].",
+      "marker": "git_store.rs:L3322:C128",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 3338,
+      "text": "/// Returns the main repository working directory for the given worktree.",
+      "marker": "git_store.rs:L3338:C129",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 3339,
+      "text": "/// For normal checkouts this equals the worktree's own path. For linked",
+      "marker": "git_store.rs:L3339:C130",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 3340,
+      "text": "/// worktrees it points back to the main worktree, if one exists. Linked",
+      "marker": "git_store.rs:L3340:C131",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 3341,
+      "text": "/// worktrees attached to a bare repository have no main worktree path.",
+      "marker": "git_store.rs:L3341:C132",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 3479,
+      "text": "// Prevent running git config commands for collab.",
+      "marker": "git_store.rs:L3479:C133",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 3486,
+      "text": "// TODO: Implement this for remote repositories.",
+      "marker": "git_store.rs:L3486:C134",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 4146,
+      "text": "// todo(git_graph) this could happen if the request fails, we should encode an error case",
+      "marker": "git_store.rs:L4146:C135",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 4751,
+      "text": "// In fact, we don't quite know what we're doing here, as we're sending askpass password unencrypted, but..",
+      "marker": "git_store.rs:L4751:C136",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5333,
+      "text": "// Find all repository paths that belong to this repo",
+      "marker": "git_store.rs:L5333:C137",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5340,
+      "text": "// All paths prefixed by a given repo will constitute a continuous range.",
+      "marker": "git_store.rs:L5340:C138",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5358,
+      "text": "// Now, let's filter out the \"duplicate\" entries that were processed by multiple distinct repos.",
+      "marker": "git_store.rs:L5358:C139",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5361,
+      "text": "// Process tasks from the back: iterating backwards allows us to see more-specific paths first.",
+      "marker": "git_store.rs:L5361:C140",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5362,
+      "text": "// We always want to assign a path to it's innermost repository.",
+      "marker": "git_store.rs:L5362:C141",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5533,
+      "text": "/// Whether the index text is known to match the committed text, without",
+      "marker": "git_store.rs:L5533:C142",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5534,
+      "text": "/// comparing their contents. Always true when both texts were set by a",
+      "marker": "git_store.rs:L5534:C143",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5535,
+      "text": "/// single `DiffBasesChange::SetBoth`, which shares one allocation between",
+      "marker": "git_store.rs:L5535:C144",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5536,
+      "text": "/// them. May be false even when the contents are equal, if the texts were",
+      "marker": "git_store.rs:L5536:C145",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5537,
+      "text": "/// loaded separately.",
+      "marker": "git_store.rs:L5537:C146",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5866,
+      "text": "// Dropping BufferDiff can be expensive, so yield back to the event loop",
+      "marker": "git_store.rs:L5866:C147",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5867,
+      "text": "// for a bit",
+      "marker": "git_store.rs:L5867:C148",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5939,
+      "text": "// Dropping BufferDiff can be expensive, so yield back to the event loop",
+      "marker": "git_store.rs:L5939:C149",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5940,
+      "text": "// for a bit",
+      "marker": "git_store.rs:L5940:C150",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5969,
+      "text": "// This checks whether all pending stage/unstage operations",
+      "marker": "git_store.rs:L5969:C151",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5970,
+      "text": "// have quiesced (i.e. both the corresponding write and the",
+      "marker": "git_store.rs:L5970:C152",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5971,
+      "text": "// read of that write have completed). If not, then we cancel",
+      "marker": "git_store.rs:L5971:C153",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5972,
+      "text": "// this recalculation attempt to avoid invalidating pending",
+      "marker": "git_store.rs:L5972:C154",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5973,
+      "text": "// state too quickly; another recalculation will come along",
+      "marker": "git_store.rs:L5973:C155",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 5974,
+      "text": "// later and clear the pending state once the state of the index has settled.",
+      "marker": "git_store.rs:L5974:C156",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6327,
+      "text": "/// Returns the main worktree path for this repository, if one exists.",
+      "marker": "git_store.rs:L6327:C157",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6328,
+      "text": "///",
+      "marker": "git_store.rs:L6328:C158",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6329,
+      "text": "/// Linked worktrees attached to bare repositories do not have a main",
+      "marker": "git_store.rs:L6329:C159",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6330,
+      "text": "/// worktree. For linked worktrees attached to a non-bare repository, the",
+      "marker": "git_store.rs:L6330:C160",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6331,
+      "text": "/// common Git directory is the main worktree's `.git` directory.",
+      "marker": "git_store.rs:L6331:C161",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6346,
+      "text": "/// The path that anchors a linked worktree's location: the main worktree",
+      "marker": "git_store.rs:L6346:C162",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6347,
+      "text": "/// when one exists, otherwise the repository's identity path (relevant for",
+      "marker": "git_store.rs:L6347:C163",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6348,
+      "text": "/// bare repositories).",
+      "marker": "git_store.rs:L6348:C164",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6354,
+      "text": "/// Computes the path where a new linked worktree for this repository",
+      "marker": "git_store.rs:L6354:C165",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6355,
+      "text": "/// would be created, based on the `git.worktree_directory` setting.",
+      "marker": "git_store.rs:L6355:C166",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6389,
+      "text": "/// Returns true if this repository is a linked worktree, that is, one that",
+      "marker": "git_store.rs:L6389:C167",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6390,
+      "text": "/// was created from another worktree.",
+      "marker": "git_store.rs:L6390:C168",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6391,
+      "text": "///",
+      "marker": "git_store.rs:L6391:C169",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6392,
+      "text": "/// Returns `false` for both the main worktree and submodules.",
+      "marker": "git_store.rs:L6392:C170",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6461,
+      "text": "/// This is the name that will be displayed in the repository selector for this repository.",
+      "marker": "git_store.rs:L6461:C171",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6472,
+      "text": "/// Computes the label to show for each of the given repositories: the leaf",
+      "marker": "git_store.rs:L6472:C172",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6473,
+      "text": "/// directory name on its own where that already identifies the repository, and",
+      "marker": "git_store.rs:L6473:C173",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6474,
+      "text": "/// as many parent components as it takes to tell colliding names apart where it",
+      "marker": "git_store.rs:L6474:C174",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6475,
+      "text": "/// does not.",
+      "marker": "git_store.rs:L6475:C175",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6476,
+      "text": "///",
+      "marker": "git_store.rs:L6476:C176",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6477,
+      "text": "/// A workspace that checks every project out into a directory of the same name",
+      "marker": "git_store.rs:L6477:C177",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6478,
+      "text": "/// would otherwise render as a list of identical rows — git submodules parked",
+      "marker": "git_store.rs:L6478:C178",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6479,
+      "text": "/// under `<service>/src`, or worktrees under `<project>/<worktree>`.",
+      "marker": "git_store.rs:L6479:C179",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6484,
+      "text": "// Leaf first, so a depth counts back from the directory name. `Path` would split",
+      "marker": "git_store.rs:L6484:C180",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6485,
+      "text": "// by the host's rules, but a remote project's paths follow the remote's style,",
+      "marker": "git_store.rs:L6485:C181",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6486,
+      "text": "// so split on the project's own separators instead.",
+      "marker": "git_store.rs:L6486:C182",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6493,
+      "text": "// `.` and `..` are not names a label can be built from, and the",
+      "marker": "git_store.rs:L6493:C183",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6494,
+      "text": "// `Path::components` this replaces dropped them too.",
+      "marker": "git_store.rs:L6494:C184",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6498,
+      "text": "// A label is a suffix of the path, never the whole of it, which the root",
+      "marker": "git_store.rs:L6498:C185",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6499,
+      "text": "// is already excluded from; drop a Windows drive prefix for the same",
+      "marker": "git_store.rs:L6499:C186",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6500,
+      "text": "// reason, so a label is never capped at `C:`.",
+      "marker": "git_store.rs:L6500:C187",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6578,
+      "text": "// Record the merge state for newly conflicted paths",
+      "marker": "git_store.rs:L6578:C188",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6587,
+      "text": "// Clear state for paths that are no longer conflicted and for which the merge heads have changed",
+      "marker": "git_store.rs:L6587:C189",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6605,
+      "text": "// The worker awaits its own shared state. Poll this wrapper too, so",
+      "marker": "git_store.rs:L6605:C190",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6606,
+      "text": "// auto-fetch does not depend on a manual operation initializing it first.",
+      "marker": "git_store.rs:L6606:C191",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6657,
+      "text": "// Loads queued on the old worker are canceled with it, so later loads need a new job.",
+      "marker": "git_store.rs:L6657:C192",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6808,
+      "text": "// scan id greater than 2 means the initial snapshot was calculated,",
+      "marker": "git_store.rs:L6808:C193",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6809,
+      "text": "// otherwise we don't need to refresh the graph state",
+      "marker": "git_store.rs:L6809:C194",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6816,
+      "text": "// Tags are only changed by explicit user actions, never during the initial scan.",
+      "marker": "git_store.rs:L6816:C195",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 6920,
+      "text": "// A buffer whose texts fail to load keeps its current diff bases.",
+      "marker": "git_store.rs:L6920:C196",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 7238,
+      "text": "/// Restores `paths` in the working tree.",
+      "marker": "git_store.rs:L7238:C197",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 7239,
+      "text": "///",
+      "marker": "git_store.rs:L7239:C198",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 7240,
+      "text": "/// With `Some(commit)`, the index and working tree are reset to that commit,",
+      "marker": "git_store.rs:L7240:C199",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 7241,
+      "text": "/// discarding staged and unstaged changes. With `None`, only the working tree",
+      "marker": "git_store.rs:L7241:C200",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 7242,
+      "text": "/// is restored from the index, so staged changes are kept.",
+      "marker": "git_store.rs:L7242:C201",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 8428,
+      "text": "// `is_created` rather than `is_untracked`, so that staging a new file does not",
+      "marker": "git_store.rs:L8428:C202",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 8429,
+      "text": "// move it out of the untracked set: `git add` makes it `Tracked { Added }`, but",
+      "marker": "git_store.rs:L8429:C203",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 8430,
+      "text": "// the panel still lists it under \"Untracked\" and the user expects it left alone.",
+      "marker": "git_store.rs:L8430:C204",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 8437,
+      "text": "// An empty pathspec would make `git stash push` stash everything.",
+      "marker": "git_store.rs:L8437:C205",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 8700,
+      "text": "// TODO would be nice to not have to do this manually",
+      "marker": "git_store.rs:L8700:C206",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 8734,
+      "text": "// Kept for wire compatibility: older remote clients run the pre-commit hook explicitly",
+      "marker": "git_store.rs:L8734:C207",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 8735,
+      "text": "// via `proto::RunGitHook` before committing. New code lets `git commit` run hooks itself.",
+      "marker": "git_store.rs:L8735:C208",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 8736,
+      "text": "//",
+      "marker": "git_store.rs:L8736:C209",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 8737,
+      "text": "// TODO: remove together with `proto::RunGitHook` once all supported peers commit without",
+      "marker": "git_store.rs:L8737:C210",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 8738,
+      "text": "// sending it (see the deprecation note on the message in git.proto).",
+      "marker": "git_store.rs:L8738:C211",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 8879,
+      "text": "// Re-checked every tick rather than once up front, because a",
+      "marker": "git_store.rs:L8879:C212",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 8880,
+      "text": "// repository can be trusted (or restricted) at any point in the",
+      "marker": "git_store.rs:L8880:C213",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 8881,
+      "text": "// session.",
+      "marker": "git_store.rs:L8881:C214",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9099,
+      "text": "// TODO would be nice to not have to do this manually",
+      "marker": "git_store.rs:L9099:C215",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9449,
+      "text": "/// If this is a linked worktree (*NOT* the main checkout of a repository),",
+      "marker": "git_store.rs:L9449:C216",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9450,
+      "text": "/// returns the path for the linked worktree.",
+      "marker": "git_store.rs:L9450:C217",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9451,
+      "text": "///",
+      "marker": "git_store.rs:L9451:C218",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9452,
+      "text": "/// Returns None if this is the main checkout.",
+      "marker": "git_store.rs:L9452:C219",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9546,
+      "text": "/// Returns the creation time of a linked worktree's git metadata",
+      "marker": "git_store.rs:L9546:C220",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9547,
+      "text": "/// directory. See [`GitRepository::worktree_created_at`]. For remote",
+      "marker": "git_store.rs:L9547:C221",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9548,
+      "text": "/// projects the stat runs on the remote host, where the worktree's",
+      "marker": "git_store.rs:L9548:C222",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9549,
+      "text": "/// filesystem lives.",
+      "marker": "git_store.rs:L9549:C223",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9809,
+      "text": "// When forcing, delete the worktree directory ourselves before",
+      "marker": "git_store.rs:L9809:C224",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9810,
+      "text": "// invoking git. `git worktree remove` can remove the admin",
+      "marker": "git_store.rs:L9810:C225",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9811,
+      "text": "// metadata in `.git/worktrees/<name>` but fail to delete the",
+      "marker": "git_store.rs:L9811:C226",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9812,
+      "text": "// working directory (it continues past directory-removal errors),",
+      "marker": "git_store.rs:L9812:C227",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9813,
+      "text": "// leaving an orphaned folder on disk. Deleting first guarantees",
+      "marker": "git_store.rs:L9813:C228",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9814,
+      "text": "// the directory is gone, and `git worktree remove --force`",
+      "marker": "git_store.rs:L9814:C229",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9815,
+      "text": "// tolerates a missing working tree while cleaning up the admin",
+      "marker": "git_store.rs:L9815:C230",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9816,
+      "text": "// entry. We keep this inside the `Local` arm so that for remote",
+      "marker": "git_store.rs:L9816:C231",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9817,
+      "text": "// projects the deletion runs on the remote machine (where the",
+      "marker": "git_store.rs:L9817:C232",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9818,
+      "text": "// `GitRemoveWorktree` RPC is handled against the local repo on",
+      "marker": "git_store.rs:L9818:C233",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9819,
+      "text": "// the headless server) using its own filesystem.",
+      "marker": "git_store.rs:L9819:C234",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9820,
+      "text": "//",
+      "marker": "git_store.rs:L9820:C235",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9821,
+      "text": "// After a successful removal, also delete any empty ancestor",
+      "marker": "git_store.rs:L9821:C236",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9822,
+      "text": "// directories between the worktree path and the configured",
+      "marker": "git_store.rs:L9822:C237",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9823,
+      "text": "// base directory used when creating linked worktrees.",
+      "marker": "git_store.rs:L9823:C238",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9824,
+      "text": "//",
+      "marker": "git_store.rs:L9824:C239",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9825,
+      "text": "// Non-force removals are left untouched before git runs:",
+      "marker": "git_store.rs:L9825:C240",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9826,
+      "text": "// `git worktree remove` must see the dirty working tree to",
+      "marker": "git_store.rs:L9826:C241",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9827,
+      "text": "// refuse the operation.",
+      "marker": "git_store.rs:L9827:C242",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9952,
+      "text": "// Older servers ignore `includes_worktree` and use the existing fields,",
+      "marker": "git_store.rs:L9952:C243",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 9953,
+      "text": "// so HEAD keeps this request valid as a committed-only fallback.",
+      "marker": "git_store.rs:L9953:C244",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10237,
+      "text": "// We don't store any merge head state for downstream projects; the upstream",
+      "marker": "git_store.rs:L10237:C245",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10238,
+      "text": "// will track it and we will just get the updated conflicts",
+      "marker": "git_store.rs:L10238:C246",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10493,
+      "text": "// Joining only the most recently queued job keeps loads ordered with other git jobs.",
+      "marker": "git_store.rs:L10493:C247",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10501,
+      "text": "// The job owns the only `Rc`, so its loads are canceled if it's dropped without running,",
+      "marker": "git_store.rs:L10501:C248",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10502,
+      "text": "// and no load can join once it starts.",
+      "marker": "git_store.rs:L10502:C249",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10597,
+      "text": "/// Bypasses the serial git job queue: blobs are content-addressed, so this read",
+      "marker": "git_store.rs:L10597:C250",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10598,
+      "text": "/// doesn't depend on the status snapshot, and a diff issues one per changed file.",
+      "marker": "git_store.rs:L10598:C251",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10771,
+      "text": "/// currently running git command and when it started",
+      "marker": "git_store.rs:L10771:C252",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10853,
+      "text": "// TODO: Correctly handle remote repositories, where the user",
+      "marker": "git_store.rs:L10853:C253",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10854,
+      "text": "// that's running the Zed remote may not own the `.git/`",
+      "marker": "git_store.rs:L10854:C254",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10855,
+      "text": "// directory. For now we just return `GitAccess::Yes` so that",
+      "marker": "git_store.rs:L10855:C255",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10856,
+      "text": "// remoting continues working as expected.",
+      "marker": "git_store.rs:L10856:C256",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10891,
+      "text": "/// If `path` is a git linked worktree checkout, resolves it to the main",
+      "marker": "git_store.rs:L10891:C257",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10892,
+      "text": "/// repository's identity path. For regular linked worktrees this is the main",
+      "marker": "git_store.rs:L10892:C258",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10893,
+      "text": "/// repository's working directory; for linked worktrees backed by a bare repo",
+      "marker": "git_store.rs:L10893:C259",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10894,
+      "text": "/// such as `.bare`, this is the parent project directory users think of as the",
+      "marker": "git_store.rs:L10894:C260",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10895,
+      "text": "/// repository root. Returns `None` if `path` is a normal repository, not a git",
+      "marker": "git_store.rs:L10895:C261",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10896,
+      "text": "/// repo, or if resolution fails.",
+      "marker": "git_store.rs:L10896:C262",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10897,
+      "text": "///",
+      "marker": "git_store.rs:L10897:C263",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10898,
+      "text": "/// Resolution works by:",
+      "marker": "git_store.rs:L10898:C264",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10899,
+      "text": "/// 1. Reading the `.git` file to get the `gitdir:` pointer",
+      "marker": "git_store.rs:L10899:C265",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10900,
+      "text": "/// 2. Following that to the worktree-specific git directory",
+      "marker": "git_store.rs:L10900:C266",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10901,
+      "text": "/// 3. Reading the `commondir` file to find the shared `.git` directory",
+      "marker": "git_store.rs:L10901:C267",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10902,
+      "text": "/// 4. Deriving the main repo's identity path from the common dir",
+      "marker": "git_store.rs:L10902:C268",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10907,
+      "text": "// Normal repo, not a linked worktree",
+      "marker": "git_store.rs:L10907:C269",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10909,
+      "text": "// It's a .git file — parse the gitdir: pointer",
+      "marker": "git_store.rs:L10909:C270",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10913,
+      "text": "// Submodules also use a `.git` file, but they are independent projects whose",
+      "marker": "git_store.rs:L10913:C271",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10914,
+      "text": "// identity is their own working directory (`path`), not the superproject's",
+      "marker": "git_store.rs:L10914:C272",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10915,
+      "text": "// `.git/modules/<name>` git dir. Leave them unresolved.",
+      "marker": "git_store.rs:L10915:C273",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10919,
+      "text": "// Read commondir to find the main .git directory",
+      "marker": "git_store.rs:L10919:C274",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10928,
+      "text": "/// Validates that the resolved worktree directory is acceptable:",
+      "marker": "git_store.rs:L10928:C275",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10929,
+      "text": "/// - The setting must not be an absolute path.",
+      "marker": "git_store.rs:L10929:C276",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10930,
+      "text": "/// - The resolved path must be either a subdirectory of the working",
+      "marker": "git_store.rs:L10930:C277",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10931,
+      "text": "///   directory or a subdirectory of its parent (i.e., a sibling).",
+      "marker": "git_store.rs:L10931:C278",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10932,
+      "text": "///",
+      "marker": "git_store.rs:L10932:C279",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10933,
+      "text": "/// Returns `Ok(resolved_path)` or an error with a user-facing message.",
+      "marker": "git_store.rs:L10933:C280",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10939,
+      "text": "// Check the original setting before trimming, since a path like \"///\"",
+      "marker": "git_store.rs:L10939:C281",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10940,
+      "text": "// is absolute but becomes \"\" after stripping trailing separators.",
+      "marker": "git_store.rs:L10940:C282",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 10941,
+      "text": "// Use `has_root` here because `/tmp/worktrees` is also not a relative path",
+      "marker": "git_store.rs:L10941:C283",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 11021,
+      "text": "/// Returns the repository's identity path given its common Git directory.",
+      "marker": "git_store.rs:L11021:C284",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 11022,
+      "text": "///",
+      "marker": "git_store.rs:L11022:C285",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 11023,
+      "text": "/// This is the canonical, on-disk path used for project grouping and as the",
+      "marker": "git_store.rs:L11023:C286",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 11024,
+      "text": "/// basis for display names. The goal is to return the directory the user",
+      "marker": "git_store.rs:L11024:C287",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 11025,
+      "text": "/// thinks of as \"the project\":",
+      "marker": "git_store.rs:L11025:C288",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 11026,
+      "text": "///",
+      "marker": "git_store.rs:L11026:C289",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 11027,
+      "text": "/// - If `common_dir`'s last component starts with `.` (e.g. `.git` for a",
+      "marker": "git_store.rs:L11027:C290",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 11028,
+      "text": "///   normal checkout, or `.bare` for a bare clone), the parent directory is",
+      "marker": "git_store.rs:L11028:C291",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 11029,
+      "text": "///   returned. Both of these are internal Git directories; the parent is the",
+      "marker": "git_store.rs:L11029:C292",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 11030,
+      "text": "///   meaningful project root.",
+      "marker": "git_store.rs:L11030:C293",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 11031,
+      "text": "/// - Otherwise (e.g. `zed.git` for a bare clone), `common_dir` itself is",
+      "marker": "git_store.rs:L11031:C294",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 11032,
+      "text": "///   returned — it is already a meaningful on-disk path.",
+      "marker": "git_store.rs:L11032:C295",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 11044,
+      "text": "/// Returns a short name for a linked worktree suitable for UI display",
+      "marker": "git_store.rs:L11044:C296",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 11045,
+      "text": "///",
+      "marker": "git_store.rs:L11045:C297",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 11046,
+      "text": "/// Uses the main worktree path to come up with a short name that disambiguates",
+      "marker": "git_store.rs:L11046:C298",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 11047,
+      "text": "/// the linked worktree from the main worktree.",
+      "marker": "git_store.rs:L11047:C299",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 11110,
+      "text": "// Delta appends `-2`, `-3`, … to a mount path that is taken, so that suffix tells two checkouts of one namespace apart.",
+      "marker": "git_store.rs:L11110:C300",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 13865,
+      "text": "/// This snapshot computes the repository state on the foreground thread while",
+      "marker": "git_store.rs:L13865:C301",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 13866,
+      "text": "/// running the git commands on the background thread. We update branch, head,",
+      "marker": "git_store.rs:L13866:C302",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 13867,
+      "text": "/// remotes, and worktrees first so the UI can react sooner, then compute file",
+      "marker": "git_store.rs:L13867:C303",
+      "v_file": "gitstore/source_comments.v"
+    },
+    {
+      "source_line": 13868,
+      "text": "/// state and emit those events immediately after.",
+      "marker": "git_store.rs:L13868:C304",
+      "v_file": "gitstore/source_comments.v"
+    }
+  ]
+}

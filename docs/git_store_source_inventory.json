@@ -1,0 +1,4542 @@
+{
+  "file": "crates/project/src/git_store.rs",
+  "production_last_line": 14193,
+  "functions": [
+    {
+      "rust_owner": "impl ParkedRepository",
+      "rust_name": "work_directory_abs_path",
+      "source_line": 146,
+      "end_line": 148,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "pending_hunks",
+      "source_line": 208,
+      "end_line": 224,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiffBaseLoad",
+      "rust_name": "revisions",
+      "source_line": 240,
+      "end_line": 246,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiffBaseLoad",
+      "rust_name": "finish",
+      "source_line": 248,
+      "end_line": 274,
+      "test_only": false,
+      "body_comments": [
+        "// Like `GitRepository::load_index_text`, treats an unreadable index entry as a",
+        "// missing one, so the unstaged diff still opens."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "load_revision_groups",
+      "source_line": 277,
+      "end_line": 319,
+      "test_only": false,
+      "body_comments": [
+        "// `git cat-file --batch` reads one revision per line, so `load_revisions` fails any batch with",
+        "// a newline in a revision. Loading those groups on their own keeps them from sending every",
+        "// other group to the retries below."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "load_diff_bases",
+      "source_line": 321,
+      "end_line": 378,
+      "test_only": false,
+      "body_comments": [
+        "// A batch can hold many texts, so decode them off the main thread."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "decode_git_text",
+      "source_line": 380,
+      "end_line": 387,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CommitFile",
+      "rust_name": "status",
+      "source_line": 404,
+      "end_line": 410,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "decode_commit_diff",
+      "source_line": 413,
+      "end_line": 466,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiffOperations for GitDiffOperations",
+      "rust_name": "supports_staging",
+      "source_line": 493,
+      "end_line": 495,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiffOperations for GitDiffOperations",
+      "rust_name": "supports_unstaging",
+      "source_line": 497,
+      "end_line": 499,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiffOperations for GitDiffOperations",
+      "rust_name": "supports_restore",
+      "source_line": 501,
+      "end_line": 503,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiffOperations for GitDiffOperations",
+      "rust_name": "stage",
+      "source_line": 505,
+      "end_line": 528,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiffOperations for GitDiffOperations",
+      "rust_name": "unstage",
+      "source_line": 530,
+      "end_line": 546,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl IndexTextFile",
+      "rust_name": "new",
+      "source_line": 559,
+      "end_line": 568,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for IndexTextFile",
+      "rust_name": "as_local",
+      "source_line": 572,
+      "end_line": 574,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for IndexTextFile",
+      "rust_name": "disk_state",
+      "source_line": 576,
+      "end_line": 578,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for IndexTextFile",
+      "rust_name": "path",
+      "source_line": 580,
+      "end_line": 582,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for IndexTextFile",
+      "rust_name": "full_path",
+      "source_line": 584,
+      "end_line": 586,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for IndexTextFile",
+      "rust_name": "path_style",
+      "source_line": 588,
+      "end_line": 590,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for IndexTextFile",
+      "rust_name": "file_name",
+      "source_line": 592,
+      "end_line": 594,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for IndexTextFile",
+      "rust_name": "worktree_id",
+      "source_line": 596,
+      "end_line": 598,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for IndexTextFile",
+      "rust_name": "to_proto",
+      "source_line": 600,
+      "end_line": 610,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl language::File for IndexTextFile",
+      "rust_name": "is_private",
+      "source_line": 612,
+      "end_line": 614,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl StatusEntry",
+      "rust_name": "to_proto",
+      "source_line": 669,
+      "end_line": 694,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TryFrom<proto::StatusEntry> for StatusEntry",
+      "rust_name": "try_from",
+      "source_line": 700,
+      "end_line": 726,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::Item for StatusEntry",
+      "rust_name": "summary",
+      "source_line": 732,
+      "end_line": 737,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl sum_tree::KeyedItem for StatusEntry",
+      "rust_name": "key",
+      "source_line": 743,
+      "end_line": 745,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Default for AutoFetchState",
+      "rust_name": "default",
+      "source_line": 882,
+      "end_line": 888,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemoteAskPassOperation",
+      "rust_name": "new",
+      "source_line": 904,
+      "end_line": 917,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Drop for RemoteAskPassOperation",
+      "rust_name": "drop",
+      "source_line": 921,
+      "end_line": 924,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::ops::Deref for Repository",
+      "rust_name": "deref",
+      "source_line": 930,
+      "end_line": 932,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LocalRepositoryState",
+      "rust_name": "new",
+      "source_line": 943,
+      "end_line": 982,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PermalinkTarget",
+      "rust_name": "selection",
+      "source_line": 1006,
+      "end_line": 1011,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "local",
+      "source_line": 1069,
+      "end_line": 1152,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "remote",
+      "source_line": 1154,
+      "end_line": 1171,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "new",
+      "source_line": 1173,
+      "end_line": 1213,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "set_project",
+      "source_line": 1215,
+      "end_line": 1217,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "init",
+      "source_line": 1219,
+      "end_line": 1278,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "is_local",
+      "source_line": 1280,
+      "end_line": 1282,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "set_active_repo_id",
+      "source_line": 1284,
+      "end_line": 1289,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "set_active_repo_for_path",
+      "source_line": 1291,
+      "end_line": 1295,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "set_active_repo_for_worktree",
+      "source_line": 1297,
+      "end_line": 1331,
+      "test_only": false,
+      "body_comments": [
+        "// The folder opened in Zed isn't necessarily the repo root; it may be",
+        "// a subdirectory of it, e.g. opening `~/code/myrepo/backend` when the",
+        "// repo lives at `~/code/myrepo`. So match any repo whose work directory",
+        "// contains the folder. Nested repos can produce multiple matches, e.g.",
+        "// opening `~/code/myrepo/vendor/lib` where `vendor/lib` is a submodule",
+        "// matches both `myrepo` and the submodule; `max_by_key` then picks the",
+        "// innermost match (the submodule), which the folder actually belongs to."
+      ]
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "shared",
+      "source_line": 1333,
+      "end_line": 1412,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "unshared",
+      "source_line": 1414,
+      "end_line": 1430,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "forget_shared_diffs_for",
+      "source_line": 1432,
+      "end_line": 1434,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "active_repository",
+      "source_line": 1436,
+      "end_line": 1440,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "file_is_symlink",
+      "source_line": 1442,
+      "end_line": 1447,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "buffer_is_symlink",
+      "source_line": 1449,
+      "end_line": 1451,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "open_unstaged_diff",
+      "source_line": 1453,
+      "end_line": 1521,
+      "test_only": false,
+      "body_comments": [
+        "// If this unstaged diff was first opened as the uncommitted diff's",
+        "// secondary, its index text wasn't highlighted. Enable it now and",
+        "// recalc so the language gets applied to the deleted (base) side."
+      ]
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "open_staged_diff",
+      "source_line": 1523,
+      "end_line": 1583,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "stage_hunks",
+      "source_line": 1585,
+      "end_line": 1704,
+      "test_only": false,
+      "body_comments": [
+        "// Decompose: the unstaged hunks the worktree region covers carry the",
+        "// index range directly. Sorting by buffer offset also sorts by index",
+        "// offset, since the hunks are non-overlapping. We read the raw hunks",
+        "// (ignoring optimistic suppression) so that re-staging a hunk that was",
+        "// optimistically staged and then unstaged still finds it. The footprints",
+        "// let the patch drop earlier edits the region covers even where the raw",
+        "// diff is empty (re-staging a hunk that is staged on disk but",
+        "// optimistically unstaged).",
+        "// The uncommitted hunks the region covers get the optimistic",
+        "// \"staging\" secondary status (free cross-view update).",
+        "// The worktree file is gone: staging removes it from the index."
+      ]
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "unstage_uncommitted_hunks",
+      "source_line": 1706,
+      "end_line": 1764,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "unstage_staged_hunks",
+      "source_line": 1766,
+      "end_line": 1820,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "write_optimistic_index",
+      "source_line": 1822,
+      "end_line": 1833,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "open_diff_since",
+      "source_line": 1835,
+      "end_line": 1942,
+      "test_only": false,
+      "body_comments": [
+        "// Remove the entry on failure too, so the next call retries the load."
+      ]
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "open_display_diff",
+      "source_line": 1944,
+      "end_line": 1977,
+      "test_only": false,
+      "body_comments": [
+        "// The inner `None` means the file was added since the base and",
+        "// diffs against empty content."
+      ]
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "open_uncommitted_diff",
+      "source_line": 1980,
+      "end_line": 2035,
+      "test_only": false,
+      "body_comments": [
+        "// todo(lw): hot foreground spawn"
+      ]
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "open_diff_internal",
+      "source_line": 2038,
+      "end_line": 2224,
+      "test_only": false,
+      "body_comments": [
+        "// The deleted (base) side of a standalone unstaged diff",
+        "// is the index, so highlight it. The recalc kicked off by",
+        "// `diff_bases_changed` below applies the language."
+      ]
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "get_unstaged_diff",
+      "source_line": 2226,
+      "end_line": 2229,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "get_uncommitted_diff",
+      "source_line": 2231,
+      "end_line": 2238,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "index_matches_head_for_buffer",
+      "source_line": 2245,
+      "end_line": 2249,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "open_conflict_set",
+      "source_line": 2251,
+      "end_line": 2303,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "project_path_git_status",
+      "source_line": 2305,
+      "end_line": 2312,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "blame_buffer",
+      "source_line": 2314,
+      "end_line": 2359,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "get_permalink_to_line",
+      "source_line": 2361,
+      "end_line": 2412,
+      "test_only": false,
+      "body_comments": [
+        "// If we're not in a Git repo, check whether this is a Rust source",
+        "// file in the Cargo registry (presumably opened with go-to-definition",
+        "// from a normal Rust file). If so, we can put together a permalink",
+        "// using crate metadata."
+      ]
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "get_file_permalink",
+      "source_line": 2414,
+      "end_line": 2429,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "build_permalink",
+      "source_line": 2431,
+      "end_line": 2504,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "downstream_client",
+      "source_line": 2506,
+      "end_line": 2519,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "upstream_client",
+      "source_line": 2521,
+      "end_line": 2528,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "on_worktree_store_event",
+      "source_line": 2530,
+      "end_line": 2628,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "select_fallback_active_repository",
+      "source_line": 2630,
+      "end_line": 2633,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "on_repository_event",
+      "source_line": 2635,
+      "end_line": 2678,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "on_jobs_updated",
+      "source_line": 2680,
+      "end_line": 2682,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "repository_is_trusted",
+      "source_line": 2684,
+      "end_line": 2697,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "update_repositories_from_worktree",
+      "source_line": 2699,
+      "end_line": 2834,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "retarget_parked_repositories",
+      "source_line": 2836,
+      "end_line": 2881,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "should_park_repository",
+      "source_line": 2883,
+      "end_line": 2920,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "parking_enabled",
+      "source_line": 2922,
+      "end_line": 2930,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "take_parked_at",
+      "source_line": 2932,
+      "end_line": 2943,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "activate_parked_repositories",
+      "source_line": 2945,
+      "end_line": 2960,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "activate_parked_repositories_where_parking_disabled",
+      "source_line": 2962,
+      "end_line": 2976,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "register_local_repository",
+      "source_line": 2978,
+      "end_line": 3056,
+      "test_only": false,
+      "body_comments": [
+        "// trigger an empty `UpdateRepository` to ensure remote active_repo_id is set correctly"
+      ]
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "activate_parked_repositories_under",
+      "source_line": 3058,
+      "end_line": 3071,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "parked_repositories",
+      "source_line": 3074,
+      "end_line": 3076,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "activate_all_parked_repositories",
+      "source_line": 3079,
+      "end_line": 3081,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "activate_parked_repositories_for_buffer",
+      "source_line": 3083,
+      "end_line": 3101,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "on_trusted_worktrees_event",
+      "source_line": 3103,
+      "end_line": 3134,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "on_buffer_store_event",
+      "source_line": 3136,
+      "end_line": 3215,
+      "test_only": false,
+      "body_comments": [
+        "// Whenever a buffer's file path changes, it's possible that the",
+        "// new path is actually a path that is being tracked by a git",
+        "// repository. In that case, we'll want to update the buffer's",
+        "// `BufferDiffState`, in case it already has one."
+      ]
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "recalculate_buffer_diffs",
+      "source_line": 3217,
+      "end_line": 3241,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "write_index_text_for_buffer_id",
+      "source_line": 3243,
+      "end_line": 3293,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "local_worktree_git_repos_changed",
+      "source_line": 3295,
+      "end_line": 3315,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "repositories",
+      "source_line": 3317,
+      "end_line": 3319,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "display_names",
+      "source_line": 3321,
+      "end_line": 3336,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "original_repo_path_for_worktree",
+      "source_line": 3338,
+      "end_line": 3362,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "status_for_buffer_id",
+      "source_line": 3364,
+      "end_line": 3368,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "repository_and_path_for_buffer_id",
+      "source_line": 3370,
+      "end_line": 3378,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "repository_and_path_for_project_path",
+      "source_line": 3380,
+      "end_line": 3393,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "git_init",
+      "source_line": 3395,
+      "end_line": 3426,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "git_clone",
+      "source_line": 3428,
+      "end_line": 3467,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "git_config",
+      "source_line": 3469,
+      "end_line": 3492,
+      "test_only": false,
+      "body_comments": [
+        "// Prevent running git config commands for collab.",
+        "// TODO: Implement this for remote repositories."
+      ]
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_update_repository",
+      "source_line": 3494,
+      "end_line": 3560,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_remove_repository",
+      "source_line": 3562,
+      "end_line": 3583,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_git_init",
+      "source_line": 3585,
+      "end_line": 3596,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_git_clone",
+      "source_line": 3598,
+      "end_line": 3612,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_fetch",
+      "source_line": 3614,
+      "end_line": 3643,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_push",
+      "source_line": 3645,
+      "end_line": 3691,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_pull",
+      "source_line": 3693,
+      "end_line": 3723,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_stage",
+      "source_line": 3725,
+      "end_line": 3746,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_unstage",
+      "source_line": 3748,
+      "end_line": 3770,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_stash",
+      "source_line": 3772,
+      "end_line": 3805,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_stash_pop",
+      "source_line": 3807,
+      "end_line": 3823,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_stash_apply",
+      "source_line": 3825,
+      "end_line": 3841,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_stash_drop",
+      "source_line": 3843,
+      "end_line": 3859,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_set_index_text",
+      "source_line": 3861,
+      "end_line": 3900,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_run_hook",
+      "source_line": 3902,
+      "end_line": 3916,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_commit",
+      "source_line": 3918,
+      "end_line": 3957,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_get_remotes",
+      "source_line": 3959,
+      "end_line": 3990,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_get_worktrees",
+      "source_line": 3992,
+      "end_line": 4012,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_create_worktree",
+      "source_line": 4014,
+      "end_line": 4043,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_remove_worktree",
+      "source_line": 4045,
+      "end_line": 4062,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_rename_worktree",
+      "source_line": 4064,
+      "end_line": 4081,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_worktree_created_at",
+      "source_line": 4083,
+      "end_line": 4101,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_get_head_sha",
+      "source_line": 4103,
+      "end_line": 4116,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_get_commit_data",
+      "source_line": 4118,
+      "end_line": 4165,
+      "test_only": false,
+      "body_comments": [
+        "// todo(git_graph) this could happen if the request fails, we should encode an error case"
+      ]
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_get_initial_graph_data",
+      "source_line": 4167,
+      "end_line": 4264,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_search_commits",
+      "source_line": 4266,
+      "end_line": 4321,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_edit_ref",
+      "source_line": 4323,
+      "end_line": 4357,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_repair_worktrees",
+      "source_line": 4359,
+      "end_line": 4374,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_get_branches",
+      "source_line": 4376,
+      "end_line": 4396,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_get_default_branch",
+      "source_line": 4397,
+      "end_line": 4413,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_create_branch",
+      "source_line": 4414,
+      "end_line": 4431,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_change_branch",
+      "source_line": 4433,
+      "end_line": 4449,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_rename_branch",
+      "source_line": 4451,
+      "end_line": 4468,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_create_remote",
+      "source_line": 4470,
+      "end_line": 4487,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_delete_branch",
+      "source_line": 4489,
+      "end_line": 4507,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_remove_remote",
+      "source_line": 4509,
+      "end_line": 4525,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_show",
+      "source_line": 4527,
+      "end_line": 4553,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_create_archive_checkpoint",
+      "source_line": 4555,
+      "end_line": 4573,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_restore_archive_checkpoint",
+      "source_line": 4575,
+      "end_line": 4592,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_load_commit_diff",
+      "source_line": 4594,
+      "end_line": 4624,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_reset",
+      "source_line": 4626,
+      "end_line": 4645,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_checkout_files",
+      "source_line": 4647,
+      "end_line": 4668,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_add_path_to_gitignore",
+      "source_line": 4670,
+      "end_line": 4685,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_add_path_to_git_info_exclude",
+      "source_line": 4687,
+      "end_line": 4702,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_open_commit_message_buffer",
+      "source_line": 4704,
+      "end_line": 4733,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_askpass",
+      "source_line": 4735,
+      "end_line": 4755,
+      "test_only": false,
+      "body_comments": [
+        "// In fact, we don't quite know what we're doing here, as we're sending askpass password unencrypted, but.."
+      ]
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_check_for_pushed_commits",
+      "source_line": 4757,
+      "end_line": 4776,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_git_diff",
+      "source_line": 4778,
+      "end_line": 4810,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_tree_diff",
+      "source_line": 4812,
+      "end_line": 4866,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_get_blob_content",
+      "source_line": 4868,
+      "end_line": 4883,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_load_commit_template",
+      "source_line": 4885,
+      "end_line": 4901,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_open_unstaged_diff",
+      "source_line": 4903,
+      "end_line": 4925,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_open_uncommitted_diff",
+      "source_line": 4927,
+      "end_line": 4971,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_update_diff_bases",
+      "source_line": 4973,
+      "end_line": 4990,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_blame_buffer",
+      "source_line": 4992,
+      "end_line": 5013,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_blame_buffer_at_revision",
+      "source_line": 5015,
+      "end_line": 5046,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_get_permalink_to_line",
+      "source_line": 5048,
+      "end_line": 5073,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "handle_get_file_permalink",
+      "source_line": 5075,
+      "end_line": 5092,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "repository_for_request",
+      "source_line": 5094,
+      "end_line": 5105,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "repo_snapshots",
+      "source_line": 5107,
+      "end_line": 5112,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "display_repo_snapshots",
+      "source_line": 5114,
+      "end_line": 5130,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "diff_base",
+      "source_line": 5132,
+      "end_line": 5134,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "set_diff_base",
+      "source_line": 5136,
+      "end_line": 5149,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "display_status_for_buffer_id",
+      "source_line": 5151,
+      "end_line": 5158,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "display_status_for_project_path",
+      "source_line": 5160,
+      "end_line": 5167,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "display_status",
+      "source_line": 5169,
+      "end_line": 5186,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "display_diff_for_repo",
+      "source_line": 5188,
+      "end_line": 5194,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "ensure_display_diff",
+      "source_line": 5196,
+      "end_line": 5239,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "refresh_diff_base_for_repo",
+      "source_line": 5241,
+      "end_line": 5274,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "coalesce_repo_paths",
+      "source_line": 5276,
+      "end_line": 5291,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "limit_repo_paths",
+      "source_line": 5293,
+      "end_line": 5299,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GitStore",
+      "rust_name": "process_updated_entries",
+      "source_line": 5301,
+      "end_line": 5383,
+      "test_only": false,
+      "body_comments": [
+        "// Find all repository paths that belong to this repo",
+        "// All paths prefixed by a given repo will constitute a continuous range.",
+        "// Now, let's filter out the \"duplicate\" entries that were processed by multiple distinct repos.",
+        "// Process tasks from the back: iterating backwards allows us to see more-specific paths first.",
+        "// We always want to assign a path to it's innermost repository."
+      ]
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "new",
+      "source_line": 5387,
+      "end_line": 5413,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "get_or_create_head_text_buffer",
+      "source_line": 5415,
+      "end_line": 5427,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "index_text_buffer",
+      "source_line": 5429,
+      "end_line": 5431,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "get_or_create_index_text_buffer",
+      "source_line": 5433,
+      "end_line": 5455,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "buffer_language_changed",
+      "source_line": 5458,
+      "end_line": 5462,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "reparse_conflict_markers",
+      "source_line": 5464,
+      "end_line": 5510,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "unstaged_diff",
+      "source_line": 5512,
+      "end_line": 5514,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "staged_diff",
+      "source_line": 5516,
+      "end_line": 5518,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "staged_diff_and_index_text_buffer",
+      "source_line": 5520,
+      "end_line": 5523,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "uncommitted_diff",
+      "source_line": 5525,
+      "end_line": 5527,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "oid_diff",
+      "source_line": 5529,
+      "end_line": 5531,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "index_matches_head",
+      "source_line": 5533,
+      "end_line": 5544,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "remove_overlapping_pending_index_edits",
+      "source_line": 5546,
+      "end_line": 5554,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "insert_pending_index_edits",
+      "source_line": 5556,
+      "end_line": 5574,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "pending_index_text",
+      "source_line": 5576,
+      "end_line": 5588,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "clear_pending_index_edits",
+      "source_line": 5590,
+      "end_line": 5592,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "clear_pending_hunks",
+      "source_line": 5594,
+      "end_line": 5605,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "mark_whole_file_stage_or_unstage_pending",
+      "source_line": 5607,
+      "end_line": 5633,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "clear_pending_index_edits_and_hunks",
+      "source_line": 5635,
+      "end_line": 5638,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "handle_base_texts_updated",
+      "source_line": 5640,
+      "end_line": 5664,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "wait_for_recalculation",
+      "source_line": 5666,
+      "end_line": 5680,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "diff_bases_changed",
+      "source_line": 5682,
+      "end_line": 5729,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferGitState",
+      "rust_name": "recalculate_diffs",
+      "source_line": 5732,
+      "end_line": 6074,
+      "test_only": false,
+      "body_comments": [
+        "// Dropping BufferDiff can be expensive, so yield back to the event loop",
+        "// for a bit",
+        "// Dropping BufferDiff can be expensive, so yield back to the event loop",
+        "// for a bit",
+        "// This checks whether all pending stage/unstage operations",
+        "// have quiesced (i.e. both the corresponding write and the",
+        "// read of that write have completed). If not, then we cancel",
+        "// this recalculation attempt to avoid invalidating pending",
+        "// state too quickly; another recalculation will come along",
+        "// later and clear the pending state once the state of the index has settled."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "make_remote_delegate",
+      "source_line": 6077,
+      "end_line": 6105,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "request_remote_password",
+      "source_line": 6107,
+      "end_line": 6140,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositoryId",
+      "rust_name": "to_proto",
+      "source_line": 6143,
+      "end_line": 6145,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositoryId",
+      "rust_name": "from_proto",
+      "source_line": 6147,
+      "end_line": 6149,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositorySnapshot",
+      "rust_name": "empty",
+      "source_line": 6153,
+      "end_line": 6188,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositorySnapshot",
+      "rust_name": "initial_update",
+      "source_line": 6190,
+      "end_line": 6237,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositorySnapshot",
+      "rust_name": "build_update",
+      "source_line": 6239,
+      "end_line": 6325,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositorySnapshot",
+      "rust_name": "main_worktree_abs_path",
+      "source_line": 6327,
+      "end_line": 6344,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositorySnapshot",
+      "rust_name": "linked_worktree_anchor_path",
+      "source_line": 6346,
+      "end_line": 6352,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositorySnapshot",
+      "rust_name": "path_for_new_linked_worktree",
+      "source_line": 6354,
+      "end_line": 6387,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositorySnapshot",
+      "rust_name": "is_linked_worktree",
+      "source_line": 6389,
+      "end_line": 6395,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositorySnapshot",
+      "rust_name": "linked_worktrees",
+      "source_line": 6397,
+      "end_line": 6399,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositorySnapshot",
+      "rust_name": "status",
+      "source_line": 6401,
+      "end_line": 6403,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositorySnapshot",
+      "rust_name": "status_summary",
+      "source_line": 6405,
+      "end_line": 6407,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositorySnapshot",
+      "rust_name": "status_for_path",
+      "source_line": 6409,
+      "end_line": 6413,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositorySnapshot",
+      "rust_name": "diff_stat_for_path",
+      "source_line": 6415,
+      "end_line": 6419,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositorySnapshot",
+      "rust_name": "abs_path_to_repo_path",
+      "source_line": 6421,
+      "end_line": 6423,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositorySnapshot",
+      "rust_name": "repo_path_to_abs_path",
+      "source_line": 6425,
+      "end_line": 6429,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositorySnapshot",
+      "rust_name": "abs_path_to_repo_path_inner",
+      "source_line": 6432,
+      "end_line": 6442,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositorySnapshot",
+      "rust_name": "had_conflict_on_last_merge_head_change",
+      "source_line": 6444,
+      "end_line": 6448,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositorySnapshot",
+      "rust_name": "has_conflict",
+      "source_line": 6450,
+      "end_line": 6459,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RepositorySnapshot",
+      "rust_name": "display_name",
+      "source_line": 6461,
+      "end_line": 6469,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "disambiguated_display_names",
+      "source_line": 6472,
+      "end_line": 6531,
+      "test_only": false,
+      "body_comments": [
+        "// Leaf first, so a depth counts back from the directory name. `Path` would split",
+        "// by the host's rules, but a remote project's paths follow the remote's style,",
+        "// so split on the project's own separators instead.",
+        "// `.` and `..` are not names a label can be built from, and the",
+        "// `Path::components` this replaces dropped them too.",
+        "// A label is a suffix of the path, never the whole of it, which the root",
+        "// is already excluded from; drop a Windows drive prefix for the same",
+        "// reason, so a label is never capped at `C:`."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "stash_to_proto",
+      "source_line": 6533,
+      "end_line": 6541,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "proto_to_stash",
+      "source_line": 6543,
+      "end_line": 6551,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MergeDetails",
+      "rust_name": "update",
+      "source_line": 6554,
+      "end_line": 6600,
+      "test_only": false,
+      "body_comments": [
+        "// Record the merge state for newly conflicted paths",
+        "// Clear state for paths that are no longer conflicted and for which the merge heads have changed"
+      ]
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "is_trusted",
+      "source_line": 6604,
+      "end_line": 6611,
+      "test_only": false,
+      "body_comments": [
+        "// The worker awaits its own shared state. Poll this wrapper too, so",
+        "// auto-fetch does not depend on a manual operation initializing it first."
+      ]
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "snapshot",
+      "source_line": 6613,
+      "end_line": 6615,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "pending_ops",
+      "source_line": 6617,
+      "end_line": 6619,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "pending_ops_summary",
+      "source_line": 6621,
+      "end_line": 6623,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "pending_ops_for_path",
+      "source_line": 6625,
+      "end_line": 6629,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "respawn_local_worker",
+      "source_line": 6631,
+      "end_line": 6673,
+      "test_only": false,
+      "body_comments": [
+        "// Loads queued on the old worker are canceled with it, so later loads need a new job."
+      ]
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "reinitialize_local_backend",
+      "source_line": 6675,
+      "end_line": 6691,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "local",
+      "source_line": 6693,
+      "end_line": 6754,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "remote",
+      "source_line": 6756,
+      "end_line": 6805,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "handle_subscribe_self",
+      "source_line": 6807,
+      "end_line": 6828,
+      "test_only": false,
+      "body_comments": [
+        "// scan id greater than 2 means the initial snapshot was calculated,",
+        "// otherwise we don't need to refresh the graph state",
+        "// Tags are only changed by explicit user actions, never during the initial scan."
+      ]
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "git_store",
+      "source_line": 6830,
+      "end_line": 6832,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "reload_buffer_diff_bases",
+      "source_line": 6834,
+      "end_line": 7026,
+      "test_only": false,
+      "body_comments": [
+        "// A buffer whose texts fail to load keeps its current diff bases."
+      ]
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "send_job",
+      "source_line": 7028,
+      "end_line": 7040,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "send_keyed_job",
+      "source_line": 7042,
+      "end_line": 7101,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "set_as_active_repository",
+      "source_line": 7103,
+      "end_line": 7119,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "cached_status",
+      "source_line": 7121,
+      "end_line": 7123,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "diff_stat_for_path",
+      "source_line": 7125,
+      "end_line": 7127,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "cached_stash",
+      "source_line": 7129,
+      "end_line": 7131,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "repo_path_to_project_path",
+      "source_line": 7133,
+      "end_line": 7143,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "project_path_to_repo_path",
+      "source_line": 7145,
+      "end_line": 7150,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "commit_message_buffer",
+      "source_line": 7152,
+      "end_line": 7154,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "open_commit_buffer",
+      "source_line": 7156,
+      "end_line": 7211,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "open_local_commit_buffer",
+      "source_line": 7213,
+      "end_line": 7236,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "checkout_files",
+      "source_line": 7238,
+      "end_line": 7302,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "reset",
+      "source_line": 7304,
+      "end_line": 7352,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "show",
+      "source_line": 7354,
+      "end_line": 7359,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "show_commit",
+      "source_line": 7361,
+      "end_line": 7370,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "show_internal",
+      "source_line": 7372,
+      "end_line": 7399,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "load_commit_diff",
+      "source_line": 7401,
+      "end_line": 7446,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "file_history_changed_files",
+      "source_line": 7448,
+      "end_line": 7469,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "get_graph_data",
+      "source_line": 7471,
+      "end_line": 7477,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "search_commits",
+      "source_line": 7479,
+      "end_line": 7546,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "graph_data",
+      "source_line": 7548,
+      "end_line": 7640,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "append_initial_graph_commits",
+      "source_line": 7642,
+      "end_line": 7679,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "local_git_graph_data",
+      "source_line": 7681,
+      "end_line": 7715,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "remote_git_graph_data",
+      "source_line": 7717,
+      "end_line": 7751,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "fetch_commit_data",
+      "source_line": 7753,
+      "end_line": 7808,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "get_handler",
+      "source_line": 7810,
+      "end_line": 7820,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "open_commit_data_handler",
+      "source_line": 7822,
+      "end_line": 7910,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "local_commit_data_reader",
+      "source_line": 7912,
+      "end_line": 7984,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "receive_commit_data_request",
+      "source_line": 7918,
+      "end_line": 7926,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "remote_commit_data_reader",
+      "source_line": 7986,
+      "end_line": 8082,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "get_next_request",
+      "source_line": 8084,
+      "end_line": 8130,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "buffer_store",
+      "source_line": 8132,
+      "end_line": 8134,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "save_buffers",
+      "source_line": 8136,
+      "end_line": 8161,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "stage_entries",
+      "source_line": 8163,
+      "end_line": 8169,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "unstage_entries",
+      "source_line": 8171,
+      "end_line": 8177,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "stage_or_unstage_entries",
+      "source_line": 8179,
+      "end_line": 8343,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "stage_all",
+      "source_line": 8345,
+      "end_line": 8377,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "unstage_all",
+      "source_line": 8379,
+      "end_line": 8411,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "stash_all",
+      "source_line": 8413,
+      "end_line": 8421,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "stash_tracked",
+      "source_line": 8423,
+      "end_line": 8442,
+      "test_only": false,
+      "body_comments": [
+        "// `is_created` rather than `is_untracked`, so that staging a new file does not",
+        "// move it out of the untracked set: `git add` makes it `Tracked { Added }`, but",
+        "// the panel still lists it under \"Untracked\" and the user expects it left alone.",
+        "// An empty pathspec would make `git stash push` stash everything."
+      ]
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "stash_entries",
+      "source_line": 8444,
+      "end_line": 8482,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "stash_staged",
+      "source_line": 8484,
+      "end_line": 8518,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "stash_pop",
+      "source_line": 8520,
+      "end_line": 8552,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "stash_apply",
+      "source_line": 8554,
+      "end_line": 8586,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "add_path_to_gitignore",
+      "source_line": 8588,
+      "end_line": 8631,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "add_path_to_git_info_exclude",
+      "source_line": 8633,
+      "end_line": 8676,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "stash_drop",
+      "source_line": 8678,
+      "end_line": 8732,
+      "test_only": false,
+      "body_comments": [
+        "// TODO would be nice to not have to do this manually"
+      ]
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "run_hook",
+      "source_line": 8734,
+      "end_line": 8765,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "commit",
+      "source_line": 8767,
+      "end_line": 8819,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "refresh_branch_list",
+      "source_line": 8821,
+      "end_line": 8855,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "restart_auto_fetch_timer",
+      "source_line": 8857,
+      "end_line": 8896,
+      "test_only": false,
+      "body_comments": [
+        "// Re-checked every tick rather than once up front, because a",
+        "// repository can be trusted (or restricted) at any point in the",
+        "// session."
+      ]
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "auto_fetch",
+      "source_line": 8898,
+      "end_line": 8948,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "unshallow_state",
+      "source_line": 8950,
+      "end_line": 8952,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "fetch_unshallow",
+      "source_line": 8954,
+      "end_line": 8981,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "fetch",
+      "source_line": 8983,
+      "end_line": 9046,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "push",
+      "source_line": 9048,
+      "end_line": 9134,
+      "test_only": false,
+      "body_comments": [
+        "// TODO would be nice to not have to do this manually"
+      ]
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "pull",
+      "source_line": 9136,
+      "end_line": 9200,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "spawn_set_index_text_job",
+      "source_line": 9202,
+      "end_line": 9284,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "create_remote",
+      "source_line": 9286,
+      "end_line": 9315,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "remove_remote",
+      "source_line": 9317,
+      "end_line": 9341,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "get_remotes",
+      "source_line": 9343,
+      "end_line": 9389,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "remote_urls",
+      "source_line": 9391,
+      "end_line": 9416,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "branches",
+      "source_line": 9418,
+      "end_line": 9447,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "linked_worktree_path",
+      "source_line": 9449,
+      "end_line": 9457,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "git_binary_path",
+      "source_line": 9459,
+      "end_line": 9469,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "worktrees",
+      "source_line": 9471,
+      "end_line": 9496,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "create_worktree",
+      "source_line": 9498,
+      "end_line": 9544,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "worktree_created_at",
+      "source_line": 9546,
+      "end_line": 9572,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "create_worktree_detached",
+      "source_line": 9574,
+      "end_line": 9585,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "checkout_branch_in_worktree",
+      "source_line": 9587,
+      "end_line": 9617,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "head_sha",
+      "source_line": 9619,
+      "end_line": 9638,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "create_ref",
+      "source_line": 9640,
+      "end_line": 9669,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "create_tag",
+      "source_line": 9671,
+      "end_line": 9677,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "edit_ref",
+      "source_line": 9679,
+      "end_line": 9710,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "update_ref",
+      "source_line": 9712,
+      "end_line": 9718,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "delete_ref",
+      "source_line": 9720,
+      "end_line": 9722,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "repair_worktrees",
+      "source_line": 9724,
+      "end_line": 9742,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "create_archive_checkpoint",
+      "source_line": 9744,
+      "end_line": 9766,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "restore_archive_checkpoint",
+      "source_line": 9768,
+      "end_line": 9798,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "remove_worktree",
+      "source_line": 9800,
+      "end_line": 9880,
+      "test_only": false,
+      "body_comments": [
+        "// When forcing, delete the worktree directory ourselves before",
+        "// invoking git. `git worktree remove` can remove the admin",
+        "// metadata in `.git/worktrees/<name>` but fail to delete the",
+        "// working directory (it continues past directory-removal errors),",
+        "// leaving an orphaned folder on disk. Deleting first guarantees",
+        "// the directory is gone, and `git worktree remove --force`",
+        "// tolerates a missing working tree while cleaning up the admin",
+        "// entry. We keep this inside the `Local` arm so that for remote",
+        "// projects the deletion runs on the remote machine (where the",
+        "// `GitRemoveWorktree` RPC is handled against the local repo on",
+        "// the headless server) using its own filesystem.",
+        "//",
+        "// After a successful removal, also delete any empty ancestor",
+        "// directories between the worktree path and the configured",
+        "// base directory used when creating linked worktrees.",
+        "//",
+        "// Non-force removals are left untouched before git runs:",
+        "// `git worktree remove` must see the dirty working tree to",
+        "// refuse the operation."
+      ]
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "rename_worktree",
+      "source_line": 9882,
+      "end_line": 9911,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "default_branch",
+      "source_line": 9913,
+      "end_line": 9936,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "diff_tree",
+      "source_line": 9938,
+      "end_line": 10006,
+      "test_only": false,
+      "body_comments": [
+        "// Older servers ignore `includes_worktree` and use the existing fields,",
+        "// so HEAD keeps this request valid as a committed-only fallback."
+      ]
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "diff",
+      "source_line": 10008,
+      "end_line": 10041,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "create_branch",
+      "source_line": 10043,
+      "end_line": 10077,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "change_branch",
+      "source_line": 10079,
+      "end_line": 10103,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "delete_branch",
+      "source_line": 10105,
+      "end_line": 10140,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "rename_branch",
+      "source_line": 10142,
+      "end_line": 10171,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "check_for_pushed_commits",
+      "source_line": 10173,
+      "end_line": 10198,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "apply_remote_update",
+      "source_line": 10200,
+      "end_line": 10300,
+      "test_only": false,
+      "body_comments": [
+        "// We don't store any merge head state for downstream projects; the upstream",
+        "// will track it and we will just get the updated conflicts"
+      ]
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "clear_pending_ops",
+      "source_line": 10302,
+      "end_line": 10326,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "schedule_scan",
+      "source_line": 10328,
+      "end_line": 10359,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "spawn_local_git_worker",
+      "source_line": 10361,
+      "end_line": 10413,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "spawn_remote_git_worker",
+      "source_line": 10415,
+      "end_line": 10460,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "load_staged_text",
+      "source_line": 10462,
+      "end_line": 10475,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "load_committed_text",
+      "source_line": 10477,
+      "end_line": 10490,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "queue_diff_base_load",
+      "source_line": 10492,
+      "end_line": 10512,
+      "test_only": false,
+      "body_comments": [
+        "// Joining only the most recently queued job keeps loads ordered with other git jobs.",
+        "// The job owns the only `Rc`, so its loads are canceled if it's dropped without running,",
+        "// and no load can join once it starts."
+      ]
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "load_commit_template_text",
+      "source_line": 10514,
+      "end_line": 10540,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "blame_buffer_at_revision",
+      "source_line": 10542,
+      "end_line": 10595,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "load_blob_content",
+      "source_line": 10597,
+      "end_line": 10621,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "paths_changed",
+      "source_line": 10623,
+      "end_line": 10769,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "current_job",
+      "source_line": 10771,
+      "end_line": 10774,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "job_debug_queue",
+      "source_line": 10776,
+      "end_line": 10778,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "barrier",
+      "source_line": 10780,
+      "end_line": 10782,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "spawn_job_with_tracking",
+      "source_line": 10784,
+      "end_line": 10822,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "new_pending_ops_for_paths",
+      "source_line": 10824,
+      "end_line": 10848,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "access",
+      "source_line": 10850,
+      "end_line": 10864,
+      "test_only": false,
+      "body_comments": [
+        "// TODO: Correctly handle remote repositories, where the user",
+        "// that's running the Zed remote may not own the `.git/`",
+        "// directory. For now we just return `GitAccess::Yes` so that",
+        "// remoting continues working as expected."
+      ]
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "default_remote_url",
+      "source_line": 10866,
+      "end_line": 10870,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "format_job_key",
+      "source_line": 10873,
+      "end_line": 10889,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_git_worktree_to_main_repo",
+      "source_line": 10891,
+      "end_line": 10926,
+      "test_only": false,
+      "body_comments": [
+        "// Normal repo, not a linked worktree",
+        "// It's a .git file — parse the gitdir: pointer",
+        "// Submodules also use a `.git` file, but they are independent projects whose",
+        "// identity is their own working directory (`path`), not the superproject's",
+        "// `.git/modules/<name>` git dir. Leave them unresolved.",
+        "// Read commondir to find the main .git directory"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "worktrees_directory_for_repo",
+      "source_line": 10928,
+      "end_line": 10979,
+      "test_only": false,
+      "body_comments": [
+        "// Check the original setting before trimming, since a path like \"///\"",
+        "// is absolute but becomes \"\" after stripping trailing separators.",
+        "// Use `has_root` here because `/tmp/worktrees` is also not a relative path"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove_empty_managed_worktree_ancestors",
+      "source_line": 10981,
+      "end_line": 11019,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "repo_identity_path",
+      "source_line": 11021,
+      "end_line": 11042,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "linked_worktree_short_name",
+      "source_line": 11044,
+      "end_line": 11066,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "delta_checkout_short_name",
+      "source_line": 11068,
+      "end_line": 11120,
+      "test_only": false,
+      "body_comments": [
+        "// Delta appends `-2`, `-3`, … to a mount path that is taken, so that suffix tells two checkouts of one namespace apart."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "discover_root_repository_group_path",
+      "source_line": 11122,
+      "end_line": 11137,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "discover_delta_checkouts",
+      "source_line": 11145,
+      "end_line": 11213,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_store_entries",
+      "source_line": 11217,
+      "end_line": 11232,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_in_its_clone_slot",
+      "source_line": 11234,
+      "end_line": 11248,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_registered_worktrees",
+      "source_line": 11250,
+      "end_line": 11278,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "verified_delta_checkouts",
+      "source_line": 11280,
+      "end_line": 11317,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_directory_paths",
+      "source_line": 11319,
+      "end_line": 11348,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_plain_directory",
+      "source_line": 11350,
+      "end_line": 11352,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_delta_directory_name",
+      "source_line": 11354,
+      "end_line": 11361,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "root_repository_group_path",
+      "source_line": 11363,
+      "end_line": 11383,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_numbered_mount_name",
+      "source_line": 11385,
+      "end_line": 11389,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_permalink_in_rust_registry_src",
+      "source_line": 11391,
+      "end_line": 11445,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "serialize_blame_buffer_response",
+      "source_line": 11447,
+      "end_line": 11469,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "serialize_blame_entry",
+      "source_line": 11471,
+      "end_line": 11490,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "deserialize_blame_entry",
+      "source_line": 11492,
+      "end_line": 11510,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "serialize_commit_messages",
+      "source_line": 11512,
+      "end_line": 11520,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "deserialize_commit_message",
+      "source_line": 11522,
+      "end_line": 11524,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "serialize_commit_tag_names",
+      "source_line": 11526,
+      "end_line": 11536,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "deserialize_commit_tag_names",
+      "source_line": 11538,
+      "end_line": 11545,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "blame_from_proto",
+      "source_line": 11547,
+      "end_line": 11566,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "deserialize_blame_buffer_response",
+      "source_line": 11568,
+      "end_line": 11577,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "log_source_to_proto",
+      "source_line": 11579,
+      "end_line": 11590,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "log_source_from_proto",
+      "source_line": 11592,
+      "end_line": 11604,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "log_order_to_proto",
+      "source_line": 11606,
+      "end_line": 11617,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "log_order_from_proto",
+      "source_line": 11619,
+      "end_line": 11628,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "initial_graph_commit_to_proto",
+      "source_line": 11630,
+      "end_line": 11644,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "initial_graph_commit_from_proto",
+      "source_line": 11646,
+      "end_line": 11663,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "commit_data_to_proto",
+      "source_line": 11665,
+      "end_line": 11675,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "commit_data_from_proto",
+      "source_line": 11677,
+      "end_line": 11692,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "branch_to_proto",
+      "source_line": 11694,
+      "end_line": 11722,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "worktree_to_proto",
+      "source_line": 11724,
+      "end_line": 11736,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "proto_to_worktree",
+      "source_line": 11738,
+      "end_line": 11750,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "proto_to_branch",
+      "source_line": 11752,
+      "end_line": 11782,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "commit_details_to_proto",
+      "source_line": 11784,
+      "end_line": 11792,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "proto_to_commit_details",
+      "source_line": 11794,
+      "end_line": 11802,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "append_pattern_to_ignore_file",
+      "source_line": 11804,
+      "end_line": 11842,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "set_branch_list_for_test",
+      "source_line": 11846,
+      "end_line": 11849,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Repository",
+      "rust_name": "loaded_commit_data_for_test",
+      "source_line": 11851,
+      "end_line": 11859,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compute_snapshot",
+      "source_line": 13865,
+      "end_line": 14058,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "status_from_proto",
+      "source_line": 14060,
+      "end_line": 14147,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "status_to_proto",
+      "source_line": 14149,
+      "end_line": 14173,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "unmerged_status_to_proto",
+      "source_line": 14175,
+      "end_line": 14181,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "tracked_status_to_proto",
+      "source_line": 14183,
+      "end_line": 14193,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Git matches every pathspec against every index entry, so the cost of a",
+      "line": 130
+    },
+    {
+      "text": "/// scoped `git status`/`git diff` grows with the number of paths. On large",
+      "line": 131
+    },
+    {
+      "text": "/// repositories a scan of the whole repository is cheaper than this many paths.",
+      "line": 132
+    },
+    {
+      "text": "/// These operation counts are used to ensure that head and index text",
+      "line": 176
+    },
+    {
+      "text": "/// values read from the git repository are up-to-date with any hunk staging",
+      "line": 177
+    },
+    {
+      "text": "/// operations that have been performed on the BufferDiff.",
+      "line": 178
+    },
+    {
+      "text": "///",
+      "line": 179
+    },
+    {
+      "text": "/// The operation count is incremented immediately when the user initiates a",
+      "line": 180
+    },
+    {
+      "text": "/// hunk stage/unstage operation. Then, upon finishing writing the new index",
+      "line": 181
+    },
+    {
+      "text": "/// text do disk, the `operation count as of write` is updated to reflect",
+      "line": 182
+    },
+    {
+      "text": "/// the operation count that prompted the write.",
+      "line": 183
+    },
+    {
+      "text": "/// The optimistic, in-flight index state: the sole input to the index write,",
+      "line": 189
+    },
+    {
+      "text": "/// expressed relative to the currently-loaded index text (`I0`). Never shown",
+      "line": 190
+    },
+    {
+      "text": "/// to any view (views use per-diff pending hunks). Cleared when a",
+      "line": 191
+    },
+    {
+      "text": "/// recalculation settles.",
+      "line": 192
+    },
+    {
+      "text": "///",
+      "line": 193
+    },
+    {
+      "text": "/// `I0` is immutable for the lifetime of any pending edit (the index text",
+      "line": 194
+    },
+    {
+      "text": "/// buffer is only fast-forwarded when a recalculation settles, which clears",
+      "line": 195
+    },
+    {
+      "text": "/// this state in the same update), so byte offsets stay valid for the whole",
+      "line": 196
+    },
+    {
+      "text": "/// window.",
+      "line": 197
+    },
+    {
+      "text": "/// HEAD and index text.",
+      "line": 233
+    },
+    {
+      "text": "/// Index text.",
+      "line": 235
+    },
+    {
+      "text": "/// Sends this load's result, given the result of loading its `revisions`.",
+      "line": 248
+    },
+    {
+      "text": "// Like `GitRepository::load_index_text`, treats an unreadable index entry as a",
+      "line": 264
+    },
+    {
+      "text": "// missing one, so the unstaged diff still opens.",
+      "line": 265
+    },
+    {
+      "text": "/// Loads all groups' revisions with one `git cat-file` process. One unreadable revision fails the",
+      "line": 277
+    },
+    {
+      "text": "/// whole batch, so after a failure each group is retried in its own process.",
+      "line": 278
+    },
+    {
+      "text": "// `git cat-file --batch` reads one revision per line, so `load_revisions` fails any batch with",
+      "line": 283
+    },
+    {
+      "text": "// a newline in a revision. Loading those groups on their own keeps them from sending every",
+      "line": 284
+    },
+    {
+      "text": "// other group to the retries below.",
+      "line": 285
+    },
+    {
+      "text": "// A batch can hold many texts, so decode them off the main thread.",
+      "line": 324
+    },
+    {
+      "text": "/// Either:",
+      "line": 619
+    },
+    {
+      "text": "/// - the user owns `.git`",
+      "line": 620
+    },
+    {
+      "text": "/// - the user doesn't own `.git`, but has both of:",
+      "line": 621
+    },
+    {
+      "text": "///   - OS-level read permissions",
+      "line": 622
+    },
+    {
+      "text": "///   - the directory is marked as safe (git config safe.directory)",
+      "line": 623
+    },
+    {
+      "text": "/// The user is not the owner of `.git`, and one of the following is true:",
+      "line": 626
+    },
+    {
+      "text": "/// - the directory is not marked as safe (git config safe.directory)",
+      "line": 627
+    },
+    {
+      "text": "/// - the user does not have OS-level read permissions to `.git`",
+      "line": 628
+    },
+    {
+      "text": "/// Absolute path to the directory holding this worktree's Git state.",
+      "line": 769
+    },
+    {
+      "text": "///",
+      "line": 770
+    },
+    {
+      "text": "/// For a linked worktree this is the worktree-specific directory under the",
+      "line": 771
+    },
+    {
+      "text": "/// common Git directory, such as `<main>/.git/worktrees/<name>`.",
+      "line": 772
+    },
+    {
+      "text": "/// Absolute path to the repository's common Git directory.",
+      "line": 774
+    },
+    {
+      "text": "///",
+      "line": 775
+    },
+    {
+      "text": "/// For a normal checkout this is `<work_directory>/.git`. For a linked",
+      "line": 776
+    },
+    {
+      "text": "/// worktree this is the common Git directory shared by all worktrees. If",
+      "line": 777
+    },
+    {
+      "text": "/// that common directory is a bare repository, there may be no main",
+      "line": 778
+    },
+    {
+      "text": "/// worktree path to derive from it.",
+      "line": 779
+    },
+    {
+      "text": "/// Represents the handler of a git cat-file --batch process within Zed",
+      "line": 810
+    },
+    {
+      "text": "/// It's used to lazily fetch commit data as needed (whatever a user is viewing)",
+      "line": 811
+    },
+    {
+      "text": "/// The handler is open and processing requests",
+      "line": 813
+    },
+    {
+      "text": "/// The handler closed because it didn't receive any requests in the last 10s",
+      "line": 815
+    },
+    {
+      "text": "/// or hasn't been open before",
+      "line": 816
+    },
+    {
+      "text": "// For a local repository, holds paths that have had worktree events since the last status scan completed,",
+      "line": 855
+    },
+    {
+      "text": "// and that should be examined during the next status scan.",
+      "line": 856
+    },
+    {
+      "text": "// The most recent diff base load job's loads, and `job_id` just after that job was queued.",
+      "line": 864
+    },
+    {
+      "text": "/// Bool is true when the repository that's updated is the active repository",
+      "line": 1039
+    },
+    {
+      "text": "// The folder opened in Zed isn't necessarily the repo root; it may be",
+      "line": 1315
+    },
+    {
+      "text": "// a subdirectory of it, e.g. opening `~/code/myrepo/backend` when the",
+      "line": 1316
+    },
+    {
+      "text": "// repo lives at `~/code/myrepo`. So match any repo whose work directory",
+      "line": 1317
+    },
+    {
+      "text": "// contains the folder. Nested repos can produce multiple matches, e.g.",
+      "line": 1318
+    },
+    {
+      "text": "// opening `~/code/myrepo/vendor/lib` where `vendor/lib` is a submodule",
+      "line": 1319
+    },
+    {
+      "text": "// matches both `myrepo` and the submodule; `max_by_key` then picks the",
+      "line": 1320
+    },
+    {
+      "text": "// innermost match (the submodule), which the folder actually belongs to.",
+      "line": 1321
+    },
+    {
+      "text": "// If this unstaged diff was first opened as the uncommitted diff's",
+      "line": 1466
+    },
+    {
+      "text": "// secondary, its index text wasn't highlighted. Enable it now and",
+      "line": 1467
+    },
+    {
+      "text": "// recalc so the language gets applied to the deleted (base) side.",
+      "line": 1468
+    },
+    {
+      "text": "/// Opens the staged (HEAD-vs-index) diff for the given buffer, along with",
+      "line": 1523
+    },
+    {
+      "text": "/// the index text buffer that is the diff's main buffer.",
+      "line": 1524
+    },
+    {
+      "text": "/// Stages the worktree changes covered by `worktree_ranges`, acting on the",
+      "line": 1585
+    },
+    {
+      "text": "/// given unstaged (index-vs-worktree) diff. Used by both the unstaged-changes",
+      "line": 1586
+    },
+    {
+      "text": "/// view and the uncommitted (gutter) controls: \"stage\" means the same index",
+      "line": 1587
+    },
+    {
+      "text": "/// change regardless of which view it was invoked from, so callers holding an",
+      "line": 1588
+    },
+    {
+      "text": "/// uncommitted diff pass its unstaged secondary.",
+      "line": 1589
+    },
+    {
+      "text": "///",
+      "line": 1590
+    },
+    {
+      "text": "/// Decomposes the worktree region into the unstaged hunks it covers, so no",
+      "line": 1591
+    },
+    {
+      "text": "/// worktree->index projection is needed. Optimistically suppresses the staged",
+      "line": 1592
+    },
+    {
+      "text": "/// hunks from the unstaged diff and, if the uncommitted diff happens to be",
+      "line": 1593
+    },
+    {
+      "text": "/// open, marks the corresponding uncommitted hunks as staging.",
+      "line": 1594
+    },
+    {
+      "text": "// Decompose: the unstaged hunks the worktree region covers carry the",
+      "line": 1613
+    },
+    {
+      "text": "// index range directly. Sorting by buffer offset also sorts by index",
+      "line": 1614
+    },
+    {
+      "text": "// offset, since the hunks are non-overlapping. We read the raw hunks",
+      "line": 1615
+    },
+    {
+      "text": "// (ignoring optimistic suppression) so that re-staging a hunk that was",
+      "line": 1616
+    },
+    {
+      "text": "// optimistically staged and then unstaged still finds it. The footprints",
+      "line": 1617
+    },
+    {
+      "text": "// let the patch drop earlier edits the region covers even where the raw",
+      "line": 1618
+    },
+    {
+      "text": "// diff is empty (re-staging a hunk that is staged on disk but",
+      "line": 1619
+    },
+    {
+      "text": "// optimistically unstaged).",
+      "line": 1620
+    },
+    {
+      "text": "// The uncommitted hunks the region covers get the optimistic",
+      "line": 1634
+    },
+    {
+      "text": "// \"staging\" secondary status (free cross-view update).",
+      "line": 1635
+    },
+    {
+      "text": "// The worktree file is gone: staging removes it from the index.",
+      "line": 1655
+    },
+    {
+      "text": "/// Unstages the worktree changes covered by `worktree_ranges`, acting on the",
+      "line": 1706
+    },
+    {
+      "text": "/// given uncommitted (HEAD-vs-worktree) diff, invoked from the uncommitted",
+      "line": 1707
+    },
+    {
+      "text": "/// (gutter) controls. Uses the worktree->index projection (the hard part)",
+      "line": 1708
+    },
+    {
+      "text": "/// because the acted-on hunks are HEAD-vs-worktree.",
+      "line": 1709
+    },
+    {
+      "text": "/// Unstages staged (HEAD-vs-index) hunks covered by `index_ranges` (in the",
+      "line": 1766
+    },
+    {
+      "text": "/// index text buffer's coordinates), acting on the given staged diff,",
+      "line": 1767
+    },
+    {
+      "text": "/// invoked from the staged-changes view. The acted-on hunks already carry",
+      "line": 1768
+    },
+    {
+      "text": "/// an index range, so no projection is needed; optimistically suppresses",
+      "line": 1769
+    },
+    {
+      "text": "/// them from the staged diff.",
+      "line": 1770
+    },
+    {
+      "text": "/// Derives the desired index text from the buffer's optimistic patch and",
+      "line": 1822
+    },
+    {
+      "text": "/// schedules the write.",
+      "line": 1823
+    },
+    {
+      "text": "// Remove the entry on failure too, so the next call retries the load.",
+      "line": 1930
+    },
+    {
+      "text": "/// Opens the diff that editors display in the gutter: the uncommitted diff",
+      "line": 1944
+    },
+    {
+      "text": "/// when the diff base is HEAD, otherwise a diff against the base blob.",
+      "line": 1945
+    },
+    {
+      "text": "// The inner `None` means the file was added since the base and",
+      "line": 1961
+    },
+    {
+      "text": "// diffs against empty content.",
+      "line": 1962
+    },
+    {
+      "text": "// todo(lw): hot foreground spawn",
+      "line": 2024
+    },
+    {
+      "text": "// The deleted (base) side of a standalone unstaged diff",
+      "line": 2160
+    },
+    {
+      "text": "// is the index, so highlight it. The recalc kicked off by",
+      "line": 2161
+    },
+    {
+      "text": "// `diff_bases_changed` below applies the language.",
+      "line": 2162
+    },
+    {
+      "text": "/// Whether this buffer's index text is known to match its committed text",
+      "line": 2240
+    },
+    {
+      "text": "/// without comparing contents, i.e. whether the texts share one allocation.",
+      "line": 2241
+    },
+    {
+      "text": "/// In a downstream project, this can only be true if the upstream sent",
+      "line": 2242
+    },
+    {
+      "text": "/// `Mode::IndexMatchesHead`.",
+      "line": 2243
+    },
+    {
+      "text": "/// Blames a buffer.",
+      "line": 2314
+    },
+    {
+      "text": "// If we're not in a Git repo, check whether this is a Rust source",
+      "line": 2390
+    },
+    {
+      "text": "// file in the Cargo registry (presumably opened with go-to-definition",
+      "line": 2391
+    },
+    {
+      "text": "// from a normal Rust file). If so, we can put together a permalink",
+      "line": 2392
+    },
+    {
+      "text": "// using crate metadata.",
+      "line": 2393
+    },
+    {
+      "text": "/// Update our list of repositories and schedule git scans in response to a notification from a worktree,",
+      "line": 2699
+    },
+    {
+      "text": "// trigger an empty `UpdateRepository` to ensure remote active_repo_id is set correctly",
+      "line": 3035
+    },
+    {
+      "text": "// Whenever a buffer's file path changes, it's possible that the",
+      "line": 3172
+    },
+    {
+      "text": "// new path is actually a path that is being tracked by a git",
+      "line": 3173
+    },
+    {
+      "text": "// repository. In that case, we'll want to update the buffer's",
+      "line": 3174
+    },
+    {
+      "text": "// `BufferDiffState`, in case it already has one.",
+      "line": 3175
+    },
+    {
+      "text": "/// The label to show for each repository, disambiguated against every other",
+      "line": 3321
+    },
+    {
+      "text": "/// repository in the workspace. See [`disambiguated_display_names`].",
+      "line": 3322
+    },
+    {
+      "text": "/// Returns the main repository working directory for the given worktree.",
+      "line": 3338
+    },
+    {
+      "text": "/// For normal checkouts this equals the worktree's own path. For linked",
+      "line": 3339
+    },
+    {
+      "text": "/// worktrees it points back to the main worktree, if one exists. Linked",
+      "line": 3340
+    },
+    {
+      "text": "/// worktrees attached to a bare repository have no main worktree path.",
+      "line": 3341
+    },
+    {
+      "text": "// Prevent running git config commands for collab.",
+      "line": 3479
+    },
+    {
+      "text": "// TODO: Implement this for remote repositories.",
+      "line": 3486
+    },
+    {
+      "text": "// todo(git_graph) this could happen if the request fails, we should encode an error case",
+      "line": 4146
+    },
+    {
+      "text": "// In fact, we don't quite know what we're doing here, as we're sending askpass password unencrypted, but..",
+      "line": 4751
+    },
+    {
+      "text": "// Find all repository paths that belong to this repo",
+      "line": 5333
+    },
+    {
+      "text": "// All paths prefixed by a given repo will constitute a continuous range.",
+      "line": 5340
+    },
+    {
+      "text": "// Now, let's filter out the \"duplicate\" entries that were processed by multiple distinct repos.",
+      "line": 5358
+    },
+    {
+      "text": "// Process tasks from the back: iterating backwards allows us to see more-specific paths first.",
+      "line": 5361
+    },
+    {
+      "text": "// We always want to assign a path to it's innermost repository.",
+      "line": 5362
+    },
+    {
+      "text": "/// Whether the index text is known to match the committed text, without",
+      "line": 5533
+    },
+    {
+      "text": "/// comparing their contents. Always true when both texts were set by a",
+      "line": 5534
+    },
+    {
+      "text": "/// single `DiffBasesChange::SetBoth`, which shares one allocation between",
+      "line": 5535
+    },
+    {
+      "text": "/// them. May be false even when the contents are equal, if the texts were",
+      "line": 5536
+    },
+    {
+      "text": "/// loaded separately.",
+      "line": 5537
+    },
+    {
+      "text": "// Dropping BufferDiff can be expensive, so yield back to the event loop",
+      "line": 5866
+    },
+    {
+      "text": "// for a bit",
+      "line": 5867
+    },
+    {
+      "text": "// Dropping BufferDiff can be expensive, so yield back to the event loop",
+      "line": 5939
+    },
+    {
+      "text": "// for a bit",
+      "line": 5940
+    },
+    {
+      "text": "// This checks whether all pending stage/unstage operations",
+      "line": 5969
+    },
+    {
+      "text": "// have quiesced (i.e. both the corresponding write and the",
+      "line": 5970
+    },
+    {
+      "text": "// read of that write have completed). If not, then we cancel",
+      "line": 5971
+    },
+    {
+      "text": "// this recalculation attempt to avoid invalidating pending",
+      "line": 5972
+    },
+    {
+      "text": "// state too quickly; another recalculation will come along",
+      "line": 5973
+    },
+    {
+      "text": "// later and clear the pending state once the state of the index has settled.",
+      "line": 5974
+    },
+    {
+      "text": "/// Returns the main worktree path for this repository, if one exists.",
+      "line": 6327
+    },
+    {
+      "text": "///",
+      "line": 6328
+    },
+    {
+      "text": "/// Linked worktrees attached to bare repositories do not have a main",
+      "line": 6329
+    },
+    {
+      "text": "/// worktree. For linked worktrees attached to a non-bare repository, the",
+      "line": 6330
+    },
+    {
+      "text": "/// common Git directory is the main worktree's `.git` directory.",
+      "line": 6331
+    },
+    {
+      "text": "/// The path that anchors a linked worktree's location: the main worktree",
+      "line": 6346
+    },
+    {
+      "text": "/// when one exists, otherwise the repository's identity path (relevant for",
+      "line": 6347
+    },
+    {
+      "text": "/// bare repositories).",
+      "line": 6348
+    },
+    {
+      "text": "/// Computes the path where a new linked worktree for this repository",
+      "line": 6354
+    },
+    {
+      "text": "/// would be created, based on the `git.worktree_directory` setting.",
+      "line": 6355
+    },
+    {
+      "text": "/// Returns true if this repository is a linked worktree, that is, one that",
+      "line": 6389
+    },
+    {
+      "text": "/// was created from another worktree.",
+      "line": 6390
+    },
+    {
+      "text": "///",
+      "line": 6391
+    },
+    {
+      "text": "/// Returns `false` for both the main worktree and submodules.",
+      "line": 6392
+    },
+    {
+      "text": "/// This is the name that will be displayed in the repository selector for this repository.",
+      "line": 6461
+    },
+    {
+      "text": "/// Computes the label to show for each of the given repositories: the leaf",
+      "line": 6472
+    },
+    {
+      "text": "/// directory name on its own where that already identifies the repository, and",
+      "line": 6473
+    },
+    {
+      "text": "/// as many parent components as it takes to tell colliding names apart where it",
+      "line": 6474
+    },
+    {
+      "text": "/// does not.",
+      "line": 6475
+    },
+    {
+      "text": "///",
+      "line": 6476
+    },
+    {
+      "text": "/// A workspace that checks every project out into a directory of the same name",
+      "line": 6477
+    },
+    {
+      "text": "/// would otherwise render as a list of identical rows — git submodules parked",
+      "line": 6478
+    },
+    {
+      "text": "/// under `<service>/src`, or worktrees under `<project>/<worktree>`.",
+      "line": 6479
+    },
+    {
+      "text": "// Leaf first, so a depth counts back from the directory name. `Path` would split",
+      "line": 6484
+    },
+    {
+      "text": "// by the host's rules, but a remote project's paths follow the remote's style,",
+      "line": 6485
+    },
+    {
+      "text": "// so split on the project's own separators instead.",
+      "line": 6486
+    },
+    {
+      "text": "// `.` and `..` are not names a label can be built from, and the",
+      "line": 6493
+    },
+    {
+      "text": "// `Path::components` this replaces dropped them too.",
+      "line": 6494
+    },
+    {
+      "text": "// A label is a suffix of the path, never the whole of it, which the root",
+      "line": 6498
+    },
+    {
+      "text": "// is already excluded from; drop a Windows drive prefix for the same",
+      "line": 6499
+    },
+    {
+      "text": "// reason, so a label is never capped at `C:`.",
+      "line": 6500
+    },
+    {
+      "text": "// Record the merge state for newly conflicted paths",
+      "line": 6578
+    },
+    {
+      "text": "// Clear state for paths that are no longer conflicted and for which the merge heads have changed",
+      "line": 6587
+    },
+    {
+      "text": "// The worker awaits its own shared state. Poll this wrapper too, so",
+      "line": 6605
+    },
+    {
+      "text": "// auto-fetch does not depend on a manual operation initializing it first.",
+      "line": 6606
+    },
+    {
+      "text": "// Loads queued on the old worker are canceled with it, so later loads need a new job.",
+      "line": 6657
+    },
+    {
+      "text": "// scan id greater than 2 means the initial snapshot was calculated,",
+      "line": 6808
+    },
+    {
+      "text": "// otherwise we don't need to refresh the graph state",
+      "line": 6809
+    },
+    {
+      "text": "// Tags are only changed by explicit user actions, never during the initial scan.",
+      "line": 6816
+    },
+    {
+      "text": "// A buffer whose texts fail to load keeps its current diff bases.",
+      "line": 6920
+    },
+    {
+      "text": "/// Restores `paths` in the working tree.",
+      "line": 7238
+    },
+    {
+      "text": "///",
+      "line": 7239
+    },
+    {
+      "text": "/// With `Some(commit)`, the index and working tree are reset to that commit,",
+      "line": 7240
+    },
+    {
+      "text": "/// discarding staged and unstaged changes. With `None`, only the working tree",
+      "line": 7241
+    },
+    {
+      "text": "/// is restored from the index, so staged changes are kept.",
+      "line": 7242
+    },
+    {
+      "text": "// `is_created` rather than `is_untracked`, so that staging a new file does not",
+      "line": 8428
+    },
+    {
+      "text": "// move it out of the untracked set: `git add` makes it `Tracked { Added }`, but",
+      "line": 8429
+    },
+    {
+      "text": "// the panel still lists it under \"Untracked\" and the user expects it left alone.",
+      "line": 8430
+    },
+    {
+      "text": "// An empty pathspec would make `git stash push` stash everything.",
+      "line": 8437
+    },
+    {
+      "text": "// TODO would be nice to not have to do this manually",
+      "line": 8700
+    },
+    {
+      "text": "// Kept for wire compatibility: older remote clients run the pre-commit hook explicitly",
+      "line": 8734
+    },
+    {
+      "text": "// via `proto::RunGitHook` before committing. New code lets `git commit` run hooks itself.",
+      "line": 8735
+    },
+    {
+      "text": "//",
+      "line": 8736
+    },
+    {
+      "text": "// TODO: remove together with `proto::RunGitHook` once all supported peers commit without",
+      "line": 8737
+    },
+    {
+      "text": "// sending it (see the deprecation note on the message in git.proto).",
+      "line": 8738
+    },
+    {
+      "text": "// Re-checked every tick rather than once up front, because a",
+      "line": 8879
+    },
+    {
+      "text": "// repository can be trusted (or restricted) at any point in the",
+      "line": 8880
+    },
+    {
+      "text": "// session.",
+      "line": 8881
+    },
+    {
+      "text": "// TODO would be nice to not have to do this manually",
+      "line": 9099
+    },
+    {
+      "text": "/// If this is a linked worktree (*NOT* the main checkout of a repository),",
+      "line": 9449
+    },
+    {
+      "text": "/// returns the path for the linked worktree.",
+      "line": 9450
+    },
+    {
+      "text": "///",
+      "line": 9451
+    },
+    {
+      "text": "/// Returns None if this is the main checkout.",
+      "line": 9452
+    },
+    {
+      "text": "/// Returns the creation time of a linked worktree's git metadata",
+      "line": 9546
+    },
+    {
+      "text": "/// directory. See [`GitRepository::worktree_created_at`]. For remote",
+      "line": 9547
+    },
+    {
+      "text": "/// projects the stat runs on the remote host, where the worktree's",
+      "line": 9548
+    },
+    {
+      "text": "/// filesystem lives.",
+      "line": 9549
+    },
+    {
+      "text": "// When forcing, delete the worktree directory ourselves before",
+      "line": 9809
+    },
+    {
+      "text": "// invoking git. `git worktree remove` can remove the admin",
+      "line": 9810
+    },
+    {
+      "text": "// metadata in `.git/worktrees/<name>` but fail to delete the",
+      "line": 9811
+    },
+    {
+      "text": "// working directory (it continues past directory-removal errors),",
+      "line": 9812
+    },
+    {
+      "text": "// leaving an orphaned folder on disk. Deleting first guarantees",
+      "line": 9813
+    },
+    {
+      "text": "// the directory is gone, and `git worktree remove --force`",
+      "line": 9814
+    },
+    {
+      "text": "// tolerates a missing working tree while cleaning up the admin",
+      "line": 9815
+    },
+    {
+      "text": "// entry. We keep this inside the `Local` arm so that for remote",
+      "line": 9816
+    },
+    {
+      "text": "// projects the deletion runs on the remote machine (where the",
+      "line": 9817
+    },
+    {
+      "text": "// `GitRemoveWorktree` RPC is handled against the local repo on",
+      "line": 9818
+    },
+    {
+      "text": "// the headless server) using its own filesystem.",
+      "line": 9819
+    },
+    {
+      "text": "//",
+      "line": 9820
+    },
+    {
+      "text": "// After a successful removal, also delete any empty ancestor",
+      "line": 9821
+    },
+    {
+      "text": "// directories between the worktree path and the configured",
+      "line": 9822
+    },
+    {
+      "text": "// base directory used when creating linked worktrees.",
+      "line": 9823
+    },
+    {
+      "text": "//",
+      "line": 9824
+    },
+    {
+      "text": "// Non-force removals are left untouched before git runs:",
+      "line": 9825
+    },
+    {
+      "text": "// `git worktree remove` must see the dirty working tree to",
+      "line": 9826
+    },
+    {
+      "text": "// refuse the operation.",
+      "line": 9827
+    },
+    {
+      "text": "// Older servers ignore `includes_worktree` and use the existing fields,",
+      "line": 9952
+    },
+    {
+      "text": "// so HEAD keeps this request valid as a committed-only fallback.",
+      "line": 9953
+    },
+    {
+      "text": "// We don't store any merge head state for downstream projects; the upstream",
+      "line": 10237
+    },
+    {
+      "text": "// will track it and we will just get the updated conflicts",
+      "line": 10238
+    },
+    {
+      "text": "// Joining only the most recently queued job keeps loads ordered with other git jobs.",
+      "line": 10493
+    },
+    {
+      "text": "// The job owns the only `Rc`, so its loads are canceled if it's dropped without running,",
+      "line": 10501
+    },
+    {
+      "text": "// and no load can join once it starts.",
+      "line": 10502
+    },
+    {
+      "text": "/// Bypasses the serial git job queue: blobs are content-addressed, so this read",
+      "line": 10597
+    },
+    {
+      "text": "/// doesn't depend on the status snapshot, and a diff issues one per changed file.",
+      "line": 10598
+    },
+    {
+      "text": "/// currently running git command and when it started",
+      "line": 10771
+    },
+    {
+      "text": "// TODO: Correctly handle remote repositories, where the user",
+      "line": 10853
+    },
+    {
+      "text": "// that's running the Zed remote may not own the `.git/`",
+      "line": 10854
+    },
+    {
+      "text": "// directory. For now we just return `GitAccess::Yes` so that",
+      "line": 10855
+    },
+    {
+      "text": "// remoting continues working as expected.",
+      "line": 10856
+    },
+    {
+      "text": "/// If `path` is a git linked worktree checkout, resolves it to the main",
+      "line": 10891
+    },
+    {
+      "text": "/// repository's identity path. For regular linked worktrees this is the main",
+      "line": 10892
+    },
+    {
+      "text": "/// repository's working directory; for linked worktrees backed by a bare repo",
+      "line": 10893
+    },
+    {
+      "text": "/// such as `.bare`, this is the parent project directory users think of as the",
+      "line": 10894
+    },
+    {
+      "text": "/// repository root. Returns `None` if `path` is a normal repository, not a git",
+      "line": 10895
+    },
+    {
+      "text": "/// repo, or if resolution fails.",
+      "line": 10896
+    },
+    {
+      "text": "///",
+      "line": 10897
+    },
+    {
+      "text": "/// Resolution works by:",
+      "line": 10898
+    },
+    {
+      "text": "/// 1. Reading the `.git` file to get the `gitdir:` pointer",
+      "line": 10899
+    },
+    {
+      "text": "/// 2. Following that to the worktree-specific git directory",
+      "line": 10900
+    },
+    {
+      "text": "/// 3. Reading the `commondir` file to find the shared `.git` directory",
+      "line": 10901
+    },
+    {
+      "text": "/// 4. Deriving the main repo's identity path from the common dir",
+      "line": 10902
+    },
+    {
+      "text": "// Normal repo, not a linked worktree",
+      "line": 10907
+    },
+    {
+      "text": "// It's a .git file — parse the gitdir: pointer",
+      "line": 10909
+    },
+    {
+      "text": "// Submodules also use a `.git` file, but they are independent projects whose",
+      "line": 10913
+    },
+    {
+      "text": "// identity is their own working directory (`path`), not the superproject's",
+      "line": 10914
+    },
+    {
+      "text": "// `.git/modules/<name>` git dir. Leave them unresolved.",
+      "line": 10915
+    },
+    {
+      "text": "// Read commondir to find the main .git directory",
+      "line": 10919
+    },
+    {
+      "text": "/// Validates that the resolved worktree directory is acceptable:",
+      "line": 10928
+    },
+    {
+      "text": "/// - The setting must not be an absolute path.",
+      "line": 10929
+    },
+    {
+      "text": "/// - The resolved path must be either a subdirectory of the working",
+      "line": 10930
+    },
+    {
+      "text": "///   directory or a subdirectory of its parent (i.e., a sibling).",
+      "line": 10931
+    },
+    {
+      "text": "///",
+      "line": 10932
+    },
+    {
+      "text": "/// Returns `Ok(resolved_path)` or an error with a user-facing message.",
+      "line": 10933
+    },
+    {
+      "text": "// Check the original setting before trimming, since a path like \"///\"",
+      "line": 10939
+    },
+    {
+      "text": "// is absolute but becomes \"\" after stripping trailing separators.",
+      "line": 10940
+    },
+    {
+      "text": "// Use `has_root` here because `/tmp/worktrees` is also not a relative path",
+      "line": 10941
+    },
+    {
+      "text": "/// Returns the repository's identity path given its common Git directory.",
+      "line": 11021
+    },
+    {
+      "text": "///",
+      "line": 11022
+    },
+    {
+      "text": "/// This is the canonical, on-disk path used for project grouping and as the",
+      "line": 11023
+    },
+    {
+      "text": "/// basis for display names. The goal is to return the directory the user",
+      "line": 11024
+    },
+    {
+      "text": "/// thinks of as \"the project\":",
+      "line": 11025
+    },
+    {
+      "text": "///",
+      "line": 11026
+    },
+    {
+      "text": "/// - If `common_dir`'s last component starts with `.` (e.g. `.git` for a",
+      "line": 11027
+    },
+    {
+      "text": "///   normal checkout, or `.bare` for a bare clone), the parent directory is",
+      "line": 11028
+    },
+    {
+      "text": "///   returned. Both of these are internal Git directories; the parent is the",
+      "line": 11029
+    },
+    {
+      "text": "///   meaningful project root.",
+      "line": 11030
+    },
+    {
+      "text": "/// - Otherwise (e.g. `zed.git` for a bare clone), `common_dir` itself is",
+      "line": 11031
+    },
+    {
+      "text": "///   returned — it is already a meaningful on-disk path.",
+      "line": 11032
+    },
+    {
+      "text": "/// Returns a short name for a linked worktree suitable for UI display",
+      "line": 11044
+    },
+    {
+      "text": "///",
+      "line": 11045
+    },
+    {
+      "text": "/// Uses the main worktree path to come up with a short name that disambiguates",
+      "line": 11046
+    },
+    {
+      "text": "/// the linked worktree from the main worktree.",
+      "line": 11047
+    },
+    {
+      "text": "// Delta appends `-2`, `-3`, … to a mount path that is taken, so that suffix tells two checkouts of one namespace apart.",
+      "line": 11110
+    },
+    {
+      "text": "/// This snapshot computes the repository state on the foreground thread while",
+      "line": 13865
+    },
+    {
+      "text": "/// running the git commands on the background thread. We update branch, head,",
+      "line": 13866
+    },
+    {
+      "text": "/// remotes, and worktrees first so the UI can react sooner, then compute file",
+      "line": 13867
+    },
+    {
+      "text": "/// state and emit those events immediately after.",
+      "line": 13868
+    }
+  ],
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 11861
+    },
+    {
+      "start_line": 13864,
+      "end_line": 14193
+    }
+  ],
+  "production_lines": 12191,
+  "production_bytes": 472357,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 11862,
+      "end_line": 13863
+    }
+  ]
+}

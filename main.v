@@ -6,6 +6,7 @@ import conversation
 import editorelement
 import agentpanel
 import gitpanel
+import gitstore
 import workspace
 import lspstore
 import settingspage
@@ -158,4 +159,13 @@ fn main() {
 	editor_element.paint(mut editor_layout, mut editor_context)
 	println('Editor element: ready=${editor_layout.ready}; visible rows: ${editor_layout.visible_display_row_range.start}..${editor_layout.visible_display_row_range.end}; paint commands: ${editor_context.paint_commands.len}')
 	println('Pending editor host operations: ${editor_context.effects.len}')
+	mut git_store_context := gitstore.GitContext{ fs_is_fake: true }
+	mut project_git_store := gitstore.GitStore.remote(gitstore.GitStoreOptions{ id: 71, project_id: 11, client_id: 12 }, mut git_store_context)
+	git_store_snapshot := gitstore.RepositorySnapshot.empty(1, '/example/zed.v', none, none, none, .posix)
+	project_git_store.handle_update_repository(gitstore.RpcEnvelope{
+		payload: gitstore.RpcPayload{ update: git_store_snapshot.initial_update(11) }
+	}, mut git_store_context) or { panic(err) }
+	project_git_store.advance(mut git_store_context)
+	println('Git store: repositories: ${project_git_store.repositories.len}; RPC handlers: ${gitstore.GitStore.init().len}; active repository: ${project_git_store.active_repo_id or { 0 }}')
+	println('Pending Git store host requests: ${git_store_context.requests.len}')
 }

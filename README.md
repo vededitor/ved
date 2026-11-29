@@ -1,6 +1,6 @@
 # Zed source files in V
 
-Ownership-checked V translations of **nine Zed Rust source files: ranks 1–8 and 10 by on-disk byte size**. The nine source files are split into eight modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, and `settingspage`. The sixth file, `ThreadView`, extends the existing `conversation` module. The ninth-ranked source has not been translated in this checkout.
+Ownership-checked V translations of the production code in **Zed's ten largest non-test Rust source files by on-disk byte size**. The ten source files are split into nine modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, and `settingspage`. The sixth file, `ThreadView`, extends the existing `conversation` module.
 
 [top50.txt](top50.txt) records the ranked Rust sources, including byte sizes, line counts, and the pinned source revision. The list has been extended to **100 entries** while retaining its original filename. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed --limit 100 > top50.txt`.
 
@@ -26,9 +26,11 @@ The seventh source is [`crates/editor/src/element.rs` at the same revision](http
 
 The eighth source is [`crates/agent_ui/src/agent_panel.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent_ui/src/agent_panel.rs): **582,478 bytes and 15,254 lines**. Its prefix through line **7,113** is **272,232 bytes**, with **238 production function entries** and **14 excluded test-only helpers**. The `agentpanel` module translates workspace action registration, saved panel restoration, draft and running-thread retention, agent selection, terminal startup and restoration, notifications, sibling worktree threads, clipboard import/export, menus, onboarding, drag/drop, and rendering. All **233 source-prefix comment entries** are preserved in indexed V ledgers. The trailing test module and test-only helpers are omitted; no tests were written or run for this port. See [AgentPanel provenance](docs/agent_panel_upstream.json), [inventory](docs/agent_panel_source_inventory.json), [translation map](docs/agent_panel_translation_map.json), and [adapter guide](docs/agent_panel_adapters.md), and [validation record](docs/agent_panel_validation.md).
 
+The ninth source is [`crates/project/src/git_store.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project/src/git_store.rs): **548,039 bytes and 14,193 lines**. Production code appears both before and after the inline test module: lines **1–11,861** and **13,864–14,193**. The `gitstore` module translates all **386 production function entries**, including the final repository scan worker and status conversions, with six test-only helpers excluded. Its logic covers repository discovery and parking, local/remote routing, serial Git jobs, bounded object reads, snapshots and status deltas, optimistic index patches, diff recalculation, conflict parsing, blame and permalinks, graph and commit streams, sharing, trust, and all **58 RPC registrations**. All **304 production comments** are preserved in an indexed V ledger. See [Git store provenance](docs/git_store_upstream.json), [inventory](docs/git_store_source_inventory.json), [translation map](docs/git_store_translation_map.json), [adapter guide](docs/git_store_adapters.md), and [validation](docs/git_store_validation.md).
+
 The tenth source is [`crates/settings_ui/src/page_data.rs` at the same revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/settings_ui/src/page_data.rs): **544,887 bytes and 11,892 lines**. Its production prefix ends at line **11,847** and occupies **543,049 bytes**. The `settingspage` module translates the complete 15-page catalogue, **124 named functions**, **481 settings**, **14 dynamic groups**, **nine subpage links**, **two action links**, **97 section headers**, and **1,178 anonymous closures**. All **24 production-prefix comments** are retained in indexed V ledgers. Language inheritance, field writes, enum payload transitions, organization policy overrides, defaults, metadata, file scopes, and local rendering/action callbacks execute in V. The trailing test module is excluded, and no tests were written or run for this port. See [settings provenance](docs/page_data_upstream.json), [function map](docs/page_data_translation_map.json), [item and closure inventory](docs/page_data_items.json), [adapter guide](docs/page_data_adapters.md), and [validation record](docs/page_data_validation.md).
 
-Run `python3 scripts/check_translation.py` to verify all nine complete function inventories against the V declarations and check every LSP, Git panel, ThreadView, editor element, AgentPanel, and settings-page comment against its ledger. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
+Run `python3 scripts/check_translation.py` to verify all ten complete function inventories against the V declarations and check every LSP, Git panel, ThreadView, editor element, AgentPanel, Git store, and settings-page comment against its ledger. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
 
 ## Build
 
@@ -41,9 +43,17 @@ V_COMPILER=/absolute/path/to/v ./scripts/build.sh
 ./build/zed_acp_thread
 ```
 
-The script checks all eight whole modules, builds `libacpthread.so`, `libconversation.so`, `libworkspace.so`, `liblspstore.so`, `libgitpanel.so`, `libeditorelement.so`, `libagentpanel.so`, and `libsettingspage.so`, and builds a combined transcript/conversation/ThreadView/workspace/LSP/Git-panel/editor-element/agent-panel/settings-catalogue example with **`-ownership -enable-globals`**. The executable, settings catalogue, and Git-panel and editor-element constructors reject compilation without ownership checking. Globals are atomic identity, version, prompt, and fetch counters.
+The script checks all nine whole modules, builds `libacpthread.so`, `libconversation.so`, `libworkspace.so`, `liblspstore.so`, `libgitpanel.so`, `libeditorelement.so`, `libagentpanel.so`, `libgitstore.so`, and `libsettingspage.so`, and builds a combined transcript/conversation/ThreadView/workspace/LSP/Git-panel/editor-element/agent-panel/Git-store/settings-catalogue example with **`-ownership -enable-globals`**. The executable, settings catalogue, and Git-panel, editor-element and Git-store constructors reject compilation without ownership checking. Globals are atomic identity, version, prompt, and fetch counters.
 
-The conversation, workspace, LSP, Git-panel, editor-element, agent-panel, and settings-page libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds. The AgentPanel and settings-page libraries and combined executable also use `-no-parallel` to avoid the pinned compiler's parallel ownership-helper generation path. For the combined project, apply the small [compiler allocator patch](scripts/toolchain/v-prealloc-map-rehash.patch) and use the explicit ownership-enabled bootstrap below. The automatic cached ownership compiler uses `-prealloc`, whose reallocation implementation can overread a map's old allocation when the compiler visits this larger source graph. The patch allocates zeroed replacement metadata directly; it changes no ownership checks or map-entry logic.
+The conversation, workspace, LSP, Git-panel, editor-element, agent-panel, Git-store, and settings-page libraries and the executable use `-nocache` to avoid an optional-type C-generation mismatch in the pinned compiler's imported-module cache. Ownership checking remains enabled for these builds. The AgentPanel, Git-store and settings-page libraries and combined executable also use `-no-parallel` to avoid the pinned compiler's parallel ownership-helper generation path. For the combined project, apply the small [compiler allocator patch](scripts/toolchain/v-prealloc-map-rehash.patch) and use the explicit ownership-enabled bootstrap below. The automatic cached ownership compiler uses `-prealloc`, whose reallocation implementation can overread a map's old allocation when the compiler visits this larger source graph. The patch allocates zeroed replacement metadata directly; it changes no ownership checks or map-entry logic.
+
+### Git store regression suite
+
+```sh
+V_COMPILER=/absolute/path/to/v ./scripts/test_gitstore.sh
+```
+
+Each suite compiles directly with `-ownership -enable-globals -nocache -no-parallel`. Focused regressions exercise typed native completions, repository and path state, staged index patches, captured worker state, snapshot updates, RPC argument validation, streaming chunk boundaries, shared-session generations, blame, and permalinks. Native Git, filesystem, encoding, diff, crypto, and transport dependencies remain explicit adapter requests. A request remains pending until its actual result is supplied. The source's inline Rust tests are excluded from the port.
 
 ### Editor element regression suite
 
@@ -82,6 +92,18 @@ git apply --unidiff-zero /absolute/path/to/zed.v/scripts/toolchain/v-prealloc-ma
 ```
 
 Then set `V_COMPILER=/your/path/v/v_ownership` when running `scripts/build.sh`. The allocator flags apply to the compiler process, and every translated module still compiles with `-ownership`. The standalone settings library also builds with the unpatched compiler. A bootstrap with explicit `-no-prealloc` avoids the faulty allocator path, but its combined build was terminated with exit 137 in this workspace; the minimal patch retains the more efficient preallocated compiler runtime.
+
+## Git store code layout
+
+| Files in `gitstore/` | Responsibility |
+| --- | --- |
+| `store_core.v`, `store_repositories.v`, `store_events.v` | Local/remote store construction, worktree routing, repository discovery/parking, settings, trust and buffer events |
+| `store_sharing.v`, `store_operations.v`, `store_runtime.v` | Downstream snapshots, captured asynchronous work, blame/permalink and filesystem continuations |
+| `repository_*.v` | Repository lifecycle, serial jobs, object-read limits, operation pipelines, two-phase scans, graph/search/commit readers, fetch timers and askpass |
+| `models_*.v`, `snapshots.v`, `protocol.v`, `paths_*.v` | Owning domain/protocol values, status aggregates and deltas, path conversions, permalink metadata, worktree cleanup |
+| `diff_*.v`, `buffer_*.v`, `index_file.v` | Native diff contracts, shared bases, pending index edits, staging, recalculation, conflict parsing and display diffs |
+| `rpc_*.v`, `support.v`, `store_types.v` | All source RPC handlers, typed host requests/completions and stored continuations |
+| `source_comments.v` | Complete source-indexed comment preservation, including production code after the test module |
 
 ## ACP thread code layout
 
