@@ -1,0 +1,336 @@
+{
+  "source": "crates/agent_servers/src/acp/v1.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 87,
+      "marker": "acp/v1.rs:L87:C001",
+      "text": "/// Whether Zed advertised the subagents capability on this connection.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 197,
+      "marker": "acp/v1.rs:L197:C002",
+      "text": "/// Sends `request` and returns its response. Once the response arrives, the agent's later",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 198,
+      "marker": "acp/v1.rs:L198:C003",
+      "text": "/// messages wait until `applied` resolves, so none of them is applied before the caller has",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 199,
+      "marker": "acp/v1.rs:L199:C004",
+      "text": "/// applied the response. The subagents RFD makes a replaying load's response a boundary:",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 200,
+      "marker": "acp/v1.rs:L200:C005",
+      "text": "/// replayed subagent state before it is history, and current state after it is not.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 212,
+      "marker": "acp/v1.rs:L212:C006",
+      "text": "// The caller releases by sending or by dropping its sender.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 218,
+      "marker": "acp/v1.rs:L218:C007",
+      "text": "// As with `block_task`, dropping the caller cancels the request.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 443,
+      "marker": "acp/v1.rs:L443:C008",
+      "text": "// Each handler forwards its inputs onto the foreground dispatch queue.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 444,
+      "marker": "acp/v1.rs:L444:C009",
+      "text": "// The SDK requires the closure to be `Send`, so we move a clone of",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 445,
+      "marker": "acp/v1.rs:L445:C010",
+      "text": "// `dispatch_tx` into each one.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 468,
+      "marker": "acp/v1.rs:L468:C011",
+      "text": "// --- Request handlers (agent→client) ---",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 505,
+      "marker": "acp/v1.rs:L505:C012",
+      "text": "// --- Notification handlers (agent→client) ---",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 556,
+      "marker": "acp/v1.rs:L556:C013",
+      "text": "/// Binds supported v2 client handlers to the existing foreground owners.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 557,
+      "marker": "acp/v1.rs:L557:C014",
+      "text": "/// This does not change the protocol used by the connection's transport.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 702,
+      "marker": "acp/v1.rs:L702:C015",
+      "text": "// Use the one the agent provides if we have one",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 704,
+      "marker": "acp/v1.rs:L704:C016",
+      "text": "// Otherwise, just use the name",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 731,
+      "marker": "acp/v1.rs:L731:C017",
+      "text": "// TODO: Remove this override once Google team releases their official auth methods",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 968,
+      "marker": "acp/v1.rs:L968:C018",
+      "text": "/// `session/options` is still a draft, so Zed only uses it with the ACP beta flag.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 978,
+      "marker": "acp/v1.rs:L978:C019",
+      "text": "/// `rpc_call` gets a receiver that resolves once its response has been applied, and",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 979,
+      "marker": "acp/v1.rs:L979:C020",
+      "text": "/// holds the agent's later messages until then (see `ordered_response`). With",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 980,
+      "marker": "acp/v1.rs:L980:C021",
+      "text": "/// `replays_history`, the response ends a history replay.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 998,
+      "marker": "acp/v1.rs:L998:C022",
+      "text": "// Active callers share the thread; an abandoned operation must finish",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 999,
+      "marker": "acp/v1.rs:L999:C023",
+      "text": "// before a replacement can receive notifications under the same ID.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 1048,
+      "marker": "acp/v1.rs:L1048:C024",
+      "text": "// Entity-release effects may not have run yet when a view reopens.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 1092,
+      "marker": "acp/v1.rs:L1092:C025",
+      "text": "// The connection owns this task, so retaining the thread (which owns the",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 1093,
+      "marker": "acp/v1.rs:L1093:C026",
+      "text": "// connection) here would keep both alive after all callers abandon the load.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 1116,
+      "marker": "acp/v1.rs:L1116:C027",
+      "text": "// Do not let replay from a failed load reach its replacement.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 1157,
+      "marker": "acp/v1.rs:L1157:C028",
+      "text": "// Closing needs the agent's response, so its later messages must flow.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 1206,
+      "marker": "acp/v1.rs:L1206:C029",
+      "text": "// Retry deferred or reset defaults after dependent changes, but",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 1207,
+      "marker": "acp/v1.rs:L1207:C030",
+      "text": "// do not repeat an attempt in the same state if defaults conflict.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 1355,
+      "marker": "acp/v1.rs:L1355:C031",
+      "text": "/// Used to support the _meta method prior to stabilization",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 1416,
+      "marker": "acp/v1.rs:L1416:C032",
+      "text": "// The default-application pass below still runs, so defaults the agent ignored",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 1417,
+      "marker": "acp/v1.rs:L1417:C033",
+      "text": "// here (for example, ones that depend on another option) get another chance.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 1462,
+      "marker": "acp/v1.rs:L1462:C034",
+      "text": "// Early SDK cancellation is not latched, so arm caller-drop cleanup",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 1463,
+      "marker": "acp/v1.rs:L1463:C035",
+      "text": "// only after the prepared request's publishing call returns.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 1540,
+      "marker": "acp/v1.rs:L1540:C036",
+      "text": "// ACP doesn't currently support per-session prompt capabilities or changing capabilities dynamically.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 1800,
+      "marker": "acp/v1.rs:L1800:C037",
+      "text": "// Temporary workaround until the following PR is generally available:",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 1801,
+      "marker": "acp/v1.rs:L1801:C038",
+      "text": "// https://github.com/google-gemini/gemini-cli/pull/6656",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 10335,
+      "marker": "acp/v1.rs:L10335:C039",
+      "text": "// ---------------------------------------------------------------------------",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 10336,
+      "marker": "acp/v1.rs:L10336:C040",
+      "text": "// Handler functions dispatched from background handler closures to the",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 10337,
+      "marker": "acp/v1.rs:L10337:C041",
+      "text": "// foreground thread via the ForegroundWork channel.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 10338,
+      "marker": "acp/v1.rs:L10338:C042",
+      "text": "// ---------------------------------------------------------------------------",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 10556,
+      "marker": "acp/v1.rs:L10556:C043",
+      "text": "// A v1 subagent has no stream or prompt response of its own that reports its",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 10557,
+      "marker": "acp/v1.rs:L10557:C044",
+      "text": "// activity, so the parent's snapshot is the only source.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 10571,
+      "marker": "acp/v1.rs:L10571:C045",
+      "text": "// Extract everything we need from the session while briefly borrowing.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 10599,
+      "marker": "acp/v1.rs:L10599:C046",
+      "text": "// Borrow is dropped here.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 10601,
+      "marker": "acp/v1.rs:L10601:C047",
+      "text": "// Apply mode/config/session_list updates without holding the borrow.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 10632,
+      "marker": "acp/v1.rs:L10632:C048",
+      "text": "// Abandoned loads can keep replaying until their wire operation settles.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 10659,
+      "marker": "acp/v1.rs:L10659:C049",
+      "text": "// Pre-handle: if a ToolCall carries terminal_info, create/register a display-only terminal.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 10697,
+      "marker": "acp/v1.rs:L10697:C050",
+      "text": "// Forward the update to the acp_thread as usual.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 10710,
+      "marker": "acp/v1.rs:L10710:C051",
+      "text": "// Post-handle: stream terminal output/exit if present on ToolCallUpdate meta.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 10763,
+      "marker": "acp/v1.rs:L10763:C052",
+      "text": "/// The subagents RFD runs a subagent's terminal that has no `cwd` in the subagent's own",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 10764,
+      "marker": "acp/v1.rs:L10764:C053",
+      "text": "/// working directory.",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 10926,
+      "marker": "acp/v1.rs:L10926:C054",
+      "text": "// v1 exit codes are unsigned, so a negative platform code (such as a Windows NTSTATUS)",
+      "v_file": "acpv1/source_comments.v"
+    },
+    {
+      "source_line": 10927,
+      "marker": "acp/v1.rs:L10927:C055",
+      "text": "// keeps the 32-bit pattern that v1 Agents have always received.",
+      "v_file": "acpv1/source_comments.v"
+    }
+  ]
+}

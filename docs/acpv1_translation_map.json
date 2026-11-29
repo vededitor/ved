@@ -1,0 +1,1282 @@
+{
+  "source": "crates/agent_servers/src/acp/v1.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "acpv1",
+  "scope": "All 93 production functions before and after two inline test modules; new_for_test excluded.",
+  "functions": [
+    {
+      "source_line": 58,
+      "end_line": 74,
+      "rust_owner": "free",
+      "rust_name": "close_session_and_drain",
+      "status": "translated",
+      "v_symbols": [
+        "close_session_and_drain",
+        "AcpConnection.progress_root_operations"
+      ],
+      "v_files": [
+        "acpv1/root_operations.v"
+      ]
+    },
+    {
+      "source_line": 108,
+      "end_line": 116,
+      "rust_owner": "impl AcpConnectionDefaults",
+      "rust_name": "new",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnectionDefaults.new"
+      ],
+      "v_files": [
+        "acpv1/config_defaults.v"
+      ]
+    },
+    {
+      "source_line": 118,
+      "end_line": 120,
+      "rust_owner": "impl AcpConnectionDefaults",
+      "rust_name": "mode",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnectionDefaults.mode"
+      ],
+      "v_files": [
+        "acpv1/config_defaults.v"
+      ]
+    },
+    {
+      "source_line": 122,
+      "end_line": 124,
+      "rust_owner": "impl AcpConnectionDefaults",
+      "rust_name": "config_option",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnectionDefaults.config_option"
+      ],
+      "v_files": [
+        "acpv1/config_defaults.v"
+      ]
+    },
+    {
+      "source_line": 126,
+      "end_line": 144,
+      "rust_owner": "impl AcpConnectionDefaults",
+      "rust_name": "initial_config_options",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnectionDefaults.initial_config_options"
+      ],
+      "v_files": [
+        "acpv1/config_defaults.v"
+      ]
+    },
+    {
+      "source_line": 146,
+      "end_line": 153,
+      "rust_owner": "impl AcpConnectionDefaults",
+      "rust_name": "set",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnectionDefaults.set"
+      ],
+      "v_files": [
+        "acpv1/config_defaults.v"
+      ]
+    },
+    {
+      "source_line": 155,
+      "end_line": 172,
+      "rust_owner": "impl AcpConnectionDefaults",
+      "rust_name": "refresh_from_settings",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnectionDefaults.refresh_from_settings"
+      ],
+      "v_files": [
+        "acpv1/config_defaults.v"
+      ]
+    },
+    {
+      "source_line": 174,
+      "end_line": 184,
+      "rust_owner": "impl AcpConnectionDefaults",
+      "rust_name": "observe_settings",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnectionDefaults.observe_settings",
+        "AcpConnection.update_settings"
+      ],
+      "v_files": [
+        "acpv1/config_defaults.v"
+      ]
+    },
+    {
+      "source_line": 197,
+      "end_line": 227,
+      "rust_owner": "free",
+      "rust_name": "ordered_response",
+      "status": "translated",
+      "v_symbols": [
+        "ordered_response",
+        "RpcRuntime.send_ordered_request",
+        "RpcRuntime.receive_reply",
+        "RpcRuntime.release_response",
+        "RpcRuntime.drain_foreground"
+      ],
+      "v_files": [
+        "acpv1/rpc.v"
+      ]
+    },
+    {
+      "source_line": 230,
+      "end_line": 250,
+      "rust_owner": "impl ConfigOptions",
+      "rust_name": "set_config_option",
+      "status": "translated",
+      "v_symbols": [
+        "ConfigOptions.set_config_option",
+        "AcpConnection.progress_config_operations",
+        "parse_config_options",
+        "cfg_v2_value_to_v1"
+      ],
+      "v_files": [
+        "acpv1/config_conversion.v",
+        "acpv1/config_operations.v"
+      ]
+    },
+    {
+      "source_line": 262,
+      "end_line": 275,
+      "rust_owner": "impl AcpSessionList",
+      "rust_name": "new",
+      "status": "translated",
+      "v_symbols": [
+        "AcpSessionList.new"
+      ],
+      "v_files": [
+        "acpv1/session_list.v"
+      ]
+    },
+    {
+      "source_line": 277,
+      "end_line": 281,
+      "rust_owner": "impl AcpSessionList",
+      "rust_name": "notify_update",
+      "status": "translated",
+      "v_symbols": [
+        "AcpSessionList.notify_update"
+      ],
+      "v_files": [
+        "acpv1/session_list.v"
+      ]
+    },
+    {
+      "source_line": 283,
+      "end_line": 292,
+      "rust_owner": "impl AcpSessionList",
+      "rust_name": "send_info_update",
+      "status": "translated",
+      "v_symbols": [
+        "AcpSessionList.send_info_update"
+      ],
+      "v_files": [
+        "acpv1/session_list.v"
+      ]
+    },
+    {
+      "source_line": 296,
+      "end_line": 335,
+      "rust_owner": "impl AgentSessionList for AcpSessionList",
+      "rust_name": "list_sessions",
+      "status": "translated",
+      "v_symbols": [
+        "AcpSessionList.list_sessions",
+        "AcpConnection.progress_list_operations",
+        "cfg_list_response"
+      ],
+      "v_files": [
+        "acpv1/session_list.v"
+      ]
+    },
+    {
+      "source_line": 337,
+      "end_line": 339,
+      "rust_owner": "impl AgentSessionList for AcpSessionList",
+      "rust_name": "supports_delete",
+      "status": "translated",
+      "v_symbols": [
+        "AcpSessionList.supports_delete"
+      ],
+      "v_files": [
+        "acpv1/session_list.v"
+      ]
+    },
+    {
+      "source_line": 341,
+      "end_line": 373,
+      "rust_owner": "impl AgentSessionList for AcpSessionList",
+      "rust_name": "delete_session",
+      "status": "translated",
+      "v_symbols": [
+        "AcpSessionList.delete_session",
+        "AcpConnection.progress_list_operations"
+      ],
+      "v_files": [
+        "acpv1/session_list.v"
+      ]
+    },
+    {
+      "source_line": 375,
+      "end_line": 380,
+      "rust_owner": "impl AgentSessionList for AcpSessionList",
+      "rust_name": "watch",
+      "status": "translated",
+      "v_symbols": [
+        "AcpSessionList.watch"
+      ],
+      "v_files": [
+        "acpv1/session_list.v"
+      ]
+    },
+    {
+      "source_line": 382,
+      "end_line": 384,
+      "rust_owner": "impl AgentSessionList for AcpSessionList",
+      "rust_name": "notify_refresh",
+      "status": "translated",
+      "v_symbols": [
+        "AcpSessionList.notify_refresh"
+      ],
+      "v_files": [
+        "acpv1/session_list.v"
+      ]
+    },
+    {
+      "source_line": 386,
+      "end_line": 388,
+      "rust_owner": "impl AgentSessionList for AcpSessionList",
+      "rust_name": "into_any",
+      "status": "translated",
+      "v_symbols": [
+        "AcpSessionList.into_any"
+      ],
+      "v_files": [
+        "acpv1/session_list.v"
+      ]
+    },
+    {
+      "source_line": 391,
+      "end_line": 411,
+      "rust_owner": "free",
+      "rust_name": "connect",
+      "status": "translated",
+      "v_symbols": [
+        "connect"
+      ],
+      "v_files": [
+        "acpv1/stdio.v"
+      ]
+    },
+    {
+      "source_line": 415,
+      "end_line": 437,
+      "rust_owner": "free",
+      "rust_name": "connect_client_future",
+      "status": "translated",
+      "v_symbols": [
+        "connect_client_future"
+      ],
+      "v_files": [
+        "acpv1/capabilities.v"
+      ]
+    },
+    {
+      "source_line": 439,
+      "end_line": 518,
+      "rust_owner": "free",
+      "rust_name": "client_builder",
+      "status": "translated",
+      "v_symbols": [
+        "client_builder"
+      ],
+      "v_files": [
+        "acpv1/capabilities.v"
+      ]
+    },
+    {
+      "source_line": 520,
+      "end_line": 553,
+      "rust_owner": "free",
+      "rust_name": "client_capabilities_for_agent",
+      "status": "translated",
+      "v_symbols": [
+        "client_capabilities_for_agent"
+      ],
+      "v_files": [
+        "acpv1/capabilities.v"
+      ]
+    },
+    {
+      "source_line": 556,
+      "end_line": 563,
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "with_v2_client_ingress",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.with_v2_client_ingress"
+      ],
+      "v_files": [
+        "acpv1/capabilities.v"
+      ]
+    },
+    {
+      "source_line": 565,
+      "end_line": 572,
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "subscribe_debug_messages",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.subscribe_debug_messages"
+      ],
+      "v_files": [
+        "acpv1/capabilities.v"
+      ]
+    },
+    {
+      "source_line": 574,
+      "end_line": 783,
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "stdio",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.stdio",
+        "StartupTask.progress",
+        "AcpConnection.apply_initialize_response",
+        "AcpConnection.poll_process",
+        "AcpConnection.release_connection"
+      ],
+      "v_files": [
+        "acpv1/stdio.v"
+      ]
+    },
+    {
+      "source_line": 785,
+      "end_line": 789,
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "prompt_capabilities",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.prompt_capabilities"
+      ],
+      "v_files": [
+        "acpv1/capabilities.v"
+      ]
+    },
+    {
+      "source_line": 792,
+      "end_line": 835,
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "new_for_test",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": []
+    },
+    {
+      "source_line": 837,
+      "end_line": 843,
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "session_directories_from_work_dirs",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.session_directories_from_work_dirs"
+      ],
+      "v_files": [
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 845,
+      "end_line": 878,
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "register_session",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.register_session"
+      ],
+      "v_files": [
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 880,
+      "end_line": 903,
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "remove_session",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.remove_session"
+      ],
+      "v_files": [
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 905,
+      "end_line": 913,
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "remove_pending_session",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.remove_pending_session"
+      ],
+      "v_files": [
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 915,
+      "end_line": 962,
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "release_session",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.release_session",
+        "AcpConnection.begin_session_close",
+        "AcpConnection.begin_session_close_drain"
+      ],
+      "v_files": [
+        "acpv1/session_continuations.v",
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 964,
+      "end_line": 966,
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "agent_supports_session_close",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.agent_supports_session_close"
+      ],
+      "v_files": [
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 968,
+      "end_line": 976,
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "agent_supports_initial_config_options",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.agent_supports_initial_config_options"
+      ],
+      "v_files": [
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 978,
+      "end_line": 1188,
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "open_or_create_session",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.open_or_create_session",
+        "AcpConnection.progress_session_operations",
+        "AcpConnection.apply_loaded_session_response",
+        "AcpConnection.resume_waiting_session"
+      ],
+      "v_files": [
+        "acpv1/session_continuations.v",
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 1190,
+      "end_line": 1279,
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "apply_default_config_options",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.apply_default_config_options",
+        "AcpConnection.progress_default_operations",
+        "AcpConnection.progress_default_operation",
+        "AcpConnection.cancel_default_operation",
+        "cfg_default_already_set",
+        "cfg_default_to_apply",
+        "cfg_same_options"
+      ],
+      "v_files": [
+        "acpv1/config_apply_defaults.v",
+        "acpv1/config_helpers.v"
+      ]
+    },
+    {
+      "source_line": 1289,
+      "end_line": 1293,
+      "rust_owner": "impl SessionDirectories",
+      "rust_name": "into_new_session_request",
+      "status": "translated",
+      "v_symbols": [
+        "SessionDirectories.into_new_session_request"
+      ],
+      "v_files": [
+        "acpv1/directories.v"
+      ]
+    },
+    {
+      "source_line": 1295,
+      "end_line": 1303,
+      "rust_owner": "impl SessionDirectories",
+      "rust_name": "into_load_session_request",
+      "status": "translated",
+      "v_symbols": [
+        "SessionDirectories.into_load_session_request"
+      ],
+      "v_files": [
+        "acpv1/directories.v"
+      ]
+    },
+    {
+      "source_line": 1305,
+      "end_line": 1313,
+      "rust_owner": "impl SessionDirectories",
+      "rust_name": "into_resume_session_request",
+      "status": "translated",
+      "v_symbols": [
+        "SessionDirectories.into_resume_session_request"
+      ],
+      "v_files": [
+        "acpv1/directories.v"
+      ]
+    },
+    {
+      "source_line": 1316,
+      "end_line": 1335,
+      "rust_owner": "free",
+      "rust_name": "session_directories_from_work_dirs",
+      "status": "translated",
+      "v_symbols": [
+        "session_directories_from_work_dirs"
+      ],
+      "v_files": [
+        "acpv1/directories.v"
+      ]
+    },
+    {
+      "source_line": 1337,
+      "end_line": 1353,
+      "rust_owner": "free",
+      "rust_name": "emit_load_error_to_all_sessions",
+      "status": "translated",
+      "v_symbols": [
+        "emit_load_error_to_all_sessions"
+      ],
+      "v_files": [
+        "acpv1/root_operations.v"
+      ]
+    },
+    {
+      "source_line": 1355,
+      "end_line": 1382,
+      "rust_owner": "free",
+      "rust_name": "meta_terminal_auth_task",
+      "status": "translated",
+      "v_symbols": [
+        "meta_terminal_auth_task"
+      ],
+      "v_files": [
+        "acpv1/auth.v"
+      ]
+    },
+    {
+      "source_line": 1385,
+      "end_line": 1387,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "agent_id",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.agent_id"
+      ],
+      "v_files": [
+        "acpv1/capabilities.v"
+      ]
+    },
+    {
+      "source_line": 1389,
+      "end_line": 1391,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "telemetry_id",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.telemetry_id"
+      ],
+      "v_files": [
+        "acpv1/capabilities.v"
+      ]
+    },
+    {
+      "source_line": 1393,
+      "end_line": 1395,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "agent_version",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.agent_version"
+      ],
+      "v_files": [
+        "acpv1/capabilities.v"
+      ]
+    },
+    {
+      "source_line": 1397,
+      "end_line": 1563,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "new_session",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.new_session",
+        "AcpConnection.publish_session_operation",
+        "AcpConnection.apply_new_session_response",
+        "AcpConnection.abandon_session_task"
+      ],
+      "v_files": [
+        "acpv1/session_continuations.v",
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 1565,
+      "end_line": 1567,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "supports_load_session",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.supports_load_session"
+      ],
+      "v_files": [
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 1569,
+      "end_line": 1571,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "announces_subagents",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.announces_subagents"
+      ],
+      "v_files": [
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 1573,
+      "end_line": 1578,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "supports_resume_session",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.supports_resume_session"
+      ],
+      "v_files": [
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 1580,
+      "end_line": 1585,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "supports_session_additional_directories",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.supports_session_additional_directories"
+      ],
+      "v_files": [
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 1587,
+      "end_line": 1624,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "load_session",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.load_session"
+      ],
+      "v_files": [
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 1626,
+      "end_line": 1668,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "resume_session",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.resume_session"
+      ],
+      "v_files": [
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 1670,
+      "end_line": 1672,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "auth_methods",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.auth_methods"
+      ],
+      "v_files": [
+        "acpv1/auth.v"
+      ]
+    },
+    {
+      "source_line": 1674,
+      "end_line": 1676,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "auth_status",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.auth_status"
+      ],
+      "v_files": [
+        "acpv1/auth.v"
+      ]
+    },
+    {
+      "source_line": 1678,
+      "end_line": 1694,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "refresh_auth_status",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.refresh_auth_status",
+        "AcpConnection.progress_root_operations"
+      ],
+      "v_files": [
+        "acpv1/auth.v",
+        "acpv1/root_operations.v"
+      ]
+    },
+    {
+      "source_line": 1696,
+      "end_line": 1717,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "terminal_auth_task",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.terminal_auth_task",
+        "AcpConnection.progress_root_operations"
+      ],
+      "v_files": [
+        "acpv1/auth.v",
+        "acpv1/root_operations.v"
+      ]
+    },
+    {
+      "source_line": 1719,
+      "end_line": 1737,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "authenticate",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.authenticate",
+        "AcpConnection.progress_root_operations"
+      ],
+      "v_files": [
+        "acpv1/auth.v",
+        "acpv1/root_operations.v"
+      ]
+    },
+    {
+      "source_line": 1739,
+      "end_line": 1741,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "supports_logout",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.supports_logout"
+      ],
+      "v_files": [
+        "acpv1/auth.v"
+      ]
+    },
+    {
+      "source_line": 1743,
+      "end_line": 1755,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "logout",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.logout",
+        "AcpConnection.progress_root_operations"
+      ],
+      "v_files": [
+        "acpv1/auth.v",
+        "acpv1/root_operations.v"
+      ]
+    },
+    {
+      "source_line": 1757,
+      "end_line": 1759,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "validate_prompt_content",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.validate_prompt_content"
+      ],
+      "v_files": [
+        "acpv1/prompt.v"
+      ]
+    },
+    {
+      "source_line": 1761,
+      "end_line": 1825,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "prompt",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.prompt",
+        "AcpConnection.progress_root_operations"
+      ],
+      "v_files": [
+        "acpv1/prompt.v",
+        "acpv1/root_operations.v"
+      ]
+    },
+    {
+      "source_line": 1827,
+      "end_line": 1848,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "cancel",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.cancel"
+      ],
+      "v_files": [
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 1850,
+      "end_line": 1852,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "request_elicitations",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.request_elicitations"
+      ],
+      "v_files": [
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 1854,
+      "end_line": 1874,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "session_modes",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.session_modes"
+      ],
+      "v_files": [
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 1876,
+      "end_line": 1903,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "session_config_options",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.session_config_options"
+      ],
+      "v_files": [
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 1905,
+      "end_line": 1907,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "session_list",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.session_list"
+      ],
+      "v_files": [
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 1909,
+      "end_line": 1911,
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "into_any",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.into_any"
+      ],
+      "v_files": [
+        "acpv1/sessions.v"
+      ]
+    },
+    {
+      "source_line": 10190,
+      "end_line": 10226,
+      "rust_owner": "free",
+      "rust_name": "mcp_servers_for_project",
+      "status": "translated",
+      "v_symbols": [
+        "mcp_servers_for_project"
+      ],
+      "v_files": [
+        "acpv1/mcp.v"
+      ]
+    },
+    {
+      "source_line": 10228,
+      "end_line": 10243,
+      "rust_owner": "free",
+      "rust_name": "config_state",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.config_state",
+        "parse_config_options",
+        "cfg_mode_state"
+      ],
+      "v_files": [
+        "acpv1/config_conversion.v"
+      ]
+    },
+    {
+      "source_line": 10251,
+      "end_line": 10258,
+      "rust_owner": "free",
+      "rust_name": "mode_from_v1",
+      "status": "translated",
+      "v_symbols": [
+        "mode_from_v1"
+      ],
+      "v_files": [
+        "acpv1/config_conversion.v"
+      ]
+    },
+    {
+      "source_line": 10261,
+      "end_line": 10263,
+      "rust_owner": "impl acp_thread::AgentSessionModes for AcpSessionModes",
+      "rust_name": "current_mode",
+      "status": "translated",
+      "v_symbols": [
+        "AcpSessionModes.current_mode"
+      ],
+      "v_files": [
+        "acpv1/config_operations.v"
+      ]
+    },
+    {
+      "source_line": 10265,
+      "end_line": 10272,
+      "rust_owner": "impl acp_thread::AgentSessionModes for AcpSessionModes",
+      "rust_name": "all_modes",
+      "status": "translated",
+      "v_symbols": [
+        "AcpSessionModes.all_modes"
+      ],
+      "v_files": [
+        "acpv1/config_operations.v"
+      ]
+    },
+    {
+      "source_line": 10274,
+      "end_line": 10299,
+      "rust_owner": "impl acp_thread::AgentSessionModes for AcpSessionModes",
+      "rust_name": "set_mode",
+      "status": "translated",
+      "v_symbols": [
+        "AcpSessionModes.set_mode",
+        "AcpConnection.progress_config_operations"
+      ],
+      "v_files": [
+        "acpv1/config_operations.v"
+      ]
+    },
+    {
+      "source_line": 10309,
+      "end_line": 10311,
+      "rust_owner": "impl acp_thread::AgentSessionConfigOptions for AcpSessionConfigOptions",
+      "rust_name": "config_options",
+      "status": "translated",
+      "v_symbols": [
+        "AcpSessionConfigOptions.config_options"
+      ],
+      "v_files": [
+        "acpv1/config_operations.v"
+      ]
+    },
+    {
+      "source_line": 10313,
+      "end_line": 10328,
+      "rust_owner": "impl acp_thread::AgentSessionConfigOptions for AcpSessionConfigOptions",
+      "rust_name": "set_config_option",
+      "status": "translated",
+      "v_symbols": [
+        "AcpSessionConfigOptions.set_config_option"
+      ],
+      "v_files": [
+        "acpv1/config_operations.v"
+      ]
+    },
+    {
+      "source_line": 10330,
+      "end_line": 10332,
+      "rust_owner": "impl acp_thread::AgentSessionConfigOptions for AcpSessionConfigOptions",
+      "rust_name": "watch",
+      "status": "translated",
+      "v_symbols": [
+        "AcpSessionConfigOptions.watch"
+      ],
+      "v_files": [
+        "acpv1/config_operations.v"
+      ]
+    },
+    {
+      "source_line": 10335,
+      "end_line": 10359,
+      "rust_owner": "free",
+      "rust_name": "permission_option_from_v1",
+      "status": "translated",
+      "v_symbols": [
+        "permission_option_from_v1"
+      ],
+      "v_files": [
+        "acpv1/permission_handlers.v"
+      ]
+    },
+    {
+      "source_line": 10361,
+      "end_line": 10375,
+      "rust_owner": "free",
+      "rust_name": "permission_outcome_to_v1",
+      "status": "translated",
+      "v_symbols": [
+        "permission_outcome_to_v1"
+      ],
+      "v_files": [
+        "acpv1/permission_handlers.v"
+      ]
+    },
+    {
+      "source_line": 10377,
+      "end_line": 10438,
+      "rust_owner": "free",
+      "rust_name": "handle_request_permission",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.handle_request_permission"
+      ],
+      "v_files": [
+        "acpv1/permission_handlers.v"
+      ]
+    },
+    {
+      "source_line": 10440,
+      "end_line": 10457,
+      "rust_owner": "free",
+      "rust_name": "handle_create_elicitation",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.handle_create_elicitation"
+      ],
+      "v_files": [
+        "acpv1/permission_handlers.v"
+      ]
+    },
+    {
+      "source_line": 10459,
+      "end_line": 10472,
+      "rust_owner": "free",
+      "rust_name": "handle_complete_elicitation",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.handle_complete_elicitation"
+      ],
+      "v_files": [
+        "acpv1/permission_handlers.v"
+      ]
+    },
+    {
+      "source_line": 10474,
+      "end_line": 10507,
+      "rust_owner": "free",
+      "rust_name": "handle_write_text_file",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.handle_write_text_file"
+      ],
+      "v_files": [
+        "acpv1/permission_handlers.v"
+      ]
+    },
+    {
+      "source_line": 10509,
+      "end_line": 10537,
+      "rust_owner": "free",
+      "rust_name": "handle_read_text_file",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.handle_read_text_file"
+      ],
+      "v_files": [
+        "acpv1/permission_handlers.v"
+      ]
+    },
+    {
+      "source_line": 10539,
+      "end_line": 10563,
+      "rust_owner": "free",
+      "rust_name": "apply_v1_subagent_update",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.apply_v1_subagent_update"
+      ],
+      "v_files": [
+        "acpv1/handlers_notifications.v"
+      ]
+    },
+    {
+      "source_line": 10565,
+      "end_line": 10761,
+      "rust_owner": "free",
+      "rust_name": "handle_session_notification",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.handle_session_notification"
+      ],
+      "v_files": [
+        "acpv1/handlers_notifications.v"
+      ]
+    },
+    {
+      "source_line": 10763,
+      "end_line": 10770,
+      "rust_owner": "free",
+      "rust_name": "terminal_cwd",
+      "status": "translated",
+      "v_symbols": [
+        "terminal_cwd"
+      ],
+      "v_files": [
+        "acpv1/terminal_handlers.v"
+      ]
+    },
+    {
+      "source_line": 10772,
+      "end_line": 10837,
+      "rust_owner": "free",
+      "rust_name": "handle_create_terminal",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.handle_create_terminal"
+      ],
+      "v_files": [
+        "acpv1/terminal_handlers.v"
+      ]
+    },
+    {
+      "source_line": 10839,
+      "end_line": 10863,
+      "rust_owner": "free",
+      "rust_name": "handle_kill_terminal",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.handle_kill_terminal"
+      ],
+      "v_files": [
+        "acpv1/terminal_handlers.v"
+      ]
+    },
+    {
+      "source_line": 10865,
+      "end_line": 10889,
+      "rust_owner": "free",
+      "rust_name": "handle_release_terminal",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.handle_release_terminal"
+      ],
+      "v_files": [
+        "acpv1/terminal_handlers.v"
+      ]
+    },
+    {
+      "source_line": 10891,
+      "end_line": 10917,
+      "rust_owner": "free",
+      "rust_name": "handle_terminal_output",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.handle_terminal_output"
+      ],
+      "v_files": [
+        "acpv1/terminal_handlers.v"
+      ]
+    },
+    {
+      "source_line": 10919,
+      "end_line": 10922,
+      "rust_owner": "free",
+      "rust_name": "process_output_to_v1",
+      "status": "translated",
+      "v_symbols": [
+        "process_output_to_v1"
+      ],
+      "v_files": [
+        "acpv1/terminal_handlers.v"
+      ]
+    },
+    {
+      "source_line": 10924,
+      "end_line": 10935,
+      "rust_owner": "free",
+      "rust_name": "terminal_exit_status_to_v1",
+      "status": "translated",
+      "v_symbols": [
+        "terminal_exit_status_to_v1"
+      ],
+      "v_files": [
+        "acpv1/terminal_handlers.v"
+      ]
+    },
+    {
+      "source_line": 10937,
+      "end_line": 10973,
+      "rust_owner": "free",
+      "rust_name": "handle_wait_for_terminal_exit",
+      "status": "translated",
+      "v_symbols": [
+        "AcpConnection.handle_wait_for_terminal_exit"
+      ],
+      "v_files": [
+        "acpv1/terminal_handlers.v"
+      ]
+    }
+  ],
+  "ownership_adaptations": {
+    "Rc/RefCell": "One Owned AcpConnection with canonical session/config/mode registries; facade IDs borrow the live owner.",
+    "Entity/WeakEntity": "Explicit thread leases for strong references; weak IDs checked at source upgrade boundaries.",
+    "Task/Shared/FnOnce": "Owned caller tasks and pollable continuations; cancellation and abandoned-session cleanup are explicit.",
+    "ordered_response": "Foreground FIFO barriers and held response gates keep replay history before response application and live updates after it.",
+    "serde_json": "Owned deep JSON copies and raw numeric token decoding preserve null, absence, metadata and full 64-bit integers.",
+    "external_apis": "Typed native process, SDK transport, settings and thread adapter requests remain pending until actual completion."
+  }
+}

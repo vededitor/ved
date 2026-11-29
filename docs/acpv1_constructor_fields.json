@@ -1,0 +1,112 @@
+{
+  "source": "crates/agent_servers/src/acp/v1.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "rust_struct": "AcpConnection",
+  "fields": [
+    {
+      "rust_field": "id",
+      "v_state": "id",
+      "translation": "Owned agent identity"
+    },
+    {
+      "rust_field": "telemetry_id",
+      "v_state": "telemetry_id_value",
+      "translation": "Agent-provided name with source fallback"
+    },
+    {
+      "rust_field": "agent_version",
+      "v_state": "agent_version_value",
+      "translation": "Optional nonempty agent version"
+    },
+    {
+      "rust_field": "connection",
+      "v_state": "rpc",
+      "translation": "Canonical SDK request/notification/completion registry"
+    },
+    {
+      "rust_field": "sessions",
+      "v_state": "sessions",
+      "translation": "Shared live session map; all facades borrow owner"
+    },
+    {
+      "rust_field": "pending_sessions",
+      "v_state": "pending_sessions, session_operations, session_tasks",
+      "translation": "Weak shared pending operations and owned caller handles"
+    },
+    {
+      "rust_field": "auth_methods",
+      "v_state": "auth_methods_value",
+      "translation": "Lossless v2 definitions converted from v1 or Gemini override"
+    },
+    {
+      "rust_field": "auth_status",
+      "v_state": "auth_status_enabled, auth_status_value, auth_status_revision, auth_request",
+      "translation": "Optional generation-protected observed status"
+    },
+    {
+      "rust_field": "agent_server_store",
+      "v_state": "root_adapter.agent_server_store_id",
+      "translation": "Weak native store identity carried with terminal-auth requests"
+    },
+    {
+      "rust_field": "agent_capabilities",
+      "v_state": "capabilities",
+      "translation": "Typed flags plus preserved raw SDK capability data"
+    },
+    {
+      "rust_field": "accepts_subagent_updates",
+      "v_state": "accepts_subagent_updates",
+      "translation": "Advertised client capability"
+    },
+    {
+      "rust_field": "request_elicitations",
+      "v_state": "elicitation_store_id",
+      "translation": "Canonical external elicitation entity identity"
+    },
+    {
+      "rust_field": "defaults",
+      "v_state": "defaults",
+      "translation": "Shared current defaults and settings observation"
+    },
+    {
+      "rust_field": "_child",
+      "v_state": "child_handle",
+      "translation": "Native child and installation-lease ownership; idempotent release"
+    },
+    {
+      "rust_field": "session_list",
+      "v_state": "session_list_available, session_list_updates, list_operations",
+      "translation": "Optional shared session-list facade and channel semantics"
+    },
+    {
+      "rust_field": "debug_log",
+      "v_state": "debug_messages",
+      "translation": "Owned debug history and subscriptions"
+    },
+    {
+      "rust_field": "_settings_subscription",
+      "v_state": "settings_subscription, defaults.subscription",
+      "translation": "Settings observation identity and active subscription"
+    },
+    {
+      "rust_field": "_runtime",
+      "v_state": "runtime_handle",
+      "translation": "Native runtime lifecycle, shutdown and cleanup"
+    },
+    {
+      "rust_field": "dispatch_tx",
+      "v_state": "rpc queue and foreground gate",
+      "translation": "Shared FIFO foreground sender/receiver ownership"
+    },
+    {
+      "rust_field": "_wait_task",
+      "v_state": "wait_handle, ProcessHost observations",
+      "translation": "Process watch and exit-after-drain continuation"
+    },
+    {
+      "rust_field": "_stderr_task",
+      "v_state": "stderr_handle, ProcessState stderr fields",
+      "translation": "Shared stderr completion and actual trailing diagnostic text"
+    }
+  ]
+}

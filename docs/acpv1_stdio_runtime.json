@@ -1,0 +1,70 @@
+{
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "primary_source": "crates/agent_servers/src/acp/v1.rs",
+  "external_helper_references": [
+    {
+      "source": "crates/agent_servers/src/acp/runtime.rs",
+      "helpers": [
+        "race_startup",
+        "drain_transport",
+        "watch_process",
+        "finish_connection",
+        "publish_connection"
+      ]
+    },
+    {
+      "source": "crates/agent_servers/src/acp.rs",
+      "helpers": [
+        "exited_load_error_after_drain"
+      ],
+      "constants": {
+        "EXIT_DRAIN_TIMEOUT_ms": 250
+      }
+    }
+  ],
+  "v_files": [
+    "acpv1/stdio.v",
+    "acpv1/stdio_types.v",
+    "acpv1/stdio_test.v"
+  ],
+  "clock": {
+    "api": "ProcessHost.set_monotonic_time(now_ms) !",
+    "unit": "milliseconds",
+    "origin": "Host-selected monotonic origin; initial value zero",
+    "requirements": "The host advances the clock and polls StartupTask.progress after native completions or timer deadlines. A backward clock update is rejected. No wall-clock sleeps or fabricated elapsed time occur."
+  },
+  "startup": {
+    "initialization_error_grace_ms": 250,
+    "exit_drain_timeout_ms": 250,
+    "error_priority": "An already visible successful connection/initialize response wins its initialized-versus-status select. An initialize/connection error starts a 250 ms grace. A process status arriving during grace replaces the earlier error; an OS wait failure propagates without being mislabeled as an exit.",
+    "first_race_drain": "Before connection publication, an exited process waits for stderr only, matching the first race_startup call.",
+    "second_race_drain": "After publication, exit waits for incoming closure, a foreground queue barrier, and stderr closure. Native synchronous handler acknowledgements must arrive before that barrier passes.",
+    "timeout": "After the source 250 ms exit-drain timeout, record the warning and construct the exit error from actual exit status and the latest host-provided trailing stderr. The transport_drained flag remains false if draining timed out.",
+    "post_response_validation": "Unsupported protocol version and conversion errors after a successful Initialize response fail immediately, as they occur outside race_startup."
+  },
+  "native_adapter": {
+    "ProcessHost": "Owns typed process requests, externally completed spawn/status observations, monotonic clock and child-release deduplication.",
+    "ProcessState.failure": "Connection/SDK IO failure, not a process wait failure.",
+    "ProcessState.wait_failure": "Err from the OS process-status future. Startup propagates it; a ready connection logs it and does not emit LoadError::Exited.",
+    "ProcessState.process_exited": "Successful ExitStatus result, including exit code zero or a native signal.",
+    "ProcessState.trailing_stderr": "Current result of the external debug-log trailing_stderr helper; never synthesized from an error message.",
+    "agent_server_store_id": "Weak AgentServerStore identity is carried from StdioOptions into RootAdapter and its first-class terminal-auth requests; native integration validates liveness.",
+    "release": "Failure and caller abandonment release the child and installation lease once. Late spawn completion after abandonment is also released once. release_connection first cancels client-handler awaitables and releases their temporary entity leases."
+  },
+  "sdk_error_preservation": {
+    "session_tasks": "SessionOperation, SessionTaskRecord and SessionTaskResult retain an independent RpcFailure clone alongside the compatibility failure message; code and nested data survive load/resume/new failures.",
+    "startup": "StartupTask.rpc_failure retains the original Initialize failure during and after an elapsed error grace. A superseding native process exit or OS wait failure clears that older SDK record."
+  },
+  "validation": {
+    "stdio_tests": 16,
+    "session_tests": 18,
+    "existing_core_tests": 27,
+    "compiler_flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel"
+    ],
+    "result": "Final root validation compiled and executed all five ACP v1 suites under ownership checking; see acpv1_validation.json for all 106 tests and artifact digests."
+  }
+}

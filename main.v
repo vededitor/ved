@@ -15,11 +15,18 @@ import editorcore
 import nativeagent
 import devcontainer
 import gpuiwindow
+import acpv1
 
 fn main() {
 	$if !ownership ? {
 		$compile_error('Build this port with V -ownership; see scripts/build.sh')
 	}
+	acp_defaults := acpv1.AcpConnectionDefaults.new(none, {
+		'model': acpv1.AgentConfigOptionValue{ value_id: 'example-model' }
+		'fast':  acpv1.AgentConfigOptionValue{ kind: .boolean, boolean: true }
+	})
+	acp_builder := acpv1.client_builder('zed')
+	println('ACP v1: ${acp_builder.request_handlers.len} client request handlers; ${acp_defaults.initial_config_options().len} sorted initial config options; transport version ${acp_builder.transport_version}')
 	container_manifest := devcontainer.DevContainerManifest{
 		config:                  devcontainer.DevContainer{
 			name:       'Zed V'

@@ -269,6 +269,28 @@ def check_devcontainer_comments():
     print('devcontainer: all 158 production comments preserved; inline tests excluded.')
     return True
 
+def check_acpv1_comments():
+    """The rank-15 handler suffix follows both test_support and tests modules."""
+    inventory=json.loads((ROOT/'docs/acpv1_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'docs/acpv1_comment_preservation.json').read_text())
+    expected=[(c['line'],c['text']) for c in inventory['comments']]
+    actual=[(c['source_line'],c['text']) for c in ledger['comments']]
+    if len(expected)!=55 or expected!=actual:
+        print('acpv1: expected all 55 source comments');return False
+    if inventory['production_sections']!=[{'start_line':1,'end_line':1913},{'start_line':2543,'end_line':2543},{'start_line':10189,'end_line':10973}]:
+        print('acpv1: incorrect production sections around inline test modules');return False
+    helpers=[f['rust_name'] for f in inventory['functions'] if f['test_only']]
+    if helpers!=['new_for_test']:
+        print('acpv1: expected one excluded test-only constructor');return False
+    source=(ROOT/'acpv1/source_comments.v').read_text()
+    for index,comment in enumerate(ledger['comments'],start=1):
+        marker=f"acp/v1.rs:L{comment['source_line']}:C{index:03d}"
+        block='// '+marker+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
+        if comment['marker']!=marker or block not in source:
+            print('acpv1: missing comment',marker);return False
+    print('acpv1: all 55 comments preserved, including the production suffix.')
+    return True
+
 if __name__=='__main__':
     results=[
         check('acpthread','translation_map.json','source_inventory.json'),
@@ -296,6 +318,8 @@ if __name__=='__main__':
         check_gpuiwindow_comments(),
         check('nativeagent','native_agent_translation_map.json','native_agent_source_inventory.json',expected_production_count=145),
         check_native_agent_comments(),
+        check('acpv1','acpv1_translation_map.json','acpv1_source_inventory.json',expected_production_count=93),
+        check_acpv1_comments(),
         check('devcontainer','devcontainer_translation_map.json','devcontainer_source_inventory.json',expected_production_count=80),
         check_devcontainer_comments(),
     ]

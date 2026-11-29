@@ -1,0 +1,1055 @@
+{
+  "file": "crates/agent_servers/src/acp/v1.rs",
+  "production_last_line": 10973,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "close_session_and_drain",
+      "source_line": 58,
+      "end_line": 74,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpConnectionDefaults",
+      "rust_name": "new",
+      "source_line": 108,
+      "end_line": 116,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpConnectionDefaults",
+      "rust_name": "mode",
+      "source_line": 118,
+      "end_line": 120,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpConnectionDefaults",
+      "rust_name": "config_option",
+      "source_line": 122,
+      "end_line": 124,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpConnectionDefaults",
+      "rust_name": "initial_config_options",
+      "source_line": 126,
+      "end_line": 144,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpConnectionDefaults",
+      "rust_name": "set",
+      "source_line": 146,
+      "end_line": 153,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpConnectionDefaults",
+      "rust_name": "refresh_from_settings",
+      "source_line": 155,
+      "end_line": 172,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpConnectionDefaults",
+      "rust_name": "observe_settings",
+      "source_line": 174,
+      "end_line": 184,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "ordered_response",
+      "source_line": 197,
+      "end_line": 227,
+      "test_only": false,
+      "body_comments": [
+        "// The caller releases by sending or by dropping its sender.",
+        "// As with `block_task`, dropping the caller cancels the request."
+      ]
+    },
+    {
+      "rust_owner": "impl ConfigOptions",
+      "rust_name": "set_config_option",
+      "source_line": 230,
+      "end_line": 250,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpSessionList",
+      "rust_name": "new",
+      "source_line": 262,
+      "end_line": 275,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpSessionList",
+      "rust_name": "notify_update",
+      "source_line": 277,
+      "end_line": 281,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpSessionList",
+      "rust_name": "send_info_update",
+      "source_line": 283,
+      "end_line": 292,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentSessionList for AcpSessionList",
+      "rust_name": "list_sessions",
+      "source_line": 296,
+      "end_line": 335,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentSessionList for AcpSessionList",
+      "rust_name": "supports_delete",
+      "source_line": 337,
+      "end_line": 339,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentSessionList for AcpSessionList",
+      "rust_name": "delete_session",
+      "source_line": 341,
+      "end_line": 373,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentSessionList for AcpSessionList",
+      "rust_name": "watch",
+      "source_line": 375,
+      "end_line": 380,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentSessionList for AcpSessionList",
+      "rust_name": "notify_refresh",
+      "source_line": 382,
+      "end_line": 384,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentSessionList for AcpSessionList",
+      "rust_name": "into_any",
+      "source_line": 386,
+      "end_line": 388,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "connect",
+      "source_line": 391,
+      "end_line": 411,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "connect_client_future",
+      "source_line": 415,
+      "end_line": 437,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "client_builder",
+      "source_line": 439,
+      "end_line": 518,
+      "test_only": false,
+      "body_comments": [
+        "// Each handler forwards its inputs onto the foreground dispatch queue.",
+        "// The SDK requires the closure to be `Send`, so we move a clone of",
+        "// `dispatch_tx` into each one.",
+        "// --- Request handlers (agent→client) ---",
+        "// --- Notification handlers (agent→client) ---"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "client_capabilities_for_agent",
+      "source_line": 520,
+      "end_line": 553,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "with_v2_client_ingress",
+      "source_line": 556,
+      "end_line": 563,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "subscribe_debug_messages",
+      "source_line": 565,
+      "end_line": 572,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "stdio",
+      "source_line": 574,
+      "end_line": 783,
+      "test_only": false,
+      "body_comments": [
+        "// Use the one the agent provides if we have one",
+        "// Otherwise, just use the name",
+        "// TODO: Remove this override once Google team releases their official auth methods"
+      ]
+    },
+    {
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "prompt_capabilities",
+      "source_line": 785,
+      "end_line": 789,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "new_for_test",
+      "source_line": 792,
+      "end_line": 835,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "session_directories_from_work_dirs",
+      "source_line": 837,
+      "end_line": 843,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "register_session",
+      "source_line": 845,
+      "end_line": 878,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "remove_session",
+      "source_line": 880,
+      "end_line": 903,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "remove_pending_session",
+      "source_line": 905,
+      "end_line": 913,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "release_session",
+      "source_line": 915,
+      "end_line": 962,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "agent_supports_session_close",
+      "source_line": 964,
+      "end_line": 966,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "agent_supports_initial_config_options",
+      "source_line": 968,
+      "end_line": 976,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "open_or_create_session",
+      "source_line": 978,
+      "end_line": 1188,
+      "test_only": false,
+      "body_comments": [
+        "// Active callers share the thread; an abandoned operation must finish",
+        "// before a replacement can receive notifications under the same ID.",
+        "// Entity-release effects may not have run yet when a view reopens.",
+        "// The connection owns this task, so retaining the thread (which owns the",
+        "// connection) here would keep both alive after all callers abandon the load.",
+        "// Do not let replay from a failed load reach its replacement.",
+        "// Closing needs the agent's response, so its later messages must flow."
+      ]
+    },
+    {
+      "rust_owner": "impl AcpConnection",
+      "rust_name": "apply_default_config_options",
+      "source_line": 1190,
+      "end_line": 1279,
+      "test_only": false,
+      "body_comments": [
+        "// Retry deferred or reset defaults after dependent changes, but",
+        "// do not repeat an attempt in the same state if defaults conflict."
+      ]
+    },
+    {
+      "rust_owner": "impl SessionDirectories",
+      "rust_name": "into_new_session_request",
+      "source_line": 1289,
+      "end_line": 1293,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SessionDirectories",
+      "rust_name": "into_load_session_request",
+      "source_line": 1295,
+      "end_line": 1303,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SessionDirectories",
+      "rust_name": "into_resume_session_request",
+      "source_line": 1305,
+      "end_line": 1313,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "session_directories_from_work_dirs",
+      "source_line": 1316,
+      "end_line": 1335,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "emit_load_error_to_all_sessions",
+      "source_line": 1337,
+      "end_line": 1353,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "meta_terminal_auth_task",
+      "source_line": 1355,
+      "end_line": 1382,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "agent_id",
+      "source_line": 1385,
+      "end_line": 1387,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "telemetry_id",
+      "source_line": 1389,
+      "end_line": 1391,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "agent_version",
+      "source_line": 1393,
+      "end_line": 1395,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "new_session",
+      "source_line": 1397,
+      "end_line": 1563,
+      "test_only": false,
+      "body_comments": [
+        "// The default-application pass below still runs, so defaults the agent ignored",
+        "// here (for example, ones that depend on another option) get another chance.",
+        "// Early SDK cancellation is not latched, so arm caller-drop cleanup",
+        "// only after the prepared request's publishing call returns.",
+        "// ACP doesn't currently support per-session prompt capabilities or changing capabilities dynamically."
+      ]
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "supports_load_session",
+      "source_line": 1565,
+      "end_line": 1567,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "announces_subagents",
+      "source_line": 1569,
+      "end_line": 1571,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "supports_resume_session",
+      "source_line": 1573,
+      "end_line": 1578,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "supports_session_additional_directories",
+      "source_line": 1580,
+      "end_line": 1585,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "load_session",
+      "source_line": 1587,
+      "end_line": 1624,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "resume_session",
+      "source_line": 1626,
+      "end_line": 1668,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "auth_methods",
+      "source_line": 1670,
+      "end_line": 1672,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "auth_status",
+      "source_line": 1674,
+      "end_line": 1676,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "refresh_auth_status",
+      "source_line": 1678,
+      "end_line": 1694,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "terminal_auth_task",
+      "source_line": 1696,
+      "end_line": 1717,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "authenticate",
+      "source_line": 1719,
+      "end_line": 1737,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "supports_logout",
+      "source_line": 1739,
+      "end_line": 1741,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "logout",
+      "source_line": 1743,
+      "end_line": 1755,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "validate_prompt_content",
+      "source_line": 1757,
+      "end_line": 1759,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "prompt",
+      "source_line": 1761,
+      "end_line": 1825,
+      "test_only": false,
+      "body_comments": [
+        "// Temporary workaround until the following PR is generally available:",
+        "// https://github.com/google-gemini/gemini-cli/pull/6656"
+      ]
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "cancel",
+      "source_line": 1827,
+      "end_line": 1848,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "request_elicitations",
+      "source_line": 1850,
+      "end_line": 1852,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "session_modes",
+      "source_line": 1854,
+      "end_line": 1874,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "session_config_options",
+      "source_line": 1876,
+      "end_line": 1903,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "session_list",
+      "source_line": 1905,
+      "end_line": 1907,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentConnection for AcpConnection",
+      "rust_name": "into_any",
+      "source_line": 1909,
+      "end_line": 1911,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "mcp_servers_for_project",
+      "source_line": 10190,
+      "end_line": 10226,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "config_state",
+      "source_line": 10228,
+      "end_line": 10243,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "mode_from_v1",
+      "source_line": 10251,
+      "end_line": 10258,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl acp_thread::AgentSessionModes for AcpSessionModes",
+      "rust_name": "current_mode",
+      "source_line": 10261,
+      "end_line": 10263,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl acp_thread::AgentSessionModes for AcpSessionModes",
+      "rust_name": "all_modes",
+      "source_line": 10265,
+      "end_line": 10272,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl acp_thread::AgentSessionModes for AcpSessionModes",
+      "rust_name": "set_mode",
+      "source_line": 10274,
+      "end_line": 10299,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl acp_thread::AgentSessionConfigOptions for AcpSessionConfigOptions",
+      "rust_name": "config_options",
+      "source_line": 10309,
+      "end_line": 10311,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl acp_thread::AgentSessionConfigOptions for AcpSessionConfigOptions",
+      "rust_name": "set_config_option",
+      "source_line": 10313,
+      "end_line": 10328,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl acp_thread::AgentSessionConfigOptions for AcpSessionConfigOptions",
+      "rust_name": "watch",
+      "source_line": 10330,
+      "end_line": 10332,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "permission_option_from_v1",
+      "source_line": 10335,
+      "end_line": 10359,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "permission_outcome_to_v1",
+      "source_line": 10361,
+      "end_line": 10375,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_request_permission",
+      "source_line": 10377,
+      "end_line": 10438,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_create_elicitation",
+      "source_line": 10440,
+      "end_line": 10457,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_complete_elicitation",
+      "source_line": 10459,
+      "end_line": 10472,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_write_text_file",
+      "source_line": 10474,
+      "end_line": 10507,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_read_text_file",
+      "source_line": 10509,
+      "end_line": 10537,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "apply_v1_subagent_update",
+      "source_line": 10539,
+      "end_line": 10563,
+      "test_only": false,
+      "body_comments": [
+        "// A v1 subagent has no stream or prompt response of its own that reports its",
+        "// activity, so the parent's snapshot is the only source."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_session_notification",
+      "source_line": 10565,
+      "end_line": 10761,
+      "test_only": false,
+      "body_comments": [
+        "// Extract everything we need from the session while briefly borrowing.",
+        "// Borrow is dropped here.",
+        "// Apply mode/config/session_list updates without holding the borrow.",
+        "// Abandoned loads can keep replaying until their wire operation settles.",
+        "// Pre-handle: if a ToolCall carries terminal_info, create/register a display-only terminal.",
+        "// Forward the update to the acp_thread as usual.",
+        "// Post-handle: stream terminal output/exit if present on ToolCallUpdate meta."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "terminal_cwd",
+      "source_line": 10763,
+      "end_line": 10770,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_create_terminal",
+      "source_line": 10772,
+      "end_line": 10837,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_kill_terminal",
+      "source_line": 10839,
+      "end_line": 10863,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_release_terminal",
+      "source_line": 10865,
+      "end_line": 10889,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_terminal_output",
+      "source_line": 10891,
+      "end_line": 10917,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "process_output_to_v1",
+      "source_line": 10919,
+      "end_line": 10922,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "terminal_exit_status_to_v1",
+      "source_line": 10924,
+      "end_line": 10935,
+      "test_only": false,
+      "body_comments": [
+        "// v1 exit codes are unsigned, so a negative platform code (such as a Windows NTSTATUS)",
+        "// keeps the 32-bit pattern that v1 Agents have always received."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_wait_for_terminal_exit",
+      "source_line": 10937,
+      "end_line": 10973,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Whether Zed advertised the subagents capability on this connection.",
+      "line": 87
+    },
+    {
+      "text": "/// Sends `request` and returns its response. Once the response arrives, the agent's later",
+      "line": 197
+    },
+    {
+      "text": "/// messages wait until `applied` resolves, so none of them is applied before the caller has",
+      "line": 198
+    },
+    {
+      "text": "/// applied the response. The subagents RFD makes a replaying load's response a boundary:",
+      "line": 199
+    },
+    {
+      "text": "/// replayed subagent state before it is history, and current state after it is not.",
+      "line": 200
+    },
+    {
+      "text": "// The caller releases by sending or by dropping its sender.",
+      "line": 212
+    },
+    {
+      "text": "// As with `block_task`, dropping the caller cancels the request.",
+      "line": 218
+    },
+    {
+      "text": "// Each handler forwards its inputs onto the foreground dispatch queue.",
+      "line": 443
+    },
+    {
+      "text": "// The SDK requires the closure to be `Send`, so we move a clone of",
+      "line": 444
+    },
+    {
+      "text": "// `dispatch_tx` into each one.",
+      "line": 445
+    },
+    {
+      "text": "// --- Request handlers (agent→client) ---",
+      "line": 468
+    },
+    {
+      "text": "// --- Notification handlers (agent→client) ---",
+      "line": 505
+    },
+    {
+      "text": "/// Binds supported v2 client handlers to the existing foreground owners.",
+      "line": 556
+    },
+    {
+      "text": "/// This does not change the protocol used by the connection's transport.",
+      "line": 557
+    },
+    {
+      "text": "// Use the one the agent provides if we have one",
+      "line": 702
+    },
+    {
+      "text": "// Otherwise, just use the name",
+      "line": 704
+    },
+    {
+      "text": "// TODO: Remove this override once Google team releases their official auth methods",
+      "line": 731
+    },
+    {
+      "text": "/// `session/options` is still a draft, so Zed only uses it with the ACP beta flag.",
+      "line": 968
+    },
+    {
+      "text": "/// `rpc_call` gets a receiver that resolves once its response has been applied, and",
+      "line": 978
+    },
+    {
+      "text": "/// holds the agent's later messages until then (see `ordered_response`). With",
+      "line": 979
+    },
+    {
+      "text": "/// `replays_history`, the response ends a history replay.",
+      "line": 980
+    },
+    {
+      "text": "// Active callers share the thread; an abandoned operation must finish",
+      "line": 998
+    },
+    {
+      "text": "// before a replacement can receive notifications under the same ID.",
+      "line": 999
+    },
+    {
+      "text": "// Entity-release effects may not have run yet when a view reopens.",
+      "line": 1048
+    },
+    {
+      "text": "// The connection owns this task, so retaining the thread (which owns the",
+      "line": 1092
+    },
+    {
+      "text": "// connection) here would keep both alive after all callers abandon the load.",
+      "line": 1093
+    },
+    {
+      "text": "// Do not let replay from a failed load reach its replacement.",
+      "line": 1116
+    },
+    {
+      "text": "// Closing needs the agent's response, so its later messages must flow.",
+      "line": 1157
+    },
+    {
+      "text": "// Retry deferred or reset defaults after dependent changes, but",
+      "line": 1206
+    },
+    {
+      "text": "// do not repeat an attempt in the same state if defaults conflict.",
+      "line": 1207
+    },
+    {
+      "text": "/// Used to support the _meta method prior to stabilization",
+      "line": 1355
+    },
+    {
+      "text": "// The default-application pass below still runs, so defaults the agent ignored",
+      "line": 1416
+    },
+    {
+      "text": "// here (for example, ones that depend on another option) get another chance.",
+      "line": 1417
+    },
+    {
+      "text": "// Early SDK cancellation is not latched, so arm caller-drop cleanup",
+      "line": 1462
+    },
+    {
+      "text": "// only after the prepared request's publishing call returns.",
+      "line": 1463
+    },
+    {
+      "text": "// ACP doesn't currently support per-session prompt capabilities or changing capabilities dynamically.",
+      "line": 1540
+    },
+    {
+      "text": "// Temporary workaround until the following PR is generally available:",
+      "line": 1800
+    },
+    {
+      "text": "// https://github.com/google-gemini/gemini-cli/pull/6656",
+      "line": 1801
+    },
+    {
+      "text": "// ---------------------------------------------------------------------------",
+      "line": 10335
+    },
+    {
+      "text": "// Handler functions dispatched from background handler closures to the",
+      "line": 10336
+    },
+    {
+      "text": "// foreground thread via the ForegroundWork channel.",
+      "line": 10337
+    },
+    {
+      "text": "// ---------------------------------------------------------------------------",
+      "line": 10338
+    },
+    {
+      "text": "// A v1 subagent has no stream or prompt response of its own that reports its",
+      "line": 10556
+    },
+    {
+      "text": "// activity, so the parent's snapshot is the only source.",
+      "line": 10557
+    },
+    {
+      "text": "// Extract everything we need from the session while briefly borrowing.",
+      "line": 10571
+    },
+    {
+      "text": "// Borrow is dropped here.",
+      "line": 10599
+    },
+    {
+      "text": "// Apply mode/config/session_list updates without holding the borrow.",
+      "line": 10601
+    },
+    {
+      "text": "// Abandoned loads can keep replaying until their wire operation settles.",
+      "line": 10632
+    },
+    {
+      "text": "// Pre-handle: if a ToolCall carries terminal_info, create/register a display-only terminal.",
+      "line": 10659
+    },
+    {
+      "text": "// Forward the update to the acp_thread as usual.",
+      "line": 10697
+    },
+    {
+      "text": "// Post-handle: stream terminal output/exit if present on ToolCallUpdate meta.",
+      "line": 10710
+    },
+    {
+      "text": "/// The subagents RFD runs a subagent's terminal that has no `cwd` in the subagent's own",
+      "line": 10763
+    },
+    {
+      "text": "/// working directory.",
+      "line": 10764
+    },
+    {
+      "text": "// v1 exit codes are unsigned, so a negative platform code (such as a Windows NTSTATUS)",
+      "line": 10926
+    },
+    {
+      "text": "// keeps the 32-bit pattern that v1 Agents have always received.",
+      "line": 10927
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1913
+    },
+    {
+      "start_line": 2543,
+      "end_line": 2543
+    },
+    {
+      "start_line": 10189,
+      "end_line": 10973
+    }
+  ],
+  "production_lines": 2699,
+  "production_bytes": 97254,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1914,
+      "end_line": 2542
+    },
+    {
+      "start_line": 2544,
+      "end_line": 10188
+    }
+  ]
+}
