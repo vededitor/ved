@@ -1,0 +1,935 @@
+{
+  "file": "crates/editor/src/split.rs",
+  "production_last_line": 6631,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "patches_for_lhs_range",
+      "source_line": 45,
+      "end_line": 56,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "patches_for_rhs_range",
+      "source_line": 58,
+      "end_line": 69,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "buffer_range_to_base_text_range",
+      "source_line": 71,
+      "end_line": 84,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "translate_lhs_selections_to_rhs",
+      "source_line": 86,
+      "end_line": 150,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiffHunkRenderer for SplitLhsDiffHunkRenderer",
+      "rust_name": "render_hunk_controls",
+      "source_line": 157,
+      "end_line": 182,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiffHunkRenderer for SplitLhsDiffHunkRenderer",
+      "rust_name": "render_hunk_as_staged",
+      "source_line": 184,
+      "end_line": 190,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "patches_for_range",
+      "source_line": 193,
+      "end_line": 311,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "patch_for_excerpt",
+      "source_line": 313,
+      "end_line": 410,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiffStyleControls",
+      "rust_name": "new",
+      "source_line": 424,
+      "end_line": 426,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiffStyleControls",
+      "rust_name": "set_diff_view_style",
+      "source_line": 428,
+      "end_line": 443,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RenderOnce for DiffStyleControls",
+      "rust_name": "render",
+      "source_line": 447,
+      "end_line": 531,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "rhs_editor",
+      "source_line": 558,
+      "end_line": 560,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "lhs_editor",
+      "source_line": 562,
+      "end_line": 564,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "update_editors",
+      "source_line": 566,
+      "end_line": 575,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "diff_view_style",
+      "source_line": 577,
+      "end_line": 579,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "is_split",
+      "source_line": 581,
+      "end_line": 583,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "set_diff_hunk_renderer",
+      "source_line": 585,
+      "end_line": 593,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "focused_side",
+      "source_line": 595,
+      "end_line": 603,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "focused_editor",
+      "source_line": 605,
+      "end_line": 613,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "new",
+      "source_line": 615,
+      "end_line": 710,
+      "test_only": false,
+      "body_comments": [
+        "// TODO(split-diff) we might want to tag editor events with whether they came from rhs/lhs",
+        "// Either editor can outlive this one and the other editor. A scroll anchor set by the",
+        "// other side can't be converted once that side's display map is released."
+      ]
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "split",
+      "source_line": 712,
+      "end_line": 935,
+      "test_only": false,
+      "body_comments": [
+        "// Copy soft wrap state from rhs (source of truth) to lhs"
+      ]
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "diff_paths",
+      "source_line": 937,
+      "end_line": 947,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "activate_pane_left",
+      "source_line": 949,
+      "end_line": 967,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "activate_pane_right",
+      "source_line": 969,
+      "end_line": 987,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "sync_cursor_to_other_side",
+      "source_line": 989,
+      "end_line": 1022,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "toggle_split",
+      "source_line": 1024,
+      "end_line": 1044,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "intercept_toggle_breakpoint",
+      "source_line": 1046,
+      "end_line": 1062,
+      "test_only": false,
+      "body_comments": [
+        "// Only block breakpoint actions when the left (lhs) editor has focus"
+      ]
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "intercept_enable_breakpoint",
+      "source_line": 1064,
+      "end_line": 1080,
+      "test_only": false,
+      "body_comments": [
+        "// Only block breakpoint actions when the left (lhs) editor has focus"
+      ]
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "intercept_disable_breakpoint",
+      "source_line": 1082,
+      "end_line": 1098,
+      "test_only": false,
+      "body_comments": [
+        "// Only block breakpoint actions when the left (lhs) editor has focus"
+      ]
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "intercept_edit_log_breakpoint",
+      "source_line": 1100,
+      "end_line": 1116,
+      "test_only": false,
+      "body_comments": [
+        "// Only block breakpoint actions when the left (lhs) editor has focus"
+      ]
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "intercept_inline_assist",
+      "source_line": 1118,
+      "end_line": 1129,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "toggle_soft_wrap",
+      "source_line": 1131,
+      "end_line": 1161,
+      "test_only": false,
+      "body_comments": [
+        "// Toggle the focused editor",
+        "// Copy the soft wrap state from the focused editor to the other editor"
+      ]
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "unsplit",
+      "source_line": 1163,
+      "end_line": 1188,
+      "test_only": false,
+      "body_comments": [
+        "// Converting an anchor set by the other side relies on split state that the teardown below removes."
+      ]
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "unshare_scroll_anchors",
+      "source_line": 1190,
+      "end_line": 1213,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "update_excerpts_for_path",
+      "source_line": 1215,
+      "end_line": 1265,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "expand_excerpts",
+      "source_line": 1267,
+      "end_line": 1299,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "remove_excerpts_for_path",
+      "source_line": 1301,
+      "end_line": 1311,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "search_token",
+      "source_line": 1313,
+      "end_line": 1315,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "editor_for_token",
+      "source_line": 1317,
+      "end_line": 1322,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "sync_lhs_for_paths",
+      "source_line": 1324,
+      "end_line": 1412,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "width_changed",
+      "source_line": 1414,
+      "end_line": 1441,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "remove_excerpts_for_buffer",
+      "source_line": 1443,
+      "end_line": 1453,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "check_invariants",
+      "source_line": 1458,
+      "end_line": 1639,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "debug_print",
+      "source_line": 1641,
+      "end_line": 1910,
+      "test_only": true,
+      "body_comments": [
+        "// Get terminal width, default to 80 if unavailable",
+        "// Each side gets half the terminal width minus the separator",
+        "// Get display snapshots for both editors",
+        "// Build a map from display row -> block type string",
+        "// Each row of a multi-row block gets an entry with the same block type",
+        "// For spacers, the ID is included in brackets",
+        "// Helper to format a single row for one side",
+        "// Format: \"ln# diff bytes(cumul) text\" or block info",
+        "// Line numbers come from buffer_row in RowInfo (1-indexed for display)",
+        "// Get row info if available",
+        "// Line number prefix (3 chars + space)",
+        "// Use buffer_row from RowInfo, which is None for block rows",
+        "// 1-indexed for display",
+        "// block rows have no line number",
+        "// Check if this row is a block row",
+        "// Get line text",
+        "// Diff status marker",
+        "// Cumulative bytes",
+        "// Format: \"diff bytes(cumul) text\" - use 3 digits for bytes, 4 for cumulative",
+        "// Collect row infos for both sides",
+        "// Calculate cumulative bytes for each side (only counting non-block rows)",
+        "// +1 for newline",
+        "// Print header",
+        "// Print each row"
+      ]
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "build_block_map",
+      "source_line": 1675,
+      "end_line": 1706,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "display_width",
+      "source_line": 1711,
+      "end_line": 1713,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "truncate_line",
+      "source_line": 1715,
+      "end_line": 1762,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "pad_to_width",
+      "source_line": 1764,
+      "end_line": 1771,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "format_row",
+      "source_line": 1773,
+      "end_line": 1838,
+      "test_only": true,
+      "body_comments": [
+        "// Get row info if available",
+        "// Line number prefix (3 chars + space)",
+        "// Use buffer_row from RowInfo, which is None for block rows",
+        "// 1-indexed for display",
+        "// block rows have no line number",
+        "// Check if this row is a block row",
+        "// Get line text",
+        "// Diff status marker",
+        "// Cumulative bytes",
+        "// Format: \"diff bytes(cumul) text\" - use 3 digits for bytes, 4 for cumulative"
+      ]
+    },
+    {
+      "rust_owner": "impl SplittableEditor",
+      "rust_name": "check_excerpt_invariants",
+      "source_line": 1912,
+      "end_line": 1963,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "tab_content_text",
+      "source_line": 1969,
+      "end_line": 1971,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "tab_tooltip_text",
+      "source_line": 1973,
+      "end_line": 1975,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "tab_icon",
+      "source_line": 1977,
+      "end_line": 1979,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "tab_content",
+      "source_line": 1981,
+      "end_line": 1983,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "to_item_events",
+      "source_line": 1985,
+      "end_line": 1987,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "for_each_project_item",
+      "source_line": 1989,
+      "end_line": 1995,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "buffer_kind",
+      "source_line": 1997,
+      "end_line": 1999,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "active_project_path",
+      "source_line": 2001,
+      "end_line": 2003,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "is_dirty",
+      "source_line": 2005,
+      "end_line": 2007,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "has_conflict",
+      "source_line": 2009,
+      "end_line": 2011,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "has_deleted_file",
+      "source_line": 2013,
+      "end_line": 2015,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "capability",
+      "source_line": 2017,
+      "end_line": 2019,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "can_save",
+      "source_line": 2021,
+      "end_line": 2023,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "can_save_as",
+      "source_line": 2025,
+      "end_line": 2027,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "save",
+      "source_line": 2029,
+      "end_line": 2038,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "save_as",
+      "source_line": 2040,
+      "end_line": 2049,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "reload",
+      "source_line": 2051,
+      "end_line": 2059,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "navigate",
+      "source_line": 2061,
+      "end_line": 2069,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "deactivated",
+      "source_line": 2071,
+      "end_line": 2075,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "added_to_workspace",
+      "source_line": 2077,
+      "end_line": 2092,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "as_searchable",
+      "source_line": 2094,
+      "end_line": 2100,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "breadcrumb_location",
+      "source_line": 2102,
+      "end_line": 2104,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "breadcrumbs",
+      "source_line": 2106,
+      "end_line": 2108,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "pixel_position_of_cursor",
+      "source_line": 2110,
+      "end_line": 2112,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for SplittableEditor",
+      "rust_name": "act_as_type",
+      "source_line": 2114,
+      "end_line": 2127,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for SplittableEditor",
+      "rust_name": "clear_matches",
+      "source_line": 2133,
+      "end_line": 2142,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for SplittableEditor",
+      "rust_name": "update_matches",
+      "source_line": 2144,
+      "end_line": 2158,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for SplittableEditor",
+      "rust_name": "search_bar_visibility_changed",
+      "source_line": 2160,
+      "end_line": 2186,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for SplittableEditor",
+      "rust_name": "query_suggestion",
+      "source_line": 2188,
+      "end_line": 2197,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for SplittableEditor",
+      "rust_name": "activate_match",
+      "source_line": 2199,
+      "end_line": 2213,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for SplittableEditor",
+      "rust_name": "select_matches",
+      "source_line": 2215,
+      "end_line": 2228,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for SplittableEditor",
+      "rust_name": "replace",
+      "source_line": 2230,
+      "end_line": 2244,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for SplittableEditor",
+      "rust_name": "find_matches",
+      "source_line": 2246,
+      "end_line": 2254,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for SplittableEditor",
+      "rust_name": "find_matches_with_token",
+      "source_line": 2256,
+      "end_line": 2275,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for SplittableEditor",
+      "rust_name": "active_match_index",
+      "source_line": 2277,
+      "end_line": 2288,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Focusable for SplittableEditor",
+      "rust_name": "focus_handle",
+      "source_line": 2294,
+      "end_line": 2296,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Render for SplittableEditor",
+      "rust_name": "render",
+      "source_line": 2300,
+      "end_line": 2348,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Unified/split diff view toggle buttons, shared by the toolbars of every",
+      "line": 416
+    },
+    {
+      "text": "/// diff view (project diff, branch diff, solo diff) so they can't drift apart.",
+      "line": 417
+    },
+    {
+      "text": "/// The preferred diff style.",
+      "line": 541
+    },
+    {
+      "text": "/// True when the current width is below the minimum threshold for split",
+      "line": 543
+    },
+    {
+      "text": "/// mode, regardless of the current diff view style setting.",
+      "line": 544
+    },
+    {
+      "text": "// TODO(split-diff) we might want to tag editor events with whether they came from rhs/lhs",
+      "line": 634
+    },
+    {
+      "text": "// Either editor can outlive this one and the other editor. A scroll anchor set by the",
+      "line": 666
+    },
+    {
+      "text": "// other side can't be converted once that side's display map is released.",
+      "line": 667
+    },
+    {
+      "text": "// Copy soft wrap state from rhs (source of truth) to lhs",
+      "line": 927
+    },
+    {
+      "text": "// Only block breakpoint actions when the left (lhs) editor has focus",
+      "line": 1052
+    },
+    {
+      "text": "// Only block breakpoint actions when the left (lhs) editor has focus",
+      "line": 1070
+    },
+    {
+      "text": "// Only block breakpoint actions when the left (lhs) editor has focus",
+      "line": 1088
+    },
+    {
+      "text": "// Only block breakpoint actions when the left (lhs) editor has focus",
+      "line": 1106
+    },
+    {
+      "text": "// Toggle the focused editor",
+      "line": 1147
+    },
+    {
+      "text": "// Copy the soft wrap state from the focused editor to the other editor",
+      "line": 1152
+    },
+    {
+      "text": "// Converting an anchor set by the other side relies on split state that the teardown below removes.",
+      "line": 1168
+    },
+    {
+      "text": "// Get terminal width, default to 80 if unavailable",
+      "line": 1653
+    },
+    {
+      "text": "// Each side gets half the terminal width minus the separator",
+      "line": 1659
+    },
+    {
+      "text": "// Get display snapshots for both editors",
+      "line": 1663
+    },
+    {
+      "text": "// Build a map from display row -> block type string",
+      "line": 1675
+    },
+    {
+      "text": "// Each row of a multi-row block gets an entry with the same block type",
+      "line": 1676
+    },
+    {
+      "text": "// For spacers, the ID is included in brackets",
+      "line": 1677
+    },
+    {
+      "text": "// Helper to format a single row for one side",
+      "line": 1773
+    },
+    {
+      "text": "// Format: \"ln# diff bytes(cumul) text\" or block info",
+      "line": 1774
+    },
+    {
+      "text": "// Line numbers come from buffer_row in RowInfo (1-indexed for display)",
+      "line": 1775
+    },
+    {
+      "text": "// Get row info if available",
+      "line": 1785
+    },
+    {
+      "text": "// Line number prefix (3 chars + space)",
+      "line": 1788
+    },
+    {
+      "text": "// Use buffer_row from RowInfo, which is None for block rows",
+      "line": 1789
+    },
+    {
+      "text": "// 1-indexed for display",
+      "line": 1793
+    },
+    {
+      "text": "// block rows have no line number",
+      "line": 1795
+    },
+    {
+      "text": "// Check if this row is a block row",
+      "line": 1803
+    },
+    {
+      "text": "// Get line text",
+      "line": 1814
+    },
+    {
+      "text": "// Diff status marker",
+      "line": 1818
+    },
+    {
+      "text": "// Cumulative bytes",
+      "line": 1828
+    },
+    {
+      "text": "// Format: \"diff bytes(cumul) text\" - use 3 digits for bytes, 4 for cumulative",
+      "line": 1831
+    },
+    {
+      "text": "// Collect row infos for both sides",
+      "line": 1840
+    },
+    {
+      "text": "// Calculate cumulative bytes for each side (only counting non-block rows)",
+      "line": 1850
+    },
+    {
+      "text": "// +1 for newline",
+      "line": 1855
+    },
+    {
+      "text": "// Print header",
+      "line": 1869
+    },
+    {
+      "text": "// Print each row",
+      "line": 1884
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 2350
+    }
+  ],
+  "production_lines": 2350,
+  "production_bytes": 84444,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 2351,
+      "end_line": 6631
+    }
+  ]
+}

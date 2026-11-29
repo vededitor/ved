@@ -1,0 +1,25 @@
+// Historical compiler limitation. Compile with -check only; never execute.
+module main
+
+import editorsplit
+
+struct RawEditor implements Owned, Drop {
+	handle editorsplit.NativeHandle
+}
+
+fn release(_ editorsplit.NativeKind, _ u64) {}
+
+fn (mut editor RawEditor) drop() { editor.handle.drop() }
+
+fn (editor &^a RawEditor) raw_handle[^a]() &^a editorsplit.NativeHandle {
+	return &editor.handle
+}
+
+fn consume(editor RawEditor) { _ = editor.handle.id }
+
+fn main() {
+	editor := RawEditor{handle: editorsplit.new_native_handle(1, .editor, release)}
+	handle := editor.raw_handle()
+	consume(editor)
+	println(handle.strong_count())
+}

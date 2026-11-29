@@ -1,0 +1,4515 @@
+{
+  "source": "crates/language/src/buffer.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "languagebuffer",
+  "production_function_bodies": 251,
+  "trait_declarations": 12,
+  "functions": [
+    {
+      "rust_owner": "impl Capability",
+      "rust_name": "editable",
+      "source_line": 94,
+      "end_line": 97,
+      "status": "translated",
+      "v_symbols": [
+        "Capability.editable"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl TreeSitterData",
+      "rust_name": "clear",
+      "source_line": 163,
+      "end_line": 167,
+      "status": "translated",
+      "v_symbols": [
+        "TreeSitterData.clear"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl TreeSitterData",
+      "rust_name": "new",
+      "source_line": 169,
+      "end_line": 175,
+      "status": "translated",
+      "v_symbols": [
+        "new_tree_sitter_data"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl TreeSitterData",
+      "rust_name": "version",
+      "source_line": 177,
+      "end_line": 179,
+      "status": "translated",
+      "v_symbols": [
+        "TreeSitterData.version"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl From<settings::CursorShape> for CursorShape",
+      "rust_name": "from",
+      "source_line": 244,
+      "end_line": 251,
+      "status": "translated",
+      "v_symbols": [
+        "cursor_shape_from_settings"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferEditSource",
+      "rust_name": "is_local",
+      "source_line": 318,
+      "end_line": 320,
+      "status": "translated",
+      "v_symbols": [
+        "BufferEditSource.is_local"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "rust_owner": "pub trait File: Send + Sync + Any",
+      "rust_name": "as_local",
+      "source_line": 359,
+      "end_line": 361,
+      "status": "translated",
+      "v_symbols": [
+        "FileHandle.as_local"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 11
+        }
+      ],
+      "declaration_only": true,
+      "notes": "The File/LocalFile declaration is implemented by the Arc-owned FileHandle and typed native file callbacks; this entry is not a production function body."
+    },
+    {
+      "rust_owner": "pub trait File: Send + Sync + Any",
+      "rust_name": "is_local",
+      "source_line": 363,
+      "end_line": 366,
+      "status": "translated",
+      "v_symbols": [
+        "FileHandle.is_local"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "rust_owner": "pub trait File: Send + Sync + Any",
+      "rust_name": "disk_state",
+      "source_line": 368,
+      "end_line": 370,
+      "status": "translated",
+      "v_symbols": [
+        "FileHandle.disk_state"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 13
+        }
+      ],
+      "declaration_only": true,
+      "notes": "The File/LocalFile declaration is implemented by the Arc-owned FileHandle and typed native file callbacks; this entry is not a production function body."
+    },
+    {
+      "rust_owner": "pub trait File: Send + Sync + Any",
+      "rust_name": "path",
+      "source_line": 372,
+      "end_line": 373,
+      "status": "translated",
+      "v_symbols": [
+        "FileHandle.path"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 14
+        }
+      ],
+      "declaration_only": true,
+      "notes": "The File/LocalFile declaration is implemented by the Arc-owned FileHandle and typed native file callbacks; this entry is not a production function body."
+    },
+    {
+      "rust_owner": "pub trait File: Send + Sync + Any",
+      "rust_name": "full_path",
+      "source_line": 375,
+      "end_line": 377,
+      "status": "translated",
+      "v_symbols": [
+        "FileHandle.full_path"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 15
+        }
+      ],
+      "declaration_only": true,
+      "notes": "The File/LocalFile declaration is implemented by the Arc-owned FileHandle and typed native file callbacks; this entry is not a production function body."
+    },
+    {
+      "rust_owner": "pub trait File: Send + Sync + Any",
+      "rust_name": "file_system_abs_path",
+      "source_line": 379,
+      "end_line": 383,
+      "status": "translated",
+      "v_symbols": [
+        "FileHandle.file_system_abs_path"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "rust_owner": "pub trait File: Send + Sync + Any",
+      "rust_name": "path_style",
+      "source_line": 385,
+      "end_line": 386,
+      "status": "translated",
+      "v_symbols": [
+        "FileHandle.path_style"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 17
+        }
+      ],
+      "declaration_only": true,
+      "notes": "The File/LocalFile declaration is implemented by the Arc-owned FileHandle and typed native file callbacks; this entry is not a production function body."
+    },
+    {
+      "rust_owner": "pub trait File: Send + Sync + Any",
+      "rust_name": "file_name",
+      "source_line": 388,
+      "end_line": 390,
+      "status": "translated",
+      "v_symbols": [
+        "FileHandle.file_name"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 18
+        }
+      ],
+      "declaration_only": true,
+      "notes": "The File/LocalFile declaration is implemented by the Arc-owned FileHandle and typed native file callbacks; this entry is not a production function body."
+    },
+    {
+      "rust_owner": "pub trait File: Send + Sync + Any",
+      "rust_name": "worktree_id",
+      "source_line": 392,
+      "end_line": 395,
+      "status": "translated",
+      "v_symbols": [
+        "FileHandle.worktree_id"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 19
+        }
+      ],
+      "declaration_only": true,
+      "notes": "The File/LocalFile declaration is implemented by the Arc-owned FileHandle and typed native file callbacks; this entry is not a production function body."
+    },
+    {
+      "rust_owner": "pub trait File: Send + Sync + Any",
+      "rust_name": "to_proto",
+      "source_line": 397,
+      "end_line": 398,
+      "status": "translated",
+      "v_symbols": [
+        "FileHandle.to_proto"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 20
+        }
+      ],
+      "declaration_only": true,
+      "notes": "The File/LocalFile declaration is implemented by the Arc-owned FileHandle and typed native file callbacks; this entry is not a production function body."
+    },
+    {
+      "rust_owner": "pub trait File: Send + Sync + Any",
+      "rust_name": "is_private",
+      "source_line": 400,
+      "end_line": 401,
+      "status": "translated",
+      "v_symbols": [
+        "FileHandle.is_private"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 21
+        }
+      ],
+      "declaration_only": true,
+      "notes": "The File/LocalFile declaration is implemented by the Arc-owned FileHandle and typed native file callbacks; this entry is not a production function body."
+    },
+    {
+      "rust_owner": "pub trait File: Send + Sync + Any",
+      "rust_name": "can_open",
+      "source_line": 403,
+      "end_line": 405,
+      "status": "translated",
+      "v_symbols": [
+        "FileHandle.can_open"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl DiskState",
+      "rust_name": "mtime",
+      "source_line": 426,
+      "end_line": 434,
+      "status": "translated",
+      "v_symbols": [
+        "DiskState.mtime"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl DiskState",
+      "rust_name": "size",
+      "source_line": 436,
+      "end_line": 444,
+      "status": "translated",
+      "v_symbols": [
+        "DiskState.size"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl DiskState",
+      "rust_name": "exists",
+      "source_line": 446,
+      "end_line": 453,
+      "status": "translated",
+      "v_symbols": [
+        "DiskState.exists"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl DiskState",
+      "rust_name": "is_deleted",
+      "source_line": 455,
+      "end_line": 462,
+      "status": "translated",
+      "v_symbols": [
+        "DiskState.is_deleted"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "rust_owner": "pub trait LocalFile: File",
+      "rust_name": "abs_path",
+      "source_line": 467,
+      "end_line": 468,
+      "status": "translated",
+      "v_symbols": [
+        "FileHandle.abs_path"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 23
+        }
+      ],
+      "declaration_only": true,
+      "notes": "The File/LocalFile declaration is implemented by the Arc-owned FileHandle and typed native file callbacks; this entry is not a production function body."
+    },
+    {
+      "rust_owner": "pub trait LocalFile: File",
+      "rust_name": "load",
+      "source_line": 470,
+      "end_line": 471,
+      "status": "translated",
+      "v_symbols": [
+        "FileHandle.load"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 24
+        }
+      ],
+      "declaration_only": true,
+      "notes": "The File/LocalFile declaration is implemented by the Arc-owned FileHandle and typed native file callbacks; this entry is not a production function body."
+    },
+    {
+      "rust_owner": "pub trait LocalFile: File",
+      "rust_name": "load_bytes",
+      "source_line": 473,
+      "end_line": 474,
+      "status": "translated",
+      "v_symbols": [
+        "FileHandle.load_bytes"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 25
+        }
+      ],
+      "declaration_only": true,
+      "notes": "The File/LocalFile declaration is implemented by the Arc-owned FileHandle and typed native file callbacks; this entry is not a production function body."
+    },
+    {
+      "rust_owner": "impl HighlightedText",
+      "rust_name": "to_styled_text",
+      "source_line": 657,
+      "end_line": 660,
+      "status": "translated",
+      "v_symbols": [
+        "HighlightedText.to_styled_text"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl HighlightedText",
+      "rust_name": "first_line_preview",
+      "source_line": 662,
+      "end_line": 696,
+      "status": "translated",
+      "v_symbols": [
+        "HighlightedText.first_line_preview"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl HighlightedTextBuilder",
+      "rust_name": "build",
+      "source_line": 700,
+      "end_line": 705,
+      "status": "translated",
+      "v_symbols": [
+        "HighlightedTextBuilder.build"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl HighlightedTextBuilder",
+      "rust_name": "push_styled",
+      "source_line": 707,
+      "end_line": 716,
+      "status": "translated",
+      "v_symbols": [
+        "HighlightedTextBuilder.push_styled"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl HighlightedTextBuilder",
+      "rust_name": "push_plain",
+      "source_line": 718,
+      "end_line": 721,
+      "status": "translated",
+      "v_symbols": [
+        "HighlightedTextBuilder.push_plain"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl HighlightedTextBuilder",
+      "rust_name": "add_text_from_buffer_range",
+      "source_line": 723,
+      "end_line": 749,
+      "status": "translated",
+      "v_symbols": [
+        "HighlightedTextBuilder.add_text_from_buffer_range"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl HighlightedTextBuilder",
+      "rust_name": "highlighted_chunks",
+      "source_line": 751,
+      "end_line": 776,
+      "status": "translated",
+      "v_symbols": [
+        "highlighted_chunks"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl EditPreview",
+      "rust_name": "unchanged",
+      "source_line": 787,
+      "end_line": 793,
+      "status": "translated",
+      "v_symbols": [
+        "unchanged_preview"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl EditPreview",
+      "rust_name": "as_unified_diff",
+      "source_line": 795,
+      "end_line": 834,
+      "status": "translated",
+      "v_symbols": [
+        "EditPreview.as_unified_diff"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl EditPreview",
+      "rust_name": "highlight_edits",
+      "source_line": 836,
+      "end_line": 916,
+      "status": "translated",
+      "v_symbols": [
+        "EditPreview.highlight_edits"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl EditPreview",
+      "rust_name": "build_result_buffer",
+      "source_line": 918,
+      "end_line": 928,
+      "status": "translated",
+      "v_symbols": [
+        "EditPreview.build_result_buffer"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl EditPreview",
+      "rust_name": "result_text_snapshot",
+      "source_line": 930,
+      "end_line": 932,
+      "status": "translated",
+      "v_symbols": [
+        "EditPreview.result_text_snapshot"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl EditPreview",
+      "rust_name": "result_syntax_snapshot",
+      "source_line": 934,
+      "end_line": 936,
+      "status": "translated",
+      "v_symbols": [
+        "EditPreview.result_syntax_snapshot"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl EditPreview",
+      "rust_name": "anchor_to_offset_in_result",
+      "source_line": 938,
+      "end_line": 942,
+      "status": "translated",
+      "v_symbols": [
+        "EditPreview.anchor_to_offset_in_result"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 66
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl EditPreview",
+      "rust_name": "compute_visible_range",
+      "source_line": 944,
+      "end_line": 962,
+      "status": "translated",
+      "v_symbols": [
+        "EditPreview.compute_visible_range"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "local",
+      "source_line": 976,
+      "end_line": 988,
+      "status": "translated",
+      "v_symbols": [
+        "local"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "local_normalized",
+      "source_line": 990,
+      "end_line": 1007,
+      "status": "translated",
+      "v_symbols": [
+        "local_normalized"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "remote",
+      "source_line": 1009,
+      "end_line": 1023,
+      "status": "translated",
+      "v_symbols": [
+        "remote"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "from_proto",
+      "source_line": 1025,
+      "end_line": 1045,
+      "status": "translated",
+      "v_symbols": [
+        "from_proto"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "to_proto",
+      "source_line": 1047,
+      "end_line": 1057,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.to_proto"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "serialize_ops",
+      "source_line": 1059,
+      "end_line": 1107,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.serialize_ops"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/operations.v",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "with_language_async",
+      "source_line": 1109,
+      "end_line": 1113,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.with_language_async"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "with_language",
+      "source_line": 1117,
+      "end_line": 1120,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.with_language"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "capability",
+      "source_line": 1122,
+      "end_line": 1125,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.capability"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "read_only",
+      "source_line": 1127,
+      "end_line": 1130,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.read_only"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "build",
+      "source_line": 1132,
+      "end_line": 1191,
+      "status": "translated",
+      "v_symbols": [
+        "build"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "compute_resolved_settings",
+      "source_line": 1193,
+      "end_line": 1196,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.compute_resolved_settings"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "refresh_resolved_settings",
+      "source_line": 1198,
+      "end_line": 1207,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.refresh_resolved_settings"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "resolved_settings",
+      "source_line": 1209,
+      "end_line": 1211,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.resolved_settings"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "build_snapshot",
+      "source_line": 1214,
+      "end_line": 1247,
+      "status": "translated",
+      "v_symbols": [
+        "build_snapshot",
+        "BuildSnapshotWork.run"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 85
+        },
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 88
+        }
+      ],
+      "notes": "The Rust future is lowered to an owning work object with explicit run/completion methods. Captured resources remain owned across scheduling and cancellation."
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "snapshot",
+      "source_line": 1249,
+      "end_line": 1279,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.snapshot"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "branch",
+      "source_line": 1281,
+      "end_line": 1305,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.branch"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "preview_edits",
+      "source_line": 1308,
+      "end_line": 1344,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.preview_edits",
+        "PreviewWork.run"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 78
+        },
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 79
+        }
+      ],
+      "notes": "The Rust future is lowered to an owning work object with explicit run/completion methods. Captured resources remain owned across scheduling and cancellation."
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "merge_into_base",
+      "source_line": 1346,
+      "end_line": 1399,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.merge_into_base"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 109
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "on_base_buffer_event",
+      "source_line": 1401,
+      "end_line": 1431,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.on_base_buffer_event"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 124
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "as_text_snapshot",
+      "source_line": 1433,
+      "end_line": 1435,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.as_text_snapshot"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 137
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "text_snapshot",
+      "source_line": 1440,
+      "end_line": 1443,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.text_snapshot"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 138
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "file",
+      "source_line": 1445,
+      "end_line": 1448,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.file"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 140
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "saved_version",
+      "source_line": 1450,
+      "end_line": 1453,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.saved_version"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 141
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "saved_mtime",
+      "source_line": 1455,
+      "end_line": 1458,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.saved_mtime"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 142
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "encoding",
+      "source_line": 1460,
+      "end_line": 1463,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.encoding"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 143
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "set_encoding",
+      "source_line": 1465,
+      "end_line": 1468,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.set_encoding"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 144
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "has_bom",
+      "source_line": 1470,
+      "end_line": 1473,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.has_bom"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 145
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "set_has_bom",
+      "source_line": 1475,
+      "end_line": 1478,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.set_has_bom"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 146
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "set_content_language_detection_enabled",
+      "source_line": 1480,
+      "end_line": 1482,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.set_content_language_detection_enabled"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 147
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "content_language_detection_enabled",
+      "source_line": 1484,
+      "end_line": 1486,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.content_language_detection_enabled"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 148
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "set_language_async",
+      "source_line": 1488,
+      "end_line": 1491,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.set_language_async"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 149
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "set_language",
+      "source_line": 1493,
+      "end_line": 1496,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.set_language"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 150
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "set_language_",
+      "source_line": 1499,
+      "end_line": 1518,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.set_language_internal"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 152
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "set_language_registry",
+      "source_line": 1520,
+      "end_line": 1526,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.set_language_registry"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 161
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "language_registry",
+      "source_line": 1528,
+      "end_line": 1530,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.language_registry"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 162
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "set_line_ending",
+      "source_line": 1532,
+      "end_line": 1545,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.set_line_ending"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 163
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "set_modeline",
+      "source_line": 1547,
+      "end_line": 1560,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.set_modeline"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 164
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "modeline",
+      "source_line": 1562,
+      "end_line": 1565,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.modeline"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 171
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "set_capability",
+      "source_line": 1567,
+      "end_line": 1574,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.set_capability"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 172
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "did_save",
+      "source_line": 1576,
+      "end_line": 1590,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.did_save"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 173
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "reload",
+      "source_line": 1592,
+      "end_line": 1595,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.reload"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/parsing.v",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "reload_with_encoding",
+      "source_line": 1597,
+      "end_line": 1607,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.reload_with_encoding"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/parsing.v",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "reload_impl",
+      "source_line": 1609,
+      "end_line": 1698,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.reload_impl",
+        "ReloadWork.run",
+        "Buffer.complete_reload",
+        "Buffer.complete_reload_diff",
+        "Buffer.fail_reload"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/parsing.v",
+          "line": 52
+        },
+        {
+          "file": "languagebuffer/runtime.v",
+          "line": 132
+        },
+        {
+          "file": "languagebuffer/parsing.v",
+          "line": 65
+        },
+        {
+          "file": "languagebuffer/parsing.v",
+          "line": 72
+        },
+        {
+          "file": "languagebuffer/parsing.v",
+          "line": 90
+        }
+      ],
+      "notes": "The Rust future is lowered to an owning work object with explicit run/completion methods. Captured resources remain owned across scheduling and cancellation."
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "did_reload",
+      "source_line": 1700,
+      "end_line": 1716,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.did_reload"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 174
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "file_updated",
+      "source_line": 1718,
+      "end_line": 1752,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.file_updated"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 207
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "base_buffer",
+      "source_line": 1754,
+      "end_line": 1756,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.base_buffer"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "language",
+      "source_line": 1758,
+      "end_line": 1761,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.language"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 175
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "language_at",
+      "source_line": 1763,
+      "end_line": 1778,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.language_at"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 176
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "languages_at",
+      "source_line": 1780,
+      "end_line": 1804,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.languages_at"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 177
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "non_text_state_update_count",
+      "source_line": 1806,
+      "end_line": 1810,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.non_text_state_update_count"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 183
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "is_parsing",
+      "source_line": 1814,
+      "end_line": 1816,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_locations": [],
+      "notes": "Rust inline/test-support helper excluded under the top50.txt production-source scope."
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "contains_unknown_injections",
+      "source_line": 1818,
+      "end_line": 1822,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.contains_unknown_injections"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 184
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "set_sync_parse_timeout",
+      "source_line": 1824,
+      "end_line": 1829,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.set_sync_parse_timeout"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 185
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "invalidate_tree_sitter_data",
+      "source_line": 1831,
+      "end_line": 1842,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.invalidate_tree_sitter_data"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "reparse",
+      "source_line": 1868,
+      "end_line": 1945,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.reparse",
+        "ParseWork.run",
+        "Buffer.complete_parse"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/parsing.v",
+          "line": 8
+        },
+        {
+          "file": "languagebuffer/runtime.v",
+          "line": 111
+        },
+        {
+          "file": "languagebuffer/parsing.v",
+          "line": 28
+        }
+      ],
+      "notes": "The Rust future is lowered to an owning work object with explicit run/completion methods. Captured resources remain owned across scheduling and cancellation."
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "did_finish_parsing",
+      "source_line": 1947,
+      "end_line": 1969,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.did_finish_parsing"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/parsing.v",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "parse_status",
+      "source_line": 1971,
+      "end_line": 1973,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.parse_status"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/parsing.v",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "parsing_idle",
+      "source_line": 1975,
+      "end_line": 1985,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.parsing_idle"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/parsing.v",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "update_diagnostics",
+      "source_line": 1987,
+      "end_line": 2003,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.update_diagnostics"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/operations.v",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "buffer_diagnostics",
+      "source_line": 2005,
+      "end_line": 2020,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.buffer_diagnostics"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/diagnostics.v",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "request_autoindent",
+      "source_line": 2022,
+      "end_line": 2056,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.request_autoindent",
+        "AutoindentWork.run",
+        "Buffer.complete_autoindent"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/autoindent.v",
+          "line": 167
+        },
+        {
+          "file": "languagebuffer/autoindent.v",
+          "line": 166
+        },
+        {
+          "file": "languagebuffer/autoindent.v",
+          "line": 176
+        }
+      ],
+      "notes": "The Rust future is lowered to an owning work object with explicit run/completion methods. Captured resources remain owned across scheduling and cancellation."
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "compute_autoindents",
+      "source_line": 2058,
+      "end_line": 2236,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.compute_autoindents",
+        "AutoindentPlan.run"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/autoindent.v",
+          "line": 120
+        },
+        {
+          "file": "languagebuffer/autoindent.v",
+          "line": 124
+        }
+      ],
+      "notes": "The Rust future is lowered to an owning work object with explicit run/completion methods. Captured resources remain owned across scheduling and cancellation."
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "apply_autoindents",
+      "source_line": 2238,
+      "end_line": 2262,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.apply_autoindents"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/autoindent.v",
+          "line": 179
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "edit_for_indent_size_adjustment",
+      "source_line": 2264,
+      "end_line": 2299,
+      "status": "translated",
+      "v_symbols": [
+        "edit_for_indent_size_adjustment"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/editing.v",
+          "line": 99
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "diff",
+      "source_line": 2301,
+      "end_line": 2321,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.diff",
+        "DiffWork.run"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/editing.v",
+          "line": 117
+        },
+        {
+          "file": "languagebuffer/editing.v",
+          "line": 120
+        }
+      ],
+      "notes": "The Rust future is lowered to an owning work object with explicit run/completion methods. Captured resources remain owned across scheduling and cancellation."
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "remove_trailing_whitespace",
+      "source_line": 2323,
+      "end_line": 2348,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.remove_trailing_whitespace",
+        "WhitespaceWork.run"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/editing.v",
+          "line": 128
+        },
+        {
+          "file": "languagebuffer/editing.v",
+          "line": 133
+        }
+      ],
+      "notes": "The Rust future is lowered to an owning work object with explicit run/completion methods. Captured resources remain owned across scheduling and cancellation."
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "ensure_final_newline",
+      "source_line": 2350,
+      "end_line": 2404,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.ensure_final_newline"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/editing.v",
+          "line": 140
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "apply_diff",
+      "source_line": 2406,
+      "end_line": 2441,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.apply_diff"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/editing.v",
+          "line": 156
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "has_unsaved_edits",
+      "source_line": 2443,
+      "end_line": 2456,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.has_unsaved_edits"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 186
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "is_dirty",
+      "source_line": 2458,
+      "end_line": 2472,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.is_dirty"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 187
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "set_conflict",
+      "source_line": 2474,
+      "end_line": 2478,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.set_conflict"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 192
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "has_conflict",
+      "source_line": 2480,
+      "end_line": 2500,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.has_conflict"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 193
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "subscribe",
+      "source_line": 2502,
+      "end_line": 2505,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.subscribe"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "record_changes",
+      "source_line": 2507,
+      "end_line": 2518,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.record_changes"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 197
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "was_changed",
+      "source_line": 2520,
+      "end_line": 2531,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.was_changed"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 201
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "start_transaction",
+      "source_line": 2533,
+      "end_line": 2538,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.start_transaction"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "start_transaction_at",
+      "source_line": 2540,
+      "end_line": 2549,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.start_transaction_at"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "end_transaction",
+      "source_line": 2551,
+      "end_line": 2554,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.end_transaction"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "end_transaction_with_source",
+      "source_line": 2556,
+      "end_line": 2562,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.end_transaction_with_source"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "end_transaction_at",
+      "source_line": 2564,
+      "end_line": 2573,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.end_transaction_at"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "end_transaction_at_internal",
+      "source_line": 2575,
+      "end_line": 2594,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.end_transaction_at_internal"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "push_transaction",
+      "source_line": 2596,
+      "end_line": 2599,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.push_transaction"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "push_empty_transaction",
+      "source_line": 2601,
+      "end_line": 2614,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.push_empty_transaction"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "finalize_last_transaction",
+      "source_line": 2616,
+      "end_line": 2620,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.finalize_last_transaction"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "group_until_transaction",
+      "source_line": 2622,
+      "end_line": 2625,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.group_until_transaction"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "forget_transaction",
+      "source_line": 2627,
+      "end_line": 2630,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.forget_transaction"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "get_transaction",
+      "source_line": 2632,
+      "end_line": 2635,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.get_transaction"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "merge_transactions",
+      "source_line": 2637,
+      "end_line": 2640,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.merge_transactions"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "wait_for_edits",
+      "source_line": 2642,
+      "end_line": 2648,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.wait_for_edits"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "wait_for_anchors",
+      "source_line": 2650,
+      "end_line": 2656,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.wait_for_anchors"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "wait_for_version",
+      "source_line": 2658,
+      "end_line": 2664,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.wait_for_version"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "give_up_waiting",
+      "source_line": 2666,
+      "end_line": 2670,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.give_up_waiting"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "wait_for_autoindent_applied",
+      "source_line": 2672,
+      "end_line": 2683,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.wait_for_autoindent_applied"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "set_active_selections",
+      "source_line": 2685,
+      "end_line": 2715,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.set_active_selections"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/operations.v",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "remove_active_selections",
+      "source_line": 2717,
+      "end_line": 2727,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.remove_active_selections"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/operations.v",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "set_agent_selections",
+      "source_line": 2729,
+      "end_line": 2749,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.set_agent_selections"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/operations.v",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "remove_agent_selections",
+      "source_line": 2751,
+      "end_line": 2753,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.remove_agent_selections"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/operations.v",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "set_text",
+      "source_line": 2755,
+      "end_line": 2762,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.set_text"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/editing.v",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "append",
+      "source_line": 2764,
+      "end_line": 2770,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.append"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/editing.v",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "edit",
+      "source_line": 2772,
+      "end_line": 2800,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.edit"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/editing.v",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "edit_before",
+      "source_line": 2802,
+      "end_line": 2822,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.edit_before"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/editing.v",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "edit_non_coalesce",
+      "source_line": 2824,
+      "end_line": 2843,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.edit_non_coalesce"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/editing.v",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "edit_internal",
+      "source_line": 2845,
+      "end_line": 3031,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.edit_internal"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/editing.v",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "did_edit",
+      "source_line": 3033,
+      "end_line": 3063,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.did_edit"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/editing.v",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "autoindent_ranges",
+      "source_line": 3065,
+      "end_line": 3088,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.autoindent_ranges"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/editing.v",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "insert_empty_line",
+      "source_line": 3090,
+      "end_line": 3143,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.insert_empty_line"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/editing.v",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "apply_ops",
+      "source_line": 3145,
+      "end_line": 3175,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.apply_ops"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/operations.v",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "flush_deferred_ops",
+      "source_line": 3177,
+      "end_line": 3187,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.flush_deferred_ops"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/operations.v",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "has_deferred_ops",
+      "source_line": 3189,
+      "end_line": 3191,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.has_deferred_ops"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/operations.v",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "can_apply_op",
+      "source_line": 3193,
+      "end_line": 3210,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.can_apply_op"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/operations.v",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "apply_op",
+      "source_line": 3212,
+      "end_line": 3281,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.apply_op"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/operations.v",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "apply_diagnostic_update",
+      "source_line": 3283,
+      "end_line": 3302,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.apply_diagnostic_update"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/operations.v",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "send_operation",
+      "source_line": 3304,
+      "end_line": 3310,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.send_operation"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/operations.v",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "remove_peer",
+      "source_line": 3312,
+      "end_line": 3316,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.remove_peer"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/operations.v",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "undo",
+      "source_line": 3318,
+      "end_line": 3331,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.undo"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "undo_transaction",
+      "source_line": 3333,
+      "end_line": 3348,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.undo_transaction"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "undo_to_transaction",
+      "source_line": 3350,
+      "end_line": 3368,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.undo_to_transaction"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "undo_operations",
+      "source_line": 3370,
+      "end_line": 3376,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.undo_operations"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "redo",
+      "source_line": 3378,
+      "end_line": 3391,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.redo"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "restore_encoding_for_transaction",
+      "source_line": 3393,
+      "end_line": 3409,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.restore_encoding_for_transaction"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "redo_to_transaction",
+      "source_line": 3411,
+      "end_line": 3429,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.redo_to_transaction"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/history.v",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "set_completion_triggers",
+      "source_line": 3431,
+      "end_line": 3461,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.set_completion_triggers"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/operations.v",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "completion_triggers",
+      "source_line": 3463,
+      "end_line": 3467,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.completion_triggers"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/operations.v",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "refresh_preview",
+      "source_line": 3469,
+      "end_line": 3474,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.refresh_preview"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 213
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "preserve_preview",
+      "source_line": 3476,
+      "end_line": 3479,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.preserve_preview"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 214
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "set_group_interval",
+      "source_line": 3481,
+      "end_line": 3483,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.set_group_interval"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 215
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "snapshot_with_edits",
+      "source_line": 3485,
+      "end_line": 3527,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.snapshot_with_edits",
+        "SnapshotEditWork.run"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 97
+        },
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 98
+        }
+      ],
+      "notes": "The Rust future is lowered to an owning work object with explicit run/completion methods. Captured resources remain owned across scheduling and cancellation."
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "fast_forward",
+      "source_line": 3529,
+      "end_line": 3544,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.fast_forward"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl EditedBufferSnapshot",
+      "rust_name": "snapshot",
+      "source_line": 3553,
+      "end_line": 3555,
+      "status": "translated",
+      "v_symbols": [
+        "EditedBufferSnapshot.snapshot"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 114
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl EditedBufferSnapshot",
+      "rust_name": "base_version",
+      "source_line": 3557,
+      "end_line": 3559,
+      "status": "translated",
+      "v_symbols": [
+        "EditedBufferSnapshot.base_version"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/previews.v",
+          "line": 115
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "edit_via_marked_text",
+      "source_line": 3565,
+      "end_line": 3573,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_locations": [],
+      "notes": "Rust inline/test-support helper excluded under the top50.txt production-source scope."
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "randomly_edit",
+      "source_line": 3575,
+      "end_line": 3601,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_locations": [],
+      "notes": "Rust inline/test-support helper excluded under the top50.txt production-source scope."
+    },
+    {
+      "rust_owner": "impl Buffer",
+      "rust_name": "randomly_undo_redo",
+      "source_line": 3603,
+      "end_line": 3612,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_locations": [],
+      "notes": "Rust inline/test-support helper excluded under the top50.txt production-source scope."
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "offset_in_sub_ranges",
+      "source_line": 3617,
+      "end_line": 3630,
+      "status": "translated",
+      "v_symbols": [
+        "offset_in_sub_ranges"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Deref for Buffer",
+      "rust_name": "deref",
+      "source_line": 3635,
+      "end_line": 3637,
+      "status": "translated",
+      "v_symbols": [
+        "Buffer.deref"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/buffer.v",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "indent_size_for_line",
+      "source_line": 3641,
+      "end_line": 3645,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.indent_size_for_line"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "block_comment_closing_indent",
+      "source_line": 3647,
+      "end_line": 3714,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.block_comment_closing_indent"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 160
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "logical_indent_size_for_line",
+      "source_line": 3716,
+      "end_line": 3722,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.logical_indent_size_for_line"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "language_indent_size_at",
+      "source_line": 3724,
+      "end_line": 3733,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.language_indent_size_at"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "suggested_indents",
+      "source_line": 3735,
+      "end_line": 3766,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.suggested_indents"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/autoindent.v",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "suggest_autoindents",
+      "source_line": 3768,
+      "end_line": 4059,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.suggest_autoindents"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/autoindent.v",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "prev_non_blank_row",
+      "source_line": 4061,
+      "end_line": 4069,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.prev_non_blank_row"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "captures",
+      "source_line": 4071,
+      "end_line": 4077,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.captures"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 178
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "get_highlights",
+      "source_line": 4080,
+      "end_line": 4093,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.get_highlights"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/chunks.v",
+          "line": 75
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "chunks",
+      "source_line": 4100,
+      "end_line": 4129,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.chunks"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/chunk_views.v",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "cached_highlight_runs",
+      "source_line": 4131,
+      "end_line": 4188,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.cached_highlight_runs"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/chunks.v",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "compute_chunk_highlights",
+      "source_line": 4190,
+      "end_line": 4225,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.compute_chunk_highlights"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/chunks.v",
+          "line": 76
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "for_each_line",
+      "source_line": 4227,
+      "end_line": 4246,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.for_each_line"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 180
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "syntax_layers",
+      "source_line": 4248,
+      "end_line": 4251,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.syntax_layers"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "syntax_layer_at",
+      "source_line": 4253,
+      "end_line": 4270,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.syntax_layer_at"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "syntax_layers_for_range",
+      "source_line": 4272,
+      "end_line": 4279,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.syntax_layers_for_range"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "syntax_layers_languages",
+      "source_line": 4281,
+      "end_line": 4283,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.syntax_layers_languages"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "has_language_with_wrap_characters",
+      "source_line": 4285,
+      "end_line": 4292,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.has_language_with_wrap_characters"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "smallest_syntax_layer_containing",
+      "source_line": 4294,
+      "end_line": 4310,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.smallest_syntax_layer_containing"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "modeline",
+      "source_line": 4312,
+      "end_line": 4315,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.modeline"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "resolved_settings",
+      "source_line": 4317,
+      "end_line": 4319,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.resolved_settings"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "language",
+      "source_line": 4321,
+      "end_line": 4324,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.language"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "language_at",
+      "source_line": 4326,
+      "end_line": 4331,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.language_at"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "settings_at",
+      "source_line": 4333,
+      "end_line": 4340,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.settings_at"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "char_classifier_at",
+      "source_line": 4342,
+      "end_line": 4344,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.char_classifier_at"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "language_scope_at",
+      "source_line": 4346,
+      "end_line": 4411,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.language_scope_at"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "surrounding_word",
+      "source_line": 4413,
+      "end_line": 4448,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.surrounding_word"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "goto_node_enclosing_range",
+      "source_line": 4450,
+      "end_line": 4499,
+      "status": "translated",
+      "v_symbols": [
+        "goto_node_enclosing_range"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "syntax_ancestor",
+      "source_line": 4501,
+      "end_line": 4556,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.syntax_ancestor"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 126
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "syntax_prev_sibling",
+      "source_line": 4558,
+      "end_line": 4607,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.syntax_prev_sibling"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 142
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "syntax_next_sibling",
+      "source_line": 4609,
+      "end_line": 4658,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.syntax_next_sibling"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 143
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "outline",
+      "source_line": 4660,
+      "end_line": 4666,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.outline"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/outline_queries.v",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "symbols_containing",
+      "source_line": 4668,
+      "end_line": 4688,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.symbols_containing"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/outline_queries.v",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "outline_ranges_containing",
+      "source_line": 4690,
+      "end_line": 4735,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.outline_ranges_containing"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/outline_queries.v",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "outline_range_containing",
+      "source_line": 4737,
+      "end_line": 4739,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.outline_range_containing"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/outline_queries.v",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "outline_items_containing",
+      "source_line": 4741,
+      "end_line": 4753,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.outline_items_containing"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/outline_queries.v",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "outline_items_as_points_containing",
+      "source_line": 4755,
+      "end_line": 4764,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.outline_items_as_points_containing"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/outline_queries.v",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "outline_items_as_offsets_containing",
+      "source_line": 4766,
+      "end_line": 4778,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.outline_items_as_offsets_containing"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/outline_queries.v",
+          "line": 85
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "outline_items_containing_internal",
+      "source_line": 4780,
+      "end_line": 4876,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.outline_items_containing_internal"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/outline_queries.v",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "next_outline_item",
+      "source_line": 4878,
+      "end_line": 5011,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.next_outline_item"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/outline_queries.v",
+          "line": 140
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "matches",
+      "source_line": 5013,
+      "end_line": 5021,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.matches"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 179
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "debug_variables_query",
+      "source_line": 5023,
+      "end_line": 5088,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.debug_variables_query"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/outline_queries.v",
+          "line": 202
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "text_object_ranges",
+      "source_line": 5090,
+      "end_line": 5156,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.text_object_ranges"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/outline_queries.v",
+          "line": 206
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "redacted_ranges",
+      "source_line": 5158,
+      "end_line": 5193,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.redacted_ranges"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/outline_queries.v",
+          "line": 230
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "injections_intersecting_range",
+      "source_line": 5195,
+      "end_line": 5230,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.injections_intersecting_range"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/outline_queries.v",
+          "line": 248
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "runnable_ranges",
+      "source_line": 5232,
+      "end_line": 5237,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.runnable_ranges"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 185
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "selections_in_range",
+      "source_line": 5239,
+      "end_line": 5277,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.selections_in_range"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/diagnostics.v",
+          "line": 132
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "has_diagnostics",
+      "source_line": 5279,
+      "end_line": 5282,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.has_diagnostics"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/diagnostics.v",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "diagnostics_in_range",
+      "source_line": 5284,
+      "end_line": 5296,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.diagnostics_in_range"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/diagnostics.v",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "diagnostic_entries_in_range",
+      "source_line": 5298,
+      "end_line": 5310,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.diagnostic_entries_in_range"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/diagnostics.v",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "diagnostic_entries_in_range_with_server_id",
+      "source_line": 5312,
+      "end_line": 5355,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.diagnostic_entries_in_range_with_server_id"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/diagnostics.v",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "diagnostic_groups",
+      "source_line": 5357,
+      "end_line": 5383,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.diagnostic_groups"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/diagnostics.v",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "diagnostic_group",
+      "source_line": 5385,
+      "end_line": 5396,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.diagnostic_group"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/diagnostics.v",
+          "line": 101
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "non_text_state_update_count",
+      "source_line": 5398,
+      "end_line": 5402,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.non_text_state_update_count"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "syntax_update_count",
+      "source_line": 5404,
+      "end_line": 5407,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.syntax_update_count"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "file",
+      "source_line": 5409,
+      "end_line": 5412,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.file"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "resolve_file_path",
+      "source_line": 5414,
+      "end_line": 5424,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.resolve_file_path"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSnapshot",
+      "rust_name": "words_in_range",
+      "source_line": 5426,
+      "end_line": 5486,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.words_in_range"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/outline_queries.v",
+          "line": 261
+        }
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "indent_size_for_line",
+      "source_line": 5507,
+      "end_line": 5509,
+      "status": "translated",
+      "v_symbols": [
+        "indent_size_for_line"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 98
+        }
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "indent_size_for_text",
+      "source_line": 5511,
+      "end_line": 5525,
+      "status": "translated",
+      "v_symbols": [
+        "indent_size_for_text"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/text.v",
+          "line": 93
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Clone for BufferSnapshot",
+      "rust_name": "clone",
+      "source_line": 5528,
+      "end_line": 5542,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.clone"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 188
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl Deref for BufferSnapshot",
+      "rust_name": "deref",
+      "source_line": 5548,
+      "end_line": 5550,
+      "status": "translated",
+      "v_symbols": [
+        "BufferSnapshot.deref"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/snapshot.v",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl<'a> BufferChunks<'a>",
+      "rust_name": "new",
+      "source_line": 5556,
+      "end_line": 5570,
+      "status": "translated",
+      "v_symbols": [
+        "new_buffer_chunks"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/chunks.v",
+          "line": 109
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl<'a> BufferChunks<'a>",
+      "rust_name": "with_cached_highlights",
+      "source_line": 5572,
+      "end_line": 5587,
+      "status": "translated",
+      "v_symbols": [
+        "chunks_with_cached_highlights"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/chunks.v",
+          "line": 114
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl<'a> BufferChunks<'a>",
+      "rust_name": "init",
+      "source_line": 5589,
+      "end_line": 5616,
+      "status": "translated",
+      "v_symbols": [
+        "init_buffer_chunks"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/chunks.v",
+          "line": 119
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl<'a> BufferChunks<'a>",
+      "rust_name": "seek",
+      "source_line": 5618,
+      "end_line": 5685,
+      "status": "translated",
+      "v_symbols": [
+        "BufferChunks.seek",
+        "InternalBufferChunks.seek"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/chunk_views.v",
+          "line": 48
+        },
+        {
+          "file": "languagebuffer/chunks.v",
+          "line": 125
+        }
+      ],
+      "notes": "The public iterator retains an explicit snapshot borrow; yielded chunks retain the shared text allocation. The private iterator executes the source chunk algorithm."
+    },
+    {
+      "rust_owner": "impl<'a> BufferChunks<'a>",
+      "rust_name": "initialize_diagnostic_endpoints",
+      "source_line": 5687,
+      "end_line": 5717,
+      "status": "translated",
+      "v_symbols": [
+        "InternalBufferChunks.initialize_diagnostic_endpoints"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/chunks.v",
+          "line": 138
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl<'a> BufferChunks<'a>",
+      "rust_name": "offset",
+      "source_line": 5719,
+      "end_line": 5722,
+      "status": "translated",
+      "v_symbols": [
+        "BufferChunks.offset",
+        "InternalBufferChunks.offset"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/chunk_views.v",
+          "line": 56
+        },
+        {
+          "file": "languagebuffer/chunks.v",
+          "line": 123
+        }
+      ],
+      "notes": "The public iterator retains an explicit snapshot borrow; yielded chunks retain the shared text allocation. The private iterator executes the source chunk algorithm."
+    },
+    {
+      "rust_owner": "impl<'a> BufferChunks<'a>",
+      "rust_name": "range",
+      "source_line": 5724,
+      "end_line": 5726,
+      "status": "translated",
+      "v_symbols": [
+        "BufferChunks.range",
+        "InternalBufferChunks.range"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/chunk_views.v",
+          "line": 52
+        },
+        {
+          "file": "languagebuffer/chunks.v",
+          "line": 124
+        }
+      ],
+      "notes": "The public iterator retains an explicit snapshot borrow; yielded chunks retain the shared text allocation. The private iterator executes the source chunk algorithm."
+    },
+    {
+      "rust_owner": "impl<'a> BufferChunks<'a>",
+      "rust_name": "update_diagnostic_depths",
+      "source_line": 5728,
+      "end_line": 5749,
+      "status": "translated",
+      "v_symbols": [
+        "InternalBufferChunks.update_diagnostic_depths"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/chunks.v",
+          "line": 144
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl<'a> BufferChunks<'a>",
+      "rust_name": "current_diagnostic_severity",
+      "source_line": 5751,
+      "end_line": 5763,
+      "status": "translated",
+      "v_symbols": [
+        "InternalBufferChunks.current_diagnostic_severity"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/chunks.v",
+          "line": 149
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl<'a> BufferChunks<'a>",
+      "rust_name": "current_code_is_unnecessary",
+      "source_line": 5765,
+      "end_line": 5767,
+      "status": "translated",
+      "v_symbols": [
+        "InternalBufferChunks.current_code_is_unnecessary"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/chunks.v",
+          "line": 150
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl<'a> Iterator for BufferChunks<'a>",
+      "rust_name": "next",
+      "source_line": 5773,
+      "end_line": 5893,
+      "status": "translated",
+      "v_symbols": [
+        "BufferChunks.next",
+        "InternalBufferChunks.next"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/chunk_views.v",
+          "line": 60
+        },
+        {
+          "file": "languagebuffer/chunks.v",
+          "line": 151
+        }
+      ],
+      "notes": "The public iterator retains an explicit snapshot borrow; yielded chunks retain the shared text allocation. The private iterator executes the source chunk algorithm."
+    },
+    {
+      "rust_owner": "impl operation_queue::Operation for Operation",
+      "rust_name": "lamport_timestamp",
+      "source_line": 5897,
+      "end_line": 5915,
+      "status": "translated",
+      "v_symbols": [
+        "Operation.lamport_timestamp"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/operations.v",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl IndentSize",
+      "rust_name": "spaces",
+      "source_line": 5919,
+      "end_line": 5925,
+      "status": "translated",
+      "v_symbols": [
+        "IndentSize.spaces"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/helpers.v",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl IndentSize",
+      "rust_name": "tab",
+      "source_line": 5927,
+      "end_line": 5933,
+      "status": "translated",
+      "v_symbols": [
+        "IndentSize.tab"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/helpers.v",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl IndentSize",
+      "rust_name": "chars",
+      "source_line": 5935,
+      "end_line": 5938,
+      "status": "translated",
+      "v_symbols": [
+        "IndentSize.chars"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/helpers.v",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl IndentSize",
+      "rust_name": "char",
+      "source_line": 5940,
+      "end_line": 5946,
+      "status": "translated",
+      "v_symbols": [
+        "IndentSize.char"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/helpers.v",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl IndentSize",
+      "rust_name": "with_delta",
+      "source_line": 5948,
+      "end_line": 5967,
+      "status": "translated",
+      "v_symbols": [
+        "IndentSize.with_delta"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/helpers.v",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl IndentSize",
+      "rust_name": "outdent_len",
+      "source_line": 5969,
+      "end_line": 5988,
+      "status": "translated",
+      "v_symbols": [
+        "IndentSize.outdent_len"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/helpers.v",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl IndentSize",
+      "rust_name": "len_with_expanded_tabs",
+      "source_line": 5990,
+      "end_line": 5995,
+      "status": "translated",
+      "v_symbols": [
+        "IndentSize.len_with_expanded_tabs"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/helpers.v",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl File for TestFile",
+      "rust_name": "path",
+      "source_line": 6007,
+      "end_line": 6009,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_locations": [],
+      "notes": "Rust inline/test-support helper excluded under the top50.txt production-source scope."
+    },
+    {
+      "rust_owner": "impl File for TestFile",
+      "rust_name": "full_path",
+      "source_line": 6011,
+      "end_line": 6013,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_locations": [],
+      "notes": "Rust inline/test-support helper excluded under the top50.txt production-source scope."
+    },
+    {
+      "rust_owner": "impl File for TestFile",
+      "rust_name": "file_system_abs_path",
+      "source_line": 6015,
+      "end_line": 6023,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_locations": [],
+      "notes": "Rust inline/test-support helper excluded under the top50.txt production-source scope."
+    },
+    {
+      "rust_owner": "impl File for TestFile",
+      "rust_name": "as_local",
+      "source_line": 6025,
+      "end_line": 6031,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_locations": [],
+      "notes": "Rust inline/test-support helper excluded under the top50.txt production-source scope."
+    },
+    {
+      "rust_owner": "impl File for TestFile",
+      "rust_name": "disk_state",
+      "source_line": 6033,
+      "end_line": 6035,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_locations": [],
+      "notes": "Rust inline/test-support helper excluded under the top50.txt production-source scope."
+    },
+    {
+      "rust_owner": "impl File for TestFile",
+      "rust_name": "file_name",
+      "source_line": 6037,
+      "end_line": 6039,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_locations": [],
+      "notes": "Rust inline/test-support helper excluded under the top50.txt production-source scope."
+    },
+    {
+      "rust_owner": "impl File for TestFile",
+      "rust_name": "worktree_id",
+      "source_line": 6041,
+      "end_line": 6043,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_locations": [],
+      "notes": "Rust inline/test-support helper excluded under the top50.txt production-source scope."
+    },
+    {
+      "rust_owner": "impl File for TestFile",
+      "rust_name": "to_proto",
+      "source_line": 6045,
+      "end_line": 6047,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_locations": [],
+      "notes": "Rust inline/test-support helper excluded under the top50.txt production-source scope."
+    },
+    {
+      "rust_owner": "impl File for TestFile",
+      "rust_name": "is_private",
+      "source_line": 6049,
+      "end_line": 6051,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_locations": [],
+      "notes": "Rust inline/test-support helper excluded under the top50.txt production-source scope."
+    },
+    {
+      "rust_owner": "impl File for TestFile",
+      "rust_name": "path_style",
+      "source_line": 6053,
+      "end_line": 6055,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_locations": [],
+      "notes": "Rust inline/test-support helper excluded under the top50.txt production-source scope."
+    },
+    {
+      "rust_owner": "impl LocalFile for TestFile",
+      "rust_name": "abs_path",
+      "source_line": 6060,
+      "end_line": 6064,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_locations": [],
+      "notes": "Rust inline/test-support helper excluded under the top50.txt production-source scope."
+    },
+    {
+      "rust_owner": "impl LocalFile for TestFile",
+      "rust_name": "load",
+      "source_line": 6066,
+      "end_line": 6068,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_locations": [],
+      "notes": "Rust inline/test-support helper excluded under the top50.txt production-source scope."
+    },
+    {
+      "rust_owner": "impl LocalFile for TestFile",
+      "rust_name": "load_bytes",
+      "source_line": 6070,
+      "end_line": 6072,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_locations": [],
+      "notes": "Rust inline/test-support helper excluded under the top50.txt production-source scope."
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "contiguous_ranges",
+      "source_line": 6075,
+      "end_line": 6102,
+      "status": "translated",
+      "v_symbols": [
+        "contiguous_ranges"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/helpers.v",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl CharClassifier",
+      "rust_name": "new",
+      "source_line": 6112,
+      "end_line": 6118,
+      "status": "translated",
+      "v_symbols": [
+        "CharClassifier.new"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/helpers.v",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl CharClassifier",
+      "rust_name": "scope_context",
+      "source_line": 6120,
+      "end_line": 6125,
+      "status": "translated",
+      "v_symbols": [
+        "CharClassifier.scope_context"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/helpers.v",
+          "line": 133
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl CharClassifier",
+      "rust_name": "ignore_punctuation",
+      "source_line": 6127,
+      "end_line": 6132,
+      "status": "translated",
+      "v_symbols": [
+        "CharClassifier.ignore_punctuation"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/helpers.v",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl CharClassifier",
+      "rust_name": "is_whitespace",
+      "source_line": 6134,
+      "end_line": 6136,
+      "status": "translated",
+      "v_symbols": [
+        "CharClassifier.is_whitespace"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/helpers.v",
+          "line": 145
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl CharClassifier",
+      "rust_name": "is_word",
+      "source_line": 6138,
+      "end_line": 6140,
+      "status": "translated",
+      "v_symbols": [
+        "CharClassifier.is_word"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/helpers.v",
+          "line": 149
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl CharClassifier",
+      "rust_name": "is_punctuation",
+      "source_line": 6142,
+      "end_line": 6144,
+      "status": "translated",
+      "v_symbols": [
+        "CharClassifier.is_punctuation"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/helpers.v",
+          "line": 153
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl CharClassifier",
+      "rust_name": "kind_with",
+      "source_line": 6146,
+      "end_line": 6173,
+      "status": "translated",
+      "v_symbols": [
+        "CharClassifier.kind_with"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/helpers.v",
+          "line": 160
+        }
+      ]
+    },
+    {
+      "rust_owner": "impl CharClassifier",
+      "rust_name": "kind",
+      "source_line": 6175,
+      "end_line": 6177,
+      "status": "translated",
+      "v_symbols": [
+        "CharClassifier.kind"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/helpers.v",
+          "line": 185
+        }
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "trailing_whitespace_ranges",
+      "source_line": 6180,
+      "end_line": 6236,
+      "status": "translated",
+      "v_symbols": [
+        "trailing_whitespace_ranges"
+      ],
+      "v_locations": [
+        {
+          "file": "languagebuffer/helpers.v",
+          "line": 212
+        }
+      ]
+    }
+  ],
+  "ownership": "Owned Buffer, work objects and DTO aggregates; actual Arc resources for File, Language, settings, caches and task leases; named-lifetime text/chunk/node/diagnostic views; explicit completion and cancellation ownership."
+}

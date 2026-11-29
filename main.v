@@ -32,11 +32,17 @@ import workspacepersistence
 import bedrock
 import zetaprompt
 import blockmap
+import languagebuffer
+import lspcommand
+import editorsplit
 
 fn main() {
 	$if !ownership ? {
 		$compile_error('Build this port with V -ownership; see scripts/build.sh')
 	}
+	println(languagebuffer.example_summary())
+	println(lspcommand.example_summary())
+	println(editorsplit.example_summary())
 	println(bedrock.example_summary())
 	println(zetaprompt.example_summary())
 	println(blockmap.example_summary())

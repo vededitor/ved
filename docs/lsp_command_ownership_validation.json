@@ -1,0 +1,251 @@
+{
+  "compiler": "v_ownership_serial",
+  "compiler_sha256": "014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-check"
+  ],
+  "temporary_directory": "build/tmp",
+  "cases": [
+    {
+      "case": "moved_buffer",
+      "exit_code": 1,
+      "expected_file": "moved_buffer.v",
+      "expected_line": 9,
+      "expected_diagnostic": "use of moved value",
+      "matching_diagnostics": [
+        "use of moved value: `value`; move occurs because `value` has type `lspcommand.BufferHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+      ],
+      "diagnostics": [
+        {
+          "file": "moved_buffer.v",
+          "line": 9,
+          "message": "use of moved value: `value`; move occurs because `value` has type `lspcommand.BufferHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "unrelated_diagnostics": [],
+      "passed": true
+    },
+    {
+      "case": "escaped_buffer_view",
+      "exit_code": 1,
+      "expected_file": "escaped_buffer_view.v",
+      "expected_line": 8,
+      "expected_diagnostic": "local storage",
+      "matching_diagnostics": [
+        "cannot return a reference to local storage `value`"
+      ],
+      "diagnostics": [
+        {
+          "file": "escaped_buffer_view.v",
+          "line": 8,
+          "message": "cannot return a reference to local storage `value`"
+        }
+      ],
+      "unrelated_diagnostics": [],
+      "passed": true
+    },
+    {
+      "case": "move_buffer_while_view_borrows",
+      "exit_code": 1,
+      "expected_file": "move_buffer_while_view_borrows.v",
+      "expected_line": 9,
+      "expected_diagnostic": "borrowed",
+      "matching_diagnostics": [
+        "cannot move `value.owner` because `value` is borrowed by `view.owner`",
+        "cannot move `value` because it is borrowed by `view.owner`"
+      ],
+      "diagnostics": [
+        {
+          "file": "move_buffer_while_view_borrows.v",
+          "line": 9,
+          "message": "cannot move `value.owner` because `value` is borrowed by `view.owner`"
+        },
+        {
+          "file": "move_buffer_while_view_borrows.v",
+          "line": 9,
+          "message": "cannot move `value` because it is borrowed by `view.owner`"
+        }
+      ],
+      "unrelated_diagnostics": [],
+      "passed": true
+    },
+    {
+      "case": "escaped_capability_view",
+      "exit_code": 1,
+      "expected_file": "escaped_capability_view.v",
+      "expected_line": 8,
+      "expected_diagnostic": "local storage",
+      "matching_diagnostics": [
+        "cannot return a reference to local storage `capabilities`"
+      ],
+      "diagnostics": [
+        {
+          "file": "escaped_capability_view.v",
+          "line": 8,
+          "message": "cannot return a reference to local storage `capabilities`"
+        }
+      ],
+      "unrelated_diagnostics": [],
+      "passed": true
+    },
+    {
+      "case": "moved_execution",
+      "exit_code": 1,
+      "expected_file": "moved_execution.v",
+      "expected_line": 11,
+      "expected_diagnostic": "use of moved value",
+      "matching_diagnostics": [
+        "use of moved value: `execution`; move occurs because `execution` has type `lspcommand.Execution`, which does not implement `Copy`; value moved into function `lspcommand.Execution.finish`; consider cloning the value"
+      ],
+      "diagnostics": [
+        {
+          "file": "moved_execution.v",
+          "line": 11,
+          "message": "use of moved value: `execution`; move occurs because `execution` has type `lspcommand.Execution`, which does not implement `Copy`; value moved into function `lspcommand.Execution.finish`; consider cloning the value"
+        }
+      ],
+      "unrelated_diagnostics": [],
+      "passed": true
+    },
+    {
+      "case": "move_capabilities_while_view_borrows",
+      "exit_code": 1,
+      "expected_file": "move_capabilities_while_view_borrows.v",
+      "expected_line": 10,
+      "expected_diagnostic": "borrow",
+      "matching_diagnostics": [
+        "cannot move `capabilities.dynamic_code_action_kinds` because `capabilities` is borrowed by `view.capabilities`",
+        "cannot move `capabilities` because it is borrowed by `view.capabilities`"
+      ],
+      "diagnostics": [
+        {
+          "file": "move_capabilities_while_view_borrows.v",
+          "line": 10,
+          "message": "cannot move `capabilities.dynamic_code_action_kinds` because `capabilities` is borrowed by `view.capabilities`"
+        },
+        {
+          "file": "move_capabilities_while_view_borrows.v",
+          "line": 10,
+          "message": "cannot move `capabilities` because it is borrowed by `view.capabilities`"
+        }
+      ],
+      "unrelated_diagnostics": [],
+      "passed": true
+    },
+    {
+      "case": "replace_capabilities_while_view_borrows",
+      "exit_code": 1,
+      "expected_file": "replace_capabilities_while_view_borrows.v",
+      "expected_line": 9,
+      "expected_diagnostic": "borrow",
+      "matching_diagnostics": [
+        "cannot assign to `capabilities` because it is borrowed by `view.capabilities`"
+      ],
+      "diagnostics": [
+        {
+          "file": "replace_capabilities_while_view_borrows.v",
+          "line": 9,
+          "message": "cannot assign to `capabilities` because it is borrowed by `view.capabilities`"
+        }
+      ],
+      "unrelated_diagnostics": [],
+      "passed": true
+    },
+    {
+      "case": "escaped_completion_default_view",
+      "exit_code": 1,
+      "expected_file": "escaped_completion_default_view.v",
+      "expected_line": 8,
+      "expected_diagnostic": "local storage",
+      "matching_diagnostics": [
+        "cannot return a reference to local storage `defaults`"
+      ],
+      "diagnostics": [
+        {
+          "file": "escaped_completion_default_view.v",
+          "line": 8,
+          "message": "cannot return a reference to local storage `defaults`"
+        }
+      ],
+      "unrelated_diagnostics": [],
+      "passed": true
+    },
+    {
+      "case": "moved_language_owner",
+      "exit_code": 1,
+      "expected_file": "moved_language_owner.v",
+      "expected_line": 10,
+      "expected_diagnostic": "use of moved value",
+      "matching_diagnostics": [
+        "use of moved value: `language`; move occurs because `language` has type `lspcommand.LanguageHandle`, which does not implement `Copy`; value moved into function `consume_language`; consider cloning the value"
+      ],
+      "diagnostics": [
+        {
+          "file": "moved_language_owner.v",
+          "line": 10,
+          "message": "use of moved value: `language`; move occurs because `language` has type `lspcommand.LanguageHandle`, which does not implement `Copy`; value moved into function `consume_language`; consider cloning the value"
+        }
+      ],
+      "unrelated_diagnostics": [],
+      "passed": true
+    },
+    {
+      "case": "move_defaults_while_view_borrows",
+      "exit_code": 1,
+      "expected_file": "move_defaults_while_view_borrows.v",
+      "expected_line": 10,
+      "expected_diagnostic": "borrow",
+      "matching_diagnostics": [
+        "cannot move `defaults.owner.inner.value` because `defaults` is borrowed by `view.owner`",
+        "cannot move `defaults` because it is borrowed by `view.owner`"
+      ],
+      "diagnostics": [
+        {
+          "file": "move_defaults_while_view_borrows.v",
+          "line": 10,
+          "message": "cannot move `defaults.owner.inner.value` because `defaults` is borrowed by `view.owner`"
+        },
+        {
+          "file": "move_defaults_while_view_borrows.v",
+          "line": 10,
+          "message": "cannot move `defaults` because it is borrowed by `view.owner`"
+        }
+      ],
+      "unrelated_diagnostics": [],
+      "passed": true
+    },
+    {
+      "case": "release_defaults_while_view_borrows",
+      "exit_code": 1,
+      "expected_file": "release_defaults_while_view_borrows.v",
+      "expected_line": 9,
+      "expected_diagnostic": "borrow",
+      "matching_diagnostics": [
+        "cannot borrow `defaults` as mutable because it is also borrowed as immutable; previous borrow by `view.owner`"
+      ],
+      "diagnostics": [
+        {
+          "file": "release_defaults_while_view_borrows.v",
+          "line": 9,
+          "message": "cannot borrow `defaults` as mutable because it is also borrowed as immutable; previous borrow by `view.owner`"
+        }
+      ],
+      "unrelated_diagnostics": [],
+      "passed": true
+    },
+    {
+      "case": "scoped_borrows_and_explicit_arc_clones",
+      "exit_code": 0,
+      "passed": true
+    },
+    {
+      "case": "consuming_execution_after_scoped_borrow",
+      "exit_code": 0,
+      "passed": true
+    }
+  ]
+}

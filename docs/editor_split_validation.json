@@ -1,0 +1,161 @@
+{
+  "rank": 42,
+  "module": "editorsplit",
+  "validated_at_utc": "2026-11-29T23:19:19.315763+00:00",
+  "upstream": {
+    "rank": 42,
+    "repository": "https://github.com/zed-industries/zed",
+    "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "path": "crates/editor/src/split.rs",
+    "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/split.rs",
+    "sha256": "c46c22390bc47c1975ef309ccb0eba9bab777e1a85168b152abc2db8cd46db9f",
+    "bytes": 205899,
+    "lines": 6631,
+    "production_prefix_lines": 2350,
+    "production_prefix_bytes": 84444,
+    "production_functions": 79,
+    "excluded_test_helpers": 8,
+    "production_comments": 16,
+    "source_prefix_comments": 40,
+    "excluded_helper_comments_preserved": 24,
+    "inline_test_module": {
+      "start_line": 2351,
+      "end_line": 6631
+    },
+    "license": "GPL-3.0-or-later"
+  },
+  "compiler": {
+    "binary": "v_ownership_serial",
+    "version": "V 0.5.2 947109a",
+    "upstream_commit": "947109a59b33200ab5e6e1c9f9a9eebba63628be",
+    "binary_sha256": "014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7",
+    "patch_record": "docs/toolchain.json",
+    "ownership_documentation": "https://github.com/vlang/v/blob/947109a59b33200ab5e6e1c9f9a9eebba63628be/doc/ownership.md",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel"
+    ],
+    "tmpdir": "build/tmp"
+  },
+  "source_files_sha256": {
+    "editorsplit/behavior_test.v": "1f0943ba252a0cc405872490c6e0a4f3fc35f9d6a7fc24dc6f92fbe2d900288d",
+    "editorsplit/editor.v": "41c532cccbc4912f1be6d59f74dde1ae97a6af2f5aee7aa3327f87cd05de50de",
+    "editorsplit/example.v": "f5e068aba4e6b27c90663af02ebccea98e059a0615ee07a88b14ab406692f34a",
+    "editorsplit/excerpts.v": "966c0707c7a93609fe5297b2b426617c6b126869843aeea795580fd918b1cf4c",
+    "editorsplit/items.v": "79675e38acbfcf939e19034632122689a30bc57a45237779b25143b59b132fb1",
+    "editorsplit/native.v": "af1c0ffe30dfd405395a492bfb51cb80fb3d2e24ff7764c7ea732bc06a5ee6fe",
+    "editorsplit/ownership.v": "3d09f1b6f9ffbd0facfae7baeaf9d4bf1c94a7c186fbaeba27ef54f98b06dfd9",
+    "editorsplit/patches.v": "f5502a7bb720905899bdf399e11a9314bd5c6f224971f745939cc17c5fe4f605",
+    "editorsplit/render.v": "359c48e430d85b0e71e68aaa18c41ce2f6296270f343b3d086d98709c0cab5fd",
+    "editorsplit/search.v": "0ad3df65fb24544ba5477fa49314992cb42d145161040fd245b20084b7e32209",
+    "editorsplit/source_comments.v": "23a5949cd0cf6086a560589f8c250cd4d9453fccc51db4043cf6f44cc58794d9",
+    "editorsplit/types.v": "059917f738be2682364c7a4bb9b7a468a259c4bf75a8f8bc6d09c28935517dff"
+  },
+  "source_hashes_unchanged_during_final_native_shared_and_ownership_checks": true,
+  "gates": {
+    "source_audit": {
+      "exit_code": 0,
+      "script": "scripts/audit_editor_split.py",
+      "production_functions": 79,
+      "excluded_test_helpers": 8,
+      "prefix_comments": 40,
+      "production_comments": 16,
+      "excluded_helper_comments_preserved": 24
+    },
+    "native": {
+      "exit_code": 0,
+      "script": "scripts/test_editorsplit.sh",
+      "test_functions": 25,
+      "log": "build/editorsplit_native_runner.log",
+      "log_sha256": "7830dab5ba97f644e12aa9ccced2eaa7134e8ca3bef2a89987afb99bb6aea788"
+    },
+    "asan": {
+      "exit_code": 0,
+      "script": "scripts/test_editorsplit_asan.sh",
+      "test_functions": 25,
+      "additional_flags": [
+        "-gc",
+        "none",
+        "-cc",
+        "gcc",
+        "-cflags",
+        "-fsanitize=address -fno-omit-frame-pointer -g",
+        "-ldflags",
+        "-fsanitize=address"
+      ],
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1"
+      },
+      "log": "build/editorsplit_asan_runner.log",
+      "log_sha256": "807360cf5ff34226e896a6e560b1c4c0ea970488953a8fdfc76feaff722f0e62",
+      "memory_error_diagnostics": false,
+      "leak_detection_enabled": false
+    },
+    "public_ownership": {
+      "exit_code": 0,
+      "script": "scripts/check_editorsplit_ownership.py",
+      "rejected_invalid_cases": 8,
+      "accepted_valid_cases": 1,
+      "record": "docs/editor_split_ownership_validation.json",
+      "fixture_filename_and_line_required": true,
+      "unrelated_diagnostics_allowed": false
+    },
+    "shared_library": {
+      "exit_code": 0,
+      "additional_flags": [
+        "-shared",
+        "-o",
+        "build/libeditorsplit.so",
+        "editorsplit"
+      ],
+      "artifact": "build/libeditorsplit.so",
+      "artifact_bytes": 1189352,
+      "artifact_sha256": "e7f99ccafdeeeaee58ea6e0fc49d6ed641ffc4d4fce826af40a08e683ed7002a",
+      "log": "build/editorsplit_shared.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "test_functions": [
+    "test_patch_clips_coordinates_and_coalesces_adjacent_edits",
+    "test_patch_keeps_initial_zero_edit_and_union_end_inclusive",
+    "test_buffer_range_projection_uses_whole_line_end",
+    "test_split_configs_sync_scroll_and_soft_wrap",
+    "test_unsplit_orders_scroll_conversion_before_companion_teardown",
+    "test_width_threshold_preserves_preference_and_uses_font_fallback",
+    "test_non_diff_content_and_expired_workspace_prevent_split",
+    "test_focus_routing_breakpoints_inline_assist_and_soft_wrap",
+    "test_cursor_sync_clips_in_display_space_and_restores_callback_suppression",
+    "test_search_token_routing_survives_focus_changes_and_ignores_missing_left",
+    "test_control_render_pending_state_and_secondary_click",
+    "test_render_defers_only_changed_width_and_exposes_action_capture",
+    "test_native_adapter_is_required_and_wrong_reply_is_rejected",
+    "test_last_external_entity_owner_drops_hosted_state_and_subscriptions_once",
+    "test_deferred_search_uses_weak_editor_and_preserves_token",
+    "test_search_task_retains_query_and_returns_original_side_token",
+    "test_abandoned_search_task_releases_its_native_registration",
+    "test_patches_union_same_buffer_and_align_excerpt_pairs",
+    "test_projected_excerpt_overlap_merges_both_sides_and_missing_buffer_removes_left",
+    "test_selection_projection_uses_byte_offsets_and_replaces_duplicate_buffer_keys",
+    "test_excerpt_update_looks_up_remote_buffer_id_and_adds_changed_diff",
+    "test_left_events_project_expansion_and_open_selections_then_forward_fold",
+    "test_item_properties_use_rhs_while_navigation_and_focus_follow_active_side",
+    "test_renderer_delegates_current_rhs_and_stops_after_owner_drops",
+    "test_optional_view_presence_and_explicitly_retained_editor_outliving_unsplit"
+  ],
+  "compile_only_historical_reproductions": {
+    "never_executed": true,
+    "raw_reference_fixture": "editorsplit/ownership_repros/raw_field_reference.v.txt",
+    "raw_reference_check_exit_code": 0,
+    "former_raw_api_fixture": "editorsplit/ownership_repros/previous_raw_reference_api.v.txt",
+    "former_optional_view_fixture": "editorsplit/ownership_repros/previous_optional_view_api.v.txt",
+    "details": "docs/editor_split_compiler_limitations.md"
+  },
+  "limitations": [
+    "Native Editor, GPUI, Workspace, settings, buffer-diff engine and split-editor-view services require the typed adapters documented in editor_split_adapters.md.",
+    "Original Rust inline tests and cfg(test) diagnostic helpers are excluded under top50.txt; V regression coverage is recorded separately.",
+    "AddressSanitizer leak scanning is disabled; native resource release and cancellation counts are asserted separately.",
+    "No full graphical application or Rust end-to-end test run is claimed."
+  ]
+}

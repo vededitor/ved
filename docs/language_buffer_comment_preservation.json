@@ -1,0 +1,4286 @@
+{
+  "source": "crates/language/src/buffer.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 82,
+      "text": "/// Indicate whether a [`Buffer`] has permissions to edit.",
+      "marker": "buffer.rs:L82:C001",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 85,
+      "text": "/// The buffer is a mutable replica.",
+      "marker": "buffer.rs:L85:C002",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 87,
+      "text": "/// The buffer is a mutable replica, but toggled to be only readable.",
+      "marker": "buffer.rs:L87:C003",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 89,
+      "text": "/// The buffer is a read-only replica.",
+      "marker": "buffer.rs:L89:C004",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 94,
+      "text": "/// Returns `true` if the capability is `ReadWrite`.",
+      "marker": "buffer.rs:L94:C005",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 102,
+      "text": "/// An in-memory representation of a source code file, including its text,",
+      "marker": "buffer.rs:L102:C006",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 103,
+      "text": "/// syntax trees, git status, and diagnostics.",
+      "marker": "buffer.rs:L103:C007",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 107,
+      "text": "/// Filesystem state, `None` when there is no path.",
+      "marker": "buffer.rs:L107:C008",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 109,
+      "text": "/// The mtime of the file when this buffer was last loaded from",
+      "marker": "buffer.rs:L109:C009",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 110,
+      "text": "/// or saved to disk.",
+      "marker": "buffer.rs:L110:C010",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 112,
+      "text": "/// The version vector when this buffer was last loaded from",
+      "marker": "buffer.rs:L112:C011",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 113,
+      "text": "/// or saved to disk.",
+      "marker": "buffer.rs:L113:C012",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 138,
+      "text": "/// Memoize calls to has_changes_since(saved_version).",
+      "marker": "buffer.rs:L138:C013",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 139,
+      "text": "/// The contents of a cell are (self.version, has_changes) at the time of a last call.",
+      "marker": "buffer.rs:L139:C014",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 193,
+      "text": "/// An immutable, cheaply cloneable representation of a fixed",
+      "marker": "buffer.rs:L193:C015",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 194,
+      "text": "/// state of a buffer.",
+      "marker": "buffer.rs:L194:C016",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 209,
+      "text": "/// The kind and amount of indentation in a particular line. For now,",
+      "marker": "buffer.rs:L209:C017",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 210,
+      "text": "/// assumes that indentation is all the same character.",
+      "marker": "buffer.rs:L210:C018",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 213,
+      "text": "/// The number of bytes that comprise the indentation.",
+      "marker": "buffer.rs:L213:C019",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 215,
+      "text": "/// The kind of whitespace used for indentation.",
+      "marker": "buffer.rs:L215:C020",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 219,
+      "text": "/// A whitespace character that's used for indentation.",
+      "marker": "buffer.rs:L219:C021",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 222,
+      "text": "/// An ASCII space character.",
+      "marker": "buffer.rs:L222:C022",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 225,
+      "text": "/// An ASCII tab character.",
+      "marker": "buffer.rs:L225:C023",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 229,
+      "text": "/// The shape of a selection cursor.",
+      "marker": "buffer.rs:L229:C024",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 232,
+      "text": "/// A vertical bar",
+      "marker": "buffer.rs:L232:C025",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 235,
+      "text": "/// A block that surrounds the following character",
+      "marker": "buffer.rs:L235:C026",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 237,
+      "text": "/// An underline that runs along the following character",
+      "marker": "buffer.rs:L237:C027",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 239,
+      "text": "/// A box drawn around the following character",
+      "marker": "buffer.rs:L239:C028",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 262,
+      "text": "/// An operation used to synchronize this buffer with its other replicas.",
+      "marker": "buffer.rs:L262:C029",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 265,
+      "text": "/// A text operation.",
+      "marker": "buffer.rs:L265:C030",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 268,
+      "text": "/// An update to the buffer's diagnostics.",
+      "marker": "buffer.rs:L268:C031",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 270,
+      "text": "/// The id of the language server that produced the new diagnostics.",
+      "marker": "buffer.rs:L270:C032",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 272,
+      "text": "/// The diagnostics.",
+      "marker": "buffer.rs:L272:C033",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 274,
+      "text": "/// The buffer's lamport timestamp.",
+      "marker": "buffer.rs:L274:C034",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 278,
+      "text": "/// An update to the most recent selections in this buffer.",
+      "marker": "buffer.rs:L278:C035",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 280,
+      "text": "/// The selections.",
+      "marker": "buffer.rs:L280:C036",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 282,
+      "text": "/// The buffer's lamport timestamp.",
+      "marker": "buffer.rs:L282:C037",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 284,
+      "text": "/// Whether the selections are in 'line mode'.",
+      "marker": "buffer.rs:L284:C038",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 286,
+      "text": "/// The [`CursorShape`] associated with these selections.",
+      "marker": "buffer.rs:L286:C039",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 290,
+      "text": "/// An update to the characters that should trigger autocompletion",
+      "marker": "buffer.rs:L290:C040",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 291,
+      "text": "/// for this buffer.",
+      "marker": "buffer.rs:L291:C041",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 293,
+      "text": "/// The characters that trigger autocompletion.",
+      "marker": "buffer.rs:L293:C042",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 295,
+      "text": "/// The buffer's lamport timestamp.",
+      "marker": "buffer.rs:L295:C043",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 297,
+      "text": "/// The language server ID.",
+      "marker": "buffer.rs:L297:C044",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 301,
+      "text": "/// An update to the line ending type of this buffer.",
+      "marker": "buffer.rs:L301:C045",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 303,
+      "text": "/// The line ending type.",
+      "marker": "buffer.rs:L303:C046",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 305,
+      "text": "/// The buffer's lamport timestamp.",
+      "marker": "buffer.rs:L305:C047",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 323,
+      "text": "/// An event that occurs in a buffer.",
+      "marker": "buffer.rs:L323:C048",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 326,
+      "text": "/// The buffer was changed in a way that must be",
+      "marker": "buffer.rs:L326:C049",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 327,
+      "text": "/// propagated to its other replicas.",
+      "marker": "buffer.rs:L327:C050",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 332,
+      "text": "/// The buffer was edited.",
+      "marker": "buffer.rs:L332:C051",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 334,
+      "text": "/// The buffer's `dirty` bit changed.",
+      "marker": "buffer.rs:L334:C052",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 336,
+      "text": "/// The buffer was saved.",
+      "marker": "buffer.rs:L336:C053",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 338,
+      "text": "/// The buffer's file was changed on disk.",
+      "marker": "buffer.rs:L338:C054",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 340,
+      "text": "/// The buffer was reloaded.",
+      "marker": "buffer.rs:L340:C055",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 342,
+      "text": "/// The buffer is in need of a reload",
+      "marker": "buffer.rs:L342:C056",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 344,
+      "text": "/// The buffer's language was changed.",
+      "marker": "buffer.rs:L344:C057",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 345,
+      "text": "/// The boolean indicates whether this buffer did not have a language before, but does now.",
+      "marker": "buffer.rs:L345:C058",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 347,
+      "text": "/// The buffer's syntax trees were updated.",
+      "marker": "buffer.rs:L347:C059",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 349,
+      "text": "/// The buffer's resolved language settings were changed.",
+      "marker": "buffer.rs:L349:C060",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 351,
+      "text": "/// The buffer's diagnostics were updated.",
+      "marker": "buffer.rs:L351:C061",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 353,
+      "text": "/// The buffer gained or lost editing capabilities.",
+      "marker": "buffer.rs:L353:C062",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 357,
+      "text": "/// The file associated with a buffer.",
+      "marker": "buffer.rs:L357:C063",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 359,
+      "text": "/// Returns the [`LocalFile`] associated with this file, if the",
+      "marker": "buffer.rs:L359:C064",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 360,
+      "text": "/// file is local.",
+      "marker": "buffer.rs:L360:C065",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 363,
+      "text": "/// Returns whether this file is local.",
+      "marker": "buffer.rs:L363:C066",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 368,
+      "text": "/// Returns whether the file is new, exists in storage, or has been deleted. Includes metadata",
+      "marker": "buffer.rs:L368:C067",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 369,
+      "text": "/// only available in some states, such as modification time.",
+      "marker": "buffer.rs:L369:C068",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 372,
+      "text": "/// Returns the path of this file relative to the worktree's root directory.",
+      "marker": "buffer.rs:L372:C069",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 375,
+      "text": "/// Returns the path of this file relative to the worktree's parent directory (this means it",
+      "marker": "buffer.rs:L375:C070",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 376,
+      "text": "/// includes the name of the worktree's root folder).",
+      "marker": "buffer.rs:L376:C071",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 379,
+      "text": "/// Returns the absolute path to this file in its backing file system.",
+      "marker": "buffer.rs:L379:C072",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 380,
+      "text": "/// For remote files, this is an absolute path on the remote host.",
+      "marker": "buffer.rs:L380:C073",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 385,
+      "text": "/// Returns the path style of this file.",
+      "marker": "buffer.rs:L385:C074",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 388,
+      "text": "/// Returns the last component of this handle's absolute path. If this handle refers to the root",
+      "marker": "buffer.rs:L388:C075",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 389,
+      "text": "/// of its worktree, then this method will return the name of the worktree itself.",
+      "marker": "buffer.rs:L389:C076",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 392,
+      "text": "/// Returns the id of the worktree to which this file belongs.",
+      "marker": "buffer.rs:L392:C077",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 393,
+      "text": "///",
+      "marker": "buffer.rs:L393:C078",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 394,
+      "text": "/// This is needed for looking up project-specific settings.",
+      "marker": "buffer.rs:L394:C079",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 397,
+      "text": "/// Converts this file into a protobuf message.",
+      "marker": "buffer.rs:L397:C080",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 400,
+      "text": "/// Return whether Zed considers this to be a private file.",
+      "marker": "buffer.rs:L400:C081",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 408,
+      "text": "/// The file's storage status - whether it's stored (`Present`), and if so when it was last",
+      "marker": "buffer.rs:L408:C082",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 409,
+      "text": "/// modified. In the case where the file is not stored, it can be either `New` or `Deleted`. In the",
+      "marker": "buffer.rs:L409:C083",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 410,
+      "text": "/// UI these two states are distinguished. For example, the buffer tab does not display a deletion",
+      "marker": "buffer.rs:L410:C084",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 411,
+      "text": "/// indicator for new files.",
+      "marker": "buffer.rs:L411:C085",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 414,
+      "text": "/// File created in Zed that has not been saved.",
+      "marker": "buffer.rs:L414:C086",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 416,
+      "text": "/// File present on the filesystem.",
+      "marker": "buffer.rs:L416:C087",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 418,
+      "text": "/// Deleted file that was previously present.",
+      "marker": "buffer.rs:L418:C088",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 420,
+      "text": "/// An old version of a file that was previously present",
+      "marker": "buffer.rs:L420:C089",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 421,
+      "text": "/// usually from a version control system. e.g. A git blob",
+      "marker": "buffer.rs:L421:C090",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 426,
+      "text": "/// Returns the file's last known modification time on disk.",
+      "marker": "buffer.rs:L426:C091",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 436,
+      "text": "/// Returns the file's size on disk in bytes.",
+      "marker": "buffer.rs:L436:C092",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 455,
+      "text": "/// Returns true if this state represents a deleted file.",
+      "marker": "buffer.rs:L455:C093",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 465,
+      "text": "/// The file associated with a buffer, in the case where the file is on the local disk.",
+      "marker": "buffer.rs:L465:C094",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 467,
+      "text": "/// Returns the absolute path of this file",
+      "marker": "buffer.rs:L467:C095",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 470,
+      "text": "/// Loads the file contents from disk and returns them as a UTF-8 encoded string.",
+      "marker": "buffer.rs:L470:C096",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 473,
+      "text": "/// Loads the file's contents from disk.",
+      "marker": "buffer.rs:L473:C097",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 477,
+      "text": "/// The auto-indent behavior associated with an editing operation.",
+      "marker": "buffer.rs:L477:C098",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 478,
+      "text": "/// For some editing operations, each affected line of text has its",
+      "marker": "buffer.rs:L478:C099",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 479,
+      "text": "/// indentation recomputed. For other operations, the entire block",
+      "marker": "buffer.rs:L479:C100",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 480,
+      "text": "/// of edited text is adjusted uniformly.",
+      "marker": "buffer.rs:L480:C101",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 483,
+      "text": "/// Indent each line of inserted text.",
+      "marker": "buffer.rs:L483:C102",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 485,
+      "text": "/// Autoindent multiline edits, but only apply syntax-triggered outdents to single-line edits.",
+      "marker": "buffer.rs:L485:C103",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 487,
+      "text": "/// Apply the same indentation adjustment to all of the lines",
+      "marker": "buffer.rs:L487:C104",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 488,
+      "text": "/// in a given insertion.",
+      "marker": "buffer.rs:L488:C105",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 490,
+      "text": "/// The original indentation column of the first line of each",
+      "marker": "buffer.rs:L490:C106",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 491,
+      "text": "/// insertion, if it has been copied.",
+      "marker": "buffer.rs:L491:C107",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 492,
+      "text": "///",
+      "marker": "buffer.rs:L492:C108",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 493,
+      "text": "/// Knowing this makes it possible to preserve the relative indentation",
+      "marker": "buffer.rs:L493:C109",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 494,
+      "text": "/// of every line in the insertion from when it was copied.",
+      "marker": "buffer.rs:L494:C110",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 495,
+      "text": "///",
+      "marker": "buffer.rs:L495:C111",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 496,
+      "text": "/// If the original indent column is `a`, and the first line of insertion",
+      "marker": "buffer.rs:L496:C112",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 497,
+      "text": "/// is then auto-indented to column `b`, then every other line of",
+      "marker": "buffer.rs:L497:C113",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 498,
+      "text": "/// the insertion will be auto-indented to column `b - a`",
+      "marker": "buffer.rs:L498:C114",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 513,
+      "text": "/// A range of the buffer whose indentation should be adjusted.",
+      "marker": "buffer.rs:L513:C115",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 515,
+      "text": "/// The row of the edit start in the buffer before the edit was applied.",
+      "marker": "buffer.rs:L515:C116",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 516,
+      "text": "/// This is stored here because the anchor in range is created after",
+      "marker": "buffer.rs:L516:C117",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 517,
+      "text": "/// the edit, so it cannot be used with the before_edit snapshot.",
+      "marker": "buffer.rs:L517:C118",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 546,
+      "text": "/// An iterator that yields chunks of a buffer's text, along with their",
+      "marker": "buffer.rs:L546:C119",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 547,
+      "text": "/// syntax highlights and diagnostic status.",
+      "marker": "buffer.rs:L547:C120",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 563,
+      "text": "/// A chunk of a buffer's text, along with its syntax highlight and",
+      "marker": "buffer.rs:L563:C121",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 564,
+      "text": "/// diagnostic status.",
+      "marker": "buffer.rs:L564:C122",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 567,
+      "text": "/// The text of the chunk.",
+      "marker": "buffer.rs:L567:C123",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 569,
+      "text": "/// The syntax highlighting style of the chunk.",
+      "marker": "buffer.rs:L569:C124",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 571,
+      "text": "/// The highlight style that has been applied to this chunk in",
+      "marker": "buffer.rs:L571:C125",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 572,
+      "text": "/// the editor.",
+      "marker": "buffer.rs:L572:C126",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 574,
+      "text": "/// The severity of diagnostic associated with this chunk, if any.",
+      "marker": "buffer.rs:L574:C127",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 576,
+      "text": "/// A bitset of which characters are tabs in this string.",
+      "marker": "buffer.rs:L576:C128",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 578,
+      "text": "/// Bitmap of character indices in this chunk",
+      "marker": "buffer.rs:L578:C129",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 580,
+      "text": "/// Bitmap of newline indices in this chunk",
+      "marker": "buffer.rs:L580:C130",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 582,
+      "text": "/// Whether this chunk of text is marked as unnecessary.",
+      "marker": "buffer.rs:L582:C131",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 584,
+      "text": "/// Whether this chunk of text was originally a tab character.",
+      "marker": "buffer.rs:L584:C132",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 586,
+      "text": "/// Whether this chunk of text was originally an inlay.",
+      "marker": "buffer.rs:L586:C133",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 588,
+      "text": "/// Whether to underline the corresponding text range in the editor.",
+      "marker": "buffer.rs:L588:C134",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 592,
+      "text": "/// A set of edits to a given version of a buffer, computed asynchronously.",
+      "marker": "buffer.rs:L592:C135",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 609,
+      "text": "/// A class of characters, used for characterizing a run of text.",
+      "marker": "buffer.rs:L609:C136",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 612,
+      "text": "/// Whitespace.",
+      "marker": "buffer.rs:L612:C137",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 614,
+      "text": "/// Punctuation.",
+      "marker": "buffer.rs:L614:C138",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 616,
+      "text": "/// Word.",
+      "marker": "buffer.rs:L616:C139",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 620,
+      "text": "/// Context for character classification within a specific scope.",
+      "marker": "buffer.rs:L620:C140",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 623,
+      "text": "/// Character classification for completion queries.",
+      "marker": "buffer.rs:L623:C141",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 624,
+      "text": "///",
+      "marker": "buffer.rs:L624:C142",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 625,
+      "text": "/// This context treats certain characters as word constituents that would",
+      "marker": "buffer.rs:L625:C143",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 626,
+      "text": "/// normally be considered punctuation, such as '-' in Tailwind classes",
+      "marker": "buffer.rs:L626:C144",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 627,
+      "text": "/// (\"bg-yellow-100\") or '.' in import paths (\"foo.ts\").",
+      "marker": "buffer.rs:L627:C145",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 629,
+      "text": "/// Character classification for linked edits.",
+      "marker": "buffer.rs:L629:C146",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 630,
+      "text": "///",
+      "marker": "buffer.rs:L630:C147",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 631,
+      "text": "/// This context handles characters that should be treated as part of",
+      "marker": "buffer.rs:L631:C148",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 632,
+      "text": "/// identifiers during linked editing operations, such as '.' in JSX",
+      "marker": "buffer.rs:L632:C149",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 633,
+      "text": "/// component names like `<Animated.View>`.",
+      "marker": "buffer.rs:L633:C150",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 637,
+      "text": "/// A runnable is a set of data about a region that could be resolved into a task",
+      "marker": "buffer.rs:L637:C151",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 662,
+      "text": "/// Returns the first line without leading whitespace unless highlighted",
+      "marker": "buffer.rs:L662:C152",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 663,
+      "text": "/// and a boolean indicating if there are more lines after",
+      "marker": "buffer.rs:L663:C153",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 668,
+      "text": "// Trim leading whitespace, unless an edit starts prior to it.",
+      "marker": "buffer.rs:L668:C154",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 707,
+      "text": "/// Append a displayable value to the text, highlighting its range with",
+      "marker": "buffer.rs:L707:C155",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 708,
+      "text": "/// `style`.",
+      "marker": "buffer.rs:L708:C156",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 718,
+      "text": "/// Append a displayable value to the text without any highlighting.",
+      "marker": "buffer.rs:L718:C157",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 957,
+      "text": "// Ensure that the first line of the first edit and the last line of the last edit are always fully visible",
+      "marker": "buffer.rs:L957:C158",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 965,
+      "text": "/// Which pre-existing line to exclude from auto-indentation when inserting",
+      "marker": "buffer.rs:L965:C159",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 966,
+      "text": "/// text.",
+      "marker": "buffer.rs:L966:C160",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 969,
+      "text": "/// Exclude the preceding line when the inserted text starts with a newline.",
+      "marker": "buffer.rs:L969:C161",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 971,
+      "text": "/// Exclude the following line when the inserted text ends with a newline.",
+      "marker": "buffer.rs:L971:C162",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 976,
+      "text": "/// Create a new buffer with the given base text.",
+      "marker": "buffer.rs:L976:C163",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 990,
+      "text": "/// Create a new buffer with the given base text that has proper line endings and other normalization applied.",
+      "marker": "buffer.rs:L990:C164",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1009,
+      "text": "/// Create a new buffer that is a replica of a remote buffer.",
+      "marker": "buffer.rs:L1009:C165",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1025,
+      "text": "/// Create a new buffer that is a replica of a remote buffer, populating its",
+      "marker": "buffer.rs:L1025:C166",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1026,
+      "text": "/// state from the given protobuf message.",
+      "marker": "buffer.rs:L1026:C167",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1047,
+      "text": "/// Serialize the buffer's state to a protobuf message.",
+      "marker": "buffer.rs:L1047:C168",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1059,
+      "text": "/// Serialize as protobufs all of the changes to the buffer since the given version.",
+      "marker": "buffer.rs:L1059:C169",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1109,
+      "text": "/// Assign a language to the buffer, returning the buffer.",
+      "marker": "buffer.rs:L1109:C170",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1115,
+      "text": "/// Assign a language to the buffer, blocking for up to 1ms to reparse the buffer, returning the buffer.",
+      "marker": "buffer.rs:L1115:C171",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1122,
+      "text": "/// Returns the [`Capability`] of this buffer.",
+      "marker": "buffer.rs:L1122:C172",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1127,
+      "text": "/// Whether this buffer can only be read.",
+      "marker": "buffer.rs:L1127:C173",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1132,
+      "text": "/// Builds a [`Buffer`] with the given underlying [`TextBuffer`], diff base, [`File`] and [`Capability`].",
+      "marker": "buffer.rs:L1132:C174",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1249,
+      "text": "/// Retrieve a snapshot of the buffer's current state. This is computationally",
+      "marker": "buffer.rs:L1249:C175",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1250,
+      "text": "/// cheap, and allows reading from the buffer on a background thread.",
+      "marker": "buffer.rs:L1250:C176",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1300,
+      "text": "// Reparse the branch buffer so that we get syntax highlighting immediately.",
+      "marker": "buffer.rs:L1300:C177",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1346,
+      "text": "/// Applies all of the changes in this buffer that intersect any of the",
+      "marker": "buffer.rs:L1346:C178",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1347,
+      "text": "/// given `ranges` to its base buffer.",
+      "marker": "buffer.rs:L1347:C179",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1348,
+      "text": "///",
+      "marker": "buffer.rs:L1348:C180",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1349,
+      "text": "/// If `ranges` is empty, then all changes will be applied. This buffer must",
+      "marker": "buffer.rs:L1349:C181",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1350,
+      "text": "/// be a branch buffer to call this method.",
+      "marker": "buffer.rs:L1350:C182",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1388,
+      "text": "// cx.emit(BufferEvent::DiffBaseChanged);",
+      "marker": "buffer.rs:L1388:C183",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1437,
+      "text": "/// Retrieve a snapshot of the buffer's raw text, without any",
+      "marker": "buffer.rs:L1437:C184",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1438,
+      "text": "/// language-related state like the syntax tree or diagnostics.",
+      "marker": "buffer.rs:L1438:C185",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1441,
+      "text": "// todo lw",
+      "marker": "buffer.rs:L1441:C186",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1445,
+      "text": "/// The file associated with the buffer, if any.",
+      "marker": "buffer.rs:L1445:C187",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1450,
+      "text": "/// The version of the buffer that was last saved or reloaded from disk.",
+      "marker": "buffer.rs:L1450:C188",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1455,
+      "text": "/// The mtime of the buffer's file when the buffer was last saved or reloaded from disk.",
+      "marker": "buffer.rs:L1455:C189",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1460,
+      "text": "/// Returns the character encoding of the buffer's file.",
+      "marker": "buffer.rs:L1460:C190",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1465,
+      "text": "/// Sets the character encoding of the buffer.",
+      "marker": "buffer.rs:L1465:C191",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1470,
+      "text": "/// Returns whether the buffer has a Byte Order Mark.",
+      "marker": "buffer.rs:L1470:C192",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1475,
+      "text": "/// Sets whether the buffer has a Byte Order Mark.",
+      "marker": "buffer.rs:L1475:C193",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1488,
+      "text": "/// Assign a language to the buffer.",
+      "marker": "buffer.rs:L1488:C194",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1493,
+      "text": "/// Assign a language to the buffer, blocking for up to 1ms to reparse the buffer.",
+      "marker": "buffer.rs:L1493:C195",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1520,
+      "text": "/// Assign a language registry to the buffer. This allows the buffer to retrieve",
+      "marker": "buffer.rs:L1520:C196",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1521,
+      "text": "/// other languages if parts of the buffer are written in different languages.",
+      "marker": "buffer.rs:L1521:C197",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1532,
+      "text": "/// Assign the line ending type to the buffer.",
+      "marker": "buffer.rs:L1532:C198",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1547,
+      "text": "/// Assign the buffer [`ModelineSettings`].",
+      "marker": "buffer.rs:L1547:C199",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1562,
+      "text": "/// Returns the [`ModelineSettings`].",
+      "marker": "buffer.rs:L1562:C200",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1567,
+      "text": "/// Assign the buffer a new [`Capability`].",
+      "marker": "buffer.rs:L1567:C201",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1576,
+      "text": "/// This method is called to signal that the buffer has been saved.",
+      "marker": "buffer.rs:L1576:C202",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1592,
+      "text": "/// Reloads the contents of the buffer from disk.",
+      "marker": "buffer.rs:L1592:C203",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1597,
+      "text": "/// Reloads the contents of the buffer from disk using the specified encoding.",
+      "marker": "buffer.rs:L1597:C204",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1598,
+      "text": "///",
+      "marker": "buffer.rs:L1598:C205",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1599,
+      "text": "/// This bypasses automatic encoding detection heuristics (like BOM checks) for non-Unicode encodings,",
+      "marker": "buffer.rs:L1599:C206",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1600,
+      "text": "/// allowing users to force a specific interpretation of the bytes.",
+      "marker": "buffer.rs:L1600:C207",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1700,
+      "text": "/// This method is called to signal that the buffer has been reloaded.",
+      "marker": "buffer.rs:L1700:C208",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1718,
+      "text": "/// Updates the [`File`] backing this buffer. This should be called when",
+      "marker": "buffer.rs:L1718:C209",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1719,
+      "text": "/// the file has changed or has been deleted.",
+      "marker": "buffer.rs:L1719:C210",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1758,
+      "text": "/// Returns the primary [`Language`] assigned to this [`Buffer`].",
+      "marker": "buffer.rs:L1758:C211",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1763,
+      "text": "/// Returns the [`Language`] at the given location.",
+      "marker": "buffer.rs:L1763:C212",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1780,
+      "text": "/// Returns each [`Language`] for the active syntax layers at the given location.",
+      "marker": "buffer.rs:L1780:C213",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1789,
+      "text": "// For combined injections, check if offset is within the actual sub-ranges.",
+      "marker": "buffer.rs:L1789:C214",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1806,
+      "text": "/// An integer version number that accounts for all updates besides",
+      "marker": "buffer.rs:L1806:C215",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1807,
+      "text": "/// the buffer's text itself (which is versioned via a version vector).",
+      "marker": "buffer.rs:L1807:C216",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1812,
+      "text": "/// Whether the buffer is being parsed in the background.",
+      "marker": "buffer.rs:L1812:C217",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1818,
+      "text": "/// Indicates whether the buffer contains any regions that may be",
+      "marker": "buffer.rs:L1818:C218",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1819,
+      "text": "/// written in a language that hasn't been loaded yet.",
+      "marker": "buffer.rs:L1819:C219",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1824,
+      "text": "/// Sets the sync parse timeout for this buffer.",
+      "marker": "buffer.rs:L1824:C220",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1825,
+      "text": "///",
+      "marker": "buffer.rs:L1825:C221",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1826,
+      "text": "/// Setting this to `None` disables sync parsing entirely.",
+      "marker": "buffer.rs:L1826:C222",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1844,
+      "text": "/// Called after an edit to synchronize the buffer's main parse tree with",
+      "marker": "buffer.rs:L1844:C223",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1845,
+      "text": "/// the buffer's new underlying state.",
+      "marker": "buffer.rs:L1845:C224",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1846,
+      "text": "///",
+      "marker": "buffer.rs:L1846:C225",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1847,
+      "text": "/// Locks the syntax map and interpolates the edits since the last reparse",
+      "marker": "buffer.rs:L1847:C226",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1848,
+      "text": "/// into the foreground syntax tree.",
+      "marker": "buffer.rs:L1848:C227",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1849,
+      "text": "///",
+      "marker": "buffer.rs:L1849:C228",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1850,
+      "text": "/// Then takes a stable snapshot of the syntax map before unlocking it.",
+      "marker": "buffer.rs:L1850:C229",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1851,
+      "text": "/// The snapshot with the interpolated edits is sent to a background thread,",
+      "marker": "buffer.rs:L1851:C230",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1852,
+      "text": "/// where we ask Tree-sitter to perform an incremental parse.",
+      "marker": "buffer.rs:L1852:C231",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1853,
+      "text": "///",
+      "marker": "buffer.rs:L1853:C232",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1854,
+      "text": "/// Meanwhile, in the foreground if `may_block` is true, we block the main",
+      "marker": "buffer.rs:L1854:C233",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1855,
+      "text": "/// thread for up to 1ms waiting on the parse to complete. As soon as it",
+      "marker": "buffer.rs:L1855:C234",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1856,
+      "text": "/// completes, we proceed synchronously, unless a 1ms timeout elapses.",
+      "marker": "buffer.rs:L1856:C235",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1857,
+      "text": "///",
+      "marker": "buffer.rs:L1857:C236",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1858,
+      "text": "/// If we time out waiting on the parse, we spawn a second task waiting",
+      "marker": "buffer.rs:L1858:C237",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1859,
+      "text": "/// until the parse does complete and return with the interpolated tree still",
+      "marker": "buffer.rs:L1859:C238",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1860,
+      "text": "/// in the foreground. When the background parse completes, call back into",
+      "marker": "buffer.rs:L1860:C239",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1861,
+      "text": "/// the main thread and assign the foreground parse state.",
+      "marker": "buffer.rs:L1861:C240",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1862,
+      "text": "///",
+      "marker": "buffer.rs:L1862:C241",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1863,
+      "text": "/// If the buffer or grammar changed since the start of the background parse,",
+      "marker": "buffer.rs:L1863:C242",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1864,
+      "text": "/// initiate an additional reparse recursively. To avoid concurrent parses",
+      "marker": "buffer.rs:L1864:C243",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1865,
+      "text": "/// for the same buffer, we only initiate a new parse if we are not already",
+      "marker": "buffer.rs:L1865:C244",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1866,
+      "text": "/// parsing in the background.",
+      "marker": "buffer.rs:L1866:C245",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1975,
+      "text": "/// Wait until the buffer is no longer parsing",
+      "marker": "buffer.rs:L1975:C246",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1987,
+      "text": "/// Assign to the buffer a set of diagnostics created by a given language server.",
+      "marker": "buffer.rs:L1987:C247",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2071,
+      "text": "// Resolve each edited range to its row in the current buffer and in the",
+      "marker": "buffer.rs:L2071:C248",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2072,
+      "text": "// buffer before this batch of edits.",
+      "marker": "buffer.rs:L2072:C249",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2092,
+      "text": "// Build a map containing the suggested indentation for each of the edited lines",
+      "marker": "buffer.rs:L2092:C250",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2093,
+      "text": "// with respect to the state of the buffer before these edits. This map is keyed",
+      "marker": "buffer.rs:L2093:C251",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2094,
+      "text": "// by the rows for these lines in the current state of the buffer.",
+      "marker": "buffer.rs:L2094:C252",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2110,
+      "text": "// Find the indent size based on the language for this row.",
+      "marker": "buffer.rs:L2110:C253",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2137,
+      "text": "// Compute new suggestions for each line, but only include them in the result",
+      "marker": "buffer.rs:L2137:C254",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2138,
+      "text": "// if they differ from the old suggestion for that line.",
+      "marker": "buffer.rs:L2138:C255",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2154,
+      "text": "// Find the indent size based on the language for this row.",
+      "marker": "buffer.rs:L2154:C256",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2201,
+      "text": "// A line with no indentation has an arbitrary",
+      "marker": "buffer.rs:L2201:C257",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2202,
+      "text": "// indent kind, so it can adopt the new kind.",
+      "marker": "buffer.rs:L2202:C258",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2264,
+      "text": "/// Create a minimal edit that will cause the given row to be indented",
+      "marker": "buffer.rs:L2264:C259",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2265,
+      "text": "/// with the given size. After applying this edit, the length of the line",
+      "marker": "buffer.rs:L2265:C260",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2266,
+      "text": "/// will always be at least `new_size.len`.",
+      "marker": "buffer.rs:L2266:C261",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2301,
+      "text": "/// Spawns a background task that asynchronously computes a `Diff` between the buffer's text",
+      "marker": "buffer.rs:L2301:C262",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2302,
+      "text": "/// and the given new text.",
+      "marker": "buffer.rs:L2302:C263",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2323,
+      "text": "/// Spawns a background task that returns a `Diff` removing trailing whitespace from line ends.",
+      "marker": "buffer.rs:L2323:C264",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2324,
+      "text": "///",
+      "marker": "buffer.rs:L2324:C265",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2325,
+      "text": "/// When `modified_rows` is `Some`, only lines whose row falls within one of the given ranges",
+      "marker": "buffer.rs:L2325:C266",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2326,
+      "text": "/// are trimmed; when it is `None`, the whole buffer is scanned.",
+      "marker": "buffer.rs:L2326:C267",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2350,
+      "text": "/// Returns a `Diff` ensuring the buffer ends with a trailing newline.",
+      "marker": "buffer.rs:L2350:C268",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2351,
+      "text": "///",
+      "marker": "buffer.rs:L2351:C269",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2352,
+      "text": "/// When `modified_rows` is `None`, the whole buffer is considered: trailing whitespace and",
+      "marker": "buffer.rs:L2352:C270",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2353,
+      "text": "/// blank lines at the end of the file are collapsed into a single newline.",
+      "marker": "buffer.rs:L2353:C271",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2354,
+      "text": "///",
+      "marker": "buffer.rs:L2354:C272",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2355,
+      "text": "/// When `modified_rows` is `Some`, the operation is scoped to a \"Format Selection\": a single",
+      "marker": "buffer.rs:L2355:C273",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2356,
+      "text": "/// newline is appended only when the last line is non-empty and its row falls within one of",
+      "marker": "buffer.rs:L2356:C274",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2357,
+      "text": "/// the ranges. Trailing blank lines are left intact so that formatting a selection cannot",
+      "marker": "buffer.rs:L2357:C275",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2358,
+      "text": "/// delete unselected rows.",
+      "marker": "buffer.rs:L2358:C276",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2406,
+      "text": "/// Applies a diff to the buffer. If the buffer has changed since the given diff was",
+      "marker": "buffer.rs:L2406:C277",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2407,
+      "text": "/// calculated, then adjust the diff to account for those changes, and discard any",
+      "marker": "buffer.rs:L2407:C278",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2408,
+      "text": "/// parts of the diff that conflict with those changes.",
+      "marker": "buffer.rs:L2408:C279",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2415,
+      "text": "// If the edit occurs after a diff hunk, then it does not",
+      "marker": "buffer.rs:L2415:C280",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2416,
+      "text": "// affect that hunk.",
+      "marker": "buffer.rs:L2416:C281",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2420,
+      "text": "// If the edit precedes the diff hunk, then adjust the hunk",
+      "marker": "buffer.rs:L2420:C282",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2421,
+      "text": "// to reflect the edit.",
+      "marker": "buffer.rs:L2421:C283",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2426,
+      "text": "// If the edit intersects a diff hunk, then discard that hunk.",
+      "marker": "buffer.rs:L2426:C284",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2458,
+      "text": "/// Checks if the buffer has unsaved changes.",
+      "marker": "buffer.rs:L2458:C285",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2474,
+      "text": "/// Marks the buffer as having a conflict regardless of current buffer state.",
+      "marker": "buffer.rs:L2474:C286",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2480,
+      "text": "/// Checks if the buffer and its file have both changed since the buffer",
+      "marker": "buffer.rs:L2480:C287",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2481,
+      "text": "/// was last saved or reloaded.",
+      "marker": "buffer.rs:L2481:C288",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2502,
+      "text": "/// Gets a [`Subscription`] that tracks all of the changes to the buffer's text.",
+      "marker": "buffer.rs:L2502:C289",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2507,
+      "text": "/// Registers a set that receives this buffer's id whenever the buffer changes.",
+      "marker": "buffer.rs:L2507:C290",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2508,
+      "text": "///",
+      "marker": "buffer.rs:L2508:C291",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2509,
+      "text": "/// This allows downstream code to check if the buffer's text has changed without",
+      "marker": "buffer.rs:L2509:C292",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2510,
+      "text": "/// waiting for an effect cycle, which would be required if using eents.",
+      "marker": "buffer.rs:L2510:C293",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2520,
+      "text": "/// Inserts this buffer's id into every set registered with [`Buffer::record_changes`].",
+      "marker": "buffer.rs:L2520:C294",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2533,
+      "text": "/// Starts a transaction, if one is not already in-progress. When undoing or",
+      "marker": "buffer.rs:L2533:C295",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2534,
+      "text": "/// redoing edits, all of the edits performed within a transaction are undone",
+      "marker": "buffer.rs:L2534:C296",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2535,
+      "text": "/// or redone together.",
+      "marker": "buffer.rs:L2535:C297",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2540,
+      "text": "/// Starts a transaction, providing the current time. Subsequent transactions",
+      "marker": "buffer.rs:L2540:C298",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2541,
+      "text": "/// that occur within a short period of time will be grouped together. This",
+      "marker": "buffer.rs:L2541:C299",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2542,
+      "text": "/// is controlled by the buffer's undo grouping duration.",
+      "marker": "buffer.rs:L2542:C300",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2551,
+      "text": "/// Terminates the current transaction, if this is the outermost transaction.",
+      "marker": "buffer.rs:L2551:C301",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2564,
+      "text": "/// Terminates the current transaction, providing the current time. Subsequent transactions",
+      "marker": "buffer.rs:L2564:C302",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2565,
+      "text": "/// that occur within a short period of time will be grouped together. This",
+      "marker": "buffer.rs:L2565:C303",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2566,
+      "text": "/// is controlled by the buffer's undo grouping duration.",
+      "marker": "buffer.rs:L2566:C304",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2596,
+      "text": "/// Manually add a transaction to the buffer's undo history.",
+      "marker": "buffer.rs:L2596:C305",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2601,
+      "text": "/// Differs from `push_transaction` in that it does not clear the redo",
+      "marker": "buffer.rs:L2601:C306",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2602,
+      "text": "/// stack. Intended to be used to create a parent transaction to merge",
+      "marker": "buffer.rs:L2602:C307",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2603,
+      "text": "/// potential child transactions into.",
+      "marker": "buffer.rs:L2603:C308",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2604,
+      "text": "///",
+      "marker": "buffer.rs:L2604:C309",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2605,
+      "text": "/// The caller is responsible for removing it from the undo history using",
+      "marker": "buffer.rs:L2605:C310",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2606,
+      "text": "/// `forget_transaction` if no edits are merged into it. Otherwise, if edits",
+      "marker": "buffer.rs:L2606:C311",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2607,
+      "text": "/// are merged into this transaction, the caller is responsible for ensuring",
+      "marker": "buffer.rs:L2607:C312",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2608,
+      "text": "/// the redo stack is cleared. The easiest way to ensure the redo stack is",
+      "marker": "buffer.rs:L2608:C313",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2609,
+      "text": "/// cleared is to create transactions with the usual `start_transaction` and",
+      "marker": "buffer.rs:L2609:C314",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2610,
+      "text": "/// `end_transaction` methods and merging the resulting transactions into",
+      "marker": "buffer.rs:L2610:C315",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2611,
+      "text": "/// the transaction created by this method",
+      "marker": "buffer.rs:L2611:C316",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2616,
+      "text": "/// Prevent the last transaction from being grouped with any subsequent transactions,",
+      "marker": "buffer.rs:L2616:C317",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2617,
+      "text": "/// even if they occur with the buffer's undo grouping duration.",
+      "marker": "buffer.rs:L2617:C318",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2622,
+      "text": "/// Manually group all changes since a given transaction.",
+      "marker": "buffer.rs:L2622:C319",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2627,
+      "text": "/// Manually remove a transaction from the buffer's undo history",
+      "marker": "buffer.rs:L2627:C320",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2632,
+      "text": "/// Retrieve a transaction from the buffer's undo history",
+      "marker": "buffer.rs:L2632:C321",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2637,
+      "text": "/// Manually merge two transactions in the buffer's undo history.",
+      "marker": "buffer.rs:L2637:C322",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2642,
+      "text": "/// Waits for the buffer to receive operations with the given timestamps.",
+      "marker": "buffer.rs:L2642:C323",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2650,
+      "text": "/// Waits for the buffer to receive the operations necessary for resolving the given anchors.",
+      "marker": "buffer.rs:L2650:C324",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2658,
+      "text": "/// Waits for the buffer to receive operations up to the given version.",
+      "marker": "buffer.rs:L2658:C325",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2666,
+      "text": "/// Forces all futures returned by [`Buffer::wait_for_version`], [`Buffer::wait_for_edits`], or",
+      "marker": "buffer.rs:L2666:C326",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2667,
+      "text": "/// [`Buffer::wait_for_version`] to resolve with an error.",
+      "marker": "buffer.rs:L2667:C327",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2672,
+      "text": "/// Resolves with the id of the edit that applied the pending autoindent, if it changed anything.",
+      "marker": "buffer.rs:L2672:C328",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2685,
+      "text": "/// Stores a set of selections that should be broadcasted to all of the buffer's replicas.",
+      "marker": "buffer.rs:L2685:C329",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2717,
+      "text": "/// Clears the selections, so that other replicas of the buffer do not see any selections for",
+      "marker": "buffer.rs:L2717:C330",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2718,
+      "text": "/// this replica.",
+      "marker": "buffer.rs:L2718:C331",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2755,
+      "text": "/// Replaces the buffer's entire text.",
+      "marker": "buffer.rs:L2755:C332",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2764,
+      "text": "/// Appends the given text to the end of the buffer.",
+      "marker": "buffer.rs:L2764:C333",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2772,
+      "text": "/// Applies the given edits to the buffer. Each edit is specified as a range of text to",
+      "marker": "buffer.rs:L2772:C334",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2773,
+      "text": "/// delete, and a string of text to insert at that location. Adjacent edits are coalesced.",
+      "marker": "buffer.rs:L2773:C335",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2774,
+      "text": "/// Inserted text is normalized to LF line endings before being applied.",
+      "marker": "buffer.rs:L2774:C336",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2775,
+      "text": "///",
+      "marker": "buffer.rs:L2775:C337",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2776,
+      "text": "/// If an [`AutoindentMode`] is provided, then the buffer will enqueue an auto-indent",
+      "marker": "buffer.rs:L2776:C338",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2777,
+      "text": "/// request for the edited ranges, which will be processed when the buffer finishes",
+      "marker": "buffer.rs:L2777:C339",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2778,
+      "text": "/// parsing.",
+      "marker": "buffer.rs:L2778:C340",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2779,
+      "text": "///",
+      "marker": "buffer.rs:L2779:C341",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2780,
+      "text": "/// Parsing takes place at the end of a transaction, and may compute synchronously",
+      "marker": "buffer.rs:L2780:C342",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2781,
+      "text": "/// or asynchronously, depending on the changes.",
+      "marker": "buffer.rs:L2781:C343",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2802,
+      "text": "/// Like [`edit`](Self::edit), but preserves the following line's",
+      "marker": "buffer.rs:L2802:C344",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2803,
+      "text": "/// indentation when the inserted text ends with a newline.",
+      "marker": "buffer.rs:L2803:C345",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2824,
+      "text": "/// Like [`edit`](Self::edit), but does not coalesce adjacent edits.",
+      "marker": "buffer.rs:L2824:C346",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2858,
+      "text": "// Skip invalid edits and coalesce contiguous ones.",
+      "marker": "buffer.rs:L2858:C347",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2915,
+      "text": "// The auto-indent setting is not present in editorconfigs, hence",
+      "marker": "buffer.rs:L2915:C348",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2916,
+      "text": "// we can avoid passing the file here.",
+      "marker": "buffer.rs:L2916:C349",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2936,
+      "text": "// Decide what range of the insertion to auto-indent, and whether",
+      "marker": "buffer.rs:L2936:C350",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2937,
+      "text": "// the first line of the insertion should be considered a newly-inserted line",
+      "marker": "buffer.rs:L2937:C351",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2938,
+      "text": "// or an edit to an existing line.",
+      "marker": "buffer.rs:L2938:C352",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2955,
+      "text": "// When the insertion introduces a line boundary, exclude",
+      "marker": "buffer.rs:L2955:C353",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2956,
+      "text": "// the adjacent pre-existing line from auto-indentation.",
+      "marker": "buffer.rs:L2956:C354",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2995,
+      "text": "// Avoid auto-indenting the line after the edit.",
+      "marker": "buffer.rs:L2995:C355",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3090,
+      "text": "// Inserts newlines at the given position to create an empty line, returning the start of the new line.",
+      "marker": "buffer.rs:L3090:C356",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3091,
+      "text": "// You can also request the insertion of empty lines above and below the line starting at the returned point.",
+      "marker": "buffer.rs:L3091:C357",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3145,
+      "text": "/// Applies the given remote operations to the buffer.",
+      "marker": "buffer.rs:L3145:C358",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3172,
+      "text": "// Notify independently of whether the buffer was edited as the operations could include a",
+      "marker": "buffer.rs:L3172:C359",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3173,
+      "text": "// selection update.",
+      "marker": "buffer.rs:L3173:C360",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3312,
+      "text": "/// Removes the selections for a given peer.",
+      "marker": "buffer.rs:L3312:C361",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3318,
+      "text": "/// Undoes the most recent transaction.",
+      "marker": "buffer.rs:L3318:C362",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3333,
+      "text": "/// Manually undoes a specific transaction in the buffer's undo history.",
+      "marker": "buffer.rs:L3333:C363",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3350,
+      "text": "/// Manually undoes all changes after a given transaction in the buffer's undo history.",
+      "marker": "buffer.rs:L3350:C364",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3378,
+      "text": "/// Manually redoes a specific transaction in the buffer's redo history.",
+      "marker": "buffer.rs:L3378:C365",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3411,
+      "text": "/// Manually undoes all changes until a given transaction in the buffer's redo history.",
+      "marker": "buffer.rs:L3411:C366",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3431,
+      "text": "/// Override current completion triggers with the user-provided completion triggers.",
+      "marker": "buffer.rs:L3431:C367",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3463,
+      "text": "/// Returns a list of strings which trigger a completion menu for this language.",
+      "marker": "buffer.rs:L3463:C368",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3464,
+      "text": "/// Usually this is driven by LSP server which returns a list of trigger characters for completions.",
+      "marker": "buffer.rs:L3464:C369",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3469,
+      "text": "/// Call this directly after performing edits to prevent the preview tab",
+      "marker": "buffer.rs:L3469:C370",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3470,
+      "text": "/// from being dismissed by those edits. It causes `should_dismiss_preview`",
+      "marker": "buffer.rs:L3470:C371",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3471,
+      "text": "/// to return false until there are additional edits.",
+      "marker": "buffer.rs:L3471:C372",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3476,
+      "text": "/// Whether we should preserve the preview status of a tab containing this buffer.",
+      "marker": "buffer.rs:L3476:C373",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3485,
+      "text": "// TODO: see if ep can use this instead of Buffer::branch",
+      "marker": "buffer.rs:L3485:C374",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3641,
+      "text": "/// Returns [`IndentSize`] for a given line that respects user settings and",
+      "marker": "buffer.rs:L3641:C375",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3642,
+      "text": "/// language preferences.",
+      "marker": "buffer.rs:L3642:C376",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3647,
+      "text": "/// The indentation that the block comment closed on `position`'s row belongs",
+      "marker": "buffer.rs:L3647:C377",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3648,
+      "text": "/// at, or `None` if that row is not the closing line of a multi-line block",
+      "marker": "buffer.rs:L3648:C378",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3649,
+      "text": "/// comment.",
+      "marker": "buffer.rs:L3649:C379",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3650,
+      "text": "///",
+      "marker": "buffer.rs:L3650:C380",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3651,
+      "text": "/// A closing delimiter is conventionally indented one column past its opening",
+      "marker": "buffer.rs:L3651:C381",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3652,
+      "text": "/// delimiter, so that it lines up with the comment's prefixes:",
+      "marker": "buffer.rs:L3652:C382",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3653,
+      "text": "///",
+      "marker": "buffer.rs:L3653:C383",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3654,
+      "text": "/// ```text",
+      "marker": "buffer.rs:L3654:C384",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3655,
+      "text": "/// /**",
+      "marker": "buffer.rs:L3655:C385",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3656,
+      "text": "///  * doc",
+      "marker": "buffer.rs:L3656:C386",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3657,
+      "text": "///  */",
+      "marker": "buffer.rs:L3657:C387",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3658,
+      "text": "/// ```",
+      "marker": "buffer.rs:L3658:C388",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3659,
+      "text": "///",
+      "marker": "buffer.rs:L3659:C389",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3660,
+      "text": "/// That extra column belongs to the comment rather than to the surrounding",
+      "marker": "buffer.rs:L3660:C390",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3661,
+      "text": "/// code, which makes the closing row's own indentation a poor basis for",
+      "marker": "buffer.rs:L3661:C391",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3662,
+      "text": "/// indenting whatever follows it. The opening row's indentation is used",
+      "marker": "buffer.rs:L3662:C392",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3663,
+      "text": "/// instead.",
+      "marker": "buffer.rs:L3663:C393",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3664,
+      "text": "///",
+      "marker": "buffer.rs:L3664:C394",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3665,
+      "text": "/// Requires the row to hold nothing but whitespace and the closing delimiter,",
+      "marker": "buffer.rs:L3665:C395",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3666,
+      "text": "/// and `position` to be at or past the end of that delimiter, so that",
+      "marker": "buffer.rs:L3666:C396",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3667,
+      "text": "/// splitting the delimiter itself is left alone. Also requires the syntax node",
+      "marker": "buffer.rs:L3667:C397",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3668,
+      "text": "/// containing the delimiter to end there, so that a line which merely looks",
+      "marker": "buffer.rs:L3668:C398",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3669,
+      "text": "/// like a closing delimiter is not mistaken for one.",
+      "marker": "buffer.rs:L3669:C399",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3675,
+      "text": "// A few languages describe a string literal in `block_comment` rather",
+      "marker": "buffer.rs:L3675:C400",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3676,
+      "text": "// than a comment (Python's `\"\"\"`), so either scope is accepted. Relying",
+      "marker": "buffer.rs:L3676:C401",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3677,
+      "text": "// on the override scope keeps this out of the business of guessing at",
+      "marker": "buffer.rs:L3677:C402",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3678,
+      "text": "// grammar node names.",
+      "marker": "buffer.rs:L3678:C403",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3716,
+      "text": "/// Like [`Self::indent_size_for_line`], but reports the indentation a row",
+      "marker": "buffer.rs:L3716:C404",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3717,
+      "text": "/// logically sits at, which differs from its physical indentation on the",
+      "marker": "buffer.rs:L3717:C405",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3718,
+      "text": "/// closing line of a block comment. See [`Self::block_comment_closing_indent`].",
+      "marker": "buffer.rs:L3718:C406",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3724,
+      "text": "/// Returns [`IndentSize`] for a given position that respects user settings",
+      "marker": "buffer.rs:L3724:C407",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3725,
+      "text": "/// and language preferences.",
+      "marker": "buffer.rs:L3725:C408",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3735,
+      "text": "/// Retrieve the suggested indent size for all of the given rows. The unit of indentation",
+      "marker": "buffer.rs:L3735:C409",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3736,
+      "text": "/// is passed in as `single_indent_size`.",
+      "marker": "buffer.rs:L3736:C410",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3782,
+      "text": "// Find the suggested indentation ranges based on the syntax tree.",
+      "marker": "buffer.rs:L3782:C411",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3875,
+      "text": "// find the innermost indent range containing this outdent_position",
+      "marker": "buffer.rs:L3875:C412",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3876,
+      "text": "// set its end to the outdent position",
+      "marker": "buffer.rs:L3876:C413",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3887,
+      "text": "// Find the suggested indentation increases and decreased based on regexes.",
+      "marker": "buffer.rs:L3887:C414",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4095,
+      "text": "/// Iterates over chunks of text in the given range of the buffer. Text is chunked",
+      "marker": "buffer.rs:L4095:C415",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4096,
+      "text": "/// in an arbitrary way due to being stored in a [`Rope`](text::Rope). The text is also",
+      "marker": "buffer.rs:L4096:C416",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4097,
+      "text": "/// returned in chunks where each chunk has a single syntax highlighting style and",
+      "marker": "buffer.rs:L4097:C417",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4098,
+      "text": "/// diagnostic status.",
+      "marker": "buffer.rs:L4098:C418",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4227,
+      "text": "/// Invokes the given callback for each line of text in the given range of the buffer.",
+      "marker": "buffer.rs:L4227:C419",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4228,
+      "text": "/// Uses callback to avoid allocating a string for each line.",
+      "marker": "buffer.rs:L4228:C420",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4248,
+      "text": "/// Iterates over every [`SyntaxLayer`] in the buffer.",
+      "marker": "buffer.rs:L4248:C421",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4285,
+      "text": "/// Returns whether the buffer's language, or the language of any of its syntax layers, has",
+      "marker": "buffer.rs:L4285:C422",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4286,
+      "text": "/// wrap characters. Read from the syntax map's summary, without visiting the layers.",
+      "marker": "buffer.rs:L4286:C423",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4312,
+      "text": "/// Returns the [`ModelineSettings`].",
+      "marker": "buffer.rs:L4312:C424",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4321,
+      "text": "/// Returns the main [`Language`].",
+      "marker": "buffer.rs:L4321:C425",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4326,
+      "text": "/// Returns the [`Language`] at the given location.",
+      "marker": "buffer.rs:L4326:C426",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4333,
+      "text": "/// Returns the settings for the language at the given location.",
+      "marker": "buffer.rs:L4333:C427",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4346,
+      "text": "/// Returns the [`LanguageScope`] at the given location.",
+      "marker": "buffer.rs:L4346:C428",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4353,
+      "text": "// Use the layer that has the smallest node intersecting the given point.",
+      "marker": "buffer.rs:L4353:C429",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4370,
+      "text": "// `Range::contains` is end-exclusive, which rejects every node at EOF",
+      "marker": "buffer.rs:L4370:C430",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4371,
+      "text": "// (including the root). Accept the end boundary only at the buffer's end,",
+      "marker": "buffer.rs:L4371:C431",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4372,
+      "text": "// so mid-buffer behavior is unchanged.",
+      "marker": "buffer.rs:L4372:C432",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4413,
+      "text": "/// Returns a tuple of the range and character kind of the word",
+      "marker": "buffer.rs:L4413:C433",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4414,
+      "text": "/// surrounding the given position.",
+      "marker": "buffer.rs:L4414:C434",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4450,
+      "text": "/// Moves the TreeCursor to the smallest descendant or ancestor syntax node enclosing the given",
+      "marker": "buffer.rs:L4450:C435",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4451,
+      "text": "/// range. When `require_larger` is true, the node found must be larger than the query range.",
+      "marker": "buffer.rs:L4451:C436",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4452,
+      "text": "///",
+      "marker": "buffer.rs:L4452:C437",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4453,
+      "text": "/// Returns true if a node was found, and false otherwise. In the `false` case the cursor will",
+      "marker": "buffer.rs:L4453:C438",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4454,
+      "text": "/// be moved to the root of the tree.",
+      "marker": "buffer.rs:L4454:C439",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4464,
+      "text": "// When the query range is empty and the current node starts after it, move to the",
+      "marker": "buffer.rs:L4464:C440",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4465,
+      "text": "// previous sibling to find the node the containing node.",
+      "marker": "buffer.rs:L4465:C441",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4471,
+      "text": "// When the query range is non-empty and the current node ends exactly at the start,",
+      "marker": "buffer.rs:L4471:C442",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4472,
+      "text": "// move to the next sibling to find a node that extends beyond the start.",
+      "marker": "buffer.rs:L4472:C443",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4491,
+      "text": "// Descend into the current node.",
+      "marker": "buffer.rs:L4491:C444",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4513,
+      "text": "// Find the node that both contains the range and is larger than it.",
+      "marker": "buffer.rs:L4513:C445",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4521,
+      "text": "// For an empty range, try to find another node immediately to the right of the range.",
+      "marker": "buffer.rs:L4521:C446",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4537,
+      "text": "// If there is a candidate node on both sides of the (empty) range, then",
+      "marker": "buffer.rs:L4537:C447",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4538,
+      "text": "// decide between the two by favoring a named node over an anonymous token.",
+      "marker": "buffer.rs:L4538:C448",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4539,
+      "text": "// If both nodes are the same in that regard, favor the right one.",
+      "marker": "buffer.rs:L4539:C449",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4558,
+      "text": "/// Find the previous sibling syntax node at the given range.",
+      "marker": "buffer.rs:L4558:C450",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4559,
+      "text": "///",
+      "marker": "buffer.rs:L4559:C451",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4560,
+      "text": "/// This function locates the syntax node that precedes the node containing",
+      "marker": "buffer.rs:L4560:C452",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4561,
+      "text": "/// the given range. It searches hierarchically by:",
+      "marker": "buffer.rs:L4561:C453",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4562,
+      "text": "/// 1. Finding the node that contains the given range",
+      "marker": "buffer.rs:L4562:C454",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4563,
+      "text": "/// 2. Looking for the previous sibling at the same tree level",
+      "marker": "buffer.rs:L4563:C455",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4564,
+      "text": "/// 3. If no sibling is found, moving up to parent levels and searching for siblings",
+      "marker": "buffer.rs:L4564:C456",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4565,
+      "text": "///",
+      "marker": "buffer.rs:L4565:C457",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4566,
+      "text": "/// Returns `None` if there is no previous sibling at any ancestor level.",
+      "marker": "buffer.rs:L4566:C458",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4580,
+      "text": "// Find the node that contains the range",
+      "marker": "buffer.rs:L4580:C459",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4585,
+      "text": "// Look for the previous sibling, moving up ancestor levels if needed",
+      "marker": "buffer.rs:L4585:C460",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4599,
+      "text": "// No sibling found at this level, try moving up to parent",
+      "marker": "buffer.rs:L4599:C461",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4609,
+      "text": "/// Find the next sibling syntax node at the given range.",
+      "marker": "buffer.rs:L4609:C462",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4610,
+      "text": "///",
+      "marker": "buffer.rs:L4610:C463",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4611,
+      "text": "/// This function locates the syntax node that follows the node containing",
+      "marker": "buffer.rs:L4611:C464",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4612,
+      "text": "/// the given range. It searches hierarchically by:",
+      "marker": "buffer.rs:L4612:C465",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4613,
+      "text": "/// 1. Finding the node that contains the given range",
+      "marker": "buffer.rs:L4613:C466",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4614,
+      "text": "/// 2. Looking for the next sibling at the same tree level",
+      "marker": "buffer.rs:L4614:C467",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4615,
+      "text": "/// 3. If no sibling is found, moving up to parent levels and searching for siblings",
+      "marker": "buffer.rs:L4615:C468",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4616,
+      "text": "///",
+      "marker": "buffer.rs:L4616:C469",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4617,
+      "text": "/// Returns `None` if there is no next sibling at any ancestor level.",
+      "marker": "buffer.rs:L4617:C470",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4631,
+      "text": "// Find the node that contains the range",
+      "marker": "buffer.rs:L4631:C471",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4636,
+      "text": "// Look for the next sibling, moving up ancestor levels if needed",
+      "marker": "buffer.rs:L4636:C472",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4650,
+      "text": "// No sibling found at this level, try moving up to parent",
+      "marker": "buffer.rs:L4650:C473",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4660,
+      "text": "/// Returns the outline for the buffer.",
+      "marker": "buffer.rs:L4660:C474",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4661,
+      "text": "///",
+      "marker": "buffer.rs:L4661:C475",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4662,
+      "text": "/// This method allows passing an optional [`SyntaxTheme`] to",
+      "marker": "buffer.rs:L4662:C476",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4663,
+      "text": "/// syntax-highlight the returned symbols.",
+      "marker": "buffer.rs:L4663:C477",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4668,
+      "text": "/// Returns all the symbols that contain the given position.",
+      "marker": "buffer.rs:L4668:C478",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4669,
+      "text": "///",
+      "marker": "buffer.rs:L4669:C479",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4670,
+      "text": "/// This method allows passing an optional [`SyntaxTheme`] to",
+      "marker": "buffer.rs:L4670:C480",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4671,
+      "text": "/// syntax-highlight the returned symbols.",
+      "marker": "buffer.rs:L4671:C481",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4830,
+      "text": "// Assign depths based on containment relationships and convert to anchors.",
+      "marker": "buffer.rs:L4830:C482",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5001,
+      "text": "// We'll calculate the depth later",
+      "marker": "buffer.rs:L5001:C483",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5013,
+      "text": "/// For each grammar in the language, runs the provided",
+      "marker": "buffer.rs:L5013:C484",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5014,
+      "text": "/// [`tree_sitter::Query`] against the given range.",
+      "marker": "buffer.rs:L5014:C485",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5158,
+      "text": "/// Returns anchor ranges for any matches of the redaction query.",
+      "marker": "buffer.rs:L5158:C486",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5159,
+      "text": "/// The buffer can be associated with multiple languages, and the redaction query associated with each",
+      "marker": "buffer.rs:L5159:C487",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5160,
+      "text": "/// will be run on the relevant section of the buffer.",
+      "marker": "buffer.rs:L5160:C488",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5239,
+      "text": "/// Returns selections for remote peers intersecting the given range.",
+      "marker": "buffer.rs:L5239:C489",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5279,
+      "text": "/// Returns if the buffer contains any diagnostics.",
+      "marker": "buffer.rs:L5279:C490",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5284,
+      "text": "/// Returns all the diagnostics intersecting the given range.",
+      "marker": "buffer.rs:L5284:C491",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5298,
+      "text": "/// Returns the stored entries that intersect the given range, with their ranges",
+      "marker": "buffer.rs:L5298:C492",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5299,
+      "text": "/// and related information left in the buffer's own coordinates.",
+      "marker": "buffer.rs:L5299:C493",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5312,
+      "text": "/// Returns the stored entries that intersect the given range along with the",
+      "marker": "buffer.rs:L5312:C494",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5313,
+      "text": "/// language server that produced each diagnostic.",
+      "marker": "buffer.rs:L5313:C495",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5345,
+      "text": "// when range is equal, sort by diagnostic severity",
+      "marker": "buffer.rs:L5345:C496",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5347,
+      "text": "// and stabilize order with group_id",
+      "marker": "buffer.rs:L5347:C497",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5357,
+      "text": "/// Returns all the diagnostic groups associated with the given",
+      "marker": "buffer.rs:L5357:C498",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5358,
+      "text": "/// language server ID. If no language server ID is provided,",
+      "marker": "buffer.rs:L5358:C499",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5359,
+      "text": "/// all diagnostics groups are returned.",
+      "marker": "buffer.rs:L5359:C500",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5385,
+      "text": "/// Returns an iterator over the diagnostics for the given group.",
+      "marker": "buffer.rs:L5385:C501",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5398,
+      "text": "/// An integer version number that accounts for all updates besides",
+      "marker": "buffer.rs:L5398:C502",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5399,
+      "text": "/// the buffer's text itself (which is versioned via a version vector).",
+      "marker": "buffer.rs:L5399:C503",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5404,
+      "text": "/// An integer version that changes when the buffer's syntax changes.",
+      "marker": "buffer.rs:L5404:C504",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5409,
+      "text": "/// Returns a snapshot of underlying file.",
+      "marker": "buffer.rs:L5409:C505",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5473,
+      "text": "// Skip empty and \"words\" starting with digits as a heuristic to reduce useless completions",
+      "marker": "buffer.rs:L5473:C506",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5489,
+      "text": "/// A configuration to use when producing styled text chunks.",
+      "marker": "buffer.rs:L5489:C507",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5492,
+      "text": "/// Whether to highlight text chunks using tree-sitter.",
+      "marker": "buffer.rs:L5492:C508",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5494,
+      "text": "/// Whether to highlight text chunks based on the diagnostics data.",
+      "marker": "buffer.rs:L5494:C509",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5499,
+      "text": "/// Only returns words with all chars from the fuzzy string in them.",
+      "marker": "buffer.rs:L5499:C510",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5501,
+      "text": "/// Skips words that start with a digit.",
+      "marker": "buffer.rs:L5501:C511",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5503,
+      "text": "/// Buffer offset range, to look for words.",
+      "marker": "buffer.rs:L5503:C512",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5618,
+      "text": "/// Seeks to the given byte offset in the buffer.",
+      "marker": "buffer.rs:L5618:C513",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5649,
+      "text": "// Reuse existing highlights stack, as the new range is a subrange of the old one.",
+      "marker": "buffer.rs:L5649:C514",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5674,
+      "text": "// We cannot obtain new highlights for a language-aware buffer iterator, as we don't have a buffer snapshot.",
+      "marker": "buffer.rs:L5674:C515",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5675,
+      "text": "// Seeking such BufferChunks is not supported.",
+      "marker": "buffer.rs:L5675:C516",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5719,
+      "text": "/// The current byte offset in the buffer.",
+      "marker": "buffer.rs:L5719:C517",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5919,
+      "text": "/// Returns an [`IndentSize`] representing the given spaces.",
+      "marker": "buffer.rs:L5919:C518",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5927,
+      "text": "/// Returns an [`IndentSize`] representing a tab.",
+      "marker": "buffer.rs:L5927:C519",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5935,
+      "text": "/// An iterator over the characters represented by this [`IndentSize`].",
+      "marker": "buffer.rs:L5935:C520",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5940,
+      "text": "/// The character representation of this [`IndentSize`].",
+      "marker": "buffer.rs:L5940:C521",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5948,
+      "text": "/// Consumes the current [`IndentSize`] and returns a new one that has",
+      "marker": "buffer.rs:L5948:C522",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5949,
+      "text": "/// been shrunk or enlarged by the given size along the given direction.",
+      "marker": "buffer.rs:L5949:C523",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5969,
+      "text": "/// Returns the number of indentation characters to remove when outdenting to the",
+      "marker": "buffer.rs:L5969:C524",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5970,
+      "text": "/// previous editor tab stop.",
+      "marker": "buffer.rs:L5970:C525",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6017,
+      "text": "// Mirror worktree::Worktree::absolutize: an empty relative path refers to the root itself.",
+      "marker": "buffer.rs:L6017:C526",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6180,
+      "text": "/// Find all of the ranges of whitespace that occur at the ends of lines",
+      "marker": "buffer.rs:L6180:C527",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6181,
+      "text": "/// in the given rope.",
+      "marker": "buffer.rs:L6181:C528",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6182,
+      "text": "///",
+      "marker": "buffer.rs:L6182:C529",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6183,
+      "text": "/// This could also be done with a regex search, but this implementation",
+      "marker": "buffer.rs:L6183:C530",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6184,
+      "text": "/// avoids copying text.",
+      "marker": "buffer.rs:L6184:C531",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6185,
+      "text": "/// Returns the byte ranges of trailing whitespace at the end of each line.",
+      "marker": "buffer.rs:L6185:C532",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6186,
+      "text": "///",
+      "marker": "buffer.rs:L6186:C533",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6187,
+      "text": "/// When `row_ranges` is `Some`, only lines whose row falls within one of the ranges are",
+      "marker": "buffer.rs:L6187:C534",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6188,
+      "text": "/// included. The single pass keeps filtering cheap, avoiding collecting every range up front.",
+      "marker": "buffer.rs:L6188:C535",
+      "v_files": [
+        "languagebuffer/source_comments.v"
+      ]
+    }
+  ]
+}

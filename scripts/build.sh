@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 V_COMPILER="${V_COMPILER:-v}"
-# Thirty-two translated source files share thirty-one modules; ThreadView is in conversation.
+# Thirty-five translated source files share thirty-four modules; ThreadView is in conversation.
 # This script compiles production code only and does not invoke test runners.
 mkdir -p build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
@@ -68,4 +68,10 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -shared -o build/libzetaprompt.so zetaprompt
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -check -shared blockmap
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -shared -o build/libblockmap.so blockmap
+"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -check -shared languagebuffer
+"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -shared -o build/liblanguagebuffer.so languagebuffer
+"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -check -shared lspcommand
+"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -shared -o build/liblspcommand.so lspcommand
+"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -check -shared editorsplit
+"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -shared -o build/libeditorsplit.so editorsplit
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -o build/zed_acp_thread .

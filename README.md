@@ -1,6 +1,6 @@
 # Zed source files in V
 
-Ownership-checked V translations of the production code in **thirty-two Zed Rust source files: ranks 1–28, 30, 32, 34 and 36 by on-disk byte size**. The thirty-two source files are split into thirty-one modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, and `blockmap`. The sixth file, `ThreadView`, extends the existing `conversation` module.
+Ownership-checked V translations of the production code in **thirty-five Zed Rust source files: ranks 1–28, 30, 32, 34, 36, 38, 40 and 42 by on-disk byte size**. The thirty-five source files are split into thirty-four modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, and `editorsplit`. The sixth file, `ThreadView`, extends the existing `conversation` module.
 
 [top50.txt](top50.txt) records the ranked Rust sources, including byte sizes, line counts, and the pinned source revision. The list has been extended to **100 entries** while retaining its original filename. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed --limit 100 > top50.txt`.
 
@@ -74,14 +74,28 @@ Rank 34 is [`crates/zeta_prompt/src/zeta_prompt.rs` at the pinned revision](http
 
 Rank 36 is [`crates/editor/src/display_map/block_map.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/display_map/block_map.rs): **235,425 bytes and 5,819 lines**. The `blockmap` module translates **97 production functions** through line **2,948**, excluding the test-only `BlockSnapshot::text` helper, and preserves **83 production comments**. Its scope includes custom blocks, placements and transforms, display-coordinate mapping, snapshot cursors, block edits, excerpt headers and companion spacers. The module uses the existing `multibuffer` translation and typed wrap-map, GUI and companion contracts. See [provenance](docs/block_map_upstream.json), [function map](docs/block_map_translation_map.json), and [adapter guide](docs/block_map_adapters.md).
 
-Run `python3 scripts/check_translation.py` to verify all thirty-two complete function inventories against the V declarations and check the indexed comment ledgers, including all **736 comments** from ranks 26, 28 and 30 and **696 comments** from ranks 23, 25 and 27. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. Test-only interface declarations do not contribute to production counts. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
+Rank 38 is [`crates/language/src/buffer.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/language/src/buffer.rs): **232,250 bytes and 6,282 lines**. The `languagebuffer` module covers **251 production function bodies and 12 File/LocalFile trait declarations**, excludes 17 test-support helpers, and preserves all **535 source-prefix comments** through line **6,237**. Its scope includes buffer state, edits and transactions, parsing and reload continuations, autoindentation, snapshots, diagnostics, highlighting, outline queries and text helpers. Lower text/CRDT, syntax, file and GPUI dependencies have typed adapters. See [provenance](docs/language_buffer_upstream.json), [function map](docs/language_buffer_translation_map.json), and [adapter guide](docs/language_buffer_adapters.md).
+
+Rank 40 is [`crates/project/src/lsp_command.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project/src/lsp_command.rs): **226,028 bytes and 6,376 lines**, all within the production scope. The `lspcommand` module covers **319 function bodies, 9 LspCommand trait declarations and 40 comments**. It translates capability checks, request construction, LSP/protobuf conversions, buffer/version readiness, completions, locations and call hierarchy, inlay hints, diagnostics, formatting and semantic-token command families. Native server, project, buffer and sibling signature-help operations retain typed contracts. See [provenance](docs/lsp_command_upstream.json), [function map](docs/lsp_command_translation_map.json), and [adapter guide](docs/lsp_command_adapters.md).
+
+Rank 42 is [`crates/editor/src/split.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/split.rs): **205,899 bytes and 6,631 lines**. The `editorsplit` module covers **79 production function bodies** through line **2,350**, excludes eight test-only helpers, and preserves all **40 prefix comments**, including comments within those excluded helpers. It translates patch/range projection, excerpt synchronization, split lifecycle, width/focus decisions, search routing, Item forwarding and toolbar/render descriptions. It reuses the existing `multibuffer` and `blockmap` types with native Editor, diff and GPUI adapters. See [provenance](docs/editor_split_upstream.json), [function map](docs/editor_split_translation_map.json), and [adapter guide](docs/editor_split_adapters.md).
+
+Run `python3 scripts/check_translation.py` to verify all thirty-five complete function inventories against the V declarations and check the indexed comment ledgers, including all **736 comments** from ranks 26, 28 and 30 and **696 comments** from ranks 23, 25 and 27. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. Test-only interface declarations do not contribute to production counts. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
 
 
 ## Build
 
 Use V with ownership support. The compiler revision is pinned in [docs/toolchain.json](docs/toolchain.json).
 
-Bedrock, Zeta Prompt and BlockMap each passed native compilation, shared-library compilation and their regression and ownership checks. The full 31-module native build currently hits this workspace's memory limit: the validated preallocated compiler exited **137** at **5,039,364 KiB** peak RSS. A successful full 31-module build has not been recorded for this batch.
+Named lifetimes in this checkout use the `^a` spelling supported by that pinned
+compiler. Upstream V changed this spelling to `'a` in
+[`b3a25fb`](https://github.com/vlang/v/commit/b3a25fb854304f4b73dc17efa0d84784237cb45d).
+Use the recorded compiler and its
+[ownership documentation](https://github.com/vlang/v/blob/947109a59b33200ab5e6e1c9f9a9eebba63628be/doc/ownership.md)
+for these sources; the ranks 38/40/42 batch does not migrate the existing modules
+to the newer parser syntax.
+
+Bedrock, Zeta Prompt and BlockMap each passed native compilation, shared-library compilation and their regression and ownership checks. The previous 31-module native build hit this workspace's memory limit: the validated preallocated compiler exited **137** at **5,039,364 KiB** peak RSS. That result belongs to ranks 32, 34 and 36. The current repository has 34 modules; the new batch has a separate focused build and does not claim a successful full-repository native build.
 
 ```sh
 ./scripts/build.sh
@@ -91,7 +105,7 @@ V_COMPILER=/absolute/path/to/v_ownership_serial ./scripts/build.sh
 ./build/zed_acp_thread
 ```
 
-The script checks all thirty-one whole modules and builds a shared library for each module, including `libbedrock.so`, `libzetaprompt.so`, and `libblockmap.so`, then attempts a combined example with **`-ownership -enable-globals`**. The executable and ownership-sensitive constructors reject compilation without ownership checking. Globals retain atomic identity/version counters, the process-wide quit guard, and the native terminal final-release queue. The example uses production operations only; the earlier project-search self-test invocation has been replaced with glob splitting and Unicode smart-case output.
+The script checks all thirty-four whole modules and builds a shared library for each module, including `liblanguagebuffer.so`, `liblspcommand.so`, and `libeditorsplit.so`, then attempts a combined example with **`-ownership -enable-globals`**. The executable and ownership-sensitive constructors reject compilation without ownership checking. Globals retain atomic identity/version counters, the process-wide quit guard, and the native terminal final-release queue. The example uses production operations only; the earlier project-search self-test invocation has been replaced with glob splitting and Unicode smart-case output.
 
 The imported modules use `-nocache`, and the larger module builds use `-no-parallel`, as recorded in the build script. The current compiler bootstrap below applies the [build-stability patch](scripts/toolchain/v-947109a-build-stability.patch) and [borrowed-field ownership patch](scripts/toolchain/v-947109a-borrowed-fields.patch). The first preserves map metadata and joins generic-instance checks before transformation; the second retains loans and return provenance through aggregate fields. All ownership and generic-instance checks remain enabled. Historical patches in the toolchain record belong to the earlier compiler pin and must not be applied to this revision.
 
@@ -218,6 +232,43 @@ borrowed-field patch against invalid escapes and valid caller-owned views. The f
 patches remain recorded as historical metadata for reproducing earlier results.
 
 The production bootstrap stages above omit the Makefile's test-bearing cache target. The restoration record for ranks 26, 28 and 30 is [recorded separately](docs/ranks_26_28_30_compiler_bootstrap.json).
+
+## Language buffers, LSP commands and split editors
+
+Ranks 38, 40 and 42 were translated in parallel from the pinned source files.
+The batch covers **649 production function bodies, 21 interface declarations and
+615 preserved source-prefix comments**. The prefix ledgers also retain comments
+inside excluded test-support helpers; the function maps explicitly mark those
+helpers as excluded.
+
+The [focused example](examples/ranks_38_40_42/main.v) combines all three modules
+with their existing dependencies. After the compiler bootstrap above, run:
+
+```sh
+export V_COMPILER=/absolute/path/to/v_ownership_serial
+./scripts/build_ranks_38_40_42.sh
+python3 scripts/check_translation.py
+./scripts/test_languagebuffer.sh
+./scripts/test_lspcommand.sh
+./scripts/test_editorsplit.sh
+python3 scripts/check_languagebuffer_ownership.py
+python3 scripts/check_lspcommand_ownership.py
+python3 scripts/check_editorsplit_ownership.py
+```
+
+Each module also has a corresponding `test_<module>_asan.sh` runner. All targets
+retain `-ownership -enable-globals -nocache -no-parallel`. The new ports use owning
+values, real Arc/Weak resources, scoped borrows and named lifetimes. Native host
+registration and asynchronous completion contracts are described in their adapter
+guides.
+
+Buffer character classification and lowercase conversion use the exact Unicode
+tables from the Rust 1.100.0 toolchain pinned by Zed. The
+[Unicode provenance](docs/language_buffer_unicode.json) records the data source,
+generator and exhaustive reference digests, including combining alphabetic
+characters and lowercase expansion. See the
+[batch validation report](docs/ranks_38_40_42_validation.md) for measured build,
+behavior, lifetime and ownership-check results and the remaining host boundaries.
 
 ## Bedrock, Zeta prompt and editor block map
 

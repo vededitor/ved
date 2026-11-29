@@ -1,0 +1,130 @@
+{
+  "compiler": "v_ownership_serial",
+  "compiler_sha256": "014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-check"
+  ],
+  "cases": [
+    {
+      "case": "moved_native_handle",
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "expected_line": 8,
+      "diagnostics": [
+        {
+          "file": "moved_native_handle.v",
+          "line": 8,
+          "message": "use of moved value: `owner`; move occurs because `owner` has type `editorsplit.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "moved_editor_state",
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "expected_line": 7,
+      "diagnostics": [
+        {
+          "file": "moved_editor_state.v",
+          "line": 7,
+          "message": "use of moved value: `editor`; move occurs because `editor` has type `editorsplit.SplittableEditor`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "escaped_editor_borrow",
+      "exit_code": 1,
+      "expected_diagnostic": "local storage",
+      "expected_line": 5,
+      "diagnostics": [
+        {
+          "file": "escaped_editor_borrow.v",
+          "line": 5,
+          "message": "cannot return a reference to local storage `editor`"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "move_editor_while_borrowed",
+      "exit_code": 1,
+      "expected_diagnostic": "borrowed",
+      "expected_line": 7,
+      "diagnostics": [
+        {
+          "file": "move_editor_while_borrowed.v",
+          "line": 7,
+          "message": "cannot move `editor` because it is borrowed by `rhs.owner`"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "unsplit_while_left_view_borrows",
+      "exit_code": 1,
+      "expected_diagnostic": "borrowed",
+      "expected_line": 6,
+      "diagnostics": [
+        {
+          "file": "unsplit_while_left_view_borrows.v",
+          "line": 6,
+          "message": "cannot borrow `editor` as mutable because it is also borrowed as immutable; previous borrow by `view.owner`"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "move_editor_while_left_view_borrows",
+      "exit_code": 1,
+      "expected_diagnostic": "borrowed",
+      "expected_line": 7,
+      "diagnostics": [
+        {
+          "file": "move_editor_while_left_view_borrows.v",
+          "line": 7,
+          "message": "cannot move `editor` because it is borrowed by `view.owner`"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "unsplit_while_right_view_borrows",
+      "exit_code": 1,
+      "expected_diagnostic": "borrowed",
+      "expected_line": 6,
+      "diagnostics": [
+        {
+          "file": "unsplit_while_right_view_borrows.v",
+          "line": 6,
+          "message": "cannot borrow `editor` as mutable because it is also borrowed as immutable; previous borrow by `view.owner`"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "moved_search_query",
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "expected_line": 8,
+      "diagnostics": [
+        {
+          "file": "moved_search_query.v",
+          "line": 8,
+          "message": "use of moved value: `query`; move occurs because `query` has type `arc.Arc[editorsplit.SearchQuery]`, which does not implement `Copy`; value moved into function `editorsplit.SplittableEditor.find_matches_with_token`; consider cloning the value"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "valid_scoped_borrows_and_clones",
+      "exit_code": 0,
+      "passed": true
+    }
+  ]
+}

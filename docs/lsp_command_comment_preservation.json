@@ -1,0 +1,326 @@
+{
+  "source": "crates/project/src/lsp_command.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 48,
+      "text": "// Exact match or hierarchical match",
+      "marker": "lsp_command.rs:L48:C001",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 105,
+      "text": "/// Returns whether the given static or dynamic capability supports this request.",
+      "marker": "lsp_command.rs:L105:C002",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 325,
+      "text": "/// We cannot blindly rely on server's capabilities.diagnostic_provider, as they're a singular field, whereas",
+      "marker": "lsp_command.rs:L325:C003",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 326,
+      "text": "/// a server can register multiple diagnostic providers post-mortem.",
+      "marker": "lsp_command.rs:L326:C004",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 676,
+      "text": "/// Follow-up requests operate on a server-issued item, so the server's support is",
+      "marker": "lsp_command.rs:L676:C005",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 677,
+      "text": "/// already proven and no capability gate applies.",
+      "marker": "lsp_command.rs:L677:C006",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 818,
+      "text": "/// Follow-up requests operate on a server-issued item, so the server's support is",
+      "marker": "lsp_command.rs:L818:C007",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 819,
+      "text": "/// already proven and no capability gate applies.",
+      "marker": "lsp_command.rs:L819:C008",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1231,
+      "text": "// Only a store that runs the servers can judge the id; non-local stores forward",
+      "marker": "lsp_command.rs:L1231:C009",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1232,
+      "text": "// the request upstream, where the authoritative store re-validates.",
+      "marker": "lsp_command.rs:L1232:C010",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3324,
+      "text": "// If the language server provides a range to overwrite, then",
+      "marker": "lsp_command.rs:L3324:C011",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3325,
+      "text": "// check that the range is valid.",
+      "marker": "lsp_command.rs:L3325:C012",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3332,
+      "text": "// If the language server does not provide a range, then infer",
+      "marker": "lsp_command.rs:L3332:C013",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3333,
+      "text": "// the range based on the syntax tree.",
+      "marker": "lsp_command.rs:L3333:C014",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3346,
+      "text": "// We already know text_edit is None here",
+      "marker": "lsp_command.rs:L3346:C015",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3367,
+      "text": "// If completions were filtered out due to errors that may be transient, mark the result",
+      "marker": "lsp_command.rs:L3367:C016",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3368,
+      "text": "// incomplete so that it is re-queried.",
+      "marker": "lsp_command.rs:L3368:C017",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3387,
+      "text": "// Servers (e.g. JDTLS) prefer unchanged completions, when resolving the items later,",
+      "marker": "lsp_command.rs:L3387:C018",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3388,
+      "text": "// so we do not insert the defaults here, but `data` is needed for resolving, so this is an exception.",
+      "marker": "lsp_command.rs:L3388:C019",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3611,
+      "text": "// If we do know that we want specific code actions AND we know that",
+      "marker": "lsp_command.rs:L3611:C020",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3612,
+      "text": "// the server only supports specific code actions, then we want to filter",
+      "marker": "lsp_command.rs:L3612:C021",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3613,
+      "text": "// down to the ones that are supported.",
+      "marker": "lsp_command.rs:L3613:C022",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3992,
+      "text": "/// Returns the clipped position and the bias to use for this hint in isolation.",
+      "marker": "lsp_command.rs:L3992:C023",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4001,
+      "text": "// `None`-kinded hints can go either way: rust-analyzer's `Lifetime` before `str`",
+      "marker": "lsp_command.rs:L4001:C024",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4002,
+      "text": "// in `&str` is a prefix, while `ClosingBrace` after `}` is a suffix. Asymmetric",
+      "marker": "lsp_command.rs:L4002:C025",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4003,
+      "text": "// padding is a reliable signal: space before the hint (`padding_left`) means it is",
+      "marker": "lsp_command.rs:L4003:C026",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4004,
+      "text": "// a suffix attached to the left → Right; space after (`padding_right`) means it is",
+      "marker": "lsp_command.rs:L4004:C027",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4005,
+      "text": "// a prefix attached to the right → Left. When padding is ambiguous, fall back to",
+      "marker": "lsp_command.rs:L4005:C028",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4006,
+      "text": "// `surrounding_word`, which uses the greater of `prev` and `next` as the word-kind",
+      "marker": "lsp_command.rs:L4006:C029",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4007,
+      "text": "// level: if the previous character's kind is greater than or equal to the next",
+      "marker": "lsp_command.rs:L4007:C030",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4008,
+      "text": "// character's kind, the hint is a suffix → Right; otherwise, it is a prefix → Left.",
+      "marker": "lsp_command.rs:L4008:C031",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4009,
+      "text": "// `None` covers both directions.",
+      "marker": "lsp_command.rs:L4009:C032",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4594,
+      "text": "// `typescript-language-server` adds padding to the left for type hints, turning",
+      "marker": "lsp_command.rs:L4594:C033",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4595,
+      "text": "// `const foo: boolean` into `const foo : boolean` which looks odd.",
+      "marker": "lsp_command.rs:L4595:C034",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4596,
+      "text": "// `rust-analyzer` does not have the padding for this case, and we have to accommodate both.",
+      "marker": "lsp_command.rs:L4596:C035",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4597,
+      "text": "//",
+      "marker": "lsp_command.rs:L4597:C036",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4598,
+      "text": "// We could trim the whole string, but being pessimistic on par with the situation above,",
+      "marker": "lsp_command.rs:L4598:C037",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4599,
+      "text": "// there might be a hint with multiple whitespaces at the end(s) which we need to display properly.",
+      "marker": "lsp_command.rs:L4599:C038",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4600,
+      "text": "// Hence let's use a heuristic first to handle the most awkward case and look for more.",
+      "marker": "lsp_command.rs:L4600:C039",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4888,
+      "text": "// `full: true` (instead of `full: { delta: true }`) means no support for delta.",
+      "marker": "lsp_command.rs:L4888:C040",
+      "v_files": [
+        "lspcommand/source_comments.v"
+      ]
+    }
+  ]
+}

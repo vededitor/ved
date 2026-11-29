@@ -745,6 +745,8 @@ mut:
 	completed bool
 }
 
+// Array cleanup in dependent modules calls this destructor through generated C.
+@[markused]
 fn (mut request NativeAnchorWait) drop() {
 	if !request.completed {
 		request.completed = true

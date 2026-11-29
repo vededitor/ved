@@ -1,0 +1,369 @@
+{
+  "source": "crates/editor/src/split.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 416,
+      "text": "/// Unified/split diff view toggle buttons, shared by the toolbars of every",
+      "marker": "split.rs:L416:C001",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": false
+    },
+    {
+      "source_line": 417,
+      "text": "/// diff view (project diff, branch diff, solo diff) so they can't drift apart.",
+      "marker": "split.rs:L417:C002",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": false
+    },
+    {
+      "source_line": 541,
+      "text": "/// The preferred diff style.",
+      "marker": "split.rs:L541:C003",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": false
+    },
+    {
+      "source_line": 543,
+      "text": "/// True when the current width is below the minimum threshold for split",
+      "marker": "split.rs:L543:C004",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": false
+    },
+    {
+      "source_line": 544,
+      "text": "/// mode, regardless of the current diff view style setting.",
+      "marker": "split.rs:L544:C005",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": false
+    },
+    {
+      "source_line": 634,
+      "text": "// TODO(split-diff) we might want to tag editor events with whether they came from rhs/lhs",
+      "marker": "split.rs:L634:C006",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": false
+    },
+    {
+      "source_line": 666,
+      "text": "// Either editor can outlive this one and the other editor. A scroll anchor set by the",
+      "marker": "split.rs:L666:C007",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": false
+    },
+    {
+      "source_line": 667,
+      "text": "// other side can't be converted once that side's display map is released.",
+      "marker": "split.rs:L667:C008",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": false
+    },
+    {
+      "source_line": 927,
+      "text": "// Copy soft wrap state from rhs (source of truth) to lhs",
+      "marker": "split.rs:L927:C009",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": false
+    },
+    {
+      "source_line": 1052,
+      "text": "// Only block breakpoint actions when the left (lhs) editor has focus",
+      "marker": "split.rs:L1052:C010",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": false
+    },
+    {
+      "source_line": 1070,
+      "text": "// Only block breakpoint actions when the left (lhs) editor has focus",
+      "marker": "split.rs:L1070:C011",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": false
+    },
+    {
+      "source_line": 1088,
+      "text": "// Only block breakpoint actions when the left (lhs) editor has focus",
+      "marker": "split.rs:L1088:C012",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": false
+    },
+    {
+      "source_line": 1106,
+      "text": "// Only block breakpoint actions when the left (lhs) editor has focus",
+      "marker": "split.rs:L1106:C013",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": false
+    },
+    {
+      "source_line": 1147,
+      "text": "// Toggle the focused editor",
+      "marker": "split.rs:L1147:C014",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": false
+    },
+    {
+      "source_line": 1152,
+      "text": "// Copy the soft wrap state from the focused editor to the other editor",
+      "marker": "split.rs:L1152:C015",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": false
+    },
+    {
+      "source_line": 1168,
+      "text": "// Converting an anchor set by the other side relies on split state that the teardown below removes.",
+      "marker": "split.rs:L1168:C016",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": false
+    },
+    {
+      "source_line": 1653,
+      "text": "// Get terminal width, default to 80 if unavailable",
+      "marker": "split.rs:L1653:C017",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1659,
+      "text": "// Each side gets half the terminal width minus the separator",
+      "marker": "split.rs:L1659:C018",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1663,
+      "text": "// Get display snapshots for both editors",
+      "marker": "split.rs:L1663:C019",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1675,
+      "text": "// Build a map from display row -> block type string",
+      "marker": "split.rs:L1675:C020",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1676,
+      "text": "// Each row of a multi-row block gets an entry with the same block type",
+      "marker": "split.rs:L1676:C021",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1677,
+      "text": "// For spacers, the ID is included in brackets",
+      "marker": "split.rs:L1677:C022",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1773,
+      "text": "// Helper to format a single row for one side",
+      "marker": "split.rs:L1773:C023",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1774,
+      "text": "// Format: \"ln# diff bytes(cumul) text\" or block info",
+      "marker": "split.rs:L1774:C024",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1775,
+      "text": "// Line numbers come from buffer_row in RowInfo (1-indexed for display)",
+      "marker": "split.rs:L1775:C025",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1785,
+      "text": "// Get row info if available",
+      "marker": "split.rs:L1785:C026",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1788,
+      "text": "// Line number prefix (3 chars + space)",
+      "marker": "split.rs:L1788:C027",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1789,
+      "text": "// Use buffer_row from RowInfo, which is None for block rows",
+      "marker": "split.rs:L1789:C028",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1793,
+      "text": "// 1-indexed for display",
+      "marker": "split.rs:L1793:C029",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1795,
+      "text": "// block rows have no line number",
+      "marker": "split.rs:L1795:C030",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1803,
+      "text": "// Check if this row is a block row",
+      "marker": "split.rs:L1803:C031",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1814,
+      "text": "// Get line text",
+      "marker": "split.rs:L1814:C032",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1818,
+      "text": "// Diff status marker",
+      "marker": "split.rs:L1818:C033",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1828,
+      "text": "// Cumulative bytes",
+      "marker": "split.rs:L1828:C034",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1831,
+      "text": "// Format: \"diff bytes(cumul) text\" - use 3 digits for bytes, 4 for cumulative",
+      "marker": "split.rs:L1831:C035",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1840,
+      "text": "// Collect row infos for both sides",
+      "marker": "split.rs:L1840:C036",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1850,
+      "text": "// Calculate cumulative bytes for each side (only counting non-block rows)",
+      "marker": "split.rs:L1850:C037",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1855,
+      "text": "// +1 for newline",
+      "marker": "split.rs:L1855:C038",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1869,
+      "text": "// Print header",
+      "marker": "split.rs:L1869:C039",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    },
+    {
+      "source_line": 1884,
+      "text": "// Print each row",
+      "marker": "split.rs:L1884:C040",
+      "v_files": [
+        "editorsplit/source_comments.v"
+      ],
+      "excluded_helper_comment": true
+    }
+  ],
+  "prefix_comments": 40,
+  "production_comments": 16,
+  "excluded_helper_comments_preserved": 24
+}

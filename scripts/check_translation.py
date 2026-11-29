@@ -440,5 +440,11 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('zetaprompt','zeta_prompt','zeta_prompt.rs',284,5521,production_sections=[{'start_line':1,'end_line':3149},{'start_line':4038,'end_line':4663},{'start_line':5316,'end_line':5521}]),
         check('blockmap','block_map_translation_map.json','block_map_source_inventory.json',expected_production_count=97),
         check_ranked_comments_and_macros('blockmap','block_map','block_map.rs',83,2948,minimum_macros=1),
+        check('languagebuffer','language_buffer_translation_map.json','language_buffer_source_inventory.json',expected_production_count=263),
+        check_ranked_comments_and_macros('languagebuffer','language_buffer','buffer.rs',535,6237),
+        check('lspcommand','lsp_command_translation_map.json','lsp_command_source_inventory.json',expected_production_count=328),
+        check_ranked_comments_and_macros('lspcommand','lsp_command','lsp_command.rs',40,6376),
+        check('editorsplit','editor_split_translation_map.json','editor_split_source_inventory.json',expected_production_count=79),
+        check_ranked_comments_and_macros('editorsplit','editor_split','split.rs',40,2350),
     ]
     sys.exit(0 if all(results) else 1)

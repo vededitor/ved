@@ -1,0 +1,17 @@
+module main
+import editorsplit
+fn main() {
+ mut editor := make_editor()
+ view := editor.lhs_editor() or { return }
+ editor.unsplit() or { panic(err) }
+ println(view.strong_count())
+}
+
+fn release_fixture(_ editorsplit.NativeKind, _ u64) {}
+fn make_editor() editorsplit.SplittableEditor {
+ owner := editorsplit.new_native_handle(1, .split_editor, release_fixture)
+ project := editorsplit.new_native_handle(2, .project, release_fixture)
+ workspace := editorsplit.new_native_handle(3, .workspace, release_fixture)
+ buffer := editorsplit.new_native_handle(4, .multibuffer, release_fixture)
+ return editorsplit.new_splittable_editor(.unified, buffer, &project, &workspace, &owner, editorsplit.Host{}) or { panic(err) }
+}

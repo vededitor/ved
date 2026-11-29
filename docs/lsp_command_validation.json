@@ -1,0 +1,167 @@
+{
+  "recorded_at_utc": "2026-11-29T23:56:47.154642+00:00",
+  "module": "lspcommand",
+  "upstream_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "upstream_source": "crates/project/src/lsp_command.rs",
+  "upstream_sha256": "2bae1786ee4feb5bc8535f755fb44e2aa3babccd8928fa307c0303095224a9b9",
+  "compiler": "/workspace/scratch/5c928f8b486d/v/v_ownership_serial",
+  "compiler_version": "V 0.5.2 947109a",
+  "compiler_sha256": "014894e54a73dad42d1d507beff88be2d8a2d2d06fb7ad1041d8b34e3ad817d7",
+  "required_flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "temporary_directory": "build/tmp",
+  "asan_options": "detect_leaks=0:halt_on_error=1",
+  "asan_compile_flags": [
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-fsanitize=address -fno-omit-frame-pointer -g",
+    "-ldflags",
+    "-fsanitize=address"
+  ],
+  "formatter_attempt": {
+    "command": [
+      "/workspace/scratch/5c928f8b486d/v/v_ownership_serial",
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "fmt",
+      "-w",
+      "lspcommand"
+    ],
+    "exit_code": 1,
+    "log": "build/lspcommand_format.log",
+    "log_sha256": "2972711224995196a77974d36e44e1d404395bbecdcc20bcee191496894e0235",
+    "result": "Formatter bootstrap rejected its own moved values before editing module sources; compiler and formatter were not changed.",
+    "recorded_at_utc": "2026-11-29T23:53:21.263564+00:00",
+    "historical_preparation_step": true
+  },
+  "gates": [
+    {
+      "gate": "source_inventory",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/audit_lspcommand.py",
+        "../upstream/lsp_command.rs"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.887,
+      "log": "build/lspcommand_final_source_inventory.log",
+      "log_sha256": "b94117e9151cf5f0b62e9b6b02d01873856166d3a5776592370d34242a901e72",
+      "passed": true
+    },
+    {
+      "gate": "whole_module_check",
+      "command": [
+        "/workspace/scratch/5c928f8b486d/v/v_ownership_serial",
+        "-ownership",
+        "-enable-globals",
+        "-nocache",
+        "-no-parallel",
+        "-check",
+        "-shared",
+        "lspcommand"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 5.713,
+      "log": "build/lspcommand_final_whole_module_check.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "gate": "native_shared_module",
+      "command": [
+        "/workspace/scratch/5c928f8b486d/v/v_ownership_serial",
+        "-ownership",
+        "-enable-globals",
+        "-nocache",
+        "-no-parallel",
+        "-shared",
+        "-o",
+        "build/lspcommand.so",
+        "lspcommand"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.532,
+      "log": "build/lspcommand_final_native_shared_module.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true
+    },
+    {
+      "gate": "native_behavior",
+      "command": [
+        "bash",
+        "scripts/test_lspcommand.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 31.771,
+      "log": "build/lspcommand_final_native_behavior.log",
+      "log_sha256": "567c3ef0c02c52ca10b97a834d318fff8854b08da16abc8644648b635b192f9d",
+      "passed": true
+    },
+    {
+      "gate": "public_ownership",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/check_lspcommand_ownership.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 46.225,
+      "log": "build/lspcommand_final_public_ownership.log",
+      "log_sha256": "266df71ab1c1fc78ab275551b36b0c37294719e95eeeb589232e066544f37c13",
+      "passed": true
+    },
+    {
+      "gate": "address_sanitizer",
+      "command": [
+        "bash",
+        "scripts/test_lspcommand_asan.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 60.745,
+      "log": "build/lspcommand_final_address_sanitizer.log",
+      "log_sha256": "b7755058f004a8bfb29e3ea99c61c3cb8b4f3d3369d97e296fb676c90e17da10",
+      "passed": true
+    }
+  ],
+  "source_and_test_sha256": {
+    "lspcommand/borrow_views.v": "ed9bc6a7c70dcf812184862e17cb0903e757170dc8729a112a54cdbd16fa30e5",
+    "lspcommand/buffer.v": "09cec857a988e6ba9dbd866f4e29f3490bd980d3300ad157e723d11f18436574",
+    "lspcommand/commands.v": "c6945d463f01b5c3f3a29acbf1d981a0c6532efc8952160b504ca0e10bbdd6b5",
+    "lspcommand/commands_test.v": "bdca0474ea7e210a4a38b6a13e361d318958ee849354eff0887044fc5ec8b898",
+    "lspcommand/completion_inlay_test.v": "104611aa07b41436d4d07783b5b0df3e0b83e9a07ca7485a1b9e81acf4d7d1a5",
+    "lspcommand/completions.v": "ba34f90470f3b018ecc1ac67037067e98ec8536a23f87670d2d0cd8016d0d31f",
+    "lspcommand/diagnostics.v": "c2b919266cc00de8c7372476de5af19b64fb3c65318a076b6f62c7e2ef9698eb",
+    "lspcommand/example.v": "70c9575a94e1e33b89fc27908af030a9e2f8bec060d668a59d11c4c19c14a84b",
+    "lspcommand/host.v": "3d35a79c3460ea49127b9d1a36c5c7e20ca822f4fdbc81a13d46b56fe6f29edf",
+    "lspcommand/inlay.v": "551640c290e6bb36839e6020f9b08b41797f5e857600219b8ed60d1dc15bdcd7",
+    "lspcommand/language.v": "dcf8850906d4e6e4895a208d047d4bcb9d085b499fa507137faf85d74e728157",
+    "lspcommand/locations.v": "fbe9a2f56cf7aa91d2a4257829b35df9be1a9f03d37497ec0a66ae12d10bc8a5",
+    "lspcommand/names.v": "0d8ff89714237e5cb85c14e17c39186057bdff28c00d07db816957bde0d15382",
+    "lspcommand/ownership_test.v": "b293e4f0535245b5a53f6c1bbdac0f0aacb4e06017967383ea2462c029bc6a27",
+    "lspcommand/proto_responses.v": "e0cef7308fece0805d99893dc6181aaee2b79cd1afbb690ad034a9c63e04ca1a",
+    "lspcommand/protocol.v": "92da1fd8f034d56f4f24e70bb3ae1e24388611823da075c5f4698e1dd366795f",
+    "lspcommand/public_views_test.v": "3f0d6ebeb8d95e5636934fb322f49b1c40774a9800664f22d2d7203a22eeac91",
+    "lspcommand/responses.v": "7401c367dab5edc476a81268cda6d4ed81cadddac255b310bad1368e29e79f38",
+    "lspcommand/responses_test.v": "591dc919e6c242726ff1ab20a34c41a7479361416aa31707cf4f2e7f964c5df6",
+    "lspcommand/source_comments.v": "49154bd94d1ce8eb0214be3961b80c4d945e7dddb819111fbcab3fc53f9672ec",
+    "lspcommand/types.v": "f4d3717a87bcdccc85bd9829e128d8e416cf519119d3c475cb0fad04557ced5b",
+    "scripts/audit_lspcommand.py": "0c5a8788f34ad22a9bf04f6768216a91639f5f68c737a8623039ec53c0f4265f",
+    "scripts/test_lspcommand.sh": "a804636823e5fdb89345a073f55c772589281a29cc3a1a8bb3cd44ec1ca00a87",
+    "scripts/test_lspcommand_asan.sh": "ae3dafd75dd96bacd202f606c5fefe14819d3fcd87f4fca6ac2a7d0f0614da33",
+    "scripts/check_lspcommand_ownership.py": "5b0b69edafc8e2d6fd1e19e12f631a2ddcd8816f81357bb946c76d43630960cf",
+    "scripts/validate_lspcommand.py": "ca12145568e271ba6f5c13ccf01aecfddb9ebe75f87a773aefa060a4b405c8e9"
+  },
+  "source_unchanged_during_validation": true,
+  "source_after_validation_sha256": null,
+  "behavior_test_functions": 48,
+  "all_passed": true,
+  "scope": "Module compilation, source inventory, behavioral tests, native-resource release counters, public ownership diagnostics, and AddressSanitizer. No native Zed application integration or leak-detector result is claimed."
+}
