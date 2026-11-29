@@ -1,0 +1,667 @@
+{
+  "source": "crates/project_panel/src/project_panel.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "constructors": [
+    {
+      "rust_struct": "VisibleEntriesForWorktree",
+      "v_struct": "VisibleEntriesForWorktree",
+      "fields": [
+        {
+          "rust_field": "worktree_id",
+          "status": "translated",
+          "v_field": "worktree_id"
+        },
+        {
+          "rust_field": "entries",
+          "status": "translated",
+          "v_field": "entries"
+        },
+        {
+          "rust_field": "index",
+          "status": "translated",
+          "v_field": "index"
+        }
+      ]
+    },
+    {
+      "rust_struct": "State",
+      "v_struct": "State",
+      "fields": [
+        {
+          "rust_field": "last_worktree_root_id",
+          "status": "translated",
+          "v_field": "last_worktree_root_id"
+        },
+        {
+          "rust_field": "ancestors",
+          "status": "translated",
+          "v_field": "ancestors"
+        },
+        {
+          "rust_field": "visible_entries",
+          "status": "translated",
+          "v_field": "visible_entries"
+        },
+        {
+          "rust_field": "empty_dir_ids",
+          "status": "translated",
+          "v_field": "empty_dir_ids"
+        },
+        {
+          "rust_field": "max_width_item_index",
+          "status": "translated",
+          "v_field": "max_width_item_index"
+        },
+        {
+          "rust_field": "edit_state",
+          "status": "translated",
+          "v_field": "edit_state"
+        },
+        {
+          "rust_field": "temporarily_unfolded_pending_state",
+          "status": "translated",
+          "v_field": "temporarily_unfolded_pending_state"
+        },
+        {
+          "rust_field": "unfolded_dir_ids",
+          "status": "translated",
+          "v_field": "unfolded_dir_ids"
+        },
+        {
+          "rust_field": "expanded_dir_ids",
+          "status": "translated",
+          "v_field": "expanded_dir_ids"
+        }
+      ]
+    },
+    {
+      "rust_struct": "ProjectPanel",
+      "v_struct": "ProjectPanel",
+      "fields": [
+        {
+          "rust_field": "project",
+          "status": "translated",
+          "v_field": "project"
+        },
+        {
+          "rust_field": "fs",
+          "status": "translated",
+          "v_field": "fs"
+        },
+        {
+          "rust_field": "focus_handle",
+          "status": "translated",
+          "v_field": "focus_handle"
+        },
+        {
+          "rust_field": "scroll_handle",
+          "status": "translated",
+          "v_field": "scroll_handle"
+        },
+        {
+          "rust_field": "hover_scroll_task",
+          "status": "translated",
+          "v_field": "hover_scroll_task"
+        },
+        {
+          "rust_field": "rendered_entries_len",
+          "status": "translated",
+          "v_field": "rendered_entries_len"
+        },
+        {
+          "rust_field": "folded_directory_drag_target",
+          "status": "translated",
+          "v_field": "folded_directory_drag_target"
+        },
+        {
+          "rust_field": "drag_target_entry",
+          "status": "translated",
+          "v_field": "drag_target_entry"
+        },
+        {
+          "rust_field": "marked_entries",
+          "status": "translated",
+          "v_field": "marked_entries"
+        },
+        {
+          "rust_field": "selection",
+          "status": "translated",
+          "v_field": "selection"
+        },
+        {
+          "rust_field": "context_menu",
+          "status": "translated",
+          "v_field": "context_menu"
+        },
+        {
+          "rust_field": "filename_editor",
+          "status": "translated",
+          "v_field": "filename_editor"
+        },
+        {
+          "rust_field": "clipboard",
+          "status": "translated",
+          "v_field": "clipboard"
+        },
+        {
+          "rust_field": "_dragged_entry_destination",
+          "status": "translated",
+          "v_field": "dragged_entry_destination"
+        },
+        {
+          "rust_field": "workspace",
+          "status": "translated",
+          "v_field": "workspace"
+        },
+        {
+          "rust_field": "diagnostics",
+          "status": "translated",
+          "v_field": "diagnostics"
+        },
+        {
+          "rust_field": "diagnostic_counts",
+          "status": "translated",
+          "v_field": "diagnostic_counts"
+        },
+        {
+          "rust_field": "diagnostic_summary_update",
+          "status": "translated",
+          "v_field": "diagnostic_summary_update"
+        },
+        {
+          "rust_field": "mouse_down",
+          "status": "translated",
+          "v_field": "mouse_down"
+        },
+        {
+          "rust_field": "hover_expand_task",
+          "status": "translated",
+          "v_field": "hover_expand_task"
+        },
+        {
+          "rust_field": "previous_drag_position",
+          "status": "translated",
+          "v_field": "previous_drag_position"
+        },
+        {
+          "rust_field": "sticky_items_count",
+          "status": "translated",
+          "v_field": "sticky_items_count"
+        },
+        {
+          "rust_field": "last_reported_update",
+          "status": "translated",
+          "v_field": "last_reported_update"
+        },
+        {
+          "rust_field": "update_visible_entries_task",
+          "status": "translated",
+          "v_field": "update_visible_entries_task"
+        },
+        {
+          "rust_field": "undo_manager",
+          "status": "translated",
+          "v_field": "undo_manager"
+        },
+        {
+          "rust_field": "state",
+          "status": "translated",
+          "v_field": "state"
+        }
+      ]
+    },
+    {
+      "rust_struct": "UpdateVisibleEntriesTask",
+      "v_struct": "UpdateVisibleEntriesTask",
+      "fields": [
+        {
+          "rust_field": "_visible_entries_task",
+          "status": "translated",
+          "v_field": "task_id"
+        },
+        {
+          "rust_field": "focus_filename_editor",
+          "status": "translated",
+          "v_field": "focus_filename_editor"
+        },
+        {
+          "rust_field": "autoscroll",
+          "status": "translated",
+          "v_field": "autoscroll"
+        }
+      ]
+    },
+    {
+      "rust_struct": "TemporaryUnfoldedPendingState",
+      "v_struct": "TemporaryUnfoldedPendingState",
+      "fields": [
+        {
+          "rust_field": "previously_focused_leaf_entry",
+          "status": "translated",
+          "v_field": "previously_focused_leaf_entry"
+        },
+        {
+          "rust_field": "temporarily_unfolded_active_entry_id",
+          "status": "translated",
+          "v_field": "temporarily_unfolded_active_entry_id"
+        }
+      ]
+    },
+    {
+      "rust_struct": "DeployedContextMenu",
+      "v_struct": "DeployedContextMenu",
+      "fields": [
+        {
+          "rust_field": "menu",
+          "status": "translated",
+          "v_field": "menu"
+        },
+        {
+          "rust_field": "position",
+          "status": "translated",
+          "v_field": "position"
+        },
+        {
+          "rust_field": "anchor",
+          "status": "translated",
+          "v_field": "anchor"
+        },
+        {
+          "rust_field": "_subscription",
+          "status": "translated",
+          "v_field": "subscription"
+        }
+      ]
+    },
+    {
+      "rust_struct": "FoldedDirectoryDragTarget",
+      "v_struct": "FoldedDirectoryDragTarget",
+      "fields": [
+        {
+          "rust_field": "entry_id",
+          "status": "translated",
+          "v_field": "entry_id"
+        },
+        {
+          "rust_field": "index",
+          "status": "translated",
+          "v_field": "index"
+        },
+        {
+          "rust_field": "is_delimiter_target",
+          "status": "translated",
+          "v_field": "is_delimiter_target"
+        }
+      ]
+    },
+    {
+      "rust_struct": "EditState",
+      "v_struct": "EditState",
+      "fields": [
+        {
+          "rust_field": "worktree_id",
+          "status": "translated",
+          "v_field": "worktree_id"
+        },
+        {
+          "rust_field": "entry_id",
+          "status": "translated",
+          "v_field": "entry_id"
+        },
+        {
+          "rust_field": "leaf_entry_id",
+          "status": "translated",
+          "v_field": "leaf_entry_id"
+        },
+        {
+          "rust_field": "is_dir",
+          "status": "translated",
+          "v_field": "is_dir"
+        },
+        {
+          "rust_field": "depth",
+          "status": "translated",
+          "v_field": "depth"
+        },
+        {
+          "rust_field": "processing_filename",
+          "status": "translated",
+          "v_field": "processing_filename"
+        },
+        {
+          "rust_field": "previously_focused",
+          "status": "translated",
+          "v_field": "previously_focused"
+        },
+        {
+          "rust_field": "validation_state",
+          "status": "translated",
+          "v_field": "validation_state"
+        },
+        {
+          "rust_field": "temporarily_unfolded",
+          "status": "translated",
+          "v_field": "temporarily_unfolded"
+        }
+      ]
+    },
+    {
+      "rust_struct": "DiagnosticCount",
+      "v_struct": "DiagnosticCount",
+      "fields": [
+        {
+          "rust_field": "error_count",
+          "status": "translated",
+          "v_field": "error_count"
+        },
+        {
+          "rust_field": "warning_count",
+          "status": "translated",
+          "v_field": "warning_count"
+        }
+      ]
+    },
+    {
+      "rust_struct": "EntryDetails",
+      "v_struct": "EntryDetails",
+      "fields": [
+        {
+          "rust_field": "filename",
+          "status": "translated",
+          "v_field": "filename"
+        },
+        {
+          "rust_field": "chevron",
+          "status": "translated",
+          "v_field": "chevron"
+        },
+        {
+          "rust_field": "icon",
+          "status": "translated",
+          "v_field": "icon"
+        },
+        {
+          "rust_field": "path",
+          "status": "translated",
+          "v_field": "path"
+        },
+        {
+          "rust_field": "depth",
+          "status": "translated",
+          "v_field": "depth"
+        },
+        {
+          "rust_field": "kind",
+          "status": "translated",
+          "v_field": "kind"
+        },
+        {
+          "rust_field": "is_ignored",
+          "status": "translated",
+          "v_field": "is_ignored"
+        },
+        {
+          "rust_field": "is_expanded",
+          "status": "translated",
+          "v_field": "is_expanded"
+        },
+        {
+          "rust_field": "is_selected",
+          "status": "translated",
+          "v_field": "is_selected"
+        },
+        {
+          "rust_field": "is_marked",
+          "status": "translated",
+          "v_field": "is_marked"
+        },
+        {
+          "rust_field": "is_editing",
+          "status": "translated",
+          "v_field": "is_editing"
+        },
+        {
+          "rust_field": "is_processing",
+          "status": "translated",
+          "v_field": "is_processing"
+        },
+        {
+          "rust_field": "is_cut",
+          "status": "translated",
+          "v_field": "is_cut"
+        },
+        {
+          "rust_field": "sticky",
+          "status": "translated",
+          "v_field": "sticky"
+        },
+        {
+          "rust_field": "filename_text_color",
+          "status": "translated",
+          "v_field": "filename_text_color"
+        },
+        {
+          "rust_field": "diagnostic_severity",
+          "status": "translated",
+          "v_field": "diagnostic_severity"
+        },
+        {
+          "rust_field": "diagnostic_mark",
+          "status": "translated",
+          "v_field": "diagnostic_mark"
+        },
+        {
+          "rust_field": "reserves_chevron_slot",
+          "status": "translated",
+          "v_field": "reserves_chevron_slot"
+        },
+        {
+          "rust_field": "diagnostic_count",
+          "status": "translated",
+          "v_field": "diagnostic_count"
+        },
+        {
+          "rust_field": "git_status",
+          "status": "translated",
+          "v_field": "git_status"
+        },
+        {
+          "rust_field": "is_private",
+          "status": "translated",
+          "v_field": "is_private"
+        },
+        {
+          "rust_field": "worktree_id",
+          "status": "translated",
+          "v_field": "worktree_id"
+        },
+        {
+          "rust_field": "canonical_path",
+          "status": "translated",
+          "v_field": "canonical_path"
+        }
+      ]
+    },
+    {
+      "rust_struct": "StickyDetails",
+      "v_struct": "StickyDetails",
+      "fields": [
+        {
+          "rust_field": "sticky_index",
+          "status": "translated",
+          "v_field": "sticky_index"
+        }
+      ]
+    },
+    {
+      "rust_struct": "Delete",
+      "v_struct": "Delete",
+      "fields": [
+        {
+          "rust_field": "skip_prompt",
+          "status": "translated",
+          "v_field": "skip_prompt"
+        }
+      ]
+    },
+    {
+      "rust_struct": "Trash",
+      "v_struct": "Trash",
+      "fields": [
+        {
+          "rust_field": "skip_prompt",
+          "status": "translated",
+          "v_field": "skip_prompt"
+        }
+      ]
+    },
+    {
+      "rust_struct": "SelectNextDiagnostic",
+      "v_struct": "SelectNextDiagnostic",
+      "fields": [
+        {
+          "rust_field": "severity",
+          "status": "translated",
+          "v_field": "severity"
+        }
+      ]
+    },
+    {
+      "rust_struct": "SelectPrevDiagnostic",
+      "v_struct": "SelectPrevDiagnostic",
+      "fields": [
+        {
+          "rust_field": "severity",
+          "status": "translated",
+          "v_field": "severity"
+        }
+      ]
+    },
+    {
+      "rust_struct": "FoldedAncestors",
+      "v_struct": "FoldedAncestors",
+      "fields": [
+        {
+          "rust_field": "current_ancestor_depth",
+          "status": "translated",
+          "v_field": "current_ancestor_depth"
+        },
+        {
+          "rust_field": "ancestors",
+          "status": "translated",
+          "v_field": "ancestors"
+        }
+      ]
+    },
+    {
+      "rust_struct": "DraggedProjectEntryView",
+      "v_struct": "DraggedProjectEntryView",
+      "fields": [
+        {
+          "rust_field": "selection",
+          "status": "translated",
+          "v_field": "selection"
+        },
+        {
+          "rust_field": "chevron",
+          "status": "translated",
+          "v_field": "chevron"
+        },
+        {
+          "rust_field": "icon",
+          "status": "translated",
+          "v_field": "icon"
+        },
+        {
+          "rust_field": "filename",
+          "status": "translated",
+          "v_field": "filename"
+        },
+        {
+          "rust_field": "click_offset",
+          "status": "translated",
+          "v_field": "click_offset"
+        },
+        {
+          "rust_field": "selections",
+          "status": "translated",
+          "v_field": "selections"
+        }
+      ]
+    },
+    {
+      "rust_struct": "ItemColors",
+      "v_struct": "ItemColors",
+      "fields": [
+        {
+          "rust_field": "default",
+          "status": "translated",
+          "v_field": "normal"
+        },
+        {
+          "rust_field": "hover",
+          "status": "translated",
+          "v_field": "hover"
+        },
+        {
+          "rust_field": "drag_over",
+          "status": "translated",
+          "v_field": "drag_over"
+        },
+        {
+          "rust_field": "marked",
+          "status": "translated",
+          "v_field": "marked"
+        },
+        {
+          "rust_field": "focused",
+          "status": "translated",
+          "v_field": "focused"
+        }
+      ]
+    },
+    {
+      "rust_struct": "RemovalPrompt",
+      "v_struct": "RemovalPrompt",
+      "fields": [
+        {
+          "rust_field": "message",
+          "status": "translated",
+          "v_field": "message"
+        },
+        {
+          "rust_field": "detail",
+          "status": "translated",
+          "v_field": "detail"
+        },
+        {
+          "rust_field": "confirmation_label",
+          "status": "translated",
+          "v_field": "confirmation_label"
+        }
+      ]
+    },
+    {
+      "rust_struct": "StickyProjectPanelCandidate",
+      "v_struct": "StickyProjectPanelCandidate",
+      "fields": [
+        {
+          "rust_field": "index",
+          "status": "translated",
+          "v_field": "index"
+        },
+        {
+          "rust_field": "depth",
+          "status": "translated",
+          "v_field": "entry_depth"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "ProjectPanel entity fields retain identity by IDs and owned context snapshots.",
+    "OnceCell visible-path lookup is materialized into an immutable index when deriving the same visible snapshot.",
+    "Rust callbacks are represented by typed Callback values and executable invoke_callback branches.",
+    "Default/Clone/serde/action derives map to explicit defaults, IClone, typed action options and the registered action table."
+  ]
+}

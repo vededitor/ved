@@ -1,0 +1,1314 @@
+{
+  "source": "crates/multi_buffer/src/multi_buffer.rs",
+  "comments": [
+    {
+      "source_line": 71,
+      "text": "/// One or more [`Buffers`](Buffer) being edited in a single view.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 72,
+      "text": "///",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 73,
+      "text": "/// See <https://zed.dev/features#multi-buffers>",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 75,
+      "text": "/// A snapshot of the [`Excerpt`]s in the MultiBuffer.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 76,
+      "text": "/// Use [`MultiBuffer::snapshot`] to get a up-to-date snapshot.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 78,
+      "text": "/// Contains the state of the buffers being edited",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 80,
+      "text": "/// Mapping from buffer IDs to their diff states",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 83,
+      "text": "/// If true, the multi-buffer only contains a single [`Buffer`] and a single [`Excerpt`]",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 85,
+      "text": "/// The history of the multi-buffer.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 87,
+      "text": "/// The explicit title of the multi-buffer.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 88,
+      "text": "/// If `None`, it will be derived from the underlying path or content.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 90,
+      "text": "/// The writing capability of the multi-buffer.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 92,
+      "text": "/// Ids of the buffers that changed or were added since the last sync. Buffers add their ids",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 93,
+      "text": "/// through [`Buffer::record_changes`].",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 133,
+      "text": "/// A diff hunk, representing a range of consequent lines in a multibuffer.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 136,
+      "text": "/// The row range in the multibuffer where this diff hunk appears.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 138,
+      "text": "/// The buffer ID that this hunk belongs to.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 140,
+      "text": "/// The range of the underlying buffer that this hunk corresponds to.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 142,
+      "text": "/// The range within the buffer's diff base that this hunk corresponds to.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 144,
+      "text": "/// The status of this hunk (added/modified/deleted and secondary status).",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 146,
+      "text": "/// The word diffs for this hunk.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 165,
+      "text": "/// ExcerptOffset is offset into the non-deleted text of the multibuffer",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 167,
+      "text": "/// ExcerptOffset is based on the non-deleted text of the multibuffer",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 195,
+      "text": "// todo(lw): MultiBufferPoint",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 211,
+      "text": "// todo(lw): MultiBufferPointUtf16",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 258,
+      "text": "// if the range is constant, this helps LLVM to do the",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 259,
+      "text": "// calculations at compile-time.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 683,
+      "text": "/// Buffer flags that `MultiBufferSnapshot` aggregates across its buffers.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 724,
+      "text": "/// Buffer state snapshots by buffer id, with counts of the buffers that have each status flag.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 763,
+      "text": "/// The contents of a [`MultiBuffer`] at a single point in time.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 889,
+      "text": "/// A boundary between `Excerpt`s in a [`MultiBuffer`]",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 894,
+      "text": "/// The row in the `MultiBuffer` where the boundary is located",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 923,
+      "text": "/// A slice into a [`Buffer`] that is being edited in a [`MultiBuffer`].",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 926,
+      "text": "/// The location of the excerpt in the [`MultiBuffer`]",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 930,
+      "text": "/// The range of the buffer to be shown in the excerpt",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 933,
+      "text": "/// The last row in the excerpted slice of the buffer",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 935,
+      "text": "/// A summary of the text in the excerpt",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 940,
+      "text": "/// A range of text from a single [`Buffer`], to be shown as an `Excerpt`.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 941,
+      "text": "/// These ranges are relative to the buffer itself",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 944,
+      "text": "/// The full range of text to be shown in the excerpt.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 946,
+      "text": "/// The primary range of text to be highlighted in the excerpt.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 947,
+      "text": "/// In a multi-buffer search, this would be the text that matched the search",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 999,
+      "text": "/// Summary of a string of text.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1002,
+      "text": "/// Length in bytes.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1004,
+      "text": "/// Length in UTF-8.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1006,
+      "text": "/// Length in UTF-16 code units",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1008,
+      "text": "/// A point representing the number of lines and the length of the last line.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1009,
+      "text": "///",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1010,
+      "text": "/// In other words, it marks the point after the last byte in the text, (if",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1011,
+      "text": "/// EOF was a character, this would be its position).",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1013,
+      "text": "/// How many `char`s are in the first line",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1015,
+      "text": "/// How many `char`s are in the last line",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1017,
+      "text": "/// How many UTF-16 code units are in the last line",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1019,
+      "text": "/// The row idx of the longest row",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1021,
+      "text": "/// How many `char`s are in the longest row",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1403,
+      "text": "/// Returns an up-to-date snapshot of the MultiBuffer.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1545,
+      "text": "// Non-generic part of edit, hoisted out to avoid blowing up LLVM IR.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1956,
+      "text": "// If point is at the end of the buffer, the last excerpt is returned",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1970,
+      "text": "// If point is at the end of the buffer, the last excerpt is returned",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1983,
+      "text": "// todo(lw): We shouldn't need this?",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2179,
+      "text": "// We don't read this field for inverted diffs.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2237,
+      "text": "/// The title used for buffers not backed by a file and with no title of their own.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2304,
+      "text": "/// Preserve preview tabs containing this multibuffer until additional edits occur.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2313,
+      "text": "/// Whether we should preserve the preview status of a tab containing this multi-buffer.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2777,
+      "text": "// Keep any transforms that are before the edit.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2791,
+      "text": "// Compute the start of the edit in output coordinates.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2808,
+      "text": "// Compute the end of the edit in output coordinates.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2824,
+      "text": "// If this is the last edit that intersects the current diff transform,",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2825,
+      "text": "// then recreate the content up to the end of this transform, to prepare",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2826,
+      "text": "// for reusing additional slices of the old transforms.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2865,
+      "text": "// Keep any transforms that are after the last edit.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2868,
+      "text": "// Ensure there's always at least one buffer content transform.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2908,
+      "text": "// Record which hunks were previously expanded.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2923,
+      "text": "// Avoid querying diff hunks if there's no possibility of hunks being expanded.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2924,
+      "text": "// For inverted diffs, hunks are always shown, so we can't skip this.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2934,
+      "text": "// Visit each excerpt that intersects the edit.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2937,
+      "text": "// Recompute the expanded hunks in the portion of the excerpt that",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2938,
+      "text": "// intersects the edit.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3018,
+      "text": "// For every existing hunk, determine if it was previously expanded",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3019,
+      "text": "// and if it should currently be expanded.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3691,
+      "text": "/// Resolves the given [`text::Anchor`]s to [`crate::Anchor`]s if the anchor is within a visible excerpt.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3692,
+      "text": "///",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3693,
+      "text": "/// The passed in anchors must be ordered.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3719,
+      "text": "// anchor is before the first excerpt",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3727,
+      "text": "// so we skip it and try the next anchor",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3733,
+      "text": "// anchor is within the excerpt",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3741,
+      "text": "// record it and all following anchors that are within",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3754,
+      "text": "// anchor is after the excerpt, try the next one",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3761,
+      "text": "// account for `next`",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3770,
+      "text": "/// Callers should not provide a range where `end < start`",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3893,
+      "text": "/// Retrieves buffer metadata for the given range, and converts it into multi-buffer",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3894,
+      "text": "/// coordinates.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3895,
+      "text": "///",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3896,
+      "text": "/// The given callback will be called for every excerpt intersecting the given range. It will",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3897,
+      "text": "/// be passed the excerpt's buffer and the buffer range that the input range intersects.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3898,
+      "text": "/// The callback should return an iterator of metadata items from that buffer, each paired",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3899,
+      "text": "/// with a buffer range.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3900,
+      "text": "///",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3901,
+      "text": "/// The returned iterator yields each of these metadata items, paired with its range in",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3902,
+      "text": "/// multi-buffer coordinates.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3923,
+      "text": "// Find the excerpt and buffer offset where the given range ends.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3962,
+      "text": "// If we have already retrieved metadata for this excerpt, continue to use it.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3969,
+      "text": "// Otherwise, compute the intersection of the input range with the excerpt's range,",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3970,
+      "text": "// and retrieve the metadata for the resulting range.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4004,
+      "text": "// Visit each metadata item.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4008,
+      "text": "// Find the multibuffer regions that contain the start and end of",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4009,
+      "text": "// the metadata item's range.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4035,
+      "text": "// Convert the metadata item's range into multibuffer coordinates.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4062,
+      "text": "// When there are no more metadata items for this excerpt, move to the next excerpt.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4260,
+      "text": "// widest_line_number is 0-based, so 1 is added to get the displayed line number.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4535,
+      "text": "// move this to be a generator once those are a thing",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4554,
+      "text": "// Retrieve the language and indent size once for each disjoint region being indented.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4991,
+      "text": "/// Maps an anchor's excerpt-space position to its output-space position by",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4992,
+      "text": "/// walking the diff transforms. The cursor is shared across consecutive",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4993,
+      "text": "/// calls, so it may already be partway through the transform list.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5012,
+      "text": "// A right-biased anchor at a transform boundary belongs to the",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5013,
+      "text": "// *next* transform, so advance past the current one.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5032,
+      "text": "// The anchor carries a diff-base position — resolve it",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5033,
+      "text": "// to a location inside the deleted hunk.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5044,
+      "text": "// diff_base offset falls outside this hunk's range;",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5045,
+      "text": "// advance to see if the next transform is a better fit.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5069,
+      "text": "// On a BufferContent (or no transform). If the anchor",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5070,
+      "text": "// carries a diff_base_anchor it needs a DeletedHunk, so",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5071,
+      "text": "// advance to find one.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5092,
+      "text": "/// Like `resolve_summary_for_anchor` but optimized for min/max anchors.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5110,
+      "text": "// A right-biased anchor at a transform boundary belongs to the",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5111,
+      "text": "// *next* transform, so advance past the current one.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5345,
+      "text": "// Find the given position in the diff transforms. Determine the corresponding",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5346,
+      "text": "// offset in the excerpts, and whether the position is within a deleted hunk.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5418,
+      "text": "/// Lifts a buffer anchor to a multibuffer anchor without checking against excerpt boundaries. Returns `None` if there are no excerpts for the buffer",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5424,
+      "text": "/// Lifts a buffer anchor range to a multibuffer anchor range without checking against excerpt boundaries. Returns `None` if there are no excerpts for the buffer.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5434,
+      "text": "/// Creates a multibuffer anchor for the given buffer anchor, if it is contained in any excerpt.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5466,
+      "text": "/// Creates a multibuffer anchor for the given buffer anchor, if it is contained in any excerpt.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5481,
+      "text": "// for each search match",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5517,
+      "text": "/// Converts ranges from one buffer in start-anchor order without restarting the excerpt scan",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5518,
+      "text": "/// for every range. Unordered or mixed-buffer input falls back to independent conversions.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5608,
+      "text": "/// Returns a buffer anchor and its buffer snapshot for the given anchor, if it is in the multibuffer.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5633,
+      "text": "// todo(lw): should be `!self.is_empty()`",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5712,
+      "text": "// The cursor is on the diff transform that contains `start_offset`. Seek to the",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5713,
+      "text": "// start of its excerpt, so that a range starting on a transform in the middle of",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5714,
+      "text": "// an excerpt is not mistaken for one starting at the excerpt. Otherwise the walk",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5715,
+      "text": "// below would begin with an excerpt that starts before the range, and stop there.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5787,
+      "text": "/// Allows converting several ranges within the same excerpt between buffer offsets and multibuffer offsets.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5788,
+      "text": "///",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5789,
+      "text": "/// If the input range is contained in a single excerpt, invokes the callback with the full range of that excerpt",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5790,
+      "text": "/// and the input range both converted to buffer coordinates. The buffer ranges returned by the callback are lifted back",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5791,
+      "text": "/// to multibuffer offsets and returned.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5792,
+      "text": "///",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5793,
+      "text": "/// Returns `None` if the input range spans multiple excerpts.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5872,
+      "text": "/// Returns the smallest enclosing bracket ranges containing the given range or",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5873,
+      "text": "/// None if no brackets contain range or the range is not contained in a single",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5874,
+      "text": "/// excerpt",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5875,
+      "text": "///",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5876,
+      "text": "/// Can optionally pass a range_filter to filter the ranges of brackets to consider",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5913,
+      "text": "/// Returns enclosing bracket ranges containing the given range or returns None if the range is",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5914,
+      "text": "/// not contained in a single excerpt",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5947,
+      "text": "/// Returns enclosing bracket ranges containing the given range or returns None if the range is",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5948,
+      "text": "/// not contained in a single excerpt",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6143,
+      "text": "// If the current row is at the start of an indented block, we want to return this",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6144,
+      "text": "// block as the enclosing indent.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6161,
+      "text": "// If there is a blank line at the current row, search for the next non indented lines",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6291,
+      "text": "// Avoid retrieving the language settings repeatedly for every buffer row.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6307,
+      "text": "// When encountering empty, continue until found useful line indent",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6308,
+      "text": "// then add to the indent stack with the depth found",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6344,
+      "text": "// In this case, we landed on an empty row, had to seek forward,",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6345,
+      "text": "// and discovered that the indent we where on is ending.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6346,
+      "text": "// This means that the last display row must",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6347,
+      "text": "// be on line that ends this indent range, so we",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6348,
+      "text": "// should display the range up to the first non-empty line",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6663,
+      "text": "/// Returns the excerpt containing range and its offset start within the multibuffer or none if `range` spans multiple excerpts",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6765,
+      "text": "/// Visually annotates a position or range with the `Debug` representation of a value. The",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6766,
+      "text": "/// callsite of this function is used as a key - previous annotations will be removed.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6777,
+      "text": "/// Visually annotates a position or range with the `Debug` representation of a value. Previous",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6778,
+      "text": "/// debug annotations with the same key will be removed. The key is also used to determine the",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6779,
+      "text": "/// annotation's color.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6853,
+      "text": "/// If the given multibuffer range is contained in a single excerpt and contains no deleted hunks,",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6854,
+      "text": "/// returns the corresponding buffer range.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6855,
+      "text": "///",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6856,
+      "text": "/// Otherwise, returns None.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6892,
+      "text": "/// If the two endpoints of the range lie in the same excerpt, return the corresponding",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6893,
+      "text": "/// buffer range. Intervening deleted hunks are allowed.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6932,
+      "text": "/// Returns all nonempty intersections of the given buffer range with excerpts in the multibuffer in order.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6933,
+      "text": "///",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6934,
+      "text": "/// The multibuffer ranges are split to not intersect deleted hunks.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7003,
+      "text": "/// Returns the number of graphemes in `range`.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7004,
+      "text": "///",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7005,
+      "text": "/// This counts user-visible characters like `e\\u{301}` as one.",
+      "v_files": [
+        "multibuffer/source_comments.v"
+      ]
+    }
+  ]
+}

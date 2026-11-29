@@ -1,0 +1,2765 @@
+{
+  "file": "crates/project_panel/src/project_panel.rs",
+  "production_last_line": 8461,
+  "functions": [
+    {
+      "rust_owner": "impl State",
+      "rust_name": "is_unfolded",
+      "source_line": 120,
+      "end_line": 125,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl State",
+      "rust_name": "derive",
+      "source_line": 127,
+      "end_line": 139,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Default for UpdateVisibleEntriesTask",
+      "rust_name": "default",
+      "source_line": 188,
+      "end_line": 194,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditState",
+      "rust_name": "is_new_entry",
+      "source_line": 258,
+      "end_line": 260,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiagnosticCount",
+      "rust_name": "capped_error_count",
+      "source_line": 282,
+      "end_line": 284,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiagnosticCount",
+      "rust_name": "capped_warning_count",
+      "source_line": 286,
+      "end_line": 288,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiagnosticCount",
+      "rust_name": "capped_count",
+      "source_line": 290,
+      "end_line": 296,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FoldedAncestors",
+      "rust_name": "max_ancestor_depth",
+      "source_line": 474,
+      "end_line": 476,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FoldedAncestors",
+      "rust_name": "active_ancestor",
+      "source_line": 478,
+      "end_line": 484,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FoldedAncestors",
+      "rust_name": "active_index",
+      "source_line": 486,
+      "end_line": 490,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FoldedAncestors",
+      "rust_name": "set_active_index",
+      "source_line": 492,
+      "end_line": 503,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FoldedAncestors",
+      "rust_name": "active_component",
+      "source_line": 505,
+      "end_line": 510,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "init",
+      "source_line": 513,
+      "end_line": 628,
+      "test_only": false,
+      "body_comments": [
+        "// Forwards `git::FileHistory` to the file history opener installed by",
+        "// `git_ui` when the project panel is the focused source of selection.",
+        "// Lives here (and not in `git_ui`) so that `git_ui` does not need to",
+        "// depend on `project_panel`, which would create a dependency cycle."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_item_color",
+      "source_line": 662,
+      "end_line": 680,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "new",
+      "source_line": 715,
+      "end_line": 1028,
+      "test_only": false,
+      "body_comments": [
+        "// See note in worktree.rs where this error originates. Returning Some in this case prevents",
+        "// the error popup from saying \"Try Again\", which is a red herring in this case",
+        "// Always select and mark the entry, regardless of whether it is opened or not."
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "load",
+      "source_line": 1030,
+      "end_line": 1037,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "update_diagnostics",
+      "source_line": 1039,
+      "end_line": 1092,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "update_strongest_diagnostic_severity",
+      "source_line": 1094,
+      "end_line": 1107,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "focus_in",
+      "source_line": 1109,
+      "end_line": 1113,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "contains_focus",
+      "source_line": 1115,
+      "end_line": 1130,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "deploy_context_menu",
+      "source_line": 1132,
+      "end_line": 1355,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "open_context_menu",
+      "source_line": 1357,
+      "end_line": 1372,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "context_menu_placement_for_entry",
+      "source_line": 1374,
+      "end_line": 1390,
+      "test_only": false,
+      "body_comments": [
+        "// The menu's anchored corner sits on the diagonally opposite corner of the entry."
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "entry_row_height",
+      "source_line": 1392,
+      "end_line": 1406,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "scroll_selection_into_view",
+      "source_line": 1408,
+      "end_line": 1440,
+      "test_only": false,
+      "body_comments": [
+        "// Sticky entries are drawn over the top rows of the list, so a row underneath them is not",
+        "// actually visible."
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "has_git_changes",
+      "source_line": 1442,
+      "end_line": 1453,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "is_unfoldable",
+      "source_line": 1455,
+      "end_line": 1470,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "is_foldable",
+      "source_line": 1472,
+      "end_line": 1484,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "expand_selected_entry",
+      "source_line": 1486,
+      "end_line": 1525,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "collapse_selected_entry",
+      "source_line": 1527,
+      "end_line": 1537,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "collapse_entry",
+      "source_line": 1539,
+      "end_line": 1593,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "collapse_selected_entry_and_children",
+      "source_line": 1595,
+      "end_line": 1610,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "collapse_worktree_expanded_dirs",
+      "source_line": 1612,
+      "end_line": 1626,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "all_worktree_roots",
+      "source_line": 1628,
+      "end_line": 1637,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "expand_worktree_roots",
+      "source_line": 1639,
+      "end_line": 1652,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "collapse_worktree_roots",
+      "source_line": 1654,
+      "end_line": 1666,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "collapse_all_entries",
+      "source_line": 1668,
+      "end_line": 1676,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "expand_all_entries",
+      "source_line": 1678,
+      "end_line": 1686,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "expand_all_for_entry_and_refresh",
+      "source_line": 1688,
+      "end_line": 1697,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "expand_selected_entry_and_children",
+      "source_line": 1699,
+      "end_line": 1710,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "synchronously_expand_all_directories",
+      "source_line": 1712,
+      "end_line": 1722,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "synchronously_expand_all_directories_internal",
+      "source_line": 1724,
+      "end_line": 1768,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "toggle_expanded",
+      "source_line": 1770,
+      "end_line": 1794,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "toggle_expand_all",
+      "source_line": 1796,
+      "end_line": 1817,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "expand_all_for_entry",
+      "source_line": 1819,
+      "end_line": 1855,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "collapse_all_for_entry",
+      "source_line": 1857,
+      "end_line": 1889,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "select_previous",
+      "source_line": 1891,
+      "end_line": 1938,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "extend_marked_entries",
+      "source_line": 1940,
+      "end_line": 1954,
+      "test_only": false,
+      "body_comments": [
+        "// Mark the entry the selection started from too, so that extending a selection",
+        "// with the keyboard includes it, the same as a shift-click range does."
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "select_outermost_folded_ancestor",
+      "source_line": 1956,
+      "end_line": 1962,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "confirm",
+      "source_line": 1964,
+      "end_line": 1968,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "open",
+      "source_line": 1970,
+      "end_line": 1980,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "open_permanent",
+      "source_line": 1982,
+      "end_line": 1984,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "open_split_vertical",
+      "source_line": 1986,
+      "end_line": 1993,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "open_split_horizontal",
+      "source_line": 1995,
+      "end_line": 2008,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "open_markdown_preview",
+      "source_line": 2010,
+      "end_line": 2030,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "open_svg_preview",
+      "source_line": 2032,
+      "end_line": 2049,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "open_internal",
+      "source_line": 2051,
+      "end_line": 2071,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "populate_validation_error",
+      "source_line": 2073,
+      "end_line": 2145,
+      "test_only": false,
+      "body_comments": [
+        "// We skip the collision check for worktree roots as the",
+        "// lookup resolves paths relative to the root itself,",
+        "// whereas renaming the root should resolve it against its",
+        "// parent directory. Otherwise, renaming `bar/` to `foo/`",
+        "// would report a false collision with `bar/foo/`."
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "confirm_edit",
+      "source_line": 2147,
+      "end_line": 2355,
+      "test_only": false,
+      "body_comments": [
+        "// on windows, trailing dots are ignored in paths",
+        "// this can cause project panel to create a new entry with a trailing dot",
+        "// while the actual one without the dot gets populated by the file watcher",
+        "// We skip the collision check for worktree roots as the lookup",
+        "// resolves paths relative to the root itself, whereas renaming the",
+        "// root should resolve it against its parent directory. Otherwise,",
+        "// renaming `bar/` to `foo/` would report a false collision with",
+        "// `bar/foo/`.",
+        "// Before renaming, keep track of which directories will need to be",
+        "// created, so we can remove these when undoing.",
+        "// Record the directory creations shallowest-first, then the rename,",
+        "// so undoing reverses them in the right order.",
+        "// Only recording changes in included files as otherwise",
+        "// undoing some operations would fail, as",
+        "// `Worktree::entry_for_path` would return `None` for",
+        "// excluded paths.",
+        "// In the future we can look into adding support for recording",
+        "// changes in excluded paths, but that would mean updating",
+        "// methods that rely on `EntryId` to now rely on the actual",
+        "// paths."
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "resolve_delete_entry",
+      "source_line": 2357,
+      "end_line": 2383,
+      "test_only": false,
+      "body_comments": [
+        "// If there's no task to be awaited on, it means that the entry, or",
+        "// worktree, were likely already deleted."
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "discard_edit_state",
+      "source_line": 2385,
+      "end_line": 2411,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "cancel",
+      "source_line": 2413,
+      "end_line": 2422,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "open_entry",
+      "source_line": 2424,
+      "end_line": 2437,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "split_entry",
+      "source_line": 2439,
+      "end_line": 2452,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "new_file",
+      "source_line": 2454,
+      "end_line": 2456,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "new_directory",
+      "source_line": 2458,
+      "end_line": 2460,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "add_entry",
+      "source_line": 2462,
+      "end_line": 2542,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "unflatten_entry_id",
+      "source_line": 2544,
+      "end_line": 2554,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "undo",
+      "source_line": 2556,
+      "end_line": 2558,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "redo",
+      "source_line": 2560,
+      "end_line": 2562,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "rename_impl",
+      "source_line": 2564,
+      "end_line": 2627,
+      "test_only": false,
+      "body_comments": [
+        "// Folders have no extension, so select the whole name. Only",
+        "// files keep their extension unselected for quick renames."
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "rename",
+      "source_line": 2629,
+      "end_line": 2631,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "trash",
+      "source_line": 2633,
+      "end_line": 2635,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "delete",
+      "source_line": 2637,
+      "end_line": 2639,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "restore_file",
+      "source_line": 2641,
+      "end_line": 2737,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "add_to_gitignore",
+      "source_line": 2739,
+      "end_line": 2783,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "add_to_git_info_exclude",
+      "source_line": 2785,
+      "end_line": 2830,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "build_removal_prompt",
+      "source_line": 2832,
+      "end_line": 2898,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "remove",
+      "source_line": 2900,
+      "end_line": 3028,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "show_remove_failure_toast",
+      "source_line": 3030,
+      "end_line": 3061,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "find_next_selection_after_deletion",
+      "source_line": 3063,
+      "end_line": 3148,
+      "test_only": false,
+      "body_comments": [
+        "// Remove all siblings that are being deleted except the last marked entry",
+        "// No neighbour sibling found, fall back to parent"
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "unfold_directory",
+      "source_line": 3150,
+      "end_line": 3179,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "fold_directory",
+      "source_line": 3181,
+      "end_line": 3204,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "scroll_up",
+      "source_line": 3206,
+      "end_line": 3210,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "scroll_down",
+      "source_line": 3212,
+      "end_line": 3216,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "scroll_cursor_center",
+      "source_line": 3218,
+      "end_line": 3229,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "scroll_cursor_top",
+      "source_line": 3231,
+      "end_line": 3237,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "scroll_cursor_bottom",
+      "source_line": 3239,
+      "end_line": 3250,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "select_next",
+      "source_line": 3252,
+      "end_line": 3307,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "select_prev_diagnostic",
+      "source_line": 3309,
+      "end_line": 3346,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "select_next_diagnostic",
+      "source_line": 3348,
+      "end_line": 3385,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "select_prev_git_entry",
+      "source_line": 3387,
+      "end_line": 3423,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "select_prev_directory",
+      "source_line": 3425,
+      "end_line": 3451,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "select_next_directory",
+      "source_line": 3453,
+      "end_line": 3479,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "select_next_git_entry",
+      "source_line": 3481,
+      "end_line": 3515,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "select_parent",
+      "source_line": 3517,
+      "end_line": 3533,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "select_first",
+      "source_line": 3535,
+      "end_line": 3554,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "select_last",
+      "source_line": 3556,
+      "end_line": 3577,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "autoscroll",
+      "source_line": 3579,
+      "end_line": 3588,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "cut",
+      "source_line": 3590,
+      "end_line": 3597,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "copy",
+      "source_line": 3599,
+      "end_line": 3606,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "create_paste_path",
+      "source_line": 3608,
+      "end_line": 3670,
+      "test_only": false,
+      "body_comments": [
+        "// If we're pasting into a file, or a directory into itself, go up one level."
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "paste",
+      "source_line": 3672,
+      "end_line": 3685,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "paste_from_internal_clipboard",
+      "source_line": 3687,
+      "end_line": 3708,
+      "test_only": false,
+      "body_comments": [
+        "// Convert the clipboard cut entry to a copy entry after the first paste."
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "transfer_entries",
+      "source_line": 3710,
+      "end_line": 3841,
+      "test_only": false,
+      "body_comments": [
+        "// update selection",
+        "// open entry if not dir, setting is enabled, and only focus if rename is not pending"
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "download_from_remote",
+      "source_line": 3843,
+      "end_line": 4011,
+      "test_only": false,
+      "body_comments": [
+        "// Collect file entries with their worktree_id, path, and relative path for destination",
+        "// For directories, we collect all files under them recursively",
+        "// Single file: use just the filename",
+        "// Directory: collect all files recursively, preserving relative paths",
+        "// Use traverse_from_path to iterate all entries under this directory",
+        "// Stop when we're no longer under the directory",
+        "// Calculate relative path from the directory root",
+        "// Show initial toast",
+        "// Update progress toast",
+        "// Create parent directories if needed",
+        "// Show completion toast"
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "duplicate",
+      "source_line": 4013,
+      "end_line": 4020,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "copy_path",
+      "source_line": 4022,
+      "end_line": 4048,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "copy_relative_path",
+      "source_line": 4050,
+      "end_line": 4075,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "open_file_permalink",
+      "source_line": 4077,
+      "end_line": 4093,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "copy_file_permalink",
+      "source_line": 4095,
+      "end_line": 4111,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "selected_file_project_path",
+      "source_line": 4113,
+      "end_line": 4115,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "selected_file",
+      "source_line": 4117,
+      "end_line": 4128,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "reveal_in_finder",
+      "source_line": 4130,
+      "end_line": 4140,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "remove_from_project",
+      "source_line": 4142,
+      "end_line": 4153,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "file_abs_paths_to_diff",
+      "source_line": 4155,
+      "end_line": 4173,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "compare_marked_files",
+      "source_line": 4175,
+      "end_line": 4197,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "open_system",
+      "source_line": 4199,
+      "end_line": 4204,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "open_in_terminal",
+      "source_line": 4206,
+      "end_line": 4234,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "new_search_in_directory",
+      "source_line": 4236,
+      "end_line": 4275,
+      "test_only": false,
+      "body_comments": [
+        "// entry is a file, use its parent directory",
+        "// File at root, open search with empty filter"
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "move_worktree_root",
+      "source_line": 4277,
+      "end_line": 4298,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "move_worktree_entry",
+      "source_line": 4300,
+      "end_line": 4349,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "index_for_selection",
+      "source_line": 4351,
+      "end_line": 4353,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "disjoint_effective_entries_excluding_roots",
+      "source_line": 4355,
+      "end_line": 4363,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "disjoint_entries",
+      "source_line": 4365,
+      "end_line": 4413,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "effective_entries",
+      "source_line": 4415,
+      "end_line": 4444,
+      "test_only": false,
+      "body_comments": [
+        "// Default to using just the selected item when nothing is marked.",
+        "// Allow operating on the selected item even when something else is marked,",
+        "// making it easier to perform one-off actions without clearing a mark.",
+        "// Return only marked entries since we've already handled special cases where",
+        "// only selection should take precedence. At this point, marked entries may or",
+        "// may not include the current selection, which is intentional."
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "resolve_entry",
+      "source_line": 4446,
+      "end_line": 4454,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "selected_entry",
+      "source_line": 4456,
+      "end_line": 4459,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "selected_entry_project_path",
+      "source_line": 4461,
+      "end_line": 4467,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "selected_sub_entry",
+      "source_line": 4469,
+      "end_line": 4483,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "reveal_in_file_manager_path",
+      "source_line": 4485,
+      "end_line": 4496,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "write_entries_to_system_clipboard",
+      "source_line": 4498,
+      "end_line": 4518,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "external_paths_from_system_clipboard",
+      "source_line": 4520,
+      "end_line": 4530,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "has_pasteable_content",
+      "source_line": 4532,
+      "end_line": 4541,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "selected_entry_handle",
+      "source_line": 4543,
+      "end_line": 4552,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "expand_to_selection",
+      "source_line": 4554,
+      "end_line": 4574,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "create_new_git_entry",
+      "source_line": 4576,
+      "end_line": 4603,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "update_visible_entries",
+      "source_line": 4605,
+      "end_line": 4942,
+      "test_only": false,
+      "body_comments": [
+        "// A remote host sends a directory it has not loaded yet as `Dir`,",
+        "// so only a local one counts.",
+        "// A missing chevron reads as \"empty\", so a directory keeps it until",
+        "// it is loaded.",
+        "// The first time a worktree's root entry becomes available,",
+        "// mark that root entry as expanded."
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "preload_initial_entry_icons",
+      "source_line": 4944,
+      "end_line": 5013,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "expand_entry",
+      "source_line": 5015,
+      "end_line": 5048,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "drop_external_files",
+      "source_line": 5050,
+      "end_line": 5173,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "refresh_drag_cursor_style",
+      "source_line": 5175,
+      "end_line": 5191,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "update_folded_directory_drag_target",
+      "source_line": 5193,
+      "end_line": 5203,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "clear_drag_state",
+      "source_line": 5205,
+      "end_line": 5214,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "is_copy_modifier_set",
+      "source_line": 5216,
+      "end_line": 5219,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "file_drag_paths_for_selections",
+      "source_line": 5221,
+      "end_line": 5240,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "external_paths_for_dragged_selection",
+      "source_line": 5242,
+      "end_line": 5256,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "drag_onto",
+      "source_line": 5258,
+      "end_line": 5541,
+      "test_only": false,
+      "body_comments": [
+        "// update selection",
+        "// if only one entry was dragged and it was disambiguated, open the rename editor",
+        "// For folded selections, track the leaf suffix relative to the resolved",
+        "// entry so we can refresh it after the move completes.",
+        "// Capture old paths before moving so we can record undo operations.",
+        "// Await all move tasks and collect successful results",
+        "// For folded selections, we need to refresh the leaf paths (with suffixes)",
+        "// because they may not be indexed yet after the parent directory was moved.",
+        "// First collect the paths to refresh, then refresh them."
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "index_for_entry",
+      "source_line": 5543,
+      "end_line": 5563,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "entry_at_index",
+      "source_line": 5565,
+      "end_line": 5578,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "iter_visible_entries",
+      "source_line": 5580,
+      "end_line": 5616,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "for_each_visible_entry",
+      "source_line": 5618,
+      "end_line": 5736,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "find_entry_in_worktree",
+      "source_line": 5738,
+      "end_line": 5780,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "find_entry",
+      "source_line": 5782,
+      "end_line": 5899,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "find_visible_entry",
+      "source_line": 5901,
+      "end_line": 5988,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "calculate_depth_and_difference",
+      "source_line": 5990,
+      "end_line": 6016,
+      "test_only": false,
+      "body_comments": [
+        "// Skip the entry itself"
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "highlight_entry_for_external_drag",
+      "source_line": 6018,
+      "end_line": 6033,
+      "test_only": false,
+      "body_comments": [
+        "// Always highlight directory or parent directory if it's file"
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "highlight_entry_for_selection_drag",
+      "source_line": 6035,
+      "end_line": 6075,
+      "test_only": false,
+      "body_comments": [
+        "// In case of single item drag, we do not highlight existing",
+        "// directory which item belongs too",
+        "// Do not highlight active entry parent",
+        "// Do not highlight active entry sibling files",
+        "// Always highlight directory or parent directory if it's file"
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "should_highlight_background_for_selection_drag",
+      "source_line": 6077,
+      "end_line": 6113,
+      "test_only": false,
+      "body_comments": [
+        "// Always highlight for multiple entries",
+        "// Since root will always have empty relative path",
+        "// If parent is empty, check if different worktree"
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "render_entry",
+      "source_line": 6115,
+      "end_line": 6875,
+      "test_only": false,
+      "body_comments": [
+        "// Highlight if same entry or it's children",
+        "// Entry responsible for setting drag target is also responsible to",
+        "// clear it up after drag is out of bounds",
+        "// Entry responsible for setting drag target is also responsible to",
+        "// clear it up after drag is out of bounds",
+        "// move down by 1px so that clicked item",
+        "// don't count as sticky anymore",
+        "// The chevron already fills this slot; a spacer would double its width.",
+        "// Stop propagation to prevent the catch-all context menu for the project",
+        "// panel from being deployed.",
+        "// Some context menu actions apply to all marked entries. If the user",
+        "// right-clicks on an entry that is not marked, they may not realize the",
+        "// action applies to multiple entries. To avoid inadvertent changes, all",
+        "// entries are unmarked.",
+        "// Used px over rem so that it doesn't change with font size"
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "render_folder_elements",
+      "source_line": 6877,
+      "end_line": 7034,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "render_entry_path_separator",
+      "source_line": 7036,
+      "end_line": 7106,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "entry_icons",
+      "source_line": 7108,
+      "end_line": 7133,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "details_for_entry",
+      "source_line": 7135,
+      "end_line": 7252,
+      "test_only": false,
+      "body_comments": [
+        "// Without a folder icon, the chevron is all that tells a folder from a file.",
+        "// Only `both` makes a directory two glyphs wide, leaving file icons under the",
+        "// folder chevrons unless files hold that width open too."
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "dispatch_context",
+      "source_line": 7254,
+      "end_line": 7267,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "reveal_entry",
+      "source_line": 7269,
+      "end_line": 7323,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "find_active_indent_guide",
+      "source_line": 7325,
+      "end_line": 7393,
+      "test_only": false,
+      "body_comments": [
+        "// Find the parent entry of the indent guide, this will either be the",
+        "// expanded folder we have selected, or the parent of the currently",
+        "// selected file/collapsed directory",
+        "// Calculate the actual depth of the entry, taking into account that directories can be auto-folded.",
+        "// Find matches that are either an exact match, partially on screen, or inside the enclosing indent"
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "render_sticky_entries",
+      "source_line": 7395,
+      "end_line": 7513,
+      "test_only": false,
+      "body_comments": [
+        "// already checked if non empty above"
+      ]
+    },
+    {
+      "rust_owner": "impl StickyCandidate for StickyProjectPanelCandidate",
+      "rust_name": "depth",
+      "source_line": 7523,
+      "end_line": 7525,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "entry_file_name",
+      "source_line": 7528,
+      "end_line": 7534,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_entry_shown",
+      "source_line": 7536,
+      "end_line": 7538,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "item_width_estimate",
+      "source_line": 7540,
+      "end_line": 7547,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Render for ProjectPanel",
+      "rust_name": "render",
+      "source_line": 7550,
+      "end_line": 8229,
+      "test_only": false,
+      "body_comments": [
+        "// Trashing, undo, and redo rely on the `TrashProjectEntry` and",
+        "// `RestoreProjectEntry` messages, which older collab hosts can't",
+        "// decode, with the operation silently never completing. As such, we",
+        "// keep all three disabled for collab guests. Trashing is already",
+        "// disabled in collab today, so existing users will not lose any",
+        "// functionality and the plan is to eventually remove this check, once a",
+        "// considerable portion of collab hosts had the chance to upgrade to a",
+        "// version that understands these messages.",
+        "// Refresh cursor only when an actual drag happens,",
+        "// because modifiers are not updated when the cursor is not moved.",
+        "// How far along in the project panel is our cursor? (0. is the top of a list, 1. is the bottom)",
+        "// We want the scrolling to be a bit faster when the cursor is closer to the edge of a list.",
+        "// These pixels offsets were picked arbitrarily.",
+        "// `block_mouse_except_scroll` prevents the dock's own",
+        "// focus-follows-mouse hover handler from seeing this area,",
+        "// so handle it here directly.",
+        "// When deploying the context menu anywhere below the last project entry,",
+        "// act as if the user clicked the root of the last worktree."
+      ]
+    },
+    {
+      "rust_owner": "impl Render for ProjectPanel",
+      "rust_name": "handle_drag_move",
+      "source_line": 7590,
+      "end_line": 7656,
+      "test_only": false,
+      "body_comments": [
+        "// Refresh cursor only when an actual drag happens,",
+        "// because modifiers are not updated when the cursor is not moved.",
+        "// How far along in the project panel is our cursor? (0. is the top of a list, 1. is the bottom)",
+        "// We want the scrolling to be a bit faster when the cursor is closer to the edge of a list.",
+        "// These pixels offsets were picked arbitrarily."
+      ]
+    },
+    {
+      "rust_owner": "impl Render for DraggedProjectEntryView",
+      "rust_name": "render",
+      "source_line": 8233,
+      "end_line": 8266,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for ProjectPanel",
+      "rust_name": "position",
+      "source_line": 8274,
+      "end_line": 8279,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for ProjectPanel",
+      "rust_name": "position_is_valid",
+      "source_line": 8281,
+      "end_line": 8283,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for ProjectPanel",
+      "rust_name": "set_position",
+      "source_line": 8285,
+      "end_line": 8293,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for ProjectPanel",
+      "rust_name": "default_size",
+      "source_line": 8295,
+      "end_line": 8297,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for ProjectPanel",
+      "rust_name": "icon",
+      "source_line": 8299,
+      "end_line": 8303,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for ProjectPanel",
+      "rust_name": "icon_tooltip",
+      "source_line": 8305,
+      "end_line": 8307,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for ProjectPanel",
+      "rust_name": "toggle_action",
+      "source_line": 8309,
+      "end_line": 8311,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for ProjectPanel",
+      "rust_name": "persistent_name",
+      "source_line": 8313,
+      "end_line": 8315,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for ProjectPanel",
+      "rust_name": "panel_key",
+      "source_line": 8317,
+      "end_line": 8319,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for ProjectPanel",
+      "rust_name": "starts_open",
+      "source_line": 8321,
+      "end_line": 8332,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for ProjectPanel",
+      "rust_name": "set_active",
+      "source_line": 8334,
+      "end_line": 8340,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for ProjectPanel",
+      "rust_name": "activation_priority",
+      "source_line": 8342,
+      "end_line": 8344,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for ProjectPanel",
+      "rust_name": "hide_button_setting",
+      "source_line": 8346,
+      "end_line": 8350,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectPanel",
+      "rust_name": "select_path_for_test",
+      "source_line": 8354,
+      "end_line": 8369,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Focusable for ProjectPanel",
+      "rust_name": "focus_handle",
+      "source_line": 8373,
+      "end_line": 8375,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ClipboardEntry",
+      "rust_name": "is_cut",
+      "source_line": 8379,
+      "end_line": 8381,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ClipboardEntry",
+      "rust_name": "items",
+      "source_line": 8383,
+      "end_line": 8387,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ClipboardEntry",
+      "rust_name": "into_copy_entry",
+      "source_line": 8389,
+      "end_line": 8394,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "cmp_worktree_entries",
+      "source_line": 8398,
+      "end_line": 8407,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sort_worktree_entries",
+      "source_line": 8409,
+      "end_line": 8415,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "par_sort_worktree_entries",
+      "source_line": 8417,
+      "end_line": 8423,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "git_status_indicator",
+      "source_line": 8425,
+      "end_line": 8448,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "explain_move_error",
+      "source_line": 8450,
+      "end_line": 8457,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Maps from leaf project entry ID to the currently selected ancestor.",
+      "line": 104
+    },
+    {
+      "text": "/// Relevant only for auto-fold dirs, where a single project panel entry may actually consist of several",
+      "line": 105
+    },
+    {
+      "text": "/// project entries (and all non-leaf nodes are guaranteed to be directories).",
+      "line": 106
+    },
+    {
+      "text": "/// Directories known to show no rows when expanded, from the same snapshot as",
+      "line": 109
+    },
+    {
+      "text": "/// `visible_entries`.",
+      "line": 110
+    },
+    {
+      "text": "// An update loop that keeps incrementing/decrementing scroll offset while there is a dragged entry that's",
+      "line": 147
+    },
+    {
+      "text": "// hovered over the start/end of a list.",
+      "line": 148
+    },
+    {
+      "text": "// We keep track of the mouse down state on entries so we don't flash the UI",
+      "line": 163
+    },
+    {
+      "text": "// in case a user clicks to open a file.",
+      "line": 164
+    },
+    {
+      "text": "/// Where a context menu should appear when it is deployed.",
+      "line": 197
+    },
+    {
+      "text": "/// Slightly offset from the given mouse position, e.g. for a right click.",
+      "line": 200
+    },
+    {
+      "text": "/// Next to the row of the entry the menu is deployed for, e.g. when opened from the keyboard.",
+      "line": 202
+    },
+    {
+      "text": "/// Which corner of the menu is placed at `position`, determining the direction the menu opens",
+      "line": 211
+    },
+    {
+      "text": "/// in. When `None`, the menu is placed like any other anchored element.",
+      "line": 212
+    },
+    {
+      "text": "/// Dragging on an entry",
+      "line": 218
+    },
+    {
+      "text": "/// The entry currently under the mouse cursor during a drag operation",
+      "line": 220
+    },
+    {
+      "text": "/// Highlight this entry along with all of its children",
+      "line": 222
+    },
+    {
+      "text": "/// Dragging on background",
+      "line": 225
+    },
+    {
+      "text": "/// Whether we are dragging over the delimiter rather than the component itself.",
+      "line": 233
+    },
+    {
+      "text": "/// The glyph a row's diagnostic mark decorates, and the shape of that mark.",
+      "line": 326
+    },
+    {
+      "text": "///",
+      "line": 327
+    },
+    {
+      "text": "/// A row has one indicator slot, so the mark decorates whichever glyph already fills",
+      "line": 328
+    },
+    {
+      "text": "/// it rather than claiming a slot of its own. `Standalone` covers rows that draw no",
+      "line": 329
+    },
+    {
+      "text": "/// glyph at all.",
+      "line": 330
+    },
+    {
+      "text": "/// Permanently deletes the selected file or directory.",
+      "line": 343
+    },
+    {
+      "text": "/// Moves the selected file or directory to the system trash.",
+      "line": 352
+    },
+    {
+      "text": "/// Selects the next entry with diagnostics.",
+      "line": 361
+    },
+    {
+      "text": "/// Selects the previous entry with diagnostics.",
+      "line": 370
+    },
+    {
+      "text": "/// Expands the selected entry in the project tree.",
+      "line": 382
+    },
+    {
+      "text": "/// Collapses the selected entry in the project tree.",
+      "line": 384
+    },
+    {
+      "text": "/// Collapses the selected entry and its children in the project tree.",
+      "line": 386
+    },
+    {
+      "text": "/// Expands the selected entry and its children in the project tree.",
+      "line": 388
+    },
+    {
+      "text": "/// Collapses all entries in the project tree.",
+      "line": 390
+    },
+    {
+      "text": "/// Expands all entries in the project tree.",
+      "line": 392
+    },
+    {
+      "text": "/// Creates a new directory.",
+      "line": 394
+    },
+    {
+      "text": "/// Creates a new file.",
+      "line": 396
+    },
+    {
+      "text": "/// Copies the selected file or directory.",
+      "line": 398
+    },
+    {
+      "text": "/// Duplicates the selected file or directory.",
+      "line": 400
+    },
+    {
+      "text": "/// Reveals the selected item in the system file manager.",
+      "line": 402
+    },
+    {
+      "text": "/// Removes the selected folder from the project.",
+      "line": 404
+    },
+    {
+      "text": "/// Cuts the selected file or directory.",
+      "line": 406
+    },
+    {
+      "text": "/// Pastes the previously cut or copied item.",
+      "line": 408
+    },
+    {
+      "text": "/// Downloads the selected remote file",
+      "line": 410
+    },
+    {
+      "text": "/// Renames the selected file or directory.",
+      "line": 412
+    },
+    {
+      "text": "/// Opens the selected file in the editor.",
+      "line": 414
+    },
+    {
+      "text": "/// Opens the selected file in a permanent tab.",
+      "line": 416
+    },
+    {
+      "text": "/// Opens the selected file in a vertical split.",
+      "line": 418
+    },
+    {
+      "text": "/// Opens the selected file in a horizontal split.",
+      "line": 420
+    },
+    {
+      "text": "/// Toggles visibility of git-ignored files.",
+      "line": 422
+    },
+    {
+      "text": "/// Toggles visibility of hidden files.",
+      "line": 424
+    },
+    {
+      "text": "/// Starts a new search in the selected directory.",
+      "line": 426
+    },
+    {
+      "text": "/// Unfolds the selected directory.",
+      "line": 428
+    },
+    {
+      "text": "/// Folds the selected directory.",
+      "line": 430
+    },
+    {
+      "text": "/// Scroll half a page upwards",
+      "line": 432
+    },
+    {
+      "text": "/// Scroll half a page downwards",
+      "line": 434
+    },
+    {
+      "text": "/// Scroll until the cursor displays at the center",
+      "line": 436
+    },
+    {
+      "text": "/// Scroll until the cursor displays at the top",
+      "line": 438
+    },
+    {
+      "text": "/// Scroll until the cursor displays at the bottom",
+      "line": 440
+    },
+    {
+      "text": "/// Selects the parent directory.",
+      "line": 442
+    },
+    {
+      "text": "/// Selects the next entry with git changes.",
+      "line": 444
+    },
+    {
+      "text": "/// Selects the previous entry with git changes.",
+      "line": 446
+    },
+    {
+      "text": "/// Selects the next directory.",
+      "line": 448
+    },
+    {
+      "text": "/// Selects the previous directory.",
+      "line": 450
+    },
+    {
+      "text": "/// Opens a diff view to compare two marked files.",
+      "line": 452
+    },
+    {
+      "text": "/// Undoes the last file operation.",
+      "line": 454
+    },
+    {
+      "text": "/// Redoes the last undone file operation.",
+      "line": 456
+    },
+    {
+      "text": "/// Opens a markdown preview for the selected file.",
+      "line": 458
+    },
+    {
+      "text": "/// Opens the context menu for the selected entry.",
+      "line": 460
+    },
+    {
+      "text": "/// Opens an SVG preview for the selected file.",
+      "line": 462
+    },
+    {
+      "text": "/// Note: This returns None for last item in ancestors list",
+      "line": 478
+    },
+    {
+      "text": "// Forwards `git::FileHistory` to the file history opener installed by",
+      "line": 595
+    },
+    {
+      "text": "// `git_ui` when the project panel is the focused source of selection.",
+      "line": 596
+    },
+    {
+      "text": "// Lives here (and not in `git_ui`) so that `git_ui` does not need to",
+      "line": 597
+    },
+    {
+      "text": "// depend on `project_panel`, which would create a dependency cycle.",
+      "line": 598
+    },
+    {
+      "text": "/// Entry was successfully trashed, returning the `Change` that can be",
+      "line": 683
+    },
+    {
+      "text": "/// recorded to the undo stack.",
+      "line": 684
+    },
+    {
+      "text": "/// Entry was successfully deleted, or there was nothing to delete.",
+      "line": 686
+    },
+    {
+      "text": "/// Deleting or trashing the entry failed at the OS level.",
+      "line": 688
+    },
+    {
+      "text": "/// Small wrapper around a pending task returned by either",
+      "line": 692
+    },
+    {
+      "text": "/// [`Project::trash_entry`] or [`Project::delete_entry`].",
+      "line": 693
+    },
+    {
+      "text": "///",
+      "line": 694
+    },
+    {
+      "text": "/// Since the two operations return different types, this enum lets",
+      "line": 695
+    },
+    {
+      "text": "/// [`ProjectPanel::remove`] collect and resolve both uniformly, while carrying",
+      "line": 696
+    },
+    {
+      "text": "/// the intention (trash vs delete).",
+      "line": 697
+    },
+    {
+      "text": "// See note in worktree.rs where this error originates. Returning Some in this case prevents",
+      "line": 979
+    },
+    {
+      "text": "// the error popup from saying \"Try Again\", which is a red herring in this case",
+      "line": 980
+    },
+    {
+      "text": "// Always select and mark the entry, regardless of whether it is opened or not.",
+      "line": 987
+    },
+    {
+      "text": "/// Whether keyboard focus is within the panel, including a deployed context menu.",
+      "line": 1115
+    },
+    {
+      "text": "///",
+      "line": 1116
+    },
+    {
+      "text": "/// `contains_focused` answers from the last rendered frame's element tree. On the frame a",
+      "line": 1117
+    },
+    {
+      "text": "/// context menu is deployed, its focus node is not part of that tree yet, so the menu has",
+      "line": 1118
+    },
+    {
+      "text": "/// to be checked directly against the window's current focus.",
+      "line": 1119
+    },
+    {
+      "text": "///",
+      "line": 1120
+    },
+    {
+      "text": "/// TODO: We really really should fix context menu focus to not have to deal with",
+      "line": 1121
+    },
+    {
+      "text": "/// this everywhere as this is not a proper fix here but a mere workaround. Yet",
+      "line": 1122
+    },
+    {
+      "text": "/// a fix would require some more time and thought to not break other users of this",
+      "line": 1123
+    },
+    {
+      "text": "/// Opens the menu downwards from the entry when the entry is in the upper half of the window",
+      "line": 1374
+    },
+    {
+      "text": "/// and upwards otherwise, and always towards the center of the window from the side the panel",
+      "line": 1375
+    },
+    {
+      "text": "/// is docked on, so that the menu has the most room to grow into.",
+      "line": 1376
+    },
+    {
+      "text": "// The menu's anchored corner sits on the diagonally opposite corner of the entry.",
+      "line": 1383
+    },
+    {
+      "text": "/// The height of a single row in the entries list, as measured by the list during its last layout.",
+      "line": 1392
+    },
+    {
+      "text": "/// Scrolls the entries list the minimal amount needed for the selected entry to be fully",
+      "line": 1408
+    },
+    {
+      "text": "/// visible, and returns the bounds of the entry's row in window coordinates.",
+      "line": 1409
+    },
+    {
+      "text": "// Sticky entries are drawn over the top rows of the list, so a row underneath them is not",
+      "line": 1419
+    },
+    {
+      "text": "// actually visible.",
+      "line": 1420
+    },
+    {
+      "text": "// Mark the entry the selection started from too, so that extending a selection",
+      "line": 1945
+    },
+    {
+      "text": "// with the keyboard includes it, the same as a shift-click range does.",
+      "line": 1946
+    },
+    {
+      "text": "// A vertical selection gesture says nothing about which segment of a folded",
+      "line": 1956
+    },
+    {
+      "text": "// directory is meant, so select the whole folded directory.",
+      "line": 1957
+    },
+    {
+      "text": "// We skip the collision check for worktree roots as the",
+      "line": 2121
+    },
+    {
+      "text": "// lookup resolves paths relative to the root itself,",
+      "line": 2122
+    },
+    {
+      "text": "// whereas renaming the root should resolve it against its",
+      "line": 2123
+    },
+    {
+      "text": "// parent directory. Otherwise, renaming `bar/` to `foo/`",
+      "line": 2124
+    },
+    {
+      "text": "// would report a false collision with `bar/foo/`.",
+      "line": 2125
+    },
+    {
+      "text": "// on windows, trailing dots are ignored in paths",
+      "line": 2159
+    },
+    {
+      "text": "// this can cause project panel to create a new entry with a trailing dot",
+      "line": 2160
+    },
+    {
+      "text": "// while the actual one without the dot gets populated by the file watcher",
+      "line": 2161
+    },
+    {
+      "text": "// We skip the collision check for worktree roots as the lookup",
+      "line": 2213
+    },
+    {
+      "text": "// resolves paths relative to the root itself, whereas renaming the",
+      "line": 2214
+    },
+    {
+      "text": "// root should resolve it against its parent directory. Otherwise,",
+      "line": 2215
+    },
+    {
+      "text": "// renaming `bar/` to `foo/` would report a false collision with",
+      "line": 2216
+    },
+    {
+      "text": "// `bar/foo/`.",
+      "line": 2217
+    },
+    {
+      "text": "// Before renaming, keep track of which directories will need to be",
+      "line": 2229
+    },
+    {
+      "text": "// created, so we can remove these when undoing.",
+      "line": 2230
+    },
+    {
+      "text": "// Record the directory creations shallowest-first, then the rename,",
+      "line": 2241
+    },
+    {
+      "text": "// so undoing reverses them in the right order.",
+      "line": 2242
+    },
+    {
+      "text": "// Only recording changes in included files as otherwise",
+      "line": 2279
+    },
+    {
+      "text": "// undoing some operations would fail, as",
+      "line": 2280
+    },
+    {
+      "text": "// `Worktree::entry_for_path` would return `None` for",
+      "line": 2281
+    },
+    {
+      "text": "// excluded paths.",
+      "line": 2282
+    },
+    {
+      "text": "// In the future we can look into adding support for recording",
+      "line": 2283
+    },
+    {
+      "text": "// changes in excluded paths, but that would mean updating",
+      "line": 2284
+    },
+    {
+      "text": "// methods that rely on `EntryId` to now rely on the actual",
+      "line": 2285
+    },
+    {
+      "text": "// paths.",
+      "line": 2286
+    },
+    {
+      "text": "// If there's no task to be awaited on, it means that the entry, or",
+      "line": 2362
+    },
+    {
+      "text": "// worktree, were likely already deleted.",
+      "line": 2363
+    },
+    {
+      "text": "// Folders have no extension, so select the whole name. Only",
+      "line": 2605
+    },
+    {
+      "text": "// files keep their extension unselected for quick renames.",
+      "line": 2606
+    },
+    {
+      "text": "/// Builds the confirmation prompt shared by direct removal and undo/redo.",
+      "line": 2832
+    },
+    {
+      "text": "///",
+      "line": 2833
+    },
+    {
+      "text": "/// The `names` slice must contain every path being removed, and this",
+      "line": 2834
+    },
+    {
+      "text": "/// function will apply markdown formatting and display truncation. The",
+      "line": 2835
+    },
+    {
+      "text": "/// `dirty_buffers` parameter should be the number of those paths that have",
+      "line": 2836
+    },
+    {
+      "text": "/// unsaved changes.",
+      "line": 2837
+    },
+    {
+      "text": "// TODO(yara|dino): trashing and deleting are conceptually distinct, even",
+      "line": 2900
+    },
+    {
+      "text": "// more so with the fact that trashing can now be undone, whereas deleting",
+      "line": 2901
+    },
+    {
+      "text": "// cannot.",
+      "line": 2902
+    },
+    {
+      "text": "// Worth splitting them, and exploring dropping the trash confirmation now",
+      "line": 2903
+    },
+    {
+      "text": "// that trash is undoable.",
+      "line": 2904
+    },
+    {
+      "text": "/// Displays a toast notification, informing that the application was not",
+      "line": 3030
+    },
+    {
+      "text": "/// able to delete/trash some of the files the user intended to",
+      "line": 3031
+    },
+    {
+      "text": "/// delete/trash.",
+      "line": 3032
+    },
+    {
+      "text": "// Remove all siblings that are being deleted except the last marked entry",
+      "line": 3102
+    },
+    {
+      "text": "// No neighbour sibling found, fall back to parent",
+      "line": 3143
+    },
+    {
+      "text": "// If we're pasting into a file, or a directory into itself, go up one level.",
+      "line": 3615
+    },
+    {
+      "text": "// Convert the clipboard cut entry to a copy entry after the first paste.",
+      "line": 3705
+    },
+    {
+      "text": "// update selection",
+      "line": 3801
+    },
+    {
+      "text": "// open entry if not dir, setting is enabled, and only focus if rename is not pending",
+      "line": 3811
+    },
+    {
+      "text": "// Collect file entries with their worktree_id, path, and relative path for destination",
+      "line": 3856
+    },
+    {
+      "text": "// For directories, we collect all files under them recursively",
+      "line": 3857
+    },
+    {
+      "text": "// Single file: use just the filename",
+      "line": 3870
+    },
+    {
+      "text": "// Directory: collect all files recursively, preserving relative paths",
+      "line": 3882
+    },
+    {
+      "text": "// Use traverse_from_path to iterate all entries under this directory",
+      "line": 3890
+    },
+    {
+      "text": "// Stop when we're no longer under the directory",
+      "line": 3893
+    },
+    {
+      "text": "// Calculate relative path from the directory root",
+      "line": 3899
+    },
+    {
+      "text": "// Show initial toast",
+      "line": 3944
+    },
+    {
+      "text": "// Update progress toast",
+      "line": 3960
+    },
+    {
+      "text": "// Create parent directories if needed",
+      "line": 3979
+    },
+    {
+      "text": "// Show completion toast",
+      "line": 3995
+    },
+    {
+      "text": "// entry is a file, use its parent directory",
+      "line": 4246
+    },
+    {
+      "text": "// File at root, open search with empty filter",
+      "line": 4250
+    },
+    {
+      "text": "// Default to using just the selected item when nothing is marked.",
+      "line": 4422
+    },
+    {
+      "text": "// Allow operating on the selected item even when something else is marked,",
+      "line": 4427
+    },
+    {
+      "text": "// making it easier to perform one-off actions without clearing a mark.",
+      "line": 4428
+    },
+    {
+      "text": "// Return only marked entries since we've already handled special cases where",
+      "line": 4434
+    },
+    {
+      "text": "// only selection should take precedence. At this point, marked entries may or",
+      "line": 4435
+    },
+    {
+      "text": "// may not include the current selection, which is intentional.",
+      "line": 4436
+    },
+    {
+      "text": "/// Finds the currently selected subentry for a given leaf entry id. If a given entry",
+      "line": 4446
+    },
+    {
+      "text": "/// has no ancestors, the project entry ID that's passed in is returned as-is.",
+      "line": 4447
+    },
+    {
+      "text": "/// Compared to selected_entry, this function resolves to the currently",
+      "line": 4469
+    },
+    {
+      "text": "/// selected subentry if dir auto-folding is enabled.",
+      "line": 4470
+    },
+    {
+      "text": "// A remote host sends a directory it has not loaded yet as `Dir`,",
+      "line": 4748
+    },
+    {
+      "text": "// so only a local one counts.",
+      "line": 4749
+    },
+    {
+      "text": "// A missing chevron reads as \"empty\", so a directory keeps it until",
+      "line": 4751
+    },
+    {
+      "text": "// it is loaded.",
+      "line": 4752
+    },
+    {
+      "text": "// The first time a worktree's root entry becomes available,",
+      "line": 4847
+    },
+    {
+      "text": "// mark that root entry as expanded.",
+      "line": 4848
+    },
+    {
+      "text": "// update selection",
+      "line": 5327
+    },
+    {
+      "text": "// if only one entry was dragged and it was disambiguated, open the rename editor",
+      "line": 5335
+    },
+    {
+      "text": "// For folded selections, track the leaf suffix relative to the resolved",
+      "line": 5354
+    },
+    {
+      "text": "// entry so we can refresh it after the move completes.",
+      "line": 5355
+    },
+    {
+      "text": "// Capture old paths before moving so we can record undo operations.",
+      "line": 5388
+    },
+    {
+      "text": "// Await all move tasks and collect successful results",
+      "line": 5460
+    },
+    {
+      "text": "// For folded selections, we need to refresh the leaf paths (with suffixes)",
+      "line": 5491
+    },
+    {
+      "text": "// because they may not be indexed yet after the parent directory was moved.",
+      "line": 5492
+    },
+    {
+      "text": "// First collect the paths to refresh, then refresh them.",
+      "line": 5493
+    },
+    {
+      "text": "// Skip the entry itself",
+      "line": 5997
+    },
+    {
+      "text": "// Always highlight directory or parent directory if it's file",
+      "line": 6023
+    },
+    {
+      "text": "// In case of single item drag, we do not highlight existing",
+      "line": 6044
+    },
+    {
+      "text": "// directory which item belongs too",
+      "line": 6045
+    },
+    {
+      "text": "// Do not highlight active entry parent",
+      "line": 6055
+    },
+    {
+      "text": "// Do not highlight active entry sibling files",
+      "line": 6060
+    },
+    {
+      "text": "// Always highlight directory or parent directory if it's file",
+      "line": 6067
+    },
+    {
+      "text": "// Always highlight for multiple entries",
+      "line": 6083
+    },
+    {
+      "text": "// Since root will always have empty relative path",
+      "line": 6088
+    },
+    {
+      "text": "// If parent is empty, check if different worktree",
+      "line": 6101
+    },
+    {
+      "text": "// Highlight if same entry or it's children",
+      "line": 6225
+    },
+    {
+      "text": "// Entry responsible for setting drag target is also responsible to",
+      "line": 6323
+    },
+    {
+      "text": "// clear it up after drag is out of bounds",
+      "line": 6324
+    },
+    {
+      "text": "// Entry responsible for setting drag target is also responsible to",
+      "line": 6382
+    },
+    {
+      "text": "// clear it up after drag is out of bounds",
+      "line": 6383
+    },
+    {
+      "text": "// move down by 1px so that clicked item",
+      "line": 6603
+    },
+    {
+      "text": "// don't count as sticky anymore",
+      "line": 6604
+    },
+    {
+      "text": "// The chevron already fills this slot; a spacer would double its width.",
+      "line": 6756
+    },
+    {
+      "text": "// Stop propagation to prevent the catch-all context menu for the project",
+      "line": 6835
+    },
+    {
+      "text": "// panel from being deployed.",
+      "line": 6836
+    },
+    {
+      "text": "// Some context menu actions apply to all marked entries. If the user",
+      "line": 6838
+    },
+    {
+      "text": "// right-clicks on an entry that is not marked, they may not realize the",
+      "line": 6839
+    },
+    {
+      "text": "// action applies to multiple entries. To avoid inadvertent changes, all",
+      "line": 6840
+    },
+    {
+      "text": "// entries are unmarked.",
+      "line": 6841
+    },
+    {
+      "text": "// Used px over rem so that it doesn't change with font size",
+      "line": 6861
+    },
+    {
+      "text": "// Without a folder icon, the chevron is all that tells a folder from a file.",
+      "line": 7157
+    },
+    {
+      "text": "// Only `both` makes a directory two glyphs wide, leaving file icons under the",
+      "line": 7214
+    },
+    {
+      "text": "// folder chevrons unless files hold that width open too.",
+      "line": 7215
+    },
+    {
+      "text": "// Find the parent entry of the indent guide, this will either be the",
+      "line": 7332
+    },
+    {
+      "text": "// expanded folder we have selected, or the parent of the currently",
+      "line": 7333
+    },
+    {
+      "text": "// selected file/collapsed directory",
+      "line": 7334
+    },
+    {
+      "text": "// Calculate the actual depth of the entry, taking into account that directories can be auto-folded.",
+      "line": 7374
+    },
+    {
+      "text": "// Find matches that are either an exact match, partially on screen, or inside the enclosing indent",
+      "line": 7385
+    },
+    {
+      "text": "// already checked if non empty above",
+      "line": 7463
+    },
+    {
+      "text": "/// A single-file worktree's root entry has an empty path, so its name is the worktree's root name.",
+      "line": 7528
+    },
+    {
+      "text": "// Trashing, undo, and redo rely on the `TrashProjectEntry` and",
+      "line": 7571
+    },
+    {
+      "text": "// `RestoreProjectEntry` messages, which older collab hosts can't",
+      "line": 7572
+    },
+    {
+      "text": "// decode, with the operation silently never completing. As such, we",
+      "line": 7573
+    },
+    {
+      "text": "// keep all three disabled for collab guests. Trashing is already",
+      "line": 7574
+    },
+    {
+      "text": "// disabled in collab today, so existing users will not lose any",
+      "line": 7575
+    },
+    {
+      "text": "// functionality and the plan is to eventually remove this check, once a",
+      "line": 7576
+    },
+    {
+      "text": "// considerable portion of collab hosts had the chance to upgrade to a",
+      "line": 7577
+    },
+    {
+      "text": "// version that understands these messages.",
+      "line": 7578
+    },
+    {
+      "text": "// Refresh cursor only when an actual drag happens,",
+      "line": 7597
+    },
+    {
+      "text": "// because modifiers are not updated when the cursor is not moved.",
+      "line": 7598
+    },
+    {
+      "text": "// How far along in the project panel is our cursor? (0. is the top of a list, 1. is the bottom)",
+      "line": 7616
+    },
+    {
+      "text": "// We want the scrolling to be a bit faster when the cursor is closer to the edge of a list.",
+      "line": 7619
+    },
+    {
+      "text": "// These pixels offsets were picked arbitrarily.",
+      "line": 7620
+    },
+    {
+      "text": "// `block_mouse_except_scroll` prevents the dock's own",
+      "line": 7984
+    },
+    {
+      "text": "// focus-follows-mouse hover handler from seeing this area,",
+      "line": 7985
+    },
+    {
+      "text": "// so handle it here directly.",
+      "line": 7986
+    },
+    {
+      "text": "// When deploying the context menu anywhere below the last project entry,",
+      "line": 8100
+    },
+    {
+      "text": "// act as if the user clicked the root of the last worktree.",
+      "line": 8101
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 8461
+    }
+  ],
+  "production_lines": 8461,
+  "production_bytes": 347068,
+  "excluded_inline_test_modules": []
+}

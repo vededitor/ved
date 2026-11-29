@@ -1,0 +1,1500 @@
+{
+  "source": "crates/project_panel/src/project_panel.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 104,
+      "text": "/// Maps from leaf project entry ID to the currently selected ancestor.",
+      "marker": "project_panel.rs:L104:C001",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 105,
+      "text": "/// Relevant only for auto-fold dirs, where a single project panel entry may actually consist of several",
+      "marker": "project_panel.rs:L105:C002",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 106,
+      "text": "/// project entries (and all non-leaf nodes are guaranteed to be directories).",
+      "marker": "project_panel.rs:L106:C003",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 109,
+      "text": "/// Directories known to show no rows when expanded, from the same snapshot as",
+      "marker": "project_panel.rs:L109:C004",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 110,
+      "text": "/// `visible_entries`.",
+      "marker": "project_panel.rs:L110:C005",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 147,
+      "text": "// An update loop that keeps incrementing/decrementing scroll offset while there is a dragged entry that's",
+      "marker": "project_panel.rs:L147:C006",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 148,
+      "text": "// hovered over the start/end of a list.",
+      "marker": "project_panel.rs:L148:C007",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 163,
+      "text": "// We keep track of the mouse down state on entries so we don't flash the UI",
+      "marker": "project_panel.rs:L163:C008",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 164,
+      "text": "// in case a user clicks to open a file.",
+      "marker": "project_panel.rs:L164:C009",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 197,
+      "text": "/// Where a context menu should appear when it is deployed.",
+      "marker": "project_panel.rs:L197:C010",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 200,
+      "text": "/// Slightly offset from the given mouse position, e.g. for a right click.",
+      "marker": "project_panel.rs:L200:C011",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 202,
+      "text": "/// Next to the row of the entry the menu is deployed for, e.g. when opened from the keyboard.",
+      "marker": "project_panel.rs:L202:C012",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 211,
+      "text": "/// Which corner of the menu is placed at `position`, determining the direction the menu opens",
+      "marker": "project_panel.rs:L211:C013",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 212,
+      "text": "/// in. When `None`, the menu is placed like any other anchored element.",
+      "marker": "project_panel.rs:L212:C014",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 218,
+      "text": "/// Dragging on an entry",
+      "marker": "project_panel.rs:L218:C015",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 220,
+      "text": "/// The entry currently under the mouse cursor during a drag operation",
+      "marker": "project_panel.rs:L220:C016",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 222,
+      "text": "/// Highlight this entry along with all of its children",
+      "marker": "project_panel.rs:L222:C017",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 225,
+      "text": "/// Dragging on background",
+      "marker": "project_panel.rs:L225:C018",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 233,
+      "text": "/// Whether we are dragging over the delimiter rather than the component itself.",
+      "marker": "project_panel.rs:L233:C019",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 326,
+      "text": "/// The glyph a row's diagnostic mark decorates, and the shape of that mark.",
+      "marker": "project_panel.rs:L326:C020",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 327,
+      "text": "///",
+      "marker": "project_panel.rs:L327:C021",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 328,
+      "text": "/// A row has one indicator slot, so the mark decorates whichever glyph already fills",
+      "marker": "project_panel.rs:L328:C022",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 329,
+      "text": "/// it rather than claiming a slot of its own. `Standalone` covers rows that draw no",
+      "marker": "project_panel.rs:L329:C023",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 330,
+      "text": "/// glyph at all.",
+      "marker": "project_panel.rs:L330:C024",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 343,
+      "text": "/// Permanently deletes the selected file or directory.",
+      "marker": "project_panel.rs:L343:C025",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 352,
+      "text": "/// Moves the selected file or directory to the system trash.",
+      "marker": "project_panel.rs:L352:C026",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 361,
+      "text": "/// Selects the next entry with diagnostics.",
+      "marker": "project_panel.rs:L361:C027",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 370,
+      "text": "/// Selects the previous entry with diagnostics.",
+      "marker": "project_panel.rs:L370:C028",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 382,
+      "text": "/// Expands the selected entry in the project tree.",
+      "marker": "project_panel.rs:L382:C029",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 384,
+      "text": "/// Collapses the selected entry in the project tree.",
+      "marker": "project_panel.rs:L384:C030",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 386,
+      "text": "/// Collapses the selected entry and its children in the project tree.",
+      "marker": "project_panel.rs:L386:C031",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 388,
+      "text": "/// Expands the selected entry and its children in the project tree.",
+      "marker": "project_panel.rs:L388:C032",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 390,
+      "text": "/// Collapses all entries in the project tree.",
+      "marker": "project_panel.rs:L390:C033",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 392,
+      "text": "/// Expands all entries in the project tree.",
+      "marker": "project_panel.rs:L392:C034",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 394,
+      "text": "/// Creates a new directory.",
+      "marker": "project_panel.rs:L394:C035",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 396,
+      "text": "/// Creates a new file.",
+      "marker": "project_panel.rs:L396:C036",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 398,
+      "text": "/// Copies the selected file or directory.",
+      "marker": "project_panel.rs:L398:C037",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 400,
+      "text": "/// Duplicates the selected file or directory.",
+      "marker": "project_panel.rs:L400:C038",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 402,
+      "text": "/// Reveals the selected item in the system file manager.",
+      "marker": "project_panel.rs:L402:C039",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 404,
+      "text": "/// Removes the selected folder from the project.",
+      "marker": "project_panel.rs:L404:C040",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 406,
+      "text": "/// Cuts the selected file or directory.",
+      "marker": "project_panel.rs:L406:C041",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 408,
+      "text": "/// Pastes the previously cut or copied item.",
+      "marker": "project_panel.rs:L408:C042",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 410,
+      "text": "/// Downloads the selected remote file",
+      "marker": "project_panel.rs:L410:C043",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 412,
+      "text": "/// Renames the selected file or directory.",
+      "marker": "project_panel.rs:L412:C044",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 414,
+      "text": "/// Opens the selected file in the editor.",
+      "marker": "project_panel.rs:L414:C045",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 416,
+      "text": "/// Opens the selected file in a permanent tab.",
+      "marker": "project_panel.rs:L416:C046",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 418,
+      "text": "/// Opens the selected file in a vertical split.",
+      "marker": "project_panel.rs:L418:C047",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 420,
+      "text": "/// Opens the selected file in a horizontal split.",
+      "marker": "project_panel.rs:L420:C048",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 422,
+      "text": "/// Toggles visibility of git-ignored files.",
+      "marker": "project_panel.rs:L422:C049",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 424,
+      "text": "/// Toggles visibility of hidden files.",
+      "marker": "project_panel.rs:L424:C050",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 426,
+      "text": "/// Starts a new search in the selected directory.",
+      "marker": "project_panel.rs:L426:C051",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 428,
+      "text": "/// Unfolds the selected directory.",
+      "marker": "project_panel.rs:L428:C052",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 430,
+      "text": "/// Folds the selected directory.",
+      "marker": "project_panel.rs:L430:C053",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 432,
+      "text": "/// Scroll half a page upwards",
+      "marker": "project_panel.rs:L432:C054",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 434,
+      "text": "/// Scroll half a page downwards",
+      "marker": "project_panel.rs:L434:C055",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 436,
+      "text": "/// Scroll until the cursor displays at the center",
+      "marker": "project_panel.rs:L436:C056",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 438,
+      "text": "/// Scroll until the cursor displays at the top",
+      "marker": "project_panel.rs:L438:C057",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 440,
+      "text": "/// Scroll until the cursor displays at the bottom",
+      "marker": "project_panel.rs:L440:C058",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 442,
+      "text": "/// Selects the parent directory.",
+      "marker": "project_panel.rs:L442:C059",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 444,
+      "text": "/// Selects the next entry with git changes.",
+      "marker": "project_panel.rs:L444:C060",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 446,
+      "text": "/// Selects the previous entry with git changes.",
+      "marker": "project_panel.rs:L446:C061",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 448,
+      "text": "/// Selects the next directory.",
+      "marker": "project_panel.rs:L448:C062",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 450,
+      "text": "/// Selects the previous directory.",
+      "marker": "project_panel.rs:L450:C063",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 452,
+      "text": "/// Opens a diff view to compare two marked files.",
+      "marker": "project_panel.rs:L452:C064",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 454,
+      "text": "/// Undoes the last file operation.",
+      "marker": "project_panel.rs:L454:C065",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 456,
+      "text": "/// Redoes the last undone file operation.",
+      "marker": "project_panel.rs:L456:C066",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 458,
+      "text": "/// Opens a markdown preview for the selected file.",
+      "marker": "project_panel.rs:L458:C067",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 460,
+      "text": "/// Opens the context menu for the selected entry.",
+      "marker": "project_panel.rs:L460:C068",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 462,
+      "text": "/// Opens an SVG preview for the selected file.",
+      "marker": "project_panel.rs:L462:C069",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 478,
+      "text": "/// Note: This returns None for last item in ancestors list",
+      "marker": "project_panel.rs:L478:C070",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 595,
+      "text": "// Forwards `git::FileHistory` to the file history opener installed by",
+      "marker": "project_panel.rs:L595:C071",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 596,
+      "text": "// `git_ui` when the project panel is the focused source of selection.",
+      "marker": "project_panel.rs:L596:C072",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 597,
+      "text": "// Lives here (and not in `git_ui`) so that `git_ui` does not need to",
+      "marker": "project_panel.rs:L597:C073",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 598,
+      "text": "// depend on `project_panel`, which would create a dependency cycle.",
+      "marker": "project_panel.rs:L598:C074",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 683,
+      "text": "/// Entry was successfully trashed, returning the `Change` that can be",
+      "marker": "project_panel.rs:L683:C075",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 684,
+      "text": "/// recorded to the undo stack.",
+      "marker": "project_panel.rs:L684:C076",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 686,
+      "text": "/// Entry was successfully deleted, or there was nothing to delete.",
+      "marker": "project_panel.rs:L686:C077",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 688,
+      "text": "/// Deleting or trashing the entry failed at the OS level.",
+      "marker": "project_panel.rs:L688:C078",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 692,
+      "text": "/// Small wrapper around a pending task returned by either",
+      "marker": "project_panel.rs:L692:C079",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 693,
+      "text": "/// [`Project::trash_entry`] or [`Project::delete_entry`].",
+      "marker": "project_panel.rs:L693:C080",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 694,
+      "text": "///",
+      "marker": "project_panel.rs:L694:C081",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 695,
+      "text": "/// Since the two operations return different types, this enum lets",
+      "marker": "project_panel.rs:L695:C082",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 696,
+      "text": "/// [`ProjectPanel::remove`] collect and resolve both uniformly, while carrying",
+      "marker": "project_panel.rs:L696:C083",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 697,
+      "text": "/// the intention (trash vs delete).",
+      "marker": "project_panel.rs:L697:C084",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 979,
+      "text": "// See note in worktree.rs where this error originates. Returning Some in this case prevents",
+      "marker": "project_panel.rs:L979:C085",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 980,
+      "text": "// the error popup from saying \"Try Again\", which is a red herring in this case",
+      "marker": "project_panel.rs:L980:C086",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 987,
+      "text": "// Always select and mark the entry, regardless of whether it is opened or not.",
+      "marker": "project_panel.rs:L987:C087",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1115,
+      "text": "/// Whether keyboard focus is within the panel, including a deployed context menu.",
+      "marker": "project_panel.rs:L1115:C088",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1116,
+      "text": "///",
+      "marker": "project_panel.rs:L1116:C089",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1117,
+      "text": "/// `contains_focused` answers from the last rendered frame's element tree. On the frame a",
+      "marker": "project_panel.rs:L1117:C090",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1118,
+      "text": "/// context menu is deployed, its focus node is not part of that tree yet, so the menu has",
+      "marker": "project_panel.rs:L1118:C091",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1119,
+      "text": "/// to be checked directly against the window's current focus.",
+      "marker": "project_panel.rs:L1119:C092",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1120,
+      "text": "///",
+      "marker": "project_panel.rs:L1120:C093",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1121,
+      "text": "/// TODO: We really really should fix context menu focus to not have to deal with",
+      "marker": "project_panel.rs:L1121:C094",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1122,
+      "text": "/// this everywhere as this is not a proper fix here but a mere workaround. Yet",
+      "marker": "project_panel.rs:L1122:C095",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1123,
+      "text": "/// a fix would require some more time and thought to not break other users of this",
+      "marker": "project_panel.rs:L1123:C096",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1374,
+      "text": "/// Opens the menu downwards from the entry when the entry is in the upper half of the window",
+      "marker": "project_panel.rs:L1374:C097",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1375,
+      "text": "/// and upwards otherwise, and always towards the center of the window from the side the panel",
+      "marker": "project_panel.rs:L1375:C098",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1376,
+      "text": "/// is docked on, so that the menu has the most room to grow into.",
+      "marker": "project_panel.rs:L1376:C099",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1383,
+      "text": "// The menu's anchored corner sits on the diagonally opposite corner of the entry.",
+      "marker": "project_panel.rs:L1383:C100",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1392,
+      "text": "/// The height of a single row in the entries list, as measured by the list during its last layout.",
+      "marker": "project_panel.rs:L1392:C101",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1408,
+      "text": "/// Scrolls the entries list the minimal amount needed for the selected entry to be fully",
+      "marker": "project_panel.rs:L1408:C102",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1409,
+      "text": "/// visible, and returns the bounds of the entry's row in window coordinates.",
+      "marker": "project_panel.rs:L1409:C103",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1419,
+      "text": "// Sticky entries are drawn over the top rows of the list, so a row underneath them is not",
+      "marker": "project_panel.rs:L1419:C104",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1420,
+      "text": "// actually visible.",
+      "marker": "project_panel.rs:L1420:C105",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1945,
+      "text": "// Mark the entry the selection started from too, so that extending a selection",
+      "marker": "project_panel.rs:L1945:C106",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1946,
+      "text": "// with the keyboard includes it, the same as a shift-click range does.",
+      "marker": "project_panel.rs:L1946:C107",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1956,
+      "text": "// A vertical selection gesture says nothing about which segment of a folded",
+      "marker": "project_panel.rs:L1956:C108",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 1957,
+      "text": "// directory is meant, so select the whole folded directory.",
+      "marker": "project_panel.rs:L1957:C109",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2121,
+      "text": "// We skip the collision check for worktree roots as the",
+      "marker": "project_panel.rs:L2121:C110",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2122,
+      "text": "// lookup resolves paths relative to the root itself,",
+      "marker": "project_panel.rs:L2122:C111",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2123,
+      "text": "// whereas renaming the root should resolve it against its",
+      "marker": "project_panel.rs:L2123:C112",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2124,
+      "text": "// parent directory. Otherwise, renaming `bar/` to `foo/`",
+      "marker": "project_panel.rs:L2124:C113",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2125,
+      "text": "// would report a false collision with `bar/foo/`.",
+      "marker": "project_panel.rs:L2125:C114",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2159,
+      "text": "// on windows, trailing dots are ignored in paths",
+      "marker": "project_panel.rs:L2159:C115",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2160,
+      "text": "// this can cause project panel to create a new entry with a trailing dot",
+      "marker": "project_panel.rs:L2160:C116",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2161,
+      "text": "// while the actual one without the dot gets populated by the file watcher",
+      "marker": "project_panel.rs:L2161:C117",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2213,
+      "text": "// We skip the collision check for worktree roots as the lookup",
+      "marker": "project_panel.rs:L2213:C118",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2214,
+      "text": "// resolves paths relative to the root itself, whereas renaming the",
+      "marker": "project_panel.rs:L2214:C119",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2215,
+      "text": "// root should resolve it against its parent directory. Otherwise,",
+      "marker": "project_panel.rs:L2215:C120",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2216,
+      "text": "// renaming `bar/` to `foo/` would report a false collision with",
+      "marker": "project_panel.rs:L2216:C121",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2217,
+      "text": "// `bar/foo/`.",
+      "marker": "project_panel.rs:L2217:C122",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2229,
+      "text": "// Before renaming, keep track of which directories will need to be",
+      "marker": "project_panel.rs:L2229:C123",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2230,
+      "text": "// created, so we can remove these when undoing.",
+      "marker": "project_panel.rs:L2230:C124",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2241,
+      "text": "// Record the directory creations shallowest-first, then the rename,",
+      "marker": "project_panel.rs:L2241:C125",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2242,
+      "text": "// so undoing reverses them in the right order.",
+      "marker": "project_panel.rs:L2242:C126",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2279,
+      "text": "// Only recording changes in included files as otherwise",
+      "marker": "project_panel.rs:L2279:C127",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2280,
+      "text": "// undoing some operations would fail, as",
+      "marker": "project_panel.rs:L2280:C128",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2281,
+      "text": "// `Worktree::entry_for_path` would return `None` for",
+      "marker": "project_panel.rs:L2281:C129",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2282,
+      "text": "// excluded paths.",
+      "marker": "project_panel.rs:L2282:C130",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2283,
+      "text": "// In the future we can look into adding support for recording",
+      "marker": "project_panel.rs:L2283:C131",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2284,
+      "text": "// changes in excluded paths, but that would mean updating",
+      "marker": "project_panel.rs:L2284:C132",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2285,
+      "text": "// methods that rely on `EntryId` to now rely on the actual",
+      "marker": "project_panel.rs:L2285:C133",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2286,
+      "text": "// paths.",
+      "marker": "project_panel.rs:L2286:C134",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2362,
+      "text": "// If there's no task to be awaited on, it means that the entry, or",
+      "marker": "project_panel.rs:L2362:C135",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2363,
+      "text": "// worktree, were likely already deleted.",
+      "marker": "project_panel.rs:L2363:C136",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2605,
+      "text": "// Folders have no extension, so select the whole name. Only",
+      "marker": "project_panel.rs:L2605:C137",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2606,
+      "text": "// files keep their extension unselected for quick renames.",
+      "marker": "project_panel.rs:L2606:C138",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2832,
+      "text": "/// Builds the confirmation prompt shared by direct removal and undo/redo.",
+      "marker": "project_panel.rs:L2832:C139",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2833,
+      "text": "///",
+      "marker": "project_panel.rs:L2833:C140",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2834,
+      "text": "/// The `names` slice must contain every path being removed, and this",
+      "marker": "project_panel.rs:L2834:C141",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2835,
+      "text": "/// function will apply markdown formatting and display truncation. The",
+      "marker": "project_panel.rs:L2835:C142",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2836,
+      "text": "/// `dirty_buffers` parameter should be the number of those paths that have",
+      "marker": "project_panel.rs:L2836:C143",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2837,
+      "text": "/// unsaved changes.",
+      "marker": "project_panel.rs:L2837:C144",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2900,
+      "text": "// TODO(yara|dino): trashing and deleting are conceptually distinct, even",
+      "marker": "project_panel.rs:L2900:C145",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2901,
+      "text": "// more so with the fact that trashing can now be undone, whereas deleting",
+      "marker": "project_panel.rs:L2901:C146",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2902,
+      "text": "// cannot.",
+      "marker": "project_panel.rs:L2902:C147",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2903,
+      "text": "// Worth splitting them, and exploring dropping the trash confirmation now",
+      "marker": "project_panel.rs:L2903:C148",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 2904,
+      "text": "// that trash is undoable.",
+      "marker": "project_panel.rs:L2904:C149",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3030,
+      "text": "/// Displays a toast notification, informing that the application was not",
+      "marker": "project_panel.rs:L3030:C150",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3031,
+      "text": "/// able to delete/trash some of the files the user intended to",
+      "marker": "project_panel.rs:L3031:C151",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3032,
+      "text": "/// delete/trash.",
+      "marker": "project_panel.rs:L3032:C152",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3102,
+      "text": "// Remove all siblings that are being deleted except the last marked entry",
+      "marker": "project_panel.rs:L3102:C153",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3143,
+      "text": "// No neighbour sibling found, fall back to parent",
+      "marker": "project_panel.rs:L3143:C154",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3615,
+      "text": "// If we're pasting into a file, or a directory into itself, go up one level.",
+      "marker": "project_panel.rs:L3615:C155",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3705,
+      "text": "// Convert the clipboard cut entry to a copy entry after the first paste.",
+      "marker": "project_panel.rs:L3705:C156",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3801,
+      "text": "// update selection",
+      "marker": "project_panel.rs:L3801:C157",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3811,
+      "text": "// open entry if not dir, setting is enabled, and only focus if rename is not pending",
+      "marker": "project_panel.rs:L3811:C158",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3856,
+      "text": "// Collect file entries with their worktree_id, path, and relative path for destination",
+      "marker": "project_panel.rs:L3856:C159",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3857,
+      "text": "// For directories, we collect all files under them recursively",
+      "marker": "project_panel.rs:L3857:C160",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3870,
+      "text": "// Single file: use just the filename",
+      "marker": "project_panel.rs:L3870:C161",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3882,
+      "text": "// Directory: collect all files recursively, preserving relative paths",
+      "marker": "project_panel.rs:L3882:C162",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3890,
+      "text": "// Use traverse_from_path to iterate all entries under this directory",
+      "marker": "project_panel.rs:L3890:C163",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3893,
+      "text": "// Stop when we're no longer under the directory",
+      "marker": "project_panel.rs:L3893:C164",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3899,
+      "text": "// Calculate relative path from the directory root",
+      "marker": "project_panel.rs:L3899:C165",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3944,
+      "text": "// Show initial toast",
+      "marker": "project_panel.rs:L3944:C166",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3960,
+      "text": "// Update progress toast",
+      "marker": "project_panel.rs:L3960:C167",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3979,
+      "text": "// Create parent directories if needed",
+      "marker": "project_panel.rs:L3979:C168",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 3995,
+      "text": "// Show completion toast",
+      "marker": "project_panel.rs:L3995:C169",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 4246,
+      "text": "// entry is a file, use its parent directory",
+      "marker": "project_panel.rs:L4246:C170",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 4250,
+      "text": "// File at root, open search with empty filter",
+      "marker": "project_panel.rs:L4250:C171",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 4422,
+      "text": "// Default to using just the selected item when nothing is marked.",
+      "marker": "project_panel.rs:L4422:C172",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 4427,
+      "text": "// Allow operating on the selected item even when something else is marked,",
+      "marker": "project_panel.rs:L4427:C173",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 4428,
+      "text": "// making it easier to perform one-off actions without clearing a mark.",
+      "marker": "project_panel.rs:L4428:C174",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 4434,
+      "text": "// Return only marked entries since we've already handled special cases where",
+      "marker": "project_panel.rs:L4434:C175",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 4435,
+      "text": "// only selection should take precedence. At this point, marked entries may or",
+      "marker": "project_panel.rs:L4435:C176",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 4436,
+      "text": "// may not include the current selection, which is intentional.",
+      "marker": "project_panel.rs:L4436:C177",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 4446,
+      "text": "/// Finds the currently selected subentry for a given leaf entry id. If a given entry",
+      "marker": "project_panel.rs:L4446:C178",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 4447,
+      "text": "/// has no ancestors, the project entry ID that's passed in is returned as-is.",
+      "marker": "project_panel.rs:L4447:C179",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 4469,
+      "text": "/// Compared to selected_entry, this function resolves to the currently",
+      "marker": "project_panel.rs:L4469:C180",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 4470,
+      "text": "/// selected subentry if dir auto-folding is enabled.",
+      "marker": "project_panel.rs:L4470:C181",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 4748,
+      "text": "// A remote host sends a directory it has not loaded yet as `Dir`,",
+      "marker": "project_panel.rs:L4748:C182",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 4749,
+      "text": "// so only a local one counts.",
+      "marker": "project_panel.rs:L4749:C183",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 4751,
+      "text": "// A missing chevron reads as \"empty\", so a directory keeps it until",
+      "marker": "project_panel.rs:L4751:C184",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 4752,
+      "text": "// it is loaded.",
+      "marker": "project_panel.rs:L4752:C185",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 4847,
+      "text": "// The first time a worktree's root entry becomes available,",
+      "marker": "project_panel.rs:L4847:C186",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 4848,
+      "text": "// mark that root entry as expanded.",
+      "marker": "project_panel.rs:L4848:C187",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 5327,
+      "text": "// update selection",
+      "marker": "project_panel.rs:L5327:C188",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 5335,
+      "text": "// if only one entry was dragged and it was disambiguated, open the rename editor",
+      "marker": "project_panel.rs:L5335:C189",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 5354,
+      "text": "// For folded selections, track the leaf suffix relative to the resolved",
+      "marker": "project_panel.rs:L5354:C190",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 5355,
+      "text": "// entry so we can refresh it after the move completes.",
+      "marker": "project_panel.rs:L5355:C191",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 5388,
+      "text": "// Capture old paths before moving so we can record undo operations.",
+      "marker": "project_panel.rs:L5388:C192",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 5460,
+      "text": "// Await all move tasks and collect successful results",
+      "marker": "project_panel.rs:L5460:C193",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 5491,
+      "text": "// For folded selections, we need to refresh the leaf paths (with suffixes)",
+      "marker": "project_panel.rs:L5491:C194",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 5492,
+      "text": "// because they may not be indexed yet after the parent directory was moved.",
+      "marker": "project_panel.rs:L5492:C195",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 5493,
+      "text": "// First collect the paths to refresh, then refresh them.",
+      "marker": "project_panel.rs:L5493:C196",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 5997,
+      "text": "// Skip the entry itself",
+      "marker": "project_panel.rs:L5997:C197",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6023,
+      "text": "// Always highlight directory or parent directory if it's file",
+      "marker": "project_panel.rs:L6023:C198",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6044,
+      "text": "// In case of single item drag, we do not highlight existing",
+      "marker": "project_panel.rs:L6044:C199",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6045,
+      "text": "// directory which item belongs too",
+      "marker": "project_panel.rs:L6045:C200",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6055,
+      "text": "// Do not highlight active entry parent",
+      "marker": "project_panel.rs:L6055:C201",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6060,
+      "text": "// Do not highlight active entry sibling files",
+      "marker": "project_panel.rs:L6060:C202",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6067,
+      "text": "// Always highlight directory or parent directory if it's file",
+      "marker": "project_panel.rs:L6067:C203",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6083,
+      "text": "// Always highlight for multiple entries",
+      "marker": "project_panel.rs:L6083:C204",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6088,
+      "text": "// Since root will always have empty relative path",
+      "marker": "project_panel.rs:L6088:C205",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6101,
+      "text": "// If parent is empty, check if different worktree",
+      "marker": "project_panel.rs:L6101:C206",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6225,
+      "text": "// Highlight if same entry or it's children",
+      "marker": "project_panel.rs:L6225:C207",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6323,
+      "text": "// Entry responsible for setting drag target is also responsible to",
+      "marker": "project_panel.rs:L6323:C208",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6324,
+      "text": "// clear it up after drag is out of bounds",
+      "marker": "project_panel.rs:L6324:C209",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6382,
+      "text": "// Entry responsible for setting drag target is also responsible to",
+      "marker": "project_panel.rs:L6382:C210",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6383,
+      "text": "// clear it up after drag is out of bounds",
+      "marker": "project_panel.rs:L6383:C211",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6603,
+      "text": "// move down by 1px so that clicked item",
+      "marker": "project_panel.rs:L6603:C212",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6604,
+      "text": "// don't count as sticky anymore",
+      "marker": "project_panel.rs:L6604:C213",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6756,
+      "text": "// The chevron already fills this slot; a spacer would double its width.",
+      "marker": "project_panel.rs:L6756:C214",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6835,
+      "text": "// Stop propagation to prevent the catch-all context menu for the project",
+      "marker": "project_panel.rs:L6835:C215",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6836,
+      "text": "// panel from being deployed.",
+      "marker": "project_panel.rs:L6836:C216",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6838,
+      "text": "// Some context menu actions apply to all marked entries. If the user",
+      "marker": "project_panel.rs:L6838:C217",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6839,
+      "text": "// right-clicks on an entry that is not marked, they may not realize the",
+      "marker": "project_panel.rs:L6839:C218",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6840,
+      "text": "// action applies to multiple entries. To avoid inadvertent changes, all",
+      "marker": "project_panel.rs:L6840:C219",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6841,
+      "text": "// entries are unmarked.",
+      "marker": "project_panel.rs:L6841:C220",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 6861,
+      "text": "// Used px over rem so that it doesn't change with font size",
+      "marker": "project_panel.rs:L6861:C221",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7157,
+      "text": "// Without a folder icon, the chevron is all that tells a folder from a file.",
+      "marker": "project_panel.rs:L7157:C222",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7214,
+      "text": "// Only `both` makes a directory two glyphs wide, leaving file icons under the",
+      "marker": "project_panel.rs:L7214:C223",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7215,
+      "text": "// folder chevrons unless files hold that width open too.",
+      "marker": "project_panel.rs:L7215:C224",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7332,
+      "text": "// Find the parent entry of the indent guide, this will either be the",
+      "marker": "project_panel.rs:L7332:C225",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7333,
+      "text": "// expanded folder we have selected, or the parent of the currently",
+      "marker": "project_panel.rs:L7333:C226",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7334,
+      "text": "// selected file/collapsed directory",
+      "marker": "project_panel.rs:L7334:C227",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7374,
+      "text": "// Calculate the actual depth of the entry, taking into account that directories can be auto-folded.",
+      "marker": "project_panel.rs:L7374:C228",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7385,
+      "text": "// Find matches that are either an exact match, partially on screen, or inside the enclosing indent",
+      "marker": "project_panel.rs:L7385:C229",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7463,
+      "text": "// already checked if non empty above",
+      "marker": "project_panel.rs:L7463:C230",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7528,
+      "text": "/// A single-file worktree's root entry has an empty path, so its name is the worktree's root name.",
+      "marker": "project_panel.rs:L7528:C231",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7571,
+      "text": "// Trashing, undo, and redo rely on the `TrashProjectEntry` and",
+      "marker": "project_panel.rs:L7571:C232",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7572,
+      "text": "// `RestoreProjectEntry` messages, which older collab hosts can't",
+      "marker": "project_panel.rs:L7572:C233",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7573,
+      "text": "// decode, with the operation silently never completing. As such, we",
+      "marker": "project_panel.rs:L7573:C234",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7574,
+      "text": "// keep all three disabled for collab guests. Trashing is already",
+      "marker": "project_panel.rs:L7574:C235",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7575,
+      "text": "// disabled in collab today, so existing users will not lose any",
+      "marker": "project_panel.rs:L7575:C236",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7576,
+      "text": "// functionality and the plan is to eventually remove this check, once a",
+      "marker": "project_panel.rs:L7576:C237",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7577,
+      "text": "// considerable portion of collab hosts had the chance to upgrade to a",
+      "marker": "project_panel.rs:L7577:C238",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7578,
+      "text": "// version that understands these messages.",
+      "marker": "project_panel.rs:L7578:C239",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7597,
+      "text": "// Refresh cursor only when an actual drag happens,",
+      "marker": "project_panel.rs:L7597:C240",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7598,
+      "text": "// because modifiers are not updated when the cursor is not moved.",
+      "marker": "project_panel.rs:L7598:C241",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7616,
+      "text": "// How far along in the project panel is our cursor? (0. is the top of a list, 1. is the bottom)",
+      "marker": "project_panel.rs:L7616:C242",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7619,
+      "text": "// We want the scrolling to be a bit faster when the cursor is closer to the edge of a list.",
+      "marker": "project_panel.rs:L7619:C243",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7620,
+      "text": "// These pixels offsets were picked arbitrarily.",
+      "marker": "project_panel.rs:L7620:C244",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7984,
+      "text": "// `block_mouse_except_scroll` prevents the dock's own",
+      "marker": "project_panel.rs:L7984:C245",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7985,
+      "text": "// focus-follows-mouse hover handler from seeing this area,",
+      "marker": "project_panel.rs:L7985:C246",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 7986,
+      "text": "// so handle it here directly.",
+      "marker": "project_panel.rs:L7986:C247",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 8100,
+      "text": "// When deploying the context menu anywhere below the last project entry,",
+      "marker": "project_panel.rs:L8100:C248",
+      "v_file": "projectpanel/source_comments.v"
+    },
+    {
+      "source_line": 8101,
+      "text": "// act as if the user clicked the root of the last worktree.",
+      "marker": "project_panel.rs:L8101:C249",
+      "v_file": "projectpanel/source_comments.v"
+    }
+  ]
+}

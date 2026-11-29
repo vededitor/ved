@@ -23,6 +23,9 @@ import gitgraph
 import agentthread
 import markdownview
 import projectsearch
+import projectpanel
+import sidebar
+import multibuffer
 
 fn main() {
 	$if !ownership ? {
@@ -31,6 +34,9 @@ fn main() {
 	println(workspacepane.example_summary())
 	println(acpv2.example_summary())
 	println(gitgraph.example_summary())
+	println(projectpanel.example_summary())
+	println(sidebar.example_summary())
+	println(multibuffer.example_summary())
 	mut thread_runtime := agentthread.ThreadRuntime{ project: agentthread.ProjectState{ snapshot_ready: true } }
 	mut native_thread := agentthread.new_thread(none, mut thread_runtime)
 	native_thread.set_summarization_model(agentthread.LanguageModel{ provider: 'example', id: 'summary', name: 'Example summarizer' }, mut thread_runtime)

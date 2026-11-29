@@ -419,5 +419,11 @@ if __name__=='__main__':
         check_parallel_port_comments('markdownview','markdown',176,5422,3),
         check('projectsearch','project_search_translation_map.json','project_search_source_inventory.json',expected_production_count=127),
         check_parallel_port_comments('projectsearch','project_search',63,3547,2),
+        check('projectpanel','project_panel_translation_map.json','project_panel_source_inventory.json',expected_production_count=198),
+        check_ranked_comments_and_macros('projectpanel','project_panel','project_panel.rs',249,8461,minimum_macros=1),
+        check('sidebar','sidebar_translation_map.json','sidebar_source_inventory.json',expected_production_count=204),
+        check_ranked_comments_and_macros('sidebar','sidebar','sidebar.rs',260,8692,minimum_macros=2),
+        check('multibuffer','multi_buffer_translation_map.json','multi_buffer_source_inventory.json',expected_production_count=421),
+        check_ranked_comments_and_macros('multibuffer','multi_buffer','multi_buffer.rs',187,8564),
     ]
     sys.exit(0 if all(results) else 1)

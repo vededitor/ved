@@ -1,6 +1,6 @@
 Module {
 	name: 'zed_v'
-	description: 'Ownership-checked V translations of twenty-three Zed sources, including agent threads, Markdown rendering, project search, workspace panes, ACP v2 and Git graph'
-	version: '0.24.1'
+	description: 'Ownership-checked V translations of twenty-six Zed sources, including Project Panel, Sidebar and MultiBuffer'
+	version: '0.27.0'
 	license: 'GPL-3.0-or-later'
 }

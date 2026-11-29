@@ -1,0 +1,122 @@
+{
+  "source": "crates/sidebar/src/sidebar.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "render_action_bindings": [
+    {
+      "source_action": "SelectNext",
+      "v_dispatch_kind": "select_next"
+    },
+    {
+      "source_action": "SelectPrevious",
+      "v_dispatch_kind": "select_previous"
+    },
+    {
+      "source_action": "MoveDown",
+      "v_dispatch_kind": "editor_move_down"
+    },
+    {
+      "source_action": "MoveUp",
+      "v_dispatch_kind": "editor_move_up"
+    },
+    {
+      "source_action": "SelectFirst",
+      "v_dispatch_kind": "select_first"
+    },
+    {
+      "source_action": "SelectLast",
+      "v_dispatch_kind": "select_last"
+    },
+    {
+      "source_action": "Confirm",
+      "v_dispatch_kind": "confirm"
+    },
+    {
+      "source_action": "SelectChild",
+      "v_dispatch_kind": "expand"
+    },
+    {
+      "source_action": "SelectParent",
+      "v_dispatch_kind": "collapse"
+    },
+    {
+      "source_action": "ToggleFold",
+      "v_dispatch_kind": "toggle_fold"
+    },
+    {
+      "source_action": "FoldAll",
+      "v_dispatch_kind": "fold_all"
+    },
+    {
+      "source_action": "UnfoldAll",
+      "v_dispatch_kind": "unfold_all"
+    },
+    {
+      "source_action": "Cancel",
+      "v_dispatch_kind": "cancel"
+    },
+    {
+      "source_action": "ArchiveSelectedThread",
+      "v_dispatch_kind": "archive_selected"
+    },
+    {
+      "source_action": "RenameSelectedThread",
+      "v_dispatch_kind": "rename_selected"
+    },
+    {
+      "source_action": "NewThreadInGroup",
+      "v_dispatch_kind": "new_thread_in_group"
+    },
+    {
+      "source_action": "NewTerminalThread",
+      "v_dispatch_kind": "new_terminal"
+    },
+    {
+      "source_action": "ToggleThreadHistory",
+      "v_dispatch_kind": "toggle_archive"
+    },
+    {
+      "source_action": "FocusSidebarFilter",
+      "v_dispatch_kind": "focus_filter"
+    },
+    {
+      "source_action": "ToggleThreadSwitcher",
+      "v_dispatch_kind": "toggle_switcher"
+    },
+    {
+      "source_action": "NextProject",
+      "v_dispatch_kind": "next_project"
+    },
+    {
+      "source_action": "PreviousProject",
+      "v_dispatch_kind": "previous_project"
+    },
+    {
+      "source_action": "NextThread",
+      "v_dispatch_kind": "next_thread"
+    },
+    {
+      "source_action": "PreviousThread",
+      "v_dispatch_kind": "previous_thread"
+    },
+    {
+      "source_action": "OpenRecent",
+      "v_dispatch_kind": "recent_projects"
+    }
+  ],
+  "additional_dispatch": [
+    "Sidebar.dispatch_event",
+    "Sidebar.dispatch_binding",
+    "Sidebar.open_menu",
+    "Sidebar.complete_request",
+    "Sidebar.run_deferred"
+  ],
+  "event_order_contracts": [
+    "ActiveWorkspaceChanged: sync panel, replace archived thread, schedule rebuild.",
+    "Filter edit: nonempty query clears selection, replacement update task selects first row after rebuilding.",
+    "Open failed/cancelled: connection modal dismissal precedes failure cleanup; clear only matching pending activation.",
+    "Workspace removal: wait for removal permission, then each already-started item-close task, then captured finish closure.",
+    "Worktree switch menu: first deferred turn dismisses menu, second turn opens picker.",
+    "Switcher: install subscriptions and overlay before replaying construction preview; dismissal restores captured active state.",
+    "Archive roots: persist, cancellation check, remove; reverse rollback on cancellation/failure."
+  ]
+}

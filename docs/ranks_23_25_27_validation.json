@@ -1,0 +1,504 @@
+{
+  "batch": [
+    23,
+    25,
+    27
+  ],
+  "validated_at_utc": "2026-11-29T16:53:32.582940+00:00",
+  "source_repository": "https://github.com/zed-industries/zed",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "base_repository_commit": "d97c42caedc9814c88b81e0441c35edb6025f339",
+  "repository_source_count": 26,
+  "repository_module_count": 25,
+  "compiler": {
+    "version": "V 0.5.2",
+    "revision": "7fc0a72b4dedc8855ccb539f41831ba0ecb49a76",
+    "binary": "v_ownership_serial",
+    "sha256": "fb6c546ffc4e769375fb6a9f5d89e59268dcd27dbde2c9d22274f8b4ccf50cfe",
+    "bootstrap_flags": [
+      "-d",
+      "ownership",
+      "-gc",
+      "none",
+      "-prealloc",
+      "-nocache",
+      "-no-parallel"
+    ],
+    "target_flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel"
+    ],
+    "existing_patches": {
+      "scripts/toolchain/v-prealloc-map-rehash.patch": "fe331569a25bb7a316fe4feea0ed5b33d8f2a2eaa6f4f5e223dcc498f79c2ba5",
+      "scripts/toolchain/v-serial-instance-check.patch": "023f1515a665232be8b8157178d1453877190eed063d977b05c69e29f7288653"
+    }
+  },
+  "source_fingerprint_algorithm": "SHA-256 over sorted repository-relative UTF-8 path + NUL + file bytes + NUL for each file",
+  "modules": [
+    {
+      "rank": 23,
+      "module": "projectpanel",
+      "source": "crates/project_panel/src/project_panel.rs",
+      "source_sha256": "8d6614c543bd6d2b44e48abd648bd5dc2c8dc12897baee251a4161d2f41d6ee3",
+      "source_bytes": 347068,
+      "source_lines": 8461,
+      "production_function_bodies": 198,
+      "interface_declarations": 0,
+      "preserved_comments": 249,
+      "excluded_test_helpers": 0,
+      "test_count": 16,
+      "independent_source_inventory_matches": true,
+      "source_stable_during_validation": true,
+      "source_fingerprint": "575ba4975ad2c445e0f44396addb8ae87e0a17a503703adec76dcf6697458dd8",
+      "source_hashes": {
+        "projectpanel/actions.v": "445a8e89c8c82c9e1197878454518cc6503549065cdf72484660953112cd5e25",
+        "projectpanel/actions_generated.v": "54218b1feb867e094e4eb13cb68bd97a18ab640ffaa4900d07d4c605e3ab8149",
+        "projectpanel/core.v": "29fe0f545608e39e3513ddce2e2736f2bd86d3d4228eb2f69536f5cf948ca57a",
+        "projectpanel/drag.v": "5a36ab981214474f452f696e2b83a11e7a7b38eae6d2fc21a1242104c5ab6dfa",
+        "projectpanel/editing.v": "0ab01173a1faf2bfd6f35fd1b05cc05d1806111ebf9b28d604c56c7c45c1f798",
+        "projectpanel/entries.v": "c61371552b77012ca347a892adeb8101bcb4becb18d132084622e106dc226053",
+        "projectpanel/example.v": "3e0aa1497e88fbd1e2bb5c62019539fa2805e03a104b93b895066e9525c5da16",
+        "projectpanel/menus.v": "7721781cb9ed19f0c79857ece8bd3bdd5cf2b33be1fc1f1e6e7c7375dde06ed8",
+        "projectpanel/navigation.v": "4ea51e0e4a6215a816463dd36156073641b949d29fecea0b6d008581f4848fd4",
+        "projectpanel/project_panel_test.v": "f43822d52982d1cebaa9b69a4ba22bca2fb1b965f18c9b954ba90d30cb1b9534",
+        "projectpanel/removal.v": "b89cd7a63902225fcbb0110ef491a422939afd6c28becf3d134045a3306d7f35",
+        "projectpanel/render.v": "4e02c753180ce4463c693279a595f4fac5d4e3b8347370b9e6c2e12f5a22bbf7",
+        "projectpanel/render_callbacks.v": "9f0f7bfb0fba47e32e1441a4ed49abece05049cf0edc2ed62fba938092ef85be",
+        "projectpanel/render_entries.v": "698103bddabeb3cbf902f83448b8a6c709647122212ef347099e44dbf0f810d9",
+        "projectpanel/source_comments.v": "0241e782ea6fd6cc7f7a4c4d13ac52c2a21f9792fa70fa2d19d457092cf61770",
+        "projectpanel/support.v": "6fcd236cf4322b2bf163b3103e4a5d7aa7726147949c27aade403fc24a2fd60b",
+        "projectpanel/types.v": "430fbe991d13f27470818372d9e8dae76a1c1ba20346d4e9bb00071151c1ead9",
+        "projectpanel/ui_types.v": "2ae34bd3ee0e12299f8ac62a972ef00b3234cf354ff72394322fe3604d6d6d8f"
+      },
+      "native_library_sha256": "5374224b8ede3dc84cb08da233ed5eb58e3e0eac7bd88a3bc2c24fe7df69f15d",
+      "steps": [
+        {
+          "name": "check",
+          "argv": [
+            "$V_COMPILER",
+            "-ownership",
+            "-enable-globals",
+            "-nocache",
+            "-no-parallel",
+            "-check",
+            "-shared",
+            "projectpanel"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.668,
+          "errors": 0,
+          "warnings": 0,
+          "notices": 0,
+          "runtime_failure_diagnostic": false,
+          "log": "ranks_23_25_27_projectpanel_check.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "library",
+          "argv": [
+            "$V_COMPILER",
+            "-ownership",
+            "-enable-globals",
+            "-nocache",
+            "-no-parallel",
+            "-shared",
+            "-o",
+            "build/libprojectpanel.so",
+            "projectpanel"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 2.22,
+          "errors": 0,
+          "warnings": 0,
+          "notices": 0,
+          "runtime_failure_diagnostic": false,
+          "log": "ranks_23_25_27_projectpanel_library.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "project_panel_test_compile",
+          "argv": [
+            "$V_COMPILER",
+            "-ownership",
+            "-enable-globals",
+            "-nocache",
+            "-no-parallel",
+            "-o",
+            "build/projectpanel_project_panel_test",
+            "projectpanel/project_panel_test.v"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 3.634,
+          "errors": 0,
+          "warnings": 0,
+          "notices": 0,
+          "runtime_failure_diagnostic": false,
+          "log": "ranks_23_25_27_projectpanel_project_panel_test_compile.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "project_panel_test_run",
+          "argv": [
+            "build/projectpanel_project_panel_test"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.008,
+          "errors": 0,
+          "warnings": 0,
+          "notices": 0,
+          "runtime_failure_diagnostic": false,
+          "log": "ranks_23_25_27_projectpanel_project_panel_test_run.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "rank": 25,
+      "module": "sidebar",
+      "source": "crates/sidebar/src/sidebar.rs",
+      "source_sha256": "611e35ab053c2b3d431349a23d02c0ec6fc021c5af55ed60d788c3723a175f08",
+      "source_bytes": 340717,
+      "source_lines": 8692,
+      "production_function_bodies": 204,
+      "interface_declarations": 0,
+      "preserved_comments": 260,
+      "excluded_test_helpers": 2,
+      "test_count": 20,
+      "independent_source_inventory_matches": true,
+      "source_stable_during_validation": true,
+      "source_fingerprint": "7bee30a177307d96c2fac676ca0ecf724b153ee1a7755fe64cd27c98747ffc75",
+      "source_hashes": {
+        "sidebar/actions.v": "01d305d1acf936deb49b59a7c8cdd574f54c2d4967f699c3a44a46386e8e1f6e",
+        "sidebar/adapters.v": "0c7d34682535cb57982e0abd3a68e080258b57434a6c4e85e26b15cc97df4286",
+        "sidebar/archive.v": "6a94653c9b50120ebcf19a9b9c081cb6400fd6bb403bc5180040cfc7d7a0d760",
+        "sidebar/debug.v": "9aec721510579f02f1ee0ebc2956c455f799f5c6f9669c2f74cd0528aea7a2f1",
+        "sidebar/helpers.v": "fe7e9a8594180e1478f3081f1622246f269207b15ef375ee44cedfd8ccf7ee3d",
+        "sidebar/rebuild.v": "01473dd80ff0f3665cee4a1fa18bee4ef60b0a589e625deaf79b821481776cf1",
+        "sidebar/render.v": "a70c68c51ec5d4ae1eaf0dfca07a920b9c2ef49b5c6d777a80a72d3743ee293e",
+        "sidebar/render_types.v": "aaa13e2d320975b6509b00113b8ea788126b49c0eceb1e30d9b477558d2e96cd",
+        "sidebar/sidebar.v": "7a3555f4bfe98d6f68efd5b3e54dc667303d5d94ee529f9d58a56985b6163246",
+        "sidebar/sidebar_test.v": "7dac683ace371c6213a32a6441e91ec53f8b4672b9fbabcc17bce1bfa3d8b4ee",
+        "sidebar/snapshots.v": "915c28a1bfdd7fcac5f57e1b8941bf7a3a03a55d82f34fa3ba6427aa6f127b32",
+        "sidebar/source_comments.v": "a62bd199a682bf32b0964b801da6146226d5f99cf893d020694d10da45e45218",
+        "sidebar/switcher.v": "8e55625da8f1ea15529aed9e9824c704815202311ea769447ace983227f24cc2",
+        "sidebar/tasks.v": "c323ded95d2d07c22cd49b11e50f79cfd46f97b30d790b1024c46da73d5b2fbc",
+        "sidebar/types.v": "9d3ee1f774ba4d44cba6e53ff349520f08327405e6d01f780c49d607713be2ef",
+        "sidebar/view.v": "7701051f6a228f6b1215fcf169568170eaafe647ef565c94ed1c3c72c7ce3f93"
+      },
+      "native_library_sha256": "d7001fa3bb62ac8957f77265583b7b077f4fb326275add48b22e5bcbe84b2fd6",
+      "steps": [
+        {
+          "name": "check",
+          "argv": [
+            "$V_COMPILER",
+            "-ownership",
+            "-enable-globals",
+            "-nocache",
+            "-no-parallel",
+            "-check",
+            "-shared",
+            "sidebar"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 3.724,
+          "errors": 0,
+          "warnings": 0,
+          "notices": 3,
+          "runtime_failure_diagnostic": false,
+          "log": "ranks_23_25_27_sidebar_check.log",
+          "log_sha256": "e369ba0ac4e0ed0725af4175bfc8080736fad996e6b6f3da326c6f6a49869cab"
+        },
+        {
+          "name": "library",
+          "argv": [
+            "$V_COMPILER",
+            "-ownership",
+            "-enable-globals",
+            "-nocache",
+            "-no-parallel",
+            "-shared",
+            "-o",
+            "build/libsidebar.so",
+            "sidebar"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.994,
+          "errors": 0,
+          "warnings": 0,
+          "notices": 3,
+          "runtime_failure_diagnostic": false,
+          "log": "ranks_23_25_27_sidebar_library.log",
+          "log_sha256": "e369ba0ac4e0ed0725af4175bfc8080736fad996e6b6f3da326c6f6a49869cab"
+        },
+        {
+          "name": "sidebar_test_compile",
+          "argv": [
+            "$V_COMPILER",
+            "-ownership",
+            "-enable-globals",
+            "-nocache",
+            "-no-parallel",
+            "-o",
+            "build/sidebar_sidebar_test",
+            "sidebar/sidebar_test.v"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 9.001,
+          "errors": 0,
+          "warnings": 0,
+          "notices": 3,
+          "runtime_failure_diagnostic": false,
+          "log": "ranks_23_25_27_sidebar_sidebar_test_compile.log",
+          "log_sha256": "e369ba0ac4e0ed0725af4175bfc8080736fad996e6b6f3da326c6f6a49869cab"
+        },
+        {
+          "name": "sidebar_test_run",
+          "argv": [
+            "build/sidebar_sidebar_test"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.01,
+          "errors": 0,
+          "warnings": 0,
+          "notices": 0,
+          "runtime_failure_diagnostic": false,
+          "log": "ranks_23_25_27_sidebar_sidebar_test_run.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "rank": 27,
+      "module": "multibuffer",
+      "source": "crates/multi_buffer/src/multi_buffer.rs",
+      "source_sha256": "3d16e03b46f1534ed0c308d7797935f203a3ccb00aae272779eadd949f0e7a3f",
+      "source_bytes": 315775,
+      "source_lines": 8564,
+      "production_function_bodies": 413,
+      "interface_declarations": 8,
+      "preserved_comments": 187,
+      "excluded_test_helpers": 11,
+      "test_count": 44,
+      "independent_source_inventory_matches": true,
+      "source_stable_during_validation": true,
+      "source_fingerprint": "38f783e7a698bf739bdd5a8067823f8039caade4eb79d8b3d3d2d0bb0c12df67",
+      "source_hashes": {
+        "multibuffer/anchors.v": "3bd5e899b3d1262db697eecbb63324505b307ec8c971f50e1e11f2d0159ef2f0",
+        "multibuffer/chunks.v": "803ec62e755dedfc8043d69c610f5242892daa8fe7f616d55c5c3e95093f5318",
+        "multibuffer/core_test.v": "9f8a2c96440f2d6591164d3154d099f6a5b7e1c27579abb2179ca08ade2451b3",
+        "multibuffer/cursor.v": "28f6114bc4edd0e2a85ea72dd44add06122265cf5c5e2e7ae35059017df4beda",
+        "multibuffer/diff_transforms.v": "7965b46f6a26f2b1b6e596bc18a76362d3897e2b50f4d350c385e59edf556394",
+        "multibuffer/diffs.v": "0f4c3c408716d7ed44a9ac0d92639b326041bef0ce753671fb07659252924956",
+        "multibuffer/dimensions.v": "a09708de0ffe23d6488ba878f28a9030bfcb405bc4405bfee374377b5b83af1a",
+        "multibuffer/edits.v": "2ccec7cea7e88776b662ce76f6861de2525fdb05c16b3bdb8e459a4ec50d8e3f",
+        "multibuffer/metadata.v": "4cc8a39c5fe2802777d39266ba1732f84e4aa845a82ec4c6d684182251526bd6",
+        "multibuffer/metadata_test.v": "eb1e87dd60363c43f2046496312ed85829b0c517d0b4ee6420f4b41693450eeb",
+        "multibuffer/metadata_types.v": "c1a2cffe3340c047f9951ba6fe37f4d594df78edeb0fdeb0e9152a6bc4655e60",
+        "multibuffer/ranges.v": "b6ec67ea07daffc71f0e0deb50b27b998a4a7421eda3a4daf918e69a6f70aefb",
+        "multibuffer/runtime.v": "c40dace2ea6e3878f7cf0c87642f42699ed1a22cec8153d90b8438036e023fec",
+        "multibuffer/source_comments.v": "95bb59c6adf2f067fe67646890389e72ff04e5d256e2179619e8caf0c450c57d",
+        "multibuffer/text.v": "854e59c979f96afe8d38e8b3bce50660c01ab4dfacfdd2212981ace4c43199ff",
+        "multibuffer/types.v": "1ae584abbf244f28c955c83b2204c55d186f97c37f3519f7cc54429fdc6c0749"
+      },
+      "native_library_sha256": "d23536b55f0ac797e4bf3bcc02213f98087c0c35325ee0d6c64e4d6c6c1cb6c9",
+      "steps": [
+        {
+          "name": "check",
+          "argv": [
+            "$V_COMPILER",
+            "-ownership",
+            "-enable-globals",
+            "-nocache",
+            "-no-parallel",
+            "-check",
+            "-shared",
+            "multibuffer"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.099,
+          "errors": 0,
+          "warnings": 0,
+          "notices": 0,
+          "runtime_failure_diagnostic": false,
+          "log": "ranks_23_25_27_multibuffer_check.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "library",
+          "argv": [
+            "$V_COMPILER",
+            "-ownership",
+            "-enable-globals",
+            "-nocache",
+            "-no-parallel",
+            "-shared",
+            "-o",
+            "build/libmultibuffer.so",
+            "multibuffer"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 8.694,
+          "errors": 0,
+          "warnings": 0,
+          "notices": 0,
+          "runtime_failure_diagnostic": false,
+          "log": "ranks_23_25_27_multibuffer_library.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "core_test_compile",
+          "argv": [
+            "$V_COMPILER",
+            "-ownership",
+            "-enable-globals",
+            "-nocache",
+            "-no-parallel",
+            "-o",
+            "build/multibuffer_core_test",
+            "multibuffer/core_test.v"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 7.25,
+          "errors": 0,
+          "warnings": 0,
+          "notices": 0,
+          "runtime_failure_diagnostic": false,
+          "log": "ranks_23_25_27_multibuffer_core_test_compile.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "core_test_run",
+          "argv": [
+            "build/multibuffer_core_test"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.005,
+          "errors": 0,
+          "warnings": 0,
+          "notices": 0,
+          "runtime_failure_diagnostic": false,
+          "log": "ranks_23_25_27_multibuffer_core_test_run.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "metadata_test_compile",
+          "argv": [
+            "$V_COMPILER",
+            "-ownership",
+            "-enable-globals",
+            "-nocache",
+            "-no-parallel",
+            "-o",
+            "build/multibuffer_metadata_test",
+            "multibuffer/metadata_test.v"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 7.34,
+          "errors": 0,
+          "warnings": 0,
+          "notices": 0,
+          "runtime_failure_diagnostic": false,
+          "log": "ranks_23_25_27_multibuffer_metadata_test_compile.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "metadata_test_run",
+          "argv": [
+            "build/multibuffer_metadata_test"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.007,
+          "errors": 0,
+          "warnings": 0,
+          "notices": 0,
+          "runtime_failure_diagnostic": false,
+          "log": "ranks_23_25_27_multibuffer_metadata_test_run.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "production_function_bodies": 815,
+    "interface_declarations": 8,
+    "production_entries": 823,
+    "preserved_comments": 696,
+    "excluded_test_helpers": 13,
+    "native_regression_tests": 80
+  },
+  "coverage": {
+    "argv": [
+      "python3",
+      "scripts/check_translation.py"
+    ],
+    "exit_code": 0,
+    "source_count": 26,
+    "log_sha256": "6296d30907128a04fd4ecfc5761d04dfa6f7250300e51058a67f027283f755b0"
+  },
+  "format": {
+    "argv": [
+      "v",
+      "fmt",
+      "-verify",
+      "projectpanel",
+      "sidebar",
+      "multibuffer"
+    ],
+    "exit_code": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "combined": {
+    "compiler_sha256": "fb6c546ffc4e769375fb6a9f5d89e59268dcd27dbde2c9d22274f8b4ccf50cfe",
+    "argv": [
+      "$V_COMPILER",
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-o",
+      "build/zed_acp_thread",
+      "."
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 118.454,
+    "max_rss_kib": 5404204,
+    "source_stable": true,
+    "changed_during_build": [],
+    "log_sha256": "d27513c66896138f71e63e440f6c0fa9316d3a730607cf7f878d465c6b20d741",
+    "production_file_count_including_vmod": 676,
+    "source_fingerprint": "d4a7682dc968123b07f3840b8d7f88d33adb844ad6e3bb96e3d7243afad60fe4",
+    "errors": 0,
+    "warnings": 0,
+    "notices": 16,
+    "run": {
+      "argv": [
+        "build/zed_acp_thread"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.02,
+      "log_sha256": "ce98a510a70e5fa4f8f6c935734dead33de36b6dea87581564e071c06a619bd8",
+      "runtime_failure_diagnostic": false,
+      "new_module_output": [
+        "project_panel: 7 subscriptions; 1 native task pending before release; 0 pending after cleanup",
+        "Sidebar width 420 → 320; 1 native request pending before release; 0 pending after shutdown",
+        "multibuffer: one\ntwo, row 1, offset 4"
+      ],
+      "binary_sha256": "2ae468d051eb189b2a6c187ef53db14ff1ffe0e1650d5a04b5ad7dcf69884260"
+    }
+  },
+  "integration_notes": [
+    "Final module and combined builds ran sequentially with the established preallocated ownership compiler.",
+    "An earlier combined build exited 137 while other compilers were active; the cause was not independently confirmed.",
+    "An experimental compiler built with -gc boehm -no-prealloc reported a scope lookup error in unchanged devcontainer source. That mode and its temporary source workaround were discarded.",
+    "No new compiler patches, legacy module changes, or disabled ownership checks are part of this batch.",
+    "A second vfmt pass reflowed two struct literals; their module gates and the combined build were rerun against the final source."
+  ],
+  "limitations": [
+    "Native GPUI, project/worktree, filesystem, database, Git, model, CRDT, language/parser and other sibling-module operations require typed host adapters.",
+    "Default missing adapters report unavailability or preserve pending completion; tests explicitly install fixtures.",
+    "The sum-tree dependency uses ordered arrays and prefix summaries, so lookups are linear.",
+    "The tests exercise translated production behavior; they are not a port of the complete Rust test suites, differential equivalence proof, or full native GUI integration validation."
+  ]
+}

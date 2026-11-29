@@ -1,0 +1,1566 @@
+{
+  "source": "crates/sidebar/src/sidebar.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 94,
+      "text": "/// Creates a new thread in the currently selected or active project group.",
+      "marker": "sidebar.rs:L94:C001",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 96,
+      "text": "/// Toggles between the thread list and the thread history.",
+      "marker": "sidebar.rs:L96:C002",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 104,
+      "text": "/// Dumps multi-workspace state (projects, worktrees, active threads) into a new buffer.",
+      "marker": "sidebar.rs:L104:C003",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 127,
+      "text": "/// Whether `width` came from the user dragging the divider.",
+      "marker": "sidebar.rs:L127:C004",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 128,
+      "text": "///",
+      "marker": "sidebar.rs:L128:C005",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 129,
+      "text": "/// Legacy state recorded every width without this flag. A width other than",
+      "marker": "sidebar.rs:L129:C006",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 130,
+      "text": "/// the old default of 300 pixels still identifies a manual resize. Only",
+      "marker": "sidebar.rs:L130:C007",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 131,
+      "text": "/// that ambiguous default falls back to `agent.threads_sidebar.default_width`.",
+      "marker": "sidebar.rs:L131:C008",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 154,
+      "text": "/// Stable remote identifier, used for matching when thread_id",
+      "marker": "sidebar.rs:L154:C009",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 155,
+      "text": "/// differs (e.g. after cross-window activation creates a new",
+      "marker": "sidebar.rs:L155:C010",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 156,
+      "text": "/// local ThreadId).",
+      "marker": "sidebar.rs:L156:C011",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 223,
+      "text": "/// The paths this entry uses (may point to linked worktrees).",
+      "marker": "sidebar.rs:L223:C012",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 225,
+      "text": "/// The project group this entry belongs to.",
+      "marker": "sidebar.rs:L225:C013",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 230,
+      "text": "/// If the title begins with a decorative prefix (such as a leading emoji,",
+      "marker": "sidebar.rs:L230:C014",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 231,
+      "text": "/// spinner glyph, or symbol the agent prefixed the title with), splits that",
+      "marker": "sidebar.rs:L231:C015",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 232,
+      "text": "/// prefix off so a single representative glyph can be displayed in place of the",
+      "marker": "sidebar.rs:L232:C016",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 233,
+      "text": "/// entry's icon.",
+      "marker": "sidebar.rs:L233:C017",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 260,
+      "text": "/// Picks a single glyph to render as the icon from a detected title prefix.",
+      "marker": "sidebar.rs:L260:C018",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 261,
+      "text": "///",
+      "marker": "sidebar.rs:L261:C019",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 262,
+      "text": "/// We only ever show one glyph, so this makes a best effort to choose a",
+      "marker": "sidebar.rs:L262:C020",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 263,
+      "text": "/// meaningful one by glancing at the leading characters of the prefix:",
+      "marker": "sidebar.rs:L263:C021",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 264,
+      "text": "/// runs of `.` are condensed into a single ellipsis, surrounding ASCII brackets",
+      "marker": "sidebar.rs:L264:C022",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 265,
+      "text": "/// are stripped (so `[!]` yields `!`), and a leading run of the same character",
+      "marker": "sidebar.rs:L265:C023",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 266,
+      "text": "/// is collapsed (so `>>>` yields `>`). The result is the first grapheme cluster",
+      "marker": "sidebar.rs:L266:C024",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 267,
+      "text": "/// of whatever remains, keeping multi-codepoint emoji intact.",
+      "marker": "sidebar.rs:L267:C025",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 274,
+      "text": "// Strip a single pair of surrounding ASCII brackets, e.g. `[!]` -> `!`.",
+      "marker": "sidebar.rs:L274:C026",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 287,
+      "text": "// Condense a leading run of dots (`...`) into a single ellipsis.",
+      "marker": "sidebar.rs:L287:C027",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 292,
+      "text": "// Take the first grapheme cluster so multi-codepoint emoji stay intact.",
+      "marker": "sidebar.rs:L292:C028",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 369,
+      "text": "/// Updates this thread entry with active thread information.",
+      "marker": "sidebar.rs:L369:C029",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 370,
+      "text": "///",
+      "marker": "sidebar.rs:L370:C030",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 371,
+      "text": "/// The existing [`ThreadEntry`] was likely deserialized from the database",
+      "marker": "sidebar.rs:L371:C031",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 372,
+      "text": "/// but if we have a correspond thread already loaded we want to apply the",
+      "marker": "sidebar.rs:L372:C032",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 373,
+      "text": "/// live information.",
+      "marker": "sidebar.rs:L373:C033",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 502,
+      "text": "/// Identity-and-layout key for a [`ListEntry`] used to preserve measured list items",
+      "marker": "sidebar.rs:L502:C034",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 503,
+      "text": "/// across rebuilds. Equal shapes must render to the same height; add any new",
+      "marker": "sidebar.rs:L503:C035",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 504,
+      "text": "/// height-affecting state here.",
+      "marker": "sidebar.rs:L504:C036",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 509,
+      "text": "// Toggles the \"No threads yet\" empty-state row when not collapsed.",
+      "marker": "sidebar.rs:L509:C037",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 511,
+      "text": "// Determines whether the \"No threads yet\" row is rendered (only shown when",
+      "marker": "sidebar.rs:L511:C038",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 512,
+      "text": "// `!is_collapsed && !has_threads`).",
+      "marker": "sidebar.rs:L512:C039",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 529,
+      "text": "// TODO: The mapping from workspace root paths to git repositories needs a",
+      "marker": "sidebar.rs:L529:C040",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 530,
+      "text": "// unified approach across the codebase: this function, `AgentPanel::classify_worktrees`,",
+      "marker": "sidebar.rs:L530:C041",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 531,
+      "text": "// thread persistence (which PathList is saved to the database), and thread",
+      "marker": "sidebar.rs:L531:C042",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 532,
+      "text": "// querying (which PathList is used to read threads back). All of these need",
+      "marker": "sidebar.rs:L532:C043",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 533,
+      "text": "// to agree on how repos are resolved for a given workspace, especially in",
+      "marker": "sidebar.rs:L533:C044",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 534,
+      "text": "// multi-root and nested-repo configurations.",
+      "marker": "sidebar.rs:L534:C045",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 649,
+      "text": "// Before both stores load, every legacy header looks unused and would be replaced.",
+      "marker": "sidebar.rs:L649:C046",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 786,
+      "text": "// Enter runs an entry's handler while the menu is being updated, so dismissing it directly would panic.",
+      "marker": "sidebar.rs:L786:C047",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 864,
+      "text": "// Fall back to showing the worktree name when no branch is",
+      "marker": "sidebar.rs:L864:C048",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 865,
+      "text": "// known; an empty chip would be worse than a mismatched icon.",
+      "marker": "sidebar.rs:L865:C049",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 875,
+      "text": "/// Shows a [`RemoteConnectionModal`] on the given workspace and establishes",
+      "marker": "sidebar.rs:L875:C050",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 876,
+      "text": "/// an SSH connection. Suitable for passing to",
+      "marker": "sidebar.rs:L876:C051",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 877,
+      "text": "/// [`MultiWorkspace::find_or_create_workspace`] as the `connect_remote`",
+      "marker": "sidebar.rs:L877:C052",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 878,
+      "text": "/// argument.",
+      "marker": "sidebar.rs:L878:C053",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 888,
+      "text": "// Per-project-group cache of the remote default branch, used to populate the",
+      "marker": "sidebar.rs:L888:C054",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 889,
+      "text": "// \"Create New Worktree\" submenu without doing git I/O while the menu is open.",
+      "marker": "sidebar.rs:L889:C055",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 895,
+      "text": "// Mirrors the behavior of the worktree picker's \"Create new worktree\" entries.",
+      "marker": "sidebar.rs:L895:C056",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 917,
+      "text": "/// The sidebar re-derives its entire entry list from scratch on every",
+      "marker": "sidebar.rs:L917:C057",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 918,
+      "text": "/// change via `update_entries` → `rebuild_contents`. Avoid adding",
+      "marker": "sidebar.rs:L918:C058",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 919,
+      "text": "/// incremental or inter-event coordination state — if something can",
+      "marker": "sidebar.rs:L919:C059",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 920,
+      "text": "/// be computed from the current world state, compute it in the rebuild.",
+      "marker": "sidebar.rs:L920:C060",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 924,
+      "text": "/// Whether `width` came from the user rather than from",
+      "marker": "sidebar.rs:L924:C061",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 925,
+      "text": "/// `agent.threads_sidebar.default_width`. Only a user-chosen width is persisted, so",
+      "marker": "sidebar.rs:L925:C062",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 926,
+      "text": "/// that changing the setting is not overridden by a width the user never",
+      "marker": "sidebar.rs:L926:C063",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 927,
+      "text": "/// picked. Serialization runs on many triggers besides resizing.",
+      "marker": "sidebar.rs:L927:C064",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 934,
+      "text": "/// The index of the list item that currently has the keyboard focus",
+      "marker": "sidebar.rs:L934:C065",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 935,
+      "text": "///",
+      "marker": "sidebar.rs:L935:C066",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 936,
+      "text": "/// Note: This is NOT the same as the active item.",
+      "marker": "sidebar.rs:L936:C067",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 938,
+      "text": "/// Tracks which sidebar entry is currently active (highlighted).",
+      "marker": "sidebar.rs:L938:C068",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 942,
+      "text": "/// Threads in the database-backed regeneration path need their own loading",
+      "marker": "sidebar.rs:L942:C069",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 943,
+      "text": "/// state because they do not have a live `agent::Thread` to report it.",
+      "marker": "sidebar.rs:L943:C070",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 945,
+      "text": "/// Starting a rename must seed the current title into the title editor,",
+      "marker": "sidebar.rs:L945:C071",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 946,
+      "text": "/// so this prevents that BufferEdited event from being interpreted as user input.",
+      "marker": "sidebar.rs:L946:C072",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 949,
+      "text": "/// Updated only in response to explicit user actions (clicking a",
+      "marker": "sidebar.rs:L949:C073",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 950,
+      "text": "/// thread, confirming in the thread switcher, etc.) — never from",
+      "marker": "sidebar.rs:L950:C074",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 951,
+      "text": "/// background data changes. Used to sort the thread switcher popup.",
+      "marker": "sidebar.rs:L951:C075",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 957,
+      "text": "/// Persists live thread statuses across rebuilds so that Running→Completed",
+      "marker": "sidebar.rs:L957:C076",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 958,
+      "text": "/// transitions can be detected even when the group is collapsed (and",
+      "marker": "sidebar.rs:L958:C077",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 959,
+      "text": "/// thread entries are not present in the list).",
+      "marker": "sidebar.rs:L959:C078",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 961,
+      "text": "/// Remembers whether each draft last rendered as empty or with content so",
+      "marker": "sidebar.rs:L961:C079",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 962,
+      "text": "/// that when a draft that was empty gains content again, we refresh",
+      "marker": "sidebar.rs:L962:C080",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 963,
+      "text": "/// its interaction time.",
+      "marker": "sidebar.rs:L963:C081",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 974,
+      "text": "/// For the thread import banners, if there is just one we show \"Import",
+      "marker": "sidebar.rs:L974:C082",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 975,
+      "text": "/// Threads\" but if we are showing both the external agents and other",
+      "marker": "sidebar.rs:L975:C083",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 976,
+      "text": "/// channels import banners then we change the text to disambiguate the",
+      "marker": "sidebar.rs:L976:C084",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 977,
+      "text": "/// buttons. This field tracks whether we were using verbose labels so they",
+      "marker": "sidebar.rs:L977:C085",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 978,
+      "text": "/// can stay stable after dismissing one of the banners.",
+      "marker": "sidebar.rs:L978:C086",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 980,
+      "text": "/// Display names of other release channels that have threads available to",
+      "marker": "sidebar.rs:L980:C087",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 981,
+      "text": "/// import.",
+      "marker": "sidebar.rs:L981:C088",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1361,
+      "text": "/// When switching workspaces, the active panel may still be showing",
+      "marker": "sidebar.rs:L1361:C089",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1362,
+      "text": "/// a thread that was archived from a different workspace. In that",
+      "marker": "sidebar.rs:L1362:C090",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1363,
+      "text": "/// case, create a fresh draft so the panel has valid content and",
+      "marker": "sidebar.rs:L1363:C091",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1364,
+      "text": "/// `active_entry` can point at it.",
+      "marker": "sidebar.rs:L1364:C092",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1384,
+      "text": "/// Syncs `active_entry` from the agent panel's current state.",
+      "marker": "sidebar.rs:L1384:C093",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1385,
+      "text": "/// Called from `ActiveViewChanged` — the panel has settled into its",
+      "marker": "sidebar.rs:L1385:C094",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1386,
+      "text": "/// new view, so we can safely read it without race conditions.",
+      "marker": "sidebar.rs:L1386:C095",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1387,
+      "text": "///",
+      "marker": "sidebar.rs:L1387:C096",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1388,
+      "text": "/// Also resolves `pending_thread_activation` when the panel's",
+      "marker": "sidebar.rs:L1388:C097",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1389,
+      "text": "/// active thread matches the pending activation.",
+      "marker": "sidebar.rs:L1389:C098",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1395,
+      "text": "// Only sync when the event comes from the active workspace's panel.",
+      "marker": "sidebar.rs:L1395:C099",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1423,
+      "text": "// Pending activation not yet resolved — keep current active_entry.",
+      "marker": "sidebar.rs:L1423:C100",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1476,
+      "text": "/// Opens a new workspace for a group that has no open workspaces.",
+      "marker": "sidebar.rs:L1476:C101",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1556,
+      "text": "/// Rebuilds the sidebar contents from current workspace and thread state.",
+      "marker": "sidebar.rs:L1556:C102",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1557,
+      "text": "///",
+      "marker": "sidebar.rs:L1557:C103",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1558,
+      "text": "/// Iterates [`MultiWorkspace::project_group_keys`] to determine project",
+      "marker": "sidebar.rs:L1558:C104",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1559,
+      "text": "/// groups, then populates thread entries from the metadata store and",
+      "marker": "sidebar.rs:L1559:C105",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1560,
+      "text": "/// merges live thread info from active agent panels.",
+      "marker": "sidebar.rs:L1560:C106",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1561,
+      "text": "///",
+      "marker": "sidebar.rs:L1561:C107",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1562,
+      "text": "/// Aim for a single forward pass over workspaces and threads plus an",
+      "marker": "sidebar.rs:L1562:C108",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1563,
+      "text": "/// O(T log T) sort. Avoid adding extra scans over the data.",
+      "marker": "sidebar.rs:L1563:C109",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1564,
+      "text": "///",
+      "marker": "sidebar.rs:L1564:C110",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1565,
+      "text": "/// Properties:",
+      "marker": "sidebar.rs:L1565:C111",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1566,
+      "text": "///",
+      "marker": "sidebar.rs:L1566:C112",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1567,
+      "text": "/// - Should always show every workspace in the multiworkspace",
+      "marker": "sidebar.rs:L1567:C113",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1568,
+      "text": "///     - If you have no threads, and two workspaces for the worktree and the main workspace, make sure at least one is shown",
+      "marker": "sidebar.rs:L1568:C114",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1569,
+      "text": "/// - Should always show every thread, associated with each workspace in the multiworkspace",
+      "marker": "sidebar.rs:L1569:C115",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1570,
+      "text": "/// - After every build_contents, our \"active\" state should exactly match the current workspace's, current agent panel's current thread.",
+      "marker": "sidebar.rs:L1570:C116",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1779,
+      "text": "// Collect live thread infos from all workspaces in this group.",
+      "marker": "sidebar.rs:L1779:C117",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1797,
+      "text": "// Start drafts as `WithContent`; the post-processing",
+      "marker": "sidebar.rs:L1797:C118",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1798,
+      "text": "// pass below downgrades them to `Empty` if no draft",
+      "marker": "sidebar.rs:L1798:C119",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1799,
+      "text": "// label can be derived.",
+      "marker": "sidebar.rs:L1799:C120",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1817,
+      "text": "// Main code path: one query per group via main_worktree_paths.",
+      "marker": "sidebar.rs:L1817:C121",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1818,
+      "text": "// The main_worktree_paths column is set on all new threads and",
+      "marker": "sidebar.rs:L1818:C122",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1819,
+      "text": "// points to the group's canonical paths regardless of which",
+      "marker": "sidebar.rs:L1819:C123",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1820,
+      "text": "// linked worktree the thread was opened in.",
+      "marker": "sidebar.rs:L1820:C124",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1833,
+      "text": "// Legacy threads did not have `main_worktree_paths` populated, so they",
+      "marker": "sidebar.rs:L1833:C125",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1834,
+      "text": "// must be queried by their `folder_paths`.",
+      "marker": "sidebar.rs:L1834:C126",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1836,
+      "text": "// Load any legacy threads for the main worktrees of this project group.",
+      "marker": "sidebar.rs:L1836:C127",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1849,
+      "text": "// Also surface any thread whose `folder_paths` equals",
+      "marker": "sidebar.rs:L1849:C128",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1850,
+      "text": "// one of this group's open workspaces' root paths.",
+      "marker": "sidebar.rs:L1850:C129",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1851,
+      "text": "// The three lookups above can all miss when the",
+      "marker": "sidebar.rs:L1851:C130",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1852,
+      "text": "// thread's stored `main_worktree_paths` disagree with",
+      "marker": "sidebar.rs:L1852:C131",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1853,
+      "text": "// the group key (for example, a stale row whose main",
+      "marker": "sidebar.rs:L1853:C132",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1854,
+      "text": "// paths equal its folder paths for a linked-worktree",
+      "marker": "sidebar.rs:L1854:C133",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1855,
+      "text": "// workspace). The thread will be rewritten into the",
+      "marker": "sidebar.rs:L1855:C134",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1856,
+      "text": "// correct shape the next time `handle_conversation_event`",
+      "marker": "sidebar.rs:L1856:C135",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1857,
+      "text": "// fires, but until then the sidebar should still show",
+      "marker": "sidebar.rs:L1857:C136",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1858,
+      "text": "// it under the group whose workspace it actually",
+      "marker": "sidebar.rs:L1858:C137",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1859,
+      "text": "// belongs to.",
+      "marker": "sidebar.rs:L1859:C138",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1880,
+      "text": "// Load any legacy threads for any single linked worktree of this project group.",
+      "marker": "sidebar.rs:L1880:C139",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1916,
+      "text": "// Keep empty drafts only while their thread is active; preserve",
+      "marker": "sidebar.rs:L1916:C140",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1917,
+      "text": "// drafts with content because they hold user-typed state.",
+      "marker": "sidebar.rs:L1917:C141",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1933,
+      "text": "// Build a lookup from live_infos and compute running/waiting",
+      "marker": "sidebar.rs:L1933:C142",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1934,
+      "text": "// counts in a single pass.",
+      "marker": "sidebar.rs:L1934:C143",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1947,
+      "text": "// Merge live info into threads and update notification state",
+      "marker": "sidebar.rs:L1947:C144",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1948,
+      "text": "// in a single pass.",
+      "marker": "sidebar.rs:L1948:C145",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1995,
+      "text": "// Resolve the thread_id for this session so we can",
+      "marker": "sidebar.rs:L1995:C146",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1996,
+      "text": "// track its status and detect transitions even while",
+      "marker": "sidebar.rs:L1996:C147",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 1997,
+      "text": "// the group is collapsed.",
+      "marker": "sidebar.rs:L1997:C148",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2105,
+      "text": "// Check for notifications: threads that completed while not active.",
+      "marker": "sidebar.rs:L2105:C149",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2137,
+      "text": "// When collapsed, threads aren't loaded into `threads`, so we",
+      "marker": "sidebar.rs:L2137:C150",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2138,
+      "text": "// query the store for thread IDs to check notifications and",
+      "marker": "sidebar.rs:L2138:C151",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2139,
+      "text": "// to prevent the retain below from purging them.",
+      "marker": "sidebar.rs:L2139:C152",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2221,
+      "text": "/// Rebuilds the sidebar's visible entries from already-cached state.",
+      "marker": "sidebar.rs:L2221:C153",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2241,
+      "text": "// Preserve measurements for unchanged entries so sticky headers do not flicker.",
+      "marker": "sidebar.rs:L2241:C154",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2255,
+      "text": "/// Splices only the changed entry range, leaving unchanged item measurements intact.",
+      "marker": "sidebar.rs:L2255:C155",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2305,
+      "text": "/// Detects drafts that just went from empty back to having content and",
+      "marker": "sidebar.rs:L2305:C156",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2306,
+      "text": "/// refreshes their interaction time to now, so a re-filled draft sorts to",
+      "marker": "sidebar.rs:L2306:C157",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2307,
+      "text": "/// the top of the list instead of falling back to its original creation time.",
+      "marker": "sidebar.rs:L2307:C158",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2343,
+      "text": "/// Re-establishes subscriptions to each visible draft's message editor",
+      "marker": "sidebar.rs:L2343:C159",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2344,
+      "text": "/// so we rebuild entries (and their displayed titles) as the user types.",
+      "marker": "sidebar.rs:L2344:C160",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2369,
+      "text": "// Also subscribe to the ConversationView itself so that editor",
+      "marker": "sidebar.rs:L2369:C161",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2370,
+      "text": "// replacements during lifecycle transitions (Loading →",
+      "marker": "sidebar.rs:L2370:C162",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2371,
+      "text": "// Connected) re-wire the editor observation above.",
+      "marker": "sidebar.rs:L2371:C163",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2406,
+      "text": "// is_selected means the keyboard selector is here.",
+      "marker": "sidebar.rs:L2406:C164",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2445,
+      "text": "// has_active_draft,",
+      "marker": "sidebar.rs:L2445:C165",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2531,
+      "text": "// The fade gradient renders as a visible patch on transparent windows,",
+      "marker": "sidebar.rs:L2531:C166",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2532,
+      "text": "// so truncate the label instead.",
+      "marker": "sidebar.rs:L2532:C167",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2895,
+      "text": "// Only offer worktree creation when the base project can",
+      "marker": "sidebar.rs:L2895:C168",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2896,
+      "text": "// actually create one; otherwise the submenu would expand to",
+      "marker": "sidebar.rs:L2896:C169",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2897,
+      "text": "// nothing. Mirrors the picker's `creation_blocked_reason`.",
+      "marker": "sidebar.rs:L2897:C170",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2986,
+      "text": "// Warms `worktree_default_branches` for every open workspace, so the submenu can read the result synchronously when it opens.",
+      "marker": "sidebar.rs:L2986:C171",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 2987,
+      "text": "// The cache is keyed by Git identity, not by project group: the Delta checkouts of one group are separate clones with their own refs.",
+      "marker": "sidebar.rs:L2987:C172",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 3027,
+      "text": "// Presence of the key means the group is already pending or resolved. The",
+      "marker": "sidebar.rs:L3027:C173",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 3028,
+      "text": "// no-repository case is deliberately not inserted so it retries on a",
+      "marker": "sidebar.rs:L3028:C174",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 3029,
+      "text": "// later rebuild once the repository has finished loading.",
+      "marker": "sidebar.rs:L3029:C175",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 3117,
+      "text": "// Compute reorder state at menu-open time so it reflects the",
+      "marker": "sidebar.rs:L3117:C176",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 3118,
+      "text": "// most recent group ordering.",
+      "marker": "sidebar.rs:L3118:C177",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 4179,
+      "text": "// Set active_entry eagerly so the sidebar highlight updates",
+      "marker": "sidebar.rs:L4179:C178",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 4180,
+      "text": "// immediately, rather than waiting for a deferred AgentPanel",
+      "marker": "sidebar.rs:L4180:C179",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 4181,
+      "text": "// event which can race with ActiveWorkspaceChanged clearing it.",
+      "marker": "sidebar.rs:L4181:C180",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 4297,
+      "text": "// Mark the pending thread activation so rebuild_contents",
+      "marker": "sidebar.rs:L4297:C181",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 4298,
+      "text": "// preserves the Thread active_entry during loading and",
+      "marker": "sidebar.rs:L4298:C182",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 4299,
+      "text": "// reconciliation cannot synthesize an empty fallback draft.",
+      "marker": "sidebar.rs:L4299:C183",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 4323,
+      "text": "// Dismiss the modal as soon as the open attempt completes so",
+      "marker": "sidebar.rs:L4323:C184",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 4324,
+      "text": "// failures or cancellations do not leave a stale connection modal behind.",
+      "marker": "sidebar.rs:L4324:C185",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 4615,
+      "text": "// Find the group header for the current selection.",
+      "marker": "sidebar.rs:L4615:C186",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 4687,
+      "text": "/// Find the entry to select after the entry at `current_position` is",
+      "marker": "sidebar.rs:L4687:C187",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 4688,
+      "text": "/// removed: the nearest activatable entry in the same project section,",
+      "marker": "sidebar.rs:L4688:C188",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 4689,
+      "text": "/// below first, then above. Only when that section has no other",
+      "marker": "sidebar.rs:L4689:C189",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 4690,
+      "text": "/// activatable entry, the nearest one in the whole list.",
+      "marker": "sidebar.rs:L4690:C190",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5207,
+      "text": "/// Closed linked-worktree entries need an open workspace so archive root",
+      "marker": "sidebar.rs:L5207:C191",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5208,
+      "text": "/// planning can inspect repositories before deleting the worktree.",
+      "marker": "sidebar.rs:L5208:C192",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5354,
+      "text": "// If the terminal's workspace has already been removed, don't",
+      "marker": "sidebar.rs:L5354:C193",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5355,
+      "text": "// synthesize a fallback draft in the detached AgentPanel.",
+      "marker": "sidebar.rs:L5355:C194",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5384,
+      "text": "// Closing from the sidebar must not steal focus, since the row's",
+      "marker": "sidebar.rs:L5384:C195",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5385,
+      "text": "// workspace may not be the active workspace.",
+      "marker": "sidebar.rs:L5385:C196",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5657,
+      "text": "// Compute which linked worktree roots should be archived from disk if",
+      "marker": "sidebar.rs:L5657:C197",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5658,
+      "text": "// this thread is archived. This must happen before we remove any",
+      "marker": "sidebar.rs:L5658:C198",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5659,
+      "text": "// workspace from the MultiWorkspace, because `build_root_plan` needs",
+      "marker": "sidebar.rs:L5659:C199",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5660,
+      "text": "// the currently open workspaces in order to find the affected projects",
+      "marker": "sidebar.rs:L5660:C200",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5661,
+      "text": "// and repository handles for each linked worktree.",
+      "marker": "sidebar.rs:L5661:C201",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5685,
+      "text": "// Check if archiving this thread would leave its worktree workspace",
+      "marker": "sidebar.rs:L5685:C202",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5686,
+      "text": "// with no threads, requiring workspace removal.",
+      "marker": "sidebar.rs:L5686:C203",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5700,
+      "text": "// Also find workspaces for root plans that aren't covered by",
+      "marker": "sidebar.rs:L5700:C204",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5701,
+      "text": "// workspace_to_remove. For workspaces that exclusively contain",
+      "marker": "sidebar.rs:L5701:C205",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5702,
+      "text": "// worktrees being archived, remove the whole workspace. For",
+      "marker": "sidebar.rs:L5702:C206",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5703,
+      "text": "// \"mixed\" workspaces (containing both archived and non-archived",
+      "marker": "sidebar.rs:L5703:C207",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5704,
+      "text": "// worktrees), close only the editor items referencing the",
+      "marker": "sidebar.rs:L5704:C208",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5705,
+      "text": "// archived worktrees so their Entity<Worktree> handles are",
+      "marker": "sidebar.rs:L5705:C209",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5706,
+      "text": "// dropped without destroying the user's workspace layout.",
+      "marker": "sidebar.rs:L5706:C210",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5752,
+      "text": "/// Archive a thread and activate the nearest neighbor or a draft.",
+      "marker": "sidebar.rs:L5752:C211",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5753,
+      "text": "///",
+      "marker": "sidebar.rs:L5753:C212",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5754,
+      "text": "/// IMPORTANT: when activating a neighbor or creating a fallback draft,",
+      "marker": "sidebar.rs:L5754:C213",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5755,
+      "text": "/// this method also activates the target workspace in the MultiWorkspace.",
+      "marker": "sidebar.rs:L5755:C214",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5756,
+      "text": "/// This is critical because `rebuild_contents` derives the active",
+      "marker": "sidebar.rs:L5756:C215",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5757,
+      "text": "/// workspace from `mw.workspace()`. If the linked worktree workspace is",
+      "marker": "sidebar.rs:L5757:C216",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5758,
+      "text": "/// still active after archiving its last thread, `rebuild_contents` sees",
+      "marker": "sidebar.rs:L5758:C217",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5759,
+      "text": "/// the threadless linked worktree as active and emits a spurious",
+      "marker": "sidebar.rs:L5759:C218",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5760,
+      "text": "/// \"+ New Thread\" entry with the worktree chip — keeping the worktree",
+      "marker": "sidebar.rs:L5760:C219",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5761,
+      "text": "/// alive and preventing disk cleanup.",
+      "marker": "sidebar.rs:L5761:C220",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5762,
+      "text": "///",
+      "marker": "sidebar.rs:L5762:C221",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5763,
+      "text": "/// When `in_flight_archive` is present, it is the background task that",
+      "marker": "sidebar.rs:L5763:C222",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5764,
+      "text": "/// persists the linked worktree's git state and deletes it from disk.",
+      "marker": "sidebar.rs:L5764:C223",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5765,
+      "text": "/// We attach it to the metadata store at the same time we mark the thread",
+      "marker": "sidebar.rs:L5765:C224",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5766,
+      "text": "/// archived so failures can automatically unarchive the thread and user-",
+      "marker": "sidebar.rs:L5766:C225",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5767,
+      "text": "/// initiated unarchive can cancel the task.",
+      "marker": "sidebar.rs:L5767:C226",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5795,
+      "text": "// The user is looking at a different thread/draft. Clear the",
+      "marker": "sidebar.rs:L5795:C227",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5796,
+      "text": "// archived thread from its workspace's panel so that switching",
+      "marker": "sidebar.rs:L5796:C228",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5797,
+      "text": "// to that workspace later doesn't show a stale thread.",
+      "marker": "sidebar.rs:L5797:C229",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5826,
+      "text": "// No neighbor or its workspace isn't open — just clear the",
+      "marker": "sidebar.rs:L5826:C230",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 5827,
+      "text": "// panel so the group is left empty.",
+      "marker": "sidebar.rs:L5827:C231",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 6079,
+      "text": "/// The sort order used by the ctrl-tab switcher",
+      "marker": "sidebar.rs:L6079:C232",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 6099,
+      "text": "// .reverse() = most recent first",
+      "marker": "sidebar.rs:L6099:C233",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 6332,
+      "text": "// Snapshot the active entry (thread or terminal) so dismissal can",
+      "marker": "sidebar.rs:L6332:C234",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 6333,
+      "text": "// restore it.",
+      "marker": "sidebar.rs:L6333:C235",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 6433,
+      "text": "// Replay the initial preview that was emitted during construction",
+      "marker": "sidebar.rs:L6433:C236",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 6434,
+      "text": "// before subscriptions were wired up.",
+      "marker": "sidebar.rs:L6434:C237",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 7202,
+      "text": "// Fallback to a neighbor thread when the discarded",
+      "marker": "sidebar.rs:L7202:C238",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 7203,
+      "text": "// draft was the active entry.",
+      "marker": "sidebar.rs:L7203:C239",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 7358,
+      "text": "/// Return the active workspace when it belongs to the group",
+      "marker": "sidebar.rs:L7358:C240",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 7359,
+      "text": "/// Otherwise, return the workspace for project path.",
+      "marker": "sidebar.rs:L7359:C241",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 7372,
+      "text": "/// Activates or opens a workspace for the group, preferring its last active one.",
+      "marker": "sidebar.rs:L7372:C242",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 7445,
+      "text": "// Uncollapse the target group so that threads become visible.",
+      "marker": "sidebar.rs:L7445:C243",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 7628,
+      "text": "// Without projects there's no bottom border to match the title bar's.",
+      "marker": "sidebar.rs:L7628:C244",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 7692,
+      "text": "// Without projects, nothing flex-grows to push right-side window controls",
+      "marker": "sidebar.rs:L7692:C245",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 7693,
+      "text": "// to the edge.",
+      "marker": "sidebar.rs:L7693:C246",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 8156,
+      "text": "// `None` is the reset gesture, which hands the width back to the setting.",
+      "marker": "sidebar.rs:L8156:C247",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 8217,
+      "text": "// Legacy widths other than the old 300-pixel default imply a manual resize",
+      "marker": "sidebar.rs:L8217:C248",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 8291,
+      "text": "// With client-side decorations the sidebar owns the window",
+      "marker": "sidebar.rs:L8291:C249",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 8292,
+      "text": "// corners on its side, so round them like the title bar and",
+      "marker": "sidebar.rs:L8292:C250",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 8293,
+      "text": "// status bar do. The sidebar is stretched 1px outwards over",
+      "marker": "sidebar.rs:L8293:C251",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 8294,
+      "text": "// the window border on untiled edges (with compensating",
+      "marker": "sidebar.rs:L8294:C252",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 8295,
+      "text": "// padding) so its rounded background lines up exactly with",
+      "marker": "sidebar.rs:L8295:C253",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 8296,
+      "text": "// the window shape, avoiding a transparent gap in the",
+      "marker": "sidebar.rs:L8296:C254",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 8297,
+      "text": "// rounded corners.",
+      "marker": "sidebar.rs:L8297:C255",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 8488,
+      "text": "// project_group_key_for_workspace internally reads the workspace,",
+      "marker": "sidebar.rs:L8488:C256",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 8489,
+      "text": "// so we can only call it for workspaces other than this_entity",
+      "marker": "sidebar.rs:L8489:C257",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 8490,
+      "text": "// (which is already being updated).",
+      "marker": "sidebar.rs:L8490:C258",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 8518,
+      "text": "// The action handler is already inside an update on `this_entity`,",
+      "marker": "sidebar.rs:L8518:C259",
+      "v_file": "sidebar/source_comments.v"
+    },
+    {
+      "source_line": 8519,
+      "text": "// so we must avoid a nested read/update on that same entity.",
+      "marker": "sidebar.rs:L8519:C260",
+      "v_file": "sidebar/source_comments.v"
+    }
+  ]
+}

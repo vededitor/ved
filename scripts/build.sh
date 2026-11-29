@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 V_COMPILER="${V_COMPILER:-v}"
-# Twenty-three translated source files share twenty-two modules; ThreadView is in conversation.
+# Twenty-six translated source files share twenty-five modules; ThreadView is in conversation.
 # This script compiles production code only and does not invoke test runners.
 mkdir -p build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
@@ -50,4 +50,10 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -shared -o build/libmarkdownview.so markdownview
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -check -shared projectsearch
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -shared -o build/libprojectsearch.so projectsearch
+"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -check -shared projectpanel
+"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -shared -o build/libprojectpanel.so projectpanel
+"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -check -shared sidebar
+"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -shared -o build/libsidebar.so sidebar
+"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -check -shared multibuffer
+"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -shared -o build/libmultibuffer.so multibuffer
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -o build/zed_acp_thread .
