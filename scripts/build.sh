@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 V_COMPILER="${V_COMPILER:-v}"
-# Fourteen translated source files share thirteen modules; ThreadView is in conversation.
+# Fifteen translated source files share fourteen modules; ThreadView is in conversation.
 # This script compiles production code only and does not invoke test runners.
 mkdir -p build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
@@ -32,4 +32,6 @@ export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -shared -o build/libnativeagent.so nativeagent
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -check -shared devcontainer
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -shared -o build/libdevcontainer.so devcontainer
+"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -check -shared gpuiwindow
+"$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -shared -o build/libgpuiwindow.so gpuiwindow
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel -o build/zed_acp_thread .

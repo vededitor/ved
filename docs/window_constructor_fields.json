@@ -1,0 +1,629 @@
+{
+  "source": "crates/gpui/src/window.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "constructor": "Window::new",
+  "source_initializer_fields": 76,
+  "mapped_fields": 76,
+  "fields": [
+    {
+      "rust_field": "handle",
+      "source_line": 2438,
+      "rust_initializer_start": "handle,",
+      "v_storage": "window.state.handle",
+      "initialization": "explicit_or_native",
+      "value": "Owned handle.clone()"
+    },
+    {
+      "rust_field": "invalidator",
+      "source_line": 2439,
+      "rust_initializer_start": "invalidator,",
+      "v_storage": "window.invalidator",
+      "initialization": "explicit_or_native",
+      "value": "WindowInvalidator.new(handle.id, mut cx); shared registry identity"
+    },
+    {
+      "rust_field": "removed",
+      "source_line": 2440,
+      "rust_initializer_start": "removed: false,",
+      "v_storage": "window.state.removed",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "platform_window",
+      "source_line": 2441,
+      "rust_initializer_start": "platform_window,",
+      "v_storage": "window.state.platform_window_id",
+      "initialization": "explicit_or_native",
+      "value": "Real platform.open_window reply; available flag required"
+    },
+    {
+      "rust_field": "display_id",
+      "source_line": 2442,
+      "rust_initializer_start": "display_id,",
+      "v_storage": "window.state.display_id",
+      "initialization": "explicit_or_native",
+      "value": "PlatformWindowSnapshot.display_id"
+    },
+    {
+      "rust_field": "display_observers",
+      "source_line": 2443,
+      "rust_initializer_start": "display_observers: SingleSubscriberSet::new(),",
+      "v_storage": "cx.core.observers keyed by window ID and kind=display",
+      "initialization": "empty_registry_partition",
+      "value": "No subscriptions for this new window ID; native platform callback registrations are separate"
+    },
+    {
+      "rust_field": "is_resizable",
+      "source_line": 2444,
+      "rust_initializer_start": "is_resizable,",
+      "v_storage": "window.state.is_resizable",
+      "initialization": "explicit_or_native",
+      "value": "WindowOptions.is_resizable"
+    },
+    {
+      "rust_field": "is_minimizable",
+      "source_line": 2445,
+      "rust_initializer_start": "is_minimizable,",
+      "v_storage": "window.state.is_minimizable",
+      "initialization": "explicit_or_native",
+      "value": "WindowOptions.is_minimizable"
+    },
+    {
+      "rust_field": "last_window_bounds",
+      "source_line": 2446,
+      "rust_initializer_start": "last_window_bounds: window_bounds,",
+      "v_storage": "window.state.last_window_bounds",
+      "initialization": "explicit_or_native",
+      "value": "Explicit WindowOptions bounds or exact display-aware default_bounds cascade"
+    },
+    {
+      "rust_field": "sprite_atlas",
+      "source_line": 2447,
+      "rust_initializer_start": "sprite_atlas,",
+      "v_storage": "window.state.sprite_atlas_id",
+      "initialization": "explicit_or_native",
+      "value": "Actual atlas identity from PlatformWindowSnapshot"
+    },
+    {
+      "rust_field": "text_system",
+      "source_line": 2448,
+      "rust_initializer_start": "text_system,",
+      "v_storage": "window.state.text_system_id",
+      "initialization": "explicit_or_native",
+      "value": "Required native window_text_system.new result"
+    },
+    {
+      "rust_field": "text_rendering_mode",
+      "source_line": 2449,
+      "rust_initializer_start": "text_rendering_mode: cx.text_rendering_mode.clone(),",
+      "v_storage": "cx.core.text_rendering_mode",
+      "initialization": "explicit_or_native",
+      "value": "Shared App field read at paint time, preserving Rc<Cell> alias semantics"
+    },
+    {
+      "rust_field": "rem_size",
+      "source_line": 2450,
+      "rust_initializer_start": "rem_size: px(16.),",
+      "v_storage": "window.state.rem_size",
+      "initialization": "type_default",
+      "value": "16"
+    },
+    {
+      "rust_field": "rem_size_override_stack",
+      "source_line": 2451,
+      "rust_initializer_start": "rem_size_override_stack: SmallVec::new(),",
+      "v_storage": "window.render.rem_size_override_stack",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "viewport_size",
+      "source_line": 2452,
+      "rust_initializer_start": "viewport_size: content_size,",
+      "v_storage": "window.state.viewport_size",
+      "initialization": "explicit_or_native",
+      "value": "PlatformWindowSnapshot.content_size"
+    },
+    {
+      "rust_field": "layout_engine",
+      "source_line": 2453,
+      "rust_initializer_start": "layout_engine: Some(TaffyLayoutEngine::new()),",
+      "v_storage": "native taffy context for window ID; window.render.layout_engine_taken",
+      "initialization": "explicit_or_native",
+      "value": "Required native taffy.new; layout_engine_taken defaults false"
+    },
+    {
+      "rust_field": "root",
+      "source_line": 2454,
+      "rust_initializer_start": "root: None,",
+      "v_storage": "window.state.root_view",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "element_id_stack",
+      "source_line": 2455,
+      "rust_initializer_start": "element_id_stack: ElementIdStack::default(),",
+      "v_storage": "window.render.element_id_stack",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "text_style_stack",
+      "source_line": 2456,
+      "rust_initializer_start": "text_style_stack: Vec::new(),",
+      "v_storage": "window.render.text_style_stack",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "rendered_entity_stack",
+      "source_line": 2457,
+      "rust_initializer_start": "rendered_entity_stack: Vec::new(),",
+      "v_storage": "window.render.rendered_entity_stack",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "element_offset_stack",
+      "source_line": 2458,
+      "rust_initializer_start": "element_offset_stack: Vec::new(),",
+      "v_storage": "window.render.element_offset_stack",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "content_mask_stack",
+      "source_line": 2459,
+      "rust_initializer_start": "content_mask_stack: Vec::new(),",
+      "v_storage": "window.render.content_mask_stack",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "element_opacity",
+      "source_line": 2460,
+      "rust_initializer_start": "element_opacity: 1.0,",
+      "v_storage": "window.render.element_opacity",
+      "initialization": "type_default",
+      "value": "1.0"
+    },
+    {
+      "rust_field": "requested_autoscroll",
+      "source_line": 2461,
+      "rust_initializer_start": "requested_autoscroll: None,",
+      "v_storage": "window.render.requested_autoscroll",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "last_text_input_configuration",
+      "source_line": 2462,
+      "rust_initializer_start": "last_text_input_configuration: None,",
+      "v_storage": "window.input.last_text_input_configuration",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "focused_text_input",
+      "source_line": 2463,
+      "rust_initializer_start": "focused_text_input: None,",
+      "v_storage": "window.input.focused_text_input",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "rendered_frame",
+      "source_line": 2464,
+      "rust_initializer_start": "rendered_frame: Frame::new(DispatchTree::new(cx.keymap.clone(), cx.actions.clone())),",
+      "v_storage": "window.rendered_frame",
+      "initialization": "explicit_or_native",
+      "value": "Frame.new with first real dispatch_tree.new result"
+    },
+    {
+      "rust_field": "next_frame",
+      "source_line": 2465,
+      "rust_initializer_start": "next_frame: Frame::new(DispatchTree::new(cx.keymap.clone(), cx.actions.clone())),",
+      "v_storage": "window.next_frame",
+      "initialization": "explicit_or_native",
+      "value": "Frame.new with second independent real dispatch_tree.new result"
+    },
+    {
+      "rust_field": "next_frame_callbacks",
+      "source_line": 2466,
+      "rust_initializer_start": "next_frame_callbacks,",
+      "v_storage": "window.state.next_frame_callbacks",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "next_hitbox_id",
+      "source_line": 2467,
+      "rust_initializer_start": "next_hitbox_id: HitboxId(0),",
+      "v_storage": "window.render.next_hitbox_id",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "native_views",
+      "source_line": 2468,
+      "rust_initializer_start": "native_views: Vec::new(),",
+      "v_storage": "window.state.native_views",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer",
+      "note": "Native IDs are weak descriptors; the external native-view owner controls lifetime."
+    },
+    {
+      "rust_field": "next_native_view_id",
+      "source_line": 2469,
+      "rust_initializer_start": "next_native_view_id: 0,",
+      "v_storage": "window.state.next_native_view_id",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "next_tooltip_id",
+      "source_line": 2470,
+      "rust_initializer_start": "next_tooltip_id: TooltipId::default(),",
+      "v_storage": "window.render.next_tooltip_id",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "tooltip_bounds",
+      "source_line": 2471,
+      "rust_initializer_start": "tooltip_bounds: None,",
+      "v_storage": "window.render.tooltip_bounds",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "dirty_views",
+      "source_line": 2472,
+      "rust_initializer_start": "dirty_views: FxHashSet::default(),",
+      "v_storage": "window.render.dirty_views",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "focus_listeners",
+      "source_line": 2473,
+      "rust_initializer_start": "focus_listeners: SingleSubscriberSet::new(),",
+      "v_storage": "cx.core.observers keyed by window ID and kind=focus",
+      "initialization": "empty_registry_partition",
+      "value": "No subscriptions for this new window ID; native platform callback registrations are separate"
+    },
+    {
+      "rust_field": "focus_lost_listeners",
+      "source_line": 2474,
+      "rust_initializer_start": "focus_lost_listeners: SingleSubscriberSet::new(),",
+      "v_storage": "cx.core.observers keyed by window ID and kind=focus_lost",
+      "initialization": "empty_registry_partition",
+      "value": "No subscriptions for this new window ID; native platform callback registrations are separate"
+    },
+    {
+      "rust_field": "focus_lost_path",
+      "source_line": 2475,
+      "rust_initializer_start": "focus_lost_path: SmallVec::new(),",
+      "v_storage": "window.state.focus_lost_path",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "default_prevented",
+      "source_line": 2476,
+      "rust_initializer_start": "default_prevented: true,",
+      "v_storage": "window.input.default_prevented",
+      "initialization": "explicit_or_native",
+      "value": "true explicitly"
+    },
+    {
+      "rust_field": "mouse_position",
+      "source_line": 2477,
+      "rust_initializer_start": "mouse_position,",
+      "v_storage": "window.input.mouse_position",
+      "initialization": "explicit_or_native",
+      "value": "PlatformWindowSnapshot.mouse_position"
+    },
+    {
+      "rust_field": "mouse_hit_test",
+      "source_line": 2478,
+      "rust_initializer_start": "mouse_hit_test: HitTest::default(),",
+      "v_storage": "window.input.mouse_hit_test",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "modifiers",
+      "source_line": 2479,
+      "rust_initializer_start": "modifiers,",
+      "v_storage": "window.input.modifiers",
+      "initialization": "explicit_or_native",
+      "value": "PlatformWindowSnapshot.modifiers"
+    },
+    {
+      "rust_field": "capslock",
+      "source_line": 2480,
+      "rust_initializer_start": "capslock,",
+      "v_storage": "window.input.capslock",
+      "initialization": "explicit_or_native",
+      "value": "PlatformWindowSnapshot.capslock"
+    },
+    {
+      "rust_field": "scale_factor",
+      "source_line": 2481,
+      "rust_initializer_start": "scale_factor,",
+      "v_storage": "window.state.scale_factor",
+      "initialization": "explicit_or_native",
+      "value": "PlatformWindowSnapshot.scale_factor"
+    },
+    {
+      "rust_field": "bounds_observers",
+      "source_line": 2482,
+      "rust_initializer_start": "bounds_observers: SingleSubscriberSet::new(),",
+      "v_storage": "cx.core.observers keyed by window ID and kind=bounds",
+      "initialization": "empty_registry_partition",
+      "value": "No subscriptions for this new window ID; native platform callback registrations are separate"
+    },
+    {
+      "rust_field": "appearance",
+      "source_line": 2483,
+      "rust_initializer_start": "appearance,",
+      "v_storage": "window.state.appearance",
+      "initialization": "explicit_or_native",
+      "value": "PlatformWindowSnapshot.appearance"
+    },
+    {
+      "rust_field": "appearance_observers",
+      "source_line": 2484,
+      "rust_initializer_start": "appearance_observers: SingleSubscriberSet::new(),",
+      "v_storage": "cx.core.observers keyed by window ID and kind=appearance",
+      "initialization": "empty_registry_partition",
+      "value": "No subscriptions for this new window ID; native platform callback registrations are separate"
+    },
+    {
+      "rust_field": "button_layout_observers",
+      "source_line": 2485,
+      "rust_initializer_start": "button_layout_observers: SingleSubscriberSet::new(),",
+      "v_storage": "cx.core.observers keyed by window ID and kind=button_layout",
+      "initialization": "empty_registry_partition",
+      "value": "No subscriptions for this new window ID; native platform callback registrations are separate"
+    },
+    {
+      "rust_field": "active",
+      "source_line": 2486,
+      "rust_initializer_start": "active,",
+      "v_storage": "window.state.active",
+      "initialization": "explicit_or_native",
+      "value": "PlatformWindowSnapshot.active; shared callbacks access this same Window"
+    },
+    {
+      "rust_field": "visibility",
+      "source_line": 2487,
+      "rust_initializer_start": "visibility,",
+      "v_storage": "window.state.visibility",
+      "initialization": "explicit_or_native",
+      "value": "PlatformWindowSnapshot.visibility"
+    },
+    {
+      "rust_field": "visibility_observers",
+      "source_line": 2488,
+      "rust_initializer_start": "visibility_observers: SingleSubscriberSet::new(),",
+      "v_storage": "cx.core.observers keyed by window ID and kind=visibility",
+      "initialization": "empty_registry_partition",
+      "value": "No subscriptions for this new window ID; native platform callback registrations are separate"
+    },
+    {
+      "rust_field": "hovered",
+      "source_line": 2489,
+      "rust_initializer_start": "hovered,",
+      "v_storage": "window.state.hovered",
+      "initialization": "explicit_or_native",
+      "value": "PlatformWindowSnapshot.hovered; shared callbacks access this same Window"
+    },
+    {
+      "rust_field": "needs_present",
+      "source_line": 2490,
+      "rust_initializer_start": "needs_present,",
+      "v_storage": "window.state.needs_present",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "scene_animation_interval",
+      "source_line": 2491,
+      "rust_initializer_start": "scene_animation_interval,",
+      "v_storage": "window.render.scene_animation_interval",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "input_rate_tracker",
+      "source_line": 2492,
+      "rust_initializer_start": "input_rate_tracker,",
+      "v_storage": "window.state.input_rate_tracker",
+      "initialization": "explicit_or_native",
+      "value": "InputRateTracker.new(cx.now_ns), exact 100ms/60Hz/1s defaults"
+    },
+    {
+      "rust_field": "window_profiler",
+      "source_line": 2494,
+      "rust_initializer_start": "window_profiler: profiler::WindowProfiler::new(handle.window_id())?,",
+      "v_storage": "cx.core.window_profiler_ids[window ID]",
+      "initialization": "explicit_or_native",
+      "value": "Required native window_profiler.new when profiler_enabled",
+      "feature_gate": "profiler"
+    },
+    {
+      "rust_field": "last_input_modality",
+      "source_line": 2495,
+      "rust_initializer_start": "last_input_modality: InputModality::Mouse,",
+      "v_storage": "window.input.last_input_modality",
+      "initialization": "type_default",
+      "value": "InputModality.mouse (first enum member)"
+    },
+    {
+      "rust_field": "touch_gestures",
+      "source_line": 2496,
+      "rust_initializer_start": "touch_gestures: TouchGestureRecognizer::new(",
+      "v_storage": "window.input.touch_gestures",
+      "initialization": "explicit_or_native",
+      "value": "Required native touch_gesture_recognizer.new_with_platform_tuning, including native default when unavailable"
+    },
+    {
+      "rust_field": "touch_prediction_enabled",
+      "source_line": 2501,
+      "rust_initializer_start": "touch_prediction_enabled: true,",
+      "v_storage": "window.input.touch_prediction_enabled",
+      "initialization": "type_default",
+      "value": "true"
+    },
+    {
+      "rust_field": "long_press_timer",
+      "source_line": 2502,
+      "rust_initializer_start": "long_press_timer: None,",
+      "v_storage": "window.input.long_press_timer",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "long_press_capture",
+      "source_line": 2503,
+      "rust_initializer_start": "long_press_capture: None,",
+      "v_storage": "window.input.long_press_capture",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "refreshing",
+      "source_line": 2504,
+      "rust_initializer_start": "refreshing: false,",
+      "v_storage": "window.render.refreshing",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "activation_observers",
+      "source_line": 2505,
+      "rust_initializer_start": "activation_observers: SingleSubscriberSet::new(),",
+      "v_storage": "cx.core.observers keyed by window ID and kind=activation",
+      "initialization": "empty_registry_partition",
+      "value": "No subscriptions for this new window ID; native platform callback registrations are separate"
+    },
+    {
+      "rust_field": "focus",
+      "source_line": 2506,
+      "rust_initializer_start": "focus: None,",
+      "v_storage": "window.state.focus",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "focus_enabled",
+      "source_line": 2507,
+      "rust_initializer_start": "focus_enabled: true,",
+      "v_storage": "window.state.focus_enabled",
+      "initialization": "type_default",
+      "value": "true"
+    },
+    {
+      "rust_field": "focus_generation",
+      "source_line": 2508,
+      "rust_initializer_start": "focus_generation: 0,",
+      "v_storage": "window.state.focus_generation",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "pending_input",
+      "source_line": 2509,
+      "rust_initializer_start": "pending_input: None,",
+      "v_storage": "window.input.pending_input",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "pending_modifier",
+      "source_line": 2510,
+      "rust_initializer_start": "pending_modifier: ModifierState::default(),",
+      "v_storage": "window.input.pending_modifier",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "pending_input_observers",
+      "source_line": 2511,
+      "rust_initializer_start": "pending_input_observers: SingleSubscriberSet::new(),",
+      "v_storage": "window.input.pending_input_observers",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "prompt",
+      "source_line": 2512,
+      "rust_initializer_start": "prompt: None,",
+      "v_storage": "window.input.prompt",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "client_inset",
+      "source_line": 2513,
+      "rust_initializer_start": "client_inset: None,",
+      "v_storage": "window.state.client_inset",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "image_cache_stack",
+      "source_line": 2514,
+      "rust_initializer_start": "image_cache_stack: Vec::new(),",
+      "v_storage": "window.render.image_cache_stack",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "captured_hitbox",
+      "source_line": 2515,
+      "rust_initializer_start": "captured_hitbox: None,",
+      "v_storage": "window.input.captured_hitbox",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer"
+    },
+    {
+      "rust_field": "inspector",
+      "source_line": 2517,
+      "rust_initializer_start": "inspector: None,",
+      "v_storage": "window.input.inspector",
+      "initialization": "type_default",
+      "value": "V empty collection, None, zero, or false matching the source initializer",
+      "feature_gate": "inspector or debug assertions"
+    },
+    {
+      "rust_field": "debug_frame_overlay",
+      "source_line": 2519,
+      "rust_initializer_start": "debug_frame_overlay: crate::debug_overlay::DebugFrameOverlay::new(),",
+      "v_storage": "window.render.overlay_mode",
+      "initialization": "type_default",
+      "value": "DebugFrameOverlayMode.hidden (first enum member); native debug overlay state supplied by debug_frame_overlay.paint adapter",
+      "note": "Mode is local; frame-history/rendering state belongs to the unported debug_overlay module and must be initialized by its per-window native adapter.",
+      "feature_gate": "profiler"
+    },
+    {
+      "rust_field": "a11y",
+      "source_line": 2520,
+      "rust_initializer_start": "a11y: A11y::new(",
+      "v_storage": "window.input.a11y; window.state.a11y_active_flag; native a11y callbacks",
+      "initialization": "explicit_or_native",
+      "value": "enabled=!accessibility_force_disabled; active=false; owned initial title; native initial tree and activation/deactivation/action channels"
+    }
+  ],
+  "audit_notes": [
+    "All 76 source initializer fields have explicit translated storage or an identified native/registry boundary.",
+    "Nonzero implicit defaults were checked: rem size16, opacity1, touch prediction enabled, focus enabled, mouse input modality.",
+    "Shared text_rendering_mode is read from App at painting time; it must not become a Window-local snapshot.",
+    "Actual native calls and constructor effect barrier must finish in source order before the window is mapped.",
+    "Captured Frame clones are nonowning descriptors for callbacks/native handles; actual owner swaps transfer leases and actual clear releases them."
+  ]
+}

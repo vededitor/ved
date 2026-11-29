@@ -1,0 +1,1354 @@
+{
+  "source": "crates/gpui/src/window.rs",
+  "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_ranges": [
+    [
+      1,
+      1587
+    ],
+    [
+      7994,
+      8520
+    ]
+  ],
+  "functions": [
+    {
+      "source_line": 118,
+      "rust_owner": "impl DispatchPhase",
+      "rust_name": "bubble",
+      "status": "translated",
+      "v_symbols": [
+        "DispatchPhase.bubble"
+      ]
+    },
+    {
+      "source_line": 124,
+      "rust_owner": "impl DispatchPhase",
+      "rust_name": "capture",
+      "status": "translated",
+      "v_symbols": [
+        "DispatchPhase.capture"
+      ]
+    },
+    {
+      "source_line": 159,
+      "rust_owner": "impl WindowInvalidator",
+      "rust_name": "new",
+      "status": "translated",
+      "v_symbols": [
+        "WindowInvalidator.new"
+      ]
+    },
+    {
+      "source_line": 175,
+      "rust_owner": "impl WindowInvalidator",
+      "rust_name": "invalidate_view",
+      "status": "translated",
+      "v_symbols": [
+        "WindowInvalidator.invalidate_view"
+      ]
+    },
+    {
+      "source_line": 202,
+      "rust_owner": "impl WindowInvalidator",
+      "rust_name": "is_dirty",
+      "status": "translated",
+      "v_symbols": [
+        "WindowInvalidator.is_dirty"
+      ]
+    },
+    {
+      "source_line": 206,
+      "rust_owner": "impl WindowInvalidator",
+      "rust_name": "set_dirty",
+      "status": "translated",
+      "v_symbols": [
+        "WindowInvalidator.set_dirty"
+      ]
+    },
+    {
+      "source_line": 228,
+      "rust_owner": "impl WindowInvalidator",
+      "rust_name": "set_platform_waker",
+      "status": "translated",
+      "v_symbols": [
+        "WindowInvalidator.set_platform_waker"
+      ]
+    },
+    {
+      "source_line": 238,
+      "rust_owner": "impl WindowInvalidator",
+      "rust_name": "wake_platform",
+      "status": "translated",
+      "v_symbols": [
+        "WindowInvalidator.wake_platform"
+      ]
+    },
+    {
+      "source_line": 248,
+      "rust_owner": "impl WindowInvalidator",
+      "rust_name": "set_phase",
+      "status": "translated",
+      "v_symbols": [
+        "WindowInvalidator.set_phase"
+      ]
+    },
+    {
+      "source_line": 252,
+      "rust_owner": "impl WindowInvalidator",
+      "rust_name": "update_count",
+      "status": "translated",
+      "v_symbols": [
+        "WindowInvalidator.update_count"
+      ]
+    },
+    {
+      "source_line": 257,
+      "rust_owner": "impl WindowInvalidator",
+      "rust_name": "record_frame_dirty",
+      "status": "translated",
+      "v_symbols": [
+        "WindowInvalidatorInner.record_frame_dirty"
+      ]
+    },
+    {
+      "source_line": 264,
+      "rust_owner": "impl WindowInvalidator",
+      "rust_name": "take_frame_dirty",
+      "status": "translated",
+      "v_symbols": [
+        "WindowInvalidator.take_frame_dirty"
+      ]
+    },
+    {
+      "source_line": 268,
+      "rust_owner": "impl WindowInvalidator",
+      "rust_name": "take_views",
+      "status": "translated",
+      "v_symbols": [
+        "WindowInvalidator.take_views"
+      ]
+    },
+    {
+      "source_line": 272,
+      "rust_owner": "impl WindowInvalidator",
+      "rust_name": "replace_views",
+      "status": "translated",
+      "v_symbols": [
+        "WindowInvalidator.replace_views"
+      ]
+    },
+    {
+      "source_line": 276,
+      "rust_owner": "impl WindowInvalidator",
+      "rust_name": "not_drawing",
+      "status": "translated",
+      "v_symbols": [
+        "WindowInvalidator.not_drawing"
+      ]
+    },
+    {
+      "source_line": 281,
+      "rust_owner": "impl WindowInvalidator",
+      "rust_name": "debug_assert_paint",
+      "status": "translated",
+      "v_symbols": [
+        "WindowInvalidator.debug_assert_paint"
+      ]
+    },
+    {
+      "source_line": 289,
+      "rust_owner": "impl WindowInvalidator",
+      "rust_name": "debug_assert_prepaint",
+      "status": "translated",
+      "v_symbols": [
+        "WindowInvalidator.debug_assert_prepaint"
+      ]
+    },
+    {
+      "source_line": 297,
+      "rust_owner": "impl WindowInvalidator",
+      "rust_name": "debug_assert_paint_or_prepaint",
+      "status": "translated",
+      "v_symbols": [
+        "WindowInvalidator.debug_assert_paint_or_prepaint"
+      ]
+    },
+    {
+      "source_line": 319,
+      "rust_owner": "impl WindowFocusEvent",
+      "rust_name": "is_focus_in",
+      "status": "translated",
+      "v_symbols": [
+        "WindowFocusEvent.is_focus_in"
+      ]
+    },
+    {
+      "source_line": 323,
+      "rust_owner": "impl WindowFocusEvent",
+      "rust_name": "is_focus_out",
+      "status": "translated",
+      "v_symbols": [
+        "WindowFocusEvent.is_focus_out"
+      ]
+    },
+    {
+      "source_line": 350,
+      "rust_owner": "free",
+      "rust_name": "draw_in_progress",
+      "status": "translated",
+      "v_symbols": [
+        "draw_in_progress"
+      ],
+      "notes": "The native UI-thread current arena is explicit in ArenaRuntime; nested scopes restore its previous identity."
+    },
+    {
+      "source_line": 367,
+      "rust_owner": "free",
+      "rust_name": "with_element_arena",
+      "status": "translated",
+      "v_symbols": [
+        "with_element_arena"
+      ],
+      "notes": "The callback receives the actual selected arena identity, executes once, and returns its owned value; native Arena allocations remain external."
+    },
+    {
+      "source_line": 401,
+      "rust_owner": "impl ElementArenaScope",
+      "rust_name": "enter",
+      "status": "translated",
+      "v_symbols": [
+        "ElementArenaScope.enter"
+      ],
+      "notes": "Scope state is Owned and balances native Arena begin/end operations with an explicit drop invoked by V defer on error paths."
+    },
+    {
+      "source_line": 416,
+      "rust_owner": "impl ElementArenaScope",
+      "rust_name": "exit",
+      "status": "translated",
+      "v_symbols": [
+        "ElementArenaScope.exit"
+      ]
+    },
+    {
+      "source_line": 439,
+      "rust_owner": "impl Drop for ElementArenaScope",
+      "rust_name": "drop",
+      "status": "translated",
+      "v_symbols": [
+        "ElementArenaScope.drop"
+      ],
+      "notes": "Restores the prior arena and balances depth before reporting an unexited non-unwinding scope."
+    },
+    {
+      "source_line": 472,
+      "rust_owner": "impl ArenaClearNeeded",
+      "rust_name": "new",
+      "status": "translated",
+      "v_symbols": [
+        "ArenaClearNeeded.new"
+      ]
+    },
+    {
+      "source_line": 480,
+      "rust_owner": "impl ArenaClearNeeded",
+      "rust_name": "clear",
+      "status": "translated",
+      "v_symbols": [
+        "ArenaClearNeeded.clear"
+      ],
+      "notes": "An Owned one-use token validates the owning App arena; native Arena implements physical and deferred clearing."
+    },
+    {
+      "source_line": 510,
+      "rust_owner": "impl FocusId",
+      "rust_name": "is_focused",
+      "status": "translated",
+      "v_symbols": [
+        "FocusId.is_focused"
+      ]
+    },
+    {
+      "source_line": 515,
+      "rust_owner": "impl FocusId",
+      "rust_name": "contains_focused",
+      "status": "translated",
+      "v_symbols": [
+        "FocusId.contains_focused"
+      ]
+    },
+    {
+      "source_line": 523,
+      "rust_owner": "impl FocusId",
+      "rust_name": "within_focused",
+      "status": "translated",
+      "v_symbols": [
+        "FocusId.within_focused"
+      ]
+    },
+    {
+      "source_line": 530,
+      "rust_owner": "impl FocusId",
+      "rust_name": "contains",
+      "status": "translated",
+      "v_symbols": [
+        "FocusId.contains"
+      ]
+    },
+    {
+      "source_line": 550,
+      "rust_owner": "impl std::fmt::Debug for FocusHandle",
+      "rust_name": "fmt",
+      "status": "translated",
+      "v_symbols": [
+        "FocusHandle.str"
+      ],
+      "notes": "Opaque slotmap IDs are represented by u64; debug output keeps FocusHandle plus the corresponding ID."
+    },
+    {
+      "source_line": 556,
+      "rust_owner": "impl FocusHandle",
+      "rust_name": "new",
+      "status": "translated",
+      "v_symbols": [
+        "FocusHandle.new"
+      ]
+    },
+    {
+      "source_line": 571,
+      "rust_owner": "impl FocusHandle",
+      "rust_name": "for_id",
+      "status": "translated",
+      "v_symbols": [
+        "FocusHandle.for_id"
+      ],
+      "notes": "The explicit App registry performs the nonzero-only reference increment under the single native UI-thread owner."
+    },
+    {
+      "source_line": 585,
+      "rust_owner": "impl FocusHandle",
+      "rust_name": "tab_index",
+      "status": "translated",
+      "v_symbols": [
+        "FocusHandle.tab_index"
+      ],
+      "notes": "Mutating V method replaces the consuming Rust builder method and updates shared tab metadata."
+    },
+    {
+      "source_line": 594,
+      "rust_owner": "impl FocusHandle",
+      "rust_name": "tab_stop",
+      "status": "translated",
+      "v_symbols": [
+        "FocusHandle.tab_stop"
+      ],
+      "notes": "Mutating V method replaces the consuming Rust builder method and updates shared tab metadata."
+    },
+    {
+      "source_line": 605,
+      "rust_owner": "impl FocusHandle",
+      "rust_name": "downgrade",
+      "status": "translated",
+      "v_symbols": [
+        "FocusHandle.downgrade"
+      ]
+    },
+    {
+      "source_line": 613,
+      "rust_owner": "impl FocusHandle",
+      "rust_name": "focus",
+      "status": "translated",
+      "v_symbols": [
+        "FocusHandle.focus"
+      ]
+    },
+    {
+      "source_line": 618,
+      "rust_owner": "impl FocusHandle",
+      "rust_name": "is_focused",
+      "status": "translated",
+      "v_symbols": [
+        "FocusHandle.is_focused"
+      ]
+    },
+    {
+      "source_line": 623,
+      "rust_owner": "impl FocusHandle",
+      "rust_name": "contains_focused",
+      "status": "translated",
+      "v_symbols": [
+        "FocusHandle.contains_focused"
+      ]
+    },
+    {
+      "source_line": 629,
+      "rust_owner": "impl FocusHandle",
+      "rust_name": "within_focused",
+      "status": "translated",
+      "v_symbols": [
+        "FocusHandle.within_focused"
+      ]
+    },
+    {
+      "source_line": 635,
+      "rust_owner": "impl FocusHandle",
+      "rust_name": "contains",
+      "status": "translated",
+      "v_symbols": [
+        "FocusHandle.contains"
+      ]
+    },
+    {
+      "source_line": 640,
+      "rust_owner": "impl FocusHandle",
+      "rust_name": "is_rendered",
+      "status": "translated",
+      "v_symbols": [
+        "FocusHandle.is_rendered"
+      ]
+    },
+    {
+      "source_line": 649,
+      "rust_owner": "impl FocusHandle",
+      "rust_name": "dispatch_action",
+      "status": "translated",
+      "v_symbols": [
+        "FocusHandle.dispatch_action"
+      ]
+    },
+    {
+      "source_line": 662,
+      "rust_owner": "impl Clone for FocusHandle",
+      "rust_name": "clone",
+      "status": "translated",
+      "v_symbols": [
+        "FocusHandle.retain"
+      ],
+      "notes": "Rust strong Clone is retain(mut cx), not V clone(). V clone() only captures nonowning metadata for native dispatch-tree snapshots."
+    },
+    {
+      "source_line": 668,
+      "rust_owner": "impl PartialEq for FocusHandle",
+      "rust_name": "eq",
+      "status": "translated",
+      "v_symbols": [
+        "FocusHandle.equals"
+      ]
+    },
+    {
+      "source_line": 676,
+      "rust_owner": "impl Drop for FocusHandle",
+      "rust_name": "drop",
+      "status": "translated",
+      "v_symbols": [
+        "FocusHandle.release"
+      ],
+      "notes": "Owned leases call release(mut cx); release is idempotent after transfer cleanup and queues the ID only on the final 1-to-0 transition."
+    },
+    {
+      "source_line": 697,
+      "rust_owner": "impl WeakFocusHandle",
+      "rust_name": "upgrade",
+      "status": "translated",
+      "v_symbols": [
+        "WeakFocusHandle.upgrade"
+      ]
+    },
+    {
+      "source_line": 705,
+      "rust_owner": "impl PartialEq for WeakFocusHandle",
+      "rust_name": "eq",
+      "status": "translated",
+      "v_symbols": [
+        "WeakFocusHandle.equals"
+      ]
+    },
+    {
+      "source_line": 713,
+      "rust_owner": "impl PartialEq<FocusHandle> for WeakFocusHandle",
+      "rust_name": "eq",
+      "status": "translated",
+      "v_symbols": [
+        "WeakFocusHandle.equals_strong"
+      ]
+    },
+    {
+      "source_line": 719,
+      "rust_owner": "impl PartialEq<WeakFocusHandle> for FocusHandle",
+      "rust_name": "eq",
+      "status": "translated",
+      "v_symbols": [
+        "FocusHandle.equals_weak"
+      ]
+    },
+    {
+      "source_line": 727,
+      "rust_owner": "pub trait Focusable: 'static",
+      "rust_name": "focus_handle",
+      "status": "translated",
+      "v_symbols": [
+        "Focusable.focus_handle"
+      ],
+      "notes": "Trait declaration, not an executable body.",
+      "declaration_only": true
+    },
+    {
+      "source_line": 732,
+      "rust_owner": "impl<V: Focusable> Focusable for Entity<V>",
+      "rust_name": "focus_handle",
+      "status": "translated",
+      "v_symbols": [
+        "FocusableEntity.focus_handle"
+      ],
+      "notes": "Entity read and the concrete view Focusable implementation are native operations; entity.focus_handle returns a real focus ID whose local lease is acquired."
+    },
+    {
+      "source_line": 782,
+      "rust_owner": "impl HitboxId",
+      "rust_name": "placeholder",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "notes": "cfg(test/test-support) helper excluded from the production translation."
+    },
+    {
+      "source_line": 792,
+      "rust_owner": "impl HitboxId",
+      "rust_name": "is_hovered",
+      "status": "translated",
+      "v_symbols": [
+        "HitboxId.is_hovered"
+      ]
+    },
+    {
+      "source_line": 809,
+      "rust_owner": "impl HitboxId",
+      "rust_name": "is_hovered_ignoring_last_input",
+      "status": "translated",
+      "v_symbols": [
+        "HitboxId.is_hovered_ignoring_last_input"
+      ]
+    },
+    {
+      "source_line": 821,
+      "rust_owner": "impl HitboxId",
+      "rust_name": "hit_test",
+      "status": "translated",
+      "v_symbols": [
+        "HitboxId.hit_test"
+      ]
+    },
+    {
+      "source_line": 831,
+      "rust_owner": "impl HitboxId",
+      "rust_name": "should_handle_scroll",
+      "status": "translated",
+      "v_symbols": [
+        "HitboxId.should_handle_scroll"
+      ]
+    },
+    {
+      "source_line": 839,
+      "rust_owner": "impl HitboxId",
+      "rust_name": "next",
+      "status": "translated",
+      "v_symbols": [
+        "HitboxId.next"
+      ]
+    },
+    {
+      "source_line": 860,
+      "rust_owner": "impl Hitbox",
+      "rust_name": "is_hovered",
+      "status": "translated",
+      "v_symbols": [
+        "Hitbox.is_hovered"
+      ]
+    },
+    {
+      "source_line": 880,
+      "rust_owner": "impl Hitbox",
+      "rust_name": "is_hovered_at",
+      "status": "translated",
+      "v_symbols": [
+        "Hitbox.is_hovered_at"
+      ]
+    },
+    {
+      "source_line": 891,
+      "rust_owner": "impl Hitbox",
+      "rust_name": "should_handle_scroll",
+      "status": "translated",
+      "v_symbols": [
+        "Hitbox.should_handle_scroll"
+      ]
+    },
+    {
+      "source_line": 966,
+      "rust_owner": "impl TooltipId",
+      "rust_name": "is_hovered",
+      "status": "translated",
+      "v_symbols": [
+        "TooltipId.is_hovered"
+      ]
+    },
+    {
+      "source_line": 1001,
+      "rust_owner": "impl ElementIdStack",
+      "rust_name": "push",
+      "status": "translated",
+      "v_symbols": [
+        "ElementIdStack.push"
+      ]
+    },
+    {
+      "source_line": 1006,
+      "rust_owner": "impl ElementIdStack",
+      "rust_name": "pop",
+      "status": "translated",
+      "v_symbols": [
+        "ElementIdStack.pop"
+      ]
+    },
+    {
+      "source_line": 1011,
+      "rust_owner": "impl ElementIdStack",
+      "rust_name": "clear",
+      "status": "translated",
+      "v_symbols": [
+        "ElementIdStack.clear"
+      ]
+    },
+    {
+      "source_line": 1016,
+      "rust_owner": "impl ElementIdStack",
+      "rust_name": "hash",
+      "status": "translated",
+      "v_symbols": [
+        "ElementIdStack.hash"
+      ],
+      "notes": "Canonical tagged, length-prefixed path identity replaces the external Rust PathHash numerical acceleration. No numeric hash ABI is claimed."
+    },
+    {
+      "source_line": 1021,
+      "rust_owner": "impl ElementIdStack",
+      "rust_name": "global_id",
+      "status": "translated",
+      "v_symbols": [
+        "ElementIdStack.global_id"
+      ],
+      "notes": "The owning ID snapshot retains the cached canonical prefix without recomputing ancestors."
+    },
+    {
+      "source_line": 1029,
+      "rust_owner": "impl std::ops::Deref for ElementIdStack",
+      "rust_name": "deref",
+      "status": "translated",
+      "v_symbols": [
+        "ElementIdStack.deref_ids"
+      ]
+    },
+    {
+      "source_line": 1101,
+      "rust_owner": "impl Frame",
+      "rust_name": "record_debug_bounds",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "notes": "cfg(test/test-support) helper excluded from the production translation."
+    },
+    {
+      "source_line": 1106,
+      "rust_owner": "impl Frame",
+      "rust_name": "new",
+      "status": "translated",
+      "v_symbols": [
+        "Frame.new"
+      ]
+    },
+    {
+      "source_line": 1136,
+      "rust_owner": "impl Frame",
+      "rust_name": "clear",
+      "status": "translated",
+      "v_symbols": [
+        "Frame.clear",
+        "Frame.clear_with_callbacks",
+        "Frame.release_input_callbacks"
+      ],
+      "notes": "Production frame owners drop remaining native element-state boxes, callback references, and Some input handlers in source order before clearing. Transferred native/reused input handlers leave None and survive. Descriptor snapshots own no callback/native destructor obligation; native subtree reuse reconciles real callback owners."
+    },
+    {
+      "source_line": 1164,
+      "rust_owner": "impl Frame",
+      "rust_name": "cursor_style",
+      "status": "translated",
+      "v_symbols": [
+        "Frame.cursor_style"
+      ]
+    },
+    {
+      "source_line": 1179,
+      "rust_owner": "impl Frame",
+      "rust_name": "hit_test",
+      "status": "translated",
+      "v_symbols": [
+        "Frame.hit_test"
+      ]
+    },
+    {
+      "source_line": 1203,
+      "rust_owner": "impl Frame",
+      "rust_name": "focus_path",
+      "status": "translated",
+      "v_symbols": [
+        "Frame.focus_path"
+      ]
+    },
+    {
+      "source_line": 1209,
+      "rust_owner": "impl Frame",
+      "rust_name": "finish",
+      "status": "translated",
+      "v_symbols": [
+        "Frame.finish"
+      ],
+      "notes": "Previous frame state moves only for accessed keys; readonly cloning followed by deletion preserves ownership and retained snapshots."
+    },
+    {
+      "source_line": 1354,
+      "rust_owner": "impl FramePacer",
+      "rust_name": "should_defer",
+      "status": "translated",
+      "v_symbols": [
+        "FramePacer.should_defer"
+      ],
+      "notes": "Instant and Duration are nanoseconds from the same monotonic clock; the one-ms tolerance and quarter-interval correction are exact."
+    },
+    {
+      "source_line": 1377,
+      "rust_owner": "free",
+      "rust_name": "minimum_frame_interval",
+      "status": "translated",
+      "v_symbols": [
+        "minimum_frame_interval"
+      ],
+      "notes": "ThermalState and PowerMode inputs are supplied as exact boolean predicates by the platform adapter."
+    },
+    {
+      "source_line": 1406,
+      "rust_owner": "impl Default for InputRateTracker",
+      "rust_name": "default",
+      "status": "translated",
+      "v_symbols": [
+        "InputRateTracker.new"
+      ],
+      "notes": "The current monotonic timestamp is explicit rather than read from a global clock."
+    },
+    {
+      "source_line": 1418,
+      "rust_owner": "impl InputRateTracker",
+      "rust_name": "record_input",
+      "status": "translated",
+      "v_symbols": [
+        "InputRateTracker.record_input"
+      ]
+    },
+    {
+      "source_line": 1429,
+      "rust_owner": "impl InputRateTracker",
+      "rust_name": "is_high_rate",
+      "status": "translated",
+      "v_symbols": [
+        "InputRateTracker.is_high_rate"
+      ]
+    },
+    {
+      "source_line": 1433,
+      "rust_owner": "impl InputRateTracker",
+      "rust_name": "prune_old_timestamps",
+      "status": "translated",
+      "v_symbols": [
+        "InputRateTracker.prune_old_timestamps"
+      ]
+    },
+    {
+      "source_line": 1456,
+      "rust_owner": "impl<'a> PendingInputStatus<'a>",
+      "rust_name": "keystrokes",
+      "status": "translated",
+      "v_symbols": [
+        "PendingInputStatus.keystrokes"
+      ]
+    },
+    {
+      "source_line": 1461,
+      "rust_owner": "impl<'a> PendingInputStatus<'a>",
+      "rust_name": "timeout",
+      "status": "translated",
+      "v_symbols": [
+        "PendingInputStatus.timeout"
+      ]
+    },
+    {
+      "source_line": 1477,
+      "rust_owner": "impl PendingInputTimeoutStatus",
+      "rust_name": "duration",
+      "status": "translated",
+      "v_symbols": [
+        "PendingInputTimeoutStatus.duration"
+      ]
+    },
+    {
+      "source_line": 1482,
+      "rust_owner": "impl PendingInputTimeoutStatus",
+      "rust_name": "remaining",
+      "status": "translated",
+      "v_symbols": [
+        "PendingInputTimeoutStatus.remaining"
+      ],
+      "notes": "Current monotonic timestamp is explicit; the remaining duration saturates at zero."
+    },
+    {
+      "source_line": 1492,
+      "rust_owner": "impl PendingInputTimeoutStatus",
+      "rust_name": "is_paused",
+      "status": "translated",
+      "v_symbols": [
+        "PendingInputTimeoutStatus.is_paused"
+      ]
+    },
+    {
+      "source_line": 1518,
+      "rust_owner": "impl PendingInputTimeout",
+      "rust_name": "is_paused",
+      "status": "translated",
+      "v_symbols": [
+        "PendingInputTimeout.is_paused"
+      ]
+    },
+    {
+      "source_line": 1522,
+      "rust_owner": "impl PendingInputTimeout",
+      "rust_name": "pause",
+      "status": "translated",
+      "v_symbols": [
+        "PendingInputTimeout.pause"
+      ],
+      "notes": "Dropping the replaced running task cancels it. A rejected pause also cancels its unused release subscription."
+    },
+    {
+      "source_line": 1536,
+      "rust_owner": "impl PendingInputTimeout",
+      "rust_name": "pause_owner_id",
+      "status": "translated",
+      "v_symbols": [
+        "PendingInputTimeout.pause_owner_id"
+      ]
+    },
+    {
+      "source_line": 1543,
+      "rust_owner": "impl PendingInputTimeout",
+      "rust_name": "resume",
+      "status": "translated",
+      "v_symbols": [
+        "PendingInputTimeout.resume"
+      ],
+      "notes": "Dropping a matching pause cancels its release subscription; a rejected replacement timer is canceled while prior state survives."
+    },
+    {
+      "source_line": 1556,
+      "rust_owner": "impl PendingInputTimeout",
+      "rust_name": "reset_duration",
+      "status": "translated",
+      "v_symbols": [
+        "PendingInputTimeout.reset_duration"
+      ]
+    },
+    {
+      "source_line": 1561,
+      "rust_owner": "impl PendingInputTimeout",
+      "rust_name": "status",
+      "status": "translated",
+      "v_symbols": [
+        "PendingInputTimeout.status"
+      ]
+    },
+    {
+      "source_line": 8002,
+      "rust_owner": "impl WindowId",
+      "rust_name": "as_u64",
+      "status": "translated",
+      "v_symbols": [
+        "WindowId.as_u64"
+      ]
+    },
+    {
+      "source_line": 8009,
+      "rust_owner": "impl From<u64> for WindowId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "WindowId.from_u64"
+      ]
+    },
+    {
+      "source_line": 8025,
+      "rust_owner": "impl<V> Debug for WindowHandle<V>",
+      "rust_name": "fmt",
+      "status": "translated",
+      "v_symbols": [
+        "WindowHandle.str"
+      ]
+    },
+    {
+      "source_line": 8033,
+      "rust_owner": "impl<V: 'static + Render> WindowHandle<V>",
+      "rust_name": "new",
+      "status": "translated",
+      "v_symbols": [
+        "WindowHandle.new"
+      ],
+      "notes": "Runtime type key supplies the native TypeId equivalent; construction deliberately does not inspect the actual root."
+    },
+    {
+      "source_line": 8050,
+      "rust_owner": "impl<V: 'static + Render> WindowHandle<V>",
+      "rust_name": "root",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "notes": "cfg(test/test-support) helper excluded from the production translation."
+    },
+    {
+      "source_line": 8065,
+      "rust_owner": "impl<V: 'static + Render> WindowHandle<V>",
+      "rust_name": "update",
+      "status": "translated",
+      "v_symbols": [
+        "WindowHandle.update"
+      ],
+      "notes": "The current native root descriptor is type-checked locally; app.update_window_root must atomically revalidate, borrow, and invoke the real callback."
+    },
+    {
+      "source_line": 8082,
+      "rust_owner": "impl<V: 'static + Render> WindowHandle<V>",
+      "rust_name": "read",
+      "status": "translated",
+      "v_symbols": [
+        "WindowHandle.read"
+      ],
+      "notes": "Returns the actual live nonowning native entity descriptor after type validation. Reading its arbitrary external view payload requires read_with; entity() explicitly acquires ownership."
+    },
+    {
+      "source_line": 8101,
+      "rust_owner": "impl<V: 'static + Render> WindowHandle<V>",
+      "rust_name": "read_with",
+      "status": "translated",
+      "v_symbols": [
+        "WindowHandle.read_with"
+      ],
+      "notes": "The external AppContext read_window and caller closure execute through a required synchronous native adapter."
+    },
+    {
+      "source_line": 8111,
+      "rust_owner": "impl<V: 'static + Render> WindowHandle<V>",
+      "rust_name": "entity",
+      "status": "translated",
+      "v_symbols": [
+        "WindowHandle.entity",
+        "NativeEntitySnapshot.retain"
+      ],
+      "notes": "Validates current root and acquires an explicit owned native entity lease. Descriptor clone is nonowning; release emits the corresponding native Arc drop."
+    },
+    {
+      "source_line": 8121,
+      "rust_owner": "impl<V: 'static + Render> WindowHandle<V>",
+      "rust_name": "is_active",
+      "status": "translated",
+      "v_symbols": [
+        "WindowHandle.is_active"
+      ],
+      "notes": "Actual native active state is returned; unavailable, closed, borrowed or failed windows produce None."
+    },
+    {
+      "source_line": 8134,
+      "rust_owner": "impl<V> Clone for WindowHandle<V>",
+      "rust_name": "clone",
+      "status": "translated",
+      "v_symbols": [
+        "WindowHandle.clone_copy"
+      ]
+    },
+    {
+      "source_line": 8140,
+      "rust_owner": "impl<V> PartialEq for WindowHandle<V>",
+      "rust_name": "eq",
+      "status": "translated",
+      "v_symbols": [
+        "WindowHandle.equals"
+      ]
+    },
+    {
+      "source_line": 8148,
+      "rust_owner": "impl<V> Hash for WindowHandle<V>",
+      "rust_name": "hash",
+      "status": "translated",
+      "v_symbols": [
+        "WindowHandle.hash_key"
+      ],
+      "notes": "Canonical equality-preserving key, not a particular native Hasher byte sequence."
+    },
+    {
+      "source_line": 8154,
+      "rust_owner": "impl<V: 'static> From<WindowHandle<V>> for AnyWindowHandle",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "AnyWindowHandle.from"
+      ]
+    },
+    {
+      "source_line": 8168,
+      "rust_owner": "impl AnyWindowHandle",
+      "rust_name": "window_id",
+      "status": "translated",
+      "v_symbols": [
+        "AnyWindowHandle.window_id"
+      ]
+    },
+    {
+      "source_line": 8173,
+      "rust_owner": "impl AnyWindowHandle",
+      "rust_name": "root_entity_type_name",
+      "status": "translated",
+      "v_symbols": [
+        "AnyWindowHandle.root_entity_type_name"
+      ]
+    },
+    {
+      "source_line": 8178,
+      "rust_owner": "impl AnyWindowHandle",
+      "rust_name": "downcast",
+      "status": "translated",
+      "v_symbols": [
+        "AnyWindowHandle.downcast"
+      ]
+    },
+    {
+      "source_line": 8195,
+      "rust_owner": "impl AnyWindowHandle",
+      "rust_name": "update",
+      "status": "translated",
+      "v_symbols": [
+        "AnyWindowHandle.update"
+      ],
+      "notes": "The real external AppContext.update_window operation receives the window and supplied callback identities."
+    },
+    {
+      "source_line": 8206,
+      "rust_owner": "impl AnyWindowHandle",
+      "rust_name": "read",
+      "status": "translated",
+      "v_symbols": [
+        "AnyWindowHandle.read"
+      ],
+      "notes": "Declared type downcast is checked before current-root validation and the native read callback."
+    },
+    {
+      "source_line": 8223,
+      "rust_owner": "impl HasWindowHandle for Window",
+      "rust_name": "window_handle",
+      "status": "translated",
+      "v_symbols": [
+        "Window.raw_window_handle"
+      ],
+      "notes": "Platform raw window handle lifetime is owned by the native adapter; errors propagate."
+    },
+    {
+      "source_line": 8229,
+      "rust_owner": "impl HasDisplayHandle for Window",
+      "rust_name": "display_handle",
+      "status": "translated",
+      "v_symbols": [
+        "Window.display_handle"
+      ],
+      "notes": "Platform raw display handle lifetime is owned by the native adapter; errors propagate."
+    },
+    {
+      "source_line": 8265,
+      "rust_owner": "impl ElementId",
+      "rust_name": "named_usize",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.named_usize"
+      ]
+    },
+    {
+      "source_line": 8272,
+      "rust_owner": "impl Display for ElementId",
+      "rust_name": "fmt",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.str"
+      ]
+    },
+    {
+      "source_line": 8293,
+      "rust_owner": "impl TryInto<SharedString> for ElementId",
+      "rust_name": "try_into",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.try_into_string"
+      ]
+    },
+    {
+      "source_line": 8303,
+      "rust_owner": "impl From<u64> for ElementId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.from_u64"
+      ]
+    },
+    {
+      "source_line": 8309,
+      "rust_owner": "impl From<usize> for ElementId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.from_usize"
+      ]
+    },
+    {
+      "source_line": 8315,
+      "rust_owner": "impl From<i32> for ElementId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.from_i32"
+      ]
+    },
+    {
+      "source_line": 8321,
+      "rust_owner": "impl From<SharedString> for ElementId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.from_shared_string"
+      ]
+    },
+    {
+      "source_line": 8327,
+      "rust_owner": "impl From<String> for ElementId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.from_string"
+      ]
+    },
+    {
+      "source_line": 8333,
+      "rust_owner": "impl From<Arc<str>> for ElementId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.from_arc_string"
+      ]
+    },
+    {
+      "source_line": 8339,
+      "rust_owner": "impl From<Arc<std::path::Path>> for ElementId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.from_path"
+      ]
+    },
+    {
+      "source_line": 8345,
+      "rust_owner": "impl From<&'static str> for ElementId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.from_static_string"
+      ]
+    },
+    {
+      "source_line": 8351,
+      "rust_owner": "impl<'a> From<&'a FocusHandle> for ElementId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.from_focus_handle"
+      ]
+    },
+    {
+      "source_line": 8357,
+      "rust_owner": "impl From<(&'static str, EntityId)> for ElementId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.from_named_entity"
+      ]
+    },
+    {
+      "source_line": 8363,
+      "rust_owner": "impl From<(&'static str, usize)> for ElementId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.from_named_usize"
+      ]
+    },
+    {
+      "source_line": 8369,
+      "rust_owner": "impl From<(SharedString, usize)> for ElementId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.from_shared_named_usize"
+      ]
+    },
+    {
+      "source_line": 8375,
+      "rust_owner": "impl From<(&'static str, u64)> for ElementId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.from_named_u64"
+      ]
+    },
+    {
+      "source_line": 8381,
+      "rust_owner": "impl From<Uuid> for ElementId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.from_uuid"
+      ]
+    },
+    {
+      "source_line": 8387,
+      "rust_owner": "impl From<(&'static str, u32)> for ElementId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.from_named_u32"
+      ]
+    },
+    {
+      "source_line": 8393,
+      "rust_owner": "impl<T: Into<SharedString>> From<(ElementId, T)> for ElementId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.from_named_child"
+      ]
+    },
+    {
+      "source_line": 8399,
+      "rust_owner": "impl From<&'static core::panic::Location<'static>> for ElementId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.from_location"
+      ]
+    },
+    {
+      "source_line": 8405,
+      "rust_owner": "impl From<[u8; 20]> for ElementId",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "ElementId.from_opaque"
+      ]
+    },
+    {
+      "source_line": 8429,
+      "rust_owner": "impl PaintQuad",
+      "rust_name": "corner_radii",
+      "status": "translated",
+      "v_symbols": [
+        "PaintQuad.with_corner_radii"
+      ]
+    },
+    {
+      "source_line": 8437,
+      "rust_owner": "impl PaintQuad",
+      "rust_name": "border_widths",
+      "status": "translated",
+      "v_symbols": [
+        "PaintQuad.with_border_widths"
+      ]
+    },
+    {
+      "source_line": 8445,
+      "rust_owner": "impl PaintQuad",
+      "rust_name": "border_color",
+      "status": "translated",
+      "v_symbols": [
+        "PaintQuad.with_border_color"
+      ]
+    },
+    {
+      "source_line": 8453,
+      "rust_owner": "impl PaintQuad",
+      "rust_name": "background",
+      "status": "translated",
+      "v_symbols": [
+        "PaintQuad.with_background"
+      ]
+    },
+    {
+      "source_line": 8462,
+      "rust_owner": "free",
+      "rust_name": "quad",
+      "status": "translated",
+      "v_symbols": [
+        "quad"
+      ]
+    },
+    {
+      "source_line": 8481,
+      "rust_owner": "free",
+      "rust_name": "fill",
+      "status": "translated",
+      "v_symbols": [
+        "fill"
+      ]
+    },
+    {
+      "source_line": 8493,
+      "rust_owner": "free",
+      "rust_name": "outline",
+      "status": "translated",
+      "v_symbols": [
+        "outline"
+      ]
+    },
+    {
+      "source_line": 8510,
+      "rust_owner": "free",
+      "rust_name": "with_element_arena_erased",
+      "status": "translated",
+      "v_symbols": [
+        "with_element_arena_erased"
+      ],
+      "notes": "Erased callback selects current/fallback arena and reports unavailable thread storage; no unsafe pointer is exposed."
+    }
+  ],
+  "production_functions": 140,
+  "production_bodies": 139,
+  "excluded_test_functions": 3,
+  "declaration_only_functions": 1,
+  "ownership": "Registry IDs represent shared Rust identities; the owning App holds model maps. Explicit retain/release represents Arc focus leases. Owned arena guards and clear tokens enforce one-use cleanup. Readonly map accessors clone retained owning snapshots before mutation. NativeEntitySnapshot is Owned; native Entity clones and drops use explicit retain/release effects, while descriptor clones do not acquire a lease.",
+  "external_boundaries": [
+    "native Arena allocation and clear deferral",
+    "native UI-thread execution and monotonic clock",
+    "AppContext window borrow/read/update and arbitrary view payloads",
+    "platform window/display raw handles",
+    "concrete Entity<V> Focusable implementation",
+    "Scene GPU realization, DispatchTree and TabStopMap from external GPUI modules"
+  ],
+  "tests": "gpuiwindow/models_test.v",
+  "adapter_notes": "docs/window_models_adapters.md"
+}

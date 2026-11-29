@@ -47,7 +47,7 @@ def mask_rust(text):
     return ''.join(chars),comments
 
 
-def inventory(path, include_production_suffix=False):
+def inventory(path, include_production_suffix=False, include_const_fns=False, classify_nested_test_cfg=False):
     original=Path(path).read_text()
     marker=re.search(r'^#\[cfg\(test\)\]\s*\n(?:pub(?:\([^)]*\))?\s+)?mod tests\b', original, re.M)
     production=original if include_production_suffix else (original[:marker.start()] if marker else original)
@@ -62,6 +62,8 @@ def inventory(path, include_production_suffix=False):
     test_modules=[]
     test_module_spans=[]
     test_cfg=r'#\[cfg\((?:test|feature = "test-support"|any\(test, feature = "test-support"\))\)\]\s*$'
+    if classify_nested_test_cfg:
+        test_cfg=r'#\[cfg\((?:test|feature = "test-support"|any\(test, feature = "test-support"\)|all\(test,[^\]]*\))\)\]\s*$'
     for m in re.finditer(r'^\s*(?:pub(?:\([^)]*\))?\s+)?mod\s+\w+\s*\{',code,re.M):
         prefix=production[max(0,m.start()-200):m.start()]
         cfg_match=re.search(test_cfg,prefix)
@@ -78,10 +80,11 @@ def inventory(path, include_production_suffix=False):
         begin=code.index('{',m.end())
         header=production[m.start():begin].strip()
         prefix=production[max(0,m.start()-160):m.start()]
-        test_only=bool(re.search(r'#\[cfg\((?:test|feature = "test-support"|any\(test, feature = "test-support"\))\)\]\s*$',prefix))
+        test_only=bool(re.search(test_cfg,prefix))
         impls.append((m.start(),pairs[begin],header,test_only))
     records=[]
-    pattern=r'^\s*(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?fn\s+(\w+)'
+    qualifier=r'(?:const\s+)?' if include_const_fns else ''
+    pattern=r'^\s*(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?'+qualifier+r'fn\s+(\w+)'
     for match in re.finditer(pattern,code,re.M):
         if include_production_suffix and any(a<match.start()<b for a,b in test_modules):continue
         # Semicolons inside array return types, e.g. [&Dock; 3], are not
@@ -109,6 +112,10 @@ def inventory(path, include_production_suffix=False):
         c['line']=production.count('\n',0,c['start'])+1
         del c['start'];del c['end']
     result={'file':str(path),'production_last_line':production.count('\n'),'functions':records,'comments':comments}
+    if include_const_fns:
+        result['includes_const_functions']=True
+    if classify_nested_test_cfg:
+        result['classifies_nested_test_cfg']=True
     if include_production_suffix:
         spans=[];cursor=0
         for begin,end in sorted(test_module_spans):
@@ -126,5 +133,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('path')
     parser.add_argument('--include-production-suffix',action='store_true',help='Exclude inline test modules in place and include production functions after them.')
+    parser.add_argument('--include-const-fns',action='store_true',help='Also record const functions without changing older inventories by default.')
+    parser.add_argument('--classify-nested-test-cfg',action='store_true',help='Recognize test-required cfg(all(test, ...)) guards without changing older inventories by default.')
     args=parser.parse_args()
-    print(json.dumps(inventory(args.path,args.include_production_suffix),indent=2,ensure_ascii=False))
+    print(json.dumps(inventory(args.path,args.include_production_suffix,args.include_const_fns,args.classify_nested_test_cfg),indent=2,ensure_ascii=False))

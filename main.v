@@ -14,6 +14,7 @@ import outlinepanel
 import editorcore
 import nativeagent
 import devcontainer
+import gpuiwindow
 
 fn main() {
 	$if !ownership ? {
@@ -45,6 +46,12 @@ fn main() {
 	container_manifest.substitute_nonremote_vars_in_value(mut container_value) or { panic(err) }
 	container_metadata := devcontainer.build_devcontainer_metadata_entry(&container_value)
 	println('Dev container: ${container_workspace}; editor: ${container_environment['EDITOR']}; metadata fields: ${container_metadata.len}; ID: ${container_manifest.devcontainer_id()}')
+	mut gpui_context := gpuiwindow.App{}
+	gpuiwindow.initialize_models(mut gpui_context)
+	mut gpui_focus := gpuiwindow.FocusHandle.new(mut gpui_context)
+	gpui_window := gpuiwindow.Window{ state: gpuiwindow.WindowState{ handle: gpuiwindow.AnyWindowHandle{ id: 13 }, focus: gpui_focus.id }, invalidator: gpuiwindow.WindowInvalidator.new(13, mut gpui_context) }
+	println('GPUI window: focus=${gpui_focus.is_focused(&gpui_window)}; dirty=${gpui_window.invalidator.is_dirty(&gpui_context)}; arena=${gpui_context.models.app_arena_id}')
+	gpui_focus.release(mut gpui_context)
 	settings_context := settingspage.PageContext{
 		language_names: ['Rust', 'V']
 	}

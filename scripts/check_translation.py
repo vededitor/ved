@@ -212,6 +212,28 @@ def check_outlinepanel_comments():
     print('outlinepanel: all 31 production comments and the 18-action macro preserved.')
     return True
 
+def check_gpuiwindow_comments():
+    """Include every rank-13 comment and explicitly exclude the const test helper."""
+    inventory=json.loads((ROOT/'docs/window_source_inventory.json').read_text())
+    ledger=json.loads((ROOT/'docs/window_comment_preservation.json').read_text())
+    expected=[(c['line'],c['text']) for c in inventory['comments']]
+    actual=[(c['source_line'],c['text']) for c in ledger['comments']]
+    if len(expected)!=1124 or expected!=actual:
+        print('gpuiwindow: expected all 1,124 production-prefix comments');return False
+    if not inventory.get('includes_const_functions'):
+        print('gpuiwindow: const test-support helpers must be inventoried');return False
+    helpers=[f for f in inventory['functions'] if f['test_only']]
+    if len(helpers)!=15 or not any(f['rust_name']=='placeholder' and f['rust_owner']=='impl HitboxId' for f in helpers):
+        print('gpuiwindow: expected all 15 excluded test/test-support helpers');return False
+    source=(ROOT/'gpuiwindow/source_comments.v').read_text()
+    for index,comment in enumerate(ledger['comments'],start=1):
+        marker=f"window.rs:L{comment['source_line']}:C{index:04d}"
+        block='// '+marker+'\n'+'\n'.join('// '+line for line in comment['text'].splitlines())
+        if comment['marker']!=marker or block not in source:
+            print('gpuiwindow: missing comment',marker);return False
+    print('gpuiwindow: all 1,124 production-prefix comments preserved.')
+    return True
+
 def check_native_agent_comments():
     """Include both production sections around the rank-14 inline test module."""
     inventory=json.loads((ROOT/'docs/native_agent_source_inventory.json').read_text())
@@ -270,6 +292,8 @@ if __name__=='__main__':
         check_outlinepanel_comments(),
         check('editorcore','editor_translation_map.json','editor_source_inventory.json',expected_production_count=517),
         check_editor_comments(),
+        check('gpuiwindow','window_translation_map.json','window_source_inventory.json',expected_production_count=433),
+        check_gpuiwindow_comments(),
         check('nativeagent','native_agent_translation_map.json','native_agent_source_inventory.json',expected_production_count=145),
         check_native_agent_comments(),
         check('devcontainer','devcontainer_translation_map.json','devcontainer_source_inventory.json',expected_production_count=80),
