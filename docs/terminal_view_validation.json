@@ -1,0 +1,149 @@
+{
+  "validated_at_utc": "2026-11-30T09:55:21.048532+00:00",
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "formatter_sha256": "1870bab64cb36f32af6f21e87193dca9287953103c3a45d5f5c90dc7777bb950",
+  "full_native_command": "V_COMPILER=../v/v_ownership V_FORMATTER=../v/v TMPDIR=/home/agent/.codex/skills/remote-skills/.tmp-zed-v-toolchain-2a6752597684/tmp bash scripts/test_terminalview.sh",
+  "full_native_flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-shared",
+    "-path",
+    "$PWD|@vlib|@vmodules"
+  ],
+  "full_native_scope": "Every production body, including test/example-unreachable helpers; all function/macro/closure mapping symbols checked with nm -a --defined-only.",
+  "library": {
+    "path": "build/terminalview/libterminalview.so",
+    "bytes": 1762216,
+    "sha256": "fb3e1df7cce53e4a2806a39dbacc113e5c32da9105bb28c2f33e3f33f6aa0559",
+    "primary_mapped_symbols_verified": 107,
+    "all_mapped_symbols_verified": 169,
+    "terminalview_defined_symbols": 257
+  },
+  "formatter": {
+    "command": "../v/v fmt -verify terminalview examples/terminalview",
+    "passed": true
+  },
+  "behavior": {
+    "groups": 14,
+    "functions": [
+      "test_native_constructor_and_release",
+      "test_content_unicode_ime_and_custom_title",
+      "test_read_only_keys_and_context",
+      "test_clipboard_image_text_and_optional_path_quoting",
+      "test_block_scroll_zoom_and_alternate_screen",
+      "test_menu_conditions_descendant_focus_and_mouse_selection",
+      "test_terminal_events_hover_replacement_and_cwd_dirty",
+      "test_rename_confirmation_and_stale_deferred_blur",
+      "test_search_escaping_pending_and_inclusive_match_navigation",
+      "test_working_directory_remote_and_optional_expansion",
+      "test_persistence_order_failure_and_deserialize_title",
+      "test_split_clone_keeps_weak_view_and_resets_local_options",
+      "test_render_tree_callbacks_and_native_retention",
+      "test_drag_drop_deferred_split_and_optional_selection_paths"
+    ],
+    "compiled": true,
+    "executed": true,
+    "binary": {
+      "path": "build/terminalview/behavior",
+      "bytes": 2768636,
+      "sha256": "ad3122507097f84756c7ab5a6552d1eb6124008d27637f5ee540977f4e489b7c"
+    },
+    "log": "build/terminalview/behavior.log",
+    "native_lifetime_assertions": "Every group requires zero live native resources after its scope and exactly one release per acquisition. Direct Arc, getter, block-render, rendered-tree, cancellation, task completion and deferred-split captures have exact intermediate count checks."
+  },
+  "ownership": {
+    "negative_checks": 5,
+    "positive_checks": 1,
+    "record": "docs/terminal_view_ownership_validation.json"
+  },
+  "example": {
+    "compiled": true,
+    "executed": true,
+    "output": "terminalview: viewport line 5; literal a\\.b; rerun build in existing terminal",
+    "binary": {
+      "path": "build/terminalview/example",
+      "bytes": 822173,
+      "sha256": "f6305f5186125370a891c0b5d76f137556a27927c67fcca2acb563222a14d7ec"
+    }
+  },
+  "asan": {
+    "command": "V_COMPILER=../v/v_ownership TMPDIR=/home/agent/.codex/skills/remote-skills/.tmp-zed-v-toolchain-2a6752597684/tmp bash scripts/sanitize_ranks_62_64_66.sh terminalview",
+    "passed": true,
+    "groups": 14,
+    "flags": [
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-g",
+      "-cflags",
+      "-fsanitize=address -fno-omit-frame-pointer -fno-pie",
+      "-ldflags",
+      "-fsanitize=address -no-pie"
+    ],
+    "runtime_options": "detect_leaks=0:halt_on_error=1",
+    "binary": {
+      "path": "build/sanitizers/terminalview_behavior_test",
+      "bytes": 4456592,
+      "sha256": "05fd64348b5a23283c3d4bb2db8682dd483e0ef90e60af54a3ab4534fe176c44"
+    },
+    "log": "build/sanitizers/terminalview_behavior_test.log",
+    "gate_log": "build/terminalview/asan_gate.log",
+    "scope": "Invalid accesses and frees; no V guarded duplicate-free diagnostics. Exact native release checked separately. No claim of general allocation leak freedom."
+  },
+  "inventory": {
+    "functions": 107,
+    "declarations": 0,
+    "comments": 84,
+    "macros": 19,
+    "closures": 119,
+    "production_ranges": [
+      [
+        1,
+        2302
+      ]
+    ],
+    "excluded_inline_tests": [
+      [
+        2303,
+        3771
+      ]
+    ],
+    "excluded_helpers": 0
+  },
+  "coverage_checks": {
+    "source_functions": true,
+    "comments_and_macros": true,
+    "mapped_native_symbols": true
+  },
+  "gate_log": "build/terminalview/final_gate.log",
+  "files_sha256": {
+    "examples/terminalview/main.v": "f4b8ef3d8991940139f1b085e79a96044bbe15e091643d89138584267f5f1bd8",
+    "terminalview/behavior_test.v": "b5df85a94fc9dc38aebaaf7390cbc3b3a0fe305034fa56e8289b952dbf3fb857",
+    "terminalview/directories.v": "59295bf9a8f10e547f25a47f6c19bdba54b50a29226964bcc6947a7d3b5b25f8",
+    "terminalview/drop.v": "2a2d81de28c666e2a0ebacb020892fdf14d39f0d5ff2cb42209d8b450d289f16",
+    "terminalview/events.v": "534de04b28d9aff49f2e337d27c8c25f6f04fcd14eb8084d9481317e759468e4",
+    "terminalview/example.v": "472649f3ad7028b4fc0cace0fa0bc04d50d38ecc98663bb34dc0d255edfd000f",
+    "terminalview/input.v": "de6da609add2a9693423e07ae89392f238fb8945847b6158641ae6857012d16d",
+    "terminalview/item.v": "30f9ae6f12c105bba26f79341d971e5fb1fbc4be755ad83b8f8eef915828aa14",
+    "terminalview/menu.v": "32d397fa75987f393c92ecfd2c0625f22e23270c29411af4155bf183a1911d59",
+    "terminalview/ownership.v": "4240dcacfe893207eeaf5ad4d2ca9f7dca6a5be51004665e29305a0274f38b71",
+    "terminalview/rename.v": "204ddd41c1e3a47ea7371133c9cb1acd925581f50b06bebe93ba57e431c0e34e",
+    "terminalview/render.v": "719b8a41be8cb397590c972ea603b33be184c92b46e348195a057c3111730e8d",
+    "terminalview/scroll.v": "8ed94484440b11c77bb719ce5408014901ee72ff7d94b5c77d0cdeccfea7a3f1",
+    "terminalview/search.v": "d1f4e165d68a48fff05e0e061639ca992dfb9348377303d269136f3719237124",
+    "terminalview/source_comments.v": "40b1ee7b4c5bc89a01622352914594a4a4ffe49b1588bd38c1245c2da3b618ea",
+    "terminalview/state.v": "56274f1f806a426390c44c415349e529f27ae80cf7eab484eefe7e0ac8dcba39",
+    "terminalview/tasks.v": "82d8c1ab4ceeb6ae2f83a6591537687c59fc4e1cc432bd6cb82d7a4c0817e2d8",
+    "terminalview/types.v": "6dab9354b3418aa4010b63c3634f0c1ba0c29a374fe4b59cb502cd6b8ae386d6"
+  },
+  "limits": [
+    "Native PTY/emulator, UI renderer, OS clipboard, project/panel/path-navigation and database leaves require the documented typed host adapters.",
+    "No real shell command, network operation, desktop window or database was used by the tests.",
+    "UI callbacks are delivered on the UI executor; host services must retain consumed native request captures across pending native work."
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "module": "zedfs",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "cases": [
+    {
+      "case": "moved_fs",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 22,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "moved_fs.v",
+          "line": 22,
+          "message": "use of moved value: `fs`; move occurs because `fs` has type `zedfs.Fs`, which does not implement `Copy`; value moved into function `consume_fs`; consider cloning the value"
+        },
+        {
+          "file": "moved_fs.v",
+          "line": 22,
+          "message": "use of moved value: `fs`; move occurs because `fs` has type `zedfs.Fs`, which does not implement `Copy`; value moved into function `consume_fs`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "fs_move_while_borrowed",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 22,
+      "expected_diagnostic": "borrowed",
+      "diagnostics": [
+        {
+          "file": "fs_move_while_borrowed.v",
+          "line": 22,
+          "message": "cannot move `fs` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "moved_task",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 24,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "moved_task.v",
+          "line": 24,
+          "message": "use of moved value: `task`; move occurs because `task` has type `zedfs.FsTask`, which does not implement `Copy`; value moved into function `consume_task`; consider cloning the value"
+        },
+        {
+          "file": "moved_task.v",
+          "line": 24,
+          "message": "use of moved value: `task`; move occurs because `task` has type `zedfs.FsTask`, which does not implement `Copy`; value moved into function `consume_task`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "task_move_while_borrowed",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 24,
+      "expected_diagnostic": "borrowed",
+      "diagnostics": [
+        {
+          "file": "task_move_while_borrowed.v",
+          "line": 24,
+          "message": "cannot move `task` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "moved_reader",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 24,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "moved_reader.v",
+          "line": 24,
+          "message": "use of moved value: `reader`; move occurs because `reader` has type `zedfs.AsyncReader`, which does not implement `Copy`; value moved into function `zedfs.create_file_with`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "handle_move_while_borrowed",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 22,
+      "expected_diagnostic": "borrowed",
+      "diagnostics": [
+        {
+          "file": "handle_move_while_borrowed.v",
+          "line": 22,
+          "message": "cannot move `handle.core` because `handle` is borrowed by `borrowed`"
+        },
+        {
+          "file": "handle_move_while_borrowed.v",
+          "line": 22,
+          "message": "cannot move `handle` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "moved_atomic_path",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 23,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "moved_atomic_path.v",
+          "line": 23,
+          "message": "use of moved value: `p`; move occurs because `p` has type `zedfs.Path`, which does not implement `Copy`; value moved into function `zedfs.atomic_write`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "borrow_clone_move_and_exact_native_release_positive_control",
+      "passed": true,
+      "compile_exit_code": 0,
+      "run_exit_code": 0
+    }
+  ],
+  "all_passed": true
+}

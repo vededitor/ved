@@ -1,0 +1,121 @@
+{
+  "module": "editprediction",
+  "mode": "-ownership",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "positive": {
+    "fixture": "borrow_clone_release_positive.v",
+    "compiled": true,
+    "executed": true,
+    "assertions": [
+      "direct whole-owner borrowed read",
+      "Arc clone independently retains native owner",
+      "consumed clone releases one owner",
+      "Weak upgrade temporary releases",
+      "shared task retains one captured native lease across task clones",
+      "last task clone releases its native capture exactly once",
+      "final native owner release and Weak expiry"
+    ]
+  },
+  "negative_compile_checks": [
+    {
+      "case": "native_owner_move",
+      "fixture": "native_owner_move.v",
+      "expected_line": 8,
+      "expected_diagnostic": "moved value",
+      "exit_code": 1,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "native_owner_move.v",
+          "line": 8,
+          "column": 33,
+          "message": "use of moved value: `owner`; move occurs because `owner` has type `editprediction.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "file": "native_owner_move.v",
+          "line": 8,
+          "column": 32,
+          "message": "use of moved value: `owner`; move occurs because `owner` has type `editprediction.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "event_move",
+      "fixture": "event_move.v",
+      "expected_line": 6,
+      "expected_diagnostic": "moved value",
+      "exit_code": 1,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "event_move.v",
+          "line": 6,
+          "column": 10,
+          "message": "use of moved value: `event.diff`; move occurs because `event.diff` has type `string`, which does not implement `Copy`; value moved into function `editprediction.share_event`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "task_capture_move",
+      "fixture": "task_capture_move.v",
+      "expected_line": 7,
+      "expected_diagnostic": "moved value",
+      "exit_code": 1,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "task_capture_move.v",
+          "line": 7,
+          "column": 10,
+          "message": "use of moved value: `ticket`; move occurs because `ticket` has type `editprediction.TaskTicket`, which does not implement `Copy`; value moved into function `editprediction.share_task`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "borrow_live_during_move",
+      "fixture": "borrow_live_during_move.v",
+      "expected_line": 8,
+      "expected_diagnostic": "because it is borrowed",
+      "exit_code": 1,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "borrow_live_during_move.v",
+          "line": 8,
+          "column": 10,
+          "message": "cannot move `owner.owner` because `owner` is borrowed by `borrowed`"
+        },
+        {
+          "file": "borrow_live_during_move.v",
+          "line": 8,
+          "column": 10,
+          "message": "cannot move `owner` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "borrow_live_during_assignment",
+      "fixture": "borrow_live_during_assignment.v",
+      "expected_line": 7,
+      "expected_diagnostic": "because it is borrowed",
+      "exit_code": 1,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "borrow_live_during_assignment.v",
+          "line": 7,
+          "column": 57,
+          "message": "cannot assign to `owner` because it is borrowed by `borrowed`"
+        }
+      ]
+    }
+  ],
+  "additional_positive": "scripts/test_editprediction.sh; project weak retention, shared file-context snapshots and task result cleanup"
+}

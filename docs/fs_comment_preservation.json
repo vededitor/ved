@@ -1,0 +1,1278 @@
+{
+  "source": "crates/fs/src/fs.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 121,
+      "marker": "fs.rs:L121:C0001",
+      "text": "/// Removes a directory from the filesystem.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 122,
+      "marker": "fs.rs:L122:C0002",
+      "text": "/// There is no expectation that the directory will be preserved in the",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 123,
+      "marker": "fs.rs:L123:C0003",
+      "text": "/// system trash.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 126,
+      "marker": "fs.rs:L126:C0004",
+      "text": "/// Moves a file or directory to the system trash.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 127,
+      "marker": "fs.rs:L127:C0005",
+      "text": "/// Returns a [`TrashedEntry`] that can be used to keep track of the",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 128,
+      "marker": "fs.rs:L128:C0006",
+      "text": "/// location of the trashed item in the system's trash.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 131,
+      "marker": "fs.rs:L131:C0007",
+      "text": "/// Removes a file from the filesystem.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 132,
+      "marker": "fs.rs:L132:C0008",
+      "text": "/// There is no expectation that the file will be preserved in the system",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 133,
+      "marker": "fs.rs:L133:C0009",
+      "text": "/// trash.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 136,
+      "marker": "fs.rs:L136:C0010",
+      "text": "/// Takes an advisory lock on the file at `path`, creating the file if it doesn't",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 137,
+      "marker": "fs.rs:L137:C0011",
+      "text": "/// exist, and waits for conflicting locks to be released first.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 138,
+      "marker": "fs.rs:L138:C0012",
+      "text": "///",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 139,
+      "marker": "fs.rs:L139:C0013",
+      "text": "/// The lock is honored by every process that locks the same file, and is released",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 140,
+      "marker": "fs.rs:L140:C0014",
+      "text": "/// when the returned [`FileLock`] is dropped or this process exits. Dropping the",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 141,
+      "marker": "fs.rs:L141:C0015",
+      "text": "/// returned future stops waiting for the lock.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 142,
+      "marker": "fs.rs:L142:C0016",
+      "text": "///",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 143,
+      "marker": "fs.rs:L143:C0017",
+      "text": "/// The lock is on the file that is at `path` when this is called, even if that file",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 144,
+      "marker": "fs.rs:L144:C0018",
+      "text": "/// is removed or replaced while waiting.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 147,
+      "marker": "fs.rs:L147:C0019",
+      "text": "/// Like [`Fs::lock_file`], but returns `None` instead of waiting when a conflicting",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 148,
+      "marker": "fs.rs:L148:C0020",
+      "text": "/// lock is held.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 164,
+      "marker": "fs.rs:L164:C0021",
+      "text": "/// Whether `path` is a symlink, without following it or needing read access to it.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 165,
+      "marker": "fs.rs:L165:C0022",
+      "text": "/// On Windows, junctions and other name surrogate reparse points (e.g. mount points) count too.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 166,
+      "marker": "fs.rs:L166:C0023",
+      "text": "/// Errors when `path` does not exist.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 174,
+      "marker": "fs.rs:L174:C0024",
+      "text": "/// Creates the native file watcher now rather than on the first `watch`, so a",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 175,
+      "marker": "fs.rs:L175:C0025",
+      "text": "/// failure to start it (e.g. inotify instance limits) can be reported at startup.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 180,
+      "marker": "fs.rs:L180:C0026",
+      "text": "/// Records raw local watcher notifications until the returned recording is dropped.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 185,
+      "marker": "fs.rs:L185:C0027",
+      "text": "/// Whether `path` exists, without following a final symlink. Synchronous",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 186,
+      "marker": "fs.rs:L186:C0028",
+      "text": "/// because watches are registered synchronously by the worktree scanner.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 188,
+      "marker": "fs.rs:L188:C0029",
+      "text": "/// Whether the volume holding `path` compares file names case-sensitively.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 190,
+      "marker": "fs.rs:L190:C0030",
+      "text": "/// Whether `path` sits on a filesystem where native file watching does not",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 191,
+      "marker": "fs.rs:L191:C0031",
+      "text": "/// deliver events (network mounts, some FUSE and WSL mounts), so it must be polled.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 222,
+      "marker": "fs.rs:L222:C0032",
+      "text": "/// Returns the original absolute path of the item identified by `trash_id`.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 225,
+      "marker": "fs.rs:L225:C0033",
+      "text": "/// Restores the item identified by `trash_id`, moving it from the system's",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 226,
+      "marker": "fs.rs:L226:C0034",
+      "text": "/// trash back to its original path.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 235,
+      "marker": "fs.rs:L235:C0035",
+      "text": "// We use our own type rather than `trash::TrashItem` directly to avoid carrying",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 236,
+      "marker": "fs.rs:L236:C0036",
+      "text": "// over fields we don't need (e.g. `time_deleted`) and to insulate callers and",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 237,
+      "marker": "fs.rs:L237:C0037",
+      "text": "// tests from changes to that crate's API surface.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 238,
+      "marker": "fs.rs:L238:C0038",
+      "text": "/// Represents a file or directory that has been moved to the system trash,",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 239,
+      "marker": "fs.rs:L239:C0039",
+      "text": "/// retaining enough information to restore it to its original location.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 242,
+      "marker": "fs.rs:L242:C0040",
+      "text": "/// Platform-specific identifier for the file/directory in the trash.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 243,
+      "marker": "fs.rs:L243:C0041",
+      "text": "///",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 244,
+      "marker": "fs.rs:L244:C0042",
+      "text": "/// * Freedesktop – Path to the `.trashinfo` file.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 245,
+      "marker": "fs.rs:L245:C0043",
+      "text": "/// * macOS & Windows – Full path to the file/directory in the system's",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 246,
+      "marker": "fs.rs:L246:C0044",
+      "text": "/// trash.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 248,
+      "marker": "fs.rs:L248:C0045",
+      "text": "/// Name of the file/directory at the time of trashing, including extension.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 250,
+      "marker": "fs.rs:L250:C0046",
+      "text": "/// Absolute path to the parent directory at the time of trashing.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 270,
+      "marker": "fs.rs:L270:C0047",
+      "text": "// `TrashedEntry` doesn't preserve `time_deleted` as we don't",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 271,
+      "marker": "fs.rs:L271:C0048",
+      "text": "// currently need it for restore, so we default it to 0 here.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 283,
+      "marker": "fs.rs:L283:C0049",
+      "text": "// This should never occur, the only way to get a TrashId is to undo",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 284,
+      "marker": "fs.rs:L284:C0050",
+      "text": "// consumes the Change::Trashed. We worry about remoting duplicate messages",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 285,
+      "marker": "fs.rs:L285:C0051",
+      "text": "// we do not want to crash the app then which is why this error is there.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 309,
+      "marker": "fs.rs:L309:C0052",
+      "text": "/// Returns the global [`Fs`].",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 314,
+      "marker": "fs.rs:L314:C0053",
+      "text": "/// Sets the global [`Fs`].",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 336,
+      "marker": "fs.rs:L336:C0054",
+      "text": "/// Whether to create parent directories if they do not exist.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 346,
+      "marker": "fs.rs:L346:C0055",
+      "text": "/// Whether a lock taken with [`Fs::lock_file`] can be held at the same time as others.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 349,
+      "marker": "fs.rs:L349:C0056",
+      "text": "/// Can be held together with other shared locks on the same file.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 351,
+      "marker": "fs.rs:L351:C0057",
+      "text": "/// Can't be held together with any other lock on the same file.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 355,
+      "marker": "fs.rs:L355:C0058",
+      "text": "/// An advisory lock on a file, taken with [`Fs::lock_file`] or [`Fs::try_lock_file`]",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 356,
+      "marker": "fs.rs:L356:C0059",
+      "text": "/// and released when dropped.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 387,
+      "marker": "fs.rs:L387:C0060",
+      "text": "/// Filesystem modification time. The purpose of this newtype is to discourage use of operations",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 388,
+      "marker": "fs.rs:L388:C0061",
+      "text": "/// that do not make sense for mtimes. In particular, it is not always valid to compare mtimes using",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 389,
+      "marker": "fs.rs:L389:C0062",
+      "text": "/// `<` or `>`, as there are many things that can cause the mtime of a file to be earlier than it",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 390,
+      "marker": "fs.rs:L390:C0063",
+      "text": "/// was. See [\"mtime comparison considered harmful\" - apenwarr](https://apenwarr.ca/log/20181113).",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 391,
+      "marker": "fs.rs:L391:C0064",
+      "text": "///",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 392,
+      "marker": "fs.rs:L392:C0065",
+      "text": "/// Do not derive Ord, PartialOrd, or arithmetic operation traits.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 460,
+      "marker": "fs.rs:L460:C0066",
+      "text": "/// Conversion intended for persistence and testing.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 465,
+      "marker": "fs.rs:L465:C0067",
+      "text": "/// Conversion intended for persistence.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 473,
+      "marker": "fs.rs:L473:C0068",
+      "text": "/// Returns the value wrapped by this `MTime`, for presentation to the user. The name including",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 474,
+      "marker": "fs.rs:L474:C0069",
+      "text": "/// \"_for_user\" is to discourage misuse - this method should not be used when making decisions",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 475,
+      "marker": "fs.rs:L475:C0070",
+      "text": "/// about file dirtiness.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 480,
+      "marker": "fs.rs:L480:C0071",
+      "text": "/// Temporary method to split out the behavior changes from introduction of this newtype.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 540,
+      "marker": "fs.rs:L540:C0072",
+      "text": "// SAFETY: `fcntl` will initialize the path buffer.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 576,
+      "marker": "fs.rs:L576:C0073",
+      "text": "// SAFETY: `fcntl` will initialize the kif.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 596,
+      "marker": "fs.rs:L596:C0074",
+      "text": "// Query required buffer size (in wide chars)",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 604,
+      "marker": "fs.rs:L604:C0075",
+      "text": "// Allocate buffer and retrieve the path",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 660,
+      "marker": "fs.rs:L660:C0076",
+      "text": "/// Returns whether the lock was taken.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 693,
+      "marker": "fs.rs:L693:C0077",
+      "text": "// std::fs::canonicalize resolves mapped network paths to UNC paths, which can",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 694,
+      "marker": "fs.rs:L694:C0078",
+      "text": "// confuse some software. To mitigate this, we canonicalize the input, then rebase",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 695,
+      "marker": "fs.rs:L695:C0079",
+      "text": "// the result onto the input's original volume root if both paths are on the same",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 696,
+      "marker": "fs.rs:L696:C0080",
+      "text": "// volume. This keeps the same drive letter or mount point the caller used.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 785,
+      "marker": "fs.rs:L785:C0081",
+      "text": "// On Unix targets, std::fs::ReadDir panics in its Drop implementation",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 786,
+      "marker": "fs.rs:L786:C0082",
+      "text": "// when an unexpected error is returned from closedir(2). We hit this",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 787,
+      "marker": "fs.rs:L787:C0083",
+      "text": "// condition in production; one cause seems to be macOS's FSEventStream",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 788,
+      "marker": "fs.rs:L788:C0084",
+      "text": "// incorrectly closing fds it doesn't own, resulting in closedir returning",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 789,
+      "marker": "fs.rs:L789:C0085",
+      "text": "// EBADF, see https://github.com/zed-industries/zed/issues/59952#issuecomment-5080178879.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 790,
+      "marker": "fs.rs:L790:C0086",
+      "text": "//",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 791,
+      "marker": "fs.rs:L791:C0087",
+      "text": "// We also see occasional errors like ENXIO and ETIMEDOUT that seem to",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 792,
+      "marker": "fs.rs:L792:C0088",
+      "text": "// come from network or other exotic filesystems.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 793,
+      "marker": "fs.rs:L793:C0089",
+      "text": "//",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 794,
+      "marker": "fs.rs:L794:C0090",
+      "text": "// To avoid crashing the app in this situation, we use the rustix analogue of",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 795,
+      "marker": "fs.rs:L795:C0091",
+      "text": "// ReadDir, which doesn't have this panic in drop.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 956,
+      "marker": "fs.rs:L956:C0092",
+      "text": "// For case when filesystem or kernel does not support atomic no-overwrite rename.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 957,
+      "marker": "fs.rs:L957:C0093",
+      "text": "// EINVAL is returned by FUSE-based filesystems (e.g. NTFS via ntfs-3g)",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 958,
+      "marker": "fs.rs:L958:C0094",
+      "text": "// that don't support RENAME_NOREPLACE.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 967,
+      "marker": "fs.rs:L967:C0095",
+      "text": "// For platforms which do not have an atomic no-overwrite rename yet.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1031,
+      "marker": "fs.rs:L1031:C0096",
+      "text": "// Waiting for the lock inside the operating system would occupy a thread until",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1032,
+      "marker": "fs.rs:L1032:C0097",
+      "text": "// the lock is granted, even after the caller stopped waiting. Enough of those",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1033,
+      "marker": "fs.rs:L1033:C0098",
+      "text": "// waits would leave no thread for the file operations of the lock's holder.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1051,
+      "marker": "fs.rs:L1051:C0099",
+      "text": "// We must make the path absolute or trash will make a weird abomination",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1052,
+      "marker": "fs.rs:L1052:C0100",
+      "text": "// of the zed working directory (not usually the worktree) and whatever",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1053,
+      "marker": "fs.rs:L1053:C0101",
+      "text": "// the path variable holds.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1054,
+      "marker": "fs.rs:L1054:C0102",
+      "text": "// We deliberately use `std::path::absolute` instead of `canonicalize`",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1055,
+      "marker": "fs.rs:L1055:C0103",
+      "text": "// to avoid resolving symlinks. Otherwise trashing a symlink would trash",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1056,
+      "marker": "fs.rs:L1056:C0104",
+      "text": "// its target and leave the link behind.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1104,
+      "marker": "fs.rs:L1104:C0105",
+      "text": "// Use the directory of the destination as temp dir to avoid",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1105,
+      "marker": "fs.rs:L1105:C0106",
+      "text": "// invalid cross-device link error, and XDG_CACHE_DIR for fallback.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1106,
+      "marker": "fs.rs:L1106:C0107",
+      "text": "// See https://github.com/zed-industries/zed/pull/8437 for more details.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1121,
+      "marker": "fs.rs:L1121:C0108",
+      "text": "// If temp dir is set to a different drive than the destination,",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1122,
+      "marker": "fs.rs:L1122:C0109",
+      "text": "// we receive error:",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1123,
+      "marker": "fs.rs:L1123:C0110",
+      "text": "//",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1124,
+      "marker": "fs.rs:L1124:C0111",
+      "text": "// failed to persist temporary file:",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1125,
+      "marker": "fs.rs:L1125:C0112",
+      "text": "// The system cannot move the file to a different disk drive. (os error 17)",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1126,
+      "marker": "fs.rs:L1126:C0113",
+      "text": "//",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1127,
+      "marker": "fs.rs:L1127:C0114",
+      "text": "// This is because `ReplaceFileW` does not support cross volume moves.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1128,
+      "marker": "fs.rs:L1128:C0115",
+      "text": "// See the remark section: \"The backup file, replaced file, and replacement file must all reside on the same volume.\"",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1129,
+      "marker": "fs.rs:L1129:C0116",
+      "text": "// https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-replacefilew#remarks",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1130,
+      "marker": "fs.rs:L1130:C0117",
+      "text": "//",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1131,
+      "marker": "fs.rs:L1131:C0118",
+      "text": "// So we use the directory of the destination as a temp dir to avoid it.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1132,
+      "marker": "fs.rs:L1132:C0119",
+      "text": "// https://github.com/zed-industries/zed/issues/16571",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1229,
+      "marker": "fs.rs:L1229:C0120",
+      "text": "// Read target metadata, if the target exists",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1238,
+      "marker": "fs.rs:L1238:C0121",
+      "text": "// TODO: Also FilesystemLoop when that's stable",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1243,
+      "marker": "fs.rs:L1243:C0122",
+      "text": "// For a broken or recursive symlink, return the symlink metadata. (Or",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1244,
+      "marker": "fs.rs:L1244:C0123",
+      "text": "// as edge cases, a symlink into a directory we can't read, which is hard",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1245,
+      "marker": "fs.rs:L1245:C0124",
+      "text": "// to distinguish from just being broken.)",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1388,
+      "marker": "fs.rs:L1388:C0125",
+      "text": "// In case the `git config` command fails, which would be the case if",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1389,
+      "marker": "fs.rs:L1389:C0126",
+      "text": "// the user doesn't have an `init.defaultBranch` value set, we'll just",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1390,
+      "marker": "fs.rs:L1390:C0127",
+      "text": "// default to the provided `fallback_branch_name`.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1442,
+      "marker": "fs.rs:L1442:C0128",
+      "text": "/// Runs `git config` with the given arguments.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1443,
+      "marker": "fs.rs:L1443:C0129",
+      "text": "/// Will return `Ok` if the commands exit status is `0`, with the stdout",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1444,
+      "marker": "fs.rs:L1444:C0130",
+      "text": "/// contents. Otherwise returns `Err` with the stderr contents.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1499,
+      "marker": "fs.rs:L1499:C0131",
+      "text": "/// Checks whether the file system is case sensitive by attempting to create two files",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1500,
+      "marker": "fs.rs:L1500:C0132",
+      "text": "/// that have the same name except for the casing.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1501,
+      "marker": "fs.rs:L1501:C0133",
+      "text": "///",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1502,
+      "marker": "fs.rs:L1502:C0134",
+      "text": "/// It creates both files in a temporary directory it removes at the end.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1508,
+      "marker": "fs.rs:L1508:C0135",
+      "text": "// Note we could CAS here, but really, if we race we do this work twice at worst which isn't a big deal.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1524,
+      "marker": "fs.rs:L1524:C0136",
+      "text": "// Create file1",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1527,
+      "marker": "fs.rs:L1527:C0137",
+      "text": "// Now check whether it's possible to create file2",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1608,
+      "marker": "fs.rs:L1608:C0138",
+      "text": "// Use an unfair lock to ensure tests are deterministic.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1632,
+      "marker": "fs.rs:L1632:C0139",
+      "text": "// Keyed by inode because, as on a real file system, a lock belongs to the file",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1633,
+      "marker": "fs.rs:L1633:C0140",
+      "text": "// rather than its path: a file created in place of a removed one is unlocked.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1659,
+      "marker": "fs.rs:L1659:C0141",
+      "text": "/// The kernel's side of file watching, as far as the real watcher code above",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1660,
+      "marker": "fs.rs:L1660:C0142",
+      "text": "/// notify can tell: the paths the backend has registered and the callback that",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1661,
+      "marker": "fs.rs:L1661:C0143",
+      "text": "/// delivers events for them into the native `OsWatcher`.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1668,
+      "marker": "fs.rs:L1668:C0144",
+      "text": "/// A file to create, without an event, when the given path is next watched.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1680,
+      "marker": "fs.rs:L1680:C0145",
+      "text": "// The path to the repository state directory, if this is a gitfile.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1787,
+      "marker": "fs.rs:L1787:C0146",
+      "text": "// Prefixes like `C:\\\\` are represented without their trailing slash, so we have to re-add it.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1907,
+      "marker": "fs.rs:L1907:C0147",
+      "text": "/// Returns the inode of the file that locking `path` locks, creating it if needed.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1916,
+      "marker": "fs.rs:L1916:C0148",
+      "text": "// Like opening one, locking a symlink whose target doesn't exist creates the target.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1926,
+      "marker": "fs.rs:L1926:C0149",
+      "text": "// A `..` applies to the directory that the symlinks before it lead to, so the",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1927,
+      "marker": "fs.rs:L1927:C0150",
+      "text": "// directory is resolved through them rather than by normalizing the path.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1956,
+      "marker": "fs.rs:L1956:C0151",
+      "text": "/// Returns whether the lock was taken.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 1988,
+      "marker": "fs.rs:L1988:C0152",
+      "text": "// A waiter that stopped waiting has dropped its receiver.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2050,
+      "marker": "fs.rs:L2050:C0153",
+      "text": "/// Stands in for notify at the boundary the real watcher code talks to: the",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2051,
+      "marker": "fs.rs:L2051:C0154",
+      "text": "/// fake filesystem's own mutations are the \"kernel\" events.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2109,
+      "marker": "fs.rs:L2109:C0155",
+      "text": "/// We need to use something large enough for Windows and Unix to consider this a new file.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2110,
+      "marker": "fs.rs:L2110:C0156",
+      "text": "/// https://doc.rust-lang.org/nightly/std/time/struct.SystemTime.html#platform-specific-behavior",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2159,
+      "marker": "fs.rs:L2159:C0157",
+      "text": "/// Configures whether the fake filesystem reports as case-sensitive.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2320,
+      "marker": "fs.rs:L2320:C0158",
+      "text": "/// Simulates the kernel's watch queue overflowing: all buffered",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2321,
+      "marker": "fs.rs:L2321:C0159",
+      "text": "/// (undelivered) events are lost, and the watcher reports only a single",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2322,
+      "marker": "fs.rs:L2322:C0160",
+      "text": "/// `Rescan` event for `root`, mirroring how the native backends report",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2323,
+      "marker": "fs.rs:L2323:C0161",
+      "text": "/// lost sync (FSEvents `kFSEventStreamEventFlagMustScanSubDirs`, inotify",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2324,
+      "marker": "fs.rs:L2324:C0162",
+      "text": "/// `IN_Q_OVERFLOW`, Windows `ERROR_NOTIFY_ENUM_DIR`).",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2325,
+      "marker": "fs.rs:L2325:C0163",
+      "text": "///",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2326,
+      "marker": "fs.rs:L2326:C0164",
+      "text": "/// Note that the fake file system's state is unaffected; like a real",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2327,
+      "marker": "fs.rs:L2327:C0165",
+      "text": "/// overflow, only the notifications are lost, not the changes themselves.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2334,
+      "marker": "fs.rs:L2334:C0166",
+      "text": "/// Every path the watcher backend has been asked to watch, in order,",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2335,
+      "marker": "fs.rs:L2335:C0167",
+      "text": "/// including paths that were later unwatched.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2340,
+      "marker": "fs.rs:L2340:C0168",
+      "text": "/// The paths currently registered with the watcher backend.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2345,
+      "marker": "fs.rs:L2345:C0169",
+      "text": "/// Runs once, immediately before the next `read_dir` resolves `path`.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2353,
+      "marker": "fs.rs:L2353:C0170",
+      "text": "/// Creates `path` without emitting an event when `watch_path` is next",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2354,
+      "marker": "fs.rs:L2354:C0171",
+      "text": "/// watched, simulating a change that lands while the watch is installed.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2599,
+      "marker": "fs.rs:L2599:C0172",
+      "text": "// Create ref in git state.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2607,
+      "marker": "fs.rs:L2607:C0173",
+      "text": "// Create .git/worktrees/<name>/ directory with HEAD, commondir, and gitdir.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2633,
+      "marker": "fs.rs:L2633:C0174",
+      "text": "// Create the worktree checkout directory with a .git file pointing back.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2657,
+      "marker": "fs.rs:L2657:C0175",
+      "text": "// Read gitdir to find the worktree checkout path.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2668,
+      "marker": "fs.rs:L2668:C0176",
+      "text": "// Remove the worktree checkout directory.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2679,
+      "marker": "fs.rs:L2679:C0177",
+      "text": "// Remove the .git/worktrees/<name>/ directory.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2831,
+      "marker": "fs.rs:L2831:C0178",
+      "text": "/// Put the given git repository into a state with the given status,",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2832,
+      "marker": "fs.rs:L2832:C0179",
+      "text": "/// by mutating the head, index, and unmerged state.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2927,
+      "marker": "fs.rs:L2927:C0180",
+      "text": "/// Makes subsequent `remove_dir` calls for `path` fail with `message`.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2942,
+      "marker": "fs.rs:L2942:C0181",
+      "text": "/// Entry resolution in `try_entry` ignores drive prefixes, so the error",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2943,
+      "marker": "fs.rs:L2943:C0182",
+      "text": "/// injection map must too.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2944,
+      "marker": "fs.rs:L2944:C0183",
+      "text": "/// Otherwise, on Windows, a key like `C:\\workspace\\dir` would never match a",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 2945,
+      "marker": "fs.rs:L2945:C0184",
+      "text": "/// lookup for `\\workspace\\dir`.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3039,
+      "marker": "fs.rs:L3039:C0185",
+      "text": "/// How many `read_dir` calls have been issued.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3044,
+      "marker": "fs.rs:L3044:C0186",
+      "text": "/// The roots passed to `Fs::watch` whose watchers are still alive.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3054,
+      "marker": "fs.rs:L3054:C0187",
+      "text": "/// How many `metadata` calls have been issued.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3059,
+      "marker": "fs.rs:L3059:C0188",
+      "text": "/// How many write operations have been issued for a specific path.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3159,
+      "marker": "fs.rs:L3159:C0189",
+      "text": "// Like `unlink`, removing a symlink removes the link itself.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3302,
+      "marker": "fs.rs:L3302:C0190",
+      "text": "// Truncating a file keeps its inode, and with it the locks on it.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3399,
+      "marker": "fs.rs:L3399:C0191",
+      "text": "// POSIX `rename` succeeds without doing anything when both names resolve",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3400,
+      "marker": "fs.rs:L3400:C0192",
+      "text": "// to the same file. Falling through would assign the entry onto itself",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3401,
+      "marker": "fs.rs:L3401:C0193",
+      "text": "// and then remove it, destroying the file. The lookup above has already",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3402,
+      "marker": "fs.rs:L3402:C0194",
+      "text": "// reported a missing source, so only an existing one reaches here.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3414,
+      "marker": "fs.rs:L3414:C0195",
+      "text": "// `RealFs` reports success without moving anything here,",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3415,
+      "marker": "fs.rs:L3415:C0196",
+      "text": "// leaving the source in place. Removing it instead would",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3416,
+      "marker": "fs.rs:L3416:C0197",
+      "text": "// destroy a file the caller still expects to find.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3552,
+      "marker": "fs.rs:L3552:C0198",
+      "text": "// Whether or not a lock was released, the next attempt decides.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3751,
+      "marker": "fs.rs:L3751:C0199",
+      "text": "// Zero latency: the deterministic executor doesn't advance time on its",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3752,
+      "marker": "fs.rs:L3752:C0200",
+      "text": "// own, so a real debounce would stall every test until `advance_clock`.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3889,
+      "marker": "fs.rs:L3889:C0201",
+      "text": "// For now we'll just assume that this failed because it was a",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3890,
+      "marker": "fs.rs:L3890:C0202",
+      "text": "// collision error, which I think that, for the time being, is",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3891,
+      "marker": "fs.rs:L3891:C0203",
+      "text": "// the only case where this could fail?",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3943,
+      "marker": "fs.rs:L3943:C0204",
+      "text": "/// Recursively reads all of the paths in the given directory.",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3944,
+      "marker": "fs.rs:L3944:C0205",
+      "text": "///",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3945,
+      "marker": "fs.rs:L3945:C0206",
+      "text": "/// Returns a vector of tuples of (path, is_dir).",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3981,
+      "marker": "fs.rs:L3981:C0207",
+      "text": "// todo(windows)",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3982,
+      "marker": "fs.rs:L3982:C0208",
+      "text": "// can we get file id not open the file twice?",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 3983,
+      "marker": "fs.rs:L3983:C0209",
+      "text": "// https://github.com/rust-lang/rust/issues/63010",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 4003,
+      "marker": "fs.rs:L4003:C0210",
+      "text": "// https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfileinformationbyhandle",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 4004,
+      "marker": "fs.rs:L4004:C0211",
+      "text": "// This function supports Windows XP+",
+      "v_file": "zedfs/source_comments.v"
+    },
+    {
+      "source_line": 4023,
+      "marker": "fs.rs:L4023:C0212",
+      "text": "// If the file does not exist, create it.",
+      "v_file": "zedfs/source_comments.v"
+    }
+  ]
+}

@@ -476,5 +476,11 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('contextmenu','context_menu','context_menu.rs',67,2546,minimum_macros=14),
         check('gpuilist','gpui_list_translation_map.json','gpui_list_source_inventory.json',expected_production_count=75),
         check_ranked_comments_and_macros('gpuilist','gpui_list','list.rs',184,1747,minimum_macros=7),
+        check('zedfs','fs_translation_map.json','fs_source_inventory.json',expected_production_count=127),
+        check_ranked_comments_and_macros('zedfs','fs','fs.rs',212,4037,minimum_macros=43),
+        check('editprediction','edit_prediction_translation_map.json','edit_prediction_source_inventory.json',expected_production_count=100),
+        check_ranked_comments_and_macros('editprediction','edit_prediction','edit_prediction.rs',66,3640,minimum_macros=39),
+        check('terminalview','terminal_view_translation_map.json','terminal_view_source_inventory.json',expected_production_count=107),
+        check_ranked_comments_and_macros('terminalview','terminal_view','terminal_view.rs',84,2302,minimum_macros=19),
     ]
     sys.exit(0 if all(results) else 1)

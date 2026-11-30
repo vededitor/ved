@@ -1,0 +1,702 @@
+{
+  "source_repository": "https://github.com/zed-industries/zed",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "target_repository": "https://github.com/vlang/zed.v",
+  "base_commit": "56d3622d27d9d345ffe3984d2a7659cf089790b8",
+  "validated_utc": "2026-11-30T10:05:48.246655+00:00",
+  "compiler_record": "docs/ranks_62_64_66_toolchain.json",
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "compiler_source_patches": [],
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "full_module_flags": [
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "totals": {
+    "production_function_bodies": 292,
+    "interface_declarations": 42,
+    "production_function_entries": 334,
+    "production_comments": 362,
+    "production_macro_invocations": 101,
+    "behavior_test_functions": 52,
+    "rejected_ownership_misuse_fixtures": 17,
+    "positive_ownership_controls": 3,
+    "mapped_native_symbols_verified": 430
+  },
+  "modules": [
+    {
+      "rank": 62,
+      "module": "zedfs",
+      "rust_source": "crates/fs/src/fs.rs",
+      "rust_sha256": "d838a38d1ae3132d520260379d262ab1eac53ea829757012bcf69d42b4dc5395",
+      "rust_blob_sha": "22c2280008a105e5282c56c1aba0ad4f18ffd9bc",
+      "production_line_range": [
+        1,
+        4037
+      ],
+      "production_function_bodies": 85,
+      "interface_declarations": 42,
+      "production_function_entries": 127,
+      "production_comments": 212,
+      "production_macro_invocations": 43,
+      "excluded_test_helpers": 125,
+      "license": "GPL-3.0-or-later",
+      "license_evidence_blob_sha": "75b65073d603edfa549bba8948404c449fc72d52",
+      "source_inventory": "docs/fs_source_inventory.json",
+      "translation_map": "docs/fs_translation_map.json",
+      "adapter_guide": "docs/fs_adapters.md",
+      "compiler_limitations": "docs/fs_compiler_limitations.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libzedfs.so",
+        "sha256": "73646f5c564ec15487203218b9a525bc8750241eede7257370c6cc31f77f65d3",
+        "mapped_v_symbols": 128,
+        "missing_mapped_symbols": [],
+        "symbol_scope": "All function, declaration, macro and closure mapping symbols",
+        "defined_module_symbols": 263
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 19,
+        "tests": [
+          "test_basic_create_options_and_native_scope_release",
+          "test_line_endings_bare_cr_chunk_boundaries_and_unicode_trim",
+          "test_lock_backoff_same_file_and_cancellation",
+          "test_lock_guard_holds_acquired_file_until_result_drops",
+          "test_rename_parent_atomic_unsupported_and_metadata_error_fallback",
+          "test_metadata_symlink_fallback_and_windows_junction_remove",
+          "test_save_chunk_write_flush_order_and_error_cleanup",
+          "test_atomic_write_windows_closes_file_before_replace_and_cleans_temp",
+          "test_atomic_write_unix_persist_owns_temp_and_reader_cancel_owns_both",
+          "test_trash_absolute_restore_detaches_and_slot_generations",
+          "test_git_init_ignores_exit_status_and_trims_unicode_branch",
+          "test_git_clone_progress_deduplicates_unicode_and_completes_on_error",
+          "test_git_command_output_bias_and_timeout_cancellation",
+          "test_case_probe_close_error_overrides_and_caches_true",
+          "test_recursive_directory_depth_first_skips_entry_errors_and_dot_names",
+          "test_copy_recursive_ignores_directory_removal_failure",
+          "test_current_path_windows_length_guards_and_repo_optional_binary",
+          "test_clone_cancellation_releases_child_and_prunes_dead_subscribers",
+          "test_watch_subscription_retains_fs_and_pending_watch_cancels"
+        ],
+        "runner": "scripts/test_zedfs.sh",
+        "binary": "build/zedfs/regressions",
+        "binary_sha256": "13a94a81dc5c5908c93eaff410261b0e8a0669aa03db30d5a4c93e91b6ad6229",
+        "exit_code": 0,
+        "output": "test_basic_create_options_and_native_scope_release\ntest_line_endings_bare_cr_chunk_boundaries_and_unicode_trim\ntest_lock_backoff_same_file_and_cancellation\ntest_lock_guard_holds_acquired_file_until_result_drops\ntest_rename_parent_atomic_unsupported_and_metadata_error_fallback\ntest_metadata_symlink_fallback_and_windows_junction_remove\ntest_save_chunk_write_flush_order_and_error_cleanup\ntest_atomic_write_windows_closes_file_before_replace_and_cleans_temp\ntest_atomic_write_unix_persist_owns_temp_and_reader_cancel_owns_both\ntest_trash_absolute_restore_detaches_and_slot_generations\ntest_git_init_ignores_exit_status_and_trims_unicode_branch\ntest_git_clone_progress_deduplicates_unicode_and_completes_on_error\ntest_git_command_output_bias_and_timeout_cancellation\ntest_case_probe_close_error_overrides_and_caches_true\ntest_recursive_directory_depth_first_skips_entry_errors_and_dot_names\ntest_copy_recursive_ignores_directory_removal_failure\ntest_current_path_windows_length_guards_and_repo_optional_binary\ntest_clone_cancellation_releases_child_and_prunes_dead_subscribers\ntest_watch_subscription_retains_fs_and_pending_watch_cancels\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_62_64_66/zedfs_behavior_run.log",
+        "log_sha256": "29fc7591d993915295e31673711cbc8b1d6341e75d767f6059495e7dc1c016c0"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "moved_fs",
+          "fs_move_while_borrowed",
+          "moved_task",
+          "task_move_while_borrowed",
+          "moved_reader",
+          "handle_move_while_borrowed",
+          "moved_atomic_path"
+        ],
+        "positive_controls": [
+          "borrow_clone_move_and_exact_native_release_positive_control"
+        ],
+        "record": "docs/fs_ownership_validation.json"
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "leak_detection": false,
+        "binary": "build/sanitizers/zedfs_behavior_test",
+        "binary_sha256": "4b834bbefa37e1a9f6c43eb3b7fc5777e2e0fac72ad58158d2021681651b717d",
+        "exit_code": 0,
+        "output": "test_basic_create_options_and_native_scope_release\ntest_line_endings_bare_cr_chunk_boundaries_and_unicode_trim\ntest_lock_backoff_same_file_and_cancellation\ntest_lock_guard_holds_acquired_file_until_result_drops\ntest_rename_parent_atomic_unsupported_and_metadata_error_fallback\ntest_metadata_symlink_fallback_and_windows_junction_remove\ntest_save_chunk_write_flush_order_and_error_cleanup\ntest_atomic_write_windows_closes_file_before_replace_and_cleans_temp\ntest_atomic_write_unix_persist_owns_temp_and_reader_cancel_owns_both\ntest_trash_absolute_restore_detaches_and_slot_generations\ntest_git_init_ignores_exit_status_and_trims_unicode_branch\ntest_git_clone_progress_deduplicates_unicode_and_completes_on_error\ntest_git_command_output_bias_and_timeout_cancellation\ntest_case_probe_close_error_overrides_and_caches_true\ntest_recursive_directory_depth_first_skips_entry_errors_and_dot_names\ntest_copy_recursive_ignores_directory_removal_failure\ntest_current_path_windows_length_guards_and_repo_optional_binary\ntest_clone_cancellation_releases_child_and_prunes_dead_subscribers\ntest_watch_subscription_retains_fs_and_pending_watch_cancels\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_62_64_66/zedfs_asan_run.log",
+        "log_sha256": "29fc7591d993915295e31673711cbc8b1d6341e75d767f6059495e7dc1c016c0"
+      },
+      "v_source_sha256": {
+        "zedfs/api.v": "bc858c29cdec0f43e15cc020f8cdf7c02387adfb2f515b2ef5ff49fc50c626ce",
+        "zedfs/behavior_test.v": "e4bc81624747e1006e957d77f801fef435f0aa9034d75d6555cd18ea62acbf49",
+        "zedfs/case.v": "4756360f559729355b6e9e8d970c2d1f55af4c8dbbcb62919ac66e0d4e93c20d",
+        "zedfs/core.v": "7c71acc6c18d485a5518dd6aa1d17eef6829387e1ebe99a9cd28c90cb6c17dae",
+        "zedfs/data.v": "1aaf1ada14f79c4fd9a6451bf2aafec5d2a1ae1533c12cc4e79afc374fcabdb0",
+        "zedfs/example.v": "6b4f8384750a2e1bc457f721671a9a35353853af043558a020cac762c148e571",
+        "zedfs/git.v": "5b70866033b1d2c56442e822d0f5ef3d037b16a7491267622e9d8ea75dfac747",
+        "zedfs/jobs.v": "ae406c311bade02bfc8a85437f39d28c326dffb3aa8708bfae907f8ae51bb0fb",
+        "zedfs/metadata.v": "3e5b72fa29c264bce107a3f044df7b5edc1c3f86a5fffa91ce7882fb49f769d2",
+        "zedfs/operations.v": "f58afb301d8ce22edc5b2912c51e9208051734d71877ae211df4c06dd71ccbf5",
+        "zedfs/ownership.v": "7dbaed5ba6f14ae2c6c8052edee09161954bc2e0b5d11548ec1d1cc2d7736099",
+        "zedfs/recursive.v": "181fd17c0b44829f871fc5264314195351f98095e030d7db5f02b1041d80d6c1",
+        "zedfs/source_comments.v": "b471b2d44d010c854d30134caa65971fcd2f47e061f8a36649aa4a2f31e6c4f1",
+        "zedfs/task.v": "a1bb9b5b607aa9ebdd20b2cb3b6114e9979f9bc11257abe8e62f092180478eb1",
+        "zedfs/types.v": "91537409ce5c35a23990ac47473a69419db4adf7f7c4763715401d8960b3d0ce",
+        "zedfs/write.v": "f25381dd3ced297ed26a6ffc80171e55a720cad639b0304210ab295112de71e1"
+      }
+    },
+    {
+      "rank": 64,
+      "module": "editprediction",
+      "rust_source": "crates/edit_prediction/src/edit_prediction.rs",
+      "rust_sha256": "18d6f4aba61536512dd9b222d352ec679d0b29ed8d3219f27f5efe6254165f9e",
+      "rust_blob_sha": "55319a2041440399994db49258b5189db721b3c1",
+      "production_line_range": [
+        1,
+        3640
+      ],
+      "production_function_bodies": 100,
+      "interface_declarations": 0,
+      "production_function_entries": 100,
+      "production_comments": 66,
+      "production_macro_invocations": 39,
+      "excluded_test_helpers": 1,
+      "license": "GPL-3.0-or-later",
+      "license_evidence_blob_sha": "681e195821c767a413bb83eecbd4c960abde4883",
+      "source_inventory": "docs/edit_prediction_source_inventory.json",
+      "translation_map": "docs/edit_prediction_translation_map.json",
+      "adapter_guide": "docs/edit_prediction_adapters.md",
+      "compiler_limitations": "docs/edit_prediction_compiler_limitations.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libeditprediction.so",
+        "sha256": "4944fbe0481e1b1a3d1e0e07b994529916670de9183fea51a26a4d26110598b6",
+        "mapped_v_symbols": 133,
+        "missing_mapped_symbols": [],
+        "symbol_scope": "All function, declaration, macro and closure mapping symbols",
+        "defined_module_symbols": 262
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 19,
+        "tests": [
+          "test_recent_files_byte_offsets_and_duplicate_removal",
+          "test_range_mapping_diff_limit_and_strict_overlap",
+          "test_live_license_and_clear_history_preserves_metric_captures",
+          "test_future_history_boundary_and_four_event_cap",
+          "test_collection_policy_and_backoff",
+          "test_http_retry_identity_version_ordering_and_timeout",
+          "test_rejection_failed_suffix_organization_and_no_automatic_retry",
+          "test_settlement_ttl_precedes_quietness_and_privacy_wire",
+          "test_request_policy_pending_capture_and_native_project_weakness",
+          "test_queue_overflow_replaces_newest_and_duplicate_throttle",
+          "test_rating_display_and_empty_prediction_rules",
+          "test_report_changes_capture_precedes_locality_and_touch_does_not_reset_quietness",
+          "test_single_edit_replacement_and_jump_priority",
+          "test_settled_context_pending_failure_omits_sample_and_32_item_chunks",
+          "test_native_arc_weak_shared_state_and_task_release_exactly_once",
+          "test_experiment_legacy_upsell_and_notice_decisions",
+          "test_cancelled_in_flight_request_survives_store_release_until_completion",
+          "test_history_merge_and_pause_split_preserve_versions_sources_and_paths",
+          "test_lazy_global_store_constructor_and_final_native_release"
+        ],
+        "runner": "scripts/test_editprediction.sh",
+        "binary": "build/editprediction/behavior",
+        "binary_sha256": "a8045544e2a00ea068cbc455aa89196fff4592aa1b5bee5128600afb8d19284b",
+        "exit_code": 0,
+        "output": "",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_62_64_66/editprediction_behavior_run.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "native_owner_move",
+          "event_move",
+          "task_capture_move",
+          "borrow_live_during_move",
+          "borrow_live_during_assignment"
+        ],
+        "positive_controls": [
+          "borrow_clone_release_positive.v"
+        ],
+        "record": "docs/edit_prediction_ownership_validation.json"
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "leak_detection": false,
+        "binary": "build/sanitizers/editprediction_behavior_test",
+        "binary_sha256": "c1ab0294f848ccee54cc2170eae415ba2ffe6b84f528f2db038ae70f68af8ae1",
+        "exit_code": 0,
+        "output": "",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_62_64_66/editprediction_asan_run.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "v_source_sha256": {
+        "editprediction/adapters.v": "808707d2203eddcf858dd00f8bef65664156003ce25208aaead9fafe9cb5c6a4",
+        "editprediction/behavior_test.v": "83412e8669de80f2f1cdbdc11ab1e7d0189bfcb0cb639694130628f237cd7aef",
+        "editprediction/changes.v": "387324a24ac13edb6589d6477c3e0e1c897d2b7d54f100ec24c9e9c57b3e9fb0",
+        "editprediction/history.v": "f25f6369254ccf0c9b606eb2496ecf5843b516949d037af7e04e6121d49deed8",
+        "editprediction/http.v": "85ed69f4b35993de8fd6331ecd413a2b5d8d65a7f5a5d2edfc8eda79c189ab6a",
+        "editprediction/http_types.v": "74d33ec9fa659f7cce786aa6bfadc54e17da490400abdb8e2bad9f60b6c99993",
+        "editprediction/ownership.v": "a5ae658f0df220d475e0c47027aaf38917afd31b4266e6e961c643c3abe08558",
+        "editprediction/predictions.v": "8d2fcd7426ffa2c65979f006b5f0be0b504024a9f04281df1299234d2e3b0bc3",
+        "editprediction/projects.v": "2626c374052d485ec03352f6bc894db8541d6f8a972e7c7bbcacb94ab03d637e",
+        "editprediction/rejections.v": "4c6d4c3a639732ebe35d259eb9d5ad6b40d03318120492902d0b67d4497c8bb7",
+        "editprediction/requests.v": "b1e2a09dc2f70db1c2c0894a2780bbd13de52bc45e6f101a8f1b2c0848a47b5d",
+        "editprediction/runtime.v": "cab5edb10cc1e6c15c78c6d6c45a47aeacf73c84cbfc3798159ca23d4e6ef569",
+        "editprediction/settings.v": "2a7128f6c658fa2c3f64385aa8a3479f86e90d0d78596903e2802764b17b1234",
+        "editprediction/settlement.v": "08e9fb6769f7ae4c147a78d7f1eceaf83cb0a0ce84f020df92190d83a5993155",
+        "editprediction/source_comments.v": "89e3738ec3ad3159e08e225fc92cf00c8779a6a1b5d57e5bddb4d55599825e18",
+        "editprediction/task_types.v": "bfd883cabd8bfc4f03cf8b6df09f13db2a85f080399d419e809d63deae51cc42",
+        "editprediction/types.v": "fc3728df3e24dfb5e9e29a4eacb19bbef21dc362018e05690d03d841e2883eb7",
+        "editprediction/version.v": "432bdac8a98f8f54adfbe912b75a77a260d657fb90f995ae9d78c45b2976a668",
+        "editprediction/wire.v": "e702e6702def9297fae8597ecd3b678d3829ae8fe1ebb57205d370a35ee36770"
+      }
+    },
+    {
+      "rank": 66,
+      "module": "terminalview",
+      "rust_source": "crates/terminal_view/src/terminal_view.rs",
+      "rust_sha256": "fdc9e83373af4b5d315f13b0ce1f848a02ba07fffba8397072a9a9c7b7476bb8",
+      "rust_blob_sha": "4ba3d75b02294e67fc8074eb9b4cdc199dbde800",
+      "production_line_range": [
+        1,
+        2302
+      ],
+      "production_function_bodies": 107,
+      "interface_declarations": 0,
+      "production_function_entries": 107,
+      "production_comments": 84,
+      "production_macro_invocations": 19,
+      "excluded_test_helpers": 0,
+      "license": "GPL-3.0-or-later",
+      "license_evidence_blob_sha": "de0b777ee3093fc39eeb7a7b386ce4f52dd7eadf",
+      "source_inventory": "docs/terminal_view_source_inventory.json",
+      "translation_map": "docs/terminal_view_translation_map.json",
+      "adapter_guide": "docs/terminal_view_adapters.md",
+      "compiler_limitations": "docs/terminal_view_compiler_limitations.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libterminalview.so",
+        "sha256": "fb3e1df7cce53e4a2806a39dbacc113e5c32da9105bb28c2f33e3f33f6aa0559",
+        "mapped_v_symbols": 169,
+        "missing_mapped_symbols": [],
+        "symbol_scope": "All function, declaration, macro and closure mapping symbols",
+        "defined_module_symbols": 257
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 14,
+        "tests": [
+          "test_native_constructor_and_release",
+          "test_content_unicode_ime_and_custom_title",
+          "test_read_only_keys_and_context",
+          "test_clipboard_image_text_and_optional_path_quoting",
+          "test_block_scroll_zoom_and_alternate_screen",
+          "test_menu_conditions_descendant_focus_and_mouse_selection",
+          "test_terminal_events_hover_replacement_and_cwd_dirty",
+          "test_rename_confirmation_and_stale_deferred_blur",
+          "test_search_escaping_pending_and_inclusive_match_navigation",
+          "test_working_directory_remote_and_optional_expansion",
+          "test_persistence_order_failure_and_deserialize_title",
+          "test_split_clone_keeps_weak_view_and_resets_local_options",
+          "test_render_tree_callbacks_and_native_retention",
+          "test_drag_drop_deferred_split_and_optional_selection_paths"
+        ],
+        "runner": "scripts/test_terminalview.sh",
+        "binary": "build/terminalview/behavior",
+        "binary_sha256": "ad3122507097f84756c7ab5a6552d1eb6124008d27637f5ee540977f4e489b7c",
+        "exit_code": 0,
+        "output": "",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_62_64_66/terminalview_behavior_run.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "native_handle_use_after_move",
+          "move_directly_borrowed_native_handle",
+          "view_consumed_by_read_only_builder",
+          "block_capture_consumed_by_renderer",
+          "task_id_consumed_by_rerun_override"
+        ],
+        "positive_controls": [
+          "borrow_clone_positive"
+        ],
+        "record": "docs/terminal_view_ownership_validation.json"
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "leak_detection": false,
+        "binary": "build/sanitizers/terminalview_behavior_test",
+        "binary_sha256": "05fd64348b5a23283c3d4bb2db8682dd483e0ef90e60af54a3ab4534fe176c44",
+        "exit_code": 0,
+        "output": "",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_62_64_66/terminalview_asan_run.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "v_source_sha256": {
+        "terminalview/behavior_test.v": "b5df85a94fc9dc38aebaaf7390cbc3b3a0fe305034fa56e8289b952dbf3fb857",
+        "terminalview/directories.v": "59295bf9a8f10e547f25a47f6c19bdba54b50a29226964bcc6947a7d3b5b25f8",
+        "terminalview/drop.v": "2a2d81de28c666e2a0ebacb020892fdf14d39f0d5ff2cb42209d8b450d289f16",
+        "terminalview/events.v": "534de04b28d9aff49f2e337d27c8c25f6f04fcd14eb8084d9481317e759468e4",
+        "terminalview/example.v": "472649f3ad7028b4fc0cace0fa0bc04d50d38ecc98663bb34dc0d255edfd000f",
+        "terminalview/input.v": "de6da609add2a9693423e07ae89392f238fb8945847b6158641ae6857012d16d",
+        "terminalview/item.v": "30f9ae6f12c105bba26f79341d971e5fb1fbc4be755ad83b8f8eef915828aa14",
+        "terminalview/menu.v": "32d397fa75987f393c92ecfd2c0625f22e23270c29411af4155bf183a1911d59",
+        "terminalview/ownership.v": "4240dcacfe893207eeaf5ad4d2ca9f7dca6a5be51004665e29305a0274f38b71",
+        "terminalview/rename.v": "204ddd41c1e3a47ea7371133c9cb1acd925581f50b06bebe93ba57e431c0e34e",
+        "terminalview/render.v": "719b8a41be8cb397590c972ea603b33be184c92b46e348195a057c3111730e8d",
+        "terminalview/scroll.v": "8ed94484440b11c77bb719ce5408014901ee72ff7d94b5c77d0cdeccfea7a3f1",
+        "terminalview/search.v": "d1f4e165d68a48fff05e0e061639ca992dfb9348377303d269136f3719237124",
+        "terminalview/source_comments.v": "40b1ee7b4c5bc89a01622352914594a4a4ffe49b1588bd38c1245c2da3b618ea",
+        "terminalview/state.v": "56274f1f806a426390c44c415349e529f27ae80cf7eab484eefe7e0ac8dcba39",
+        "terminalview/tasks.v": "82d8c1ab4ceeb6ae2f83a6591537687c59fc4e1cc432bd6cb82d7a4c0817e2d8",
+        "terminalview/types.v": "6dab9354b3418aa4010b63c3634f0c1ba0c29a374fe4b59cb502cd6b8ae386d6"
+      }
+    }
+  ],
+  "repository_source_coverage": {
+    "source_files": 53,
+    "modules": 52,
+    "command": "python3 scripts/check_translation.py",
+    "exit_code": 0,
+    "output": "acpthread: 431 production function mappings present; 4 test helpers excluded.\nconversation: 140 production function mappings present; 3 test helpers excluded.\nworkspace: 393 production function mappings and 30 interface declarations present; 5 test helpers excluded.\nlspstore: 383 production function mappings present; 8 test helpers excluded.\nlspstore: all 421 production-prefix comments preserved.\ngitpanel: 329 production function mappings present; 4 test helpers excluded.\ngitpanel: all 280 production-prefix comments preserved.\nthread_view: 315 production function mappings present; 7 test helpers excluded.\nthread_view: all 376 source-prefix comments preserved.\nagentpanel: 238 production function mappings present; 14 test helpers excluded.\nagentpanel: all 233 source-prefix comments preserved.\neditorelement: 168 production function mappings present; 0 test helpers excluded.\neditorelement: all 262 production-prefix comments preserved.\nsettingspage: 124 production function mappings present; 0 test helpers excluded.\nsettingspage: all 24 production-prefix comments and concatenation macro preserved.\ngitstore: 386 production function mappings present; 6 test helpers excluded.\ngitstore: all 304 production comments preserved, including the production suffix.\noutlinepanel: 143 production function mappings present; 0 test helpers excluded.\noutlinepanel: all 31 production comments and the 18-action macro preserved.\neditorcore: 491 production function mappings and 26 interface declarations present; 6 test helpers excluded.\neditorcore: all 349 source comments preserved.\ngpuiwindow: 432 production function mappings and 1 interface declarations present; 15 test helpers excluded.\ngpuiwindow: all 1,124 production-prefix comments preserved.\nnativeagent: 143 production function mappings and 2 interface declarations present; 1 test helpers excluded.\nnativeagent: all 342 production comments preserved, including the production suffix.\nacpv1: 93 production function mappings present; 1 test helpers excluded.\nacpv1: all 55 comments preserved, including the production suffix.\ndevcontainer: 80 production function mappings present; 0 test helpers excluded.\ndevcontainer: all 158 production comments preserved; inline tests excluded.\nzedapp: 58 production function mappings and 1 interface declarations present; 0 test helpers excluded.\nzedapp: all 89 production comments and 17 action declarations preserved.\nworkspacepane: 165 production function mappings present; 0 test helpers excluded.\nworkspacepane: all 148 source comments, test exclusions and 23 macro mappings preserved.\nacpv2: 84 production function mappings present; 0 test helpers excluded.\nacpv2: all 30 source comments, test exclusions and 0 macro mappings preserved.\ngitgraph: 151 production function mappings present; 7 test helpers excluded.\ngitgraph: all 109 source comments, test exclusions and 7 macro mappings preserved.\nagentthread: 271 production function mappings and 20 interface declarations present; 18 test helpers excluded.\nagentthread: all 569 source comments preserved; inline tests excluded.\nmarkdownview: 210 production function mappings present; 3 test helpers excluded.\nmarkdownview: all 176 source comments preserved; inline tests excluded.\nprojectsearch: 127 production function mappings present; 2 test helpers excluded.\nprojectsearch: all 63 source comments preserved; inline tests excluded.\nprojectpanel: 198 production function mappings present; 0 test helpers excluded.\nprojectpanel: all 249 source comments, test exclusions and 1 macro mappings preserved.\nsidebar: 204 production function mappings present; 2 test helpers excluded.\nsidebar: all 260 source comments, test exclusions and 2 macro mappings preserved.\nmultibuffer: 413 production function mappings and 8 interface declarations present; 11 test helpers excluded.\nmultibuffer: all 187 source comments, test exclusions and 5 macro mappings preserved.\nworktree: 304 production function mappings present; 14 test helpers excluded.\nworktree: all 450 source comments, test exclusions and 0 macro mappings preserved.\nsettingsui: 137 production function mappings and 7 interface declarations present; 0 test helpers excluded.\nsettingsui: all 189 source comments, test exclusions and 2 macro mappings preserved.\nworkspacepersistence: 92 production function mappings present; 1 test helpers excluded.\nworkspacepersistence: all 97 source comments, test exclusions and 120 macro mappings preserved.\nbedrock: 101 production function mappings present; 0 test helpers excluded.\nbedrock: all 190 source comments, test exclusions and 0 macro mappings preserved.\nzetaprompt: 104 production function mappings present; 0 test helpers excluded.\nzetaprompt: all 284 source comments, test exclusions and 0 macro mappings preserved.\nblockmap: 97 production function mappings present; 1 test helpers excluded.\nblockmap: all 83 source comments, test exclusions and 1 macro mappings preserved.\nlanguagebuffer: 251 production function mappings and 12 interface declarations present; 17 test helpers excluded.\nlanguagebuffer: all 535 source comments, test exclusions and 0 macro mappings preserved.\nlspcommand: 319 production function mappings and 9 interface declarations present; 0 test helpers excluded.\nlspcommand: all 40 source comments, test exclusions and 0 macro mappings preserved.\neditorsplit: 79 production function mappings present; 8 test helpers excluded.\neditorsplit: all 40 source comments, test exclusions and 0 macro mappings preserved.\nbuffersearch: 71 production function mappings present; 0 test helpers excluded.\nbuffersearch: all 24 source comments, test exclusions and 3 macro mappings preserved.\ndisplaymap: 146 production function mappings and 1 interface declarations present; 4 test helpers excluded.\ndisplaymap: all 159 source comments, test exclusions and 10 macro mappings preserved.\nvimmotion: 72 production function mappings present; 0 test helpers excluded.\nvimmotion: all 149 source comments, test exclusions and 8 macro mappings preserved.\nmarkdownpreview: 97 production function mappings present; 0 test helpers excluded.\nmarkdownpreview: all 38 source comments, test exclusions and 17 macro mappings preserved.\nopenaicompletion: 37 production function mappings present; 0 test helpers excluded.\nopenaicompletion: all 29 source comments, test exclusions and 0 macro mappings preserved.\nhoverpopover: 43 production function mappings present; 0 test helpers excluded.\nhoverpopover: all 35 source comments, test exclusions and 13 macro mappings preserved.\nvimhelix: 50 production function mappings present; 0 test helpers excluded.\nvimhelix: all 117 source comments, test exclusions and 4 macro mappings preserved.\nkeymapeditor: 146 production function mappings present; 0 test helpers excluded.\nkeymapeditor: all 57 source comments, test exclusions and 61 macro mappings preserved.\nmacoswindow: 206 production function mappings present; 1 test helpers excluded.\nmacoswindow: all 289 source comments, test exclusions and 428 macro mappings preserved.\nmigrator: 4 production function mappings present; 0 test helpers excluded.\nmigrator: all 19 source comments, test exclusions and 31 macro mappings preserved.\nthreadmetadatastore: 78 production function mappings present; 3 test helpers excluded.\nthreadmetadatastore: all 144 source comments, test exclusions and 20 macro mappings preserved.\ncollabpanel: 118 production function mappings present; 1 test helpers excluded.\ncollabpanel: all 27 source comments, test exclusions and 37 macro mappings preserved.\nbufferdiff: 86 production function mappings and 3 interface declarations present; 11 test helpers excluded.\nbufferdiff: all 105 source comments, test exclusions and 23 macro mappings preserved.\ncontextmenu: 93 production function mappings present; 0 test helpers excluded.\ncontextmenu: all 67 source comments, test exclusions and 14 macro mappings preserved.\ngpuilist: 75 production function mappings present; 0 test helpers excluded.\ngpuilist: all 184 source comments, test exclusions and 7 macro mappings preserved.\nzedfs: 85 production function mappings and 42 interface declarations present; 125 test helpers excluded.\nzedfs: all 212 source comments, test exclusions and 43 macro mappings preserved.\neditprediction: 100 production function mappings present; 1 test helpers excluded.\neditprediction: all 66 source comments, test exclusions and 39 macro mappings preserved.\nterminalview: 107 production function mappings present; 0 test helpers excluded.\nterminalview: all 84 source comments, test exclusions and 19 macro mappings preserved.\n"
+  },
+  "exact_source_audit": {
+    "command": "python3 scripts/audit_ranks_62_64_66.py ../upstream",
+    "exit_code": 0,
+    "output": "zedfs: 85 production function mappings and 42 interface declarations present; 125 test helpers excluded.\nzedfs: all 212 source comments, test exclusions and 43 macro mappings preserved.\nrank 62: exact pinned source, 85 bodies, 42 interface declarations, comments and macros agree\neditprediction: 100 production function mappings present; 1 test helpers excluded.\neditprediction: all 66 source comments, test exclusions and 39 macro mappings preserved.\nrank 64: exact pinned source, 100 bodies, 0 interface declarations, comments and macros agree\nterminalview: 107 production function mappings present; 0 test helpers excluded.\nterminalview: all 84 source comments, test exclusions and 19 macro mappings preserved.\nrank 66: exact pinned source, 107 bodies, 0 interface declarations, comments and macros agree\n"
+  },
+  "format_verification": {
+    "command": "v fmt -verify zedfs editprediction terminalview examples/zedfs examples/editprediction examples/terminalview examples/ranks_62_64_66",
+    "exit_code": 0,
+    "output": "",
+    "file_count": 56
+  },
+  "script_syntax": {
+    "shell": {
+      "command": "bash -n scripts/build_ranks_62_64_66.sh scripts/sanitize_ranks_62_64_66.sh scripts/test_zedfs.sh scripts/test_editprediction.sh scripts/test_terminalview.sh",
+      "exit_code": 0,
+      "output": ""
+    },
+    "python": {
+      "command": "ast.parse for all new/changed Python scripts",
+      "exit_code": 0,
+      "file_count": 8,
+      "output": ""
+    }
+  },
+  "complete_build_and_combined_example": {
+    "command": "V_COMPILER=/path/to/v_ownership bash scripts/build_ranks_62_64_66.sh",
+    "exit_code": 0,
+    "stdout": "zedfs: mtime=8s+500000000ns; trash=12884901893; converted=11 bytes; bare CR preserved\neditprediction: 2 recent files; cursor=8; backoff=true; format=V0318SeedMultiRegions\nterminalview: viewport line 5; literal a\\.b; rerun build in existing terminal\n",
+    "binary_sha256": "be52cd5638d2676640cee92e364415e3be5c668a1f4d28fae75b4bb9d2d9ae0e",
+    "changed_during_build": [],
+    "dependencies": "The three new modules compile together; editprediction also imports the existing translated bufferdiff module for text snapshots, CRDT anchor contracts and versioned edits. V standard-library dependencies include sync.arc, encoding.utf8, json2 and math. Native/editor/provider integrations remain the typed host boundaries documented per module.",
+    "translated_dependencies": [
+      "bufferdiff"
+    ],
+    "dependency_v_source_sha256": {
+      "bufferdiff/behavior_test.v": "6e465e3571e4e3333f64d52c4bb4dbc998453a2790288c9a932d3474c59ed217",
+      "bufferdiff/compare.v": "f993307ba128aa8a0e5736347d9f1016543d37a35ca5fd0e28ae95a37ad22774",
+      "bufferdiff/diff.v": "310c37520625d6d67466d65cd886ba71b9f28f5513cce20e529fac8c62faa586",
+      "bufferdiff/example.v": "54cd278039030fdb3b186dabb82fb02334ec12bcd43ff4ab47a4c8cbae491006",
+      "bufferdiff/hunks.v": "96db2458a163e272322e17b718bb0325afc0ed1bcffa8ee01cda8f954e67bb3e",
+      "bufferdiff/mapping.v": "36b8016e04952cee3d53a496bbc134c241abf1c7d9e8601aa3441ce50aa5249a",
+      "bufferdiff/native.v": "816f5f620901b613061f457e6480845d043b98e69fe98bc791a5d1cd5157bb2b",
+      "bufferdiff/ownership.v": "6c9024a893e728614820a0950efff301ebf1910da472a2c836b68f2f3936e4c4",
+      "bufferdiff/patch.v": "f506f19b361c4cf7b0dd891daa9a9b1f8869764e76ef7923f5d8982efe6d57a9",
+      "bufferdiff/snapshot.v": "3b5c5961977ba9bd0fad75c1ff615c1d6083a152051e1e3acd6c451cd951115d",
+      "bufferdiff/source_comments.v": "d4b438f46edff0a8cbf41a234ed794b21c2553eaca8af738033b27813a44dfec",
+      "bufferdiff/staging.v": "c4ae00ad222cf915e5307f385d7e2af44a33aebcf14ceffbd750f8a0d1a80876",
+      "bufferdiff/tasks.v": "470443b839d693ce8fbeb4ad27a596962f5a5cf7cef7d5c8420080cd74398916",
+      "bufferdiff/text.v": "be3e05f1de4f56cf988b5429b207f77c255836452d4782e10a421449beab624b",
+      "bufferdiff/types.v": "add1aaab20ad20f094963c81e87bb68c60d37114e5f1aaa8173565fe71d1a1b2"
+    },
+    "combined_example_sha256": "4634b0811fd6e361252eb34169976c7d2af8afc585ee995d83e566119eaf380d"
+  },
+  "sanitizer_reproduction": {
+    "command": "V_COMPILER=/path/to/v_ownership bash scripts/sanitize_ranks_62_64_66.sh",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-g",
+      "-cflags",
+      "-fsanitize=address -fno-omit-frame-pointer -fno-pie",
+      "-ldflags",
+      "-fsanitize=address -no-pie"
+    ],
+    "runtime_options": "detect_leaks=0:halt_on_error=1",
+    "all_three_suites_passed": true,
+    "scope": "Invalid memory accesses and frees in the focused regression suites; native final release is checked with Arc counts, callbacks and acquisition-versus-release assertions. Leak detection is disabled. Non-builtin standard-library allocations and some value-only temporary arrays are not deterministically freed by this pinned ownership compiler and rely on the normal GC policy outside the sanitizer runs. This is not a whole-program allocation leak audit."
+  },
+  "preserved_concurrent_commit": {
+    "old_head": "65f0becfe2c82b2464f4e1fa0f6412c3db82794c",
+    "new_head": "56d3622d27d9d345ffe3984d2a7659cf089790b8",
+    "remote_changed_paths": [
+      "README.md",
+      "collabpanel/actions.v",
+      "collabpanel/adapters.v",
+      "collabpanel/collab_panel_test.v",
+      "collabpanel/core.v",
+      "collabpanel/entries.v",
+      "collabpanel/menus.v",
+      "collabpanel/notifications.v",
+      "collabpanel/ownership.v",
+      "collabpanel/render.v",
+      "collabpanel/source_comments.v",
+      "collabpanel/types.v",
+      "docs/collab_panel_adapters.md",
+      "docs/collab_panel_comment_preservation.json",
+      "docs/collab_panel_ownership_validation.json",
+      "docs/collab_panel_source_inventory.json",
+      "docs/collab_panel_translation_map.json",
+      "docs/collab_panel_upstream.json",
+      "docs/keymap_editor_adapters.md",
+      "docs/keymap_editor_comment_preservation.json",
+      "docs/keymap_editor_ownership_validation.json",
+      "docs/keymap_editor_source_inventory.json",
+      "docs/keymap_editor_translation_map.json",
+      "docs/keymap_editor_upstream.json",
+      "docs/migrator_adapters.md",
+      "docs/migrator_comment_preservation.json",
+      "docs/migrator_ownership_validation.json",
+      "docs/migrator_source_inventory.json",
+      "docs/migrator_translation_map.json",
+      "docs/migrator_upstream.json",
+      "docs/ranks_51_53_55_ownership.md",
+      "docs/ranks_51_53_55_toolchain.json",
+      "docs/ranks_51_53_55_validation.json",
+      "examples/ranks_51_53_55/main.v",
+      "keymapeditor/adapters.v",
+      "keymapeditor/arguments.v",
+      "keymapeditor/bindings.v",
+      "keymapeditor/editor.v",
+      "keymapeditor/file_operations.v",
+      "keymapeditor/keymap_editor_test.v",
+      "keymapeditor/modal.v",
+      "keymapeditor/ownership.v",
+      "keymapeditor/persistence.v",
+      "keymapeditor/predicates.v",
+      "keymapeditor/render.v",
+      "keymapeditor/source_comments.v",
+      "keymapeditor/types.v",
+      "migrator/adapters.v",
+      "migrator/catalog.v",
+      "migrator/core.v",
+      "migrator/json_value.v",
+      "migrator/migrator_test.v",
+      "migrator/ownership.v",
+      "migrator/source_comments.v",
+      "migrator/types.v",
+      "scripts/audit_keymap_editor_sql.py",
+      "scripts/audit_migrator_registry.py",
+      "scripts/audit_ranks_51_53_55.py",
+      "scripts/build_ranks_51_53_55.sh",
+      "scripts/check_collabpanel_ownership.py",
+      "scripts/check_keymapeditor_ownership.py",
+      "scripts/check_migrator_ownership.py",
+      "scripts/check_translation.py",
+      "scripts/record_collab_panel_translation.py",
+      "scripts/record_keymap_editor_translation.py",
+      "scripts/record_migrator_translation.py",
+      "scripts/sanitize_ranks_51_53_55.sh",
+      "scripts/test_collabpanel.sh",
+      "scripts/test_keymapeditor.sh",
+      "scripts/test_migrator.sh",
+      "v.mod"
+    ],
+    "compiled_source_paths_changed": [],
+    "integration_resolution": "Fast-forwarded the concurrent ranks51/53/55 commit, then reapplied this batch to the three shared integration files. Preserved all new remote modules, descriptions, guides, licenses and coverage calls.",
+    "rebuild_required": false,
+    "reason": "The remote commit changed no compiled module, example or translated dependency; all frozen and build-recorded V source hashes remain identical."
+  },
+  "source_review": {
+    "zedfs": [
+      "File-lock wait opens one retained file once; retry is 5ms doubled to a250ms cap, WouldBlock is false, other errors retain locking context. Dropping the wait cancels retry and releases the opened file; the file identity stays fixed across rename/removal.",
+      "Create overwrite wins over ignore-if-exists; copy metadata failures are treated as absence. Rename creates parents first, then overwrite; supported atomic no-replace errors only fall back for ENOSYS/ENOTSUP/EOPNOTSUPP/EINVAL; AlreadyExists respects ignore, all other errors propagate.",
+      "Windows remove_file detects symlink+directory through metadata and invokes nonrecursive remove_dir with ignore_if_not_exists=true regardless of caller remove options.",
+      "Trash ignores RemoveOptions, makes path absolute without resolving links, and inserts the returned entry in generational SlotMap storage. Restore clones the entry, runs an OS detached thread, waits on oneshot, and removes the TrashId only after success. Cancelling receiver/task must not retroactively cancel the already-detached restore thread.",
+      "JobTracker started/updated/completed deliveries retain only successful senders; final tracker destruction emits Completed. git_clone uses a scoped tracker, stderr progress stream, kill-on-drop child, then final status check.",
+      "git_init chooses nonempty stdout from a successful process-start/output result even if exit status is nonzero; UTF8 is strict. It trims branch text, awaits init output, and intentionally does not inspect init exit status. git_command uses biased output-before-5s-timeout selection with kill-on-drop and stderr-on-nonzero.",
+      "Metadata missing/NotADirectory produces None; other lstat errors propagate. Symlink target read failure falls back to link metadata, logging except NotFound. Retain original is_symlink flag and use followed/fallback metadata for remaining fields; failed modified time uses UNIX_EPOCH.",
+      "Atomic writes choose destination parent before fallback temp directory. Windows uses a temporary directory with temp_file, closes its written file before atomic_replace, ignores create_new destination error, then ReplaceFileW. save creates parents, streams line-ending chunks through capacity min(length,10KiB), and flushes.",
+      "Case sensitivity has cached0/1/2 state, permits duplicate concurrent probe work, creates differently cased files with create_new semantics, falls back to true on any probe or temp-dir close error, and caches that fallback.",
+      "Recursive read emits each directory before children, traverses depth first, skips individual read_dir stream errors, and propagates directory metadata/nested traversal errors. Recursive copy processes this order, skips paths outside source prefix, ignores target remove_dir errors before creating the target directory, and forwards copy options.",
+      "Platform current_path checks empty/failed native results, Linux rejects filename suffix \" (deleted)\", Windows queries required wide length then allocates+1; volume-root rebase canonicalization preserves original root only for same resolved volume."
+    ],
+    "editprediction": [
+      "Source review: history merging requires matching buffer identity, consecutive versions observed by the latest snapshot, opposite prediction sources, distance of both older ranges over eight lines from the latest edit, and at most eight lines between the older ranges. Coalescing the current last event instead requires the same prediction source and a nearby edit.",
+      "Source review: recent-file updates remove a matching path regardless of whether the new cursor is present; an absent cursor inherits the previous cursor. Lists are front-biased and truncated to twenty. Finalizing a last event keeps at most nine stored events, reserving the tenth slot for the pending event.",
+      "Source review: future capture consumes its prompt-history boundary on the first matching event; sequence mismatch or non-open-source future history invalidates sample data. It counts all future edit events while retaining only four. Clearing history invalidates sample data without discarding metric captures.",
+      "Source review: old-range reconstruction distinguishes checked signed arithmetic during edit mapping from saturating fallback. Diffs use three context lines and reject either expanded region over 6144 bytes. Renames can form events even with an empty text diff; license status checks both old and new files.",
+      "Source review: trailing-event merge preserves the oldest event paths, license flag, file context and snapshot, computes a new diff against the supplied end snapshot, and marks predicted only if every merged event was predicted. An unrepresentable merged diff leaves the original deque unchanged.",
+      "Source review: report_changes replaces registered snapshots/files before checking for edits or inclusion in history. Pending captures observe overlapping edits before remote-edit locality filtering. Manual local edits record the first next-edit cursor; collaborator edits require the active buffer and syntactically expanded 512-token locality.",
+      "Source review: one-second pauses split only a coalesced last event. The pause boundary stores the prior snapshot and total range. A non-recordable edit finalizes the old event and creates no new event.",
+      "Source review: prediction lookup updates recent cursors and registered last-position before testing the current prediction. Local targets take priority over requester-based jumps. Replacements of one local edit require identical ranges and a new-text prefix extension; different target buffers may replace, while a non-interpolatable new prediction may not.",
+      "Source review: acceptance takes the current prediction, reports its edits, reacquires mutable project state, cancels pending requests, then dispatches cloud-Zeta or Mercury acceptance. Rejecting the current prediction clears pending tasks directly. A first non-jump display adds to the fifty-entry rating deque; later jump displays cannot overwrite an existing display type.",
+      "Source review: rejected requests batch until half the maximum or a fifteen-second debounce. A ready next item wins the biased select. Flush sends the newest capped suffix, using the organization from the triggering item, and removes it only after success. Failure retains the batch for a later item; no automatic retry loop is present.",
+      "Source review: settled worker wakes ten seconds after enqueue or the oldest remaining edit; it drains queued enqueue notifications after choosing a wake. It drops five-minute-old captures before quietness checks, drops missing buffers or regions over 4096 bytes, captures the pending last event, and groups ready captures by optional organization before detached submission.",
+      "Source review: settled metrics are retained even without consent/sample context. Raw settled text is sent only when can_collect_data is true; context-task errors omit sample_data. Batches obey the imported maximum, compress JSON with zstd level three, clamp latency to u64, log failures and continue to later batches.",
+      "Source review: provider refresh policies are Zed/Mercury tracking plus two pending requests, Ollama no tracking plus one, and OpenAI-compatible no tracking plus two. Non-store providers return before queueing. Queue overflow replaces the newest pending entry, retaining an older in-flight entry.",
+      "Source review: refresh tasks debounce, throttle the same entity for 300 milliseconds, remove explicit cancellation markers and compare enqueue-time refresh state before sending. Completion removes itself and cancels earlier pending requests, retains later requests, then notifies. Tracking cancellations detach to await metadata and report Canceled; untracked cancellations drop the task.",
+      "Source review: cloud Zeta requests short-circuit for missing credentials, no active organization subscription, or the ten-second timeout backoff. A staff member using a recognized Zed-industries repository bypasses the broader open-source conjunction; other requests require the active file, all history and all related files to qualify. Jump context is cloud-Zeta plus feature-flag only.",
+      "Source review: data collection first checks organization permission, then staff status, then explicit yes/no or the legacy choice captured at construction. Private/nonlocal files are never classified open source. The four exact Zed-industries URL prefixes require a nonempty suffix.",
+      "Source review: API request construction requires an organization, adds POST/content-type/version/bearer headers, and delegates authentication retry to the existing client service. Predict requests generate one UUID and compressed payload before retries; experiment, mode and trigger headers are preserved. Raw requests use the optional custom URL.",
+      "Source review: response processing checks a valid minimum-version header before status or body handling. Successful responses decode usage opportunistically and JSON strictly. Non-success responses read the body first; status 408 becomes the typed CloudRequestTimeoutError, while other statuses include status and body.",
+      "Source review: project/buffer registration is idempotent; recent-opened tracking occurs before the buffer-existence guard. Release subscriptions remove projects, buffers and worktree license watchers. Releasing the buffer finalizes only its own pending last event. Git history fetch retries after errors and stores an empty success when no repository exists.",
+      "Source review: preferred experiment is explicit or derived from the first available model-version value, not the first zeta2-compatible value. Experiment fetch requires organization, preserves jumps query and authentication, updates choices and notifies only after successful decoding.",
+      "Source review: feedback marks a prediction rated and notifies immediately, while detached submission can fail later for missing organization or serialization. Legacy onboarding dismissal checks key presence, not truth. Free-plan notice requires prior accepted usage, hosted-Zed exclusion, enabled AI and no dismissal; it records dismissal when shown, before interaction. Explicit provider settings preserve the status button.",
+      "Source review: pinned semver 1.0.28 Version >= uses total ordering, including build metadata after equal major/minor/patch/prerelease. Minimum-version checks must preserve this final tie-breaker; prerelease-only precedence comparison is insufficient.",
+      "Source review: cloud API sibling definitions confirm settled batches of32 and rejection batches capped100, optional byte-offset recent cursors, skipped absent raw/sample fields, flattened edit_bytes metrics, PascalCase rejection reasons, and snake_case trigger/mode header values.",
+      "Independent cancellation review: the executor owns tracked canceled requests after store destruction. Already-started provider continuations must survive the store, finish, and then skip weak-store updates. Cancellation before request start does not exercise this lifetime."
+    ],
+    "terminalview": [
+      "Source review: viewport-line conversion saturates the u64 display offset to i32::MAX and then saturates signed addition; negative resulting lines return None. Embedded mode stays inline through exactly 1000 total lines, clamps displayed lines to used/total and an unfocused-only cap, then falls back to scrolling above 1000.",
+      "Source review: only the background is rounded. Scrollable content with non-Never scrollbar visibility clears the right corner radii. Explicit workspace-action visibility overrides the mode-derived default independently from input policy.",
+      "Source review: read-only mode blocks producer input, IME changes, paste, clear, rerun and shell focus reports, while local copy/selection/scroll/vi navigation remain available. Marked ranges count UTF-16 code units. Clearing existing marked text still works; committing empty text does nothing.",
+      "Source review: send_keystroke and key_down clear the bell and pause blinking before process_keystroke applies the read-only/vi-mode guard. Preferred character input bypasses keystroke dispatch only outside vi mode. A handled keystroke notifies if vi mode is enabled after dispatch.",
+      "Source review: clipboard dispatch looks only at the first entry: a nonempty image sends raw Ctrl-V, external paths use quoted paths, otherwise available text is pasted. Path insertion skips non-UTF8 or unquotable paths, prefixes each accepted path with a space, always appends one trailing space, and focuses even if none were accepted.",
+      "Source review: custom-title setters reject all-whitespace values but preserve nonempty text as supplied. Rename confirmation trims text and clears a title equal to the dynamic title. Task terminals cannot rename. Deferred blur only cancels the same still-current editor after focus has settled; replacement editors must survive stale callbacks.",
+      "Source review: context-menu Paste/Paste Text/Clear require writable standalone mode. Assistant entries require an enabled assistant and standalone mode, with Inline Assist additionally writable and Add to Agent Thread additionally selected plus workspace actions. Dismissal restores terminal focus only if the current menu contains focus, then removes the menu and subscription.",
+      "Source review: block-scroll maximum subtracts available viewport lines after the cursor with saturation. Secondary-modifier standalone wheel zoom takes precedence and stops propagation. Block scrolling intercepts only at zero terminal display offset and negative wheel delta or positive block offset; the terminal scroll multiplier is clamped to at least 0.01.",
+      "Source review: all explicit line/page/top/bottom scroll actions propagate in alt-screen mode. Line-down with a block at display offset zero returns even when already at its maximum; the block-only line-up/down paths do not notify. Page-up splits block and terminal movement; page-down consults the updated backend snapshot before setting block offset.",
+      "Source review: embedded unfocused cursors are hidden even in alt-screen mode. Standalone unfocused and focused alt-screen cursors are shown. Focus-in always restores cursor shape but only writable views emit shell focus; focus-out disables blinking and sets Hollow. BlinkChanged changes the manager only when terminal-controlled and currently focused.",
+      "Source review: dispatch contexts preserve every terminal-mode flag, APP_KEYPAD versus numeric keypad, click-before-drag-before-motion reporting precedence, SGR-before-UTF8 mouse format, vi mode and selection presence. Swapping terminals replaces terminal subscriptions and their independent previous-cwd capture.",
+      "Source review: every terminal event first compares working directory and marks serialization on changes. OutputReplaced cancels tooltip work, resets block/scroll/future offset, updates the scroll handle, invalidates coordinates and emits both search events plus tab update. Wakeup, Bell, SelectionChanged and title/breadcrumb/close events have distinct notification behavior.",
+      "Source review: hover identity compares the hovered word, not URL/path text alone. URL targets install a ready tooltip immediately; path-like targets clear the tooltip and retain the asynchronous helper task. Missing target/word clears both. Replacing tooltip work must release the old task; native open/navigation remains a leaf adapter.",
+      "Source review: render updates the scroll handle before taking a future display offset and applies the signed delta to the terminal. Right-click respects backend mouse mode, selects a word only without a prior selection, and computes Add-to-Thread eligibility from whether a selection existed and its text. Render retains wrapper layering, action listeners, stable vertical track and deferred menu priority one.",
+      "Source review: tab title/icon/rerun/rename rendering preserves task status and selected-tab focus behavior. A tooltip exists only with a PID getter and uses its fallback PID. Rerun overrides allow concurrency, reuse the terminal and disable context reevaluation.",
+      "Source review: external-path drops require a local project; dragged selections and entry IDs return handled even when no path resolves. Terminal-tab drops require a split direction, panel membership and retained workspace/project/source handles, then defer split before move to avoid pane reentrancy. Nonterminal tabs paste the resolved absolute project path.",
+      "Source review: clone-on-split uses the active project directory and a fresh default TerminalView after the backend clone completes. Task running status controls dirtiness; ordinary terminals use the bell. Workspace-ID updates and serialization skip task terminals. Serialization clears needs_serialize before the task, saves cwd before title and leaves it cleared on failure.",
+      "Source review: deserialization logs and tolerates database read failures, ignores empty stored cwd and whitespace-only title, resolves fallback working directory only with an upgraded workspace, then creates the shell before the view. A lost UI update defaults cwd/title to absent. Restored custom title does not mark serialization dirty.",
+      "Source review: regex search rejects the single regex dot but escapes literal queries; failed compilation yields an empty ready task. Active-match selection returns None for no matches, otherwise chooses backward/forward by inclusive containment or start, clamps to first/last and chooses last when no selection head exists. Replacement is intentionally unsupported.",
+      "Source review: remote working-directory resolution preserves project paths but skips local home fallback, shell expansion and is_dir checks; AlwaysHome and Always yield None remotely. Local failures fall back home. First-project directory uses only the first worktree and returns its root directory or file parent, without searching later worktrees."
+    ]
+  },
+  "review_resolutions": {
+    "zedfs": [
+      {
+        "status": "resolved_reviewed_and_frozen",
+        "finding": "chunks_with_line_ending removes a bare trailing CR from an unterminated chunk; Rust str.lines preserves it.",
+        "file": "zedfs/data.v",
+        "source": "crates/text/src/text.rs:3711"
+      },
+      {
+        "status": "resolved_reviewed_and_frozen",
+        "finding": "V string.trim_space is ASCII-only; progress_flush and git_failure_message currently use it where git_clone_progress.rs uses Unicode str.trim. Check git_init branch trimming too.",
+        "files": [
+          "zedfs/jobs.v"
+        ],
+        "reference_blob": "4adf8fe10e3131c03f136e46ddf4ac940855b363",
+        "reference_path": "crates/fs/src/git_clone_progress.rs"
+      },
+      {
+        "status": "resolved_reviewed_and_frozen",
+        "finding": "Preserve absent bundled git binary when opening a repository; do not substitute git.",
+        "file": "zedfs/core.v"
+      },
+      {
+        "status": "resolved_reviewed_and_frozen",
+        "finding": "Preserve source path and operation error contexts, including metadata symlink and case-probe fallbacks."
+      }
+    ],
+    "terminalview": [
+      {
+        "status": "resolved_reviewed_and_frozen",
+        "finding": "Host.contains_focus defaults to ID equality; the source checks whether the current menu contains focus (including descendant focus). Ensure production host must implement containment or documentation makes missing implementation explicit, and a descendant-focus regression exercises dismissal restoration.",
+        "file": "terminalview/types.v"
+      },
+      {
+        "status": "resolved_reviewed_and_frozen",
+        "finding": "Ordinary quote_path, expand_shell_path and compile_search failures must return empty optional payloads; thrown errors are reserved for missing or failed host services. Preserve filtered paths, directory fallback and empty search semantics.",
+        "file": "terminalview/input.v"
+      }
+    ],
+    "editprediction": [
+      {
+        "status": "resolved_reviewed_and_frozen",
+        "finding": "Anchor range overlap uses strict less-than on both endpoints; touching ranges do not overlap.",
+        "file": "editprediction/changes.v",
+        "reference_blob": "3108959f5f01e5c843916dcb3836d52443c53282"
+      },
+      {
+        "status": "resolved_reviewed_and_frozen",
+        "finding": "License decisions must read the live watcher for every decision rather than a registration-time bool.",
+        "files": [
+          "editprediction/history.v",
+          "editprediction/projects.v"
+        ],
+        "reference_blob": "309b35f68fb830a76787c19a407615318b8ae32b"
+      },
+      {
+        "status": "resolved_reviewed_and_frozen",
+        "finding": "Persistent ProjectState retains only a weak native project reference; in-flight tasks may capture strong owners.",
+        "files": [
+          "editprediction/types.v",
+          "editprediction/projects.v"
+        ],
+        "reference_blob": "5a0572cea6a1fddef4a15cc34ea48a159947422c"
+      },
+      {
+        "status": "resolved_reviewed_and_frozen",
+        "finding": "RecentFile.cursor_position is an optional byte offset, not a row/column Point; preserve this in history and JSON.",
+        "file": "editprediction/types.v"
+      },
+      {
+        "status": "resolved_reviewed_and_frozen",
+        "finding": "HTTP minimum-version check must implement semver::Version total ordering, including build metadata as final tie-breaker, rather than precedence-only comparison.",
+        "file": "editprediction/version.v",
+        "cargo_lock_blob": "1028f786e2082630b00c0dbc0f3baccb7ef7ec16",
+        "semver_version": "1.0.28",
+        "reference": "https://docs.rs/semver/1.0.28/src/semver/lib.rs.html"
+      },
+      {
+        "status": "resolved_reviewed_and_frozen",
+        "finding": "Tracked canceled requests already awaiting a provider must outlive store destruction. DetachedWork must retain their request continuations and finish polling without updating a dead store.",
+        "files": [
+          "editprediction/predictions.v",
+          "editprediction/runtime.v"
+        ],
+        "source": "crates/edit_prediction/src/edit_prediction.rs:397-424",
+        "reviewer": "independent filesystem agent",
+        "required_regression": "Start request, cancel in flight, hand off detached work, destroy store, assert provider lease survives until completion.",
+        "implementation": "DetachedWork now owns all detached predictions; the dead-store poll path waits for debounce/throttle deadlines or polls already-started provider tasks without store updates.",
+        "regression": "test_cancelled_in_flight_request_survives_store_release_until_completion"
+      }
+    ]
+  },
+  "native_lifetime_verification": {
+    "zedfs": [
+      "Nineteen behavior tests track native acquisitions and final release across success, errors and cancellation, including file-lock guards, native operation tickets, reader/file captures, temporary files/directories, process/stderr owners, watcher streams and subscriber pruning.",
+      "The positive ownership control checks direct borrowing, Arc cloning, consuming moves, pending-task cancellation, weak expiry and one final release for each native lease.",
+      "Trash restoration has a detached native-thread policy: dropping the waiting task stops delivery, retains the trash entry and permits the started thread to finish under its own captures."
+    ],
+    "editprediction": [
+      "Native project state remains weak; project release and failed weak upgrades are checked after scope exit. Shared file-context/task storage releases retained descendants and native tickets when its last owner disappears.",
+      "The HTTP retry continuation preserves request identity and owns each transport ticket; the ASan suite exercises retry completion and errors.",
+      "A focused teardown regression starts a provider request, cancels it while pending, hands detached work to the executor, destroys the store and proves the provider lease stays alive until completion. The dead-store continuation does not install a prediction or send a cancellation rejection."
+    ],
+    "terminalview": [
+      "All fourteen behavior groups verify each acquired native fixture resource is finally released exactly once, including terminal and focus handles, subscriptions, hover/search receivers, editor/menu captures, rendered trees and deferred pane-split work.",
+      "Render-tree clones retain the strong view owner; callback captures use the required strong or weak ownership. Stale rename callbacks and weak clone completion preserve the source lifetime rules.",
+      "Serialization clears the dirty flag before asynchronous work, retains its native receiver between phases and releases resources on both completion and failure. Ownership fixtures reject the exact intended move/borrow violations."
+    ]
+  },
+  "limits": [
+    "Validation compiles the complete production bodies of these three modules, their required translated dependency and a combined example. It does not establish a native build of the entire Zed editor or rerun every earlier module suite.",
+    "Missing native operating-system, terminal, GPUI, project/editor, provider, HTTP, database, watcher, Git, trash, compression and syntax services use explicit typed adapter contracts. Their real platform/provider integrations were not exercised by deterministic fixtures.",
+    "The source-local policies, operation ordering and resumable asynchronous state machines remain in V. A host executor must drive pending tasks and perform the documented edit-prediction detached-work handoff before releasing a store.",
+    "AddressSanitizer runs with -gc none and detect_leaks=0, and additionally rejects guarded duplicate-free diagnostics. It verifies invalid accesses/frees in the focused suites, not whole-program allocation leaks or data races.",
+    "Native-resource lifetimes have separate Arc/Weak and acquisition/release assertions. Some standard-library/value-container allocations retain the pinned compiler's documented GC boundary.",
+    "Compiler limitations are handled by source-level ownership lowerings documented per module. The compiler is unmodified; returned owner snapshots and zero-or-one owner arrays avoid relying on known unsupported borrowed-return or extraction forms.",
+    "Inline test modules and the specifically inventoried test/test-support helpers are excluded; exact source inventories and comment ledgers record these boundaries."
+  ]
+}

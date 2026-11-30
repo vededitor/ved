@@ -1,0 +1,4440 @@
+{
+  "source": "crates/fs/src/fs.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "zedfs",
+  "scope": "All 85 production bodies and 42 interface declarations in lines 1–4037, including production after FakeFs and all native platform branches; 125 test/test-support helpers and trailing inline tests excluded.",
+  "production_function_bodies": 85,
+  "production_declarations": 42,
+  "functions": [
+    {
+      "source_line": 75,
+      "end_line": 75,
+      "rust_owner": "pub trait Watcher: Send + Sync",
+      "rust_name": "add",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "watcher_add"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 76,
+      "end_line": 76,
+      "rust_owner": "pub trait Watcher: Send + Sync",
+      "rust_name": "remove",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "watcher_remove"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 98,
+      "end_line": 100,
+      "rust_owner": "impl From<PathEvent> for PathBuf",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "path_event_into_path"
+      ],
+      "v_files": [
+        "zedfs/data.v"
+      ]
+    },
+    {
+      "source_line": 105,
+      "end_line": 105,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "create_dir",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "create_dir"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 106,
+      "end_line": 106,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "create_symlink",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "create_symlink"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 107,
+      "end_line": 107,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "create_file",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "create_file"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 108,
+      "end_line": 112,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "create_file_with",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "create_file_with"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 113,
+      "end_line": 117,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "extract_tar_file",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "extract_tar_file"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 118,
+      "end_line": 118,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "copy_file",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "copy_file"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 119,
+      "end_line": 119,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "rename",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "rename"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 121,
+      "end_line": 124,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "remove_dir",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "remove_dir"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 126,
+      "end_line": 129,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "trash",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "trash"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 131,
+      "end_line": 134,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "remove_file",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "remove_file"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 136,
+      "end_line": 145,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "lock_file",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "lock_file"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 147,
+      "end_line": 149,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "try_lock_file",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "try_lock_file"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 151,
+      "end_line": 151,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "open_handle",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "open_handle"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 152,
+      "end_line": 152,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "open_sync",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "open_sync"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 153,
+      "end_line": 155,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "load",
+      "status": "translated",
+      "v_symbols": [
+        "default_load",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 156,
+      "end_line": 156,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "load_bytes",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "load_bytes"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 157,
+      "end_line": 157,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "atomic_write",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "atomic_write"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 158,
+      "end_line": 158,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "save",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "save"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 159,
+      "end_line": 159,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "write",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "write"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 160,
+      "end_line": 160,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "canonicalize",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "canonicalize"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 161,
+      "end_line": 161,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "is_file",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "is_file"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 162,
+      "end_line": 162,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "is_dir",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "is_dir"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 163,
+      "end_line": 163,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "metadata",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "metadata"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 164,
+      "end_line": 167,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "is_symlink",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "is_symlink"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 168,
+      "end_line": 168,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "read_link",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "read_link"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 169,
+      "end_line": 172,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "read_dir",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "read_dir"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 174,
+      "end_line": 178,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "start_native_watcher",
+      "status": "translated",
+      "v_symbols": [
+        "default_start_native_watcher"
+      ],
+      "v_files": [
+        "zedfs/data.v"
+      ]
+    },
+    {
+      "source_line": 180,
+      "end_line": 183,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "record_watcher_diagnostics",
+      "status": "translated",
+      "v_symbols": [
+        "default_record_watcher_diagnostics"
+      ],
+      "v_files": [
+        "zedfs/data.v"
+      ]
+    },
+    {
+      "source_line": 185,
+      "end_line": 187,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "path_exists",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "path_exists"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 188,
+      "end_line": 189,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "is_path_case_sensitive",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "is_path_case_sensitive"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 190,
+      "end_line": 192,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "requires_poll_watcher",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "requires_poll_watcher"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 194,
+      "end_line": 201,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "watch",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "watch"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 203,
+      "end_line": 207,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "open_repo",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "open_repo"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 208,
+      "end_line": 209,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "git_init",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "git_init"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 210,
+      "end_line": 210,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "git_clone",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "git_clone"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 211,
+      "end_line": 211,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "git_config",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "git_config"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 212,
+      "end_line": 217,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "git_command",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "git_command"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 218,
+      "end_line": 218,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "is_fake",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "is_fake"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 219,
+      "end_line": 219,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "is_case_sensitive",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "is_case_sensitive"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 220,
+      "end_line": 220,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "subscribe_to_jobs",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "subscribe_to_jobs"
+      ],
+      "v_files": [
+        "zedfs/jobs.v"
+      ]
+    },
+    {
+      "source_line": 222,
+      "end_line": 223,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "original_path_for_trash_id",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "original_path_for_trash_id"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 225,
+      "end_line": 227,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "restore",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "restore"
+      ],
+      "v_files": [
+        "zedfs/api.v"
+      ]
+    },
+    {
+      "source_line": 230,
+      "end_line": 232,
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "as_fake",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 255,
+      "end_line": 261,
+      "rust_owner": "impl From<trash::TrashItem> for TrashedEntry",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "trashed_entry_from_item"
+      ],
+      "v_files": [
+        "zedfs/data.v"
+      ]
+    },
+    {
+      "source_line": 265,
+      "end_line": 274,
+      "rust_owner": "impl TrashedEntry",
+      "rust_name": "into_trash_item",
+      "status": "translated",
+      "v_symbols": [
+        "into_trash_item"
+      ],
+      "v_files": [
+        "zedfs/data.v"
+      ]
+    },
+    {
+      "source_line": 293,
+      "end_line": 301,
+      "rust_owner": "impl From<trash::Error> for TrashRestoreError",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "restore_error_from_native",
+        "restore_error_message"
+      ],
+      "v_files": [
+        "zedfs/data.v"
+      ]
+    },
+    {
+      "source_line": 309,
+      "end_line": 312,
+      "rust_owner": "impl dyn Fs",
+      "rust_name": "global",
+      "status": "translated",
+      "v_symbols": [
+        "global"
+      ],
+      "v_files": [
+        "zedfs/data.v"
+      ]
+    },
+    {
+      "source_line": 314,
+      "end_line": 317,
+      "rust_owner": "impl dyn Fs",
+      "rust_name": "set_global",
+      "status": "translated",
+      "v_symbols": [
+        "set_global"
+      ],
+      "v_files": [
+        "zedfs/data.v"
+      ]
+    },
+    {
+      "source_line": 362,
+      "end_line": 366,
+      "rust_owner": "impl FileLock",
+      "rust_name": "new",
+      "status": "translated",
+      "v_symbols": [
+        "new_file_lock"
+      ],
+      "v_files": [
+        "zedfs/data.v"
+      ]
+    },
+    {
+      "source_line": 370,
+      "end_line": 372,
+      "rust_owner": "impl std::fmt::Debug for FileLock",
+      "rust_name": "fmt",
+      "status": "translated",
+      "v_symbols": [
+        "file_lock_debug"
+      ],
+      "v_files": [
+        "zedfs/data.v"
+      ]
+    },
+    {
+      "source_line": 422,
+      "end_line": 433,
+      "rust_owner": "impl JobTracker",
+      "rust_name": "new",
+      "status": "translated",
+      "v_symbols": [
+        "new_job_tracker",
+        "broadcast",
+        "send_job_event"
+      ],
+      "v_files": [
+        "zedfs/jobs.v"
+      ]
+    },
+    {
+      "source_line": 435,
+      "end_line": 445,
+      "rust_owner": "impl JobTracker",
+      "rust_name": "update",
+      "status": "translated",
+      "v_symbols": [
+        "update_job_tracker",
+        "broadcast"
+      ],
+      "v_files": [
+        "zedfs/jobs.v"
+      ]
+    },
+    {
+      "source_line": 449,
+      "end_line": 456,
+      "rust_owner": "impl Drop for JobTracker",
+      "rust_name": "drop",
+      "status": "translated",
+      "v_symbols": [
+        "drop_job_tracker",
+        "broadcast"
+      ],
+      "v_files": [
+        "zedfs/jobs.v"
+      ]
+    },
+    {
+      "source_line": 460,
+      "end_line": 463,
+      "rust_owner": "impl MTime",
+      "rust_name": "from_seconds_and_nanos",
+      "status": "translated",
+      "v_symbols": [
+        "from_seconds_and_nanos"
+      ],
+      "v_files": [
+        "zedfs/data.v"
+      ]
+    },
+    {
+      "source_line": 465,
+      "end_line": 471,
+      "rust_owner": "impl MTime",
+      "rust_name": "to_seconds_and_nanos_for_persistence",
+      "status": "translated",
+      "v_symbols": [
+        "to_seconds_and_nanos_for_persistence"
+      ],
+      "v_files": [
+        "zedfs/data.v"
+      ]
+    },
+    {
+      "source_line": 473,
+      "end_line": 478,
+      "rust_owner": "impl MTime",
+      "rust_name": "timestamp_for_user",
+      "status": "translated",
+      "v_symbols": [
+        "timestamp_for_user"
+      ],
+      "v_files": [
+        "zedfs/data.v"
+      ]
+    },
+    {
+      "source_line": 480,
+      "end_line": 483,
+      "rust_owner": "impl MTime",
+      "rust_name": "bad_is_greater_than",
+      "status": "translated",
+      "v_symbols": [
+        "bad_is_greater_than"
+      ],
+      "v_files": [
+        "zedfs/data.v"
+      ]
+    },
+    {
+      "source_line": 487,
+      "end_line": 489,
+      "rust_owner": "impl From<proto::Timestamp> for MTime",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "mtime_from_proto"
+      ],
+      "v_files": [
+        "zedfs/data.v"
+      ]
+    },
+    {
+      "source_line": 493,
+      "end_line": 495,
+      "rust_owner": "impl From<MTime> for proto::Timestamp",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "mtime_to_proto"
+      ],
+      "v_files": [
+        "zedfs/data.v"
+      ]
+    },
+    {
+      "source_line": 501,
+      "end_line": 503,
+      "rust_owner": "impl TrashId",
+      "rust_name": "from_proto",
+      "status": "translated",
+      "v_symbols": [
+        "trash_id_from_proto"
+      ],
+      "v_files": [
+        "zedfs/data.v"
+      ]
+    },
+    {
+      "source_line": 505,
+      "end_line": 507,
+      "rust_owner": "impl TrashId",
+      "rust_name": "to_proto",
+      "status": "translated",
+      "v_symbols": [
+        "trash_id_to_proto"
+      ],
+      "v_files": [
+        "zedfs/data.v"
+      ]
+    },
+    {
+      "source_line": 523,
+      "end_line": 523,
+      "rust_owner": "pub trait FileHandle: Send + Sync + std::fmt::Debug",
+      "rust_name": "current_path",
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "current_path"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 528,
+      "end_line": 545,
+      "rust_owner": "impl FileHandle for std::fs::File",
+      "rust_name": "current_path",
+      "status": "translated",
+      "v_symbols": [
+        "current_path",
+        "unix_current_path"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 548,
+      "end_line": 560,
+      "rust_owner": "impl FileHandle for std::fs::File",
+      "rust_name": "current_path",
+      "status": "translated",
+      "v_symbols": [
+        "current_path",
+        "linux_fd_path",
+        "linux_current_path",
+        "unix_current_path"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 563,
+      "end_line": 581,
+      "rust_owner": "impl FileHandle for std::fs::File",
+      "rust_name": "current_path",
+      "status": "translated",
+      "v_symbols": [
+        "current_path",
+        "unix_current_path"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 584,
+      "end_line": 615,
+      "rust_owner": "impl FileHandle for std::fs::File",
+      "rust_name": "current_path",
+      "status": "translated",
+      "v_symbols": [
+        "current_path",
+        "windows_current_path_size",
+        "windows_current_path_buffer"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 624,
+      "end_line": 642,
+      "rust_owner": "impl RealFs",
+      "rust_name": "new",
+      "status": "translated",
+      "v_symbols": [
+        "new_real_fs"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 644,
+      "end_line": 658,
+      "rust_owner": "impl RealFs",
+      "rust_name": "open_lock_file",
+      "status": "translated",
+      "v_symbols": [
+        "advance_lock",
+        "accept_lock"
+      ],
+      "v_files": [
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 660,
+      "end_line": 684,
+      "rust_owner": "impl RealFs",
+      "rust_name": "try_lock_open_file",
+      "status": "translated",
+      "v_symbols": [
+        "advance_lock",
+        "accept_lock"
+      ],
+      "v_files": [
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 687,
+      "end_line": 725,
+      "rust_owner": "impl RealFs",
+      "rust_name": "canonicalize",
+      "status": "translated",
+      "v_symbols": [
+        "advance_canonicalize",
+        "accept_canonicalize",
+        "canonical_rebase"
+      ],
+      "v_files": [
+        "zedfs/metadata.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 729,
+      "end_line": 753,
+      "rust_owner": "free",
+      "rust_name": "rename_without_replace",
+      "status": "translated",
+      "v_symbols": [
+        "advance_rename",
+        "accept_rename",
+        "path_to_c_string"
+      ],
+      "v_files": [
+        "zedfs/core.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 756,
+      "end_line": 773,
+      "rust_owner": "free",
+      "rust_name": "rename_without_replace",
+      "status": "translated",
+      "v_symbols": [
+        "advance_rename",
+        "accept_rename"
+      ],
+      "v_files": [
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 776,
+      "end_line": 783,
+      "rust_owner": "free",
+      "rust_name": "path_to_c_string",
+      "status": "translated",
+      "v_symbols": [
+        "path_to_c_string"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 797,
+      "end_line": 825,
+      "rust_owner": "free",
+      "rust_name": "read_dir_entries",
+      "status": "translated",
+      "v_symbols": [
+        "advance_directory",
+        "accept_directory"
+      ],
+      "v_files": [
+        "zedfs/metadata.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 828,
+      "end_line": 836,
+      "rust_owner": "free",
+      "rust_name": "read_dir_entries",
+      "status": "translated",
+      "v_symbols": [
+        "advance_directory",
+        "accept_directory"
+      ],
+      "v_files": [
+        "zedfs/metadata.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 840,
+      "end_line": 842,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "create_dir",
+      "status": "translated",
+      "v_symbols": [
+        "create_dir",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 844,
+      "end_line": 868,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "create_symlink",
+      "status": "translated",
+      "v_symbols": [
+        "create_symlink",
+        "advance_mutation",
+        "accept_mutation"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 870,
+      "end_line": 883,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "create_file",
+      "status": "translated",
+      "v_symbols": [
+        "create_file",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 885,
+      "end_line": 895,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "create_file_with",
+      "status": "translated",
+      "v_symbols": [
+        "create_file_with",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 897,
+      "end_line": 904,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "extract_tar_file",
+      "status": "translated",
+      "v_symbols": [
+        "extract_tar_file",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 906,
+      "end_line": 917,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "copy_file",
+      "status": "translated",
+      "v_symbols": [
+        "copy_file",
+        "advance_mutation",
+        "accept_mutation"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 919,
+      "end_line": 986,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "rename",
+      "status": "translated",
+      "v_symbols": [
+        "rename",
+        "advance_mutation",
+        "accept_mutation",
+        "advance_rename",
+        "accept_rename",
+        "rename_parent"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 988,
+      "end_line": 1001,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "remove_dir",
+      "status": "translated",
+      "v_symbols": [
+        "remove_dir",
+        "advance_mutation",
+        "accept_mutation"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1003,
+      "end_line": 1027,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "remove_file",
+      "status": "translated",
+      "v_symbols": [
+        "remove_file",
+        "advance_mutation",
+        "accept_mutation"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1029,
+      "end_line": 1042,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "lock_file",
+      "status": "translated",
+      "v_symbols": [
+        "lock_file",
+        "advance_lock",
+        "accept_lock"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1044,
+      "end_line": 1048,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "try_lock_file",
+      "status": "translated",
+      "v_symbols": [
+        "try_lock_file",
+        "advance_lock",
+        "accept_lock"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1050,
+      "end_line": 1065,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "trash",
+      "status": "translated",
+      "v_symbols": [
+        "trash",
+        "advance_trash",
+        "accept_trash",
+        "insert_trash"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/core.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1067,
+      "end_line": 1069,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "open_sync",
+      "status": "translated",
+      "v_symbols": [
+        "open_sync",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1071,
+      "end_line": 1080,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "open_handle",
+      "status": "translated",
+      "v_symbols": [
+        "open_handle",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1082,
+      "end_line": 1090,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "load",
+      "status": "translated",
+      "v_symbols": [
+        "load",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1092,
+      "end_line": 1099,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "load_bytes",
+      "status": "translated",
+      "v_symbols": [
+        "load_bytes",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1102,
+      "end_line": 1116,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "atomic_write",
+      "status": "translated",
+      "v_symbols": [
+        "atomic_write",
+        "advance_write",
+        "accept_write",
+        "atomic_parent",
+        "atomic_create_temp"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/write.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1119,
+      "end_line": 1145,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "atomic_write",
+      "status": "translated",
+      "v_symbols": [
+        "atomic_write",
+        "advance_write",
+        "accept_write",
+        "atomic_parent",
+        "atomic_create_temp"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/write.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1147,
+      "end_line": 1163,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "save",
+      "status": "translated",
+      "v_symbols": [
+        "save",
+        "advance_write",
+        "accept_write",
+        "write_parent",
+        "write_parent_error_context",
+        "chunks_with_line_ending"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/data.v",
+        "zedfs/write.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1165,
+      "end_line": 1179,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "write",
+      "status": "translated",
+      "v_symbols": [
+        "write",
+        "advance_write",
+        "accept_write",
+        "write_parent",
+        "write_parent_error_context"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/write.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1181,
+      "end_line": 1194,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "canonicalize",
+      "status": "translated",
+      "v_symbols": [
+        "canonicalize",
+        "advance_canonicalize",
+        "accept_canonicalize",
+        "canonical_rebase"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/metadata.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1196,
+      "end_line": 1201,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_file",
+      "status": "translated",
+      "v_symbols": [
+        "is_file",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1203,
+      "end_line": 1208,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_dir",
+      "status": "translated",
+      "v_symbols": [
+        "is_dir",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1210,
+      "end_line": 1286,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "metadata",
+      "status": "translated",
+      "v_symbols": [
+        "metadata",
+        "advance_metadata",
+        "accept_metadata",
+        "complete_metadata"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/metadata.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1288,
+      "end_line": 1295,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_symlink",
+      "status": "translated",
+      "v_symbols": [
+        "is_symlink",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1297,
+      "end_line": 1304,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "read_link",
+      "status": "translated",
+      "v_symbols": [
+        "read_link",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1306,
+      "end_line": 1316,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "read_dir",
+      "status": "translated",
+      "v_symbols": [
+        "read_dir",
+        "advance_directory",
+        "accept_directory",
+        "directory_next"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/metadata.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1318,
+      "end_line": 1320,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "start_native_watcher",
+      "status": "translated",
+      "v_symbols": [
+        "start_native_watcher"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 1322,
+      "end_line": 1327,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "record_watcher_diagnostics",
+      "status": "translated",
+      "v_symbols": [
+        "record_watcher_diagnostics"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 1329,
+      "end_line": 1331,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "path_exists",
+      "status": "translated",
+      "v_symbols": [
+        "path_exists"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 1333,
+      "end_line": 1335,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_path_case_sensitive",
+      "status": "translated",
+      "v_symbols": [
+        "is_path_case_sensitive"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 1337,
+      "end_line": 1339,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "requires_poll_watcher",
+      "status": "translated",
+      "v_symbols": [
+        "requires_poll_watcher"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 1341,
+      "end_line": 1362,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "watch",
+      "status": "translated",
+      "v_symbols": [
+        "watch",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1364,
+      "end_line": 1375,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "open_repo",
+      "status": "translated",
+      "v_symbols": [
+        "open_repo"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 1377,
+      "end_line": 1404,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "git_init",
+      "status": "translated",
+      "v_symbols": [
+        "git_init",
+        "advance_git",
+        "accept_git",
+        "git_init_branch",
+        "rust_trim"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/data.v",
+        "zedfs/git.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1406,
+      "end_line": 1440,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "git_clone",
+      "status": "translated",
+      "v_symbols": [
+        "git_clone",
+        "advance_git",
+        "accept_git",
+        "progress_push",
+        "progress_flush",
+        "git_failure_message",
+        "new_job_tracker",
+        "drop_job_tracker",
+        "rust_trim"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/data.v",
+        "zedfs/git.v",
+        "zedfs/jobs.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1442,
+      "end_line": 1458,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "git_config",
+      "status": "translated",
+      "v_symbols": [
+        "git_config",
+        "advance_git",
+        "accept_git"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/git.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1460,
+      "end_line": 1487,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "git_command",
+      "status": "translated",
+      "v_symbols": [
+        "git_command",
+        "advance_git",
+        "accept_git",
+        "accept_git_timeout"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/git.v",
+        "zedfs/task.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1489,
+      "end_line": 1491,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_fake",
+      "status": "translated",
+      "v_symbols": [
+        "is_fake"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 1493,
+      "end_line": 1497,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "subscribe_to_jobs",
+      "status": "translated",
+      "v_symbols": [
+        "subscribe_to_jobs"
+      ],
+      "v_files": [
+        "zedfs/jobs.v"
+      ]
+    },
+    {
+      "source_line": 1499,
+      "end_line": 1560,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_case_sensitive",
+      "status": "translated",
+      "v_symbols": [
+        "is_case_sensitive",
+        "advance_case",
+        "accept_case",
+        "finish_case"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/case.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1562,
+      "end_line": 1567,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "original_path_for_trash_id",
+      "status": "translated",
+      "v_symbols": [
+        "original_path_for_trash_id",
+        "lookup_trash",
+        "original_path_from_entry"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 1569,
+      "end_line": 1591,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "restore",
+      "status": "translated",
+      "v_symbols": [
+        "restore",
+        "advance_trash",
+        "accept_trash",
+        "restore_entry"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/operations.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 1596,
+      "end_line": 1598,
+      "rust_owner": "impl Watcher for RealWatcher",
+      "rust_name": "add",
+      "status": "translated",
+      "v_symbols": [
+        "watcher_add"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 1600,
+      "end_line": 1602,
+      "rust_owner": "impl Watcher for RealWatcher",
+      "rust_name": "remove",
+      "status": "translated",
+      "v_symbols": [
+        "watcher_remove"
+      ],
+      "v_files": [
+        "zedfs/core.v"
+      ]
+    },
+    {
+      "source_line": 1654,
+      "end_line": 1656,
+      "rust_owner": "impl Drop for FakeFileLock",
+      "rust_name": "drop",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 1697,
+      "end_line": 1753,
+      "rust_owner": "impl PartialEq for FakeFsEntry",
+      "rust_name": "eq",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 1758,
+      "end_line": 1762,
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "get_and_increment_mtime",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 1764,
+      "end_line": 1768,
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "get_and_increment_inode",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 1770,
+      "end_line": 1839,
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "canonicalize",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 1841,
+      "end_line": 1878,
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "try_entry",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 1880,
+      "end_line": 1890,
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "entry",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 1892,
+      "end_line": 1905,
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "write_path",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 1907,
+      "end_line": 1954,
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "lock_file_inode",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 1956,
+      "end_line": 1971,
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "try_lock_inode",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 1973,
+      "end_line": 1991,
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "release_file_lock",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 1993,
+      "end_line": 2007,
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "emit_event",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2009,
+      "end_line": 2047,
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "flush_events",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2059,
+      "end_line": 2090,
+      "rust_owner": "impl fs_watcher::WatchBackend for FakeWatchBackend",
+      "rust_name": "watch",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2092,
+      "end_line": 2100,
+      "rust_owner": "impl fs_watcher::WatchBackend for FakeWatchBackend",
+      "rust_name": "unwatch",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2113,
+      "end_line": 2157,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "new",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2159,
+      "end_line": 2162,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_case_sensitive",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2164,
+      "end_line": 2167,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_next_mtime",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2169,
+      "end_line": 2172,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "get_and_increment_mtime",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2174,
+      "end_line": 2201,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "touch_path",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2203,
+      "end_line": 2205,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "insert_file",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2207,
+      "end_line": 2224,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "insert_symlink",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2226,
+      "end_line": 2284,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "write_file_internal",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2232,
+      "end_line": 2282,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "inner",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2286,
+      "end_line": 2292,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "read_file_sync",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2294,
+      "end_line": 2301,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "load_internal",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2303,
+      "end_line": 2305,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "pause_events",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2307,
+      "end_line": 2310,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "unpause_events_and_flush",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2312,
+      "end_line": 2314,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "buffered_event_count",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2316,
+      "end_line": 2318,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "clear_buffered_events",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2320,
+      "end_line": 2332,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "simulate_watcher_overflow",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2334,
+      "end_line": 2338,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "watch_calls",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2340,
+      "end_line": 2343,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "registered_watch_paths",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2345,
+      "end_line": 2351,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "before_read_dir",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2353,
+      "end_line": 2364,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "create_file_before_next_watch_add",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2366,
+      "end_line": 2368,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "flush_events",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2370,
+      "end_line": 2372,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "entry",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2374,
+      "end_line": 2387,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "insert_entry",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2390,
+      "end_line": 2427,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "insert_tree",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2398,
+      "end_line": 2425,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "inner",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2429,
+      "end_line": 2451,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "insert_tree_from_real_fs",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2453,
+      "end_line": 2543,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "with_git_state_and_paths",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2545,
+      "end_line": 2550,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "with_git_state",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2552,
+      "end_line": 2559,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_branch_name",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2561,
+      "end_line": 2571,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_remote_for_repo",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2573,
+      "end_line": 2585,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "insert_branches",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2587,
+      "end_line": 2646,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "add_linked_worktree_for_repo",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2648,
+      "end_line": 2693,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "remove_worktree_for_repo",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2695,
+      "end_line": 2709,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_unmerged_paths_for_repo",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2711,
+      "end_line": 2721,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_index_for_repo",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2723,
+      "end_line": 2739,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_head_for_repo",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2741,
+      "end_line": 2752,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_head_and_index_for_repo",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2754,
+      "end_line": 2775,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_merge_base_content_for_repo",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2777,
+      "end_line": 2784,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "install_blob_read_gate_for_repo",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2786,
+      "end_line": 2792,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_blame_for_repo",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2794,
+      "end_line": 2799,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_graph_commits",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2801,
+      "end_line": 2806,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_graph_error",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2808,
+      "end_line": 2829,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_commit_data",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2831,
+      "end_line": 2918,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_status_for_repo",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2920,
+      "end_line": 2925,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_error_message_for_index_write",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2927,
+      "end_line": 2933,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_remove_dir_error",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2935,
+      "end_line": 2940,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "clear_remove_dir_error",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2942,
+      "end_line": 2951,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "remove_dir_error_key",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2953,
+      "end_line": 2973,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "paths",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2975,
+      "end_line": 2995,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "directories",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 2997,
+      "end_line": 3014,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "files",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3016,
+      "end_line": 3037,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "files_with_contents",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3039,
+      "end_line": 3042,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "read_dir_call_count",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3044,
+      "end_line": 3052,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "watched_paths",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3054,
+      "end_line": 3057,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "metadata_call_count",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3059,
+      "end_line": 3068,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "write_count_for_path",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3070,
+      "end_line": 3072,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "emit_fs_event",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3074,
+      "end_line": 3076,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "simulate_random_delay",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3078,
+      "end_line": 3084,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "held_file_lock",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3086,
+      "end_line": 3133,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "remove_dir_inner",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3135,
+      "end_line": 3171,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "remove_file_inner",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3173,
+      "end_line": 3185,
+      "rust_owner": "impl FakeFs",
+      "rust_name": "trashed_paths",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3190,
+      "end_line": 3192,
+      "rust_owner": "impl FakeFsEntry",
+      "rust_name": "is_file",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3194,
+      "end_line": 3196,
+      "rust_owner": "impl FakeFsEntry",
+      "rust_name": "is_symlink",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3198,
+      "end_line": 3204,
+      "rust_owner": "impl FakeFsEntry",
+      "rust_name": "file_content",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3206,
+      "end_line": 3212,
+      "rust_owner": "impl FakeFsEntry",
+      "rust_name": "dir_entries",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3223,
+      "end_line": 3244,
+      "rust_owner": "impl FileHandle for FakeHandle",
+      "rust_name": "current_path",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3250,
+      "end_line": 3282,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "create_dir",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3284,
+      "end_line": 3326,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "create_file",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3328,
+      "end_line": 3346,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "create_symlink",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3348,
+      "end_line": 3357,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "create_file_with",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3359,
+      "end_line": 3376,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "extract_tar_file",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3378,
+      "end_line": 3452,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "rename",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3454,
+      "end_line": 3498,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "copy_file",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3500,
+      "end_line": 3502,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "remove_dir",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3504,
+      "end_line": 3533,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "trash",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3535,
+      "end_line": 3537,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "remove_file",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3539,
+      "end_line": 3555,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "lock_file",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3557,
+      "end_line": 3565,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "try_lock_file",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3567,
+      "end_line": 3570,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "open_sync",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3572,
+      "end_line": 3581,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "open_handle",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3583,
+      "end_line": 3586,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "load",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3588,
+      "end_line": 3590,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "load_bytes",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3592,
+      "end_line": 3600,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "atomic_write",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3602,
+      "end_line": 3611,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "save",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3613,
+      "end_line": 3621,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "write",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3623,
+      "end_line": 3631,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "canonicalize",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3633,
+      "end_line": 3642,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "is_file",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3644,
+      "end_line": 3648,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "is_dir",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3650,
+      "end_line": 3695,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "metadata",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3697,
+      "end_line": 3705,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "is_symlink",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3707,
+      "end_line": 3719,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "read_link",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3721,
+      "end_line": 3740,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "read_dir",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3742,
+      "end_line": 3767,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "watch",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3769,
+      "end_line": 3789,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "open_repo",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3791,
+      "end_line": 3797,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "git_init",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3799,
+      "end_line": 3801,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "git_clone",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3803,
+      "end_line": 3805,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "git_config",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3807,
+      "end_line": 3814,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "git_command",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3816,
+      "end_line": 3821,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "record_watcher_diagnostics",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3823,
+      "end_line": 3828,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "path_exists",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3830,
+      "end_line": 3832,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "is_path_case_sensitive",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3834,
+      "end_line": 3836,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "requires_poll_watcher",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3838,
+      "end_line": 3840,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "is_fake",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3842,
+      "end_line": 3844,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "is_case_sensitive",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3846,
+      "end_line": 3850,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "subscribe_to_jobs",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3852,
+      "end_line": 3859,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "original_path_for_trash_id",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3861,
+      "end_line": 3895,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "restore",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3898,
+      "end_line": 3900,
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "as_fake",
+      "status": "excluded_test",
+      "v_symbols": [],
+      "reason": "Enclosing cfg(test)/test-support FakeFs or trait helper; documentary comments are preserved."
+    },
+    {
+      "source_line": 3903,
+      "end_line": 3941,
+      "rust_owner": "free",
+      "rust_name": "copy_recursive",
+      "status": "translated",
+      "v_symbols": [
+        "copy_recursive",
+        "advance_recursive",
+        "advance_copy_recursive",
+        "copy_relative",
+        "remove_copy_directory"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/recursive.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 3943,
+      "end_line": 3950,
+      "rust_owner": "free",
+      "rust_name": "read_dir_items",
+      "status": "translated",
+      "v_symbols": [
+        "read_dir_items",
+        "advance_recursive",
+        "read_recursive"
+      ],
+      "v_files": [
+        "zedfs/api.v",
+        "zedfs/recursive.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 3952,
+      "end_line": 3979,
+      "rust_owner": "free",
+      "rust_name": "read_recursive",
+      "status": "translated",
+      "v_symbols": [
+        "read_recursive",
+        "next_recursive_entry"
+      ],
+      "v_files": [
+        "zedfs/recursive.v"
+      ]
+    },
+    {
+      "source_line": 3985,
+      "end_line": 4011,
+      "rust_owner": "free",
+      "rust_name": "file_id",
+      "status": "translated",
+      "v_symbols": [
+        "advance_metadata",
+        "accept_metadata"
+      ],
+      "v_files": [
+        "zedfs/metadata.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    },
+    {
+      "source_line": 4014,
+      "end_line": 4036,
+      "rust_owner": "free",
+      "rust_name": "atomic_replace",
+      "status": "translated",
+      "v_symbols": [
+        "advance_write",
+        "accept_write"
+      ],
+      "v_files": [
+        "zedfs/write.v"
+      ],
+      "continuation": "FsRequest operation selects the matching local stages; FsTask owns pending captures and propagates child results."
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 498,
+      "rust_name": "slotmap::new_key_type!",
+      "status": "translated",
+      "v_symbols": [
+        "trash_id_from_proto",
+        "trash_id_to_proto",
+        "insert_trash",
+        "lookup_trash",
+        "remove_trash"
+      ]
+    },
+    {
+      "source_line": 538,
+      "rust_name": "anyhow::ensure!",
+      "status": "translated",
+      "v_symbols": [
+        "current_path",
+        "unix_current_path"
+      ]
+    },
+    {
+      "source_line": 542,
+      "rust_name": "anyhow::ensure!",
+      "status": "translated",
+      "v_symbols": [
+        "current_path",
+        "unix_current_path"
+      ]
+    },
+    {
+      "source_line": 550,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "current_path",
+        "linux_fd_path",
+        "linux_current_path",
+        "unix_current_path"
+      ]
+    },
+    {
+      "source_line": 556,
+      "rust_name": "anyhow::bail!",
+      "status": "translated",
+      "v_symbols": [
+        "current_path",
+        "linux_fd_path",
+        "linux_current_path",
+        "unix_current_path"
+      ]
+    },
+    {
+      "source_line": 574,
+      "rust_name": "anyhow::ensure!",
+      "status": "translated",
+      "v_symbols": [
+        "current_path",
+        "unix_current_path"
+      ]
+    },
+    {
+      "source_line": 578,
+      "rust_name": "anyhow::ensure!",
+      "status": "translated",
+      "v_symbols": [
+        "current_path",
+        "unix_current_path"
+      ]
+    },
+    {
+      "source_line": 599,
+      "rust_name": "anyhow::ensure!",
+      "status": "translated",
+      "v_symbols": [
+        "current_path",
+        "windows_current_path_size",
+        "windows_current_path_buffer"
+      ]
+    },
+    {
+      "source_line": 605,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "current_path",
+        "windows_current_path_size",
+        "windows_current_path_buffer"
+      ]
+    },
+    {
+      "source_line": 607,
+      "rust_name": "anyhow::ensure!",
+      "status": "translated",
+      "v_symbols": [
+        "current_path",
+        "windows_current_path_size",
+        "windows_current_path_buffer"
+      ]
+    },
+    {
+      "source_line": 613,
+      "rust_name": "anyhow::ensure!",
+      "status": "translated",
+      "v_symbols": [
+        "current_path",
+        "windows_current_path_size",
+        "windows_current_path_buffer"
+      ]
+    },
+    {
+      "source_line": 654,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "advance_lock",
+        "accept_lock"
+      ]
+    },
+    {
+      "source_line": 681,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "advance_lock",
+        "accept_lock"
+      ]
+    },
+    {
+      "source_line": 705,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "advance_canonicalize",
+        "accept_canonicalize",
+        "canonical_rebase"
+      ]
+    },
+    {
+      "source_line": 780,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "path_to_c_string"
+      ]
+    },
+    {
+      "source_line": 807,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "advance_directory",
+        "accept_directory"
+      ]
+    },
+    {
+      "source_line": 809,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "advance_directory",
+        "accept_directory"
+      ]
+    },
+    {
+      "source_line": 816,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "advance_directory",
+        "accept_directory"
+      ]
+    },
+    {
+      "source_line": 830,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "advance_directory",
+        "accept_directory"
+      ]
+    },
+    {
+      "source_line": 834,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "advance_directory",
+        "accept_directory"
+      ]
+    },
+    {
+      "source_line": 857,
+      "rust_name": "anyhow::anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "create_symlink",
+        "advance_mutation",
+        "accept_mutation"
+      ]
+    },
+    {
+      "source_line": 881,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "create_file",
+        "advance_simple",
+        "accept_simple"
+      ]
+    },
+    {
+      "source_line": 892,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "create_file_with",
+        "advance_simple",
+        "accept_simple"
+      ]
+    },
+    {
+      "source_line": 911,
+      "rust_name": "anyhow::bail!",
+      "status": "translated",
+      "v_symbols": [
+        "copy_file",
+        "advance_mutation",
+        "accept_mutation"
+      ]
+    },
+    {
+      "source_line": 978,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "rename",
+        "advance_mutation",
+        "accept_mutation",
+        "advance_rename",
+        "accept_rename",
+        "rename_parent"
+      ]
+    },
+    {
+      "source_line": 1087,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "load",
+        "advance_simple",
+        "accept_simple"
+      ]
+    },
+    {
+      "source_line": 1152,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "save",
+        "advance_write",
+        "accept_write",
+        "write_parent",
+        "write_parent_error_context",
+        "chunks_with_line_ending"
+      ]
+    },
+    {
+      "source_line": 1156,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "save",
+        "advance_write",
+        "accept_write",
+        "write_parent",
+        "write_parent_error_context",
+        "chunks_with_line_ending"
+      ]
+    },
+    {
+      "source_line": 1169,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "write",
+        "advance_write",
+        "accept_write",
+        "write_parent",
+        "write_parent_error_context"
+      ]
+    },
+    {
+      "source_line": 1191,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "canonicalize",
+        "advance_canonicalize",
+        "accept_canonicalize",
+        "canonical_rebase"
+      ]
+    },
+    {
+      "source_line": 1239,
+      "rust_name": "log::warn!",
+      "status": "translated",
+      "v_symbols": [
+        "metadata",
+        "advance_metadata",
+        "accept_metadata",
+        "complete_metadata"
+      ]
+    },
+    {
+      "source_line": 1411,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "git_clone",
+        "advance_git",
+        "accept_git",
+        "progress_push",
+        "progress_flush",
+        "git_failure_message",
+        "new_job_tracker",
+        "drop_job_tracker",
+        "rust_trim"
+      ]
+    },
+    {
+      "source_line": 1433,
+      "rust_name": "anyhow::bail!",
+      "status": "translated",
+      "v_symbols": [
+        "git_clone",
+        "advance_git",
+        "accept_git",
+        "progress_push",
+        "progress_flush",
+        "git_failure_message",
+        "new_job_tracker",
+        "drop_job_tracker",
+        "rust_trim"
+      ]
+    },
+    {
+      "source_line": 1454,
+      "rust_name": "anyhow::bail!",
+      "status": "translated",
+      "v_symbols": [
+        "git_config",
+        "advance_git",
+        "accept_git"
+      ]
+    },
+    {
+      "source_line": 1475,
+      "rust_name": "futures::pin_mut!",
+      "status": "translated",
+      "v_symbols": [
+        "git_command",
+        "advance_git",
+        "accept_git",
+        "accept_git_timeout"
+      ]
+    },
+    {
+      "source_line": 1476,
+      "rust_name": "futures::select_biased!",
+      "status": "translated",
+      "v_symbols": [
+        "git_command",
+        "advance_git",
+        "accept_git",
+        "accept_git_timeout"
+      ]
+    },
+    {
+      "source_line": 1479,
+      "rust_name": "log::warn!",
+      "status": "translated",
+      "v_symbols": [
+        "git_command",
+        "advance_git",
+        "accept_git",
+        "accept_git_timeout"
+      ]
+    },
+    {
+      "source_line": 1480,
+      "rust_name": "anyhow::bail!",
+      "status": "translated",
+      "v_symbols": [
+        "git_command",
+        "advance_git",
+        "accept_git",
+        "accept_git_timeout"
+      ]
+    },
+    {
+      "source_line": 1484,
+      "rust_name": "anyhow::bail!",
+      "status": "translated",
+      "v_symbols": [
+        "git_command",
+        "advance_git",
+        "accept_git",
+        "accept_git_timeout"
+      ]
+    },
+    {
+      "source_line": 1514,
+      "rust_name": "maybe!",
+      "status": "translated",
+      "v_symbols": [
+        "is_case_sensitive",
+        "advance_case",
+        "accept_case",
+        "finish_case"
+      ]
+    },
+    {
+      "source_line": 1546,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "is_case_sensitive",
+        "advance_case",
+        "accept_case",
+        "finish_case"
+      ]
+    },
+    {
+      "source_line": 3923,
+      "rust_name": "anyhow::bail!",
+      "status": "translated",
+      "v_symbols": [
+        "copy_recursive",
+        "advance_recursive",
+        "advance_copy_recursive",
+        "copy_relative",
+        "remove_copy_directory"
+      ]
+    },
+    {
+      "source_line": 3963,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "read_recursive",
+        "next_recursive_entry"
+      ]
+    }
+  ],
+  "excluded_macros": [
+    {
+      "source_line": 231,
+      "rust_name": "panic!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 1850,
+      "rust_name": "matches!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 1852,
+      "rust_name": "panic!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 1869,
+      "rust_name": "panic!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 1884,
+      "rust_name": "anyhow::anyhow!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 1886,
+      "rust_name": "format!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 1912,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 1930,
+      "rust_name": "format!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 1934,
+      "rust_name": "format!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 1950,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 2075,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 2274,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 2420,
+      "rust_name": "panic!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 2467,
+      "rust_name": "log::debug!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 2502,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 2510,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 2541,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 2613,
+      "rust_name": "format!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 2638,
+      "rust_name": "format!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 2881,
+      "rust_name": "panic!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 2900,
+      "rust_name": "panic!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 2949,
+      "rust_name": "matches!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 2957,
+      "rust_name": "util::path!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 2979,
+      "rust_name": "util::path!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3001,
+      "rust_name": "util::path!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3020,
+      "rust_name": "util::path!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3100,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3114,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3123,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3153,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3191,
+      "rust_name": "matches!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3195,
+      "rust_name": "matches!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3202,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3210,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3227,
+      "rust_name": "util::path!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3243,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3256,
+      "rust_name": "matches!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3315,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3395,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3421,
+      "rust_name": "format!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3442,
+      "rust_name": "unreachable!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3478,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3482,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3531,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3578,
+      "rust_name": "unreachable!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3629,
+      "rust_name": "format!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3690,
+      "rust_name": "unreachable!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3703,
+      "rust_name": "format!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3713,
+      "rust_name": "format!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3717,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3800,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3804,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3813,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    },
+    {
+      "source_line": 3878,
+      "rust_name": "anyhow::bail!",
+      "status": "excluded_test"
+    }
+  ],
+  "closures": [
+    {
+      "source_line": 426,
+      "rust_owner": "impl JobTracker",
+      "rust_name": "new",
+      "v_symbols": [
+        "new_job_tracker",
+        "broadcast",
+        "send_job_event"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 437,
+      "rust_owner": "impl JobTracker",
+      "rust_name": "update",
+      "v_symbols": [
+        "update_job_tracker",
+        "broadcast"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 451,
+      "rust_owner": "impl Drop for JobTracker",
+      "rust_name": "drop",
+      "v_symbols": [
+        "drop_job_tracker",
+        "broadcast"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 470,
+      "rust_owner": "impl MTime",
+      "rust_name": "to_seconds_and_nanos_for_persistence",
+      "v_symbols": [
+        "to_seconds_and_nanos_for_persistence"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 554,
+      "rust_owner": "impl FileHandle for std::fs::File",
+      "rust_name": "current_path",
+      "v_symbols": [
+        "current_path",
+        "linux_fd_path",
+        "linux_current_path",
+        "unix_current_path"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 625,
+      "rust_owner": "impl RealFs",
+      "rust_name": "new",
+      "v_symbols": [
+        "new_real_fs"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 654,
+      "rust_owner": "impl RealFs",
+      "rust_name": "open_lock_file",
+      "v_symbols": [
+        "advance_lock",
+        "accept_lock"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 681,
+      "rust_owner": "impl RealFs",
+      "rust_name": "try_lock_open_file",
+      "v_symbols": [
+        "advance_lock",
+        "accept_lock"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 710,
+      "rust_owner": "impl RealFs",
+      "rust_name": "canonicalize",
+      "v_symbols": [
+        "advance_canonicalize",
+        "accept_canonicalize",
+        "canonical_rebase"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 772,
+      "rust_owner": "free",
+      "rust_name": "rename_without_replace",
+      "v_symbols": [
+        "advance_rename",
+        "accept_rename"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 777,
+      "rust_owner": "free",
+      "rust_name": "path_to_c_string",
+      "v_symbols": [
+        "path_to_c_string"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 807,
+      "rust_owner": "free",
+      "rust_name": "read_dir_entries",
+      "v_symbols": [
+        "advance_directory",
+        "accept_directory"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 809,
+      "rust_owner": "free",
+      "rust_name": "read_dir_entries",
+      "v_symbols": [
+        "advance_directory",
+        "accept_directory"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 811,
+      "rust_owner": "free",
+      "rust_name": "read_dir_entries",
+      "v_symbols": [
+        "advance_directory",
+        "accept_directory"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 830,
+      "rust_owner": "free",
+      "rust_name": "read_dir_entries",
+      "v_symbols": [
+        "advance_directory",
+        "accept_directory"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 831,
+      "rust_owner": "free",
+      "rust_name": "read_dir_entries",
+      "v_symbols": [
+        "advance_directory",
+        "accept_directory"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 833,
+      "rust_owner": "free",
+      "rust_name": "read_dir_entries",
+      "v_symbols": [
+        "advance_directory",
+        "accept_directory"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 834,
+      "rust_owner": "free",
+      "rust_name": "read_dir_entries",
+      "v_symbols": [
+        "advance_directory",
+        "accept_directory"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 881,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "create_file",
+      "v_symbols": [
+        "create_file",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 892,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "create_file_with",
+      "v_symbols": [
+        "create_file_with",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 949,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "rename",
+      "v_symbols": [
+        "rename",
+        "advance_mutation",
+        "accept_mutation",
+        "advance_rename",
+        "accept_rename",
+        "rename_parent"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 1047,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "try_lock_file",
+      "v_symbols": [
+        "try_lock_file",
+        "advance_lock",
+        "accept_lock"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 1059,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "trash",
+      "v_symbols": [
+        "trash",
+        "advance_trash",
+        "accept_trash",
+        "insert_trash"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 1087,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "load",
+      "v_symbols": [
+        "load",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 1103,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "atomic_write",
+      "v_symbols": [
+        "atomic_write",
+        "advance_write",
+        "accept_write",
+        "atomic_parent",
+        "atomic_create_temp"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 1120,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "atomic_write",
+      "v_symbols": [
+        "atomic_write",
+        "advance_write",
+        "accept_write",
+        "atomic_parent",
+        "atomic_create_temp"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 1152,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "save",
+      "v_symbols": [
+        "save",
+        "advance_write",
+        "accept_write",
+        "write_parent",
+        "write_parent_error_context",
+        "chunks_with_line_ending"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 1156,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "save",
+      "v_symbols": [
+        "save",
+        "advance_write",
+        "accept_write",
+        "write_parent",
+        "write_parent_error_context",
+        "chunks_with_line_ending"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 1169,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "write",
+      "v_symbols": [
+        "write",
+        "advance_write",
+        "accept_write",
+        "write_parent",
+        "write_parent_error_context"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 1191,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "canonicalize",
+      "v_symbols": [
+        "canonicalize",
+        "advance_canonicalize",
+        "accept_canonicalize",
+        "canonical_rebase"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 1199,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_file",
+      "v_symbols": [
+        "is_file",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 1206,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_dir",
+      "v_symbols": [
+        "is_dir",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 1372,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "open_repo",
+      "v_symbols": [
+        "open_repo"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 1426,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "git_clone",
+      "v_symbols": [
+        "git_clone",
+        "advance_git",
+        "accept_git",
+        "progress_push",
+        "progress_flush",
+        "git_failure_message",
+        "new_job_tracker",
+        "drop_job_tracker",
+        "rust_trim"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 1545,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_case_sensitive",
+      "v_symbols": [
+        "is_case_sensitive",
+        "advance_case",
+        "accept_case",
+        "finish_case"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 1566,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "original_path_for_trash_id",
+      "v_symbols": [
+        "original_path_for_trash_id",
+        "lookup_trash",
+        "original_path_from_entry"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 1582,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "restore",
+      "v_symbols": [
+        "restore",
+        "advance_trash",
+        "accept_trash",
+        "restore_entry"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 3919,
+      "rust_owner": "free",
+      "rust_name": "copy_recursive",
+      "v_symbols": [
+        "copy_recursive",
+        "advance_recursive",
+        "advance_copy_recursive",
+        "copy_relative",
+        "remove_copy_directory"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 3963,
+      "rust_owner": "free",
+      "rust_name": "read_recursive",
+      "v_symbols": [
+        "read_recursive",
+        "next_recursive_entry"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    },
+    {
+      "source_line": 4005,
+      "rust_owner": "free",
+      "rust_name": "file_id",
+      "v_symbols": [
+        "advance_metadata",
+        "accept_metadata"
+      ],
+      "lowering": "Local V branch, iterator or named continuation in this complete mapping; native/syscall closures carry an owning NativeRequest and NativeFuture."
+    }
+  ],
+  "async_blocks": [
+    {
+      "source_line": 647,
+      "rust_owner": "impl RealFs",
+      "rust_name": "open_lock_file",
+      "v_symbols": [
+        "advance_lock",
+        "accept_lock"
+      ],
+      "lowering": "Owned local task continuation; native leaves carry the requested executor execution kind."
+    },
+    {
+      "source_line": 670,
+      "rust_owner": "impl RealFs",
+      "rust_name": "try_lock_open_file",
+      "v_symbols": [
+        "advance_lock",
+        "accept_lock"
+      ],
+      "lowering": "Owned local task continuation; native leaves carry the requested executor execution kind."
+    },
+    {
+      "source_line": 938,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "rename",
+      "v_symbols": [
+        "rename",
+        "advance_mutation",
+        "accept_mutation",
+        "advance_rename",
+        "accept_rename",
+        "rename_parent"
+      ],
+      "lowering": "Owned local task continuation; native leaves carry the requested executor execution kind."
+    },
+    {
+      "source_line": 1085,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "load",
+      "v_symbols": [
+        "load",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "lowering": "Owned local task continuation; native leaves carry the requested executor execution kind."
+    },
+    {
+      "source_line": 1096,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "load_bytes",
+      "v_symbols": [
+        "load_bytes",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "lowering": "Owned local task continuation; native leaves carry the requested executor execution kind."
+    },
+    {
+      "source_line": 1174,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "write",
+      "v_symbols": [
+        "write",
+        "advance_write",
+        "accept_write",
+        "write_parent",
+        "write_parent_error_context"
+      ],
+      "lowering": "Owned local task continuation; native leaves carry the requested executor execution kind."
+    },
+    {
+      "source_line": 1184,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "canonicalize",
+      "v_symbols": [
+        "canonicalize",
+        "advance_canonicalize",
+        "accept_canonicalize",
+        "canonical_rebase"
+      ],
+      "lowering": "Owned local task continuation; native leaves carry the requested executor execution kind."
+    },
+    {
+      "source_line": 1199,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_file",
+      "v_symbols": [
+        "is_file",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "lowering": "Owned local task continuation; native leaves carry the requested executor execution kind."
+    },
+    {
+      "source_line": 1206,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_dir",
+      "v_symbols": [
+        "is_dir",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "lowering": "Owned local task continuation; native leaves carry the requested executor execution kind."
+    },
+    {
+      "source_line": 1214,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "metadata",
+      "v_symbols": [
+        "metadata",
+        "advance_metadata",
+        "accept_metadata",
+        "complete_metadata"
+      ],
+      "lowering": "Owned local task continuation; native leaves carry the requested executor execution kind."
+    },
+    {
+      "source_line": 1232,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "metadata",
+      "v_symbols": [
+        "metadata",
+        "advance_metadata",
+        "accept_metadata",
+        "complete_metadata"
+      ],
+      "lowering": "Owned local task continuation; native leaves carry the requested executor execution kind."
+    },
+    {
+      "source_line": 1273,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "metadata",
+      "v_symbols": [
+        "metadata",
+        "advance_metadata",
+        "accept_metadata",
+        "complete_metadata"
+      ],
+      "lowering": "Owned local task continuation; native leaves carry the requested executor execution kind."
+    },
+    {
+      "source_line": 1292,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_symlink",
+      "v_symbols": [
+        "is_symlink",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "lowering": "Owned local task continuation; native leaves carry the requested executor execution kind."
+    },
+    {
+      "source_line": 1301,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "read_link",
+      "v_symbols": [
+        "read_link",
+        "advance_simple",
+        "accept_simple"
+      ],
+      "lowering": "Owned local task continuation; native leaves carry the requested executor execution kind."
+    },
+    {
+      "source_line": 1313,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "read_dir",
+      "v_symbols": [
+        "read_dir",
+        "advance_directory",
+        "accept_directory",
+        "directory_next"
+      ],
+      "lowering": "Owned local task continuation; native leaves carry the requested executor execution kind."
+    },
+    {
+      "source_line": 1513,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_case_sensitive",
+      "v_symbols": [
+        "is_case_sensitive",
+        "advance_case",
+        "accept_case",
+        "finish_case"
+      ],
+      "lowering": "Owned local task continuation; native leaves carry the requested executor execution kind."
+    },
+    {
+      "source_line": 1514,
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_case_sensitive",
+      "v_symbols": [
+        "is_case_sensitive",
+        "advance_case",
+        "accept_case",
+        "finish_case"
+      ],
+      "lowering": "Owned local task continuation; native leaves carry the requested executor execution kind."
+    },
+    {
+      "source_line": 3959,
+      "rust_owner": "free",
+      "rust_name": "read_recursive",
+      "v_symbols": [
+        "read_recursive",
+        "next_recursive_entry"
+      ],
+      "lowering": "Owned local task continuation; native leaves carry the requested executor execution kind."
+    }
+  ],
+  "ownership_adaptations": {
+    "Arc<dyn Fs> / Arc<File>": "Explicitly cloned sync.arc owners; final native lease release callbacks and weak self reference.",
+    "async futures": "Owned FsTask stack and NativeFuture cancellation ticket. Background/executor/blocking leaves are explicit request metadata; local retry, ordering and error behavior remains in V.",
+    "Pin<&mut AsyncRead> / Archive": "Exclusive reader/archive lease consumed by the task; this strengthens the Rust borrowed lifetime into a task-owned adapter lease, with no clone API on AsyncReader/Archive.",
+    "oneshot restore + thread": "Detached native restore continues after receiver/task cancellation; map removal occurs only after observed success.",
+    "Mutex/subscribers/trash": "Shared V storage locks; SlotMap sentinel, LIFO free list and odd generation encoding.",
+    "borrowed async inputs": "Path/bytes/Rope snapshots clone at task construction, avoiding escaping input borrows while preserving bytes and operation order."
+  }
+}

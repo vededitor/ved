@@ -1,0 +1,677 @@
+{
+  "source": "crates/terminal_view/src/terminal_view.rs",
+  "comments": [
+    {
+      "source_line": 80,
+      "text": "/// Sends the specified text directly to the terminal.",
+      "marker": "terminal_view.rs:L80:C001",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 85,
+      "text": "/// Sends a keystroke sequence to the terminal.",
+      "marker": "terminal_view.rs:L85:C002",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 93,
+      "text": "/// Reruns the last executed task in the terminal.",
+      "marker": "terminal_view.rs:L93:C003",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 98,
+      "text": "/// Renames the terminal tab.",
+      "marker": "terminal_view.rs:L98:C004",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 125,
+      "text": "///A terminal view, maintains the PTY's file handles and communicates with the terminal",
+      "marker": "terminal_view.rs:L125:C005",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 131,
+      "text": "//Currently using iTerm bell, show bell emoji in tab until input is received",
+      "marker": "terminal_view.rs:L131:C006",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 137,
+      "text": "/// Corner radii for the terminal's background, for when it's embedded in a",
+      "marker": "terminal_view.rs:L137:C007",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 138,
+      "text": "/// container with rounded corners.",
+      "marker": "terminal_view.rs:L138:C008",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 139,
+      "text": "///",
+      "marker": "terminal_view.rs:L139:C009",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 140,
+      "text": "/// GPUI can't clip children to rounded corners, so without this the square",
+      "marker": "terminal_view.rs:L140:C010",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 141,
+      "text": "/// background paints over the container's corners. Only the background is",
+      "marker": "terminal_view.rs:L141:C011",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 142,
+      "text": "/// rounded, terminal content isn't clipped.",
+      "marker": "terminal_view.rs:L142:C012",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 146,
+      "text": "// Explicit override for whether workspace-specific context menu actions are shown.",
+      "marker": "terminal_view.rs:L146:C013",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 147,
+      "text": "// When `None`, visibility is derived from `mode` (hidden for embedded terminals).",
+      "marker": "terminal_view.rs:L147:C014",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 209,
+      "text": "///Create a new Terminal in the current working directory or the user's home directory",
+      "marker": "terminal_view.rs:L209:C015",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 308,
+      "text": "/// Enable 'embedded' mode where the terminal displays the full content with an optional limit of lines.",
+      "marker": "terminal_view.rs:L308:C016",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 320,
+      "text": "/// Rounds the background without clipping terminal content to the corners.",
+      "marker": "terminal_view.rs:L320:C017",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 354,
+      "text": "/// Fixes the view's input policy at construction, without restricting producer output",
+      "marker": "terminal_view.rs:L354:C018",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 355,
+      "text": "/// or local navigation.",
+      "marker": "terminal_view.rs:L355:C019",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 369,
+      "text": "/// Explicitly override whether workspace-specific context menu actions (e.g. creating or",
+      "marker": "terminal_view.rs:L369:C020",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 370,
+      "text": "/// closing terminal tabs, inline assist) are shown.",
+      "marker": "terminal_view.rs:L370:C021",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 371,
+      "text": "///",
+      "marker": "terminal_view.rs:L371:C022",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 372,
+      "text": "/// This lets hosts that aren't workspace panes (such as the agent panel) hide these",
+      "marker": "terminal_view.rs:L372:C023",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 373,
+      "text": "/// actions without `terminal_view` needing to know about those hosts. When never called,",
+      "marker": "terminal_view.rs:L373:C024",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 374,
+      "text": "/// visibility is derived from the terminal's `mode`.",
+      "marker": "terminal_view.rs:L374:C025",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 387,
+      "text": "/// Returns the current `ContentMode` depending on the set `TerminalMode` and the current number of lines",
+      "marker": "terminal_view.rs:L387:C026",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 388,
+      "text": "///",
+      "marker": "terminal_view.rs:L388:C027",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 389,
+      "text": "/// Note: Even in embedded mode, the terminal will fallback to scrollable when its content exceeds `MAX_EMBEDDED_LINES`",
+      "marker": "terminal_view.rs:L389:C028",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 419,
+      "text": "/// Sets the marked (pre-edit) text from the IME.",
+      "marker": "terminal_view.rs:L419:C029",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 431,
+      "text": "/// Gets the current marked range (UTF-16).",
+      "marker": "terminal_view.rs:L431:C030",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 438,
+      "text": "/// Clears the marked (pre-edit) text state.",
+      "marker": "terminal_view.rs:L438:C031",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 446,
+      "text": "/// Commits (sends) the given text to the PTY. Called by InputHandler::replace_text_in_range.",
+      "marker": "terminal_view.rs:L446:C032",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 506,
+      "text": "// Only set custom_title if the text differs from the terminal's dynamic title.",
+      "marker": "terminal_view.rs:L506:C033",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 507,
+      "text": "// This prevents subtle layout changes when clicking away without making changes.",
+      "marker": "terminal_view.rs:L507:C034",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 541,
+      "text": "// Defer to let focus settle (avoids canceling during double-click).",
+      "marker": "terminal_view.rs:L541:C035",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 909,
+      "text": "// Hide cursor when in embedded mode and not focused (read-only output like Agent panel)",
+      "marker": "terminal_view.rs:L909:C036",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 916,
+      "text": "// For Standalone mode: always show cursor when not focused or in special modes",
+      "marker": "terminal_view.rs:L916:C037",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 928,
+      "text": "// When focused, check blinking settings and blink manager state",
+      "marker": "terminal_view.rs:L928:C038",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 963,
+      "text": "///Attempt to paste the clipboard into the terminal",
+      "marker": "terminal_view.rs:L963:C039",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 969,
+      "text": "/// Specific handler for the [`editor::actions::Copy`] action in order for",
+      "marker": "terminal_view.rs:L969:C040",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 970,
+      "text": "/// the `Edit > Copy` menu item to not be disabled, as the app expects a",
+      "marker": "terminal_view.rs:L970:C041",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 971,
+      "text": "/// handler for this action in order to enable/disable the menu item.",
+      "marker": "terminal_view.rs:L971:C042",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 981,
+      "text": "///Attempt to paste the clipboard into the terminal",
+      "marker": "terminal_view.rs:L981:C043",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1006,
+      "text": "/// Specific handler for the [`editor::actions::Paste`] action in order for",
+      "marker": "terminal_view.rs:L1006:C044",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1007,
+      "text": "/// the `Edit > Paste` menu item to not be disabled, as the app expects a",
+      "marker": "terminal_view.rs:L1007:C045",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1008,
+      "text": "/// handler for this action in order to enable/disable the menu item.",
+      "marker": "terminal_view.rs:L1008:C046",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1018,
+      "text": "///Attempt to paste the clipboard text into the terminal",
+      "marker": "terminal_view.rs:L1018:C047",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1033,
+      "text": "/// Emits a raw Ctrl+V so TUI agents can read the OS clipboard directly",
+      "marker": "terminal_view.rs:L1033:C048",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1034,
+      "text": "/// and attach images using their native workflows.",
+      "marker": "terminal_view.rs:L1034:C049",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1114,
+      "text": "//LNM is apparently the name for this. https://vt100.net/docs/vt510-rm/LNM.html",
+      "marker": "terminal_view.rs:L1114:C050",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1252,
+      "text": "// If in terminal-controlled mode and focused, update blink manager",
+      "marker": "terminal_view.rs:L1252:C051",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1365,
+      "text": "/// Attempts to process a keystroke in the terminal. Returns true if handled.",
+      "marker": "terminal_view.rs:L1365:C052",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1366,
+      "text": "///",
+      "marker": "terminal_view.rs:L1366:C053",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1367,
+      "text": "/// In vi mode, explicitly triggers a re-render because vi navigation (like j/k)",
+      "marker": "terminal_view.rs:L1367:C054",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1368,
+      "text": "/// updates the cursor locally without sending data to the shell, so there's no",
+      "marker": "terminal_view.rs:L1368:C055",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1369,
+      "text": "/// shell output to automatically trigger a re-render.",
+      "marker": "terminal_view.rs:L1369:C056",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1440,
+      "text": "// TODO: this should be moved out of render",
+      "marker": "terminal_view.rs:L1440:C057",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1515,
+      "text": "// TODO: Oddly this wrapper div is needed for TerminalElement to not steal events from the context menu",
+      "marker": "terminal_view.rs:L1515:C058",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1784,
+      "text": "// Defer the split and move to avoid a re-entrancy panic: the pane",
+      "marker": "terminal_view.rs:L1784:C059",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1785,
+      "text": "// may be the one currently being updated, and moving the item",
+      "marker": "terminal_view.rs:L1785:C060",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1786,
+      "text": "// updates it.",
+      "marker": "terminal_view.rs:L1786:C061",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2108,
+      "text": "/// Clear stored matches",
+      "marker": "terminal_view.rs:L2108:C062",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2113,
+      "text": "/// Store matches returned from find_matches somewhere for rendering",
+      "marker": "terminal_view.rs:L2113:C063",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2126,
+      "text": "/// Returns the selection content to pre-load into this search",
+      "marker": "terminal_view.rs:L2126:C064",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2141,
+      "text": "/// Focus match at given index into the Vec of matches",
+      "marker": "terminal_view.rs:L2141:C065",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2155,
+      "text": "/// Add selections for all matches given.",
+      "marker": "terminal_view.rs:L2155:C066",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2168,
+      "text": "/// Get all of the matches for this query, should be done on the background",
+      "marker": "terminal_view.rs:L2168:C067",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2183,
+      "text": "/// Reports back to the search toolbar what the active match should be (the selection)",
+      "marker": "terminal_view.rs:L2183:C068",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2192,
+      "text": "// Selection head might have a value if there's a selection that isn't",
+      "marker": "terminal_view.rs:L2192:C069",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2193,
+      "text": "// associated with a match. Therefore, if there are no matches, we should",
+      "marker": "terminal_view.rs:L2193:C070",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2194,
+      "text": "// report None, no matter the state of the terminal",
+      "marker": "terminal_view.rs:L2194:C071",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2198,
+      "text": "// If selection head is contained in a match. Return that match",
+      "marker": "terminal_view.rs:L2198:C072",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2201,
+      "text": "// If no selection before selection head, return the first match",
+      "marker": "terminal_view.rs:L2201:C073",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2216,
+      "text": "// If no selection after selection head, return the last match",
+      "marker": "terminal_view.rs:L2216:C074",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2231,
+      "text": "// Matches found but no active selection, return the first last one (closest to cursor)",
+      "marker": "terminal_view.rs:L2231:C075",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2246,
+      "text": "// Replacement is not supported in terminal view, so this is a no-op.",
+      "marker": "terminal_view.rs:L2246:C076",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2250,
+      "text": "/// Gets the working directory for the given workspace, respecting the user's settings.",
+      "marker": "terminal_view.rs:L2250:C077",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2251,
+      "text": "/// Falls back to home directory when no project directory is available.",
+      "marker": "terminal_view.rs:L2251:C078",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2252,
+      "text": "///",
+      "marker": "terminal_view.rs:L2252:C079",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2253,
+      "text": "/// For remote projects, local-only resolution (home dir fallback, shell expansion,",
+      "marker": "terminal_view.rs:L2253:C080",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2254,
+      "text": "/// local `is_dir` checks) is skipped -- returning `None` lets the remote shell",
+      "marker": "terminal_view.rs:L2254:C081",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2255,
+      "text": "/// open in the remote user's home directory by default.",
+      "marker": "terminal_view.rs:L2255:C082",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2291,
+      "text": "///Gets the first project's home directory, or the home directory",
+      "marker": "terminal_view.rs:L2291:C083",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2298,
+      "text": "// If worktree is a file, return its parent directory",
+      "marker": "terminal_view.rs:L2298:C084",
+      "v_files": [
+        "terminalview/source_comments.v"
+      ]
+    }
+  ]
+}

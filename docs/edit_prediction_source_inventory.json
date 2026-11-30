@@ -1,0 +1,1138 @@
+{
+  "file": "crates/edit_prediction/src/edit_prediction.rs",
+  "production_last_line": 3640,
+  "functions": [
+    {
+      "rust_owner": "impl FeatureFlag for EditPredictionJumpsFeatureFlag",
+      "rust_name": "enabled_for_staff",
+      "source_line": 147,
+      "end_line": 149,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl StoredEvent",
+      "rust_name": "can_merge",
+      "source_line": 275,
+      "end_line": 337,
+      "test_only": false,
+      "body_comments": [
+        "// Events must be for the same buffer and be contiguous across included snapshots to be mergeable.",
+        "// If events come from the same source (both predicted or both manual) then",
+        "// we would have coalesced them already.",
+        "// Events near to the latest edit are not merged if their sources differ.",
+        "// Events that are distant from each other are not merged."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "lines_between_ranges",
+      "source_line": 340,
+      "end_line": 348,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "push_recent_file",
+      "source_line": 350,
+      "end_line": 359,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectState",
+      "rust_name": "events",
+      "source_line": 384,
+      "end_line": 395,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectState",
+      "rust_name": "cancel_pending_prediction",
+      "source_line": 397,
+      "end_line": 426,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectState",
+      "rust_name": "active_buffer",
+      "source_line": 428,
+      "end_line": 438,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectState",
+      "rust_name": "file_context_for_path",
+      "source_line": 440,
+      "end_line": 460,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectState",
+      "rust_name": "update_recent_file_cursor",
+      "source_line": 462,
+      "end_line": 473,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectState",
+      "rust_name": "finalize_last_event",
+      "source_line": 475,
+      "end_line": 497,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProjectState",
+      "rust_name": "clear_history",
+      "source_line": 499,
+      "end_line": 505,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CurrentEditPrediction",
+      "rust_name": "should_replace_prediction",
+      "source_line": 518,
+      "end_line": 551,
+      "test_only": false,
+      "body_comments": [
+        "// This reduces the occurrence of UI thrash from replacing edits",
+        "//",
+        "// TODO: This is fairly arbitrary - should have a more general heuristic that handles multiple edits."
+      ]
+    },
+    {
+      "rust_owner": "impl std::ops::Deref for BufferEditPrediction<'_>",
+      "rust_name": "deref",
+      "source_line": 576,
+      "end_line": 581,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PendingPredictionCapture",
+      "rust_name": "try_record_future_event",
+      "source_line": 628,
+      "end_line": 679,
+      "test_only": false,
+      "body_comments": [
+        "// Events were finalized before this capture was enqueued,",
+        "// so events are missing from the future history."
+      ]
+    },
+    {
+      "rust_owner": "impl LastEvent",
+      "rust_name": "finalize",
+      "source_line": 707,
+      "end_line": 752,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LastEvent",
+      "rust_name": "split_by_pause",
+      "source_line": 754,
+      "end_line": 778,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl LastEvent",
+      "rust_name": "suffix_after",
+      "source_line": 780,
+      "end_line": 793,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compute_total_edit_range_between_snapshots",
+      "source_line": 796,
+      "end_line": 809,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compute_old_range_for_new_range",
+      "source_line": 811,
+      "end_line": 855,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compute_diff_between_snapshots_in_range",
+      "source_line": 857,
+      "end_line": 911,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "buffer_path_with_id_fallback",
+      "source_line": 913,
+      "end_line": 926,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "predict_edits_request_trigger_from_editor_trigger",
+      "source_line": 928,
+      "end_line": 959,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "try_global",
+      "source_line": 962,
+      "end_line": 965,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "global",
+      "source_line": 967,
+      "end_line": 979,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "new",
+      "source_line": 981,
+      "end_line": 1072,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "zeta2_raw_config_from_env",
+      "source_line": 1074,
+      "end_line": 1084,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "set_edit_prediction_model",
+      "source_line": 1086,
+      "end_line": 1088,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "set_zeta2_raw_config",
+      "source_line": 1090,
+      "end_line": 1092,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "zeta2_raw_config",
+      "source_line": 1094,
+      "end_line": 1096,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "back_off_requests_after_timeout",
+      "source_line": 1098,
+      "end_line": 1104,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "request_backoff_active",
+      "source_line": 1106,
+      "end_line": 1117,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "preferred_experiment",
+      "source_line": 1119,
+      "end_line": 1121,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "set_preferred_experiment",
+      "source_line": 1123,
+      "end_line": 1125,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "available_experiments",
+      "source_line": 1127,
+      "end_line": 1129,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "active_experiment",
+      "source_line": 1131,
+      "end_line": 1138,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "refresh_available_experiments",
+      "source_line": 1140,
+      "end_line": 1193,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "icons",
+      "source_line": 1195,
+      "end_line": 1220,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "has_mercury_api_token",
+      "source_line": 1222,
+      "end_line": 1224,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "mercury_has_payment_required_error",
+      "source_line": 1226,
+      "end_line": 1228,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "clear_history",
+      "source_line": 1230,
+      "end_line": 1234,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "edit_history_for_project",
+      "source_line": 1236,
+      "end_line": 1245,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "context_for_project",
+      "source_line": 1247,
+      "end_line": 1269,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "copilot_for_project",
+      "source_line": 1271,
+      "end_line": 1275,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "start_copilot_for_project",
+      "source_line": 1277,
+      "end_line": 1304,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "context_for_project_with_buffers",
+      "source_line": 1306,
+      "end_line": 1319,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "usage",
+      "source_line": 1321,
+      "end_line": 1327,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "register_project",
+      "source_line": 1329,
+      "end_line": 1331,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "register_buffer",
+      "source_line": 1333,
+      "end_line": 1354,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "ensure_git_changed_file_sets_loading",
+      "source_line": 1356,
+      "end_line": 1409,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "get_or_init_project",
+      "source_line": 1411,
+      "end_line": 1453,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "remove_project",
+      "source_line": 1455,
+      "end_line": 1457,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "handle_excerpt_store_event",
+      "source_line": 1459,
+      "end_line": 1516,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "debug_info",
+      "source_line": 1518,
+      "end_line": 1527,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "handle_project_event",
+      "source_line": 1529,
+      "end_line": 1587,
+      "test_only": false,
+      "body_comments": [
+        "// TODO [zeta2] init with recent paths"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "register_buffer_impl",
+      "source_line": 1589,
+      "end_line": 1666,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "report_changes_for_buffer",
+      "source_line": 1668,
+      "end_line": 1809,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "prediction_at",
+      "source_line": 1811,
+      "end_line": 1846,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "accept_current_prediction",
+      "source_line": 1848,
+      "end_line": 1893,
+      "test_only": false,
+      "body_comments": [
+        "// can't hold &mut project_state ref across report_changes_for_buffer_call"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "handle_rejected_predictions",
+      "source_line": 1895,
+      "end_line": 1956,
+      "test_only": false,
+      "body_comments": [
+        "// in case items have accumulated after failure"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "run_settled_predictions_worker",
+      "source_line": 1958,
+      "end_line": 2107,
+      "test_only": false,
+      "body_comments": [
+        "// The prediction was obliterated by a huge edit;",
+        "// kept-rate against it would be meaningless and the",
+        "// region would blow the body size cap."
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "enqueue_settled_prediction",
+      "source_line": 2109,
+      "end_line": 2205,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "reject_current_prediction",
+      "source_line": 2207,
+      "end_line": 2227,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "did_show_current_prediction",
+      "source_line": 2229,
+      "end_line": 2264,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "reject_prediction",
+      "source_line": 2266,
+      "end_line": 2314,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "is_refreshing",
+      "source_line": 2316,
+      "end_line": 2320,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "refresh_prediction_from_buffer",
+      "source_line": 2322,
+      "end_line": 2366,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "send_settled_batches",
+      "source_line": 2371,
+      "end_line": 2500,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "currently_following",
+      "source_line": 2502,
+      "end_line": 2519,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_ep_store_provider",
+      "source_line": 2521,
+      "end_line": 2531,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "queue_prediction_refresh",
+      "source_line": 2534,
+      "end_line": 2755,
+      "test_only": false,
+      "body_comments": [
+        "// If this task was cancelled before the throttle timeout expired,",
+        "// do not perform a request. Also skip if another task already",
+        "// proceeded since we were enqueued (duplicate).",
+        "// Another request has been already sent since this was enqueued",
+        "// When a prediction completes, remove it from the pending list, and cancel",
+        "// any pending predictions that were enqueued before it."
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "request_prediction",
+      "source_line": 2757,
+      "end_line": 2772,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "request_prediction_internal",
+      "source_line": 2774,
+      "end_line": 2951,
+      "test_only": false,
+      "body_comments": [
+        "// Cloud rejects these requests too; skipping them avoids futile round trips."
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "send_raw_llm_request",
+      "source_line": 2953,
+      "end_line": 2982,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "send_v3_request",
+      "source_line": 2984,
+      "end_line": 3007,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "send_v4_request",
+      "source_line": 3009,
+      "end_line": 3032,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "send_predict_edits_request",
+      "source_line": 3034,
+      "end_line": 3077,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "send_api_request",
+      "source_line": 3079,
+      "end_line": 3105,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "process_api_response",
+      "source_line": 3107,
+      "end_line": 3141,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "refresh_context",
+      "source_line": 3143,
+      "end_line": 3155,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "collect_editable_context",
+      "source_line": 3157,
+      "end_line": 3199,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "set_recent_paths_for_project",
+      "source_line": 3202,
+      "end_line": 3216,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "is_file_open_source",
+      "source_line": 3218,
+      "end_line": 3235,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "is_data_collection_enabled",
+      "source_line": 3237,
+      "end_line": 3257,
+      "test_only": false,
+      "body_comments": [
+        "// Fall back to the legacy KV entry captured when the store was",
+        "// created, preserving existing users' choices without per-request",
+        "// database reads."
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "load_legacy_data_collection_enabled",
+      "source_line": 3259,
+      "end_line": 3266,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "is_data_collection_allowed_by_organization",
+      "source_line": 3268,
+      "end_line": 3277,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "rateable_predictions",
+      "source_line": 3279,
+      "end_line": 3281,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "rateable_predictions_count",
+      "source_line": 3283,
+      "end_line": 3285,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "is_prediction_rated",
+      "source_line": 3287,
+      "end_line": 3289,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "rate_prediction",
+      "source_line": 3291,
+      "end_line": 3337,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "collaborator_edit_overlaps_locality_region",
+      "source_line": 3340,
+      "end_line": 3364,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "merge_trailing_events_if_needed",
+      "source_line": 3366,
+      "end_line": 3450,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "merge_anchor_ranges",
+      "source_line": 3452,
+      "end_line": 3468,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_upsell_dismissed",
+      "source_line": 3484,
+      "end_line": 3501,
+      "test_only": false,
+      "body_comments": [
+        "// To make this backwards compatible with older versions of Zed, we",
+        "// check if the user has seen the previous Edit Prediction Onboarding",
+        "// before, by checking the data collection choice which was written to",
+        "// the database once the user clicked on \"Accept and Enable\""
+      ]
+    },
+    {
+      "rust_owner": "impl Dismissable for ZedPredictUpsell",
+      "rust_name": "dismissed",
+      "source_line": 3506,
+      "end_line": 3508,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "should_show_upsell_modal",
+      "source_line": 3511,
+      "end_line": 3513,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "zed_edit_predictions_excluded_from_plan",
+      "source_line": 3515,
+      "end_line": 3521,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "zed_edit_predictions_off_for_plan",
+      "source_line": 3523,
+      "end_line": 3542,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "show_free_plan_edit_predictions_ended_notice_once",
+      "source_line": 3550,
+      "end_line": 3593,
+      "test_only": false,
+      "body_comments": [
+        "// Accepted predictions are metered per billing period, so a nonzero count identifies users",
+        "// who were actually relying on edit predictions rather than just having the default provider.",
+        "// Recorded when shown rather than when dismissed, so users see this once even if they",
+        "// never interact with it."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "init",
+      "source_line": 3595,
+      "end_line": 3632,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "copilot_for_project",
+      "source_line": 3619,
+      "end_line": 3623,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_zed_industries_repo",
+      "source_line": 3634,
+      "end_line": 3640,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Resets the edit prediction onboarding state.",
+      "line": 117
+    },
+    {
+      "text": "/// Clears the edit prediction history.",
+      "line": 119
+    },
+    {
+      "text": "/// Maximum number of events to track.",
+      "line": 124
+    },
+    {
+      "text": "// ~2048 tokens or ~50% of typical prompt budget",
+      "line": 128
+    },
+    {
+      "text": "/// Configuration for using the raw Zeta2 endpoint.",
+      "line": 158
+    },
+    {
+      "text": "/// When set, the client uses the raw endpoint and constructs the prompt itself.",
+      "line": 159
+    },
+    {
+      "text": "/// The version is also used as the Baseten environment name (lowercased).",
+      "line": 160
+    },
+    {
+      "text": "/// An event with associated metadata for reconstructing buffer state.",
+      "line": 258
+    },
+    {
+      "text": "// Events must be for the same buffer and be contiguous across included snapshots to be mergeable.",
+      "line": 281
+    },
+    {
+      "text": "// If events come from the same source (both predicted or both manual) then",
+      "line": 313
+    },
+    {
+      "text": "// we would have coalesced them already.",
+      "line": 314
+    },
+    {
+      "text": "// Events near to the latest edit are not merged if their sources differ.",
+      "line": 323
+    },
+    {
+      "text": "// Events that are distant from each other are not merged.",
+      "line": 331
+    },
+    {
+      "text": "// This reduces the occurrence of UI thrash from replacing edits",
+      "line": 537
+    },
+    {
+      "text": "//",
+      "line": 538
+    },
+    {
+      "text": "// TODO: This is fairly arbitrary - should have a more general heuristic that handles multiple edits.",
+      "line": 539
+    },
+    {
+      "text": "/// If true, the task is dropped immediately on cancel (cancelling the HTTP request).",
+      "line": 560
+    },
+    {
+      "text": "/// If false, the task is awaited to completion so rejection can be reported.",
+      "line": 561
+    },
+    {
+      "text": "/// A prediction from the perspective of a buffer.",
+      "line": 565
+    },
+    {
+      "text": "/// Marks where the prompt's edit history ended. Sample data may only include",
+      "line": 613
+    },
+    {
+      "text": "/// content the user produced after this point.",
+      "line": 614
+    },
+    {
+      "text": "/// The seq of the first event this capture is expected to observe: the",
+      "line": 616
+    },
+    {
+      "text": "/// event that was pending when the prediction was requested, or the next",
+      "line": 617
+    },
+    {
+      "text": "/// event to be created if none was pending. Observing a later seq first",
+      "line": 618
+    },
+    {
+      "text": "/// means events were lost while the prediction request was in flight.",
+      "line": 619
+    },
+    {
+      "text": "/// The prompt's end snapshot within the event that was pending when the",
+      "line": 621
+    },
+    {
+      "text": "/// prediction was requested, if any. The first observed event is trimmed",
+      "line": 622
+    },
+    {
+      "text": "/// to its suffix after this snapshot.",
+      "line": 623
+    },
+    {
+      "text": "/// Records the project's last event (pending or finalizing) into this",
+      "line": 628
+    },
+    {
+      "text": "/// sample's future edit history. Returns false if the sample must be",
+      "line": 629
+    },
+    {
+      "text": "/// dropped because its future history can't be captured accurately.",
+      "line": 630
+    },
+    {
+      "text": "// Events were finalized before this capture was enqueued,",
+      "line": 645
+    },
+    {
+      "text": "// so events are missing from the future history.",
+      "line": 646
+    },
+    {
+      "text": "/// Project-wide monotonic sequence number identifying this event.",
+      "line": 691
+    },
+    {
+      "text": "/// The portion of this event that happened after `boundary_snapshot`, or",
+      "line": 780
+    },
+    {
+      "text": "/// None if the buffer hasn't changed since.",
+      "line": 781
+    },
+    {
+      "text": "// TODO [zeta2] init with recent paths",
+      "line": 1538
+    },
+    {
+      "text": "// can't hold &mut project_state ref across report_changes_for_buffer_call",
+      "line": 1865
+    },
+    {
+      "text": "// in case items have accumulated after failure",
+      "line": 1930
+    },
+    {
+      "text": "// The prediction was obliterated by a huge edit;",
+      "line": 2029
+    },
+    {
+      "text": "// kept-rate against it would be meaningless and the",
+      "line": 2030
+    },
+    {
+      "text": "// region would blow the body size cap.",
+      "line": 2031
+    },
+    {
+      "text": "// If this task was cancelled before the throttle timeout expired,",
+      "line": 2591
+    },
+    {
+      "text": "// do not perform a request. Also skip if another task already",
+      "line": 2592
+    },
+    {
+      "text": "// proceeded since we were enqueued (duplicate).",
+      "line": 2593
+    },
+    {
+      "text": "// Another request has been already sent since this was enqueued",
+      "line": 2604
+    },
+    {
+      "text": "// When a prediction completes, remove it from the pending list, and cancel",
+      "line": 2626
+    },
+    {
+      "text": "// any pending predictions that were enqueued before it.",
+      "line": 2627
+    },
+    {
+      "text": "// Cloud rejects these requests too; skipping them avoids futile round trips.",
+      "line": 2791
+    },
+    {
+      "text": "// Fall back to the legacy KV entry captured when the store was",
+      "line": 3252
+    },
+    {
+      "text": "// created, preserving existing users' choices without per-request",
+      "line": 3253
+    },
+    {
+      "text": "// database reads.",
+      "line": 3254
+    },
+    {
+      "text": "// To make this backwards compatible with older versions of Zed, we",
+      "line": 3485
+    },
+    {
+      "text": "// check if the user has seen the previous Edit Prediction Onboarding",
+      "line": 3486
+    },
+    {
+      "text": "// before, by checking the data collection choice which was written to",
+      "line": 3487
+    },
+    {
+      "text": "// the database once the user clicked on \"Accept and Enable\"",
+      "line": 3488
+    },
+    {
+      "text": "/// Returns whether the user is set up to use Zed's hosted edit predictions but their plan",
+      "line": 3515
+    },
+    {
+      "text": "/// doesn't include them. Other providers, including Ollama and OpenAI-compatible servers that",
+      "line": 3516
+    },
+    {
+      "text": "/// run Zeta, don't go through Zed's servers and are unaffected.",
+      "line": 3517
+    },
+    {
+      "text": "/// Returns whether Zed's edit predictions should be treated as turned off: the user's plan",
+      "line": 3523
+    },
+    {
+      "text": "/// doesn't include them and Zed is only their provider by default. Users who explicitly chose",
+      "line": 3524
+    },
+    {
+      "text": "/// Zed keep the status bar button, which explains why predictions aren't available.",
+      "line": 3525
+    },
+    {
+      "text": "// Accepted predictions are metered per billing period, so a nonzero count identifies users",
+      "line": 3551
+    },
+    {
+      "text": "// who were actually relying on edit predictions rather than just having the default provider.",
+      "line": 3552
+    },
+    {
+      "text": "// Recorded when shown rather than when dismissed, so users see this once even if they",
+      "line": 3566
+    },
+    {
+      "text": "// never interact with it.",
+      "line": 3567
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 3640
+    }
+  ],
+  "production_lines": 3640,
+  "production_bytes": 137054,
+  "excluded_inline_test_modules": []
+}

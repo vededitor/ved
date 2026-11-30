@@ -1,0 +1,107 @@
+{
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "negative_checks": 5,
+  "positive_checks": 1,
+  "cases": [
+    {
+      "case": "native_handle_use_after_move",
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "native_handle_use_after_move.v",
+          "line": 8,
+          "column": 10,
+          "message": "use of moved value: `owner`; move occurs because `owner` has type `terminalview.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "move_directly_borrowed_native_handle",
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "borrowed",
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "move_directly_borrowed_native_handle.v",
+          "line": 8,
+          "column": 10,
+          "message": "cannot move `owner.resource` because `owner` is borrowed by `borrowed`"
+        },
+        {
+          "file": "move_directly_borrowed_native_handle.v",
+          "line": 8,
+          "column": 10,
+          "message": "cannot move `owner` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "view_consumed_by_read_only_builder",
+      "exit_code": 1,
+      "expected_line": 9,
+      "expected_diagnostic": "use of moved value",
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "view_consumed_by_read_only_builder.v",
+          "line": 9,
+          "column": 10,
+          "message": "use of moved value: `view`; move occurs because `view` has type `terminalview.TerminalView`, which does not implement `Copy`; value moved into function `terminalview.terminal_view_with_read_only`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "block_capture_consumed_by_renderer",
+      "exit_code": 1,
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "block_capture_consumed_by_renderer.v",
+          "line": 7,
+          "column": 10,
+          "message": "use of moved value: `properties`; move occurs because `properties` has type `terminalview.BlockProperties`, which does not implement `Copy`; value moved into function `terminalview.new_block`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "task_id_consumed_by_rerun_override",
+      "exit_code": 1,
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "task_id_consumed_by_rerun_override.v",
+          "line": 6,
+          "column": 10,
+          "message": "use of moved value: `task_id`; move occurs because `task_id` has type `string`, which does not implement `Copy`; value moved into function `terminalview.terminal_rerun_override`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "borrow_clone_positive",
+      "compiled": true,
+      "executed": true,
+      "passed": true,
+      "assertions": [
+        "direct whole-owner borrow",
+        "consuming read-only, rerun and block APIs",
+        "Arc counts 2 to 1",
+        "exactly one native final release"
+      ]
+    }
+  ]
+}

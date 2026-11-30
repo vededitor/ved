@@ -1,0 +1,3035 @@
+{
+  "file": "crates/fs/src/fs.rs",
+  "production_last_line": 4124,
+  "functions": [
+    {
+      "rust_owner": "pub trait Watcher: Send + Sync",
+      "rust_name": "add",
+      "source_line": 75,
+      "end_line": 75,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Watcher: Send + Sync",
+      "rust_name": "remove",
+      "source_line": 76,
+      "end_line": 76,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl From<PathEvent> for PathBuf",
+      "rust_name": "from",
+      "source_line": 98,
+      "end_line": 100,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "create_dir",
+      "source_line": 105,
+      "end_line": 105,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "create_symlink",
+      "source_line": 106,
+      "end_line": 106,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "create_file",
+      "source_line": 107,
+      "end_line": 107,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "create_file_with",
+      "source_line": 108,
+      "end_line": 112,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "extract_tar_file",
+      "source_line": 113,
+      "end_line": 117,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "copy_file",
+      "source_line": 118,
+      "end_line": 118,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "rename",
+      "source_line": 119,
+      "end_line": 119,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "remove_dir",
+      "source_line": 121,
+      "end_line": 124,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "trash",
+      "source_line": 126,
+      "end_line": 129,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "remove_file",
+      "source_line": 131,
+      "end_line": 134,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "lock_file",
+      "source_line": 136,
+      "end_line": 145,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "try_lock_file",
+      "source_line": 147,
+      "end_line": 149,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "open_handle",
+      "source_line": 151,
+      "end_line": 151,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "open_sync",
+      "source_line": 152,
+      "end_line": 152,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "load",
+      "source_line": 153,
+      "end_line": 155,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "load_bytes",
+      "source_line": 156,
+      "end_line": 156,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "atomic_write",
+      "source_line": 157,
+      "end_line": 157,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "save",
+      "source_line": 158,
+      "end_line": 158,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "write",
+      "source_line": 159,
+      "end_line": 159,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "canonicalize",
+      "source_line": 160,
+      "end_line": 160,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "is_file",
+      "source_line": 161,
+      "end_line": 161,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "is_dir",
+      "source_line": 162,
+      "end_line": 162,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "metadata",
+      "source_line": 163,
+      "end_line": 163,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "is_symlink",
+      "source_line": 164,
+      "end_line": 167,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "read_link",
+      "source_line": 168,
+      "end_line": 168,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "read_dir",
+      "source_line": 169,
+      "end_line": 172,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "start_native_watcher",
+      "source_line": 174,
+      "end_line": 178,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "record_watcher_diagnostics",
+      "source_line": 180,
+      "end_line": 183,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "path_exists",
+      "source_line": 185,
+      "end_line": 187,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "is_path_case_sensitive",
+      "source_line": 188,
+      "end_line": 189,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "requires_poll_watcher",
+      "source_line": 190,
+      "end_line": 192,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "watch",
+      "source_line": 194,
+      "end_line": 201,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "open_repo",
+      "source_line": 203,
+      "end_line": 207,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "git_init",
+      "source_line": 208,
+      "end_line": 209,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "git_clone",
+      "source_line": 210,
+      "end_line": 210,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "git_config",
+      "source_line": 211,
+      "end_line": 211,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "git_command",
+      "source_line": 212,
+      "end_line": 217,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "is_fake",
+      "source_line": 218,
+      "end_line": 218,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "is_case_sensitive",
+      "source_line": 219,
+      "end_line": 219,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "subscribe_to_jobs",
+      "source_line": 220,
+      "end_line": 220,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "original_path_for_trash_id",
+      "source_line": 222,
+      "end_line": 223,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "restore",
+      "source_line": 225,
+      "end_line": 227,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait Fs: Send + Sync",
+      "rust_name": "as_fake",
+      "source_line": 230,
+      "end_line": 232,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<trash::TrashItem> for TrashedEntry",
+      "rust_name": "from",
+      "source_line": 255,
+      "end_line": 261,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TrashedEntry",
+      "rust_name": "into_trash_item",
+      "source_line": 265,
+      "end_line": 274,
+      "test_only": false,
+      "body_comments": [
+        "// `TrashedEntry` doesn't preserve `time_deleted` as we don't",
+        "// currently need it for restore, so we default it to 0 here."
+      ]
+    },
+    {
+      "rust_owner": "impl From<trash::Error> for TrashRestoreError",
+      "rust_name": "from",
+      "source_line": 293,
+      "end_line": 301,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl dyn Fs",
+      "rust_name": "global",
+      "source_line": 309,
+      "end_line": 312,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl dyn Fs",
+      "rust_name": "set_global",
+      "source_line": 314,
+      "end_line": 317,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FileLock",
+      "rust_name": "new",
+      "source_line": 362,
+      "end_line": 366,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for FileLock",
+      "rust_name": "fmt",
+      "source_line": 370,
+      "end_line": 372,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl JobTracker",
+      "rust_name": "new",
+      "source_line": 422,
+      "end_line": 433,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl JobTracker",
+      "rust_name": "update",
+      "source_line": 435,
+      "end_line": 445,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Drop for JobTracker",
+      "rust_name": "drop",
+      "source_line": 449,
+      "end_line": 456,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MTime",
+      "rust_name": "from_seconds_and_nanos",
+      "source_line": 460,
+      "end_line": 463,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MTime",
+      "rust_name": "to_seconds_and_nanos_for_persistence",
+      "source_line": 465,
+      "end_line": 471,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MTime",
+      "rust_name": "timestamp_for_user",
+      "source_line": 473,
+      "end_line": 478,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MTime",
+      "rust_name": "bad_is_greater_than",
+      "source_line": 480,
+      "end_line": 483,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<proto::Timestamp> for MTime",
+      "rust_name": "from",
+      "source_line": 487,
+      "end_line": 489,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<MTime> for proto::Timestamp",
+      "rust_name": "from",
+      "source_line": 493,
+      "end_line": 495,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TrashId",
+      "rust_name": "from_proto",
+      "source_line": 501,
+      "end_line": 503,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TrashId",
+      "rust_name": "to_proto",
+      "source_line": 505,
+      "end_line": 507,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait FileHandle: Send + Sync + std::fmt::Debug",
+      "rust_name": "current_path",
+      "source_line": 523,
+      "end_line": 523,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl FileHandle for std::fs::File",
+      "rust_name": "current_path",
+      "source_line": 528,
+      "end_line": 545,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: `fcntl` will initialize the path buffer."
+      ]
+    },
+    {
+      "rust_owner": "impl FileHandle for std::fs::File",
+      "rust_name": "current_path",
+      "source_line": 548,
+      "end_line": 560,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FileHandle for std::fs::File",
+      "rust_name": "current_path",
+      "source_line": 563,
+      "end_line": 581,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: `fcntl` will initialize the kif."
+      ]
+    },
+    {
+      "rust_owner": "impl FileHandle for std::fs::File",
+      "rust_name": "current_path",
+      "source_line": 584,
+      "end_line": 615,
+      "test_only": false,
+      "body_comments": [
+        "// Query required buffer size (in wide chars)",
+        "// Allocate buffer and retrieve the path"
+      ]
+    },
+    {
+      "rust_owner": "impl RealFs",
+      "rust_name": "new",
+      "source_line": 624,
+      "end_line": 642,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RealFs",
+      "rust_name": "open_lock_file",
+      "source_line": 644,
+      "end_line": 658,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RealFs",
+      "rust_name": "try_lock_open_file",
+      "source_line": 660,
+      "end_line": 684,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RealFs",
+      "rust_name": "canonicalize",
+      "source_line": 687,
+      "end_line": 725,
+      "test_only": false,
+      "body_comments": [
+        "// std::fs::canonicalize resolves mapped network paths to UNC paths, which can",
+        "// confuse some software. To mitigate this, we canonicalize the input, then rebase",
+        "// the result onto the input's original volume root if both paths are on the same",
+        "// volume. This keeps the same drive letter or mount point the caller used."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "rename_without_replace",
+      "source_line": 729,
+      "end_line": 753,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "rename_without_replace",
+      "source_line": 756,
+      "end_line": 773,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "path_to_c_string",
+      "source_line": 776,
+      "end_line": 783,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_dir_entries",
+      "source_line": 797,
+      "end_line": 825,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_dir_entries",
+      "source_line": 828,
+      "end_line": 836,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "create_dir",
+      "source_line": 840,
+      "end_line": 842,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "create_symlink",
+      "source_line": 844,
+      "end_line": 868,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "create_file",
+      "source_line": 870,
+      "end_line": 883,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "create_file_with",
+      "source_line": 885,
+      "end_line": 895,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "extract_tar_file",
+      "source_line": 897,
+      "end_line": 904,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "copy_file",
+      "source_line": 906,
+      "end_line": 917,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "rename",
+      "source_line": 919,
+      "end_line": 986,
+      "test_only": false,
+      "body_comments": [
+        "// For case when filesystem or kernel does not support atomic no-overwrite rename.",
+        "// EINVAL is returned by FUSE-based filesystems (e.g. NTFS via ntfs-3g)",
+        "// that don't support RENAME_NOREPLACE.",
+        "// For platforms which do not have an atomic no-overwrite rename yet."
+      ]
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "remove_dir",
+      "source_line": 988,
+      "end_line": 1001,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "remove_file",
+      "source_line": 1003,
+      "end_line": 1027,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "lock_file",
+      "source_line": 1029,
+      "end_line": 1042,
+      "test_only": false,
+      "body_comments": [
+        "// Waiting for the lock inside the operating system would occupy a thread until",
+        "// the lock is granted, even after the caller stopped waiting. Enough of those",
+        "// waits would leave no thread for the file operations of the lock's holder."
+      ]
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "try_lock_file",
+      "source_line": 1044,
+      "end_line": 1048,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "trash",
+      "source_line": 1050,
+      "end_line": 1065,
+      "test_only": false,
+      "body_comments": [
+        "// We must make the path absolute or trash will make a weird abomination",
+        "// of the zed working directory (not usually the worktree) and whatever",
+        "// the path variable holds.",
+        "// We deliberately use `std::path::absolute` instead of `canonicalize`",
+        "// to avoid resolving symlinks. Otherwise trashing a symlink would trash",
+        "// its target and leave the link behind."
+      ]
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "open_sync",
+      "source_line": 1067,
+      "end_line": 1069,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "open_handle",
+      "source_line": 1071,
+      "end_line": 1080,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "load",
+      "source_line": 1082,
+      "end_line": 1090,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "load_bytes",
+      "source_line": 1092,
+      "end_line": 1099,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "atomic_write",
+      "source_line": 1102,
+      "end_line": 1116,
+      "test_only": false,
+      "body_comments": [
+        "// Use the directory of the destination as temp dir to avoid",
+        "// invalid cross-device link error, and XDG_CACHE_DIR for fallback.",
+        "// See https://github.com/zed-industries/zed/pull/8437 for more details."
+      ]
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "atomic_write",
+      "source_line": 1119,
+      "end_line": 1145,
+      "test_only": false,
+      "body_comments": [
+        "// If temp dir is set to a different drive than the destination,",
+        "// we receive error:",
+        "//",
+        "// failed to persist temporary file:",
+        "// The system cannot move the file to a different disk drive. (os error 17)",
+        "//",
+        "// This is because `ReplaceFileW` does not support cross volume moves.",
+        "// See the remark section: \"The backup file, replaced file, and replacement file must all reside on the same volume.\"",
+        "// https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-replacefilew#remarks",
+        "//",
+        "// So we use the directory of the destination as a temp dir to avoid it.",
+        "// https://github.com/zed-industries/zed/issues/16571"
+      ]
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "save",
+      "source_line": 1147,
+      "end_line": 1163,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "write",
+      "source_line": 1165,
+      "end_line": 1179,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "canonicalize",
+      "source_line": 1181,
+      "end_line": 1194,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_file",
+      "source_line": 1196,
+      "end_line": 1201,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_dir",
+      "source_line": 1203,
+      "end_line": 1208,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "metadata",
+      "source_line": 1210,
+      "end_line": 1286,
+      "test_only": false,
+      "body_comments": [
+        "// Read target metadata, if the target exists",
+        "// TODO: Also FilesystemLoop when that's stable",
+        "// For a broken or recursive symlink, return the symlink metadata. (Or",
+        "// as edge cases, a symlink into a directory we can't read, which is hard",
+        "// to distinguish from just being broken.)"
+      ]
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_symlink",
+      "source_line": 1288,
+      "end_line": 1295,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "read_link",
+      "source_line": 1297,
+      "end_line": 1304,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "read_dir",
+      "source_line": 1306,
+      "end_line": 1316,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "start_native_watcher",
+      "source_line": 1318,
+      "end_line": 1320,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "record_watcher_diagnostics",
+      "source_line": 1322,
+      "end_line": 1327,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "path_exists",
+      "source_line": 1329,
+      "end_line": 1331,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_path_case_sensitive",
+      "source_line": 1333,
+      "end_line": 1335,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "requires_poll_watcher",
+      "source_line": 1337,
+      "end_line": 1339,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "watch",
+      "source_line": 1341,
+      "end_line": 1362,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "open_repo",
+      "source_line": 1364,
+      "end_line": 1375,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "git_init",
+      "source_line": 1377,
+      "end_line": 1404,
+      "test_only": false,
+      "body_comments": [
+        "// In case the `git config` command fails, which would be the case if",
+        "// the user doesn't have an `init.defaultBranch` value set, we'll just",
+        "// default to the provided `fallback_branch_name`."
+      ]
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "git_clone",
+      "source_line": 1406,
+      "end_line": 1440,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "git_config",
+      "source_line": 1442,
+      "end_line": 1458,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "git_command",
+      "source_line": 1460,
+      "end_line": 1487,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_fake",
+      "source_line": 1489,
+      "end_line": 1491,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "subscribe_to_jobs",
+      "source_line": 1493,
+      "end_line": 1497,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "is_case_sensitive",
+      "source_line": 1499,
+      "end_line": 1560,
+      "test_only": false,
+      "body_comments": [
+        "// Note we could CAS here, but really, if we race we do this work twice at worst which isn't a big deal.",
+        "// Create file1",
+        "// Now check whether it's possible to create file2"
+      ]
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "original_path_for_trash_id",
+      "source_line": 1562,
+      "end_line": 1567,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for RealFs",
+      "rust_name": "restore",
+      "source_line": 1569,
+      "end_line": 1591,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Watcher for RealWatcher",
+      "rust_name": "add",
+      "source_line": 1596,
+      "end_line": 1598,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Watcher for RealWatcher",
+      "rust_name": "remove",
+      "source_line": 1600,
+      "end_line": 1602,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Drop for FakeFileLock",
+      "rust_name": "drop",
+      "source_line": 1654,
+      "end_line": 1656,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PartialEq for FakeFsEntry",
+      "rust_name": "eq",
+      "source_line": 1697,
+      "end_line": 1753,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "get_and_increment_mtime",
+      "source_line": 1758,
+      "end_line": 1762,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "get_and_increment_inode",
+      "source_line": 1764,
+      "end_line": 1768,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "canonicalize",
+      "source_line": 1770,
+      "end_line": 1839,
+      "test_only": true,
+      "body_comments": [
+        "// Prefixes like `C:\\\\` are represented without their trailing slash, so we have to re-add it."
+      ]
+    },
+    {
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "try_entry",
+      "source_line": 1841,
+      "end_line": 1878,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "entry",
+      "source_line": 1880,
+      "end_line": 1890,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "write_path",
+      "source_line": 1892,
+      "end_line": 1905,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "lock_file_inode",
+      "source_line": 1907,
+      "end_line": 1954,
+      "test_only": true,
+      "body_comments": [
+        "// Like opening one, locking a symlink whose target doesn't exist creates the target.",
+        "// A `..` applies to the directory that the symlinks before it lead to, so the",
+        "// directory is resolved through them rather than by normalizing the path."
+      ]
+    },
+    {
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "try_lock_inode",
+      "source_line": 1956,
+      "end_line": 1971,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "release_file_lock",
+      "source_line": 1973,
+      "end_line": 1991,
+      "test_only": true,
+      "body_comments": [
+        "// A waiter that stopped waiting has dropped its receiver."
+      ]
+    },
+    {
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "emit_event",
+      "source_line": 1993,
+      "end_line": 2007,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFsState",
+      "rust_name": "flush_events",
+      "source_line": 2009,
+      "end_line": 2047,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl fs_watcher::WatchBackend for FakeWatchBackend",
+      "rust_name": "watch",
+      "source_line": 2059,
+      "end_line": 2090,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl fs_watcher::WatchBackend for FakeWatchBackend",
+      "rust_name": "unwatch",
+      "source_line": 2092,
+      "end_line": 2100,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "new",
+      "source_line": 2113,
+      "end_line": 2157,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_case_sensitive",
+      "source_line": 2159,
+      "end_line": 2162,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_next_mtime",
+      "source_line": 2164,
+      "end_line": 2167,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "get_and_increment_mtime",
+      "source_line": 2169,
+      "end_line": 2172,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "touch_path",
+      "source_line": 2174,
+      "end_line": 2201,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "insert_file",
+      "source_line": 2203,
+      "end_line": 2205,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "insert_symlink",
+      "source_line": 2207,
+      "end_line": 2224,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "write_file_internal",
+      "source_line": 2226,
+      "end_line": 2284,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "inner",
+      "source_line": 2232,
+      "end_line": 2282,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "read_file_sync",
+      "source_line": 2286,
+      "end_line": 2292,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "load_internal",
+      "source_line": 2294,
+      "end_line": 2301,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "pause_events",
+      "source_line": 2303,
+      "end_line": 2305,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "unpause_events_and_flush",
+      "source_line": 2307,
+      "end_line": 2310,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "buffered_event_count",
+      "source_line": 2312,
+      "end_line": 2314,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "clear_buffered_events",
+      "source_line": 2316,
+      "end_line": 2318,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "simulate_watcher_overflow",
+      "source_line": 2320,
+      "end_line": 2332,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "watch_calls",
+      "source_line": 2334,
+      "end_line": 2338,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "registered_watch_paths",
+      "source_line": 2340,
+      "end_line": 2343,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "before_read_dir",
+      "source_line": 2345,
+      "end_line": 2351,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "create_file_before_next_watch_add",
+      "source_line": 2353,
+      "end_line": 2364,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "flush_events",
+      "source_line": 2366,
+      "end_line": 2368,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "entry",
+      "source_line": 2370,
+      "end_line": 2372,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "insert_entry",
+      "source_line": 2374,
+      "end_line": 2387,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "insert_tree",
+      "source_line": 2390,
+      "end_line": 2427,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "inner",
+      "source_line": 2398,
+      "end_line": 2425,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "insert_tree_from_real_fs",
+      "source_line": 2429,
+      "end_line": 2451,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "with_git_state_and_paths",
+      "source_line": 2453,
+      "end_line": 2543,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "with_git_state",
+      "source_line": 2545,
+      "end_line": 2550,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_branch_name",
+      "source_line": 2552,
+      "end_line": 2559,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_remote_for_repo",
+      "source_line": 2561,
+      "end_line": 2571,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "insert_branches",
+      "source_line": 2573,
+      "end_line": 2585,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "add_linked_worktree_for_repo",
+      "source_line": 2587,
+      "end_line": 2646,
+      "test_only": true,
+      "body_comments": [
+        "// Create ref in git state.",
+        "// Create .git/worktrees/<name>/ directory with HEAD, commondir, and gitdir.",
+        "// Create the worktree checkout directory with a .git file pointing back."
+      ]
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "remove_worktree_for_repo",
+      "source_line": 2648,
+      "end_line": 2693,
+      "test_only": true,
+      "body_comments": [
+        "// Read gitdir to find the worktree checkout path.",
+        "// Remove the worktree checkout directory.",
+        "// Remove the .git/worktrees/<name>/ directory."
+      ]
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_unmerged_paths_for_repo",
+      "source_line": 2695,
+      "end_line": 2709,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_index_for_repo",
+      "source_line": 2711,
+      "end_line": 2721,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_head_for_repo",
+      "source_line": 2723,
+      "end_line": 2739,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_head_and_index_for_repo",
+      "source_line": 2741,
+      "end_line": 2752,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_merge_base_content_for_repo",
+      "source_line": 2754,
+      "end_line": 2775,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "install_blob_read_gate_for_repo",
+      "source_line": 2777,
+      "end_line": 2784,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_blame_for_repo",
+      "source_line": 2786,
+      "end_line": 2792,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_graph_commits",
+      "source_line": 2794,
+      "end_line": 2799,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_graph_error",
+      "source_line": 2801,
+      "end_line": 2806,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_commit_data",
+      "source_line": 2808,
+      "end_line": 2829,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_status_for_repo",
+      "source_line": 2831,
+      "end_line": 2918,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_error_message_for_index_write",
+      "source_line": 2920,
+      "end_line": 2925,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "set_remove_dir_error",
+      "source_line": 2927,
+      "end_line": 2933,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "clear_remove_dir_error",
+      "source_line": 2935,
+      "end_line": 2940,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "remove_dir_error_key",
+      "source_line": 2942,
+      "end_line": 2951,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "paths",
+      "source_line": 2953,
+      "end_line": 2973,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "directories",
+      "source_line": 2975,
+      "end_line": 2995,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "files",
+      "source_line": 2997,
+      "end_line": 3014,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "files_with_contents",
+      "source_line": 3016,
+      "end_line": 3037,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "read_dir_call_count",
+      "source_line": 3039,
+      "end_line": 3042,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "watched_paths",
+      "source_line": 3044,
+      "end_line": 3052,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "metadata_call_count",
+      "source_line": 3054,
+      "end_line": 3057,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "write_count_for_path",
+      "source_line": 3059,
+      "end_line": 3068,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "emit_fs_event",
+      "source_line": 3070,
+      "end_line": 3072,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "simulate_random_delay",
+      "source_line": 3074,
+      "end_line": 3076,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "held_file_lock",
+      "source_line": 3078,
+      "end_line": 3084,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "remove_dir_inner",
+      "source_line": 3086,
+      "end_line": 3133,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "remove_file_inner",
+      "source_line": 3135,
+      "end_line": 3171,
+      "test_only": true,
+      "body_comments": [
+        "// Like `unlink`, removing a symlink removes the link itself."
+      ]
+    },
+    {
+      "rust_owner": "impl FakeFs",
+      "rust_name": "trashed_paths",
+      "source_line": 3173,
+      "end_line": 3185,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFsEntry",
+      "rust_name": "is_file",
+      "source_line": 3190,
+      "end_line": 3192,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFsEntry",
+      "rust_name": "is_symlink",
+      "source_line": 3194,
+      "end_line": 3196,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFsEntry",
+      "rust_name": "file_content",
+      "source_line": 3198,
+      "end_line": 3204,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FakeFsEntry",
+      "rust_name": "dir_entries",
+      "source_line": 3206,
+      "end_line": 3212,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FileHandle for FakeHandle",
+      "rust_name": "current_path",
+      "source_line": 3223,
+      "end_line": 3244,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "create_dir",
+      "source_line": 3250,
+      "end_line": 3282,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "create_file",
+      "source_line": 3284,
+      "end_line": 3326,
+      "test_only": true,
+      "body_comments": [
+        "// Truncating a file keeps its inode, and with it the locks on it."
+      ]
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "create_symlink",
+      "source_line": 3328,
+      "end_line": 3346,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "create_file_with",
+      "source_line": 3348,
+      "end_line": 3357,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "extract_tar_file",
+      "source_line": 3359,
+      "end_line": 3376,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "rename",
+      "source_line": 3378,
+      "end_line": 3452,
+      "test_only": true,
+      "body_comments": [
+        "// POSIX `rename` succeeds without doing anything when both names resolve",
+        "// to the same file. Falling through would assign the entry onto itself",
+        "// and then remove it, destroying the file. The lookup above has already",
+        "// reported a missing source, so only an existing one reaches here.",
+        "// `RealFs` reports success without moving anything here,",
+        "// leaving the source in place. Removing it instead would",
+        "// destroy a file the caller still expects to find."
+      ]
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "copy_file",
+      "source_line": 3454,
+      "end_line": 3498,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "remove_dir",
+      "source_line": 3500,
+      "end_line": 3502,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "trash",
+      "source_line": 3504,
+      "end_line": 3533,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "remove_file",
+      "source_line": 3535,
+      "end_line": 3537,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "lock_file",
+      "source_line": 3539,
+      "end_line": 3555,
+      "test_only": true,
+      "body_comments": [
+        "// Whether or not a lock was released, the next attempt decides."
+      ]
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "try_lock_file",
+      "source_line": 3557,
+      "end_line": 3565,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "open_sync",
+      "source_line": 3567,
+      "end_line": 3570,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "open_handle",
+      "source_line": 3572,
+      "end_line": 3581,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "load",
+      "source_line": 3583,
+      "end_line": 3586,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "load_bytes",
+      "source_line": 3588,
+      "end_line": 3590,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "atomic_write",
+      "source_line": 3592,
+      "end_line": 3600,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "save",
+      "source_line": 3602,
+      "end_line": 3611,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "write",
+      "source_line": 3613,
+      "end_line": 3621,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "canonicalize",
+      "source_line": 3623,
+      "end_line": 3631,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "is_file",
+      "source_line": 3633,
+      "end_line": 3642,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "is_dir",
+      "source_line": 3644,
+      "end_line": 3648,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "metadata",
+      "source_line": 3650,
+      "end_line": 3695,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "is_symlink",
+      "source_line": 3697,
+      "end_line": 3705,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "read_link",
+      "source_line": 3707,
+      "end_line": 3719,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "read_dir",
+      "source_line": 3721,
+      "end_line": 3740,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "watch",
+      "source_line": 3742,
+      "end_line": 3767,
+      "test_only": true,
+      "body_comments": [
+        "// Zero latency: the deterministic executor doesn't advance time on its",
+        "// own, so a real debounce would stall every test until `advance_clock`."
+      ]
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "open_repo",
+      "source_line": 3769,
+      "end_line": 3789,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "git_init",
+      "source_line": 3791,
+      "end_line": 3797,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "git_clone",
+      "source_line": 3799,
+      "end_line": 3801,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "git_config",
+      "source_line": 3803,
+      "end_line": 3805,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "git_command",
+      "source_line": 3807,
+      "end_line": 3814,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "record_watcher_diagnostics",
+      "source_line": 3816,
+      "end_line": 3821,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "path_exists",
+      "source_line": 3823,
+      "end_line": 3828,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "is_path_case_sensitive",
+      "source_line": 3830,
+      "end_line": 3832,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "requires_poll_watcher",
+      "source_line": 3834,
+      "end_line": 3836,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "is_fake",
+      "source_line": 3838,
+      "end_line": 3840,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "is_case_sensitive",
+      "source_line": 3842,
+      "end_line": 3844,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "subscribe_to_jobs",
+      "source_line": 3846,
+      "end_line": 3850,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "original_path_for_trash_id",
+      "source_line": 3852,
+      "end_line": 3859,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "restore",
+      "source_line": 3861,
+      "end_line": 3895,
+      "test_only": true,
+      "body_comments": [
+        "// For now we'll just assume that this failed because it was a",
+        "// collision error, which I think that, for the time being, is",
+        "// the only case where this could fail?"
+      ]
+    },
+    {
+      "rust_owner": "impl Fs for FakeFs",
+      "rust_name": "as_fake",
+      "source_line": 3898,
+      "end_line": 3900,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "copy_recursive",
+      "source_line": 3903,
+      "end_line": 3941,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_dir_items",
+      "source_line": 3943,
+      "end_line": 3950,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_recursive",
+      "source_line": 3952,
+      "end_line": 3979,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "file_id",
+      "source_line": 3985,
+      "end_line": 4011,
+      "test_only": false,
+      "body_comments": [
+        "// https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfileinformationbyhandle",
+        "// This function supports Windows XP+"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "atomic_replace",
+      "source_line": 4014,
+      "end_line": 4036,
+      "test_only": false,
+      "body_comments": [
+        "// If the file does not exist, create it."
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Removes a directory from the filesystem.",
+      "line": 121
+    },
+    {
+      "text": "/// There is no expectation that the directory will be preserved in the",
+      "line": 122
+    },
+    {
+      "text": "/// system trash.",
+      "line": 123
+    },
+    {
+      "text": "/// Moves a file or directory to the system trash.",
+      "line": 126
+    },
+    {
+      "text": "/// Returns a [`TrashedEntry`] that can be used to keep track of the",
+      "line": 127
+    },
+    {
+      "text": "/// location of the trashed item in the system's trash.",
+      "line": 128
+    },
+    {
+      "text": "/// Removes a file from the filesystem.",
+      "line": 131
+    },
+    {
+      "text": "/// There is no expectation that the file will be preserved in the system",
+      "line": 132
+    },
+    {
+      "text": "/// trash.",
+      "line": 133
+    },
+    {
+      "text": "/// Takes an advisory lock on the file at `path`, creating the file if it doesn't",
+      "line": 136
+    },
+    {
+      "text": "/// exist, and waits for conflicting locks to be released first.",
+      "line": 137
+    },
+    {
+      "text": "///",
+      "line": 138
+    },
+    {
+      "text": "/// The lock is honored by every process that locks the same file, and is released",
+      "line": 139
+    },
+    {
+      "text": "/// when the returned [`FileLock`] is dropped or this process exits. Dropping the",
+      "line": 140
+    },
+    {
+      "text": "/// returned future stops waiting for the lock.",
+      "line": 141
+    },
+    {
+      "text": "///",
+      "line": 142
+    },
+    {
+      "text": "/// The lock is on the file that is at `path` when this is called, even if that file",
+      "line": 143
+    },
+    {
+      "text": "/// is removed or replaced while waiting.",
+      "line": 144
+    },
+    {
+      "text": "/// Like [`Fs::lock_file`], but returns `None` instead of waiting when a conflicting",
+      "line": 147
+    },
+    {
+      "text": "/// lock is held.",
+      "line": 148
+    },
+    {
+      "text": "/// Whether `path` is a symlink, without following it or needing read access to it.",
+      "line": 164
+    },
+    {
+      "text": "/// On Windows, junctions and other name surrogate reparse points (e.g. mount points) count too.",
+      "line": 165
+    },
+    {
+      "text": "/// Errors when `path` does not exist.",
+      "line": 166
+    },
+    {
+      "text": "/// Creates the native file watcher now rather than on the first `watch`, so a",
+      "line": 174
+    },
+    {
+      "text": "/// failure to start it (e.g. inotify instance limits) can be reported at startup.",
+      "line": 175
+    },
+    {
+      "text": "/// Records raw local watcher notifications until the returned recording is dropped.",
+      "line": 180
+    },
+    {
+      "text": "/// Whether `path` exists, without following a final symlink. Synchronous",
+      "line": 185
+    },
+    {
+      "text": "/// because watches are registered synchronously by the worktree scanner.",
+      "line": 186
+    },
+    {
+      "text": "/// Whether the volume holding `path` compares file names case-sensitively.",
+      "line": 188
+    },
+    {
+      "text": "/// Whether `path` sits on a filesystem where native file watching does not",
+      "line": 190
+    },
+    {
+      "text": "/// deliver events (network mounts, some FUSE and WSL mounts), so it must be polled.",
+      "line": 191
+    },
+    {
+      "text": "/// Returns the original absolute path of the item identified by `trash_id`.",
+      "line": 222
+    },
+    {
+      "text": "/// Restores the item identified by `trash_id`, moving it from the system's",
+      "line": 225
+    },
+    {
+      "text": "/// trash back to its original path.",
+      "line": 226
+    },
+    {
+      "text": "// We use our own type rather than `trash::TrashItem` directly to avoid carrying",
+      "line": 235
+    },
+    {
+      "text": "// over fields we don't need (e.g. `time_deleted`) and to insulate callers and",
+      "line": 236
+    },
+    {
+      "text": "// tests from changes to that crate's API surface.",
+      "line": 237
+    },
+    {
+      "text": "/// Represents a file or directory that has been moved to the system trash,",
+      "line": 238
+    },
+    {
+      "text": "/// retaining enough information to restore it to its original location.",
+      "line": 239
+    },
+    {
+      "text": "/// Platform-specific identifier for the file/directory in the trash.",
+      "line": 242
+    },
+    {
+      "text": "///",
+      "line": 243
+    },
+    {
+      "text": "/// * Freedesktop – Path to the `.trashinfo` file.",
+      "line": 244
+    },
+    {
+      "text": "/// * macOS & Windows – Full path to the file/directory in the system's",
+      "line": 245
+    },
+    {
+      "text": "/// trash.",
+      "line": 246
+    },
+    {
+      "text": "/// Name of the file/directory at the time of trashing, including extension.",
+      "line": 248
+    },
+    {
+      "text": "/// Absolute path to the parent directory at the time of trashing.",
+      "line": 250
+    },
+    {
+      "text": "// `TrashedEntry` doesn't preserve `time_deleted` as we don't",
+      "line": 270
+    },
+    {
+      "text": "// currently need it for restore, so we default it to 0 here.",
+      "line": 271
+    },
+    {
+      "text": "// This should never occur, the only way to get a TrashId is to undo",
+      "line": 283
+    },
+    {
+      "text": "// consumes the Change::Trashed. We worry about remoting duplicate messages",
+      "line": 284
+    },
+    {
+      "text": "// we do not want to crash the app then which is why this error is there.",
+      "line": 285
+    },
+    {
+      "text": "/// Returns the global [`Fs`].",
+      "line": 309
+    },
+    {
+      "text": "/// Sets the global [`Fs`].",
+      "line": 314
+    },
+    {
+      "text": "/// Whether to create parent directories if they do not exist.",
+      "line": 336
+    },
+    {
+      "text": "/// Whether a lock taken with [`Fs::lock_file`] can be held at the same time as others.",
+      "line": 346
+    },
+    {
+      "text": "/// Can be held together with other shared locks on the same file.",
+      "line": 349
+    },
+    {
+      "text": "/// Can't be held together with any other lock on the same file.",
+      "line": 351
+    },
+    {
+      "text": "/// An advisory lock on a file, taken with [`Fs::lock_file`] or [`Fs::try_lock_file`]",
+      "line": 355
+    },
+    {
+      "text": "/// and released when dropped.",
+      "line": 356
+    },
+    {
+      "text": "/// Filesystem modification time. The purpose of this newtype is to discourage use of operations",
+      "line": 387
+    },
+    {
+      "text": "/// that do not make sense for mtimes. In particular, it is not always valid to compare mtimes using",
+      "line": 388
+    },
+    {
+      "text": "/// `<` or `>`, as there are many things that can cause the mtime of a file to be earlier than it",
+      "line": 389
+    },
+    {
+      "text": "/// was. See [\"mtime comparison considered harmful\" - apenwarr](https://apenwarr.ca/log/20181113).",
+      "line": 390
+    },
+    {
+      "text": "///",
+      "line": 391
+    },
+    {
+      "text": "/// Do not derive Ord, PartialOrd, or arithmetic operation traits.",
+      "line": 392
+    },
+    {
+      "text": "/// Conversion intended for persistence and testing.",
+      "line": 460
+    },
+    {
+      "text": "/// Conversion intended for persistence.",
+      "line": 465
+    },
+    {
+      "text": "/// Returns the value wrapped by this `MTime`, for presentation to the user. The name including",
+      "line": 473
+    },
+    {
+      "text": "/// \"_for_user\" is to discourage misuse - this method should not be used when making decisions",
+      "line": 474
+    },
+    {
+      "text": "/// about file dirtiness.",
+      "line": 475
+    },
+    {
+      "text": "/// Temporary method to split out the behavior changes from introduction of this newtype.",
+      "line": 480
+    },
+    {
+      "text": "// SAFETY: `fcntl` will initialize the path buffer.",
+      "line": 540
+    },
+    {
+      "text": "// SAFETY: `fcntl` will initialize the kif.",
+      "line": 576
+    },
+    {
+      "text": "// Query required buffer size (in wide chars)",
+      "line": 596
+    },
+    {
+      "text": "// Allocate buffer and retrieve the path",
+      "line": 604
+    },
+    {
+      "text": "/// Returns whether the lock was taken.",
+      "line": 660
+    },
+    {
+      "text": "// std::fs::canonicalize resolves mapped network paths to UNC paths, which can",
+      "line": 693
+    },
+    {
+      "text": "// confuse some software. To mitigate this, we canonicalize the input, then rebase",
+      "line": 694
+    },
+    {
+      "text": "// the result onto the input's original volume root if both paths are on the same",
+      "line": 695
+    },
+    {
+      "text": "// volume. This keeps the same drive letter or mount point the caller used.",
+      "line": 696
+    },
+    {
+      "text": "// On Unix targets, std::fs::ReadDir panics in its Drop implementation",
+      "line": 785
+    },
+    {
+      "text": "// when an unexpected error is returned from closedir(2). We hit this",
+      "line": 786
+    },
+    {
+      "text": "// condition in production; one cause seems to be macOS's FSEventStream",
+      "line": 787
+    },
+    {
+      "text": "// incorrectly closing fds it doesn't own, resulting in closedir returning",
+      "line": 788
+    },
+    {
+      "text": "// EBADF, see https://github.com/zed-industries/zed/issues/59952#issuecomment-5080178879.",
+      "line": 789
+    },
+    {
+      "text": "//",
+      "line": 790
+    },
+    {
+      "text": "// We also see occasional errors like ENXIO and ETIMEDOUT that seem to",
+      "line": 791
+    },
+    {
+      "text": "// come from network or other exotic filesystems.",
+      "line": 792
+    },
+    {
+      "text": "//",
+      "line": 793
+    },
+    {
+      "text": "// To avoid crashing the app in this situation, we use the rustix analogue of",
+      "line": 794
+    },
+    {
+      "text": "// ReadDir, which doesn't have this panic in drop.",
+      "line": 795
+    },
+    {
+      "text": "// For case when filesystem or kernel does not support atomic no-overwrite rename.",
+      "line": 956
+    },
+    {
+      "text": "// EINVAL is returned by FUSE-based filesystems (e.g. NTFS via ntfs-3g)",
+      "line": 957
+    },
+    {
+      "text": "// that don't support RENAME_NOREPLACE.",
+      "line": 958
+    },
+    {
+      "text": "// For platforms which do not have an atomic no-overwrite rename yet.",
+      "line": 967
+    },
+    {
+      "text": "// Waiting for the lock inside the operating system would occupy a thread until",
+      "line": 1031
+    },
+    {
+      "text": "// the lock is granted, even after the caller stopped waiting. Enough of those",
+      "line": 1032
+    },
+    {
+      "text": "// waits would leave no thread for the file operations of the lock's holder.",
+      "line": 1033
+    },
+    {
+      "text": "// We must make the path absolute or trash will make a weird abomination",
+      "line": 1051
+    },
+    {
+      "text": "// of the zed working directory (not usually the worktree) and whatever",
+      "line": 1052
+    },
+    {
+      "text": "// the path variable holds.",
+      "line": 1053
+    },
+    {
+      "text": "// We deliberately use `std::path::absolute` instead of `canonicalize`",
+      "line": 1054
+    },
+    {
+      "text": "// to avoid resolving symlinks. Otherwise trashing a symlink would trash",
+      "line": 1055
+    },
+    {
+      "text": "// its target and leave the link behind.",
+      "line": 1056
+    },
+    {
+      "text": "// Use the directory of the destination as temp dir to avoid",
+      "line": 1104
+    },
+    {
+      "text": "// invalid cross-device link error, and XDG_CACHE_DIR for fallback.",
+      "line": 1105
+    },
+    {
+      "text": "// See https://github.com/zed-industries/zed/pull/8437 for more details.",
+      "line": 1106
+    },
+    {
+      "text": "// If temp dir is set to a different drive than the destination,",
+      "line": 1121
+    },
+    {
+      "text": "// we receive error:",
+      "line": 1122
+    },
+    {
+      "text": "//",
+      "line": 1123
+    },
+    {
+      "text": "// failed to persist temporary file:",
+      "line": 1124
+    },
+    {
+      "text": "// The system cannot move the file to a different disk drive. (os error 17)",
+      "line": 1125
+    },
+    {
+      "text": "//",
+      "line": 1126
+    },
+    {
+      "text": "// This is because `ReplaceFileW` does not support cross volume moves.",
+      "line": 1127
+    },
+    {
+      "text": "// See the remark section: \"The backup file, replaced file, and replacement file must all reside on the same volume.\"",
+      "line": 1128
+    },
+    {
+      "text": "// https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-replacefilew#remarks",
+      "line": 1129
+    },
+    {
+      "text": "//",
+      "line": 1130
+    },
+    {
+      "text": "// So we use the directory of the destination as a temp dir to avoid it.",
+      "line": 1131
+    },
+    {
+      "text": "// https://github.com/zed-industries/zed/issues/16571",
+      "line": 1132
+    },
+    {
+      "text": "// Read target metadata, if the target exists",
+      "line": 1229
+    },
+    {
+      "text": "// TODO: Also FilesystemLoop when that's stable",
+      "line": 1238
+    },
+    {
+      "text": "// For a broken or recursive symlink, return the symlink metadata. (Or",
+      "line": 1243
+    },
+    {
+      "text": "// as edge cases, a symlink into a directory we can't read, which is hard",
+      "line": 1244
+    },
+    {
+      "text": "// to distinguish from just being broken.)",
+      "line": 1245
+    },
+    {
+      "text": "// In case the `git config` command fails, which would be the case if",
+      "line": 1388
+    },
+    {
+      "text": "// the user doesn't have an `init.defaultBranch` value set, we'll just",
+      "line": 1389
+    },
+    {
+      "text": "// default to the provided `fallback_branch_name`.",
+      "line": 1390
+    },
+    {
+      "text": "/// Runs `git config` with the given arguments.",
+      "line": 1442
+    },
+    {
+      "text": "/// Will return `Ok` if the commands exit status is `0`, with the stdout",
+      "line": 1443
+    },
+    {
+      "text": "/// contents. Otherwise returns `Err` with the stderr contents.",
+      "line": 1444
+    },
+    {
+      "text": "/// Checks whether the file system is case sensitive by attempting to create two files",
+      "line": 1499
+    },
+    {
+      "text": "/// that have the same name except for the casing.",
+      "line": 1500
+    },
+    {
+      "text": "///",
+      "line": 1501
+    },
+    {
+      "text": "/// It creates both files in a temporary directory it removes at the end.",
+      "line": 1502
+    },
+    {
+      "text": "// Note we could CAS here, but really, if we race we do this work twice at worst which isn't a big deal.",
+      "line": 1508
+    },
+    {
+      "text": "// Create file1",
+      "line": 1524
+    },
+    {
+      "text": "// Now check whether it's possible to create file2",
+      "line": 1527
+    },
+    {
+      "text": "// Use an unfair lock to ensure tests are deterministic.",
+      "line": 1608
+    },
+    {
+      "text": "// Keyed by inode because, as on a real file system, a lock belongs to the file",
+      "line": 1632
+    },
+    {
+      "text": "// rather than its path: a file created in place of a removed one is unlocked.",
+      "line": 1633
+    },
+    {
+      "text": "/// The kernel's side of file watching, as far as the real watcher code above",
+      "line": 1659
+    },
+    {
+      "text": "/// notify can tell: the paths the backend has registered and the callback that",
+      "line": 1660
+    },
+    {
+      "text": "/// delivers events for them into the native `OsWatcher`.",
+      "line": 1661
+    },
+    {
+      "text": "/// A file to create, without an event, when the given path is next watched.",
+      "line": 1668
+    },
+    {
+      "text": "// The path to the repository state directory, if this is a gitfile.",
+      "line": 1680
+    },
+    {
+      "text": "// Prefixes like `C:\\\\` are represented without their trailing slash, so we have to re-add it.",
+      "line": 1787
+    },
+    {
+      "text": "/// Returns the inode of the file that locking `path` locks, creating it if needed.",
+      "line": 1907
+    },
+    {
+      "text": "// Like opening one, locking a symlink whose target doesn't exist creates the target.",
+      "line": 1916
+    },
+    {
+      "text": "// A `..` applies to the directory that the symlinks before it lead to, so the",
+      "line": 1926
+    },
+    {
+      "text": "// directory is resolved through them rather than by normalizing the path.",
+      "line": 1927
+    },
+    {
+      "text": "/// Returns whether the lock was taken.",
+      "line": 1956
+    },
+    {
+      "text": "// A waiter that stopped waiting has dropped its receiver.",
+      "line": 1988
+    },
+    {
+      "text": "/// Stands in for notify at the boundary the real watcher code talks to: the",
+      "line": 2050
+    },
+    {
+      "text": "/// fake filesystem's own mutations are the \"kernel\" events.",
+      "line": 2051
+    },
+    {
+      "text": "/// We need to use something large enough for Windows and Unix to consider this a new file.",
+      "line": 2109
+    },
+    {
+      "text": "/// https://doc.rust-lang.org/nightly/std/time/struct.SystemTime.html#platform-specific-behavior",
+      "line": 2110
+    },
+    {
+      "text": "/// Configures whether the fake filesystem reports as case-sensitive.",
+      "line": 2159
+    },
+    {
+      "text": "/// Simulates the kernel's watch queue overflowing: all buffered",
+      "line": 2320
+    },
+    {
+      "text": "/// (undelivered) events are lost, and the watcher reports only a single",
+      "line": 2321
+    },
+    {
+      "text": "/// `Rescan` event for `root`, mirroring how the native backends report",
+      "line": 2322
+    },
+    {
+      "text": "/// lost sync (FSEvents `kFSEventStreamEventFlagMustScanSubDirs`, inotify",
+      "line": 2323
+    },
+    {
+      "text": "/// `IN_Q_OVERFLOW`, Windows `ERROR_NOTIFY_ENUM_DIR`).",
+      "line": 2324
+    },
+    {
+      "text": "///",
+      "line": 2325
+    },
+    {
+      "text": "/// Note that the fake file system's state is unaffected; like a real",
+      "line": 2326
+    },
+    {
+      "text": "/// overflow, only the notifications are lost, not the changes themselves.",
+      "line": 2327
+    },
+    {
+      "text": "/// Every path the watcher backend has been asked to watch, in order,",
+      "line": 2334
+    },
+    {
+      "text": "/// including paths that were later unwatched.",
+      "line": 2335
+    },
+    {
+      "text": "/// The paths currently registered with the watcher backend.",
+      "line": 2340
+    },
+    {
+      "text": "/// Runs once, immediately before the next `read_dir` resolves `path`.",
+      "line": 2345
+    },
+    {
+      "text": "/// Creates `path` without emitting an event when `watch_path` is next",
+      "line": 2353
+    },
+    {
+      "text": "/// watched, simulating a change that lands while the watch is installed.",
+      "line": 2354
+    },
+    {
+      "text": "// Create ref in git state.",
+      "line": 2599
+    },
+    {
+      "text": "// Create .git/worktrees/<name>/ directory with HEAD, commondir, and gitdir.",
+      "line": 2607
+    },
+    {
+      "text": "// Create the worktree checkout directory with a .git file pointing back.",
+      "line": 2633
+    },
+    {
+      "text": "// Read gitdir to find the worktree checkout path.",
+      "line": 2657
+    },
+    {
+      "text": "// Remove the worktree checkout directory.",
+      "line": 2668
+    },
+    {
+      "text": "// Remove the .git/worktrees/<name>/ directory.",
+      "line": 2679
+    },
+    {
+      "text": "/// Put the given git repository into a state with the given status,",
+      "line": 2831
+    },
+    {
+      "text": "/// by mutating the head, index, and unmerged state.",
+      "line": 2832
+    },
+    {
+      "text": "/// Makes subsequent `remove_dir` calls for `path` fail with `message`.",
+      "line": 2927
+    },
+    {
+      "text": "/// Entry resolution in `try_entry` ignores drive prefixes, so the error",
+      "line": 2942
+    },
+    {
+      "text": "/// injection map must too.",
+      "line": 2943
+    },
+    {
+      "text": "/// Otherwise, on Windows, a key like `C:\\workspace\\dir` would never match a",
+      "line": 2944
+    },
+    {
+      "text": "/// lookup for `\\workspace\\dir`.",
+      "line": 2945
+    },
+    {
+      "text": "/// How many `read_dir` calls have been issued.",
+      "line": 3039
+    },
+    {
+      "text": "/// The roots passed to `Fs::watch` whose watchers are still alive.",
+      "line": 3044
+    },
+    {
+      "text": "/// How many `metadata` calls have been issued.",
+      "line": 3054
+    },
+    {
+      "text": "/// How many write operations have been issued for a specific path.",
+      "line": 3059
+    },
+    {
+      "text": "// Like `unlink`, removing a symlink removes the link itself.",
+      "line": 3159
+    },
+    {
+      "text": "// Truncating a file keeps its inode, and with it the locks on it.",
+      "line": 3302
+    },
+    {
+      "text": "// POSIX `rename` succeeds without doing anything when both names resolve",
+      "line": 3399
+    },
+    {
+      "text": "// to the same file. Falling through would assign the entry onto itself",
+      "line": 3400
+    },
+    {
+      "text": "// and then remove it, destroying the file. The lookup above has already",
+      "line": 3401
+    },
+    {
+      "text": "// reported a missing source, so only an existing one reaches here.",
+      "line": 3402
+    },
+    {
+      "text": "// `RealFs` reports success without moving anything here,",
+      "line": 3414
+    },
+    {
+      "text": "// leaving the source in place. Removing it instead would",
+      "line": 3415
+    },
+    {
+      "text": "// destroy a file the caller still expects to find.",
+      "line": 3416
+    },
+    {
+      "text": "// Whether or not a lock was released, the next attempt decides.",
+      "line": 3552
+    },
+    {
+      "text": "// Zero latency: the deterministic executor doesn't advance time on its",
+      "line": 3751
+    },
+    {
+      "text": "// own, so a real debounce would stall every test until `advance_clock`.",
+      "line": 3752
+    },
+    {
+      "text": "// For now we'll just assume that this failed because it was a",
+      "line": 3889
+    },
+    {
+      "text": "// collision error, which I think that, for the time being, is",
+      "line": 3890
+    },
+    {
+      "text": "// the only case where this could fail?",
+      "line": 3891
+    },
+    {
+      "text": "/// Recursively reads all of the paths in the given directory.",
+      "line": 3943
+    },
+    {
+      "text": "///",
+      "line": 3944
+    },
+    {
+      "text": "/// Returns a vector of tuples of (path, is_dir).",
+      "line": 3945
+    },
+    {
+      "text": "// todo(windows)",
+      "line": 3981
+    },
+    {
+      "text": "// can we get file id not open the file twice?",
+      "line": 3982
+    },
+    {
+      "text": "// https://github.com/rust-lang/rust/issues/63010",
+      "line": 3983
+    },
+    {
+      "text": "// https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfileinformationbyhandle",
+      "line": 4003
+    },
+    {
+      "text": "// This function supports Windows XP+",
+      "line": 4004
+    },
+    {
+      "text": "// If the file does not exist, create it.",
+      "line": 4023
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 4037
+    }
+  ],
+  "production_lines": 4037,
+  "production_bytes": 141270,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 4038,
+      "end_line": 4124
+    }
+  ]
+}

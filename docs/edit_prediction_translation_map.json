@@ -1,0 +1,1836 @@
+{
+  "source": "crates/edit_prediction/src/edit_prediction.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "editprediction",
+  "production_function_bodies": 100,
+  "trait_declarations": 0,
+  "functions": [
+    {
+      "rust_owner": "impl FeatureFlag for EditPredictionJumpsFeatureFlag",
+      "rust_name": "enabled_for_staff",
+      "source_line": 147,
+      "end_line": 149,
+      "status": "translated",
+      "v_symbols": [
+        "jumps_enabled_for_staff"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl StoredEvent",
+      "rust_name": "can_merge",
+      "source_line": 275,
+      "end_line": 337,
+      "status": "translated",
+      "v_symbols": [
+        "stored_event_can_merge"
+      ],
+      "v_files": [
+        "editprediction/history.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "lines_between_ranges",
+      "source_line": 340,
+      "end_line": 348,
+      "status": "translated",
+      "v_symbols": [
+        "lines_between_ranges"
+      ],
+      "v_files": [
+        "editprediction/history.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "push_recent_file",
+      "source_line": 350,
+      "end_line": 359,
+      "status": "translated",
+      "v_symbols": [
+        "push_recent_file"
+      ],
+      "v_files": [
+        "editprediction/history.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectState",
+      "rust_name": "events",
+      "source_line": 384,
+      "end_line": 395,
+      "status": "translated",
+      "v_symbols": [
+        "project_events"
+      ],
+      "v_files": [
+        "editprediction/history.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectState",
+      "rust_name": "cancel_pending_prediction",
+      "source_line": 397,
+      "end_line": 426,
+      "status": "translated",
+      "v_symbols": [
+        "cancel_pending_prediction",
+        "detach_store_background",
+        "poll_predictions_after_store_release"
+      ],
+      "v_files": [
+        "editprediction/predictions.v",
+        "editprediction/runtime.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectState",
+      "rust_name": "active_buffer",
+      "source_line": 428,
+      "end_line": 438,
+      "status": "translated",
+      "v_symbols": [
+        "active_buffer"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectState",
+      "rust_name": "file_context_for_path",
+      "source_line": 440,
+      "end_line": 460,
+      "status": "translated",
+      "v_symbols": [
+        "file_context_for_path"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectState",
+      "rust_name": "update_recent_file_cursor",
+      "source_line": 462,
+      "end_line": 473,
+      "status": "translated",
+      "v_symbols": [
+        "update_recent_file_cursor"
+      ],
+      "v_files": [
+        "editprediction/history.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectState",
+      "rust_name": "finalize_last_event",
+      "source_line": 475,
+      "end_line": 497,
+      "status": "translated",
+      "v_symbols": [
+        "finalize_last_event"
+      ],
+      "v_files": [
+        "editprediction/history.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ProjectState",
+      "rust_name": "clear_history",
+      "source_line": 499,
+      "end_line": 505,
+      "status": "translated",
+      "v_symbols": [
+        "project_clear_history"
+      ],
+      "v_files": [
+        "editprediction/history.v"
+      ]
+    },
+    {
+      "rust_owner": "impl CurrentEditPrediction",
+      "rust_name": "should_replace_prediction",
+      "source_line": 518,
+      "end_line": 551,
+      "status": "translated",
+      "v_symbols": [
+        "should_replace_prediction"
+      ],
+      "v_files": [
+        "editprediction/changes.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::ops::Deref for BufferEditPrediction<'_>",
+      "rust_name": "deref",
+      "source_line": 576,
+      "end_line": 581,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": [],
+      "note": "cfg(test) Deref convenience implementation; excluded from production"
+    },
+    {
+      "rust_owner": "impl PendingPredictionCapture",
+      "rust_name": "try_record_future_event",
+      "source_line": 628,
+      "end_line": 679,
+      "status": "translated",
+      "v_symbols": [
+        "try_record_future_event"
+      ],
+      "v_files": [
+        "editprediction/history.v"
+      ]
+    },
+    {
+      "rust_owner": "impl LastEvent",
+      "rust_name": "finalize",
+      "source_line": 707,
+      "end_line": 752,
+      "status": "translated",
+      "v_symbols": [
+        "finalize_last"
+      ],
+      "v_files": [
+        "editprediction/history.v"
+      ]
+    },
+    {
+      "rust_owner": "impl LastEvent",
+      "rust_name": "split_by_pause",
+      "source_line": 754,
+      "end_line": 778,
+      "status": "translated",
+      "v_symbols": [
+        "split_by_pause"
+      ],
+      "v_files": [
+        "editprediction/history.v"
+      ]
+    },
+    {
+      "rust_owner": "impl LastEvent",
+      "rust_name": "suffix_after",
+      "source_line": 780,
+      "end_line": 793,
+      "status": "translated",
+      "v_symbols": [
+        "suffix_after"
+      ],
+      "v_files": [
+        "editprediction/history.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compute_total_edit_range_between_snapshots",
+      "source_line": 796,
+      "end_line": 809,
+      "status": "translated",
+      "v_symbols": [
+        "compute_total_edit_range_between_snapshots"
+      ],
+      "v_files": [
+        "editprediction/history.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compute_old_range_for_new_range",
+      "source_line": 811,
+      "end_line": 855,
+      "status": "translated",
+      "v_symbols": [
+        "compute_old_range_for_new_range"
+      ],
+      "v_files": [
+        "editprediction/history.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compute_diff_between_snapshots_in_range",
+      "source_line": 857,
+      "end_line": 911,
+      "status": "translated",
+      "v_symbols": [
+        "compute_diff_between_snapshots_in_range"
+      ],
+      "v_files": [
+        "editprediction/history.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "buffer_path_with_id_fallback",
+      "source_line": 913,
+      "end_line": 926,
+      "status": "translated",
+      "v_symbols": [
+        "buffer_path_with_id_fallback"
+      ],
+      "v_files": [
+        "editprediction/history.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "predict_edits_request_trigger_from_editor_trigger",
+      "source_line": 928,
+      "end_line": 959,
+      "status": "translated",
+      "v_symbols": [
+        "predict_edits_request_trigger_from_editor_trigger"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "try_global",
+      "source_line": 962,
+      "end_line": 965,
+      "status": "translated",
+      "v_symbols": [
+        "try_global"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "global",
+      "source_line": 967,
+      "end_line": 979,
+      "status": "translated",
+      "v_symbols": [
+        "global"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "new",
+      "source_line": 981,
+      "end_line": 1072,
+      "status": "translated",
+      "v_symbols": [
+        "new_store",
+        "poll_available_experiments",
+        "handle_user_store_event",
+        "show_free_plan_edit_predictions_ended_notice_once"
+      ],
+      "v_files": [
+        "editprediction/http.v",
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "zeta2_raw_config_from_env",
+      "source_line": 1074,
+      "end_line": 1084,
+      "status": "translated",
+      "v_symbols": [
+        "raw_config_from_env"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "set_edit_prediction_model",
+      "source_line": 1086,
+      "end_line": 1088,
+      "status": "translated",
+      "v_symbols": [
+        "set_edit_prediction_model"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "set_zeta2_raw_config",
+      "source_line": 1090,
+      "end_line": 1092,
+      "status": "translated",
+      "v_symbols": [
+        "set_zeta2_raw_config"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "zeta2_raw_config",
+      "source_line": 1094,
+      "end_line": 1096,
+      "status": "translated",
+      "v_symbols": [
+        "zeta2_raw_config"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "back_off_requests_after_timeout",
+      "source_line": 1098,
+      "end_line": 1104,
+      "status": "translated",
+      "v_symbols": [
+        "back_off_requests_after_timeout"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "request_backoff_active",
+      "source_line": 1106,
+      "end_line": 1117,
+      "status": "translated",
+      "v_symbols": [
+        "request_backoff_active"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "preferred_experiment",
+      "source_line": 1119,
+      "end_line": 1121,
+      "status": "translated",
+      "v_symbols": [
+        "preferred_experiment"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "set_preferred_experiment",
+      "source_line": 1123,
+      "end_line": 1125,
+      "status": "translated",
+      "v_symbols": [
+        "set_preferred_experiment"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "available_experiments",
+      "source_line": 1127,
+      "end_line": 1129,
+      "status": "translated",
+      "v_symbols": [
+        "available_experiments"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "active_experiment",
+      "source_line": 1131,
+      "end_line": 1138,
+      "status": "translated",
+      "v_symbols": [
+        "active_experiment"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "refresh_available_experiments",
+      "source_line": 1140,
+      "end_line": 1193,
+      "status": "translated",
+      "v_symbols": [
+        "refresh_available_experiments",
+        "poll_available_experiments",
+        "process_experiments_response"
+      ],
+      "v_files": [
+        "editprediction/http.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "icons",
+      "source_line": 1195,
+      "end_line": 1220,
+      "status": "translated",
+      "v_symbols": [
+        "icons"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "has_mercury_api_token",
+      "source_line": 1222,
+      "end_line": 1224,
+      "status": "translated",
+      "v_symbols": [
+        "has_mercury_api_token"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "mercury_has_payment_required_error",
+      "source_line": 1226,
+      "end_line": 1228,
+      "status": "translated",
+      "v_symbols": [
+        "mercury_has_payment_required_error"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "clear_history",
+      "source_line": 1230,
+      "end_line": 1234,
+      "status": "translated",
+      "v_symbols": [
+        "clear_history"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "edit_history_for_project",
+      "source_line": 1236,
+      "end_line": 1245,
+      "status": "translated",
+      "v_symbols": [
+        "edit_history_for_project"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "context_for_project",
+      "source_line": 1247,
+      "end_line": 1269,
+      "status": "translated",
+      "v_symbols": [
+        "context_for_project"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "copilot_for_project",
+      "source_line": 1271,
+      "end_line": 1275,
+      "status": "translated",
+      "v_symbols": [
+        "copilot_for_project"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "start_copilot_for_project",
+      "source_line": 1277,
+      "end_line": 1304,
+      "status": "translated",
+      "v_symbols": [
+        "start_copilot_for_project"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "context_for_project_with_buffers",
+      "source_line": 1306,
+      "end_line": 1319,
+      "status": "translated",
+      "v_symbols": [
+        "context_for_project_with_buffers"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "usage",
+      "source_line": 1321,
+      "end_line": 1327,
+      "status": "translated",
+      "v_symbols": [
+        "usage"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "register_project",
+      "source_line": 1329,
+      "end_line": 1331,
+      "status": "translated",
+      "v_symbols": [
+        "register_project"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "register_buffer",
+      "source_line": 1333,
+      "end_line": 1354,
+      "status": "translated",
+      "v_symbols": [
+        "register_buffer"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "ensure_git_changed_file_sets_loading",
+      "source_line": 1356,
+      "end_line": 1409,
+      "status": "translated",
+      "v_symbols": [
+        "ensure_git_changed_file_sets_loading",
+        "poll_git_changed_file_sets"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "get_or_init_project",
+      "source_line": 1411,
+      "end_line": 1453,
+      "status": "translated",
+      "v_symbols": [
+        "get_or_init_project",
+        "project_released"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "remove_project",
+      "source_line": 1455,
+      "end_line": 1457,
+      "status": "translated",
+      "v_symbols": [
+        "remove_project"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "handle_excerpt_store_event",
+      "source_line": 1459,
+      "end_line": 1516,
+      "status": "translated",
+      "v_symbols": [
+        "handle_excerpt_store_event"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "debug_info",
+      "source_line": 1518,
+      "end_line": 1527,
+      "status": "translated",
+      "v_symbols": [
+        "debug_info"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "handle_project_event",
+      "source_line": 1529,
+      "end_line": 1587,
+      "status": "translated",
+      "v_symbols": [
+        "handle_project_event"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "register_buffer_impl",
+      "source_line": 1589,
+      "end_line": 1666,
+      "status": "translated",
+      "v_symbols": [
+        "register_buffer_impl",
+        "buffer_edited",
+        "buffer_released",
+        "worktree_released"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "report_changes_for_buffer",
+      "source_line": 1668,
+      "end_line": 1809,
+      "status": "translated",
+      "v_symbols": [
+        "report_changes_for_buffer"
+      ],
+      "v_files": [
+        "editprediction/changes.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "prediction_at",
+      "source_line": 1811,
+      "end_line": 1846,
+      "status": "translated",
+      "v_symbols": [
+        "prediction_at"
+      ],
+      "v_files": [
+        "editprediction/changes.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "accept_current_prediction",
+      "source_line": 1848,
+      "end_line": 1893,
+      "status": "translated",
+      "v_symbols": [
+        "accept_current_prediction"
+      ],
+      "v_files": [
+        "editprediction/predictions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "handle_rejected_predictions",
+      "source_line": 1895,
+      "end_line": 1956,
+      "status": "translated",
+      "v_symbols": [
+        "handle_rejected_predictions"
+      ],
+      "v_files": [
+        "editprediction/rejections.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "run_settled_predictions_worker",
+      "source_line": 1958,
+      "end_line": 2107,
+      "status": "translated",
+      "v_symbols": [
+        "run_settled_predictions_worker",
+        "prepare_settled_capture",
+        "append_prepared_capture"
+      ],
+      "v_files": [
+        "editprediction/settlement.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "enqueue_settled_prediction",
+      "source_line": 2109,
+      "end_line": 2205,
+      "status": "translated",
+      "v_symbols": [
+        "enqueue_settled_prediction"
+      ],
+      "v_files": [
+        "editprediction/settlement.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "reject_current_prediction",
+      "source_line": 2207,
+      "end_line": 2227,
+      "status": "translated",
+      "v_symbols": [
+        "reject_current_prediction"
+      ],
+      "v_files": [
+        "editprediction/predictions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "did_show_current_prediction",
+      "source_line": 2229,
+      "end_line": 2264,
+      "status": "translated",
+      "v_symbols": [
+        "did_show_current_prediction"
+      ],
+      "v_files": [
+        "editprediction/predictions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "reject_prediction",
+      "source_line": 2266,
+      "end_line": 2314,
+      "status": "translated",
+      "v_symbols": [
+        "reject_prediction"
+      ],
+      "v_files": [
+        "editprediction/predictions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "is_refreshing",
+      "source_line": 2316,
+      "end_line": 2320,
+      "status": "translated",
+      "v_symbols": [
+        "is_refreshing"
+      ],
+      "v_files": [
+        "editprediction/predictions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "refresh_prediction_from_buffer",
+      "source_line": 2322,
+      "end_line": 2366,
+      "status": "translated",
+      "v_symbols": [
+        "refresh_prediction_from_buffer"
+      ],
+      "v_files": [
+        "editprediction/predictions.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "send_settled_batches",
+      "source_line": 2371,
+      "end_line": 2500,
+      "status": "translated",
+      "v_symbols": [
+        "send_settled_batches",
+        "poll_settled_batch",
+        "advance_settled_chunk",
+        "settled_batch_json"
+      ],
+      "v_files": [
+        "editprediction/settlement.v",
+        "editprediction/wire.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "currently_following",
+      "source_line": 2502,
+      "end_line": 2519,
+      "status": "translated",
+      "v_symbols": [
+        "currently_following"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_ep_store_provider",
+      "source_line": 2521,
+      "end_line": 2531,
+      "status": "translated",
+      "v_symbols": [
+        "is_ep_store_provider"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "queue_prediction_refresh",
+      "source_line": 2534,
+      "end_line": 2755,
+      "status": "translated",
+      "v_symbols": [
+        "queue_prediction_refresh",
+        "poll_prediction_refreshes",
+        "poll_pending_prediction",
+        "complete_pending_request",
+        "apply_prediction_result"
+      ],
+      "v_files": [
+        "editprediction/predictions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "request_prediction",
+      "source_line": 2757,
+      "end_line": 2772,
+      "status": "translated",
+      "v_symbols": [
+        "request_prediction"
+      ],
+      "v_files": [
+        "editprediction/requests.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "request_prediction_internal",
+      "source_line": 2774,
+      "end_line": 2951,
+      "status": "translated",
+      "v_symbols": [
+        "request_prediction_internal",
+        "poll_request_prediction",
+        "capture_prompt_boundary"
+      ],
+      "v_files": [
+        "editprediction/requests.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "send_raw_llm_request",
+      "source_line": 2953,
+      "end_line": 2982,
+      "status": "translated",
+      "v_symbols": [
+        "send_raw_llm_request"
+      ],
+      "v_files": [
+        "editprediction/http.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "send_v3_request",
+      "source_line": 2984,
+      "end_line": 3007,
+      "status": "translated",
+      "v_symbols": [
+        "send_v3_request"
+      ],
+      "v_files": [
+        "editprediction/http.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "send_v4_request",
+      "source_line": 3009,
+      "end_line": 3032,
+      "status": "translated",
+      "v_symbols": [
+        "send_v4_request"
+      ],
+      "v_files": [
+        "editprediction/http.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "send_predict_edits_request",
+      "source_line": 3034,
+      "end_line": 3077,
+      "status": "translated",
+      "v_symbols": [
+        "send_predict_edits_request"
+      ],
+      "v_files": [
+        "editprediction/http.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "send_api_request",
+      "source_line": 3079,
+      "end_line": 3105,
+      "status": "translated",
+      "v_symbols": [
+        "send_api_request",
+        "poll_http_task",
+        "handle_http_reply",
+        "retry_http_task"
+      ],
+      "v_files": [
+        "editprediction/http.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "process_api_response",
+      "source_line": 3107,
+      "end_line": 3141,
+      "status": "translated",
+      "v_symbols": [
+        "process_api_response"
+      ],
+      "v_files": [
+        "editprediction/http.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "refresh_context",
+      "source_line": 3143,
+      "end_line": 3155,
+      "status": "translated",
+      "v_symbols": [
+        "refresh_context"
+      ],
+      "v_files": [
+        "editprediction/requests.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "collect_editable_context",
+      "source_line": 3157,
+      "end_line": 3199,
+      "status": "translated",
+      "v_symbols": [
+        "collect_editable_context"
+      ],
+      "v_files": [
+        "editprediction/requests.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "set_recent_paths_for_project",
+      "source_line": 3202,
+      "end_line": 3216,
+      "status": "translated",
+      "v_symbols": [
+        "set_recent_paths_for_project"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "is_file_open_source",
+      "source_line": 3218,
+      "end_line": 3235,
+      "status": "translated",
+      "v_symbols": [
+        "is_file_open_source"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "is_data_collection_enabled",
+      "source_line": 3237,
+      "end_line": 3257,
+      "status": "translated",
+      "v_symbols": [
+        "is_data_collection_enabled"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "load_legacy_data_collection_enabled",
+      "source_line": 3259,
+      "end_line": 3266,
+      "status": "translated",
+      "v_symbols": [
+        "load_legacy_data_collection_enabled"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "is_data_collection_allowed_by_organization",
+      "source_line": 3268,
+      "end_line": 3277,
+      "status": "translated",
+      "v_symbols": [
+        "is_data_collection_allowed_by_organization"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "rateable_predictions",
+      "source_line": 3279,
+      "end_line": 3281,
+      "status": "translated",
+      "v_symbols": [
+        "rateable_predictions"
+      ],
+      "v_files": [
+        "editprediction/rejections.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "rateable_predictions_count",
+      "source_line": 3283,
+      "end_line": 3285,
+      "status": "translated",
+      "v_symbols": [
+        "rateable_predictions_count"
+      ],
+      "v_files": [
+        "editprediction/rejections.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "is_prediction_rated",
+      "source_line": 3287,
+      "end_line": 3289,
+      "status": "translated",
+      "v_symbols": [
+        "is_prediction_rated"
+      ],
+      "v_files": [
+        "editprediction/rejections.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditPredictionStore",
+      "rust_name": "rate_prediction",
+      "source_line": 3291,
+      "end_line": 3337,
+      "status": "translated",
+      "v_symbols": [
+        "rate_prediction",
+        "poll_feedback_tasks",
+        "feedback_json"
+      ],
+      "v_files": [
+        "editprediction/rejections.v",
+        "editprediction/wire.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "collaborator_edit_overlaps_locality_region",
+      "source_line": 3340,
+      "end_line": 3364,
+      "status": "translated",
+      "v_symbols": [
+        "collaborator_edit_overlaps_locality_region"
+      ],
+      "v_files": [
+        "editprediction/changes.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "merge_trailing_events_if_needed",
+      "source_line": 3366,
+      "end_line": 3450,
+      "status": "translated",
+      "v_symbols": [
+        "merge_trailing_events_if_needed"
+      ],
+      "v_files": [
+        "editprediction/history.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "merge_anchor_ranges",
+      "source_line": 3452,
+      "end_line": 3468,
+      "status": "translated",
+      "v_symbols": [
+        "merge_anchor_ranges"
+      ],
+      "v_files": [
+        "editprediction/history.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_upsell_dismissed",
+      "source_line": 3484,
+      "end_line": 3501,
+      "status": "translated",
+      "v_symbols": [
+        "is_upsell_dismissed"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Dismissable for ZedPredictUpsell",
+      "rust_name": "dismissed",
+      "source_line": 3506,
+      "end_line": 3508,
+      "status": "translated",
+      "v_symbols": [
+        "upsell_dismissed"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "should_show_upsell_modal",
+      "source_line": 3511,
+      "end_line": 3513,
+      "status": "translated",
+      "v_symbols": [
+        "should_show_upsell_modal"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "zed_edit_predictions_excluded_from_plan",
+      "source_line": 3515,
+      "end_line": 3521,
+      "status": "translated",
+      "v_symbols": [
+        "zed_edit_predictions_excluded_from_plan"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "zed_edit_predictions_off_for_plan",
+      "source_line": 3523,
+      "end_line": 3542,
+      "status": "translated",
+      "v_symbols": [
+        "zed_edit_predictions_off_for_plan"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "show_free_plan_edit_predictions_ended_notice_once",
+      "source_line": 3550,
+      "end_line": 3593,
+      "status": "translated",
+      "v_symbols": [
+        "show_free_plan_edit_predictions_ended_notice_once",
+        "free_plan_notice_upgrade_clicked"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "init",
+      "source_line": 3595,
+      "end_line": 3632,
+      "status": "translated",
+      "v_symbols": [
+        "init",
+        "workspace_created",
+        "reset_onboarding",
+        "open_onboarding",
+        "reinstall_copilot"
+      ],
+      "v_files": [
+        "editprediction/projects.v",
+        "editprediction/settings.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "copilot_for_project",
+      "source_line": 3619,
+      "end_line": 3623,
+      "status": "translated",
+      "v_symbols": [
+        "workspace_copilot_for_project"
+      ],
+      "v_files": [
+        "editprediction/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_zed_industries_repo",
+      "source_line": 3634,
+      "end_line": 3640,
+      "status": "translated",
+      "v_symbols": [
+        "is_zed_industries_repo"
+      ],
+      "v_files": [
+        "editprediction/settings.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 114,
+      "name": "actions",
+      "status": "translated",
+      "v_symbols": [
+        "action_names"
+      ]
+    },
+    {
+      "source_line": 151,
+      "name": "register_feature_flag",
+      "status": "translated",
+      "v_symbols": [
+        "register_jumps_feature",
+        "jumps_enabled_for_staff"
+      ]
+    },
+    {
+      "source_line": 298,
+      "name": "matches",
+      "status": "translated",
+      "v_symbols": [
+        "stored_event_can_merge"
+      ]
+    },
+    {
+      "source_line": 305,
+      "name": "matches",
+      "status": "translated",
+      "v_symbols": [
+        "stored_event_can_merge"
+      ]
+    },
+    {
+      "source_line": 919,
+      "name": "format",
+      "status": "translated",
+      "v_symbols": [
+        "buffer_path_with_id_fallback"
+      ]
+    },
+    {
+      "source_line": 923,
+      "name": "format",
+      "status": "translated",
+      "v_symbols": [
+        "buffer_path_with_id_fallback"
+      ]
+    },
+    {
+      "source_line": 1100,
+      "name": "log::info",
+      "status": "translated",
+      "v_symbols": [
+        "back_off_requests_after_timeout"
+      ]
+    },
+    {
+      "source_line": 1155,
+      "name": "anyhow",
+      "status": "translated",
+      "v_symbols": [
+        "refresh_available_experiments",
+        "poll_available_experiments",
+        "process_experiments_response"
+      ]
+    },
+    {
+      "source_line": 1165,
+      "name": "format",
+      "status": "translated",
+      "v_symbols": [
+        "refresh_available_experiments",
+        "poll_available_experiments",
+        "process_experiments_response"
+      ]
+    },
+    {
+      "source_line": 1178,
+      "name": "anyhow::bail",
+      "status": "translated",
+      "v_symbols": [
+        "refresh_available_experiments",
+        "poll_available_experiments",
+        "process_experiments_response"
+      ]
+    },
+    {
+      "source_line": 1322,
+      "name": "matches",
+      "status": "translated",
+      "v_symbols": [
+        "usage"
+      ]
+    },
+    {
+      "source_line": 1384,
+      "name": "vec",
+      "status": "translated",
+      "v_symbols": [
+        "ensure_git_changed_file_sets_loading",
+        "poll_git_changed_file_sets"
+      ]
+    },
+    {
+      "source_line": 1488,
+      "name": "vec",
+      "status": "translated",
+      "v_symbols": [
+        "handle_excerpt_store_event"
+      ]
+    },
+    {
+      "source_line": 1491,
+      "name": "format",
+      "status": "translated",
+      "v_symbols": [
+        "handle_excerpt_store_event"
+      ]
+    },
+    {
+      "source_line": 1500,
+      "name": "format",
+      "status": "translated",
+      "v_symbols": [
+        "handle_excerpt_store_event"
+      ]
+    },
+    {
+      "source_line": 1505,
+      "name": "format",
+      "status": "translated",
+      "v_symbols": [
+        "handle_excerpt_store_event"
+      ]
+    },
+    {
+      "source_line": 1883,
+      "name": "matches",
+      "status": "translated",
+      "v_symbols": [
+        "accept_current_prediction"
+      ]
+    },
+    {
+      "source_line": 1902,
+      "name": "std::pin::pin",
+      "status": "translated",
+      "v_symbols": [
+        "handle_rejected_predictions"
+      ]
+    },
+    {
+      "source_line": 1913,
+      "name": "select_biased",
+      "status": "translated",
+      "v_symbols": [
+        "handle_rejected_predictions"
+      ]
+    },
+    {
+      "source_line": 2127,
+      "name": "cfg",
+      "status": "translated",
+      "v_symbols": [
+        "enqueue_settled_prediction"
+      ]
+    },
+    {
+      "source_line": 2130,
+      "name": "matches",
+      "status": "translated",
+      "v_symbols": [
+        "enqueue_settled_prediction"
+      ]
+    },
+    {
+      "source_line": 2277,
+      "name": "matches",
+      "status": "translated",
+      "v_symbols": [
+        "reject_prediction"
+      ]
+    },
+    {
+      "source_line": 2496,
+      "name": "log::error",
+      "status": "translated",
+      "v_symbols": [
+        "send_settled_batches",
+        "poll_settled_batch",
+        "advance_settled_chunk",
+        "settled_batch_json"
+      ]
+    },
+    {
+      "source_line": 2554,
+      "name": "log::error",
+      "status": "translated",
+      "v_symbols": [
+        "queue_prediction_refresh",
+        "poll_prediction_refreshes",
+        "poll_pending_prediction",
+        "complete_pending_request",
+        "apply_prediction_result"
+      ]
+    },
+    {
+      "source_line": 2645,
+      "name": "matches",
+      "status": "translated",
+      "v_symbols": [
+        "queue_prediction_refresh",
+        "poll_prediction_refreshes",
+        "poll_pending_prediction",
+        "complete_pending_request",
+        "apply_prediction_result"
+      ]
+    },
+    {
+      "source_line": 2782,
+      "name": "matches",
+      "status": "translated",
+      "v_symbols": [
+        "request_prediction_internal",
+        "poll_request_prediction",
+        "capture_prompt_boundary"
+      ]
+    },
+    {
+      "source_line": 2783,
+      "name": "matches",
+      "status": "translated",
+      "v_symbols": [
+        "request_prediction_internal",
+        "poll_request_prediction",
+        "capture_prompt_boundary"
+      ]
+    },
+    {
+      "source_line": 2802,
+      "name": "log::debug",
+      "status": "translated",
+      "v_symbols": [
+        "request_prediction_internal",
+        "poll_request_prediction",
+        "capture_prompt_boundary"
+      ]
+    },
+    {
+      "source_line": 2877,
+      "name": "cfg",
+      "status": "translated",
+      "v_symbols": [
+        "request_prediction_internal",
+        "poll_request_prediction",
+        "capture_prompt_boundary"
+      ]
+    },
+    {
+      "source_line": 2880,
+      "name": "matches",
+      "status": "translated",
+      "v_symbols": [
+        "request_prediction_internal",
+        "poll_request_prediction",
+        "capture_prompt_boundary"
+      ]
+    },
+    {
+      "source_line": 2887,
+      "name": "vec",
+      "status": "translated",
+      "v_symbols": [
+        "request_prediction_internal",
+        "poll_request_prediction",
+        "capture_prompt_boundary"
+      ]
+    },
+    {
+      "source_line": 2918,
+      "name": "vec",
+      "status": "translated",
+      "v_symbols": [
+        "request_prediction_internal",
+        "poll_request_prediction",
+        "capture_prompt_boundary"
+      ]
+    },
+    {
+      "source_line": 3090,
+      "name": "anyhow",
+      "status": "translated",
+      "v_symbols": [
+        "send_api_request",
+        "poll_http_task",
+        "handle_http_reply",
+        "retry_http_task"
+      ]
+    },
+    {
+      "source_line": 3099,
+      "name": "format",
+      "status": "translated",
+      "v_symbols": [
+        "send_api_request",
+        "poll_http_task",
+        "handle_http_reply",
+        "retry_http_task"
+      ]
+    },
+    {
+      "source_line": 3119,
+      "name": "anyhow::ensure",
+      "status": "translated",
+      "v_symbols": [
+        "process_api_response"
+      ]
+    },
+    {
+      "source_line": 3139,
+      "name": "anyhow::bail",
+      "status": "translated",
+      "v_symbols": [
+        "process_api_response"
+      ]
+    },
+    {
+      "source_line": 3431,
+      "name": "matches",
+      "status": "translated",
+      "v_symbols": [
+        "merge_trailing_events_if_needed"
+      ]
+    },
+    {
+      "source_line": 3569,
+      "name": "telemetry::event",
+      "status": "translated",
+      "v_symbols": [
+        "show_free_plan_edit_predictions_ended_notice_once",
+        "free_plan_notice_upgrade_clicked"
+      ]
+    },
+    {
+      "source_line": 3583,
+      "name": "telemetry::event",
+      "status": "translated",
+      "v_symbols": [
+        "show_free_plan_edit_predictions_ended_notice_once",
+        "free_plan_notice_upgrade_clicked"
+      ]
+    }
+  ],
+  "excluded_macros": [],
+  "closures_and_continuations": [
+    {
+      "source_function": "new_store",
+      "v_symbols": [
+        "poll_available_experiments",
+        "handle_user_store_event",
+        "show_free_plan_edit_predictions_ended_notice_once"
+      ]
+    },
+    {
+      "source_function": "refresh_available_experiments",
+      "v_symbols": [
+        "poll_available_experiments",
+        "process_experiments_response"
+      ]
+    },
+    {
+      "source_function": "ensure_git_changed_file_sets_loading",
+      "v_symbols": [
+        "poll_git_changed_file_sets"
+      ]
+    },
+    {
+      "source_function": "get_or_init_project",
+      "v_symbols": [
+        "project_released"
+      ]
+    },
+    {
+      "source_function": "register_buffer_impl",
+      "v_symbols": [
+        "buffer_edited",
+        "buffer_released",
+        "worktree_released"
+      ]
+    },
+    {
+      "source_function": "cancel_pending_prediction",
+      "v_symbols": [
+        "detach_store_background",
+        "poll_predictions_after_store_release"
+      ]
+    },
+    {
+      "source_function": "queue_prediction_refresh",
+      "v_symbols": [
+        "poll_prediction_refreshes",
+        "poll_pending_prediction",
+        "complete_pending_request",
+        "apply_prediction_result"
+      ]
+    },
+    {
+      "source_function": "request_prediction_internal",
+      "v_symbols": [
+        "poll_request_prediction",
+        "capture_prompt_boundary"
+      ]
+    },
+    {
+      "source_function": "run_settled_predictions_worker",
+      "v_symbols": [
+        "prepare_settled_capture",
+        "append_prepared_capture"
+      ]
+    },
+    {
+      "source_function": "send_settled_batches",
+      "v_symbols": [
+        "poll_settled_batch",
+        "advance_settled_chunk",
+        "settled_batch_json"
+      ]
+    },
+    {
+      "source_function": "send_api_request",
+      "v_symbols": [
+        "poll_http_task",
+        "handle_http_reply",
+        "retry_http_task"
+      ]
+    },
+    {
+      "source_function": "rate_prediction",
+      "v_symbols": [
+        "poll_feedback_tasks",
+        "feedback_json"
+      ]
+    },
+    {
+      "source_function": "init",
+      "v_symbols": [
+        "workspace_created",
+        "reset_onboarding",
+        "open_onboarding",
+        "reinstall_copilot"
+      ]
+    },
+    {
+      "source_function": "show_free_plan_edit_predictions_ended_notice_once",
+      "v_symbols": [
+        "free_plan_notice_upgrade_clicked"
+      ]
+    }
+  ],
+  "ownership_adaptations": {
+    "Arc/Weak/native entities": "NativeHandle and WeakHandle own Arc/Weak leases; persistent ProjectState stores Weak handles; pending request captures retain strong project owners.",
+    "Arc<Event>": "SharedEvent retains immutable event allocation identity; read access returns an owned snapshot.",
+    "StoredFileContext": "Arc-owned shared storage with explicit locked final cleanup and WeakFileContext lookup entries.",
+    "Tasks": "SharedTask caches typed pending/ready/error replies; owned tickets release/cancel native tasks. Local state machines own debounce, throttle, cancellation, worker batching and continuations.",
+    "Detached tasks": "detach_store_background transfers executor-owned rejection, settled-batch and feedback work before GPUI releases the store; poll_detached_work finishes it independently.",
+    "Options and maps": "Optional owner values use zero-or-one arrays and checked pops; identity maps use linear vectors to avoid owning map projection aliasing. Copy-only Options retain Option semantics.",
+    "Methods": "Ordinary free functions with explicit receiver parameters preserve pinned ownership cleanup metadata; only required IClone/Drop and error hooks remain methods."
+  },
+  "native_adapter_boundaries": [
+    "GPUI entity/global/subscription/workspace event routing, native resources and executor polling",
+    "language/text CRDT anchors, snapshots, edits_since and native buffer/project snapshots",
+    "RelatedExcerptStore, license watcher live channel, git history, editable context and captured context",
+    "zeta/fim/sweep/mercury/Copilot provider services and prediction interpolation/preview",
+    "unified diff, locality syntax expansion, Tree-sitter errors and kept-rate metrics",
+    "HTTP transport, client-authenticated retry verdict/token, usage parser, foreign response codec, zstd and UUID",
+    "KeyValueStore, settings writes, app notifications/telemetry and external feedback submission"
+  ]
+}

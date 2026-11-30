@@ -1,0 +1,402 @@
+{
+  "source": "crates/edit_prediction/src/edit_prediction.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 117,
+      "text": "/// Resets the edit prediction onboarding state.",
+      "marker": "edit_prediction.rs:L117:C001",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 119,
+      "text": "/// Clears the edit prediction history.",
+      "marker": "edit_prediction.rs:L119:C002",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 124,
+      "text": "/// Maximum number of events to track.",
+      "marker": "edit_prediction.rs:L124:C003",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 128,
+      "text": "// ~2048 tokens or ~50% of typical prompt budget",
+      "marker": "edit_prediction.rs:L128:C004",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 158,
+      "text": "/// Configuration for using the raw Zeta2 endpoint.",
+      "marker": "edit_prediction.rs:L158:C005",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 159,
+      "text": "/// When set, the client uses the raw endpoint and constructs the prompt itself.",
+      "marker": "edit_prediction.rs:L159:C006",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 160,
+      "text": "/// The version is also used as the Baseten environment name (lowercased).",
+      "marker": "edit_prediction.rs:L160:C007",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 258,
+      "text": "/// An event with associated metadata for reconstructing buffer state.",
+      "marker": "edit_prediction.rs:L258:C008",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 281,
+      "text": "// Events must be for the same buffer and be contiguous across included snapshots to be mergeable.",
+      "marker": "edit_prediction.rs:L281:C009",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 313,
+      "text": "// If events come from the same source (both predicted or both manual) then",
+      "marker": "edit_prediction.rs:L313:C010",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 314,
+      "text": "// we would have coalesced them already.",
+      "marker": "edit_prediction.rs:L314:C011",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 323,
+      "text": "// Events near to the latest edit are not merged if their sources differ.",
+      "marker": "edit_prediction.rs:L323:C012",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 331,
+      "text": "// Events that are distant from each other are not merged.",
+      "marker": "edit_prediction.rs:L331:C013",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 537,
+      "text": "// This reduces the occurrence of UI thrash from replacing edits",
+      "marker": "edit_prediction.rs:L537:C014",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 538,
+      "text": "//",
+      "marker": "edit_prediction.rs:L538:C015",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 539,
+      "text": "// TODO: This is fairly arbitrary - should have a more general heuristic that handles multiple edits.",
+      "marker": "edit_prediction.rs:L539:C016",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 560,
+      "text": "/// If true, the task is dropped immediately on cancel (cancelling the HTTP request).",
+      "marker": "edit_prediction.rs:L560:C017",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 561,
+      "text": "/// If false, the task is awaited to completion so rejection can be reported.",
+      "marker": "edit_prediction.rs:L561:C018",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 565,
+      "text": "/// A prediction from the perspective of a buffer.",
+      "marker": "edit_prediction.rs:L565:C019",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 613,
+      "text": "/// Marks where the prompt's edit history ended. Sample data may only include",
+      "marker": "edit_prediction.rs:L613:C020",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 614,
+      "text": "/// content the user produced after this point.",
+      "marker": "edit_prediction.rs:L614:C021",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 616,
+      "text": "/// The seq of the first event this capture is expected to observe: the",
+      "marker": "edit_prediction.rs:L616:C022",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 617,
+      "text": "/// event that was pending when the prediction was requested, or the next",
+      "marker": "edit_prediction.rs:L617:C023",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 618,
+      "text": "/// event to be created if none was pending. Observing a later seq first",
+      "marker": "edit_prediction.rs:L618:C024",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 619,
+      "text": "/// means events were lost while the prediction request was in flight.",
+      "marker": "edit_prediction.rs:L619:C025",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 621,
+      "text": "/// The prompt's end snapshot within the event that was pending when the",
+      "marker": "edit_prediction.rs:L621:C026",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 622,
+      "text": "/// prediction was requested, if any. The first observed event is trimmed",
+      "marker": "edit_prediction.rs:L622:C027",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 623,
+      "text": "/// to its suffix after this snapshot.",
+      "marker": "edit_prediction.rs:L623:C028",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 628,
+      "text": "/// Records the project's last event (pending or finalizing) into this",
+      "marker": "edit_prediction.rs:L628:C029",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 629,
+      "text": "/// sample's future edit history. Returns false if the sample must be",
+      "marker": "edit_prediction.rs:L629:C030",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 630,
+      "text": "/// dropped because its future history can't be captured accurately.",
+      "marker": "edit_prediction.rs:L630:C031",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 645,
+      "text": "// Events were finalized before this capture was enqueued,",
+      "marker": "edit_prediction.rs:L645:C032",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 646,
+      "text": "// so events are missing from the future history.",
+      "marker": "edit_prediction.rs:L646:C033",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 691,
+      "text": "/// Project-wide monotonic sequence number identifying this event.",
+      "marker": "edit_prediction.rs:L691:C034",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 780,
+      "text": "/// The portion of this event that happened after `boundary_snapshot`, or",
+      "marker": "edit_prediction.rs:L780:C035",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 781,
+      "text": "/// None if the buffer hasn't changed since.",
+      "marker": "edit_prediction.rs:L781:C036",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 1538,
+      "text": "// TODO [zeta2] init with recent paths",
+      "marker": "edit_prediction.rs:L1538:C037",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 1865,
+      "text": "// can't hold &mut project_state ref across report_changes_for_buffer_call",
+      "marker": "edit_prediction.rs:L1865:C038",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 1930,
+      "text": "// in case items have accumulated after failure",
+      "marker": "edit_prediction.rs:L1930:C039",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 2029,
+      "text": "// The prediction was obliterated by a huge edit;",
+      "marker": "edit_prediction.rs:L2029:C040",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 2030,
+      "text": "// kept-rate against it would be meaningless and the",
+      "marker": "edit_prediction.rs:L2030:C041",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 2031,
+      "text": "// region would blow the body size cap.",
+      "marker": "edit_prediction.rs:L2031:C042",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 2591,
+      "text": "// If this task was cancelled before the throttle timeout expired,",
+      "marker": "edit_prediction.rs:L2591:C043",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 2592,
+      "text": "// do not perform a request. Also skip if another task already",
+      "marker": "edit_prediction.rs:L2592:C044",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 2593,
+      "text": "// proceeded since we were enqueued (duplicate).",
+      "marker": "edit_prediction.rs:L2593:C045",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 2604,
+      "text": "// Another request has been already sent since this was enqueued",
+      "marker": "edit_prediction.rs:L2604:C046",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 2626,
+      "text": "// When a prediction completes, remove it from the pending list, and cancel",
+      "marker": "edit_prediction.rs:L2626:C047",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 2627,
+      "text": "// any pending predictions that were enqueued before it.",
+      "marker": "edit_prediction.rs:L2627:C048",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 2791,
+      "text": "// Cloud rejects these requests too; skipping them avoids futile round trips.",
+      "marker": "edit_prediction.rs:L2791:C049",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 3252,
+      "text": "// Fall back to the legacy KV entry captured when the store was",
+      "marker": "edit_prediction.rs:L3252:C050",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 3253,
+      "text": "// created, preserving existing users' choices without per-request",
+      "marker": "edit_prediction.rs:L3253:C051",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 3254,
+      "text": "// database reads.",
+      "marker": "edit_prediction.rs:L3254:C052",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 3485,
+      "text": "// To make this backwards compatible with older versions of Zed, we",
+      "marker": "edit_prediction.rs:L3485:C053",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 3486,
+      "text": "// check if the user has seen the previous Edit Prediction Onboarding",
+      "marker": "edit_prediction.rs:L3486:C054",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 3487,
+      "text": "// before, by checking the data collection choice which was written to",
+      "marker": "edit_prediction.rs:L3487:C055",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 3488,
+      "text": "// the database once the user clicked on \"Accept and Enable\"",
+      "marker": "edit_prediction.rs:L3488:C056",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 3515,
+      "text": "/// Returns whether the user is set up to use Zed's hosted edit predictions but their plan",
+      "marker": "edit_prediction.rs:L3515:C057",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 3516,
+      "text": "/// doesn't include them. Other providers, including Ollama and OpenAI-compatible servers that",
+      "marker": "edit_prediction.rs:L3516:C058",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 3517,
+      "text": "/// run Zeta, don't go through Zed's servers and are unaffected.",
+      "marker": "edit_prediction.rs:L3517:C059",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 3523,
+      "text": "/// Returns whether Zed's edit predictions should be treated as turned off: the user's plan",
+      "marker": "edit_prediction.rs:L3523:C060",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 3524,
+      "text": "/// doesn't include them and Zed is only their provider by default. Users who explicitly chose",
+      "marker": "edit_prediction.rs:L3524:C061",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 3525,
+      "text": "/// Zed keep the status bar button, which explains why predictions aren't available.",
+      "marker": "edit_prediction.rs:L3525:C062",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 3551,
+      "text": "// Accepted predictions are metered per billing period, so a nonzero count identifies users",
+      "marker": "edit_prediction.rs:L3551:C063",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 3552,
+      "text": "// who were actually relying on edit predictions rather than just having the default provider.",
+      "marker": "edit_prediction.rs:L3552:C064",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 3566,
+      "text": "// Recorded when shown rather than when dismissed, so users see this once even if they",
+      "marker": "edit_prediction.rs:L3566:C065",
+      "v_file": "editprediction/source_comments.v"
+    },
+    {
+      "source_line": 3567,
+      "text": "// never interact with it.",
+      "marker": "edit_prediction.rs:L3567:C066",
+      "v_file": "editprediction/source_comments.v"
+    }
+  ]
+}
