@@ -1,0 +1,1266 @@
+{
+  "source": "crates/agent_ui/src/thread_metadata_store.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "threadmetadatastore",
+  "production_function_bodies": 78,
+  "functions": [
+    {
+      "rust_owner": "impl ThreadId",
+      "rust_name": "new",
+      "source_line": 37,
+      "end_line": 39,
+      "status": "translated",
+      "v_symbols": [
+        "thread_id_new"
+      ],
+      "v_files": [
+        "threadmetadatastore/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadId",
+      "rust_name": "to_key_string",
+      "source_line": 41,
+      "end_line": 44,
+      "status": "translated",
+      "v_symbols": [
+        "thread_id_to_key_string"
+      ],
+      "v_files": [
+        "threadmetadatastore/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Bind for ThreadId",
+      "rust_name": "bind",
+      "source_line": 48,
+      "end_line": 50,
+      "status": "translated",
+      "v_symbols": [
+        "thread_id_bind"
+      ],
+      "v_files": [
+        "threadmetadatastore/database.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Column for ThreadId",
+      "rust_name": "column",
+      "source_line": 54,
+      "end_line": 57,
+      "status": "translated",
+      "v_symbols": [
+        "thread_id_column"
+      ],
+      "v_files": [
+        "threadmetadatastore/database.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "list_thread_metadata_from_connection",
+      "source_line": 63,
+      "end_line": 77,
+      "status": "translated",
+      "v_symbols": [
+        "list_thread_metadata_from_connection",
+        "resolve_db_task"
+      ],
+      "v_files": [
+        "threadmetadatastore/database.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "run_thread_metadata_migrations",
+      "source_line": 84,
+      "end_line": 92,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": [],
+      "note": "cfg(test/test-support) helper outside the production build"
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "init",
+      "source_line": 94,
+      "end_line": 99,
+      "status": "translated",
+      "v_symbols": [
+        "init"
+      ],
+      "v_files": [
+        "threadmetadatastore/migrations.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "migrate_thread_metadata",
+      "source_line": 101,
+      "end_line": 196,
+      "status": "translated",
+      "v_symbols": [
+        "migrate_thread_metadata",
+        "advance_migration",
+        "plan_legacy_migration",
+        "next_migration_save",
+        "finish_migration_writes"
+      ],
+      "v_files": [
+        "threadmetadatastore/migrations.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "worktree_paths_from_columns",
+      "source_line": 206,
+      "end_line": 231,
+      "status": "translated",
+      "v_symbols": [
+        "worktree_paths_from_columns"
+      ],
+      "v_files": [
+        "threadmetadatastore/paths.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "migrate_thread_remote_connections",
+      "source_line": 233,
+      "end_line": 313,
+      "status": "translated",
+      "v_symbols": [
+        "migrate_thread_remote_connections",
+        "advance_migration",
+        "plan_remote_connection_migration",
+        "finish_marker_if_ready"
+      ],
+      "v_files": [
+        "threadmetadatastore/migrations.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "migrate_thread_ids",
+      "source_line": 315,
+      "end_line": 342,
+      "status": "translated",
+      "v_symbols": [
+        "migrate_thread_ids",
+        "advance_migration",
+        "next_migration_save",
+        "finish_migration_writes"
+      ],
+      "v_files": [
+        "threadmetadatastore/migrations.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadata",
+      "rust_name": "is_draft",
+      "source_line": 370,
+      "end_line": 374,
+      "status": "translated",
+      "v_symbols": [
+        "is_draft"
+      ],
+      "v_files": [
+        "threadmetadatastore/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadata",
+      "rust_name": "display_title",
+      "source_line": 376,
+      "end_line": 379,
+      "status": "translated",
+      "v_symbols": [
+        "display_title"
+      ],
+      "v_files": [
+        "threadmetadatastore/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadata",
+      "rust_name": "title",
+      "source_line": 381,
+      "end_line": 383,
+      "status": "translated",
+      "v_symbols": [
+        "title"
+      ],
+      "v_files": [
+        "threadmetadatastore/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadata",
+      "rust_name": "folder_paths",
+      "source_line": 385,
+      "end_line": 387,
+      "status": "translated",
+      "v_symbols": [
+        "folder_paths"
+      ],
+      "v_files": [
+        "threadmetadatastore/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadata",
+      "rust_name": "main_worktree_paths",
+      "source_line": 388,
+      "end_line": 390,
+      "status": "translated",
+      "v_symbols": [
+        "main_worktree_paths"
+      ],
+      "v_files": [
+        "threadmetadatastore/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadata",
+      "rust_name": "references_folder_path",
+      "source_line": 392,
+      "end_line": 397,
+      "status": "translated",
+      "v_symbols": [
+        "references_folder_path"
+      ],
+      "v_files": [
+        "threadmetadatastore/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadata",
+      "rust_name": "matches_remote_connection",
+      "source_line": 399,
+      "end_line": 405,
+      "status": "translated",
+      "v_symbols": [
+        "matches_remote_connection"
+      ],
+      "v_files": [
+        "threadmetadatastore/types.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "worktree_info_from_thread_paths",
+      "source_line": 408,
+      "end_line": 482,
+      "status": "translated",
+      "v_symbols": [
+        "worktree_info_from_thread_paths"
+      ],
+      "v_files": [
+        "threadmetadatastore/paths.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<&ThreadMetadata> for acp_thread::AgentSessionInfo",
+      "rust_name": "from",
+      "source_line": 485,
+      "end_line": 498,
+      "status": "translated",
+      "v_symbols": [
+        "agent_session_info_from"
+      ],
+      "v_files": [
+        "threadmetadatastore/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DbOperation",
+      "rust_name": "id",
+      "source_line": 567,
+      "end_line": 572,
+      "status": "translated",
+      "v_symbols": [
+        "db_operation_id"
+      ],
+      "v_files": [
+        "threadmetadatastore/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TestMetadataDbName",
+      "rust_name": "global",
+      "source_line": 586,
+      "end_line": 594,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": [],
+      "note": "cfg(test/test-support) helper outside the production build"
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "init_global",
+      "source_line": 599,
+      "end_line": 607,
+      "status": "translated",
+      "v_symbols": [
+        "init_global"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "init_global",
+      "source_line": 610,
+      "end_line": 615,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": [],
+      "note": "cfg(test/test-support) helper outside the production build"
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "try_global",
+      "source_line": 617,
+      "end_line": 620,
+      "status": "translated",
+      "v_symbols": [
+        "try_global"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "global",
+      "source_line": 622,
+      "end_line": 624,
+      "status": "translated",
+      "v_symbols": [
+        "global"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "is_empty",
+      "source_line": 626,
+      "end_line": 628,
+      "status": "translated",
+      "v_symbols": [
+        "is_empty"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "entry_ids",
+      "source_line": 630,
+      "end_line": 633,
+      "status": "translated",
+      "v_symbols": [
+        "entry_ids"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "entry",
+      "source_line": 635,
+      "end_line": 638,
+      "status": "translated",
+      "v_symbols": [
+        "entry"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "entry_by_session",
+      "source_line": 640,
+      "end_line": 644,
+      "status": "translated",
+      "v_symbols": [
+        "entry_by_session"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "entries",
+      "source_line": 646,
+      "end_line": 649,
+      "status": "translated",
+      "v_symbols": [
+        "entries"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "reload_task",
+      "source_line": 651,
+      "end_line": 655,
+      "status": "translated",
+      "v_symbols": [
+        "reload_task"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "is_loaded",
+      "source_line": 657,
+      "end_line": 659,
+      "status": "translated",
+      "v_symbols": [
+        "is_loaded"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "archived_entries",
+      "source_line": 661,
+      "end_line": 664,
+      "status": "translated",
+      "v_symbols": [
+        "archived_entries"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "entries_for_path",
+      "source_line": 666,
+      "end_line": 684,
+      "status": "translated",
+      "v_symbols": [
+        "entries_for_path"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "entries_for_main_worktree_path",
+      "source_line": 686,
+      "end_line": 706,
+      "status": "translated",
+      "v_symbols": [
+        "entries_for_main_worktree_path"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "reload",
+      "source_line": 708,
+      "end_line": 739,
+      "status": "translated",
+      "v_symbols": [
+        "reload",
+        "reload_requests",
+        "complete_reload"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "save_all",
+      "source_line": 741,
+      "end_line": 746,
+      "status": "translated",
+      "v_symbols": [
+        "save_all"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "save",
+      "source_line": 748,
+      "end_line": 751,
+      "status": "translated",
+      "v_symbols": [
+        "save"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "set_title_override",
+      "source_line": 753,
+      "end_line": 771,
+      "status": "translated",
+      "v_symbols": [
+        "set_title_override"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "set_generated_title",
+      "source_line": 773,
+      "end_line": 791,
+      "status": "translated",
+      "v_symbols": [
+        "set_generated_title"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "save_internal",
+      "source_line": 793,
+      "end_line": 816,
+      "status": "translated",
+      "v_symbols": [
+        "save_internal"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "cache_thread_metadata",
+      "source_line": 818,
+      "end_line": 839,
+      "status": "translated",
+      "v_symbols": [
+        "cache_thread_metadata"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "update_working_directories",
+      "source_line": 841,
+      "end_line": 863,
+      "status": "translated",
+      "v_symbols": [
+        "update_working_directories"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "update_worktree_paths",
+      "source_line": 865,
+      "end_line": 894,
+      "status": "translated",
+      "v_symbols": [
+        "update_worktree_paths"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "update_interacted_at",
+      "source_line": 896,
+      "end_line": 909,
+      "status": "translated",
+      "v_symbols": [
+        "update_interacted_at"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "archive",
+      "source_line": 911,
+      "end_line": 924,
+      "status": "translated",
+      "v_symbols": [
+        "archive"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "unarchive",
+      "source_line": 926,
+      "end_line": 930,
+      "status": "translated",
+      "v_symbols": [
+        "unarchive"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "cleanup_completed_archive",
+      "source_line": 932,
+      "end_line": 934,
+      "status": "translated",
+      "v_symbols": [
+        "cleanup_completed_archive"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "path_is_referenced_by_unarchived_threads_matching",
+      "source_line": 936,
+      "end_line": 950,
+      "status": "translated",
+      "v_symbols": [
+        "path_is_referenced_by_unarchived_threads_matching"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "update_restored_worktree_paths",
+      "source_line": 952,
+      "end_line": 981,
+      "status": "translated",
+      "v_symbols": [
+        "update_restored_worktree_paths",
+        "restore_paths"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "complete_worktree_restore",
+      "source_line": 983,
+      "end_line": 1010,
+      "status": "translated",
+      "v_symbols": [
+        "complete_worktree_restore",
+        "restore_paths"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "change_worktree_paths",
+      "source_line": 1012,
+      "end_line": 1037,
+      "status": "translated",
+      "v_symbols": [
+        "change_worktree_paths"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "mutate_thread_paths",
+      "source_line": 1039,
+      "end_line": 1089,
+      "status": "translated",
+      "v_symbols": [
+        "mutate_thread_paths"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "create_archived_worktree",
+      "source_line": 1091,
+      "end_line": 1113,
+      "status": "translated",
+      "v_symbols": [
+        "create_archived_worktree"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "link_thread_to_archived_worktree",
+      "source_line": 1115,
+      "end_line": 1126,
+      "status": "translated",
+      "v_symbols": [
+        "link_thread_to_archived_worktree"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "get_archived_worktrees_for_thread",
+      "source_line": 1128,
+      "end_line": 1135,
+      "status": "translated",
+      "v_symbols": [
+        "get_archived_worktrees_for_thread"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "delete_archived_worktree",
+      "source_line": 1137,
+      "end_line": 1140,
+      "status": "translated",
+      "v_symbols": [
+        "delete_archived_worktree"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "unlink_thread_from_all_archived_worktrees",
+      "source_line": 1142,
+      "end_line": 1152,
+      "status": "translated",
+      "v_symbols": [
+        "unlink_thread_from_all_archived_worktrees"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "is_archived_worktree_referenced",
+      "source_line": 1154,
+      "end_line": 1164,
+      "status": "translated",
+      "v_symbols": [
+        "is_archived_worktree_referenced"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "get_all_archived_branch_names",
+      "source_line": 1166,
+      "end_line": 1172,
+      "status": "translated",
+      "v_symbols": [
+        "get_all_archived_branch_names"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "update_archived",
+      "source_line": 1174,
+      "end_line": 1182,
+      "status": "translated",
+      "v_symbols": [
+        "update_archived"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "delete",
+      "source_line": 1184,
+      "end_line": 1207,
+      "status": "translated",
+      "v_symbols": [
+        "delete"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "unarchived_draft_ids_matching",
+      "source_line": 1209,
+      "end_line": 1217,
+      "status": "translated",
+      "v_symbols": [
+        "unarchived_draft_ids_matching"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "delete_all",
+      "source_line": 1219,
+      "end_line": 1227,
+      "status": "translated",
+      "v_symbols": [
+        "delete_all"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "new",
+      "source_line": 1229,
+      "end_line": 1297,
+      "status": "translated",
+      "v_symbols": [
+        "new_store",
+        "observe_conversation",
+        "release_conversation",
+        "worker_requests",
+        "complete_worker_operation"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "dedup_db_operations",
+      "source_line": 1299,
+      "end_line": 1308,
+      "status": "translated",
+      "v_symbols": [
+        "dedup_db_operations"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "handle_conversation_event",
+      "source_line": 1310,
+      "end_line": 1401,
+      "status": "translated",
+      "v_symbols": [
+        "handle_conversation_event"
+      ],
+      "v_files": [
+        "threadmetadatastore/store.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "list_ids",
+      "source_line": 1520,
+      "end_line": 1525,
+      "status": "translated",
+      "v_symbols": [
+        "db_list_ids"
+      ],
+      "v_files": [
+        "threadmetadatastore/database.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "list",
+      "source_line": 1539,
+      "end_line": 1544,
+      "status": "translated",
+      "v_symbols": [
+        "db_list"
+      ],
+      "v_files": [
+        "threadmetadatastore/database.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "save",
+      "source_line": 1546,
+      "end_line": 1627,
+      "status": "translated",
+      "v_symbols": [
+        "db_save",
+        "metadata_save_statement",
+        "resolve_db_task"
+      ],
+      "v_files": [
+        "threadmetadatastore/database.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "delete",
+      "source_line": 1629,
+      "end_line": 1638,
+      "status": "translated",
+      "v_symbols": [
+        "db_delete"
+      ],
+      "v_files": [
+        "threadmetadatastore/database.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "create_archived_worktree",
+      "source_line": 1640,
+      "end_line": 1665,
+      "status": "translated",
+      "v_symbols": [
+        "db_create_archived_worktree",
+        "db_task_integer"
+      ],
+      "v_files": [
+        "threadmetadatastore/database.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "link_thread_to_archived_worktree",
+      "source_line": 1667,
+      "end_line": 1683,
+      "status": "translated",
+      "v_symbols": [
+        "db_link_thread_to_archived_worktree"
+      ],
+      "v_files": [
+        "threadmetadatastore/database.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "get_archived_worktrees_for_thread",
+      "source_line": 1685,
+      "end_line": 1695,
+      "status": "translated",
+      "v_symbols": [
+        "db_get_archived_worktrees_for_thread"
+      ],
+      "v_files": [
+        "threadmetadatastore/database.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "delete_archived_worktree",
+      "source_line": 1697,
+      "end_line": 1712,
+      "status": "translated",
+      "v_symbols": [
+        "db_delete_archived_worktree"
+      ],
+      "v_files": [
+        "threadmetadatastore/database.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "unlink_thread_from_all_archived_worktrees",
+      "source_line": 1714,
+      "end_line": 1727,
+      "status": "translated",
+      "v_symbols": [
+        "db_unlink_thread_from_all_archived_worktrees"
+      ],
+      "v_files": [
+        "threadmetadatastore/database.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "is_archived_worktree_referenced",
+      "source_line": 1729,
+      "end_line": 1737,
+      "status": "translated",
+      "v_symbols": [
+        "db_is_archived_worktree_referenced",
+        "db_task_boolean"
+      ],
+      "v_files": [
+        "threadmetadatastore/database.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "get_all_archived_branch_names",
+      "source_line": 1739,
+      "end_line": 1758,
+      "status": "translated",
+      "v_symbols": [
+        "db_get_all_archived_branch_names",
+        "db_task_branches"
+      ],
+      "v_files": [
+        "threadmetadatastore/database.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Column for ThreadMetadata",
+      "rust_name": "column",
+      "source_line": 1762,
+      "end_line": 1838,
+      "status": "translated",
+      "v_symbols": [
+        "metadata_column"
+      ],
+      "v_files": [
+        "threadmetadatastore/database.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Column for ArchivedGitWorktree",
+      "rust_name": "column",
+      "source_line": 1842,
+      "end_line": 1863,
+      "status": "translated",
+      "v_symbols": [
+        "archived_worktree_column"
+      ],
+      "v_files": [
+        "threadmetadatastore/database.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 183,
+      "name": "log::info",
+      "status": "translated",
+      "v_symbols": [
+        "advance_migration",
+        "finish_migration_writes"
+      ]
+    },
+    {
+      "source_line": 191,
+      "name": "log::info",
+      "status": "translated",
+      "v_symbols": [
+        "advance_migration",
+        "finish_migration_writes"
+      ]
+    },
+    {
+      "source_line": 261,
+      "name": "matches",
+      "status": "translated",
+      "v_symbols": [
+        "plan_remote_connection_migration"
+      ]
+    },
+    {
+      "source_line": 476,
+      "name": "format",
+      "status": "translated",
+      "v_symbols": [
+        "worktree_info_from_thread_paths"
+      ]
+    },
+    {
+      "source_line": 848,
+      "name": "debug_assert",
+      "status": "translated",
+      "v_symbols": [
+        "update_working_directories"
+      ]
+    },
+    {
+      "source_line": 1263,
+      "name": "vec",
+      "status": "translated",
+      "v_symbols": [
+        "worker_requests"
+      ]
+    },
+    {
+      "source_line": 1416,
+      "name": "stringify",
+      "status": "translated",
+      "v_symbols": [
+        "schema_migrations"
+      ]
+    },
+    {
+      "source_line": 1419,
+      "name": "sql",
+      "status": "translated",
+      "v_symbols": [
+        "schema_migrations"
+      ]
+    },
+    {
+      "source_line": 1430,
+      "name": "sql",
+      "status": "translated",
+      "v_symbols": [
+        "schema_migrations"
+      ]
+    },
+    {
+      "source_line": 1431,
+      "name": "sql",
+      "status": "translated",
+      "v_symbols": [
+        "schema_migrations"
+      ]
+    },
+    {
+      "source_line": 1432,
+      "name": "sql",
+      "status": "translated",
+      "v_symbols": [
+        "schema_migrations"
+      ]
+    },
+    {
+      "source_line": 1433,
+      "name": "sql",
+      "status": "translated",
+      "v_symbols": [
+        "schema_migrations"
+      ]
+    },
+    {
+      "source_line": 1450,
+      "name": "sql",
+      "status": "translated",
+      "v_symbols": [
+        "schema_migrations"
+      ]
+    },
+    {
+      "source_line": 1451,
+      "name": "sql",
+      "status": "translated",
+      "v_symbols": [
+        "schema_migrations"
+      ]
+    },
+    {
+      "source_line": 1452,
+      "name": "sql",
+      "status": "translated",
+      "v_symbols": [
+        "schema_migrations"
+      ]
+    },
+    {
+      "source_line": 1491,
+      "name": "sql",
+      "status": "translated",
+      "v_symbols": [
+        "schema_migrations"
+      ]
+    },
+    {
+      "source_line": 1504,
+      "name": "sql",
+      "status": "translated",
+      "v_symbols": [
+        "schema_migrations"
+      ]
+    },
+    {
+      "source_line": 1507,
+      "name": "sql",
+      "status": "translated",
+      "v_symbols": [
+        "schema_migrations"
+      ]
+    },
+    {
+      "source_line": 1510,
+      "name": "sql",
+      "status": "translated",
+      "v_symbols": [
+        "schema_migrations"
+      ]
+    },
+    {
+      "source_line": 1516,
+      "name": "db::static_connection",
+      "status": "translated",
+      "v_symbols": [
+        "db_list",
+        "new_store"
+      ]
+    }
+  ],
+  "excluded_macros": [
+    {
+      "source_line": 592,
+      "name": "format",
+      "status": "excluded_test"
+    }
+  ],
+  "ownership_adaptations": {
+    "UUID/DateTime": "Copy fixed-size UUID and scalar UTC timestamp values.",
+    "Arc<str>/SharedString": "SharedText retains sync.arc.Arc allocation identity; OptionalText is private zero-or-one owning storage.",
+    "Entity/WeakEntity/Subscription/Sender": "NativeHandle and WeakHandle retain Arc/Weak native resources; final Drop invokes the supplied release hook exactly once.",
+    "Task/Shared<Task>": "SharedTask has atomic completion and retained native lifetime. Reload continuations keep WeakTask so replacement cancels when the final observer disappears.",
+    "async move/closures": "MigrationTask owns captured handles and immutable work snapshots; explicit request/reply continuations preserve pending states, errors, sequential writes, eager reload scheduling and dependency ordering.",
+    "channel drain": "Owned DbOperation queue drains before dedup; last operation per thread wins. New operations wait for the next batch while the current batch runs.",
+    "borrowed collection outputs": "Direct borrowed receiver APIs return independent owning snapshots. Maps use membership checks plus indexed clones; no owning map guard projection.",
+    "module methods": "Ordinary functions with explicit receivers preserve compiler return/local cleanup metadata. Only IClone and Drop trait implementations are methods."
+  },
+  "native_adapter_boundaries": [
+    "ThreadSafeConnection statement prepare/bind/execute and async completion",
+    "GPUI entity/global/task/subscription/effect delivery",
+    "native thread-store initial reload and entry snapshots",
+    "KVP marker reads/writes and filesystem-backed recent workspace lookup",
+    "remote::RemoteConnectionOptions serde codec",
+    "non-POSIX PathAdapters including Windows SanitizedPath/dunce"
+  ]
+}

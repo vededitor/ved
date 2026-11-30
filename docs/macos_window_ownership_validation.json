@@ -1,0 +1,136 @@
+{
+  "module": "macoswindow",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-check"
+  ],
+  "cases": [
+    {
+      "case": "moved_native_owner",
+      "passed": true,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "expected_line": 14,
+      "diagnostics": [
+        {
+          "file": "moved_native_owner.v",
+          "line": 14,
+          "message": "use of moved value: `owner`; move occurs because `owner` has type `macoswindow.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "file": "moved_native_owner.v",
+          "line": 14,
+          "message": "use of moved value: `owner`; move occurs because `owner` has type `macoswindow.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "moved_window",
+      "passed": true,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "expected_line": 13,
+      "diagnostics": [
+        {
+          "file": "moved_window.v",
+          "line": 13,
+          "message": "use of moved value: `window`; move occurs because `window` has type `macoswindow.MacWindow`, which does not implement `Copy`; value moved into function `macoswindow.consume_window`; consider cloning the value"
+        },
+        {
+          "file": "moved_window.v",
+          "line": 13,
+          "message": "use of moved value: `window`; move occurs because `window` has type `macoswindow.MacWindow`, which does not implement `Copy`; value moved into function `macoswindow.consume_window`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "moved_task",
+      "passed": true,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "expected_line": 13,
+      "diagnostics": [
+        {
+          "file": "moved_task.v",
+          "line": 13,
+          "message": "use of moved value: `task`; move occurs because `task` has type `macoswindow.Task`, which does not implement `Copy`; value moved into function `macoswindow.run_task`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "moved_shared_state",
+      "passed": true,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "expected_line": 15,
+      "diagnostics": [
+        {
+          "file": "moved_shared_state.v",
+          "line": 15,
+          "message": "use of moved value: `state`; move occurs because `state` has type `macoswindow.WindowRef`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "file": "moved_shared_state.v",
+          "line": 15,
+          "message": "use of moved value: `state`; move occurs because `state` has type `macoswindow.WindowRef`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "move_native_while_borrowed",
+      "passed": true,
+      "exit_code": 1,
+      "expected_diagnostic": "borrowed",
+      "expected_line": 14,
+      "diagnostics": [
+        {
+          "file": "move_native_while_borrowed.v",
+          "line": 14,
+          "message": "cannot move `owner.resource` because `owner` is borrowed by `borrowed`"
+        },
+        {
+          "file": "move_native_while_borrowed.v",
+          "line": 14,
+          "message": "cannot move `owner` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "moved_native_handle_lease",
+      "passed": true,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "expected_line": 15,
+      "diagnostics": [
+        {
+          "file": "moved_native_handle_lease.v",
+          "line": 15,
+          "message": "use of moved value: `lease`; move occurs because `lease` has type `macoswindow.WindowHandleLease`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "move_window_while_borrowed",
+      "passed": true,
+      "exit_code": 1,
+      "expected_diagnostic": "borrowed",
+      "expected_line": 13,
+      "diagnostics": [
+        {
+          "file": "move_window_while_borrowed.v",
+          "line": 13,
+          "message": "cannot move `window` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "borrow_clone_and_retained_handle_positive_control",
+      "passed": true,
+      "exit_code": 0
+    }
+  ],
+  "all_passed": true
+}

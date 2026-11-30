@@ -1,0 +1,162 @@
+{
+  "module": "vimhelix",
+  "rank": 50,
+  "validated_utc": "2026-11-30T05:05:42.604179+00:00",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_binary_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "compiler_modified": false,
+  "target_flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "inventory": {
+    "production_lines": [
+      1,
+      1936
+    ],
+    "functions": 50,
+    "comments": 117,
+    "macros": 4,
+    "registered_actions": 22,
+    "explicit_registration_closures": 5,
+    "excluded_inline_test_lines": [
+      1937,
+      4959
+    ]
+  },
+  "checks": [
+    {
+      "check": "pinned source ledger and map",
+      "command": "python3 scripts/record_vim_helix_translation.py ../upstream/crates/vim/src/helix.rs",
+      "exit_code": 0
+    },
+    {
+      "check": "function coverage and comments/macros",
+      "command": "check_translation.check(vimhelix, expected_production_count=50) + check_ranked_comments_and_macros(vimhelix, vim_helix, helix.rs, 117, 1936, minimum_macros=4)",
+      "passed": true
+    },
+    {
+      "check": "formatter",
+      "command": "../v/v fmt -verify vimhelix/*.v examples/vimhelix/*.v",
+      "exit_code": 0,
+      "log": "build/vimhelix_fmt_verify.log"
+    },
+    {
+      "check": "shared library",
+      "command": "../v/v_ownership -ownership -enable-globals -nocache -no-parallel -no-skip-unused -shared -path \"$PWD|@vlib|@vmodules\" -o build/libvimhelix_all.so vimhelix",
+      "exit_code": 0,
+      "log": "build/vimhelix_all_library.log",
+      "artifact": "build/libvimhelix_all.so",
+      "artifact_bytes": 1191504,
+      "artifact_sha256": "a30b092763bcb16b43c49e991f47aac3d6bf9c02d23e6c49b045ccf2df169bee",
+      "skip_unused_functions": false,
+      "translated_primary_symbols_present": 50,
+      "missing_primary_symbols": [],
+      "defined_vimhelix_symbols": 126,
+      "defined_vimmotion_symbols": 178,
+      "scope": "Complete production native code generation, including unreferenced bodies, with the -no-skip-unused gate. This supersedes the earlier shared build that could omit unused bodies; it does not expand the focused runtime coverage."
+    },
+    {
+      "check": "focused behavior and standalone example",
+      "command": "V_COMPILER=../v/v_ownership bash scripts/test_vimhelix.sh",
+      "exit_code": 0,
+      "groups": 14,
+      "example_output": "vimhelix: selected 7 UTF-8 bytes; 3 jump targets; second label ab",
+      "log": "build/vimhelix_final_behavior.log"
+    },
+    {
+      "check": "ownership rejection and positive control",
+      "command": "V_COMPILER=../v/v_ownership python3 scripts/check_vimhelix_ownership.py",
+      "exit_code": 0,
+      "negative_fixtures": 5,
+      "positive_fixtures": 1,
+      "record": "docs/vim_helix_ownership_validation.json"
+    },
+    {
+      "check": "GCC AddressSanitizer",
+      "command": "V_COMPILER=../v/v_ownership bash scripts/sanitize_ranks_50_52_54.sh vimhelix",
+      "exit_code": 0,
+      "groups": 14,
+      "flags": [
+        "-ownership",
+        "-enable-globals",
+        "-nocache",
+        "-no-parallel",
+        "-gc",
+        "none",
+        "-cc",
+        "gcc",
+        "-g",
+        "-cflags",
+        "-fsanitize=address -fno-omit-frame-pointer -fno-pie",
+        "-ldflags",
+        "-fsanitize=address -no-pie"
+      ],
+      "runtime_options": "detect_leaks=0:halt_on_error=1",
+      "invalid_memory_access_or_free": false,
+      "v_guarded_double_free": false,
+      "log": "build/vimhelix_asan_compile_run.log",
+      "runtime_log": "build/sanitizers/vimhelix_behavior_test.log",
+      "scope": "Invalid reads, writes and frees; native lifecycle is separately verified by exact retain/release counters. Leak detection is disabled."
+    }
+  ],
+  "behavior_groups": [
+    "test_action_registration_consumed_counts_and_surround_callbacks",
+    "test_unicode_boundary_predicates_and_classifier_frozen_across_injection",
+    "test_document_end_line_and_select_direction_crossing",
+    "test_find_motion_includes_original_cursor_and_single_line_limits",
+    "test_insert_append_line_selection_and_newest",
+    "test_trim_preserves_unicode_direction_and_whitespace_fallback",
+    "test_yank_character_and_register_replacement_distribution",
+    "test_replace_uses_graphemes_normalizes_newlines_and_restores_directions",
+    "test_substitute_preserves_final_newline_and_missing_grapheme_is_explicit",
+    "test_search_continuation_retains_receiver_weak_target_and_releases_once",
+    "test_cancelled_receiver_and_expired_search_target_do_not_activate",
+    "test_jump_candidates_half_open_skip_ranges_order_limit_and_labels",
+    "test_jump_font_fitting_whitespace_preservation_scaling_and_scan_cap",
+    "test_jump_ui_fallback_viewport_behavior_and_overlay_ownership"
+  ],
+  "native_lifecycle_assertions": [
+    "receiver strong count 1 before setup, 2 while pending, 1 after completion, exactly one final native release",
+    "weak target has no extra strong owner while pending and cannot upgrade after host release",
+    "cancelled completion and expired targets do not activate a match",
+    "ignored focus reply containing a transient native receiver releases it exactly once before setup returns",
+    "positive cloned native lease count 2 to 1 followed by exactly one final release"
+  ],
+  "source_file_sha256": {
+    "examples/vimhelix/main.v": "cd8d68cd3c02b511b92568b543229799bb5305a1e0d9ee6317aef5c1d9647e85",
+    "vimhelix/actions.v": "b77418c11894e99cfb1aaec5d2ba100ad52fbe22df13e503740162eb84418e20",
+    "vimhelix/behavior_test.v": "bbb7dadb9c25244fe4b9c6715438ce1aa66eda8a369c3b308e988e7651d55c90",
+    "vimhelix/editing.v": "387b9ce55581e4a0f3f054904b486fd5154a56b87c673dd8119285dad01365e0",
+    "vimhelix/editor.v": "6d9eb7bded6521d8f26d7cf2921f795792ea1b5d2445c266980771c9e9bb07e1",
+    "vimhelix/example.v": "2b4626a84514f39a42726c9b27ff274d17b95ec828aa5eb7dc6919a142f24589",
+    "vimhelix/jump.v": "ef3e3dba6d1f292fd0bfdce8c651226457e8129f2e116d6c245688ee9bf88237",
+    "vimhelix/movement.v": "45788d875b8d2b9bd7bcabac4a367c401f8077f86495a64687a2a1aa98b17606",
+    "vimhelix/search.v": "1c99d119a233cbee6a540607eaffb70761b485f10e950c04534ca4c6191bbb83",
+    "vimhelix/source_comments.v": "b1c6d6d82d0c4ffd8b24bb6df8b401d1573428f138f4233c76a2089e998b2e1c",
+    "vimhelix/types.v": "e21ffd5afc2c936fca0ec14021169fc12df7c8da0d60af4e64ff5b3e70562852"
+  },
+  "integration_limits": [
+    "Native GPUI registration, register access, sibling paste/duplicate actions, editor synchronization, fonts, and grapheme segmentation use documented typed adapters. Missing required operations report explicit errors.",
+    "Plain anchors resolve current left-biased edit positions and are not persistent native anchor identities; native asynchronous search and jump/append integration must install corresponding native adapters.",
+    "The host drives native search polling on its UI executor; no detached V thread or graphical editor process is created.",
+    "This validates the translated rank-50 module and its vimmotion dependency, not an entire Zed application or Rust/V differential equivalence suite."
+  ],
+  "supplemental_source_record": "docs/vim_helix_supplemental.json",
+  "adapter_documentation": "docs/vim_helix_adapters.md",
+  "compiler_lowering_documentation": "docs/vim_helix_compiler_limitations.md",
+  "full_library_validation_utc": "2026-11-30T05:56:33.536462+00:00",
+  "full_library_flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "source_unchanged_since_focused_runtime_checks": true,
+  "runtime_validation_scope": "The unchanged source hashes preserve the existing 14 behavior groups, 5 negative ownership fixtures, 1 positive native control, and focused AddressSanitizer result. Full native code generation is separately verified with -no-skip-unused."
+}

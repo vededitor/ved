@@ -1,0 +1,394 @@
+{
+  "source_repository": "https://github.com/zed-industries/zed",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "target_repository": "https://github.com/vlang/zed.v",
+  "base_commit": "63c5ebe1fe8d8166fa81672a15c1ce2a58df3381",
+  "validated_utc": "2026-11-30T06:02:49.293859+00:00",
+  "compiler_record": "docs/ranks_50_52_54_toolchain.json",
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "compiler_source_patches": [],
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "full_module_flags": [
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "totals": {
+    "production_functions": 334,
+    "production_comments": 550,
+    "production_macro_invocations": 452,
+    "behavior_test_functions": 47,
+    "rejected_ownership_misuse_fixtures": 16,
+    "positive_ownership_controls": 3
+  },
+  "modules": [
+    {
+      "rank": 50,
+      "module": "vimhelix",
+      "rust_source": "crates/vim/src/helix.rs",
+      "rust_sha256": "2702de384a64aaadd42c696a18481f78a4a8f8c405f1e804fe35336dd029fa46",
+      "production_line_range": [
+        1,
+        1936
+      ],
+      "production_functions": 50,
+      "production_comments": 117,
+      "production_macro_invocations": 4,
+      "excluded_test_helpers": 0,
+      "license": "GPL-3.0-or-later",
+      "source_inventory": "docs/vim_helix_source_inventory.json",
+      "translation_map": "docs/vim_helix_translation_map.json",
+      "adapter_guide": "docs/vim_helix_adapters.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libvimhelix.so",
+        "sha256": "a30b092763bcb16b43c49e991f47aac3d6bf9c02d23e6c49b045ccf2df169bee",
+        "mapped_v_symbols": 69,
+        "missing_mapped_symbols": [],
+        "defined_module_symbols": 126
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 14,
+        "tests": [
+          "test_action_registration_consumed_counts_and_surround_callbacks",
+          "test_unicode_boundary_predicates_and_classifier_frozen_across_injection",
+          "test_document_end_line_and_select_direction_crossing",
+          "test_find_motion_includes_original_cursor_and_single_line_limits",
+          "test_insert_append_line_selection_and_newest",
+          "test_trim_preserves_unicode_direction_and_whitespace_fallback",
+          "test_yank_character_and_register_replacement_distribution",
+          "test_replace_uses_graphemes_normalizes_newlines_and_restores_directions",
+          "test_substitute_preserves_final_newline_and_missing_grapheme_is_explicit",
+          "test_search_continuation_retains_receiver_weak_target_and_releases_once",
+          "test_cancelled_receiver_and_expired_search_target_do_not_activate",
+          "test_jump_candidates_half_open_skip_ranges_order_limit_and_labels",
+          "test_jump_font_fitting_whitespace_preservation_scaling_and_scan_cap",
+          "test_jump_ui_fallback_viewport_behavior_and_overlay_ownership"
+        ],
+        "runner": "scripts/test_vimhelix.sh"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "motion_consumed_by_helix_normal",
+          "motion_consumed_by_helix_select",
+          "editor_moved_into_vim",
+          "move_borrowed_native_lease",
+          "native_lease_use_after_move"
+        ],
+        "positive_controls": [
+          "borrow_clone_positive"
+        ],
+        "record": "docs/vim_helix_ownership_validation.json"
+      },
+      "address_sanitizer": {
+        "compile_exit_code": 0,
+        "runtime_exit_code": 0,
+        "runtime_output": "",
+        "invalid_memory_access_or_free": false,
+        "guarded_duplicate_free": false,
+        "leak_detection": false,
+        "runtime_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "v_source_sha256": {
+        "vimhelix/actions.v": "b77418c11894e99cfb1aaec5d2ba100ad52fbe22df13e503740162eb84418e20",
+        "vimhelix/behavior_test.v": "bbb7dadb9c25244fe4b9c6715438ce1aa66eda8a369c3b308e988e7651d55c90",
+        "vimhelix/editing.v": "387b9ce55581e4a0f3f054904b486fd5154a56b87c673dd8119285dad01365e0",
+        "vimhelix/editor.v": "6d9eb7bded6521d8f26d7cf2921f795792ea1b5d2445c266980771c9e9bb07e1",
+        "vimhelix/example.v": "2b4626a84514f39a42726c9b27ff274d17b95ec828aa5eb7dc6919a142f24589",
+        "vimhelix/jump.v": "ef3e3dba6d1f292fd0bfdce8c651226457e8129f2e116d6c245688ee9bf88237",
+        "vimhelix/movement.v": "45788d875b8d2b9bd7bcabac4a367c401f8077f86495a64687a2a1aa98b17606",
+        "vimhelix/search.v": "1c99d119a233cbee6a540607eaffb70761b485f10e950c04534ca4c6191bbb83",
+        "vimhelix/source_comments.v": "b1c6d6d82d0c4ffd8b24bb6df8b401d1573428f138f4233c76a2089e998b2e1c",
+        "vimhelix/types.v": "e21ffd5afc2c936fca0ec14021169fc12df7c8da0d60af4e64ff5b3e70562852"
+      }
+    },
+    {
+      "rank": 52,
+      "module": "macoswindow",
+      "rust_source": "crates/gpui_macos/src/window.rs",
+      "rust_sha256": "3baeb7ff7e597fe9b2300085ee144a8f80298cbcad68074490324ffef875ec79",
+      "production_line_range": [
+        1,
+        4337
+      ],
+      "production_functions": 206,
+      "production_comments": 289,
+      "production_macro_invocations": 428,
+      "excluded_test_helpers": 1,
+      "license": "Apache-2.0",
+      "source_inventory": "docs/macos_window_source_inventory.json",
+      "translation_map": "docs/macos_window_translation_map.json",
+      "adapter_guide": "docs/macos_window_adapters.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libmacoswindow.so",
+        "sha256": "d85327c6740d1d1be734384d2c2689f933c839dd41930e10e0fb9393a09d5042",
+        "mapped_v_symbols": 266,
+        "missing_mapped_symbols": [],
+        "defined_module_symbols": 364
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 19,
+        "tests": [
+          "test_registration_geometry_and_posix_extension_boundaries",
+          "test_open_preserves_style_position_and_native_ivar_lifetime",
+          "test_simple_fullscreen_uses_saved_frame_and_app_reference_count",
+          "test_traffic_light_layout_and_fullscreen_failure_restore",
+          "test_visibility_coalesces_and_closed_guard_suppresses_deferred_resize",
+          "test_activation_frames_wait_until_second_activation_and_restore_callback",
+          "test_key_equivalent_deduplication_ime_routing_and_held_text",
+          "test_mouse_conversion_modifier_deduplication_and_drag_cancellation",
+          "test_text_ranges_native_coordinates_and_adjusted_substring",
+          "test_file_drag_validates_paths_and_keeps_provider_lazy",
+          "test_prompt_completes_once_and_abandoned_sender_cancels",
+          "test_window_scope_exit_and_native_owner_release_exactly_once",
+          "test_teardown_continues_cleanup_after_native_and_executor_errors",
+          "test_window_handle_lease_retains_view_after_window_teardown",
+          "test_frame_waker_releases_upgraded_owner_on_success_and_native_error",
+          "test_native_dispatcher_releases_state_snapshot_on_success_and_error",
+          "test_native_snapshots_release_every_retained_lease_on_success_and_error",
+          "test_auxiliary_native_snapshots_release_on_success_and_error",
+          "test_debug_native_snapshots_release_on_success_and_malformed_reply"
+        ],
+        "runner": "scripts/test_macoswindow.sh"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "moved_native_owner",
+          "moved_window",
+          "moved_task",
+          "moved_shared_state",
+          "move_native_while_borrowed",
+          "moved_native_handle_lease",
+          "move_window_while_borrowed"
+        ],
+        "positive_controls": [
+          "borrow_clone_and_retained_handle_positive_control"
+        ],
+        "record": "docs/macos_window_ownership_validation.json"
+      },
+      "address_sanitizer": {
+        "compile_exit_code": 0,
+        "runtime_exit_code": 0,
+        "runtime_output": "",
+        "invalid_memory_access_or_free": false,
+        "guarded_duplicate_free": false,
+        "leak_detection": false,
+        "runtime_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "v_source_sha256": {
+        "macoswindow/behavior_test.v": "aa7f22155ee8017a6ffe22483265d4215fff5b690029efc27645914e42561fc9",
+        "macoswindow/debug.v": "2a35dca575fdb0c0fb6c5379b7fa91a28f95fecf652881fd887e1e2b5fd73e02",
+        "macoswindow/dispatch.v": "2880ac025bb26b1b6024e717d17548faf3ffe27c4c0fbb2d1cda4b06203ae331",
+        "macoswindow/drag.v": "5dcbd2913fb2da0e92547defe3949fe23c712f2f34dca9dff43672ccb0960eff",
+        "macoswindow/frames.v": "285a4128a8d4ea8f2c8a09997b73999dddf387791c4237ac2d638e310d4888f0",
+        "macoswindow/input.v": "dbc76377f80181df2ae7e624572981775996f4a27a80ca5df7bf1863c063be50",
+        "macoswindow/native.v": "a2e7da4e310d0d8c1252e868cc7427741f4e844a97799ca6148b55945b4f79fa",
+        "macoswindow/native_views.v": "8725dff7f14492b263954307a953b0035e88fc99f757e3ed31e56b92813a51ba",
+        "macoswindow/ownership.v": "bd96b6e81c8175af97607ea97ac8fe71ae81155dcc35776743f18455941f8946",
+        "macoswindow/platform.v": "6975d3975c3882a5858bfb29958d987e6823f77bda88a1767ccf2041a210f778",
+        "macoswindow/registration.v": "53f96c3db30c6e23915cf9245c784553bf6874723c843976fa05c8ce8f2f5b15",
+        "macoswindow/restoration.v": "2c0a61aebeda876d77ffdd52d8a681f4e97db38551d10072bc2eb810fcbd4ec5",
+        "macoswindow/smoke.v": "efcc21c2e00961d500a442a49e5e71491400fc5d4deaf1bb50da97db60dcfeef",
+        "macoswindow/source_comments.v": "d6fa14cfd75cbe23d77964d0718018820abe96f119e244dad44542f560568851",
+        "macoswindow/state.v": "aa102abda46404c352774ce9e7435669b0dcc6460752da9b86e838e6bd9ad88e",
+        "macoswindow/tasks.v": "99cd4d141ece12a3213ada5f595664d9606aed2f3d8c736aa9472c5f8fab8087",
+        "macoswindow/text_input.v": "554bd739638eae2dee5002a56cefa27bf57cdbc4a179804f6de8850355d84133",
+        "macoswindow/types.v": "769593ab9464f94c6ed190bbc3418b541a656b69e0b9665081240762cd77c714",
+        "macoswindow/window.v": "f994b8844978f5c880bbcd0e071f76dbfc4f87ed03d9888a953533fdf0fd29e7"
+      }
+    },
+    {
+      "rank": 54,
+      "module": "threadmetadatastore",
+      "rust_source": "crates/agent_ui/src/thread_metadata_store.rs",
+      "rust_sha256": "19ea4e998d67d81c4f56ed5655146207ce61d366aa27817b294bca98300bd86b",
+      "production_line_range": [
+        1,
+        1865
+      ],
+      "production_functions": 78,
+      "production_comments": 144,
+      "production_macro_invocations": 20,
+      "excluded_test_helpers": 3,
+      "license": "GPL-3.0-or-later",
+      "source_inventory": "docs/thread_metadata_store_source_inventory.json",
+      "translation_map": "docs/thread_metadata_store_translation_map.json",
+      "adapter_guide": "docs/thread_metadata_store_adapters.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libthreadmetadatastore.so",
+        "sha256": "2717b2834670ee33de8d36635dd77b1c59050c1eb0f76e18c9b840c9deec0ba2",
+        "mapped_v_symbols": 96,
+        "missing_mapped_symbols": [],
+        "defined_module_symbols": 229
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 14,
+        "tests": [
+          "test_uuid_binding_columns_and_metadata_roundtrip",
+          "test_database_fallback_is_prepare_only_and_delete_sequence_is_preserved",
+          "test_path_component_equality_order_and_deserialization_recovery",
+          "test_cache_indexes_titles_and_restore_first_versus_all",
+          "test_worker_coalesces_each_drain_and_continues_after_failure",
+          "test_archived_paths_filtering_and_mutation_reindexing",
+          "test_conversation_preserves_archive_fields_and_promotes_draft",
+          "test_reload_pending_failure_and_retained_previous_completion",
+          "test_arc_lifetimes_archive_cancellation_and_subscription_release",
+          "test_legacy_migration_rescues_five_per_batch_and_keeps_pathless_archived",
+          "test_remote_migration_local_precedence_first_remote_and_folder_before_main",
+          "test_migration_waits_for_initial_reload_and_does_not_mark_failed_writes",
+          "test_changed_id_migration_writes_marker_then_awaits_reload_and_dependency_errors",
+          "test_worktree_labels_remote_codec_and_archived_branch_overwrite"
+        ],
+        "runner": "scripts/test_threadmetadatastore.sh"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "metadata_move",
+          "operation_batch_move",
+          "task_move",
+          "borrow_live_during_move"
+        ],
+        "positive_controls": [
+          "borrow_clone_release_positive.v"
+        ],
+        "record": "docs/thread_metadata_store_ownership_validation.json"
+      },
+      "address_sanitizer": {
+        "compile_exit_code": 0,
+        "runtime_exit_code": 0,
+        "runtime_output": "\n1:15: Invalid json: Data: missing required field `path`\n{\"/repo/path\":\\e[31m{}\\e[0m}\n              \\e[31m~~\\e[0m\n",
+        "invalid_memory_access_or_free": false,
+        "guarded_duplicate_free": false,
+        "leak_detection": false,
+        "runtime_log_sha256": "6f9094db76a6355e9a98cbb56d29d3923a1516bd3df81f8ff666e72bc24e00cf"
+      },
+      "v_source_sha256": {
+        "threadmetadatastore/behavior_test.v": "ac85332ee45d004b550730c6767ff295b767e4dafa55260fb2a484f9de1ad5d1",
+        "threadmetadatastore/database.v": "9fafaf9070fb98d7739bfe407c916d47c416d2c079f94b9729901219f3d17930",
+        "threadmetadatastore/example.v": "94ca4fa6caf6df974a7f06a8294e86aaa6bf582a40832c02b7cc2d085239b652",
+        "threadmetadatastore/migrations.v": "636c027b3cefe54d495f2c4ecce267dca715c5169f546de9e54656f15dd422ae",
+        "threadmetadatastore/ownership.v": "59304e091ed93bf2875bda56866671781e458e0c9e5bdbb6f4b39ac8632e4a79",
+        "threadmetadatastore/path_adapter.v": "39972995b55e73cbcf02f386a24b2ce326c86ddfd4774cf277d3675d7f27ab3c",
+        "threadmetadatastore/paths.v": "2e3f00b6f6cffa201ae699e1fad925b343742ec7a4c47f6828aa3fa3aebebd24",
+        "threadmetadatastore/schema.v": "0268d2bf1bca80f1ff762d82b5b9d8aaeae48f83fb73c86d1ea046706301dca6",
+        "threadmetadatastore/source_comments.v": "d62604e1b5739811e78bf4f07633287e6b953b844a4f333733cc0396e9864f23",
+        "threadmetadatastore/store.v": "3988e2ba73d068766c9b9bda57477278e6d3d4d99b300736466f68099baece78",
+        "threadmetadatastore/types.v": "51b6024ee990c399915c72938dabc9f37a6bf395fde2093affd7412a0cef7e52"
+      }
+    }
+  ],
+  "repository_source_coverage": {
+    "source_files": 41,
+    "modules": 40,
+    "command": "python3 scripts/check_translation.py",
+    "exit_code": 0,
+    "output": "acpthread: 431 production function mappings present; 4 test helpers excluded.\nconversation: 140 production function mappings present; 3 test helpers excluded.\nworkspace: 393 production function mappings and 30 interface declarations present; 5 test helpers excluded.\nlspstore: 383 production function mappings present; 8 test helpers excluded.\nlspstore: all 421 production-prefix comments preserved.\ngitpanel: 329 production function mappings present; 4 test helpers excluded.\ngitpanel: all 280 production-prefix comments preserved.\nthread_view: 315 production function mappings present; 7 test helpers excluded.\nthread_view: all 376 source-prefix comments preserved.\nagentpanel: 238 production function mappings present; 14 test helpers excluded.\nagentpanel: all 233 source-prefix comments preserved.\neditorelement: 168 production function mappings present; 0 test helpers excluded.\neditorelement: all 262 production-prefix comments preserved.\nsettingspage: 124 production function mappings present; 0 test helpers excluded.\nsettingspage: all 24 production-prefix comments and concatenation macro preserved.\ngitstore: 386 production function mappings present; 6 test helpers excluded.\ngitstore: all 304 production comments preserved, including the production suffix.\noutlinepanel: 143 production function mappings present; 0 test helpers excluded.\noutlinepanel: all 31 production comments and the 18-action macro preserved.\neditorcore: 491 production function mappings and 26 interface declarations present; 6 test helpers excluded.\neditorcore: all 349 source comments preserved.\ngpuiwindow: 432 production function mappings and 1 interface declarations present; 15 test helpers excluded.\ngpuiwindow: all 1,124 production-prefix comments preserved.\nnativeagent: 143 production function mappings and 2 interface declarations present; 1 test helpers excluded.\nnativeagent: all 342 production comments preserved, including the production suffix.\nacpv1: 93 production function mappings present; 1 test helpers excluded.\nacpv1: all 55 comments preserved, including the production suffix.\ndevcontainer: 80 production function mappings present; 0 test helpers excluded.\ndevcontainer: all 158 production comments preserved; inline tests excluded.\nzedapp: 58 production function mappings and 1 interface declarations present; 0 test helpers excluded.\nzedapp: all 89 production comments and 17 action declarations preserved.\nworkspacepane: 165 production function mappings present; 0 test helpers excluded.\nworkspacepane: all 148 source comments, test exclusions and 23 macro mappings preserved.\nacpv2: 84 production function mappings present; 0 test helpers excluded.\nacpv2: all 30 source comments, test exclusions and 0 macro mappings preserved.\ngitgraph: 151 production function mappings present; 7 test helpers excluded.\ngitgraph: all 109 source comments, test exclusions and 7 macro mappings preserved.\nagentthread: 271 production function mappings and 20 interface declarations present; 18 test helpers excluded.\nagentthread: all 569 source comments preserved; inline tests excluded.\nmarkdownview: 210 production function mappings present; 3 test helpers excluded.\nmarkdownview: all 176 source comments preserved; inline tests excluded.\nprojectsearch: 127 production function mappings present; 2 test helpers excluded.\nprojectsearch: all 63 source comments preserved; inline tests excluded.\nprojectpanel: 198 production function mappings present; 0 test helpers excluded.\nprojectpanel: all 249 source comments, test exclusions and 1 macro mappings preserved.\nsidebar: 204 production function mappings present; 2 test helpers excluded.\nsidebar: all 260 source comments, test exclusions and 2 macro mappings preserved.\nmultibuffer: 413 production function mappings and 8 interface declarations present; 11 test helpers excluded.\nmultibuffer: all 187 source comments, test exclusions and 5 macro mappings preserved.\nworktree: 304 production function mappings present; 14 test helpers excluded.\nworktree: all 450 source comments, test exclusions and 0 macro mappings preserved.\nsettingsui: 137 production function mappings and 7 interface declarations present; 0 test helpers excluded.\nsettingsui: all 189 source comments, test exclusions and 2 macro mappings preserved.\nworkspacepersistence: 92 production function mappings present; 1 test helpers excluded.\nworkspacepersistence: all 97 source comments, test exclusions and 120 macro mappings preserved.\nbedrock: 101 production function mappings present; 0 test helpers excluded.\nbedrock: all 190 source comments, test exclusions and 0 macro mappings preserved.\nzetaprompt: 104 production function mappings present; 0 test helpers excluded.\nzetaprompt: all 284 source comments, test exclusions and 0 macro mappings preserved.\nblockmap: 97 production function mappings present; 1 test helpers excluded.\nblockmap: all 83 source comments, test exclusions and 1 macro mappings preserved.\nlanguagebuffer: 251 production function mappings and 12 interface declarations present; 17 test helpers excluded.\nlanguagebuffer: all 535 source comments, test exclusions and 0 macro mappings preserved.\nlspcommand: 319 production function mappings and 9 interface declarations present; 0 test helpers excluded.\nlspcommand: all 40 source comments, test exclusions and 0 macro mappings preserved.\neditorsplit: 79 production function mappings present; 8 test helpers excluded.\neditorsplit: all 40 source comments, test exclusions and 0 macro mappings preserved.\nbuffersearch: 71 production function mappings present; 0 test helpers excluded.\nbuffersearch: all 24 source comments, test exclusions and 3 macro mappings preserved.\nvimmotion: 72 production function mappings present; 0 test helpers excluded.\nvimmotion: all 149 source comments, test exclusions and 8 macro mappings preserved.\nopenaicompletion: 37 production function mappings present; 0 test helpers excluded.\nopenaicompletion: all 29 source comments, test exclusions and 0 macro mappings preserved.\nvimhelix: 50 production function mappings present; 0 test helpers excluded.\nvimhelix: all 117 source comments, test exclusions and 4 macro mappings preserved.\nmacoswindow: 206 production function mappings present; 1 test helpers excluded.\nmacoswindow: all 289 source comments, test exclusions and 428 macro mappings preserved.\nthreadmetadatastore: 78 production function mappings present; 3 test helpers excluded.\nthreadmetadatastore: all 144 source comments, test exclusions and 20 macro mappings preserved.\n"
+  },
+  "exact_source_audit": {
+    "command": "python3 scripts/audit_ranks_50_52_54.py ../upstream",
+    "exit_code": 0,
+    "output": "vimhelix: 50 production function mappings present; 0 test helpers excluded.\nvimhelix: all 117 source comments, test exclusions and 4 macro mappings preserved.\nrank 50: exact pinned source, functions, comments and V declarations agree\nmacoswindow: 206 production function mappings present; 1 test helpers excluded.\nmacoswindow: all 289 source comments, test exclusions and 428 macro mappings preserved.\nrank 52: exact pinned source, functions, comments and V declarations agree\nthreadmetadatastore: 78 production function mappings present; 3 test helpers excluded.\nthreadmetadatastore: all 144 source comments, test exclusions and 20 macro mappings preserved.\nrank 54: exact pinned source, functions, comments and V declarations agree\nthreadmetadatastore: all 12 complete SQL migration bodies and 13 runtime queries match the pinned source\n"
+  },
+  "format_verification": {
+    "command": "v fmt -verify <all three modules and their examples>",
+    "file_count": 44,
+    "exit_code": 0,
+    "output": ""
+  },
+  "complete_build_and_combined_example": {
+    "command": "V_COMPILER=/path/to/v_ownership bash scripts/build_ranks_50_52_54.sh",
+    "exit_code": 0,
+    "stdout": "vimhelix: selected 7 UTF-8 bytes; 3 jump targets; second label ab\nmacoswindow: 6 classes, 101 selectors, mouse=(12.0, 75.0), left drag pressed=true\nthread metadata: Translate metadata; 12 migrations, 15 upsert bindings; database task pending\n",
+    "binary_sha256": "4653a39fdeb06046da625aeabf7515f74d1d19ccd5fef7e550e303f667ff4365",
+    "changed_during_build": [],
+    "vimmotion_dependency_sha256": {
+      "vimmotion/action_registry.v": "28928950760538688ce104d2156ee5c73e25b03acfc44492d5be4e4e57e73db2",
+      "vimmotion/actions.v": "bc130cc2b51cbd0b15430b84b3b07ade7d1486e77d8aead361198fbab005e428",
+      "vimmotion/behavior_test.v": "078509fb3b2fef66fa0ce59e55f5c8b114f1d3abb94465de176c7fe5cb6add56",
+      "vimmotion/brackets.v": "09bfd674ea5fce94b8813a1ec39ca9de7eee6facb337bfc5100f347c6afc4579",
+      "vimmotion/example.v": "5c9a4af3faa14f86639af78859a30b88088d7eb217a6cbfd58002a8c11e48172",
+      "vimmotion/lines.v": "234aaff3917f624282e5b153142d08804e7cc38bec68dd97990cb30a7da1e3fa",
+      "vimmotion/motion.v": "1df7b4b3ccec4fae8c965c2297de134c935cb2dc1a5a78a77d3d68e2b1c226fe",
+      "vimmotion/sentences.v": "3b8830de6d3abf2ad027ed51c675024a08801db1030170bec0b58af7ae9597cf",
+      "vimmotion/snapshot.v": "09516f8dbbc71a39337dcd907150332465af0ab44a467cbba77984c1f750bec7",
+      "vimmotion/source_comments.v": "752e49b7d8377418380c884fd6bbdb34562e180c699993bcccc63a7245ff2c2f",
+      "vimmotion/syntax.v": "fcf8e04fc53cca14bdfd3721bf3603a07daa403633fe6a929fa9d826ab71d0a9",
+      "vimmotion/types.v": "44992d5e0d682e3c3457c1dc2c6297243d2c529c4db12cd8e44d4c2c2ae75c19",
+      "vimmotion/unicode.v": "cd796989ddafbe2b16d2d30a5ac43e647a7f9afa16e5e44012ad9555d8521917",
+      "vimmotion/words.v": "f671d57daabf4a7ceb7539ae9f8f408c58f0df5486dada3a9ffade73ddeb893d"
+    },
+    "combined_example_sha256": "52e0bcbc8b3f2fd1850ac91d765d44d3151de08adf3f666ecf4e88beb04a9047"
+  },
+  "thread_metadata_sql": {
+    "complete_migration_bodies_matching_pinned_source": 12,
+    "runtime_queries_matching_pinned_source": 13,
+    "sqlite_behavior_checks_passed": true,
+    "coverage": [
+      "all 12 migrations",
+      "historical thread-ID and link transfer",
+      "draft and orphan cleanup",
+      "fallback thread search",
+      "upserts",
+      "archived-worktree queries"
+    ],
+    "independent_audit": "scripts/audit_thread_metadata_sql.py"
+  },
+  "native_registration": {
+    "helix_actions": 22,
+    "helix_explicit_registration_closures": 5,
+    "macos_classes": 6,
+    "macos_source_selector_statements": 72,
+    "macos_expanded_selectors": 101,
+    "macos_distinct_native_callbacks": 55
+  },
+  "sanitizer_reproduction": {
+    "command": "V_COMPILER=/path/to/v_ownership bash scripts/sanitize_ranks_50_52_54.sh",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-g",
+      "-cflags",
+      "-fsanitize=address -fno-omit-frame-pointer -fno-pie",
+      "-ldflags",
+      "-fsanitize=address -no-pie"
+    ],
+    "runtime_options": "detect_leaks=0:halt_on_error=1",
+    "all_three_suites_passed": true,
+    "scope": "Invalid memory accesses and frees in the focused regression suites; native final release is checked with Arc counts, callbacks and acquisition-versus-release assertions. Leak detection is disabled. Non-builtin standard-library allocations and some value-only temporary arrays are not deterministically freed by this pinned ownership compiler and rely on the normal GC policy outside the sanitizer runs. This is not a whole-program allocation leak audit."
+  },
+  "native_lifetime_verification": [
+    "Helix pending search receivers retain their owner, weak targets expire, cancellation does not activate a match, and final native release occurs exactly once.",
+    "macOS success/error regressions compare every acquired native lease with its final release in constructor, state, traffic-light, frame, input, cursor, view, filter and debug scopes.",
+    "macOS frame wakers and native callback dispatch preserve exact state-owner counts; retained window-handle leases release once after the original window is destroyed.",
+    "Metadata pending database tasks retain their connection; shared clone counts and weak expiration establish exactly-once final native release."
+  ],
+  "limits": [
+    "Production scope follows top50.txt; inline upstream Rust tests and documented test-support helpers are excluded.",
+    "Complete native compilation disables unused-body skipping; focused runtime suites exercise the named regressions rather than every production branch.",
+    "The complete-module builds include the vimmotion dependency. Earlier modules retain their own compiler records and are not revalidated as a complete application by this batch.",
+    "GPUI/editor integration, Cocoa/Metal/accessibility, database/filesystem execution and other sibling services require the documented typed host adapters. Unimplemented required operations report errors or explicit pending states.",
+    "This is not a macOS GUI run or a full Rust/V differential equivalence test.",
+    "Known compiler cleanup and returned-borrow limitations are addressed by the documented source lowerings, retained handle leases and explicit consuming helpers; these checks do not prove general compiler soundness.",
+    "Invalid memory accesses and frees in the focused regression suites; native final release is checked with Arc counts, callbacks and acquisition-versus-release assertions. Leak detection is disabled. Non-builtin standard-library allocations and some value-only temporary arrays are not deterministically freed by this pinned ownership compiler and rely on the normal GC policy outside the sanitizer runs. This is not a whole-program allocation leak audit.",
+    "The metadata malformed-JSON regression intentionally emits the decoder diagnostic preserved in its successful sanitizer output."
+  ]
+}

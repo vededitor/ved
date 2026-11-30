@@ -452,5 +452,11 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('vimmotion','vim_motion','motion.rs',149,3398,minimum_macros=8),
         check('openaicompletion','open_ai_completion_translation_map.json','open_ai_completion_source_inventory.json',expected_production_count=37),
         check_ranked_comments_and_macros('openaicompletion','open_ai_completion','completion.rs',29,1547),
+        check('vimhelix','vim_helix_translation_map.json','vim_helix_source_inventory.json',expected_production_count=50),
+        check_ranked_comments_and_macros('vimhelix','vim_helix','helix.rs',117,1936,minimum_macros=4),
+        check('macoswindow','macos_window_translation_map.json','macos_window_source_inventory.json',expected_production_count=206),
+        check_ranked_comments_and_macros('macoswindow','macos_window','window.rs',289,4337,minimum_macros=428),
+        check('threadmetadatastore','thread_metadata_store_translation_map.json','thread_metadata_store_source_inventory.json',expected_production_count=78),
+        check_ranked_comments_and_macros('threadmetadatastore','thread_metadata_store','thread_metadata_store.rs',144,1865,minimum_macros=20),
     ]
     sys.exit(0 if all(results) else 1)

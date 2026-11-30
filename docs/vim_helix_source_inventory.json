@@ -1,0 +1,973 @@
+{
+  "file": "crates/vim/src/helix.rs",
+  "production_last_line": 1936,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "register",
+      "source_line": 76,
+      "end_line": 128,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "start_of_document",
+      "source_line": 130,
+      "end_line": 140,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "end_of_document",
+      "source_line": 142,
+      "end_line": 147,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_normal_motion",
+      "source_line": 150,
+      "end_line": 158,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_select_motion",
+      "source_line": 160,
+      "end_line": 261,
+      "test_only": false,
+      "body_comments": [
+        "// our motions assume the current character is after the cursor,",
+        "// but in (forward) visual mode the current character is just",
+        "// before the end of the selection.",
+        "// EndOfLine positions after the last character, but in",
+        "// helix visual mode we want the selection to end ON the",
+        "// last character. Adjust left here so the subsequent",
+        "// right-expansion (below) includes the last char without",
+        "// spilling into the newline.",
+        "// Going to next word start is special cased",
+        "// since Vim differs from Helix in that motion",
+        "// Vim: `w` goes to the first character of a word",
+        "// Helix: `w` goes to the character before a word",
+        "// ensure the current character is included in the selection.",
+        "// vim always ensures the anchor character stays selected.",
+        "// if our selection has reversed, we need to move the opposite end",
+        "// to ensure the anchor is still selected."
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_new_selections",
+      "source_line": 263,
+      "end_line": 290,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_find_range_forward",
+      "source_line": 292,
+      "end_line": 324,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_find_range_backward",
+      "source_line": 326,
+      "end_line": 361,
+      "test_only": false,
+      "body_comments": [
+        "// The original cursor was one character wide,",
+        "// but the search starts from the left side of it,",
+        "// so to include that space the selection must end one character to the right."
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_move_and_collapse",
+      "source_line": 363,
+      "end_line": 389,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "is_boundary_right",
+      "source_line": 391,
+      "end_line": 401,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "is_boundary_left",
+      "source_line": 403,
+      "end_line": 413,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "subword_boundary_start",
+      "source_line": 415,
+      "end_line": 438,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "subword_boundary_end",
+      "source_line": 440,
+      "end_line": 463,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_move_cursor",
+      "source_line": 465,
+      "end_line": 607,
+      "test_only": false,
+      "body_comments": [
+        "// The subword motions implementation is based off of the same",
+        "// commands present in Helix itself, namely:",
+        "//",
+        "// * `move_next_sub_word_start`",
+        "// * `move_next_sub_word_end`",
+        "// * `move_prev_sub_word_start`",
+        "// * `move_prev_sub_word_end`",
+        "// In Helix mode, EndOfLine should position cursor ON the last character,",
+        "// not after it. We therefore need special handling for it.",
+        "// Move left by one character to position on the last character",
+        "// The original cursor was one character wide,",
+        "// but the search started from the left side of it,",
+        "// so to include that space the selection must end one character to the right."
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_yank",
+      "source_line": 609,
+      "end_line": 651,
+      "test_only": false,
+      "body_comments": [
+        "// If no selection, expand to current character (like 'v' does)",
+        "// Yank the selection(s)",
+        "// Drop back to normal mode after yanking"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_insert",
+      "source_line": 653,
+      "end_line": 666,
+      "test_only": false,
+      "body_comments": [
+        "// In helix normal mode, move cursor to start of selection and collapse"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_select_regex",
+      "source_line": 668,
+      "end_line": 726,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_append",
+      "source_line": 728,
+      "end_line": 763,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_insert_end_of_line",
+      "source_line": 765,
+      "end_line": 791,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_replace_with_yanked",
+      "source_line": 793,
+      "end_line": 848,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_replace",
+      "source_line": 850,
+      "end_line": 913,
+      "test_only": false,
+      "body_comments": [
+        "// Restore selections based on original info"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_goto_last_modification",
+      "source_line": 915,
+      "end_line": 922,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_goto_line",
+      "source_line": 924,
+      "end_line": 933,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_select_lines",
+      "source_line": 935,
+      "end_line": 977,
+      "test_only": false,
+      "body_comments": [
+        "// Start always goes to column 0 of the first selected line",
+        "// Check if cursor is on empty line by checking first character"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_keep_newest_selection",
+      "source_line": 979,
+      "end_line": 991,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_trim_selections",
+      "source_line": 993,
+      "end_line": 1079,
+      "test_only": false,
+      "body_comments": [
+        "// All selections were empty or entirely whitespace. Match Helix's",
+        "// fallback: `collapse_selection` followed by `keep_primary_selection`.",
+        "// Take the newest selection and collapse it to a one-char cursor at",
+        "// the head (head - 1 for a forward, non-empty selection; head as-is",
+        "// otherwise)."
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "do_helix_substitute",
+      "source_line": 1081,
+      "end_line": 1112,
+      "test_only": false,
+      "body_comments": [
+        "// If the selection starts and ends on a newline, we exclude the last one."
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_substitute",
+      "source_line": 1114,
+      "end_line": 1121,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_substitute_no_yank",
+      "source_line": 1123,
+      "end_line": 1130,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_select_next",
+      "source_line": 1132,
+      "end_line": 1139,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_select_previous",
+      "source_line": 1141,
+      "end_line": 1148,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "do_helix_select",
+      "source_line": 1150,
+      "end_line": 1199,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "helix_jump_to_word",
+      "source_line": 1201,
+      "end_line": 1220,
+      "test_only": false,
+      "body_comments": [
+        "// Vim normal mode treats jump-to-word as a cursor motion, while Helix",
+        "// normal mode treats the cursor as a single-character selection.",
+        "// Vim visual mode extends like a motion, so the cursor stops at the",
+        "// same word boundary as normal mode instead of selecting the word."
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "start_helix_jump",
+      "source_line": 1222,
+      "end_line": 1252,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "collect_helix_jump_data",
+      "source_line": 1254,
+      "end_line": 1298,
+      "test_only": false,
+      "body_comments": [
+        "// Get the primary cursor position for alternating forward/backward labeling"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "visible_jump_range",
+      "source_line": 1300,
+      "end_line": 1325,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "build_helix_jump_ui_data",
+      "source_line": 1327,
+      "end_line": 1417,
+      "test_only": false,
+      "body_comments": [
+        "// First pass: collect all word candidates without assigning labels",
+        "// Now assign labels and build UI data",
+        "// Monospace fonts: the label always matches the width of the first two characters,",
+        "// so no per-word measurement is needed.",
+        "// Proportional fonts: a label like \"mw\" can be wider than a short word like \"if\",",
+        "// so we hide enough of the word (and possibly trailing whitespace) to make room,",
+        "// or shift the label left into preceding whitespace."
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "collect_jump_candidates",
+      "source_line": 1419,
+      "end_line": 1478,
+      "test_only": false,
+      "body_comments": [
+        "// Handle word at end of buffer"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "selection_skip_offsets",
+      "source_line": 1480,
+      "end_line": 1521,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "should_skip_jump_candidate",
+      "source_line": 1523,
+      "end_line": 1547,
+      "test_only": false,
+      "body_comments": [
+        "// word_end is exclusive, so points at the following delimiter should not skip the word."
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "order_jump_candidates",
+      "source_line": 1549,
+      "end_line": 1597,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "jump_label_for_index",
+      "source_line": 1599,
+      "end_line": 1604,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "is_monospace_jump_font",
+      "source_line": 1606,
+      "end_line": 1626,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "fit_proportional_jump_label",
+      "source_line": 1628,
+      "end_line": 1702,
+      "test_only": false,
+      "body_comments": [
+        "// Jump candidates always contain at least two word characters, and the initial",
+        "// scan above always measures through that second character before we read the width."
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "jump_label_fit_budget",
+      "source_line": 1704,
+      "end_line": 1805,
+      "test_only": false,
+      "body_comments": [
+        "// Between tokens leave a small gap so the label doesn't touch the previous word;",
+        "// for line-leading indentation the full width is safe.",
+        "// Keep at least one whitespace character visible so adjacent labels",
+        "// remain visually separated.",
+        "// Next token is punctuation or end-of-range — safe to hide all whitespace."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_jump_word_char",
+      "source_line": 1818,
+      "end_line": 1820,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl JumpLabelFit",
+      "rust_name": "monospace",
+      "source_line": 1856,
+      "end_line": 1862,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HiddenPrefixFitState",
+      "rust_name": "new",
+      "source_line": 1866,
+      "end_line": 1874,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HiddenPrefixFitState",
+      "rust_name": "needs_more_width",
+      "source_line": 1876,
+      "end_line": 1878,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HiddenPrefixFitState",
+      "rust_name": "extend_to_fit",
+      "source_line": 1880,
+      "end_line": 1928,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Yanks the current selection or character if no selection.",
+      "line": 35
+    },
+    {
+      "text": "/// Inserts at the beginning of the selection.",
+      "line": 37
+    },
+    {
+      "text": "/// Appends at the end of the selection.",
+      "line": 39
+    },
+    {
+      "text": "/// Inserts at the end of the current Helix cursor line.",
+      "line": 41
+    },
+    {
+      "text": "/// Goes to the location of the last modification.",
+      "line": 43
+    },
+    {
+      "text": "/// Goes to the line specified by the count.",
+      "line": 45
+    },
+    {
+      "text": "/// Select entire line or multiple lines, extending downwards.",
+      "line": 47
+    },
+    {
+      "text": "/// Select all matches of a given pattern within the current selection.",
+      "line": 49
+    },
+    {
+      "text": "/// Removes all but the one selection that was created last.",
+      "line": 51
+    },
+    {
+      "text": "/// `Newest` can eventually be `Primary`.",
+      "line": 52
+    },
+    {
+      "text": "/// Copies all selections below.",
+      "line": 54
+    },
+    {
+      "text": "/// Copies all selections above.",
+      "line": 56
+    },
+    {
+      "text": "/// Delete the selection and enter edit mode.",
+      "line": 58
+    },
+    {
+      "text": "/// Delete the selection and enter edit mode, without yanking the selection.",
+      "line": 60
+    },
+    {
+      "text": "/// Replace the selection with the contents of the default register (`R`).",
+      "line": 62
+    },
+    {
+      "text": "/// Activate Helix-style word jump labels.",
+      "line": 64
+    },
+    {
+      "text": "/// Select the next match for the current search query.",
+      "line": 66
+    },
+    {
+      "text": "/// Select the previous match for the current search query.",
+      "line": 68
+    },
+    {
+      "text": "/// Trim leading and trailing whitespace from each selection.",
+      "line": 70
+    },
+    {
+      "text": "/// Originally-empty selections (cursors) are dropped before trimming.",
+      "line": 71
+    },
+    {
+      "text": "/// Returns column 0 of the document's first line, imitating `gg` in Helix.",
+      "line": 130
+    },
+    {
+      "text": "///",
+      "line": 131
+    },
+    {
+      "text": "/// With a count, Helix treats it as a (1-based) line number, so a count of `n`",
+      "line": 132
+    },
+    {
+      "text": "/// targets buffer row `n - 1`, clamped to the last line.",
+      "line": 133
+    },
+    {
+      "text": "/// Returns column 0 of the document's last line, imitating `ge` in Helix.",
+      "line": 142
+    },
+    {
+      "text": "///",
+      "line": 143
+    },
+    {
+      "text": "/// Helix ignores any count for `ge`, so it is not taken here.",
+      "line": 144
+    },
+    {
+      "text": "// our motions assume the current character is after the cursor,",
+      "line": 179
+    },
+    {
+      "text": "// but in (forward) visual mode the current character is just",
+      "line": 180
+    },
+    {
+      "text": "// before the end of the selection.",
+      "line": 181
+    },
+    {
+      "text": "// EndOfLine positions after the last character, but in",
+      "line": 191
+    },
+    {
+      "text": "// helix visual mode we want the selection to end ON the",
+      "line": 192
+    },
+    {
+      "text": "// last character. Adjust left here so the subsequent",
+      "line": 193
+    },
+    {
+      "text": "// right-expansion (below) includes the last char without",
+      "line": 194
+    },
+    {
+      "text": "// spilling into the newline.",
+      "line": 195
+    },
+    {
+      "text": "// Going to next word start is special cased",
+      "line": 208
+    },
+    {
+      "text": "// since Vim differs from Helix in that motion",
+      "line": 209
+    },
+    {
+      "text": "// Vim: `w` goes to the first character of a word",
+      "line": 210
+    },
+    {
+      "text": "// Helix: `w` goes to the character before a word",
+      "line": 211
+    },
+    {
+      "text": "// ensure the current character is included in the selection.",
+      "line": 243
+    },
+    {
+      "text": "// vim always ensures the anchor character stays selected.",
+      "line": 250
+    },
+    {
+      "text": "// if our selection has reversed, we need to move the opposite end",
+      "line": 251
+    },
+    {
+      "text": "// to ensure the anchor is still selected.",
+      "line": 252
+    },
+    {
+      "text": "/// Updates all selections based on where the cursors are.",
+      "line": 263
+    },
+    {
+      "text": "// the start of the cursor",
+      "line": 269
+    },
+    {
+      "text": "// The original cursor was one character wide,",
+      "line": 336
+    },
+    {
+      "text": "// but the search starts from the left side of it,",
+      "line": 337
+    },
+    {
+      "text": "// so to include that space the selection must end one character to the right.",
+      "line": 338
+    },
+    {
+      "text": "/// When `reversed` is true (used with `helix_find_range_backward`), the",
+      "line": 415
+    },
+    {
+      "text": "/// `left` and `right` characters are yielded in reverse text order, so the",
+      "line": 416
+    },
+    {
+      "text": "/// camelCase transition check must be flipped accordingly.",
+      "line": 417
+    },
+    {
+      "text": "/// When `reversed` is true (used with `helix_find_range_backward`), the",
+      "line": 440
+    },
+    {
+      "text": "/// `left` and `right` characters are yielded in reverse text order, so the",
+      "line": 441
+    },
+    {
+      "text": "/// camelCase transition check must be flipped accordingly.",
+      "line": 442
+    },
+    {
+      "text": "// The subword motions implementation is based off of the same",
+      "line": 489
+    },
+    {
+      "text": "// commands present in Helix itself, namely:",
+      "line": 490
+    },
+    {
+      "text": "//",
+      "line": 491
+    },
+    {
+      "text": "// * `move_next_sub_word_start`",
+      "line": 492
+    },
+    {
+      "text": "// * `move_next_sub_word_end`",
+      "line": 493
+    },
+    {
+      "text": "// * `move_prev_sub_word_start`",
+      "line": 494
+    },
+    {
+      "text": "// * `move_prev_sub_word_end`",
+      "line": 495
+    },
+    {
+      "text": "// In Helix mode, EndOfLine should position cursor ON the last character,",
+      "line": 532
+    },
+    {
+      "text": "// not after it. We therefore need special handling for it.",
+      "line": 533
+    },
+    {
+      "text": "// Move left by one character to position on the last character",
+      "line": 549
+    },
+    {
+      "text": "// The original cursor was one character wide,",
+      "line": 599
+    },
+    {
+      "text": "// but the search started from the left side of it,",
+      "line": 600
+    },
+    {
+      "text": "// so to include that space the selection must end one character to the right.",
+      "line": 601
+    },
+    {
+      "text": "// If no selection, expand to current character (like 'v' does)",
+      "line": 618
+    },
+    {
+      "text": "// Yank the selection(s)",
+      "line": 639
+    },
+    {
+      "text": "// Drop back to normal mode after yanking",
+      "line": 649
+    },
+    {
+      "text": "// In helix normal mode, move cursor to start of selection and collapse",
+      "line": 658
+    },
+    {
+      "text": "/// Helix-specific implementation of `shift-a` that accounts for Helix's",
+      "line": 765
+    },
+    {
+      "text": "/// selection model, where selecting a line with `x` creates a selection",
+      "line": 766
+    },
+    {
+      "text": "/// from column 0 of the current row to column 0 of the next row, so the",
+      "line": 767
+    },
+    {
+      "text": "/// default [`vim::normal::InsertEndOfLine`] would move the cursor to the",
+      "line": 768
+    },
+    {
+      "text": "/// end of the wrong line.",
+      "line": 769
+    },
+    {
+      "text": "/// Replace each selection with the contents of the default",
+      "line": 793
+    },
+    {
+      "text": "/// register (or an explicitly selected register)",
+      "line": 794
+    },
+    {
+      "text": "// Restore selections based on original info",
+      "line": 887
+    },
+    {
+      "text": "// Start always goes to column 0 of the first selected line",
+      "line": 949
+    },
+    {
+      "text": "// Check if cursor is on empty line by checking first character",
+      "line": 953
+    },
+    {
+      "text": "// All selections were empty or entirely whitespace. Match Helix's",
+      "line": 1050
+    },
+    {
+      "text": "// fallback: `collapse_selection` followed by `keep_primary_selection`.",
+      "line": 1051
+    },
+    {
+      "text": "// Take the newest selection and collapse it to a one-char cursor at",
+      "line": 1052
+    },
+    {
+      "text": "// the head (head - 1 for a forward, non-empty selection; head as-is",
+      "line": 1053
+    },
+    {
+      "text": "// otherwise).",
+      "line": 1054
+    },
+    {
+      "text": "// If the selection starts and ends on a newline, we exclude the last one.",
+      "line": 1091
+    },
+    {
+      "text": "// Vim normal mode treats jump-to-word as a cursor motion, while Helix",
+      "line": 1208
+    },
+    {
+      "text": "// normal mode treats the cursor as a single-character selection.",
+      "line": 1209
+    },
+    {
+      "text": "// Vim visual mode extends like a motion, so the cursor stops at the",
+      "line": 1211
+    },
+    {
+      "text": "// same word boundary as normal mode instead of selecting the word.",
+      "line": 1212
+    },
+    {
+      "text": "// Get the primary cursor position for alternating forward/backward labeling",
+      "line": 1275
+    },
+    {
+      "text": "// First pass: collect all word candidates without assigning labels",
+      "line": 1342
+    },
+    {
+      "text": "// Now assign labels and build UI data",
+      "line": 1351
+    },
+    {
+      "text": "// Monospace fonts: the label always matches the width of the first two characters,",
+      "line": 1379
+    },
+    {
+      "text": "// so no per-word measurement is needed.",
+      "line": 1380
+    },
+    {
+      "text": "// Proportional fonts: a label like \"mw\" can be wider than a short word like \"if\",",
+      "line": 1381
+    },
+    {
+      "text": "// so we hide enough of the word (and possibly trailing whitespace) to make room,",
+      "line": 1382
+    },
+    {
+      "text": "// or shift the label left into preceding whitespace.",
+      "line": 1383
+    },
+    {
+      "text": "// Handle word at end of buffer",
+      "line": 1465
+    },
+    {
+      "text": "// word_end is exclusive, so points at the following delimiter should not skip the word.",
+      "line": 1528
+    },
+    {
+      "text": "/// Interleave candidates so forward targets get even label indices (aa, ac, ae...)",
+      "line": 1549
+    },
+    {
+      "text": "/// and backward targets get odd indices (ab, ad, af...), matching Helix's algorithm.",
+      "line": 1550
+    },
+    {
+      "text": "/// This keeps the earliest label assignments close to the cursor in both directions.",
+      "line": 1551
+    },
+    {
+      "text": "/// Fit a jump label over a word in a proportional font.",
+      "line": 1628
+    },
+    {
+      "text": "///",
+      "line": 1629
+    },
+    {
+      "text": "/// Prefer fitting within the word itself, using available whitespace to the left",
+      "line": 1630
+    },
+    {
+      "text": "/// before consuming trailing whitespace after the word. If the label still cannot",
+      "line": 1631
+    },
+    {
+      "text": "/// fit cleanly, allow a small amount of scaling.",
+      "line": 1632
+    },
+    {
+      "text": "// Jump candidates always contain at least two word characters, and the initial",
+      "line": 1676
+    },
+    {
+      "text": "// scan above always measures through that second character before we read the width.",
+      "line": 1677
+    },
+    {
+      "text": "// Between tokens leave a small gap so the label doesn't touch the previous word;",
+      "line": 1740
+    },
+    {
+      "text": "// for line-leading indentation the full width is safe.",
+      "line": 1741
+    },
+    {
+      "text": "// Keep at least one whitespace character visible so adjacent labels",
+      "line": 1789
+    },
+    {
+      "text": "// remain visually separated.",
+      "line": 1790
+    },
+    {
+      "text": "// Next token is punctuation or end-of-range — safe to hide all whitespace.",
+      "line": 1795
+    },
+    {
+      "text": "/// A word candidate for jump labels, before label assignment.",
+      "line": 1822
+    }
+  ],
+  "classifies_nested_test_cfg": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1936
+    }
+  ],
+  "production_lines": 1936,
+  "production_bytes": 74421,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1937,
+      "end_line": 4959
+    }
+  ]
+}

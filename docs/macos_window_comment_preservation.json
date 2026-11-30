@@ -1,0 +1,1740 @@
+{
+  "source": "crates/gpui_macos/src/window.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 89,
+      "marker": "window.rs:L89:C0001",
+      "text": "// WindowLevel const value ref: https://docs.rs/core-graphics2/0.4.1/src/core_graphics2/window_level.rs.html",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 254,
+      "marker": "window.rs:L254:C0002",
+      "text": "// Suppress beep on keystrokes with modifier keys.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 313,
+      "marker": "window.rs:L313:C0003",
+      "text": "// NSKeyedArchiverDelegate callback that skips objects which don't adopt `NSSecureCoding`",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 314,
+      "marker": "window.rs:L314:C0004",
+      "text": "// (the window itself and its NSView hierarchy), so encoding the window's restorable state",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 315,
+      "marker": "window.rs:L315:C0005",
+      "text": "// succeeds. AppKit still encodes the window frame and its persistent window-management",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 316,
+      "marker": "window.rs:L316:C0006",
+      "text": "// identifier, which is what the Space restoration on relaunch keys off.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 323,
+      "marker": "window.rs:L323:C0007",
+      "text": "// SAFETY: `object` is whatever AppKit hands the delegate during archiving; we only send it",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 324,
+      "marker": "window.rs:L324:C0008",
+      "text": "// `isKindOfClass:` with valid class arguments, which is safe for any Objective-C object.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 339,
+      "marker": "window.rs:L339:C0009",
+      "text": "// Override of the private `_windowRestorationOptions` on our NSKeyedUnarchiver subclass.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 340,
+      "marker": "window.rs:L340:C0010",
+      "text": "// Returning a default-initialized `NSWindowRestorationOptions` tells AppKit to restore the",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 341,
+      "marker": "window.rs:L341:C0011",
+      "text": "// window to its original Space. This is the macOS 15+ path (FB15644170: the",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 342,
+      "marker": "window.rs:L342:C0012",
+      "text": "// `NSWindowRestoresWorkspaceAtLaunch` user default no longer works there).",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 354,
+      "marker": "window.rs:L354:C0013",
+      "text": "// SAFETY: we look the class up by name and only send it `alloc`/`init`/`autorelease`, all of",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 355,
+      "marker": "window.rs:L355:C0014",
+      "text": "// which have the standard `-> id` signature. Returning `nil` when the class is absent is valid.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 371,
+      "marker": "window.rs:L371:C0015",
+      "text": "// macOS screen coordinates are relative to bottom left",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 376,
+      "marker": "window.rs:L376:C0016",
+      "text": "/// Stores the cursor style on the active GPUI window and invalidates its cursor rects.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 377,
+      "marker": "window.rs:L377:C0017",
+      "text": "///",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 378,
+      "marker": "window.rs:L378:C0018",
+      "text": "/// # Safety",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 379,
+      "marker": "window.rs:L379:C0019",
+      "text": "///",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 380,
+      "marker": "window.rs:L380:C0020",
+      "text": "/// This function is not thread safe. Callers must ensure this is called on the AppKit main",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 381,
+      "marker": "window.rs:L381:C0021",
+      "text": "/// thread because it reads the active AppKit window and updates GPUI window state associated",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 382,
+      "marker": "window.rs:L382:C0022",
+      "text": "/// with Objective-C objects.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 384,
+      "marker": "window.rs:L384:C0023",
+      "text": "// SAFETY: The caller guarantees AppKit main-thread access. `is_gpui_window` ensures the",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 385,
+      "marker": "window.rs:L385:C0024",
+      "text": "// window has our WINDOW_STATE_IVAR before reading it.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 561,
+      "marker": "window.rs:L561:C0025",
+      "text": "// `NSApplicationPresentationOptions` bits (see `NSApplication.PresentationOptions`).",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 565,
+      "marker": "window.rs:L565:C0026",
+      "text": "// State captured when entering simple (borderless) fullscreen, used to restore",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 566,
+      "marker": "window.rs:L566:C0027",
+      "text": "// the window on exit.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 641,
+      "marker": "window.rs:L641:C0028",
+      "text": "// Changing the style mask makes AppKit resign the window's key status and",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 642,
+      "marker": "window.rs:L642:C0029",
+      "text": "// first responder, so keyboard input stops reaching the editor. Re-make the",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 643,
+      "marker": "window.rs:L643:C0030",
+      "text": "// window key and restore the GPUI view as first responder.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 649,
+      "marker": "window.rs:L649:C0031",
+      "text": "/// What paces a window's frames. The choice depends only on the OS version,",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 650,
+      "marker": "window.rs:L650:C0032",
+      "text": "/// so it is made once per window.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 652,
+      "marker": "window.rs:L652:C0033",
+      "text": "/// macOS 14+: the view's `CADisplayLink`.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 654,
+      "marker": "window.rs:L654:C0034",
+      "text": "/// Earlier systems: the shared `CVDisplayLink` registry, joined on first start.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 674,
+      "marker": "window.rs:L674:C0035",
+      "text": "// `None` until a callback is registered, so notifications during",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 675,
+      "marker": "window.rs:L675:C0036",
+      "text": "// construction are not queued for delivery to a callback registered later.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 696,
+      "marker": "window.rs:L696:C0037",
+      "text": "// Whether the next left-mouse click is also the focusing click.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 698,
+      "marker": "window.rs:L698:C0038",
+      "text": "// When true, the whole content view is reported as app-owned titlebar content via",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 699,
+      "marker": "window.rs:L699:C0039",
+      "text": "// `_opaqueRectForWindowMoveWhenInTitlebar`, so AppKit does not drag the window from",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 700,
+      "marker": "window.rs:L700:C0040",
+      "text": "// the titlebar or delay titlebar clicks (a delay first observed on macOS 27). Such",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 701,
+      "marker": "window.rs:L701:C0041",
+      "text": "// windows draw their own titlebar and move the window via `start_window_move`.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 714,
+      "marker": "window.rs:L714:C0042",
+      "text": "// The parent window if this window is a sheet (Dialog kind)",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 737,
+      "marker": "window.rs:L737:C0043",
+      "text": "// AppKit can recreate standard buttons, so fetch the live views for each layout pass.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 837,
+      "marker": "window.rs:L837:C0044",
+      "text": "// SAFETY: `MacWindow::open` initializes this pointer with an `NSWindow` or `NSPanel` instance.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 838,
+      "marker": "window.rs:L838:C0045",
+      "text": "// Both types can be borrowed as `NSWindow`.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 852,
+      "marker": "window.rs:L852:C0046",
+      "text": "// SAFETY: `close_button` comes from AppKit's `standardWindowButton(_:)`.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 853,
+      "marker": "window.rs:L853:C0047",
+      "text": "// Although `superview` is unsafe, objc2 returns each result as `Retained<NSView>`.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 898,
+      "marker": "window.rs:L898:C0048",
+      "text": "// AppKit can temporarily report no screen while displays are being reconfigured.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 939,
+      "marker": "window.rs:L939:C0049",
+      "text": "// If the window is in native fullscreen, simple fullscreen would conflict",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 940,
+      "marker": "window.rs:L940:C0050",
+      "text": "// with AppKit's own fullscreen handling, so ignore the request.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 969,
+      "marker": "window.rs:L969:C0051",
+      "text": "// Flip the y coordinate to be top-left origin",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1011,
+      "marker": "window.rs:L1011:C0052",
+      "text": "/// The view link's frame waker, kept outside the lock so waking never",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1012,
+      "marker": "window.rs:L1012:C0053",
+      "text": "/// waits on it. `None` when a `CVDisplayLink` paces frames.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1073,
+      "marker": "window.rs:L1073:C0054",
+      "text": "// `AnchoredPopup` is rejected in `MacPlatform::open_window`, grouped here only",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1074,
+      "marker": "window.rs:L1074:C0055",
+      "text": "// for exhaustiveness.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1157,
+      "marker": "window.rs:L1157:C0056",
+      "text": "// `native_view` is a live `GPUIView` (`NSView` subclass), and",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1158,
+      "marker": "window.rs:L1158:C0057",
+      "text": "// `DisplayLink` supplies a target implementing `selector`.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1274,
+      "marker": "window.rs:L1274:C0058",
+      "text": "// From winit crate: On Mojave, views automatically become layer-backed shortly after",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1275,
+      "marker": "window.rs:L1275:C0059",
+      "text": "// being added to a native_window. Changing the layer-backedness of a view breaks the",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1276,
+      "marker": "window.rs:L1276:C0060",
+      "text": "// association between the view and its associated OpenGL context. To work around this,",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1277,
+      "marker": "window.rs:L1277:C0061",
+      "text": "// on we explicitly make the view layer-backed up front so that AppKit doesn't do it",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1278,
+      "marker": "window.rs:L1278:C0062",
+      "text": "// itself and break the association with its context.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1293,
+      "marker": "window.rs:L1293:C0063",
+      "text": "// SAFETY: This is the live GPUIView (an NSView subclass) added to the",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1294,
+      "marker": "window.rs:L1294:C0064",
+      "text": "// content view above, and window creation runs on the main thread.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1300,
+      "marker": "window.rs:L1300:C0065",
+      "text": "// Let the window float keep above normal windows.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1316,
+      "marker": "window.rs:L1316:C0066",
+      "text": "// `AnchoredPopup` is rejected in `MacPlatform::open_window`, grouped here only",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1317,
+      "marker": "window.rs:L1317:C0067",
+      "text": "// for exhaustiveness.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1367,
+      "marker": "window.rs:L1367:C0068",
+      "text": "// Ensure the window is visible immediately after adding the tab, since the tab bar is updated with a new entry at this point.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1368,
+      "marker": "window.rs:L1368:C0069",
+      "text": "// Note: Calling orderFront here can break fullscreen mode (makes fullscreen windows exit fullscreen), so only do this if the main window is not fullscreen.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1384,
+      "marker": "window.rs:L1384:C0070",
+      "text": "// Set the initial position of the window to the specified origin.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1385,
+      "marker": "window.rs:L1385:C0071",
+      "text": "// Although we already specified the position using `initWithContentRect_styleMask_backing_defer_screen_`,",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1386,
+      "marker": "window.rs:L1386:C0072",
+      "text": "// the window position might be incorrect if the main screen (the screen that contains the window that has focus)",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1387,
+      "marker": "window.rs:L1387:C0073",
+      "text": "//  is different from the primary screen.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1466,
+      "marker": "window.rs:L1466:C0074",
+      "text": "// `accesskit_macos::SubclassingAdapter::for_window` strong-retains the",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1467,
+      "marker": "window.rs:L1467:C0075",
+      "text": "// window's content view, and that content view keeps the `GPUIView` it",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1468,
+      "marker": "window.rs:L1468:C0076",
+      "text": "// hosts alive. Together with the `Rc<Mutex<MacWindowState>>` parked in",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1469,
+      "marker": "window.rs:L1469:C0077",
+      "text": "// both views' `windowState` ivar, that forms",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1470,
+      "marker": "window.rs:L1470:C0078",
+      "text": "// `MacWindowState -> adapter -> content view -> GPUIView -> MacWindowState`,",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1471,
+      "marker": "window.rs:L1471:C0079",
+      "text": "// a cycle the delegate/`frame_source` teardown below cannot break. Drop",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1472,
+      "marker": "window.rs:L1472:C0080",
+      "text": "// the adapter here so the native view, its `CAMetalLayer` and the",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1473,
+      "marker": "window.rs:L1473:C0081",
+      "text": "// renderer's command queue are actually released with the window.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1486,
+      "marker": "window.rs:L1486:C0082",
+      "text": "// A delivery task queued by `report_visibility` may still run after the",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1487,
+      "marker": "window.rs:L1487:C0083",
+      "text": "// GPUI window is gone; without a callback it has nothing to notify.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1503,
+      "marker": "window.rs:L1503:C0084",
+      "text": "/// Calls `f` if the window is not closed.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1504,
+      "marker": "window.rs:L1504:C0085",
+      "text": "///",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1505,
+      "marker": "window.rs:L1505:C0086",
+      "text": "/// This should be used when spawning foreground tasks interacting with the",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1506,
+      "marker": "window.rs:L1506:C0087",
+      "text": "/// window, as some messages will end hard faulting if dispatched to no longer",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1507,
+      "marker": "window.rs:L1507:C0088",
+      "text": "/// valid window handles.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1615,
+      "marker": "window.rs:L1615:C0089",
+      "text": "// SAFETY: `native_window` is a live `NSWindow` retained by this window's state, and the",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1616,
+      "marker": "window.rs:L1616:C0090",
+      "text": "// selectors below are AppKit/Foundation methods sent with their documented signatures. The",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1617,
+      "marker": "window.rs:L1617:C0091",
+      "text": "// archived bytes are copied into an owned `Vec` before the objects we allocated are",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1618,
+      "marker": "window.rs:L1618:C0092",
+      "text": "// released, so no pointer into Objective-C memory escapes this block.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1631,
+      "marker": "window.rs:L1631:C0093",
+      "text": "// The archiver holds a weak reference to its delegate; clear it before the delegate",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1632,
+      "marker": "window.rs:L1632:C0094",
+      "text": "// is released below.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1660,
+      "marker": "window.rs:L1660:C0095",
+      "text": "// SAFETY: `native_window` is a live `NSWindow` retained by this window's state. The NSData,",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1661,
+      "marker": "window.rs:L1661:C0096",
+      "text": "// NSKeyedUnarchiver and `restoreStateWithCoder:` selectors are sent with their documented",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1662,
+      "marker": "window.rs:L1662:C0097",
+      "text": "// signatures, and the `NSData` only borrows `state` for the duration of this synchronous",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1663,
+      "marker": "window.rs:L1663:C0098",
+      "text": "// call (it is consumed before `state` could be freed).",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1678,
+      "marker": "window.rs:L1678:C0099",
+      "text": "// On macOS < 15 the `NSWindowRestoresWorkspaceAtLaunch` user default controls whether",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1679,
+      "marker": "window.rs:L1679:C0100",
+      "text": "// the window is restored to its original Space. On macOS 15+ that default is broken",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1680,
+      "marker": "window.rs:L1680:C0101",
+      "text": "// (FB15644170), and the `_windowRestorationOptions` override on our unarchiver subclass",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1681,
+      "marker": "window.rs:L1681:C0102",
+      "text": "// handles it instead.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1787,
+      "marker": "window.rs:L1787:C0103",
+      "text": "// NSAlert's first button keeps Return and Cancel keeps Escape, but the keyboard",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1788,
+      "marker": "window.rs:L1788:C0104",
+      "text": "// focus (and therefore Space) defaults to Cancel, leaving the middle button of",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1789,
+      "marker": "window.rs:L1789:C0105",
+      "text": "// prompts like \"Save / Don't Save / Cancel\" unreachable from the keyboard. Move",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1790,
+      "marker": "window.rs:L1790:C0106",
+      "text": "// the initial focus onto the last non-cancel, non-default button instead.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1903,
+      "marker": "window.rs:L1903:C0107",
+      "text": "// is_hovered is unused on macOS. See Window::is_window_hovered.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1944,
+      "marker": "window.rs:L1944:C0108",
+      "text": "// Not using `+[NSColor clearColor]` to avoid broken shadow.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1988,
+      "marker": "window.rs:L1988:C0109",
+      "text": "// Changing the document edited state resets the traffic light position,",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 1989,
+      "marker": "window.rs:L1989:C0110",
+      "text": "// so we have to move it again.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2000,
+      "marker": "window.rs:L2000:C0111",
+      "text": "// Changing the document path state resets the traffic light position,",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2001,
+      "marker": "window.rs:L2001:C0112",
+      "text": "// so we have to move it again.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2212,
+      "marker": "window.rs:L2212:C0113",
+      "text": "// SAFETY: The caller guarantees `view` is a live `NSView` with no superview, and",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2213,
+      "marker": "window.rs:L2213:C0114",
+      "text": "// platform windows are only used on the main thread.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2236,
+      "marker": "window.rs:L2236:C0115",
+      "text": "// GPUI calls this without waking the frame waker when a window only needs",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2237,
+      "marker": "window.rs:L2237:C0116",
+      "text": "// a present, so a paused view link must resume here too.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2365,
+      "marker": "window.rs:L2365:C0117",
+      "text": "// \"Do Nothing\" selected, so do no action",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2379,
+      "marker": "window.rs:L2379:C0118",
+      "text": "// Unlike `zoom:`, AppKit's private Fill action honors the system's",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2380,
+      "marker": "window.rs:L2380:C0119",
+      "text": "// \"Tiled windows have margins\" setting.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2441,
+      "marker": "window.rs:L2441:C0120",
+      "text": "// SAFETY: This method runs on the AppKit/foreground path during drag initiation. The",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2442,
+      "marker": "window.rs:L2442:C0121",
+      "text": "// native view/window are retained by MacWindowState, copied out under a short lock above,",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2443,
+      "marker": "window.rs:L2443:C0122",
+      "text": "// and all pointers passed to Objective-C remain valid for their respective calls.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2449,
+      "marker": "window.rs:L2449:C0123",
+      "text": "// AppKit keeps this frame's distance from the event's location as the drag image's",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2450,
+      "marker": "window.rs:L2450:C0124",
+      "text": "// offset from the cursor, so it has to stay anchored on `event`.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2458,
+      "marker": "window.rs:L2458:C0125",
+      "text": "// Preserve non-UTF-8 paths",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2477,
+      "marker": "window.rs:L2477:C0126",
+      "text": "// Resolve drag images lazily via `imageComponentsProvider` (Apple's",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2478,
+      "marker": "window.rs:L2478:C0127",
+      "text": "// recommendation for large item counts), and by file *type* rather than",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2479,
+      "marker": "window.rs:L2479:C0128",
+      "text": "// `iconForFile:`, which can synchronously hit LaunchServices, network",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2480,
+      "marker": "window.rs:L2480:C0129",
+      "text": "// mounts, or iCloud for every selected path and beachball drag startup.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2503,
+      "marker": "window.rs:L2503:C0130",
+      "text": "// Component frames are relative to the item's dragging frame.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2581,
+      "marker": "window.rs:L2581:C0131",
+      "text": "// macOS handles window bounds tracking automatically via NSAccessibility.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2605,
+      "marker": "window.rs:L2605:C0132",
+      "text": "// SAFETY: The AppKitWindowHandle is a wrapper around a pointer to an NSView",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2629,
+      "marker": "window.rs:L2629:C0133",
+      "text": "// We are not certain what triggers this, but it seems that sometimes",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2630,
+      "marker": "window.rs:L2630:C0134",
+      "text": "// this method would return 0 (https://github.com/zed-industries/zed/issues/6412)",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2631,
+      "marker": "window.rs:L2631:C0135",
+      "text": "// It seems most likely that this would happen if the window has no screen",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2632,
+      "marker": "window.rs:L2632:C0136",
+      "text": "// (if it is off-screen), though we'd expect to see viewDidChangeBackingProperties before",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2633,
+      "marker": "window.rs:L2633:C0137",
+      "text": "// it was rendered for real.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2634,
+      "marker": "window.rs:L2634:C0138",
+      "text": "// Regardless, attempt to avoid the issue here.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2638,
+      "marker": "window.rs:L2638:C0139",
+      "text": "/// Returns whether `window` is one of GPUI's managed windows.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2690,
+      "marker": "window.rs:L2690:C0140",
+      "text": "/// Returns the window state, or `None` before it is set or after it is dropped.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2691,
+      "marker": "window.rs:L2691:C0141",
+      "text": "///",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2692,
+      "marker": "window.rs:L2692:C0142",
+      "text": "/// AppKit can call methods it defines on a window, unlike the delegate methods",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2693,
+      "marker": "window.rs:L2693:C0143",
+      "text": "/// GPUI adds, while the window is still being initialized or deallocated.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2718,
+      "marker": "window.rs:L2718:C0144",
+      "text": "// Cleared so that anything the superclass calls while deallocating sees no state.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2747,
+      "marker": "window.rs:L2747:C0145",
+      "text": "// Track even when another application is active so visible",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2748,
+      "marker": "window.rs:L2748:C0146",
+      "text": "// windows can respond to hover without being focused.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2752,
+      "marker": "window.rs:L2752:C0147",
+      "text": "// SAFETY: NSView provides the tracking-event callbacks, and the owner is",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2753,
+      "marker": "window.rs:L2753:C0148",
+      "text": "// the same view that retains the tracking area. No user info is supplied.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2766,
+      "marker": "window.rs:L2766:C0149",
+      "text": "/// # Safety",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2767,
+      "marker": "window.rs:L2767:C0150",
+      "text": "///",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2768,
+      "marker": "window.rs:L2768:C0151",
+      "text": "/// Must be called on the AppKit main thread.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2770,
+      "marker": "window.rs:L2770:C0152",
+      "text": "// SAFETY: Each selector is an `NSCursor` class method returning a cursor.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2788,
+      "marker": "window.rs:L2788:C0153",
+      "text": "// Undocumented, private class methods:",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2789,
+      "marker": "window.rs:L2789:C0154",
+      "text": "// https://stackoverflow.com/questions/27242353/cocoa-predefined-resize-mouse-cursor",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2811,
+      "marker": "window.rs:L2811:C0155",
+      "text": "// SAFETY: AppKit invokes cursor-rect updates on the main thread for GPUIView instances,",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2812,
+      "marker": "window.rs:L2812:C0156",
+      "text": "// whose WINDOW_STATE_IVAR is initialized when the view is created. The cursor registered",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2813,
+      "marker": "window.rs:L2813:C0157",
+      "text": "// below is a valid NSCursor.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2842,
+      "marker": "window.rs:L2842:C0158",
+      "text": "// A handled key equivalent never reaches `keyDown:`, so draw for it here.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2858,
+      "marker": "window.rs:L2858:C0159",
+      "text": "// Things to test if you're modifying this method:",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2859,
+      "marker": "window.rs:L2859:C0160",
+      "text": "//  U.S. layout:",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2860,
+      "marker": "window.rs:L2860:C0161",
+      "text": "//   - The IME consumes characters like 'j' and 'k', which makes paging through `less` in",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2861,
+      "marker": "window.rs:L2861:C0162",
+      "text": "//     the terminal behave incorrectly by default. This behavior should be patched by our",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2862,
+      "marker": "window.rs:L2862:C0163",
+      "text": "//     IME integration",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2863,
+      "marker": "window.rs:L2863:C0164",
+      "text": "//   - `alt-t` should open the tasks menu",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2864,
+      "marker": "window.rs:L2864:C0165",
+      "text": "//   - In vim mode, this keybinding should work:",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2865,
+      "marker": "window.rs:L2865:C0166",
+      "text": "//     ```",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2866,
+      "marker": "window.rs:L2866:C0167",
+      "text": "//        {",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2867,
+      "marker": "window.rs:L2867:C0168",
+      "text": "//          \"context\": \"Editor && vim_mode == insert\",",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2868,
+      "marker": "window.rs:L2868:C0169",
+      "text": "//          \"bindings\": {\"j j\": \"vim::NormalBefore\"}",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2869,
+      "marker": "window.rs:L2869:C0170",
+      "text": "//        }",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2870,
+      "marker": "window.rs:L2870:C0171",
+      "text": "//     ```",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2871,
+      "marker": "window.rs:L2871:C0172",
+      "text": "//     and typing 'j k' in insert mode with this keybinding should insert the two characters",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2872,
+      "marker": "window.rs:L2872:C0173",
+      "text": "//  Brazilian layout:",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2873,
+      "marker": "window.rs:L2873:C0174",
+      "text": "//   - `\" space` should create an unmarked quote",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2874,
+      "marker": "window.rs:L2874:C0175",
+      "text": "//   - `\" backspace` should delete the marked quote",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2875,
+      "marker": "window.rs:L2875:C0176",
+      "text": "//   - `\" \"`should create an unmarked quote and a second marked quote",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2876,
+      "marker": "window.rs:L2876:C0177",
+      "text": "//   - `\" up` should insert a quote, unmark it, and move up one line",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2877,
+      "marker": "window.rs:L2877:C0178",
+      "text": "//   - `\" cmd-down` should insert a quote, unmark it, and move to the end of the file",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2878,
+      "marker": "window.rs:L2878:C0179",
+      "text": "//   - `cmd-ctrl-space` and clicking on an emoji should type it",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2879,
+      "marker": "window.rs:L2879:C0180",
+      "text": "//  Czech (QWERTY) layout:",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2880,
+      "marker": "window.rs:L2880:C0181",
+      "text": "//   - in vim mode `option-4`  should go to end of line (same as $)",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2881,
+      "marker": "window.rs:L2881:C0182",
+      "text": "//  Japanese (Romaji) layout:",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2882,
+      "marker": "window.rs:L2882:C0183",
+      "text": "//   - type `a i left down up enter enter` should create an unmarked text \"愛\"",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2883,
+      "marker": "window.rs:L2883:C0184",
+      "text": "//   - In vim mode with `jj` bound to `vim::NormalBefore` in insert mode, typing 'j i' with",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2884,
+      "marker": "window.rs:L2884:C0185",
+      "text": "//     Japanese IME should produce \"じ\" (ji), not \"jい\"",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2886,
+      "marker": "window.rs:L2886:C0186",
+      "text": "/// Returns true if the current keyboard input source is a composition-based IME",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2887,
+      "marker": "window.rs:L2887:C0187",
+      "text": "/// (e.g. Japanese Hiragana, Korean, Chinese Pinyin) that produces non-ASCII output.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2888,
+      "marker": "window.rs:L2888:C0188",
+      "text": "///",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2889,
+      "marker": "window.rs:L2889:C0189",
+      "text": "/// This checks two properties:",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2890,
+      "marker": "window.rs:L2890:C0190",
+      "text": "/// 1. The source type is `kTISTypeKeyboardInputMode` (an IME input mode, not a plain",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2891,
+      "marker": "window.rs:L2891:C0191",
+      "text": "///    keyboard layout). This excludes non-ASCII layouts like Armenian and Ukrainian",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2892,
+      "marker": "window.rs:L2892:C0192",
+      "text": "///    that map keys directly without composition.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2893,
+      "marker": "window.rs:L2893:C0193",
+      "text": "/// 2. The source is not ASCII-capable, which excludes modes like Japanese Romaji that",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2894,
+      "marker": "window.rs:L2894:C0194",
+      "text": "///    produce ASCII characters and should allow multi-stroke keybindings like `jj`.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2950,
+      "marker": "window.rs:L2950:C0195",
+      "text": "// For certain keystrokes, macOS will first dispatch a \"key equivalent\" event.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2951,
+      "marker": "window.rs:L2951:C0196",
+      "text": "// If that event isn't handled, it will then dispatch a \"key down\" event. GPUI",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2952,
+      "marker": "window.rs:L2952:C0197",
+      "text": "// makes no distinction between these two types of events, so we need to ignore",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2953,
+      "marker": "window.rs:L2953:C0198",
+      "text": "// the \"key down\" event if we've already just processed its \"key equivalent\" version.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2967,
+      "marker": "window.rs:L2967:C0199",
+      "text": "// If we're composing, send the key to the input handler first;",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2968,
+      "marker": "window.rs:L2968:C0200",
+      "text": "// otherwise we only send to the input handler if we don't have a matching binding.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2969,
+      "marker": "window.rs:L2969:C0201",
+      "text": "// The input handler may call `do_command_by_selector` if it doesn't know how to handle",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2970,
+      "marker": "window.rs:L2970:C0202",
+      "text": "// a key. If it does so, it will return YES so we won't send the key twice.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2971,
+      "marker": "window.rs:L2971:C0203",
+      "text": "// We also do this for non-printing keys (like arrow keys and escape) as the IME menu",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2972,
+      "marker": "window.rs:L2972:C0204",
+      "text": "// may need them even if there is no marked text;",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2973,
+      "marker": "window.rs:L2973:C0205",
+      "text": "// however we skip keys with control or the input handler adds control-characters to the buffer.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2974,
+      "marker": "window.rs:L2974:C0206",
+      "text": "// and keys with function, as the input handler swallows them.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2975,
+      "marker": "window.rs:L2975:C0207",
+      "text": "// and keys with platform (Cmd), so that Cmd+key events (e.g. Cmd+`) are not",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2976,
+      "marker": "window.rs:L2976:C0208",
+      "text": "// consumed by the IME on non-QWERTY / dead-key layouts.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2977,
+      "marker": "window.rs:L2977:C0209",
+      "text": "// We also send printable keys to the IME first when an IME input source (e.g. Japanese,",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2978,
+      "marker": "window.rs:L2978:C0210",
+      "text": "// Korean, Chinese) is active and the input handler accepts text input. This prevents",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2979,
+      "marker": "window.rs:L2979:C0211",
+      "text": "// multi-stroke keybindings like `jj` from intercepting keys that the IME should compose",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2980,
+      "marker": "window.rs:L2980:C0212",
+      "text": "// (e.g. typing 'ji' should produce 'じ', not 'jい'). If the IME doesn't handle the key,",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 2981,
+      "marker": "window.rs:L2981:C0213",
+      "text": "// it calls `doCommandBySelector:` which routes it back to keybinding matching.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3050,
+      "marker": "window.rs:L3050:C0214",
+      "text": "// Don't send key equivalents to the input handler if there are key modifiers other",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3051,
+      "marker": "window.rs:L3051:C0215",
+      "text": "// than Function key, or macOS shortcuts like cmd-` will stop working.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3083,
+      "marker": "window.rs:L3083:C0216",
+      "text": "// AppKit owns `native_event` for the callback; retain it so the drag session can still",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3084,
+      "marker": "window.rs:L3084:C0217",
+      "text": "// be started later, once the pointer leaves the window.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3095,
+      "marker": "window.rs:L3095:C0218",
+      "text": "// AppKit unhides the cursor on the next mouse movement; mirror that here.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3117,
+      "marker": "window.rs:L3117:C0219",
+      "text": "// On mac, a ctrl-left click should be handled as a right click.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3129,
+      "marker": "window.rs:L3129:C0220",
+      "text": "// Handles focusing click.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3143,
+      "marker": "window.rs:L3143:C0221",
+      "text": "// Because we map a ctrl-left_down to a right_down -> right_up let's ignore",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3144,
+      "marker": "window.rs:L3144:C0222",
+      "text": "// the ctrl-left_up to avoid having a mismatch in button down/up events if the",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3145,
+      "marker": "window.rs:L3145:C0223",
+      "text": "// user is still holding ctrl when releasing the left mouse button",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3184,
+      "marker": "window.rs:L3184:C0224",
+      "text": "// Synthetic drag is used for selecting long buffer contents while buffer is being scrolled.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3185,
+      "marker": "window.rs:L3185:C0225",
+      "text": "// External file drag and drop is able to emit its own synthetic mouse events which will conflict",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3186,
+      "marker": "window.rs:L3186:C0226",
+      "text": "// with these ones.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3209,
+      "marker": "window.rs:L3209:C0227",
+      "text": "// Only raise modifiers changed event when they have actually changed",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3254,
+      "marker": "window.rs:L3254:C0228",
+      "text": "// AppKit can notify while GPUI is updating a window. Deliver observers",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3255,
+      "marker": "window.rs:L3255:C0229",
+      "text": "// after that update completes, as activation notifications do. The state",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3256,
+      "marker": "window.rs:L3256:C0230",
+      "text": "// is read at delivery rather than captured here so a burst of",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3257,
+      "marker": "window.rs:L3257:C0231",
+      "text": "// notifications collapses to the final value.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3292,
+      "marker": "window.rs:L3292:C0232",
+      "text": "// The only visibility source: AppKit posts this for covering, minimizing,",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3293,
+      "marker": "window.rs:L3293:C0233",
+      "text": "// hiding, Space switches, and display sleep alike.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3339,
+      "marker": "window.rs:L3339:C0234",
+      "text": "// SAFETY: This method is registered only on GPUI window classes, which initialize",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3340,
+      "marker": "window.rs:L3340:C0235",
+      "text": "// WINDOW_STATE_IVAR with an Rc<Mutex<MacWindowState>> during window creation.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3344,
+      "marker": "window.rs:L3344:C0236",
+      "text": "// Moving the buttons during the transition captures their fullscreen frames.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3345,
+      "marker": "window.rs:L3345:C0237",
+      "text": "// Keep using the native windowed frames when restoring them on the next entry.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3374,
+      "marker": "window.rs:L3374:C0238",
+      "text": "// Update the window scale factor and drawable size, and call the resize callback if any.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3414,
+      "marker": "window.rs:L3414:C0239",
+      "text": "// AppKit can post screen changes while GPUI is updating a window, e.g.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3415,
+      "marker": "window.rs:L3415:C0240",
+      "text": "// from `setFrame:`, so deliver after that update completes.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3436,
+      "marker": "window.rs:L3436:C0241",
+      "text": "// AppKit also unhides the cursor on activation changes, so mirror that here.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3439,
+      "marker": "window.rs:L3439:C0242",
+      "text": "// When opening a pop-up while the application isn't active, Cocoa sends a spurious",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3440,
+      "marker": "window.rs:L3440:C0243",
+      "text": "// `windowDidBecomeKey` message to the previous key window even though that window",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3441,
+      "marker": "window.rs:L3441:C0244",
+      "text": "// isn't actually key. This causes a bug if the application is later activated while",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3442,
+      "marker": "window.rs:L3442:C0245",
+      "text": "// the pop-up is still open, making it impossible to activate the previous key window",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3443,
+      "marker": "window.rs:L3443:C0246",
+      "text": "// even if the pop-up gets closed. The only way to activate it again is to de-activate",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3444,
+      "marker": "window.rs:L3444:C0247",
+      "text": "// the app and re-activate it, which is a pretty bad UX.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3445,
+      "marker": "window.rs:L3445:C0248",
+      "text": "// The following code detects the spurious event and invokes `resignKeyWindow`:",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3446,
+      "marker": "window.rs:L3446:C0249",
+      "text": "// in theory, we're not supposed to invoke this method manually but it balances out",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3447,
+      "marker": "window.rs:L3447:C0250",
+      "text": "// the spurious `becomeKeyWindow` event and helps us work around that bug.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3471,
+      "marker": "window.rs:L3471:C0251",
+      "text": "// When a window becomes active, trigger an immediate synchronous frame request to prevent",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3472,
+      "marker": "window.rs:L3472:C0252",
+      "text": "// tab flicker when switching between windows in native tabs mode.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3473,
+      "marker": "window.rs:L3473:C0253",
+      "text": "//",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3474,
+      "marker": "window.rs:L3474:C0254",
+      "text": "// This is only done on subsequent activations (not the first) to ensure the initial focus",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3475,
+      "marker": "window.rs:L3475:C0255",
+      "text": "// path is properly established. Without this guard, the focus state would remain unset until",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3476,
+      "marker": "window.rs:L3476:C0256",
+      "text": "// the first mouse click, causing keybindings to be non-functional.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3674,
+      "marker": "window.rs:L3674:C0257",
+      "text": "/// Draws immediately after a key press instead of waiting up to a full refresh",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3675,
+      "marker": "window.rs:L3675:C0258",
+      "text": "/// for the next `CADisplayLink` tick, as long as GPUI has not already presented",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3676,
+      "marker": "window.rs:L3676:C0259",
+      "text": "/// since the previous tick.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3851,
+      "marker": "window.rs:L3851:C0260",
+      "text": "// We ignore which selector it asks us to do because the user may have",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3852,
+      "marker": "window.rs:L3852:C0261",
+      "text": "// bound the shortcut to something else.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3885,
+      "marker": "window.rs:L3885:C0262",
+      "text": "// AppKit can relayout the standard traffic light buttons as part of",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3886,
+      "marker": "window.rs:L3886:C0263",
+      "text": "// applying a new appearance, so reapply GPUI's custom position.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3898,
+      "marker": "window.rs:L3898:C0264",
+      "text": "// Reports which region of the view AppKit should treat as app-owned titlebar content",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3899,
+      "marker": "window.rs:L3899:C0265",
+      "text": "// (rather than a system-owned window-move region). When `app_owns_titlebar_drag` is",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3900,
+      "marker": "window.rs:L3900:C0266",
+      "text": "// true, we claim the entire view so AppKit neither drags the window from the titlebar",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3901,
+      "marker": "window.rs:L3901:C0267",
+      "text": "// nor waits to disambiguate double-clicks before delivering titlebar clicks (the macOS",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3902,
+      "marker": "window.rs:L3902:C0268",
+      "text": "// 27 delay); such windows implement dragging themselves via [`Window::start_window_move`].",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3903,
+      "marker": "window.rs:L3903:C0269",
+      "text": "// Otherwise we return an empty rect so AppKit's native titlebar dragging keeps working.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3904,
+      "marker": "window.rs:L3904:C0270",
+      "text": "// This is independent of `NSWindow.isMovable`, so the Window-menu tiling items stay",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 3905,
+      "marker": "window.rs:L3905:C0271",
+      "text": "// enabled regardless.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 4048,
+      "marker": "window.rs:L4048:C0272",
+      "text": "// SAFETY: AppKit invokes this selector on the GPUIWindow instance registered in build_classes,",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 4049,
+      "marker": "window.rs:L4049:C0273",
+      "text": "// which always has WINDOW_STATE_IVAR initialized to the owning MacWindowState.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 4086,
+      "marker": "window.rs:L4086:C0274",
+      "text": "// Native menu tracking can consume mouse-up, leaving stale drag events replaying.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 4087,
+      "marker": "window.rs:L4087:C0275",
+      "text": "// Check whether the original mouse button is still physically pressed before replaying.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 4101,
+      "marker": "window.rs:L4101:C0276",
+      "text": "/// Sends the specified FileDropEvent using `PlatformInput::FileDrop` to the window",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 4102,
+      "marker": "window.rs:L4102:C0277",
+      "text": "/// state and updates the window state according to the event passed.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 4181,
+      "marker": "window.rs:L4181:C0278",
+      "text": "// A window-background material, whose tint and extra saturation",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 4182,
+      "marker": "window.rs:L4182:C0279",
+      "text": "// `blurred_view_update_layer` strips, leaving only the blur. `Selection`, used before,",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 4183,
+      "marker": "window.rs:L4183:C0280",
+      "text": "// has no `CABackdropLayer` on macOS 27, so nothing behind the window was blurred. (Setting",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 4184,
+      "marker": "window.rs:L4184:C0281",
+      "text": "// a material also avoids the deprecated default, `AppearanceBased`.)",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 4186,
+      "marker": "window.rs:L4186:C0282",
+      "text": "// The default, but blurring what's behind the window is this view's whole purpose.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 4209,
+      "marker": "window.rs:L4209:C0283",
+      "text": "// Remove the desktop tinting effect.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 4216,
+      "marker": "window.rs:L4216:C0284",
+      "text": "// Remove the increased saturation.",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 4217,
+      "marker": "window.rs:L4217:C0285",
+      "text": "// The effect of a `CAFilter` or `CIFilter` is determined by its name, and the",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 4218,
+      "marker": "window.rs:L4218:C0286",
+      "text": "// `description` reflects its name and some parameters. Currently `NSVisualEffectView`",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 4219,
+      "marker": "window.rs:L4219:C0287",
+      "text": "// uses a `CAFilter` named \"colorSaturate\". If one day they switch to `CIFilter`, the",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 4220,
+      "marker": "window.rs:L4220:C0288",
+      "text": "// `description` will still contain \"Saturat\" (\"... inputSaturation = ...\").",
+      "v_file": "macoswindow/source_comments.v"
+    },
+    {
+      "source_line": 4263,
+      "marker": "window.rs:L4263:C0289",
+      "text": "// Hide the native tab bar and set its height to 0, since we render our own.",
+      "v_file": "macoswindow/source_comments.v"
+    }
+  ]
+}

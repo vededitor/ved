@@ -1,0 +1,676 @@
+{
+  "source": "crates/gpui_macos/src/window.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "classes": [
+    {
+      "name": "GPUIWindow",
+      "superclass": "NSWindow",
+      "protocols": [
+        "NSDraggingSource"
+      ],
+      "state_ivar": true,
+      "external_methods": "window",
+      "methods": [
+        {
+          "selector": "dealloc",
+          "callback": "dealloc_window",
+          "signature": "fn(_, Sel)",
+          "source_line": 418
+        },
+        {
+          "selector": "canBecomeMainWindow",
+          "callback": "yes",
+          "signature": "fn(_, Sel) -> Bool",
+          "source_line": 421
+        },
+        {
+          "selector": "canBecomeKeyWindow",
+          "callback": "yes",
+          "signature": "fn(_, Sel) -> Bool",
+          "source_line": 425
+        },
+        {
+          "selector": "windowDidResize:",
+          "callback": "window_did_resize",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 429
+        },
+        {
+          "selector": "windowDidChangeOcclusionState:",
+          "callback": "window_did_change_occlusion_state",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 433
+        },
+        {
+          "selector": "windowWillEnterFullScreen:",
+          "callback": "window_will_enter_fullscreen",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 437
+        },
+        {
+          "selector": "windowDidFailToEnterFullScreen:",
+          "callback": "window_did_fail_to_enter_fullscreen",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 441
+        },
+        {
+          "selector": "windowWillExitFullScreen:",
+          "callback": "window_will_exit_fullscreen",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 445
+        },
+        {
+          "selector": "windowDidFailToExitFullScreen:",
+          "callback": "window_did_fail_to_exit_fullscreen",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 449
+        },
+        {
+          "selector": "windowDidExitFullScreen:",
+          "callback": "window_did_exit_fullscreen",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 453
+        },
+        {
+          "selector": "windowDidMove:",
+          "callback": "window_did_move",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 457
+        },
+        {
+          "selector": "windowDidChangeScreen:",
+          "callback": "window_did_change_screen",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 461
+        },
+        {
+          "selector": "windowDidBecomeKey:",
+          "callback": "window_did_change_key_status",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 465
+        },
+        {
+          "selector": "windowDidResignKey:",
+          "callback": "window_did_change_key_status",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 469
+        },
+        {
+          "selector": "windowShouldClose:",
+          "callback": "window_should_close",
+          "signature": "fn(_, Sel, *mut AnyObject) -> Bool",
+          "source_line": 473
+        },
+        {
+          "selector": "close",
+          "callback": "close_window",
+          "signature": "fn(_, Sel)",
+          "source_line": 478
+        },
+        {
+          "selector": "draggingEntered:",
+          "callback": "dragging_entered",
+          "signature": "fn(_, Sel, *mut AnyObject) -> NSDragOperation",
+          "source_line": 480
+        },
+        {
+          "selector": "draggingUpdated:",
+          "callback": "dragging_updated",
+          "signature": "fn(_, Sel, *mut AnyObject) -> NSDragOperation",
+          "source_line": 484
+        },
+        {
+          "selector": "draggingExited:",
+          "callback": "dragging_exited",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 488
+        },
+        {
+          "selector": "performDragOperation:",
+          "callback": "perform_drag_operation",
+          "signature": "fn(_, Sel, *mut AnyObject) -> Bool",
+          "source_line": 492
+        },
+        {
+          "selector": "concludeDragOperation:",
+          "callback": "conclude_drag_operation",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 496
+        },
+        {
+          "selector": "draggingSession:sourceOperationMaskForDraggingContext:",
+          "callback": "dragging_session_source_operation_mask",
+          "signature": "fn(_, Sel, *mut AnyObject, NSDraggingContext) -> NSDragOperation",
+          "source_line": 502
+        },
+        {
+          "selector": "draggingSession:endedAtPoint:operation:",
+          "callback": "dragging_session_ended",
+          "signature": "fn(_, Sel, *mut AnyObject, NSPoint, NSDragOperation)",
+          "source_line": 507
+        },
+        {
+          "selector": "addTitlebarAccessoryViewController:",
+          "callback": "add_titlebar_accessory_view_controller",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 513
+        },
+        {
+          "selector": "moveTabToNewWindow:",
+          "callback": "move_tab_to_new_window",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 518
+        },
+        {
+          "selector": "mergeAllWindows:",
+          "callback": "merge_all_windows",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 523
+        },
+        {
+          "selector": "selectNextTab:",
+          "callback": "select_next_tab",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 528
+        },
+        {
+          "selector": "selectPreviousTab:",
+          "callback": "select_previous_tab",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 533
+        },
+        {
+          "selector": "toggleTabBar:",
+          "callback": "toggle_tab_bar",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 538
+        }
+      ]
+    },
+    {
+      "name": "GPUIPanel",
+      "superclass": "NSPanel",
+      "protocols": [
+        "NSDraggingSource"
+      ],
+      "state_ivar": true,
+      "external_methods": "window",
+      "methods": [
+        {
+          "selector": "dealloc",
+          "callback": "dealloc_window",
+          "signature": "fn(_, Sel)",
+          "source_line": 418
+        },
+        {
+          "selector": "canBecomeMainWindow",
+          "callback": "yes",
+          "signature": "fn(_, Sel) -> Bool",
+          "source_line": 421
+        },
+        {
+          "selector": "canBecomeKeyWindow",
+          "callback": "yes",
+          "signature": "fn(_, Sel) -> Bool",
+          "source_line": 425
+        },
+        {
+          "selector": "windowDidResize:",
+          "callback": "window_did_resize",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 429
+        },
+        {
+          "selector": "windowDidChangeOcclusionState:",
+          "callback": "window_did_change_occlusion_state",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 433
+        },
+        {
+          "selector": "windowWillEnterFullScreen:",
+          "callback": "window_will_enter_fullscreen",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 437
+        },
+        {
+          "selector": "windowDidFailToEnterFullScreen:",
+          "callback": "window_did_fail_to_enter_fullscreen",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 441
+        },
+        {
+          "selector": "windowWillExitFullScreen:",
+          "callback": "window_will_exit_fullscreen",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 445
+        },
+        {
+          "selector": "windowDidFailToExitFullScreen:",
+          "callback": "window_did_fail_to_exit_fullscreen",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 449
+        },
+        {
+          "selector": "windowDidExitFullScreen:",
+          "callback": "window_did_exit_fullscreen",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 453
+        },
+        {
+          "selector": "windowDidMove:",
+          "callback": "window_did_move",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 457
+        },
+        {
+          "selector": "windowDidChangeScreen:",
+          "callback": "window_did_change_screen",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 461
+        },
+        {
+          "selector": "windowDidBecomeKey:",
+          "callback": "window_did_change_key_status",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 465
+        },
+        {
+          "selector": "windowDidResignKey:",
+          "callback": "window_did_change_key_status",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 469
+        },
+        {
+          "selector": "windowShouldClose:",
+          "callback": "window_should_close",
+          "signature": "fn(_, Sel, *mut AnyObject) -> Bool",
+          "source_line": 473
+        },
+        {
+          "selector": "close",
+          "callback": "close_window",
+          "signature": "fn(_, Sel)",
+          "source_line": 478
+        },
+        {
+          "selector": "draggingEntered:",
+          "callback": "dragging_entered",
+          "signature": "fn(_, Sel, *mut AnyObject) -> NSDragOperation",
+          "source_line": 480
+        },
+        {
+          "selector": "draggingUpdated:",
+          "callback": "dragging_updated",
+          "signature": "fn(_, Sel, *mut AnyObject) -> NSDragOperation",
+          "source_line": 484
+        },
+        {
+          "selector": "draggingExited:",
+          "callback": "dragging_exited",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 488
+        },
+        {
+          "selector": "performDragOperation:",
+          "callback": "perform_drag_operation",
+          "signature": "fn(_, Sel, *mut AnyObject) -> Bool",
+          "source_line": 492
+        },
+        {
+          "selector": "concludeDragOperation:",
+          "callback": "conclude_drag_operation",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 496
+        },
+        {
+          "selector": "draggingSession:sourceOperationMaskForDraggingContext:",
+          "callback": "dragging_session_source_operation_mask",
+          "signature": "fn(_, Sel, *mut AnyObject, NSDraggingContext) -> NSDragOperation",
+          "source_line": 502
+        },
+        {
+          "selector": "draggingSession:endedAtPoint:operation:",
+          "callback": "dragging_session_ended",
+          "signature": "fn(_, Sel, *mut AnyObject, NSPoint, NSDragOperation)",
+          "source_line": 507
+        },
+        {
+          "selector": "addTitlebarAccessoryViewController:",
+          "callback": "add_titlebar_accessory_view_controller",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 513
+        },
+        {
+          "selector": "moveTabToNewWindow:",
+          "callback": "move_tab_to_new_window",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 518
+        },
+        {
+          "selector": "mergeAllWindows:",
+          "callback": "merge_all_windows",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 523
+        },
+        {
+          "selector": "selectNextTab:",
+          "callback": "select_next_tab",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 528
+        },
+        {
+          "selector": "selectPreviousTab:",
+          "callback": "select_previous_tab",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 533
+        },
+        {
+          "selector": "toggleTabBar:",
+          "callback": "toggle_tab_bar",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 538
+        }
+      ]
+    },
+    {
+      "name": "GPUIView",
+      "superclass": "NSView",
+      "protocols": [
+        "CALayerDelegate",
+        "NSTextInputClient"
+      ],
+      "state_ivar": true,
+      "external_methods": "view",
+      "methods": [
+        {
+          "selector": "dealloc",
+          "callback": "dealloc_view",
+          "signature": "fn(_, Sel)",
+          "source_line": 111
+        },
+        {
+          "selector": "performKeyEquivalent:",
+          "callback": "handle_key_equivalent",
+          "signature": "fn(_, Sel, *mut AnyObject) -> Bool",
+          "source_line": 113
+        },
+        {
+          "selector": "keyDown:",
+          "callback": "handle_key_down",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 117
+        },
+        {
+          "selector": "keyUp:",
+          "callback": "handle_key_up",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 121
+        },
+        {
+          "selector": "mouseDown:",
+          "callback": "handle_view_event",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 125
+        },
+        {
+          "selector": "mouseUp:",
+          "callback": "handle_view_event",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 129
+        },
+        {
+          "selector": "rightMouseDown:",
+          "callback": "handle_view_event",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 133
+        },
+        {
+          "selector": "rightMouseUp:",
+          "callback": "handle_view_event",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 137
+        },
+        {
+          "selector": "otherMouseDown:",
+          "callback": "handle_view_event",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 141
+        },
+        {
+          "selector": "otherMouseUp:",
+          "callback": "handle_view_event",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 145
+        },
+        {
+          "selector": "mouseMoved:",
+          "callback": "handle_view_event",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 149
+        },
+        {
+          "selector": "resetCursorRects",
+          "callback": "reset_cursor_rects",
+          "signature": "fn(_, Sel)",
+          "source_line": 153
+        },
+        {
+          "selector": "pressureChangeWithEvent:",
+          "callback": "handle_view_event",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 157
+        },
+        {
+          "selector": "mouseExited:",
+          "callback": "handle_view_event",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 161
+        },
+        {
+          "selector": "magnifyWithEvent:",
+          "callback": "handle_view_event",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 165
+        },
+        {
+          "selector": "mouseDragged:",
+          "callback": "handle_view_event",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 169
+        },
+        {
+          "selector": "rightMouseDragged:",
+          "callback": "handle_view_event",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 173
+        },
+        {
+          "selector": "otherMouseDragged:",
+          "callback": "handle_view_event",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 177
+        },
+        {
+          "selector": "scrollWheel:",
+          "callback": "handle_view_event",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 181
+        },
+        {
+          "selector": "swipeWithEvent:",
+          "callback": "handle_view_event",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 185
+        },
+        {
+          "selector": "flagsChanged:",
+          "callback": "handle_view_event",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 189
+        },
+        {
+          "selector": "makeBackingLayer",
+          "callback": "make_backing_layer",
+          "signature": "fn(_, Sel) -> *mut AnyObject",
+          "source_line": 194
+        },
+        {
+          "selector": "viewDidChangeBackingProperties",
+          "callback": "view_did_change_backing_properties",
+          "signature": "fn(_, Sel)",
+          "source_line": 200
+        },
+        {
+          "selector": "setFrameSize:",
+          "callback": "set_frame_size",
+          "signature": "fn(_, Sel, NSSize)",
+          "source_line": 204
+        },
+        {
+          "selector": "displayLayer:",
+          "callback": "display_layer",
+          "signature": "fn(_, Sel, *mut AnyObject)",
+          "source_line": 208
+        },
+        {
+          "selector": "validAttributesForMarkedText",
+          "callback": "valid_attributes_for_marked_text",
+          "signature": "fn(_, Sel) -> *mut AnyObject",
+          "source_line": 214
+        },
+        {
+          "selector": "hasMarkedText",
+          "callback": "has_marked_text",
+          "signature": "fn(_, Sel) -> Bool",
+          "source_line": 218
+        },
+        {
+          "selector": "markedRange",
+          "callback": "marked_range",
+          "signature": "fn(_, Sel) -> NSRange",
+          "source_line": 222
+        },
+        {
+          "selector": "selectedRange",
+          "callback": "selected_range",
+          "signature": "fn(_, Sel) -> NSRange",
+          "source_line": 226
+        },
+        {
+          "selector": "firstRectForCharacterRange:actualRange:",
+          "callback": "first_rect_for_character_range",
+          "signature": "fn(_, Sel, NSRange, *mut NSRange) -> NSRect",
+          "source_line": 230
+        },
+        {
+          "selector": "insertText:replacementRange:",
+          "callback": "insert_text",
+          "signature": "fn(_, Sel, *mut AnyObject, NSRange)",
+          "source_line": 235
+        },
+        {
+          "selector": "setMarkedText:selectedRange:replacementRange:",
+          "callback": "set_marked_text",
+          "signature": "fn(_, Sel, *mut AnyObject, NSRange, NSRange)",
+          "source_line": 239
+        },
+        {
+          "selector": "unmarkText",
+          "callback": "unmark_text",
+          "signature": "fn(_, Sel)",
+          "source_line": 243
+        },
+        {
+          "selector": "attributedSubstringForProposedRange:actualRange:",
+          "callback": "attributed_substring_for_proposed_range",
+          "signature": "fn(_, Sel, NSRange, *mut NSRange) -> *mut AnyObject",
+          "source_line": 244
+        },
+        {
+          "selector": "viewDidChangeEffectiveAppearance",
+          "callback": "view_did_change_effective_appearance",
+          "signature": "fn(_, Sel)",
+          "source_line": 249
+        },
+        {
+          "selector": "doCommandBySelector:",
+          "callback": "do_command_by_selector",
+          "signature": "fn(_, Sel, Sel)",
+          "source_line": 255
+        },
+        {
+          "selector": "acceptsFirstMouse:",
+          "callback": "accepts_first_mouse",
+          "signature": "fn(_, Sel, *mut AnyObject) -> Bool",
+          "source_line": 260
+        },
+        {
+          "selector": "_opaqueRectForWindowMoveWhenInTitlebar",
+          "callback": "opaque_rect_for_window_move_when_in_titlebar",
+          "signature": "fn(_, Sel) -> NSRect",
+          "source_line": 265
+        },
+        {
+          "selector": "characterIndexForPoint:",
+          "callback": "character_index_for_point",
+          "signature": "fn(_, Sel, NSPoint) -> NSUInteger",
+          "source_line": 270
+        }
+      ]
+    },
+    {
+      "name": "BlurredView",
+      "superclass": "NSVisualEffectView",
+      "protocols": [],
+      "state_ivar": false,
+      "external_methods": "",
+      "methods": [
+        {
+          "selector": "initWithFrame:",
+          "callback": "blurred_view_init_with_frame",
+          "signature": "fn(_, Sel, NSRect) -> *mut AnyObject",
+          "source_line": 279
+        },
+        {
+          "selector": "updateLayer",
+          "callback": "blurred_view_update_layer",
+          "signature": "fn(_, Sel)",
+          "source_line": 283
+        }
+      ]
+    },
+    {
+      "name": "GPUIWindowStateArchiverDelegate",
+      "superclass": "NSObject",
+      "protocols": [],
+      "state_ivar": false,
+      "external_methods": "",
+      "methods": [
+        {
+          "selector": "archiver:willEncodeObject:",
+          "callback": "window_state_archiver_will_encode_object",
+          "signature": "fn(_, Sel, *mut AnyObject, *mut AnyObject) -> *mut AnyObject",
+          "source_line": 292
+        }
+      ]
+    },
+    {
+      "name": "GPUIWindowStateKeyedUnarchiver",
+      "superclass": "NSKeyedUnarchiver",
+      "protocols": [],
+      "state_ivar": false,
+      "external_methods": "",
+      "methods": [
+        {
+          "selector": "_windowRestorationOptions",
+          "callback": "window_state_unarchiver_restoration_options",
+          "signature": "fn(_, Sel) -> *mut AnyObject",
+          "source_line": 303
+        }
+      ]
+    }
+  ],
+  "unique_callbacks": 55,
+  "registrations": 101,
+  "source_statements": 72
+}

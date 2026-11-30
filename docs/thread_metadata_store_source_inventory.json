@@ -1,0 +1,1293 @@
+{
+  "file": "crates/agent_ui/src/thread_metadata_store.rs",
+  "production_last_line": 4476,
+  "functions": [
+    {
+      "rust_owner": "impl ThreadId",
+      "rust_name": "new",
+      "source_line": 37,
+      "end_line": 39,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadId",
+      "rust_name": "to_key_string",
+      "source_line": 41,
+      "end_line": 44,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Bind for ThreadId",
+      "rust_name": "bind",
+      "source_line": 48,
+      "end_line": 50,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Column for ThreadId",
+      "rust_name": "column",
+      "source_line": 54,
+      "end_line": 57,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "list_thread_metadata_from_connection",
+      "source_line": 63,
+      "end_line": 77,
+      "test_only": false,
+      "body_comments": [
+        "// Thread import reads the database of another release channel, whose migrations may not have added `delta_clones` yet."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "run_thread_metadata_migrations",
+      "source_line": 84,
+      "end_line": 92,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "init",
+      "source_line": 94,
+      "end_line": 99,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "migrate_thread_metadata",
+      "source_line": 101,
+      "end_line": 196,
+      "test_only": false,
+      "body_comments": [
+        "// Wait for `ThreadStore`'s initial reload to complete. Without this,",
+        "// reading `entries()` races with the store's async population from",
+        "// disk and usually observes an empty iterator, silently skipping the",
+        "// migration on every launch. The regression test",
+        "// `test_migration_awaits_thread_store_reload` pins this behavior.",
+        "// For each batch of newly-migrated threads, keep the 5 most recent",
+        "// per project unarchived. Previously this was gated on",
+        "// `is_first_migration` (an empty `sidebar_threads`), which meant any",
+        "// subsequent batch of newly-discovered legacy threads got migrated as",
+        "// fully archived. Running the rescue per-batch keeps the behavior",
+        "// idempotent across partial migrations and re-runs.",
+        "// Manually save each entry to the database and call reload, otherwise",
+        "// we'll end up triggering lots of reloads after each save"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "worktree_paths_from_columns",
+      "source_line": 206,
+      "end_line": 231,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "migrate_thread_remote_connections",
+      "source_line": 233,
+      "end_line": 313,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "migrate_thread_ids",
+      "source_line": 315,
+      "end_line": 342,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadata",
+      "rust_name": "is_draft",
+      "source_line": 370,
+      "end_line": 374,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadata",
+      "rust_name": "display_title",
+      "source_line": 376,
+      "end_line": 379,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadata",
+      "rust_name": "title",
+      "source_line": 381,
+      "end_line": 383,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadata",
+      "rust_name": "folder_paths",
+      "source_line": 385,
+      "end_line": 387,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadata",
+      "rust_name": "main_worktree_paths",
+      "source_line": 388,
+      "end_line": 390,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadata",
+      "rust_name": "references_folder_path",
+      "source_line": 392,
+      "end_line": 397,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadata",
+      "rust_name": "matches_remote_connection",
+      "source_line": 399,
+      "end_line": 405,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "worktree_info_from_thread_paths",
+      "source_line": 408,
+      "end_line": 482,
+      "test_only": false,
+      "body_comments": [
+        "// When the group has multiple main worktree paths and the thread's",
+        "// folder paths don't all share the same short name, prefix each",
+        "// linked worktree chip with its main project name so the user knows",
+        "// which project it belongs to."
+      ]
+    },
+    {
+      "rust_owner": "impl From<&ThreadMetadata> for acp_thread::AgentSessionInfo",
+      "rust_name": "from",
+      "source_line": 485,
+      "end_line": 498,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DbOperation",
+      "rust_name": "id",
+      "source_line": 567,
+      "end_line": 572,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TestMetadataDbName",
+      "rust_name": "global",
+      "source_line": 586,
+      "end_line": 594,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "init_global",
+      "source_line": 599,
+      "end_line": 607,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "init_global",
+      "source_line": 610,
+      "end_line": 615,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "try_global",
+      "source_line": 617,
+      "end_line": 620,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "global",
+      "source_line": 622,
+      "end_line": 624,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "is_empty",
+      "source_line": 626,
+      "end_line": 628,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "entry_ids",
+      "source_line": 630,
+      "end_line": 633,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "entry",
+      "source_line": 635,
+      "end_line": 638,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "entry_by_session",
+      "source_line": 640,
+      "end_line": 644,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "entries",
+      "source_line": 646,
+      "end_line": 649,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "reload_task",
+      "source_line": 651,
+      "end_line": 655,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "is_loaded",
+      "source_line": 657,
+      "end_line": 659,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "archived_entries",
+      "source_line": 661,
+      "end_line": 664,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "entries_for_path",
+      "source_line": 666,
+      "end_line": 684,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "entries_for_main_worktree_path",
+      "source_line": 686,
+      "end_line": 706,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "reload",
+      "source_line": 708,
+      "end_line": 739,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "save_all",
+      "source_line": 741,
+      "end_line": 746,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "save",
+      "source_line": 748,
+      "end_line": 751,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "set_title_override",
+      "source_line": 753,
+      "end_line": 771,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "set_generated_title",
+      "source_line": 773,
+      "end_line": 791,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "save_internal",
+      "source_line": 793,
+      "end_line": 816,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "cache_thread_metadata",
+      "source_line": 818,
+      "end_line": 839,
+      "test_only": false,
+      "body_comments": [
+        "// Drafts may not have a session_id yet; only index by session",
+        "// when one is present."
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "update_working_directories",
+      "source_line": 841,
+      "end_line": 863,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "update_worktree_paths",
+      "source_line": 865,
+      "end_line": 894,
+      "test_only": false,
+      "body_comments": [
+        "// Don't overwrite paths for archived threads — the",
+        "// project may no longer include the worktree that was",
+        "// removed during the archive flow."
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "update_interacted_at",
+      "source_line": 896,
+      "end_line": 909,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "archive",
+      "source_line": 911,
+      "end_line": 924,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "unarchive",
+      "source_line": 926,
+      "end_line": 930,
+      "test_only": false,
+      "body_comments": [
+        "// Dropping the Sender triggers cancellation in the background task."
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "cleanup_completed_archive",
+      "source_line": 932,
+      "end_line": 934,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "path_is_referenced_by_unarchived_threads_matching",
+      "source_line": 936,
+      "end_line": 950,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "update_restored_worktree_paths",
+      "source_line": 952,
+      "end_line": 981,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "complete_worktree_restore",
+      "source_line": 983,
+      "end_line": 1010,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "change_worktree_paths",
+      "source_line": 1012,
+      "end_line": 1037,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "mutate_thread_paths",
+      "source_line": 1039,
+      "end_line": 1089,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "create_archived_worktree",
+      "source_line": 1091,
+      "end_line": 1113,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "link_thread_to_archived_worktree",
+      "source_line": 1115,
+      "end_line": 1126,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "get_archived_worktrees_for_thread",
+      "source_line": 1128,
+      "end_line": 1135,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "delete_archived_worktree",
+      "source_line": 1137,
+      "end_line": 1140,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "unlink_thread_from_all_archived_worktrees",
+      "source_line": 1142,
+      "end_line": 1152,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "is_archived_worktree_referenced",
+      "source_line": 1154,
+      "end_line": 1164,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "get_all_archived_branch_names",
+      "source_line": 1166,
+      "end_line": 1172,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "update_archived",
+      "source_line": 1174,
+      "end_line": 1182,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "delete",
+      "source_line": 1184,
+      "end_line": 1207,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "unarchived_draft_ids_matching",
+      "source_line": 1209,
+      "end_line": 1217,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "delete_all",
+      "source_line": 1219,
+      "end_line": 1227,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "new",
+      "source_line": 1229,
+      "end_line": 1297,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "dedup_db_operations",
+      "source_line": 1299,
+      "end_line": 1308,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataStore",
+      "rust_name": "handle_conversation_event",
+      "source_line": 1310,
+      "end_line": 1401,
+      "test_only": false,
+      "body_comments": [
+        "// Collab-hosted threads don't own their metadata locally.",
+        "// Draft session IDs may change on reload, so let's not save them until they're valid",
+        "// Preserve project-dependent fields for archived threads.",
+        "// The worktree may already have been removed from the",
+        "// project as part of the archive flow, so re-evaluating",
+        "// these from the current project state would yield",
+        "// empty/incorrect results.",
+        "// Threads without a folder path (e.g. started in an empty",
+        "// window) are archived by default so they don't get lost,",
+        "// because they won't show up in the sidebar. Users can reload",
+        "// them from the archive.",
+        "// Draft has been promoted: drop its persisted prompt since the",
+        "// promoted thread now owns its prompt state via the native",
+        "// agent's thread database."
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "list_ids",
+      "source_line": 1520,
+      "end_line": 1525,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "list",
+      "source_line": 1539,
+      "end_line": 1544,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "save",
+      "source_line": 1546,
+      "end_line": 1627,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "delete",
+      "source_line": 1629,
+      "end_line": 1638,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "create_archived_worktree",
+      "source_line": 1640,
+      "end_line": 1665,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "link_thread_to_archived_worktree",
+      "source_line": 1667,
+      "end_line": 1683,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "get_archived_worktrees_for_thread",
+      "source_line": 1685,
+      "end_line": 1695,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "delete_archived_worktree",
+      "source_line": 1697,
+      "end_line": 1712,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "unlink_thread_from_all_archived_worktrees",
+      "source_line": 1714,
+      "end_line": 1727,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "is_archived_worktree_referenced",
+      "source_line": 1729,
+      "end_line": 1737,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadMetadataDb",
+      "rust_name": "get_all_archived_branch_names",
+      "source_line": 1739,
+      "end_line": 1758,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Column for ThreadMetadata",
+      "rust_name": "column",
+      "source_line": 1762,
+      "end_line": 1838,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Column for ArchivedGitWorktree",
+      "rust_name": "column",
+      "source_line": 1842,
+      "end_line": 1863,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Stable, hyphenated string form suitable for use as a key.",
+      "line": 41
+    },
+    {
+      "text": "/// List all sidebar thread metadata from an arbitrary SQLite connection.",
+      "line": 63
+    },
+    {
+      "text": "///",
+      "line": 64
+    },
+    {
+      "text": "/// This is used to read thread metadata from another release channel's",
+      "line": 65
+    },
+    {
+      "text": "/// database without opening a full `ThreadSafeConnection`.",
+      "line": 66
+    },
+    {
+      "text": "// Thread import reads the database of another release channel, whose migrations may not have added `delta_clones` yet.",
+      "line": 72
+    },
+    {
+      "text": "/// Run the `ThreadMetadataDb` migrations on a raw connection.",
+      "line": 79
+    },
+    {
+      "text": "///",
+      "line": 80
+    },
+    {
+      "text": "/// This is used in tests to set up the sidebar_threads schema in a",
+      "line": 81
+    },
+    {
+      "text": "/// temporary database.",
+      "line": 82
+    },
+    {
+      "text": "/// Migrate existing thread metadata from native agent thread store to the new metadata storage.",
+      "line": 101
+    },
+    {
+      "text": "/// We skip migrating threads that do not have a project.",
+      "line": 102
+    },
+    {
+      "text": "///",
+      "line": 103
+    },
+    {
+      "text": "/// TODO: Remove this after N weeks of shipping the sidebar",
+      "line": 104
+    },
+    {
+      "text": "// Wait for `ThreadStore`'s initial reload to complete. Without this,",
+      "line": 112
+    },
+    {
+      "text": "// reading `entries()` races with the store's async population from",
+      "line": 113
+    },
+    {
+      "text": "// disk and usually observes an empty iterator, silently skipping the",
+      "line": 114
+    },
+    {
+      "text": "// migration on every launch. The regression test",
+      "line": 115
+    },
+    {
+      "text": "// `test_migration_awaits_thread_store_reload` pins this behavior.",
+      "line": 116
+    },
+    {
+      "text": "// For each batch of newly-migrated threads, keep the 5 most recent",
+      "line": 160
+    },
+    {
+      "text": "// per project unarchived. Previously this was gated on",
+      "line": 161
+    },
+    {
+      "text": "// `is_first_migration` (an empty `sidebar_threads`), which meant any",
+      "line": 162
+    },
+    {
+      "text": "// subsequent batch of newly-discovered legacy threads got migrated as",
+      "line": 163
+    },
+    {
+      "text": "// fully archived. Running the rescue per-batch keeps the behavior",
+      "line": 164
+    },
+    {
+      "text": "// idempotent across partial migrations and re-runs.",
+      "line": 165
+    },
+    {
+      "text": "// Manually save each entry to the database and call reload, otherwise",
+      "line": 185
+    },
+    {
+      "text": "// we'll end up triggering lots of reloads after each save",
+      "line": 186
+    },
+    {
+      "text": "/// Lightweight metadata for any thread (native or ACP), enough to populate",
+      "line": 347
+    },
+    {
+      "text": "/// the sidebar list and route to the correct load path when clicked.",
+      "line": 348
+    },
+    {
+      "text": "/// User-supplied title that takes precedence over `title`. Set when the",
+      "line": 355
+    },
+    {
+      "text": "/// user renames a thread, so that subsequent agent-driven title updates",
+      "line": 356
+    },
+    {
+      "text": "/// (e.g. from `SessionInfoUpdate`) don't clobber the user's choice.",
+      "line": 357
+    },
+    {
+      "text": "/// When a user last interacted to send a message (including queueing).",
+      "line": 361
+    },
+    {
+      "text": "/// Doesn't include the time when a queued message is fired.",
+      "line": 362
+    },
+    {
+      "text": "/// A thread is a draft until its first message is sent, at which point",
+      "line": 370
+    },
+    {
+      "text": "/// it gets an ACP `session_id`.",
+      "line": 371
+    },
+    {
+      "text": "/// Derives worktree display info from a thread's stored path list.",
+      "line": 408
+    },
+    {
+      "text": "///",
+      "line": 409
+    },
+    {
+      "text": "/// For each path in the thread's `folder_paths`, produces a",
+      "line": 410
+    },
+    {
+      "text": "/// [`ThreadItemWorktreeInfo`] with a short display name, full path, and whether",
+      "line": 411
+    },
+    {
+      "text": "/// the worktree is the main checkout or a linked git worktree. When",
+      "line": 412
+    },
+    {
+      "text": "/// multiple main paths exist and a linked worktree's short name alone",
+      "line": 413
+    },
+    {
+      "text": "/// wouldn't identify which main project it belongs to, the main project",
+      "line": 414
+    },
+    {
+      "text": "/// name is prefixed for disambiguation (e.g. `project:feature`).",
+      "line": 415
+    },
+    {
+      "text": "// When the group has multiple main worktree paths and the thread's",
+      "line": 460
+    },
+    {
+      "text": "// folder paths don't all share the same short name, prefix each",
+      "line": 461
+    },
+    {
+      "text": "// linked worktree chip with its main project name so the user knows",
+      "line": 462
+    },
+    {
+      "text": "// which project it belongs to.",
+      "line": 463
+    },
+    {
+      "text": "/// Record of a git worktree that was archived (deleted from disk) when its",
+      "line": 501
+    },
+    {
+      "text": "/// last thread was archived.",
+      "line": 502
+    },
+    {
+      "text": "/// Auto-incrementing primary key.",
+      "line": 504
+    },
+    {
+      "text": "/// Absolute path to the directory of the worktree before it was deleted.",
+      "line": 506
+    },
+    {
+      "text": "/// Used when restoring, to put the recreated worktree back where it was.",
+      "line": 507
+    },
+    {
+      "text": "/// If the path already exists on disk, the worktree is assumed to be",
+      "line": 508
+    },
+    {
+      "text": "/// already restored and is used as-is.",
+      "line": 509
+    },
+    {
+      "text": "/// Absolute path of the main repository (\"main worktree\") that owned this worktree.",
+      "line": 511
+    },
+    {
+      "text": "/// Used when restoring, to reattach the recreated worktree to the correct main repo.",
+      "line": 512
+    },
+    {
+      "text": "/// If the main repo isn't found on disk, unarchiving fails because we only store",
+      "line": 513
+    },
+    {
+      "text": "/// commit hashes, and without the actual git repo being available, we can't restore",
+      "line": 514
+    },
+    {
+      "text": "/// the files.",
+      "line": 515
+    },
+    {
+      "text": "/// Branch that was checked out in the worktree at archive time. `None` if",
+      "line": 517
+    },
+    {
+      "text": "/// the worktree was in detached HEAD state, which isn't supported in Zed, but",
+      "line": 518
+    },
+    {
+      "text": "/// could happen if the user made a detached one outside of Zed.",
+      "line": 519
+    },
+    {
+      "text": "/// On restore, we try to switch to this branch. If that fails (e.g. it's",
+      "line": 520
+    },
+    {
+      "text": "/// checked out elsewhere), we auto-generate a new one.",
+      "line": 521
+    },
+    {
+      "text": "/// SHA of the WIP commit that captures files that were staged (but not yet",
+      "line": 523
+    },
+    {
+      "text": "/// committed) at the time of archiving. This commit can be empty if the",
+      "line": 524
+    },
+    {
+      "text": "/// user had no staged files at the time. It sits directly on top of whatever",
+      "line": 525
+    },
+    {
+      "text": "/// the user's last actual commit was.",
+      "line": 526
+    },
+    {
+      "text": "/// SHA of the WIP commit that captures files that were unstaged (including",
+      "line": 528
+    },
+    {
+      "text": "/// untracked) at the time of archiving. This commit can be empty if the user",
+      "line": 529
+    },
+    {
+      "text": "/// had no unstaged files at the time. It sits on top of `staged_commit_hash`.",
+      "line": 530
+    },
+    {
+      "text": "/// After doing `git reset` past both of these commits, we're back in the state",
+      "line": 531
+    },
+    {
+      "text": "/// we had before archiving, including what was staged, what was unstaged, and",
+      "line": 532
+    },
+    {
+      "text": "/// what was committed.",
+      "line": 533
+    },
+    {
+      "text": "/// SHA of the commit that HEAD pointed at before we created the two WIP",
+      "line": 535
+    },
+    {
+      "text": "/// commits during archival. After resetting past the WIP commits during",
+      "line": 536
+    },
+    {
+      "text": "/// restore, HEAD should land back on this commit. It also serves as a",
+      "line": 537
+    },
+    {
+      "text": "/// pre-restore sanity check (abort if this commit no longer exists in the",
+      "line": 538
+    },
+    {
+      "text": "/// repo) and as a fallback target if the WIP resets fail.",
+      "line": 539
+    },
+    {
+      "text": "/// The store holds all metadata needed to show threads in the sidebar/the archive.",
+      "line": 543
+    },
+    {
+      "text": "///",
+      "line": 544
+    },
+    {
+      "text": "/// Listens to ConversationView events and updates metadata when the root thread changes.",
+      "line": 545
+    },
+    {
+      "text": "/// Override for the test DB name used by `ThreadMetadataStore::init_global`.",
+      "line": 575
+    },
+    {
+      "text": "/// When set as a GPUI global, `init_global` uses this name instead of",
+      "line": 576
+    },
+    {
+      "text": "/// deriving one from the thread name. This prevents data from leaking",
+      "line": 577
+    },
+    {
+      "text": "/// across proptest cases that share a thread name.",
+      "line": 578
+    },
+    {
+      "text": "/// Returns all thread IDs.",
+      "line": 630
+    },
+    {
+      "text": "/// Returns the metadata for a specific thread, if it exists.",
+      "line": 635
+    },
+    {
+      "text": "/// Returns the metadata for a thread identified by its ACP session ID.",
+      "line": 640
+    },
+    {
+      "text": "/// Returns all threads.",
+      "line": 646
+    },
+    {
+      "text": "/// Returns all archived threads.",
+      "line": 661
+    },
+    {
+      "text": "/// Returns all threads for the given path list and remote connection,",
+      "line": 666
+    },
+    {
+      "text": "/// excluding archived threads.",
+      "line": 667
+    },
+    {
+      "text": "///",
+      "line": 668
+    },
+    {
+      "text": "/// When `remote_connection` is `Some`, only threads whose persisted",
+      "line": 669
+    },
+    {
+      "text": "/// `remote_connection` matches by normalized identity are returned.",
+      "line": 670
+    },
+    {
+      "text": "/// When `None`, only local (non-remote) threads are returned.",
+      "line": 671
+    },
+    {
+      "text": "/// Returns threads whose `main_worktree_paths` matches the given path list",
+      "line": 686
+    },
+    {
+      "text": "/// and remote connection, excluding archived threads. This finds threads",
+      "line": 687
+    },
+    {
+      "text": "/// that were opened in a linked worktree but are associated with the given",
+      "line": 688
+    },
+    {
+      "text": "/// main worktree.",
+      "line": 689
+    },
+    {
+      "text": "///",
+      "line": 690
+    },
+    {
+      "text": "/// When `remote_connection` is `Some`, only threads whose persisted",
+      "line": 691
+    },
+    {
+      "text": "/// `remote_connection` matches by normalized identity are returned.",
+      "line": 692
+    },
+    {
+      "text": "/// When `None`, only local (non-remote) threads are returned.",
+      "line": 693
+    },
+    {
+      "text": "/// Set or clear the user-supplied title for a thread.",
+      "line": 753
+    },
+    {
+      "text": "// Drafts may not have a session_id yet; only index by session",
+      "line": 819
+    },
+    {
+      "text": "// when one is present.",
+      "line": 820
+    },
+    {
+      "text": "// Don't overwrite paths for archived threads — the",
+      "line": 879
+    },
+    {
+      "text": "// project may no longer include the worktree that was",
+      "line": 880
+    },
+    {
+      "text": "// removed during the archive flow.",
+      "line": 881
+    },
+    {
+      "text": "// Dropping the Sender triggers cancellation in the background task.",
+      "line": 928
+    },
+    {
+      "text": "/// Updates a thread's `folder_paths` after an archived worktree has been",
+      "line": 952
+    },
+    {
+      "text": "/// restored to disk. The restored worktree may land at a different path",
+      "line": 953
+    },
+    {
+      "text": "/// than it had before archival, so each `(old_path, new_path)` pair in",
+      "line": 954
+    },
+    {
+      "text": "/// `path_replacements` is applied to the thread's stored folder paths.",
+      "line": 955
+    },
+    {
+      "text": "/// Apply a mutation to the worktree paths of all threads whose current",
+      "line": 1012
+    },
+    {
+      "text": "/// `folder_paths` matches `current_folder_paths`, then re-index.",
+      "line": 1013
+    },
+    {
+      "text": "/// When `remote_connection` is provided, only threads with a matching",
+      "line": 1014
+    },
+    {
+      "text": "/// remote connection are affected.",
+      "line": 1015
+    },
+    {
+      "text": "// Collab-hosted threads don't own their metadata locally.",
+      "line": 1323
+    },
+    {
+      "text": "// Draft session IDs may change on reload, so let's not save them until they're valid",
+      "line": 1330
+    },
+    {
+      "text": "// Preserve project-dependent fields for archived threads.",
+      "line": 1351
+    },
+    {
+      "text": "// The worktree may already have been removed from the",
+      "line": 1352
+    },
+    {
+      "text": "// project as part of the archive flow, so re-evaluating",
+      "line": 1353
+    },
+    {
+      "text": "// these from the current project state would yield",
+      "line": 1354
+    },
+    {
+      "text": "// empty/incorrect results.",
+      "line": 1355
+    },
+    {
+      "text": "// Threads without a folder path (e.g. started in an empty",
+      "line": 1370
+    },
+    {
+      "text": "// window) are archived by default so they don't get lost,",
+      "line": 1371
+    },
+    {
+      "text": "// because they won't show up in the sidebar. Users can reload",
+      "line": 1372
+    },
+    {
+      "text": "// them from the archive.",
+      "line": 1373
+    },
+    {
+      "text": "// Draft has been promoted: drop its persisted prompt since the",
+      "line": 1380
+    },
+    {
+      "text": "// promoted thread now owns its prompt state via the native",
+      "line": 1381
+    },
+    {
+      "text": "// agent's thread database.",
+      "line": 1382
+    },
+    {
+      "text": "/// List all sidebar thread metadata, ordered by updated_at descending.",
+      "line": 1539
+    },
+    {
+      "text": "///",
+      "line": 1540
+    },
+    {
+      "text": "/// Only returns threads that have a `session_id`.",
+      "line": 1541
+    },
+    {
+      "text": "/// Upsert metadata for a thread.",
+      "line": 1546
+    },
+    {
+      "text": "///",
+      "line": 1547
+    },
+    {
+      "text": "/// Drafts are persisted with `session_id = None`. They get a real",
+      "line": 1548
+    },
+    {
+      "text": "/// session_id on promotion (when the first message is sent) and",
+      "line": 1549
+    },
+    {
+      "text": "/// then flow through this same upsert path.",
+      "line": 1550
+    },
+    {
+      "text": "/// Delete metadata for a single thread.",
+      "line": 1629
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1865
+    }
+  ],
+  "production_lines": 1865,
+  "production_bytes": 69425,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1866,
+      "end_line": 4476
+    }
+  ]
+}

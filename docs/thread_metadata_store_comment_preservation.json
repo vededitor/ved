@@ -1,0 +1,870 @@
+{
+  "source": "crates/agent_ui/src/thread_metadata_store.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 41,
+      "text": "/// Stable, hyphenated string form suitable for use as a key.",
+      "marker": "thread_metadata_store.rs:L41:C001",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 63,
+      "text": "/// List all sidebar thread metadata from an arbitrary SQLite connection.",
+      "marker": "thread_metadata_store.rs:L63:C002",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 64,
+      "text": "///",
+      "marker": "thread_metadata_store.rs:L64:C003",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 65,
+      "text": "/// This is used to read thread metadata from another release channel's",
+      "marker": "thread_metadata_store.rs:L65:C004",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 66,
+      "text": "/// database without opening a full `ThreadSafeConnection`.",
+      "marker": "thread_metadata_store.rs:L66:C005",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 72,
+      "text": "// Thread import reads the database of another release channel, whose migrations may not have added `delta_clones` yet.",
+      "marker": "thread_metadata_store.rs:L72:C006",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 79,
+      "text": "/// Run the `ThreadMetadataDb` migrations on a raw connection.",
+      "marker": "thread_metadata_store.rs:L79:C007",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 80,
+      "text": "///",
+      "marker": "thread_metadata_store.rs:L80:C008",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 81,
+      "text": "/// This is used in tests to set up the sidebar_threads schema in a",
+      "marker": "thread_metadata_store.rs:L81:C009",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 82,
+      "text": "/// temporary database.",
+      "marker": "thread_metadata_store.rs:L82:C010",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 101,
+      "text": "/// Migrate existing thread metadata from native agent thread store to the new metadata storage.",
+      "marker": "thread_metadata_store.rs:L101:C011",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 102,
+      "text": "/// We skip migrating threads that do not have a project.",
+      "marker": "thread_metadata_store.rs:L102:C012",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 103,
+      "text": "///",
+      "marker": "thread_metadata_store.rs:L103:C013",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 104,
+      "text": "/// TODO: Remove this after N weeks of shipping the sidebar",
+      "marker": "thread_metadata_store.rs:L104:C014",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 112,
+      "text": "// Wait for `ThreadStore`'s initial reload to complete. Without this,",
+      "marker": "thread_metadata_store.rs:L112:C015",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 113,
+      "text": "// reading `entries()` races with the store's async population from",
+      "marker": "thread_metadata_store.rs:L113:C016",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 114,
+      "text": "// disk and usually observes an empty iterator, silently skipping the",
+      "marker": "thread_metadata_store.rs:L114:C017",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 115,
+      "text": "// migration on every launch. The regression test",
+      "marker": "thread_metadata_store.rs:L115:C018",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 116,
+      "text": "// `test_migration_awaits_thread_store_reload` pins this behavior.",
+      "marker": "thread_metadata_store.rs:L116:C019",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 160,
+      "text": "// For each batch of newly-migrated threads, keep the 5 most recent",
+      "marker": "thread_metadata_store.rs:L160:C020",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 161,
+      "text": "// per project unarchived. Previously this was gated on",
+      "marker": "thread_metadata_store.rs:L161:C021",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 162,
+      "text": "// `is_first_migration` (an empty `sidebar_threads`), which meant any",
+      "marker": "thread_metadata_store.rs:L162:C022",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 163,
+      "text": "// subsequent batch of newly-discovered legacy threads got migrated as",
+      "marker": "thread_metadata_store.rs:L163:C023",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 164,
+      "text": "// fully archived. Running the rescue per-batch keeps the behavior",
+      "marker": "thread_metadata_store.rs:L164:C024",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 165,
+      "text": "// idempotent across partial migrations and re-runs.",
+      "marker": "thread_metadata_store.rs:L165:C025",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 185,
+      "text": "// Manually save each entry to the database and call reload, otherwise",
+      "marker": "thread_metadata_store.rs:L185:C026",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 186,
+      "text": "// we'll end up triggering lots of reloads after each save",
+      "marker": "thread_metadata_store.rs:L186:C027",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 347,
+      "text": "/// Lightweight metadata for any thread (native or ACP), enough to populate",
+      "marker": "thread_metadata_store.rs:L347:C028",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 348,
+      "text": "/// the sidebar list and route to the correct load path when clicked.",
+      "marker": "thread_metadata_store.rs:L348:C029",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 355,
+      "text": "/// User-supplied title that takes precedence over `title`. Set when the",
+      "marker": "thread_metadata_store.rs:L355:C030",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 356,
+      "text": "/// user renames a thread, so that subsequent agent-driven title updates",
+      "marker": "thread_metadata_store.rs:L356:C031",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 357,
+      "text": "/// (e.g. from `SessionInfoUpdate`) don't clobber the user's choice.",
+      "marker": "thread_metadata_store.rs:L357:C032",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 361,
+      "text": "/// When a user last interacted to send a message (including queueing).",
+      "marker": "thread_metadata_store.rs:L361:C033",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 362,
+      "text": "/// Doesn't include the time when a queued message is fired.",
+      "marker": "thread_metadata_store.rs:L362:C034",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 370,
+      "text": "/// A thread is a draft until its first message is sent, at which point",
+      "marker": "thread_metadata_store.rs:L370:C035",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 371,
+      "text": "/// it gets an ACP `session_id`.",
+      "marker": "thread_metadata_store.rs:L371:C036",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 408,
+      "text": "/// Derives worktree display info from a thread's stored path list.",
+      "marker": "thread_metadata_store.rs:L408:C037",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 409,
+      "text": "///",
+      "marker": "thread_metadata_store.rs:L409:C038",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 410,
+      "text": "/// For each path in the thread's `folder_paths`, produces a",
+      "marker": "thread_metadata_store.rs:L410:C039",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 411,
+      "text": "/// [`ThreadItemWorktreeInfo`] with a short display name, full path, and whether",
+      "marker": "thread_metadata_store.rs:L411:C040",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 412,
+      "text": "/// the worktree is the main checkout or a linked git worktree. When",
+      "marker": "thread_metadata_store.rs:L412:C041",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 413,
+      "text": "/// multiple main paths exist and a linked worktree's short name alone",
+      "marker": "thread_metadata_store.rs:L413:C042",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 414,
+      "text": "/// wouldn't identify which main project it belongs to, the main project",
+      "marker": "thread_metadata_store.rs:L414:C043",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 415,
+      "text": "/// name is prefixed for disambiguation (e.g. `project:feature`).",
+      "marker": "thread_metadata_store.rs:L415:C044",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 460,
+      "text": "// When the group has multiple main worktree paths and the thread's",
+      "marker": "thread_metadata_store.rs:L460:C045",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 461,
+      "text": "// folder paths don't all share the same short name, prefix each",
+      "marker": "thread_metadata_store.rs:L461:C046",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 462,
+      "text": "// linked worktree chip with its main project name so the user knows",
+      "marker": "thread_metadata_store.rs:L462:C047",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 463,
+      "text": "// which project it belongs to.",
+      "marker": "thread_metadata_store.rs:L463:C048",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 501,
+      "text": "/// Record of a git worktree that was archived (deleted from disk) when its",
+      "marker": "thread_metadata_store.rs:L501:C049",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 502,
+      "text": "/// last thread was archived.",
+      "marker": "thread_metadata_store.rs:L502:C050",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 504,
+      "text": "/// Auto-incrementing primary key.",
+      "marker": "thread_metadata_store.rs:L504:C051",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 506,
+      "text": "/// Absolute path to the directory of the worktree before it was deleted.",
+      "marker": "thread_metadata_store.rs:L506:C052",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 507,
+      "text": "/// Used when restoring, to put the recreated worktree back where it was.",
+      "marker": "thread_metadata_store.rs:L507:C053",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 508,
+      "text": "/// If the path already exists on disk, the worktree is assumed to be",
+      "marker": "thread_metadata_store.rs:L508:C054",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 509,
+      "text": "/// already restored and is used as-is.",
+      "marker": "thread_metadata_store.rs:L509:C055",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 511,
+      "text": "/// Absolute path of the main repository (\"main worktree\") that owned this worktree.",
+      "marker": "thread_metadata_store.rs:L511:C056",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 512,
+      "text": "/// Used when restoring, to reattach the recreated worktree to the correct main repo.",
+      "marker": "thread_metadata_store.rs:L512:C057",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 513,
+      "text": "/// If the main repo isn't found on disk, unarchiving fails because we only store",
+      "marker": "thread_metadata_store.rs:L513:C058",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 514,
+      "text": "/// commit hashes, and without the actual git repo being available, we can't restore",
+      "marker": "thread_metadata_store.rs:L514:C059",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 515,
+      "text": "/// the files.",
+      "marker": "thread_metadata_store.rs:L515:C060",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 517,
+      "text": "/// Branch that was checked out in the worktree at archive time. `None` if",
+      "marker": "thread_metadata_store.rs:L517:C061",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 518,
+      "text": "/// the worktree was in detached HEAD state, which isn't supported in Zed, but",
+      "marker": "thread_metadata_store.rs:L518:C062",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 519,
+      "text": "/// could happen if the user made a detached one outside of Zed.",
+      "marker": "thread_metadata_store.rs:L519:C063",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 520,
+      "text": "/// On restore, we try to switch to this branch. If that fails (e.g. it's",
+      "marker": "thread_metadata_store.rs:L520:C064",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 521,
+      "text": "/// checked out elsewhere), we auto-generate a new one.",
+      "marker": "thread_metadata_store.rs:L521:C065",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 523,
+      "text": "/// SHA of the WIP commit that captures files that were staged (but not yet",
+      "marker": "thread_metadata_store.rs:L523:C066",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 524,
+      "text": "/// committed) at the time of archiving. This commit can be empty if the",
+      "marker": "thread_metadata_store.rs:L524:C067",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 525,
+      "text": "/// user had no staged files at the time. It sits directly on top of whatever",
+      "marker": "thread_metadata_store.rs:L525:C068",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 526,
+      "text": "/// the user's last actual commit was.",
+      "marker": "thread_metadata_store.rs:L526:C069",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 528,
+      "text": "/// SHA of the WIP commit that captures files that were unstaged (including",
+      "marker": "thread_metadata_store.rs:L528:C070",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 529,
+      "text": "/// untracked) at the time of archiving. This commit can be empty if the user",
+      "marker": "thread_metadata_store.rs:L529:C071",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 530,
+      "text": "/// had no unstaged files at the time. It sits on top of `staged_commit_hash`.",
+      "marker": "thread_metadata_store.rs:L530:C072",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 531,
+      "text": "/// After doing `git reset` past both of these commits, we're back in the state",
+      "marker": "thread_metadata_store.rs:L531:C073",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 532,
+      "text": "/// we had before archiving, including what was staged, what was unstaged, and",
+      "marker": "thread_metadata_store.rs:L532:C074",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 533,
+      "text": "/// what was committed.",
+      "marker": "thread_metadata_store.rs:L533:C075",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 535,
+      "text": "/// SHA of the commit that HEAD pointed at before we created the two WIP",
+      "marker": "thread_metadata_store.rs:L535:C076",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 536,
+      "text": "/// commits during archival. After resetting past the WIP commits during",
+      "marker": "thread_metadata_store.rs:L536:C077",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 537,
+      "text": "/// restore, HEAD should land back on this commit. It also serves as a",
+      "marker": "thread_metadata_store.rs:L537:C078",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 538,
+      "text": "/// pre-restore sanity check (abort if this commit no longer exists in the",
+      "marker": "thread_metadata_store.rs:L538:C079",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 539,
+      "text": "/// repo) and as a fallback target if the WIP resets fail.",
+      "marker": "thread_metadata_store.rs:L539:C080",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 543,
+      "text": "/// The store holds all metadata needed to show threads in the sidebar/the archive.",
+      "marker": "thread_metadata_store.rs:L543:C081",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 544,
+      "text": "///",
+      "marker": "thread_metadata_store.rs:L544:C082",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 545,
+      "text": "/// Listens to ConversationView events and updates metadata when the root thread changes.",
+      "marker": "thread_metadata_store.rs:L545:C083",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 575,
+      "text": "/// Override for the test DB name used by `ThreadMetadataStore::init_global`.",
+      "marker": "thread_metadata_store.rs:L575:C084",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 576,
+      "text": "/// When set as a GPUI global, `init_global` uses this name instead of",
+      "marker": "thread_metadata_store.rs:L576:C085",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 577,
+      "text": "/// deriving one from the thread name. This prevents data from leaking",
+      "marker": "thread_metadata_store.rs:L577:C086",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 578,
+      "text": "/// across proptest cases that share a thread name.",
+      "marker": "thread_metadata_store.rs:L578:C087",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 630,
+      "text": "/// Returns all thread IDs.",
+      "marker": "thread_metadata_store.rs:L630:C088",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 635,
+      "text": "/// Returns the metadata for a specific thread, if it exists.",
+      "marker": "thread_metadata_store.rs:L635:C089",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 640,
+      "text": "/// Returns the metadata for a thread identified by its ACP session ID.",
+      "marker": "thread_metadata_store.rs:L640:C090",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 646,
+      "text": "/// Returns all threads.",
+      "marker": "thread_metadata_store.rs:L646:C091",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 661,
+      "text": "/// Returns all archived threads.",
+      "marker": "thread_metadata_store.rs:L661:C092",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 666,
+      "text": "/// Returns all threads for the given path list and remote connection,",
+      "marker": "thread_metadata_store.rs:L666:C093",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 667,
+      "text": "/// excluding archived threads.",
+      "marker": "thread_metadata_store.rs:L667:C094",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 668,
+      "text": "///",
+      "marker": "thread_metadata_store.rs:L668:C095",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 669,
+      "text": "/// When `remote_connection` is `Some`, only threads whose persisted",
+      "marker": "thread_metadata_store.rs:L669:C096",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 670,
+      "text": "/// `remote_connection` matches by normalized identity are returned.",
+      "marker": "thread_metadata_store.rs:L670:C097",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 671,
+      "text": "/// When `None`, only local (non-remote) threads are returned.",
+      "marker": "thread_metadata_store.rs:L671:C098",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 686,
+      "text": "/// Returns threads whose `main_worktree_paths` matches the given path list",
+      "marker": "thread_metadata_store.rs:L686:C099",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 687,
+      "text": "/// and remote connection, excluding archived threads. This finds threads",
+      "marker": "thread_metadata_store.rs:L687:C100",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 688,
+      "text": "/// that were opened in a linked worktree but are associated with the given",
+      "marker": "thread_metadata_store.rs:L688:C101",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 689,
+      "text": "/// main worktree.",
+      "marker": "thread_metadata_store.rs:L689:C102",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 690,
+      "text": "///",
+      "marker": "thread_metadata_store.rs:L690:C103",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 691,
+      "text": "/// When `remote_connection` is `Some`, only threads whose persisted",
+      "marker": "thread_metadata_store.rs:L691:C104",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 692,
+      "text": "/// `remote_connection` matches by normalized identity are returned.",
+      "marker": "thread_metadata_store.rs:L692:C105",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 693,
+      "text": "/// When `None`, only local (non-remote) threads are returned.",
+      "marker": "thread_metadata_store.rs:L693:C106",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 753,
+      "text": "/// Set or clear the user-supplied title for a thread.",
+      "marker": "thread_metadata_store.rs:L753:C107",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 819,
+      "text": "// Drafts may not have a session_id yet; only index by session",
+      "marker": "thread_metadata_store.rs:L819:C108",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 820,
+      "text": "// when one is present.",
+      "marker": "thread_metadata_store.rs:L820:C109",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 879,
+      "text": "// Don't overwrite paths for archived threads — the",
+      "marker": "thread_metadata_store.rs:L879:C110",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 880,
+      "text": "// project may no longer include the worktree that was",
+      "marker": "thread_metadata_store.rs:L880:C111",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 881,
+      "text": "// removed during the archive flow.",
+      "marker": "thread_metadata_store.rs:L881:C112",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 928,
+      "text": "// Dropping the Sender triggers cancellation in the background task.",
+      "marker": "thread_metadata_store.rs:L928:C113",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 952,
+      "text": "/// Updates a thread's `folder_paths` after an archived worktree has been",
+      "marker": "thread_metadata_store.rs:L952:C114",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 953,
+      "text": "/// restored to disk. The restored worktree may land at a different path",
+      "marker": "thread_metadata_store.rs:L953:C115",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 954,
+      "text": "/// than it had before archival, so each `(old_path, new_path)` pair in",
+      "marker": "thread_metadata_store.rs:L954:C116",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 955,
+      "text": "/// `path_replacements` is applied to the thread's stored folder paths.",
+      "marker": "thread_metadata_store.rs:L955:C117",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1012,
+      "text": "/// Apply a mutation to the worktree paths of all threads whose current",
+      "marker": "thread_metadata_store.rs:L1012:C118",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1013,
+      "text": "/// `folder_paths` matches `current_folder_paths`, then re-index.",
+      "marker": "thread_metadata_store.rs:L1013:C119",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1014,
+      "text": "/// When `remote_connection` is provided, only threads with a matching",
+      "marker": "thread_metadata_store.rs:L1014:C120",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1015,
+      "text": "/// remote connection are affected.",
+      "marker": "thread_metadata_store.rs:L1015:C121",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1323,
+      "text": "// Collab-hosted threads don't own their metadata locally.",
+      "marker": "thread_metadata_store.rs:L1323:C122",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1330,
+      "text": "// Draft session IDs may change on reload, so let's not save them until they're valid",
+      "marker": "thread_metadata_store.rs:L1330:C123",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1351,
+      "text": "// Preserve project-dependent fields for archived threads.",
+      "marker": "thread_metadata_store.rs:L1351:C124",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1352,
+      "text": "// The worktree may already have been removed from the",
+      "marker": "thread_metadata_store.rs:L1352:C125",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1353,
+      "text": "// project as part of the archive flow, so re-evaluating",
+      "marker": "thread_metadata_store.rs:L1353:C126",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1354,
+      "text": "// these from the current project state would yield",
+      "marker": "thread_metadata_store.rs:L1354:C127",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1355,
+      "text": "// empty/incorrect results.",
+      "marker": "thread_metadata_store.rs:L1355:C128",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1370,
+      "text": "// Threads without a folder path (e.g. started in an empty",
+      "marker": "thread_metadata_store.rs:L1370:C129",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1371,
+      "text": "// window) are archived by default so they don't get lost,",
+      "marker": "thread_metadata_store.rs:L1371:C130",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1372,
+      "text": "// because they won't show up in the sidebar. Users can reload",
+      "marker": "thread_metadata_store.rs:L1372:C131",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1373,
+      "text": "// them from the archive.",
+      "marker": "thread_metadata_store.rs:L1373:C132",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1380,
+      "text": "// Draft has been promoted: drop its persisted prompt since the",
+      "marker": "thread_metadata_store.rs:L1380:C133",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1381,
+      "text": "// promoted thread now owns its prompt state via the native",
+      "marker": "thread_metadata_store.rs:L1381:C134",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1382,
+      "text": "// agent's thread database.",
+      "marker": "thread_metadata_store.rs:L1382:C135",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1539,
+      "text": "/// List all sidebar thread metadata, ordered by updated_at descending.",
+      "marker": "thread_metadata_store.rs:L1539:C136",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1540,
+      "text": "///",
+      "marker": "thread_metadata_store.rs:L1540:C137",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1541,
+      "text": "/// Only returns threads that have a `session_id`.",
+      "marker": "thread_metadata_store.rs:L1541:C138",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1546,
+      "text": "/// Upsert metadata for a thread.",
+      "marker": "thread_metadata_store.rs:L1546:C139",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1547,
+      "text": "///",
+      "marker": "thread_metadata_store.rs:L1547:C140",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1548,
+      "text": "/// Drafts are persisted with `session_id = None`. They get a real",
+      "marker": "thread_metadata_store.rs:L1548:C141",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1549,
+      "text": "/// session_id on promotion (when the first message is sent) and",
+      "marker": "thread_metadata_store.rs:L1549:C142",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1550,
+      "text": "/// then flow through this same upsert path.",
+      "marker": "thread_metadata_store.rs:L1550:C143",
+      "v_file": "threadmetadatastore/source_comments.v"
+    },
+    {
+      "source_line": 1629,
+      "text": "/// Delete metadata for a single thread.",
+      "marker": "thread_metadata_store.rs:L1629:C144",
+      "v_file": "threadmetadatastore/source_comments.v"
+    }
+  ]
+}

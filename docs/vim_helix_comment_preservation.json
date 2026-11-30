@@ -1,0 +1,941 @@
+{
+  "source": "crates/vim/src/helix.rs",
+  "comments": [
+    {
+      "source_line": 35,
+      "text": "/// Yanks the current selection or character if no selection.",
+      "marker": "helix.rs:L35:C001",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 37,
+      "text": "/// Inserts at the beginning of the selection.",
+      "marker": "helix.rs:L37:C002",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 39,
+      "text": "/// Appends at the end of the selection.",
+      "marker": "helix.rs:L39:C003",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 41,
+      "text": "/// Inserts at the end of the current Helix cursor line.",
+      "marker": "helix.rs:L41:C004",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 43,
+      "text": "/// Goes to the location of the last modification.",
+      "marker": "helix.rs:L43:C005",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 45,
+      "text": "/// Goes to the line specified by the count.",
+      "marker": "helix.rs:L45:C006",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 47,
+      "text": "/// Select entire line or multiple lines, extending downwards.",
+      "marker": "helix.rs:L47:C007",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 49,
+      "text": "/// Select all matches of a given pattern within the current selection.",
+      "marker": "helix.rs:L49:C008",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 51,
+      "text": "/// Removes all but the one selection that was created last.",
+      "marker": "helix.rs:L51:C009",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 52,
+      "text": "/// `Newest` can eventually be `Primary`.",
+      "marker": "helix.rs:L52:C010",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 54,
+      "text": "/// Copies all selections below.",
+      "marker": "helix.rs:L54:C011",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 56,
+      "text": "/// Copies all selections above.",
+      "marker": "helix.rs:L56:C012",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 58,
+      "text": "/// Delete the selection and enter edit mode.",
+      "marker": "helix.rs:L58:C013",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 60,
+      "text": "/// Delete the selection and enter edit mode, without yanking the selection.",
+      "marker": "helix.rs:L60:C014",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 62,
+      "text": "/// Replace the selection with the contents of the default register (`R`).",
+      "marker": "helix.rs:L62:C015",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 64,
+      "text": "/// Activate Helix-style word jump labels.",
+      "marker": "helix.rs:L64:C016",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 66,
+      "text": "/// Select the next match for the current search query.",
+      "marker": "helix.rs:L66:C017",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 68,
+      "text": "/// Select the previous match for the current search query.",
+      "marker": "helix.rs:L68:C018",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 70,
+      "text": "/// Trim leading and trailing whitespace from each selection.",
+      "marker": "helix.rs:L70:C019",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 71,
+      "text": "/// Originally-empty selections (cursors) are dropped before trimming.",
+      "marker": "helix.rs:L71:C020",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 130,
+      "text": "/// Returns column 0 of the document's first line, imitating `gg` in Helix.",
+      "marker": "helix.rs:L130:C021",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 131,
+      "text": "///",
+      "marker": "helix.rs:L131:C022",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 132,
+      "text": "/// With a count, Helix treats it as a (1-based) line number, so a count of `n`",
+      "marker": "helix.rs:L132:C023",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 133,
+      "text": "/// targets buffer row `n - 1`, clamped to the last line.",
+      "marker": "helix.rs:L133:C024",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 142,
+      "text": "/// Returns column 0 of the document's last line, imitating `ge` in Helix.",
+      "marker": "helix.rs:L142:C025",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 143,
+      "text": "///",
+      "marker": "helix.rs:L143:C026",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 144,
+      "text": "/// Helix ignores any count for `ge`, so it is not taken here.",
+      "marker": "helix.rs:L144:C027",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 179,
+      "text": "// our motions assume the current character is after the cursor,",
+      "marker": "helix.rs:L179:C028",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 180,
+      "text": "// but in (forward) visual mode the current character is just",
+      "marker": "helix.rs:L180:C029",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 181,
+      "text": "// before the end of the selection.",
+      "marker": "helix.rs:L181:C030",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 191,
+      "text": "// EndOfLine positions after the last character, but in",
+      "marker": "helix.rs:L191:C031",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 192,
+      "text": "// helix visual mode we want the selection to end ON the",
+      "marker": "helix.rs:L192:C032",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 193,
+      "text": "// last character. Adjust left here so the subsequent",
+      "marker": "helix.rs:L193:C033",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 194,
+      "text": "// right-expansion (below) includes the last char without",
+      "marker": "helix.rs:L194:C034",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 195,
+      "text": "// spilling into the newline.",
+      "marker": "helix.rs:L195:C035",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 208,
+      "text": "// Going to next word start is special cased",
+      "marker": "helix.rs:L208:C036",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 209,
+      "text": "// since Vim differs from Helix in that motion",
+      "marker": "helix.rs:L209:C037",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 210,
+      "text": "// Vim: `w` goes to the first character of a word",
+      "marker": "helix.rs:L210:C038",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 211,
+      "text": "// Helix: `w` goes to the character before a word",
+      "marker": "helix.rs:L211:C039",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 243,
+      "text": "// ensure the current character is included in the selection.",
+      "marker": "helix.rs:L243:C040",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 250,
+      "text": "// vim always ensures the anchor character stays selected.",
+      "marker": "helix.rs:L250:C041",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 251,
+      "text": "// if our selection has reversed, we need to move the opposite end",
+      "marker": "helix.rs:L251:C042",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 252,
+      "text": "// to ensure the anchor is still selected.",
+      "marker": "helix.rs:L252:C043",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 263,
+      "text": "/// Updates all selections based on where the cursors are.",
+      "marker": "helix.rs:L263:C044",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 269,
+      "text": "// the start of the cursor",
+      "marker": "helix.rs:L269:C045",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 336,
+      "text": "// The original cursor was one character wide,",
+      "marker": "helix.rs:L336:C046",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 337,
+      "text": "// but the search starts from the left side of it,",
+      "marker": "helix.rs:L337:C047",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 338,
+      "text": "// so to include that space the selection must end one character to the right.",
+      "marker": "helix.rs:L338:C048",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 415,
+      "text": "/// When `reversed` is true (used with `helix_find_range_backward`), the",
+      "marker": "helix.rs:L415:C049",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 416,
+      "text": "/// `left` and `right` characters are yielded in reverse text order, so the",
+      "marker": "helix.rs:L416:C050",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 417,
+      "text": "/// camelCase transition check must be flipped accordingly.",
+      "marker": "helix.rs:L417:C051",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 440,
+      "text": "/// When `reversed` is true (used with `helix_find_range_backward`), the",
+      "marker": "helix.rs:L440:C052",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 441,
+      "text": "/// `left` and `right` characters are yielded in reverse text order, so the",
+      "marker": "helix.rs:L441:C053",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 442,
+      "text": "/// camelCase transition check must be flipped accordingly.",
+      "marker": "helix.rs:L442:C054",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 489,
+      "text": "// The subword motions implementation is based off of the same",
+      "marker": "helix.rs:L489:C055",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 490,
+      "text": "// commands present in Helix itself, namely:",
+      "marker": "helix.rs:L490:C056",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 491,
+      "text": "//",
+      "marker": "helix.rs:L491:C057",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 492,
+      "text": "// * `move_next_sub_word_start`",
+      "marker": "helix.rs:L492:C058",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 493,
+      "text": "// * `move_next_sub_word_end`",
+      "marker": "helix.rs:L493:C059",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 494,
+      "text": "// * `move_prev_sub_word_start`",
+      "marker": "helix.rs:L494:C060",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 495,
+      "text": "// * `move_prev_sub_word_end`",
+      "marker": "helix.rs:L495:C061",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 532,
+      "text": "// In Helix mode, EndOfLine should position cursor ON the last character,",
+      "marker": "helix.rs:L532:C062",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 533,
+      "text": "// not after it. We therefore need special handling for it.",
+      "marker": "helix.rs:L533:C063",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 549,
+      "text": "// Move left by one character to position on the last character",
+      "marker": "helix.rs:L549:C064",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 599,
+      "text": "// The original cursor was one character wide,",
+      "marker": "helix.rs:L599:C065",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 600,
+      "text": "// but the search started from the left side of it,",
+      "marker": "helix.rs:L600:C066",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 601,
+      "text": "// so to include that space the selection must end one character to the right.",
+      "marker": "helix.rs:L601:C067",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 618,
+      "text": "// If no selection, expand to current character (like 'v' does)",
+      "marker": "helix.rs:L618:C068",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 639,
+      "text": "// Yank the selection(s)",
+      "marker": "helix.rs:L639:C069",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 649,
+      "text": "// Drop back to normal mode after yanking",
+      "marker": "helix.rs:L649:C070",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 658,
+      "text": "// In helix normal mode, move cursor to start of selection and collapse",
+      "marker": "helix.rs:L658:C071",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 765,
+      "text": "/// Helix-specific implementation of `shift-a` that accounts for Helix's",
+      "marker": "helix.rs:L765:C072",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 766,
+      "text": "/// selection model, where selecting a line with `x` creates a selection",
+      "marker": "helix.rs:L766:C073",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 767,
+      "text": "/// from column 0 of the current row to column 0 of the next row, so the",
+      "marker": "helix.rs:L767:C074",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 768,
+      "text": "/// default [`vim::normal::InsertEndOfLine`] would move the cursor to the",
+      "marker": "helix.rs:L768:C075",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 769,
+      "text": "/// end of the wrong line.",
+      "marker": "helix.rs:L769:C076",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 793,
+      "text": "/// Replace each selection with the contents of the default",
+      "marker": "helix.rs:L793:C077",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 794,
+      "text": "/// register (or an explicitly selected register)",
+      "marker": "helix.rs:L794:C078",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 887,
+      "text": "// Restore selections based on original info",
+      "marker": "helix.rs:L887:C079",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 949,
+      "text": "// Start always goes to column 0 of the first selected line",
+      "marker": "helix.rs:L949:C080",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 953,
+      "text": "// Check if cursor is on empty line by checking first character",
+      "marker": "helix.rs:L953:C081",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1050,
+      "text": "// All selections were empty or entirely whitespace. Match Helix's",
+      "marker": "helix.rs:L1050:C082",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1051,
+      "text": "// fallback: `collapse_selection` followed by `keep_primary_selection`.",
+      "marker": "helix.rs:L1051:C083",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1052,
+      "text": "// Take the newest selection and collapse it to a one-char cursor at",
+      "marker": "helix.rs:L1052:C084",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1053,
+      "text": "// the head (head - 1 for a forward, non-empty selection; head as-is",
+      "marker": "helix.rs:L1053:C085",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1054,
+      "text": "// otherwise).",
+      "marker": "helix.rs:L1054:C086",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1091,
+      "text": "// If the selection starts and ends on a newline, we exclude the last one.",
+      "marker": "helix.rs:L1091:C087",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1208,
+      "text": "// Vim normal mode treats jump-to-word as a cursor motion, while Helix",
+      "marker": "helix.rs:L1208:C088",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1209,
+      "text": "// normal mode treats the cursor as a single-character selection.",
+      "marker": "helix.rs:L1209:C089",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1211,
+      "text": "// Vim visual mode extends like a motion, so the cursor stops at the",
+      "marker": "helix.rs:L1211:C090",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1212,
+      "text": "// same word boundary as normal mode instead of selecting the word.",
+      "marker": "helix.rs:L1212:C091",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1275,
+      "text": "// Get the primary cursor position for alternating forward/backward labeling",
+      "marker": "helix.rs:L1275:C092",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1342,
+      "text": "// First pass: collect all word candidates without assigning labels",
+      "marker": "helix.rs:L1342:C093",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1351,
+      "text": "// Now assign labels and build UI data",
+      "marker": "helix.rs:L1351:C094",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1379,
+      "text": "// Monospace fonts: the label always matches the width of the first two characters,",
+      "marker": "helix.rs:L1379:C095",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1380,
+      "text": "// so no per-word measurement is needed.",
+      "marker": "helix.rs:L1380:C096",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1381,
+      "text": "// Proportional fonts: a label like \"mw\" can be wider than a short word like \"if\",",
+      "marker": "helix.rs:L1381:C097",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1382,
+      "text": "// so we hide enough of the word (and possibly trailing whitespace) to make room,",
+      "marker": "helix.rs:L1382:C098",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1383,
+      "text": "// or shift the label left into preceding whitespace.",
+      "marker": "helix.rs:L1383:C099",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1465,
+      "text": "// Handle word at end of buffer",
+      "marker": "helix.rs:L1465:C100",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1528,
+      "text": "// word_end is exclusive, so points at the following delimiter should not skip the word.",
+      "marker": "helix.rs:L1528:C101",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1549,
+      "text": "/// Interleave candidates so forward targets get even label indices (aa, ac, ae...)",
+      "marker": "helix.rs:L1549:C102",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1550,
+      "text": "/// and backward targets get odd indices (ab, ad, af...), matching Helix's algorithm.",
+      "marker": "helix.rs:L1550:C103",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1551,
+      "text": "/// This keeps the earliest label assignments close to the cursor in both directions.",
+      "marker": "helix.rs:L1551:C104",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1628,
+      "text": "/// Fit a jump label over a word in a proportional font.",
+      "marker": "helix.rs:L1628:C105",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1629,
+      "text": "///",
+      "marker": "helix.rs:L1629:C106",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1630,
+      "text": "/// Prefer fitting within the word itself, using available whitespace to the left",
+      "marker": "helix.rs:L1630:C107",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1631,
+      "text": "/// before consuming trailing whitespace after the word. If the label still cannot",
+      "marker": "helix.rs:L1631:C108",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1632,
+      "text": "/// fit cleanly, allow a small amount of scaling.",
+      "marker": "helix.rs:L1632:C109",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1676,
+      "text": "// Jump candidates always contain at least two word characters, and the initial",
+      "marker": "helix.rs:L1676:C110",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1677,
+      "text": "// scan above always measures through that second character before we read the width.",
+      "marker": "helix.rs:L1677:C111",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1740,
+      "text": "// Between tokens leave a small gap so the label doesn't touch the previous word;",
+      "marker": "helix.rs:L1740:C112",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1741,
+      "text": "// for line-leading indentation the full width is safe.",
+      "marker": "helix.rs:L1741:C113",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1789,
+      "text": "// Keep at least one whitespace character visible so adjacent labels",
+      "marker": "helix.rs:L1789:C114",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1790,
+      "text": "// remain visually separated.",
+      "marker": "helix.rs:L1790:C115",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1795,
+      "text": "// Next token is punctuation or end-of-range — safe to hide all whitespace.",
+      "marker": "helix.rs:L1795:C116",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1822,
+      "text": "/// A word candidate for jump labels, before label assignment.",
+      "marker": "helix.rs:L1822:C117",
+      "v_files": [
+        "vimhelix/source_comments.v"
+      ]
+    }
+  ]
+}

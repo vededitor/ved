@@ -1,0 +1,32 @@
+module main
+import sync.arc
+__global released = 0
+struct Resource implements Owned, Drop {
+ value int
+}
+@[markused]
+fn (mut r Resource) drop() { released++ }
+struct State implements Owned {
+mut:
+ count int
+ resources []Resource
+}
+struct Core implements Owned, Drop {
+ state shared State
+}
+@[markused]
+fn (mut core Core) drop() { dispose(mut core) }
+fn dispose(mut core Core) { lock core.state { core.state.resources.clear() } }
+fn main() {
+ run()
+ println(released)
+}
+fn run() {
+ core := arc.new(Core{state: State{resources: [Resource{value: 7}]}})
+ other := core.clone()
+ borrowed := other.get()
+ lock borrowed.state {
+  borrowed.state.count++
+  println(borrowed.state.count)
+ }
+}

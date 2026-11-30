@@ -1,0 +1,110 @@
+{
+  "module": "threadmetadatastore",
+  "mode": "-ownership",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "positive": {
+    "fixture": "borrow_clone_release_positive.v",
+    "compiled": true,
+    "executed": true,
+    "assertions": [
+      "direct borrowed read",
+      "clone retains allocation",
+      "consumed clone releases one owner",
+      "pending database task retains connection",
+      "last owner releases native resource exactly once",
+      "weak upgrade stops after final release"
+    ]
+  },
+  "negative_compile_checks": [
+    {
+      "case": "metadata_move",
+      "fixture": "metadata_move.v",
+      "expected_line": 8,
+      "expected_diagnostic": "moved value",
+      "exit_code": 1,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "metadata_move.v",
+          "line": 8,
+          "column": 34,
+          "message": "use of moved value: `row`; move occurs because `row` has type `threadmetadatastore.ThreadMetadata`, which does not implement `Copy`; value moved into function `threadmetadatastore.db_save`; consider cloning the value"
+        },
+        {
+          "file": "metadata_move.v",
+          "line": 8,
+          "column": 33,
+          "message": "use of moved value: `row`; move occurs because `row` has type `threadmetadatastore.ThreadMetadata`, which does not implement `Copy`; value moved into function `threadmetadatastore.db_save`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "operation_batch_move",
+      "fixture": "operation_batch_move.v",
+      "expected_line": 6,
+      "expected_diagnostic": "moved value",
+      "exit_code": 1,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "operation_batch_move.v",
+          "line": 6,
+          "column": 10,
+          "message": "use of moved value: `operations`; move occurs because `operations` has type `[]threadmetadatastore.DbOperation`, which does not implement `Copy`; value moved into function `threadmetadatastore.dedup_db_operations`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "task_move",
+      "fixture": "task_move.v",
+      "expected_line": 9,
+      "expected_diagnostic": "moved value",
+      "exit_code": 1,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "task_move.v",
+          "line": 9,
+          "column": 35,
+          "message": "use of moved value: `pending`; move occurs because `pending` has type `threadmetadatastore.DbTask`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "file": "task_move.v",
+          "line": 9,
+          "column": 34,
+          "message": "use of moved value: `pending`; move occurs because `pending` has type `threadmetadatastore.DbTask`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "borrow_live_during_move",
+      "fixture": "borrow_live_during_move.v",
+      "expected_line": 7,
+      "expected_diagnostic": "because it is borrowed",
+      "exit_code": 1,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "borrow_live_during_move.v",
+          "line": 7,
+          "column": 10,
+          "message": "cannot move `owner.owner.inner.value` because `owner` is borrowed by `borrowed`"
+        },
+        {
+          "file": "borrow_live_during_move.v",
+          "line": 7,
+          "column": 10,
+          "message": "cannot move `owner` because it is borrowed by `borrowed`"
+        }
+      ]
+    }
+  ],
+  "additional_positive": "scripts/test_threadmetadatastore.sh; 14 focused behavior functions"
+}

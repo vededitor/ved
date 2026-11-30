@@ -47,7 +47,7 @@ def mask_rust(text):
     return ''.join(chars),comments
 
 
-def inventory(path, include_production_suffix=False, include_const_fns=False, classify_nested_test_cfg=False):
+def inventory(path, include_production_suffix=False, include_const_fns=False, classify_nested_test_cfg=False, include_qualified_fns=False):
     original=Path(path).read_text()
     marker=re.search(r'^#\[cfg\(test\)\]\s*\n(?:pub(?:\([^)]*\))?\s+)?mod tests\b', original, re.M)
     production=original if include_production_suffix else (original[:marker.start()] if marker else original)
@@ -86,7 +86,15 @@ def inventory(path, include_production_suffix=False, include_const_fns=False, cl
         impls.append((m.start(),pairs[begin],header,test_only))
     records=[]
     qualifier=r'(?:const\s+)?' if include_const_fns else ''
-    pattern=r'^\s*(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?'+qualifier+r'fn\s+(\w+)'
+    if include_qualified_fns:
+        # ABI string literals have already been masked to whitespace. Keep
+        # qualifiers in place so source lines, owners and comments are exact.
+        qualifiers=['async','unsafe','safe','extern']
+        if include_const_fns:qualifiers.append('const')
+        qualifier=r'(?:(?:'+'|'.join(qualifiers)+r')\s+)*'
+        pattern=r'^\s*(?:pub(?:\([^)]*\))?\s+)?'+qualifier+r'fn\s+(\w+)'
+    else:
+        pattern=r'^\s*(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?'+qualifier+r'fn\s+(\w+)'
     for match in re.finditer(pattern,code,re.M):
         if include_production_suffix and any(a<match.start()<b for a,b in test_modules):continue
         # Semicolons inside array return types, e.g. [&Dock; 3], are not
@@ -118,6 +126,8 @@ def inventory(path, include_production_suffix=False, include_const_fns=False, cl
         result['includes_const_functions']=True
     if classify_nested_test_cfg:
         result['classifies_nested_test_cfg']=True
+    if include_qualified_fns:
+        result['includes_qualified_functions']=True
     if include_production_suffix:
         spans=[];cursor=0
         for begin,end in sorted(test_module_spans):
@@ -137,5 +147,6 @@ if __name__=='__main__':
     parser.add_argument('--include-production-suffix',action='store_true',help='Exclude inline test modules in place and include production functions after them.')
     parser.add_argument('--include-const-fns',action='store_true',help='Also record const functions without changing older inventories by default.')
     parser.add_argument('--classify-nested-test-cfg',action='store_true',help='Recognize test-required cfg(all(test, ...)) guards without changing older inventories by default.')
+    parser.add_argument('--include-qualified-fns',action='store_true',help='Also record unsafe and extern-ABI functions without changing older inventories by default.')
     args=parser.parse_args()
-    print(json.dumps(inventory(args.path,args.include_production_suffix,args.include_const_fns,args.classify_nested_test_cfg),indent=2,ensure_ascii=False))
+    print(json.dumps(inventory(args.path,args.include_production_suffix,args.include_const_fns,args.classify_nested_test_cfg,args.include_qualified_fns),indent=2,ensure_ascii=False))

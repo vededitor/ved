@@ -1,0 +1,3069 @@
+{
+  "file": "crates/gpui_macos/src/window.rs",
+  "production_last_line": 4389,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "build_classes",
+      "source_line": 104,
+      "end_line": 311,
+      "test_only": false,
+      "body_comments": [
+        "// Suppress beep on keystrokes with modifier keys."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "window_state_archiver_will_encode_object",
+      "source_line": 313,
+      "end_line": 337,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: `object` is whatever AppKit hands the delegate during archiving; we only send it",
+        "// `isKindOfClass:` with valid class arguments, which is safe for any Objective-C object."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "window_state_unarchiver_restoration_options",
+      "source_line": 339,
+      "end_line": 366,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: we look the class up by name and only send it `alloc`/`init`/`autorelease`, all of",
+        "// which have the standard `-> id` signature. Returning `nil` when the class is absent is valid."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "convert_mouse_position",
+      "source_line": 368,
+      "end_line": 374,
+      "test_only": false,
+      "body_comments": [
+        "// macOS screen coordinates are relative to bottom left"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "set_active_window_cursor_style",
+      "source_line": 376,
+      "end_line": 412,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: The caller guarantees AppKit main-thread access. `is_gpui_window` ensures the",
+        "// window has our WINDOW_STATE_IVAR before reading it."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_window_class",
+      "source_line": 414,
+      "end_line": 545,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "push_simple_fullscreen_presentation_options",
+      "source_line": 585,
+      "end_line": 603,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "pop_simple_fullscreen_presentation_options",
+      "source_line": 605,
+      "end_line": 620,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "apply_simple_fullscreen_plan",
+      "source_line": 622,
+      "end_line": 647,
+      "test_only": false,
+      "body_comments": [
+        "// Changing the style mask makes AppKit resign the window's key status and",
+        "// first responder, so keyboard input stops reaching the editor. Re-make the",
+        "// window key and restore the GPUI view as first responder."
+      ]
+    },
+    {
+      "rust_owner": "impl MacWindowState",
+      "rust_name": "move_traffic_light",
+      "source_line": 720,
+      "end_line": 782,
+      "test_only": false,
+      "body_comments": [
+        "// AppKit can recreate standard buttons, so fetch the live views for each layout pass."
+      ]
+    },
+    {
+      "rust_owner": "impl MacWindowState",
+      "rust_name": "update_native_titlebar_visibility",
+      "source_line": 784,
+      "end_line": 794,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MacWindowState",
+      "rust_name": "apply_fullscreen_titlebar_opacity",
+      "source_line": 796,
+      "end_line": 808,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MacWindowState",
+      "rust_name": "restore_windowed_titlebar_transparency",
+      "source_line": 810,
+      "end_line": 822,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MacWindowState",
+      "rust_name": "capture_traffic_light_frames",
+      "source_line": 824,
+      "end_line": 834,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MacWindowState",
+      "rust_name": "native_window",
+      "source_line": 836,
+      "end_line": 840,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: `MacWindow::open` initializes this pointer with an `NSWindow` or `NSPanel` instance.",
+        "// Both types can be borrowed as `NSWindow`."
+      ]
+    },
+    {
+      "rust_owner": "impl MacWindowState",
+      "rust_name": "traffic_light_buttons",
+      "source_line": 842,
+      "end_line": 849,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MacWindowState",
+      "rust_name": "titlebar_container",
+      "source_line": 851,
+      "end_line": 858,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: `close_button` comes from AppKit's `standardWindowButton(_:)`.",
+        "// Although `superview` is unsafe, objc2 returns each result as `Retained<NSView>`."
+      ]
+    },
+    {
+      "rust_owner": "impl MacWindowState",
+      "rust_name": "restore_traffic_light",
+      "source_line": 860,
+      "end_line": 879,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MacWindowState",
+      "rust_name": "start_display_link",
+      "source_line": 881,
+      "end_line": 908,
+      "test_only": false,
+      "body_comments": [
+        "// AppKit can temporarily report no screen while displays are being reconfigured."
+      ]
+    },
+    {
+      "rust_owner": "impl MacWindowState",
+      "rust_name": "stop_display_link",
+      "source_line": 910,
+      "end_line": 916,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MacWindowState",
+      "rust_name": "is_maximized",
+      "source_line": 918,
+      "end_line": 930,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MacWindowState",
+      "rust_name": "rect_to_size",
+      "source_line": 919,
+      "end_line": 922,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MacWindowState",
+      "rust_name": "is_fullscreen",
+      "source_line": 932,
+      "end_line": 936,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MacWindowState",
+      "rust_name": "toggle_simple_fullscreen",
+      "source_line": 938,
+      "end_line": 960,
+      "test_only": false,
+      "body_comments": [
+        "// If the window is in native fullscreen, simple fullscreen would conflict",
+        "// with AppKit's own fullscreen handling, so ignore the request."
+      ]
+    },
+    {
+      "rust_owner": "impl MacWindowState",
+      "rust_name": "bounds",
+      "source_line": 962,
+      "end_line": 983,
+      "test_only": false,
+      "body_comments": [
+        "// Flip the y coordinate to be top-left origin"
+      ]
+    },
+    {
+      "rust_owner": "impl MacWindowState",
+      "rust_name": "content_size",
+      "source_line": 985,
+      "end_line": 991,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MacWindowState",
+      "rust_name": "scale_factor",
+      "source_line": 993,
+      "end_line": 995,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MacWindowState",
+      "rust_name": "window_bounds",
+      "source_line": 997,
+      "end_line": 1005,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MacWindow",
+      "rust_name": "open",
+      "source_line": 1017,
+      "end_line": 1397,
+      "test_only": false,
+      "body_comments": [
+        "// `AnchoredPopup` is rejected in `MacPlatform::open_window`, grouped here only",
+        "// for exhaustiveness.",
+        "// `native_view` is a live `GPUIView` (`NSView` subclass), and",
+        "// `DisplayLink` supplies a target implementing `selector`.",
+        "// From winit crate: On Mojave, views automatically become layer-backed shortly after",
+        "// being added to a native_window. Changing the layer-backedness of a view breaks the",
+        "// association between the view and its associated OpenGL context. To work around this,",
+        "// on we explicitly make the view layer-backed up front so that AppKit doesn't do it",
+        "// itself and break the association with its context.",
+        "// SAFETY: This is the live GPUIView (an NSView subclass) added to the",
+        "// content view above, and window creation runs on the main thread.",
+        "// Let the window float keep above normal windows.",
+        "// `AnchoredPopup` is rejected in `MacPlatform::open_window`, grouped here only",
+        "// for exhaustiveness.",
+        "// Ensure the window is visible immediately after adding the tab, since the tab bar is updated with a new entry at this point.",
+        "// Note: Calling orderFront here can break fullscreen mode (makes fullscreen windows exit fullscreen), so only do this if the main window is not fullscreen.",
+        "// Set the initial position of the window to the specified origin.",
+        "// Although we already specified the position using `initWithContentRect_styleMask_backing_defer_screen_`,",
+        "// the window position might be incorrect if the main screen (the screen that contains the window that has focus)",
+        "//  is different from the primary screen."
+      ]
+    },
+    {
+      "rust_owner": "impl MacWindow",
+      "rust_name": "active_window",
+      "source_line": 1399,
+      "end_line": 1414,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MacWindow",
+      "rust_name": "ordered_windows",
+      "source_line": 1416,
+      "end_line": 1433,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MacWindow",
+      "rust_name": "get_user_tabbing_preference",
+      "source_line": 1435,
+      "end_line": 1460,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Drop for MacWindow",
+      "rust_name": "drop",
+      "source_line": 1464,
+      "end_line": 1500,
+      "test_only": false,
+      "body_comments": [
+        "// `accesskit_macos::SubclassingAdapter::for_window` strong-retains the",
+        "// window's content view, and that content view keeps the `GPUIView` it",
+        "// hosts alive. Together with the `Rc<Mutex<MacWindowState>>` parked in",
+        "// both views' `windowState` ivar, that forms",
+        "// `MacWindowState -> adapter -> content view -> GPUIView -> MacWindowState`,",
+        "// a cycle the delegate/`frame_source` teardown below cannot break. Drop",
+        "// the adapter here so the native view, its `CAMetalLayer` and the",
+        "// renderer's command queue are actually released with the window.",
+        "// A delivery task queued by `report_visibility` may still run after the",
+        "// GPUI window is gone; without a callback it has nothing to notify."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "if_window_not_closed",
+      "source_line": 1503,
+      "end_line": 1512,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "bounds",
+      "source_line": 1515,
+      "end_line": 1517,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "window_bounds",
+      "source_line": 1519,
+      "end_line": 1521,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "is_maximized",
+      "source_line": 1523,
+      "end_line": 1525,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "content_size",
+      "source_line": 1527,
+      "end_line": 1529,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "resize",
+      "source_line": 1531,
+      "end_line": 1545,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "merge_all_windows",
+      "source_line": 1547,
+      "end_line": 1560,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "merge_windows_async",
+      "source_line": 1549,
+      "end_line": 1554,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "move_tab_to_new_window",
+      "source_line": 1562,
+      "end_line": 1578,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "move_tab_async",
+      "source_line": 1564,
+      "end_line": 1572,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "toggle_window_tab_overview",
+      "source_line": 1580,
+      "end_line": 1585,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "set_tabbing_identifier",
+      "source_line": 1587,
+      "end_line": 1605,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "native_window_state",
+      "source_line": 1607,
+      "end_line": 1653,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: `native_window` is a live `NSWindow` retained by this window's state, and the",
+        "// selectors below are AppKit/Foundation methods sent with their documented signatures. The",
+        "// archived bytes are copied into an owned `Vec` before the objects we allocated are",
+        "// released, so no pointer into Objective-C memory escapes this block.",
+        "// The archiver holds a weak reference to its delegate; clear it before the delegate",
+        "// is released below."
+      ]
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "restore_native_window_state",
+      "source_line": 1655,
+      "end_line": 1723,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: `native_window` is a live `NSWindow` retained by this window's state. The NSData,",
+        "// NSKeyedUnarchiver and `restoreStateWithCoder:` selectors are sent with their documented",
+        "// signatures, and the `NSData` only borrows `state` for the duration of this synchronous",
+        "// call (it is consumed before `state` could be freed).",
+        "// On macOS < 15 the `NSWindowRestoresWorkspaceAtLaunch` user default controls whether",
+        "// the window is restored to its original Space. On macOS 15+ that default is broken",
+        "// (FB15644170), and the `_windowRestorationOptions` override on our unarchiver subclass",
+        "// handles it instead."
+      ]
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "set_native_titlebar_visibility",
+      "source_line": 1725,
+      "end_line": 1729,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "set_traffic_light_position",
+      "source_line": 1731,
+      "end_line": 1735,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "scale_factor",
+      "source_line": 1737,
+      "end_line": 1739,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "appearance",
+      "source_line": 1741,
+      "end_line": 1747,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "display",
+      "source_line": 1749,
+      "end_line": 1753,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "mouse_position",
+      "source_line": 1755,
+      "end_line": 1762,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "modifiers",
+      "source_line": 1764,
+      "end_line": 1766,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "capslock",
+      "source_line": 1768,
+      "end_line": 1770,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "set_input_handler",
+      "source_line": 1772,
+      "end_line": 1774,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "take_input_handler",
+      "source_line": 1776,
+      "end_line": 1778,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "prompt",
+      "source_line": 1780,
+      "end_line": 1857,
+      "test_only": false,
+      "body_comments": [
+        "// NSAlert's first button keeps Return and Cancel keeps Escape, but the keyboard",
+        "// focus (and therefore Space) defaults to Cancel, leaving the middle button of",
+        "// prompts like \"Save / Don't Save / Cancel\" unreachable from the keyboard. Move",
+        "// the initial focus onto the last non-cancel, non-default button instead."
+      ]
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "activate",
+      "source_line": 1859,
+      "end_line": 1877,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "request_attention",
+      "source_line": 1879,
+      "end_line": 1893,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "is_active",
+      "source_line": 1895,
+      "end_line": 1897,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "visibility",
+      "source_line": 1899,
+      "end_line": 1901,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "is_hovered",
+      "source_line": 1903,
+      "end_line": 1906,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "set_title",
+      "source_line": 1908,
+      "end_line": 1917,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "get_title",
+      "source_line": 1919,
+      "end_line": 1928,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "set_app_id",
+      "source_line": 1930,
+      "end_line": 1930,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "set_background_appearance",
+      "source_line": 1932,
+      "end_line": 1972,
+      "test_only": false,
+      "body_comments": [
+        "// Not using `+[NSColor clearColor]` to avoid broken shadow."
+      ]
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "background_appearance",
+      "source_line": 1974,
+      "end_line": 1976,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "is_subpixel_rendering_supported",
+      "source_line": 1978,
+      "end_line": 1980,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "set_edited",
+      "source_line": 1982,
+      "end_line": 1991,
+      "test_only": false,
+      "body_comments": [
+        "// Changing the document edited state resets the traffic light position,",
+        "// so we have to move it again."
+      ]
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "set_document_path",
+      "source_line": 1993,
+      "end_line": 2003,
+      "test_only": false,
+      "body_comments": [
+        "// Changing the document path state resets the traffic light position,",
+        "// so we have to move it again."
+      ]
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "show_character_palette",
+      "source_line": 2005,
+      "end_line": 2016,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "minimize",
+      "source_line": 2018,
+      "end_line": 2023,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "zoom",
+      "source_line": 2025,
+      "end_line": 2036,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "toggle_fullscreen",
+      "source_line": 2038,
+      "end_line": 2049,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "toggle_simple_fullscreen",
+      "source_line": 2051,
+      "end_line": 2074,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "is_simple_fullscreen",
+      "source_line": 2076,
+      "end_line": 2078,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "is_fullscreen",
+      "source_line": 2080,
+      "end_line": 2089,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_request_frame",
+      "source_line": 2091,
+      "end_line": 2093,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_input",
+      "source_line": 2095,
+      "end_line": 2097,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_active_status_change",
+      "source_line": 2099,
+      "end_line": 2101,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_visibility_change",
+      "source_line": 2103,
+      "end_line": 2107,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_hover_status_change",
+      "source_line": 2109,
+      "end_line": 2109,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_resize",
+      "source_line": 2111,
+      "end_line": 2113,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_display_changed",
+      "source_line": 2115,
+      "end_line": 2117,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_moved",
+      "source_line": 2119,
+      "end_line": 2121,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_should_close",
+      "source_line": 2123,
+      "end_line": 2125,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_close",
+      "source_line": 2127,
+      "end_line": 2129,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_hit_test_window_control",
+      "source_line": 2131,
+      "end_line": 2132,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_appearance_changed",
+      "source_line": 2134,
+      "end_line": 2136,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "tabbed_windows",
+      "source_line": 2138,
+      "end_line": 2160,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "tab_bar_visible",
+      "source_line": 2162,
+      "end_line": 2172,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_move_tab_to_new_window",
+      "source_line": 2174,
+      "end_line": 2176,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_merge_all_windows",
+      "source_line": 2178,
+      "end_line": 2180,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_select_next_tab",
+      "source_line": 2182,
+      "end_line": 2184,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_select_previous_tab",
+      "source_line": 2186,
+      "end_line": 2188,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_toggle_tab_bar",
+      "source_line": 2190,
+      "end_line": 2192,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "draw",
+      "source_line": 2194,
+      "end_line": 2205,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "attach_native_view",
+      "source_line": 2207,
+      "end_line": 2215,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: The caller guarantees `view` is a live `NSView` with no superview, and",
+        "// platform windows are only used on the main thread."
+      ]
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "set_focused_native_view",
+      "source_line": 2217,
+      "end_line": 2219,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_hit_test_native_view",
+      "source_line": 2221,
+      "end_line": 2226,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_native_view_focused",
+      "source_line": 2228,
+      "end_line": 2230,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "on_key_down_before_native_view",
+      "source_line": 2232,
+      "end_line": 2234,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "schedule_frame",
+      "source_line": 2236,
+      "end_line": 2242,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "frame_waker",
+      "source_line": 2244,
+      "end_line": 2251,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "sprite_atlas",
+      "source_line": 2253,
+      "end_line": 2255,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "gpu_specs",
+      "source_line": 2257,
+      "end_line": 2259,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "debug_state",
+      "source_line": 2261,
+      "end_line": 2317,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "update_ime_position",
+      "source_line": 2319,
+      "end_line": 2333,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "titlebar_double_click",
+      "source_line": 2335,
+      "end_line": 2400,
+      "test_only": false,
+      "body_comments": [
+        "// \"Do Nothing\" selected, so do no action",
+        "// Unlike `zoom:`, AppKit's private Fill action honors the system's",
+        "// \"Tiled windows have margins\" setting."
+      ]
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "start_window_move",
+      "source_line": 2402,
+      "end_line": 2414,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "can_start_external_drag",
+      "source_line": 2416,
+      "end_line": 2418,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "start_external_drag",
+      "source_line": 2420,
+      "end_line": 2537,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: This method runs on the AppKit/foreground path during drag initiation. The",
+        "// native view/window are retained by MacWindowState, copied out under a short lock above,",
+        "// and all pointers passed to Objective-C remain valid for their respective calls.",
+        "// AppKit keeps this frame's distance from the event's location as the drag image's",
+        "// offset from the cursor, so it has to stay anchored on `event`.",
+        "// Preserve non-UTF-8 paths",
+        "// Resolve drag images lazily via `imageComponentsProvider` (Apple's",
+        "// recommendation for large item counts), and by file *type* rather than",
+        "// `iconForFile:`, which can synchronously hit LaunchServices, network",
+        "// mounts, or iCloud for every selected path and beachball drag startup.",
+        "// Component frames are relative to the item's dragging frame."
+      ]
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "play_system_bell",
+      "source_line": 2539,
+      "end_line": 2541,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "render_to_image",
+      "source_line": 2544,
+      "end_line": 2547,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "a11y_init",
+      "source_line": 2549,
+      "end_line": 2566,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "a11y_tree_update",
+      "source_line": 2568,
+      "end_line": 2578,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PlatformWindow for MacWindow",
+      "rust_name": "a11y_update_window_bounds",
+      "source_line": 2580,
+      "end_line": 2582,
+      "test_only": false,
+      "body_comments": [
+        "// macOS handles window bounds tracking automatically via NSAccessibility."
+      ]
+    },
+    {
+      "rust_owner": "impl accesskit::ActivationHandler for A11yActivationHandler",
+      "rust_name": "request_initial_tree",
+      "source_line": 2590,
+      "end_line": 2592,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl accesskit::ActionHandler for A11yActionHandler",
+      "rust_name": "do_action",
+      "source_line": 2598,
+      "end_line": 2600,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl rwh::HasWindowHandle for MacWindow",
+      "rust_name": "window_handle",
+      "source_line": 2604,
+      "end_line": 2611,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: The AppKitWindowHandle is a wrapper around a pointer to an NSView"
+      ]
+    },
+    {
+      "rust_owner": "impl rwh::HasDisplayHandle for MacWindow",
+      "rust_name": "display_handle",
+      "source_line": 2615,
+      "end_line": 2617,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_scale_factor",
+      "source_line": 2620,
+      "end_line": 2636,
+      "test_only": false,
+      "body_comments": [
+        "// We are not certain what triggers this, but it seems that sometimes",
+        "// this method would return 0 (https://github.com/zed-industries/zed/issues/6412)",
+        "// It seems most likely that this would happen if the window has no screen",
+        "// (if it is off-screen), though we'd expect to see viewDidChangeBackingProperties before",
+        "// it was rendered for real.",
+        "// Regardless, attempt to avoid the issue here."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "current_modifiers",
+      "source_line": 2638,
+      "end_line": 2657,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "current_capslock",
+      "source_line": 2659,
+      "end_line": 2667,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_gpui_window",
+      "source_line": 2669,
+      "end_line": 2674,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_window_state",
+      "source_line": 2676,
+      "end_line": 2688,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "window_state_if_set",
+      "source_line": 2690,
+      "end_line": 2709,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "drop_window_state",
+      "source_line": 2711,
+      "end_line": 2724,
+      "test_only": false,
+      "body_comments": [
+        "// Cleared so that anything the superclass calls while deallocating sees no state."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "yes",
+      "source_line": 2726,
+      "end_line": 2728,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "dealloc_window",
+      "source_line": 2730,
+      "end_line": 2735,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "dealloc_view",
+      "source_line": 2737,
+      "end_line": 2742,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "add_mouse_tracking_area",
+      "source_line": 2744,
+      "end_line": 2764,
+      "test_only": false,
+      "body_comments": [
+        "// Track even when another application is active so visible",
+        "// windows can respond to hover without being focused.",
+        "// SAFETY: NSView provides the tracking-event callbacks, and the owner is",
+        "// the same view that retains the tracking area. No user info is supplied."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "native_cursor",
+      "source_line": 2766,
+      "end_line": 2808,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: Each selector is an `NSCursor` class method returning a cursor.",
+        "// Undocumented, private class methods:",
+        "// https://stackoverflow.com/questions/27242353/cocoa-predefined-resize-mouse-cursor"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "reset_cursor_rects",
+      "source_line": 2810,
+      "end_line": 2831,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: AppKit invokes cursor-rect updates on the main thread for GPUIView instances,",
+        "// whose WINDOW_STATE_IVAR is initialized when the view is created. The cursor registered",
+        "// below is a valid NSCursor."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_key_equivalent",
+      "source_line": 2833,
+      "end_line": 2847,
+      "test_only": false,
+      "body_comments": [
+        "// A handled key equivalent never reaches `keyDown:`, so draw for it here."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_key_down",
+      "source_line": 2849,
+      "end_line": 2852,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_key_up",
+      "source_line": 2854,
+      "end_line": 2856,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_ime_input_source_active",
+      "source_line": 2858,
+      "end_line": 2920,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_key_event",
+      "source_line": 2922,
+      "end_line": 3073,
+      "test_only": false,
+      "body_comments": [
+        "// For certain keystrokes, macOS will first dispatch a \"key equivalent\" event.",
+        "// If that event isn't handled, it will then dispatch a \"key down\" event. GPUI",
+        "// makes no distinction between these two types of events, so we need to ignore",
+        "// the \"key down\" event if we've already just processed its \"key equivalent\" version.",
+        "// If we're composing, send the key to the input handler first;",
+        "// otherwise we only send to the input handler if we don't have a matching binding.",
+        "// The input handler may call `do_command_by_selector` if it doesn't know how to handle",
+        "// a key. If it does so, it will return YES so we won't send the key twice.",
+        "// We also do this for non-printing keys (like arrow keys and escape) as the IME menu",
+        "// may need them even if there is no marked text;",
+        "// however we skip keys with control or the input handler adds control-characters to the buffer.",
+        "// and keys with function, as the input handler swallows them.",
+        "// and keys with platform (Cmd), so that Cmd+key events (e.g. Cmd+`) are not",
+        "// consumed by the IME on non-QWERTY / dead-key layouts.",
+        "// We also send printable keys to the IME first when an IME input source (e.g. Japanese,",
+        "// Korean, Chinese) is active and the input handler accepts text input. This prevents",
+        "// multi-stroke keybindings like `jj` from intercepting keys that the IME should compose",
+        "// (e.g. typing 'ji' should produce 'じ', not 'jい'). If the IME doesn't handle the key,",
+        "// it calls `doCommandBySelector:` which routes it back to keybinding matching.",
+        "// Don't send key equivalents to the input handler if there are key modifiers other",
+        "// than Function key, or macOS shortcuts like cmd-` will stop working."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_view_event",
+      "source_line": 3075,
+      "end_line": 3232,
+      "test_only": false,
+      "body_comments": [
+        "// AppKit owns `native_event` for the callback; retain it so the drag session can still",
+        "// be started later, once the pointer leaves the window.",
+        "// AppKit unhides the cursor on the next mouse movement; mirror that here.",
+        "// On mac, a ctrl-left click should be handled as a right click.",
+        "// Handles focusing click.",
+        "// Because we map a ctrl-left_down to a right_down -> right_up let's ignore",
+        "// the ctrl-left_up to avoid having a mismatch in button down/up events if the",
+        "// user is still holding ctrl when releasing the left mouse button",
+        "// Synthetic drag is used for selecting long buffer contents while buffer is being scrolled.",
+        "// External file drag and drop is able to emit its own synthetic mouse events which will conflict",
+        "// with these ones.",
+        "// Only raise modifiers changed event when they have actually changed"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "visibility",
+      "source_line": 3234,
+      "end_line": 3244,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "report_visibility",
+      "source_line": 3246,
+      "end_line": 3276,
+      "test_only": false,
+      "body_comments": [
+        "// AppKit can notify while GPUI is updating a window. Deliver observers",
+        "// after that update completes, as activation notifications do. The state",
+        "// is read at delivery rather than captured here so a burst of",
+        "// notifications collapses to the final value."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "window_did_change_occlusion_state",
+      "source_line": 3278,
+      "end_line": 3295,
+      "test_only": false,
+      "body_comments": [
+        "// The only visibility source: AppKit posts this for covering, minimizing,",
+        "// hiding, Space switches, and display sleep alike."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "window_did_resize",
+      "source_line": 3297,
+      "end_line": 3300,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "window_will_enter_fullscreen",
+      "source_line": 3302,
+      "end_line": 3310,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "window_did_fail_to_enter_fullscreen",
+      "source_line": 3312,
+      "end_line": 3318,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "window_will_exit_fullscreen",
+      "source_line": 3320,
+      "end_line": 3326,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "window_did_fail_to_exit_fullscreen",
+      "source_line": 3328,
+      "end_line": 3336,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "window_did_exit_fullscreen",
+      "source_line": 3338,
+      "end_line": 3348,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: This method is registered only on GPUI window classes, which initialize",
+        "// WINDOW_STATE_IVAR with an Rc<Mutex<MacWindowState>> during window creation.",
+        "// Moving the buttons during the transition captures their fullscreen frames.",
+        "// Keep using the native windowed frames when restoring them on the next entry."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_macos_version_at_least",
+      "source_line": 3350,
+      "end_line": 3352,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "ns_error_description",
+      "source_line": 3354,
+      "end_line": 3362,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "window_did_move",
+      "source_line": 3364,
+      "end_line": 3372,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_window_scale_factor",
+      "source_line": 3374,
+      "end_line": 3399,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "window_did_change_screen",
+      "source_line": 3401,
+      "end_line": 3410,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "report_display_change",
+      "source_line": 3412,
+      "end_line": 3428,
+      "test_only": false,
+      "body_comments": [
+        "// AppKit can post screen changes while GPUI is updating a window, e.g.",
+        "// from `setFrame:`, so deliver after that update completes."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "window_did_change_key_status",
+      "source_line": 3430,
+      "end_line": 3516,
+      "test_only": false,
+      "body_comments": [
+        "// AppKit also unhides the cursor on activation changes, so mirror that here.",
+        "// When opening a pop-up while the application isn't active, Cocoa sends a spurious",
+        "// `windowDidBecomeKey` message to the previous key window even though that window",
+        "// isn't actually key. This causes a bug if the application is later activated while",
+        "// the pop-up is still open, making it impossible to activate the previous key window",
+        "// even if the pop-up gets closed. The only way to activate it again is to de-activate",
+        "// the app and re-activate it, which is a pretty bad UX.",
+        "// The following code detects the spurious event and invokes `resignKeyWindow`:",
+        "// in theory, we're not supposed to invoke this method manually but it balances out",
+        "// the spurious `becomeKeyWindow` event and helps us work around that bug.",
+        "// When a window becomes active, trigger an immediate synchronous frame request to prevent",
+        "// tab flicker when switching between windows in native tabs mode.",
+        "//",
+        "// This is only done on subsequent activations (not the first) to ensure the initial focus",
+        "// path is properly established. Without this guard, the focus state would remain unset until",
+        "// the first mouse click, causing keybindings to be non-functional."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "window_should_close",
+      "source_line": 3518,
+      "end_line": 3529,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "close_window",
+      "source_line": 3531,
+      "end_line": 3553,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "make_backing_layer",
+      "source_line": 3555,
+      "end_line": 3559,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "view_did_change_backing_properties",
+      "source_line": 3561,
+      "end_line": 3564,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "set_frame_size",
+      "source_line": 3566,
+      "end_line": 3602,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "convert",
+      "source_line": 3567,
+      "end_line": 3572,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "display_layer",
+      "source_line": 3604,
+      "end_line": 3625,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "step",
+      "source_line": 3627,
+      "end_line": 3650,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "display_link_frame",
+      "source_line": 3652,
+      "end_line": 3672,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "draw_after_input",
+      "source_line": 3674,
+      "end_line": 3700,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "valid_attributes_for_marked_text",
+      "source_line": 3702,
+      "end_line": 3704,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "has_marked_text",
+      "source_line": 3706,
+      "end_line": 3711,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "marked_range",
+      "source_line": 3713,
+      "end_line": 3718,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "selected_range",
+      "source_line": 3720,
+      "end_line": 3727,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "first_rect_for_character_range",
+      "source_line": 3729,
+      "end_line": 3757,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_frame",
+      "source_line": 3759,
+      "end_line": 3771,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "insert_text",
+      "source_line": 3773,
+      "end_line": 3793,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "set_marked_text",
+      "source_line": 3795,
+      "end_line": 3816,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "unmark_text",
+      "source_line": 3817,
+      "end_line": 3819,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "attributed_substring_for_proposed_range",
+      "source_line": 3821,
+      "end_line": 3849,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "do_command_by_selector",
+      "source_line": 3851,
+      "end_line": 3870,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "view_did_change_effective_appearance",
+      "source_line": 3872,
+      "end_line": 3889,
+      "test_only": false,
+      "body_comments": [
+        "// AppKit can relayout the standard traffic light buttons as part of",
+        "// applying a new appearance, so reapply GPUI's custom position."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "accepts_first_mouse",
+      "source_line": 3891,
+      "end_line": 3896,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "opaque_rect_for_window_move_when_in_titlebar",
+      "source_line": 3898,
+      "end_line": 3915,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "character_index_for_point",
+      "source_line": 3917,
+      "end_line": 3924,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "screen_point_to_gpui_point",
+      "source_line": 3926,
+      "end_line": 3932,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_drag_from_this_window",
+      "source_line": 3934,
+      "end_line": 3937,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "dragging_entered",
+      "source_line": 3939,
+      "end_line": 3957,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "dragging_updated",
+      "source_line": 3959,
+      "end_line": 3976,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "dragging_exited",
+      "source_line": 3978,
+      "end_line": 3981,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "perform_drag_operation",
+      "source_line": 3983,
+      "end_line": 3991,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "external_paths_from_event",
+      "source_line": 3993,
+      "end_line": 4014,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "conclude_drag_operation",
+      "source_line": 4016,
+      "end_line": 4019,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "dragging_session_source_operation_mask",
+      "source_line": 4021,
+      "end_line": 4038,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "dragging_session_ended",
+      "source_line": 4040,
+      "end_line": 4057,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: AppKit invokes this selector on the GPUIWindow instance registered in build_classes,",
+        "// which always has WINDOW_STATE_IVAR initialized to the owning MacWindowState."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "synthetic_drag_button_is_pressed",
+      "source_line": 4059,
+      "end_line": 4069,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "synthetic_drag",
+      "source_line": 4071,
+      "end_line": 4099,
+      "test_only": false,
+      "body_comments": [
+        "// Native menu tracking can consume mouse-up, leaving stale drag events replaying.",
+        "// Check whether the original mouse button is still physically pressed before replaying."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "send_file_drop_event",
+      "source_line": 4101,
+      "end_line": 4126,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "drag_event_position",
+      "source_line": 4128,
+      "end_line": 4134,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "with_input_handler",
+      "source_line": 4136,
+      "end_line": 4150,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "display_id_for_screen",
+      "source_line": 4152,
+      "end_line": 4171,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "blurred_view_init_with_frame",
+      "source_line": 4173,
+      "end_line": 4191,
+      "test_only": false,
+      "body_comments": [
+        "// A window-background material, whose tint and extra saturation",
+        "// `blurred_view_update_layer` strips, leaving only the blur. `Selection`, used before,",
+        "// has no `CABackdropLayer` on macOS 27, so nothing behind the window was blurred. (Setting",
+        "// a material also avoids the deprecated default, `AppearanceBased`.)",
+        "// The default, but blurring what's behind the window is this view's whole purpose."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "blurred_view_update_layer",
+      "source_line": 4193,
+      "end_line": 4201,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove_layer_background",
+      "source_line": 4203,
+      "end_line": 4253,
+      "test_only": false,
+      "body_comments": [
+        "// Remove the desktop tinting effect.",
+        "// Remove the increased saturation.",
+        "// The effect of a `CAFilter` or `CIFilter` is determined by its name, and the",
+        "// `description` reflects its name and some parameters. Currently `NSVisualEffectView`",
+        "// uses a `CAFilter` named \"colorSaturate\". If one day they switch to `CIFilter`, the",
+        "// `description` will still contain \"Saturat\" (\"... inputSaturation = ...\")."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "add_titlebar_accessory_view_controller",
+      "source_line": 4255,
+      "end_line": 4270,
+      "test_only": false,
+      "body_comments": [
+        "// Hide the native tab bar and set its height to 0, since we render our own."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "move_tab_to_new_window",
+      "source_line": 4272,
+      "end_line": 4284,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "merge_all_windows",
+      "source_line": 4286,
+      "end_line": 4299,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "select_next_tab",
+      "source_line": 4301,
+      "end_line": 4309,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "select_previous_tab",
+      "source_line": 4311,
+      "end_line": 4319,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "toggle_tab_bar",
+      "source_line": 4321,
+      "end_line": 4336,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "// WindowLevel const value ref: https://docs.rs/core-graphics2/0.4.1/src/core_graphics2/window_level.rs.html",
+      "line": 89
+    },
+    {
+      "text": "// Suppress beep on keystrokes with modifier keys.",
+      "line": 254
+    },
+    {
+      "text": "// NSKeyedArchiverDelegate callback that skips objects which don't adopt `NSSecureCoding`",
+      "line": 313
+    },
+    {
+      "text": "// (the window itself and its NSView hierarchy), so encoding the window's restorable state",
+      "line": 314
+    },
+    {
+      "text": "// succeeds. AppKit still encodes the window frame and its persistent window-management",
+      "line": 315
+    },
+    {
+      "text": "// identifier, which is what the Space restoration on relaunch keys off.",
+      "line": 316
+    },
+    {
+      "text": "// SAFETY: `object` is whatever AppKit hands the delegate during archiving; we only send it",
+      "line": 323
+    },
+    {
+      "text": "// `isKindOfClass:` with valid class arguments, which is safe for any Objective-C object.",
+      "line": 324
+    },
+    {
+      "text": "// Override of the private `_windowRestorationOptions` on our NSKeyedUnarchiver subclass.",
+      "line": 339
+    },
+    {
+      "text": "// Returning a default-initialized `NSWindowRestorationOptions` tells AppKit to restore the",
+      "line": 340
+    },
+    {
+      "text": "// window to its original Space. This is the macOS 15+ path (FB15644170: the",
+      "line": 341
+    },
+    {
+      "text": "// `NSWindowRestoresWorkspaceAtLaunch` user default no longer works there).",
+      "line": 342
+    },
+    {
+      "text": "// SAFETY: we look the class up by name and only send it `alloc`/`init`/`autorelease`, all of",
+      "line": 354
+    },
+    {
+      "text": "// which have the standard `-> id` signature. Returning `nil` when the class is absent is valid.",
+      "line": 355
+    },
+    {
+      "text": "// macOS screen coordinates are relative to bottom left",
+      "line": 371
+    },
+    {
+      "text": "/// Stores the cursor style on the active GPUI window and invalidates its cursor rects.",
+      "line": 376
+    },
+    {
+      "text": "///",
+      "line": 377
+    },
+    {
+      "text": "/// # Safety",
+      "line": 378
+    },
+    {
+      "text": "///",
+      "line": 379
+    },
+    {
+      "text": "/// This function is not thread safe. Callers must ensure this is called on the AppKit main",
+      "line": 380
+    },
+    {
+      "text": "/// thread because it reads the active AppKit window and updates GPUI window state associated",
+      "line": 381
+    },
+    {
+      "text": "/// with Objective-C objects.",
+      "line": 382
+    },
+    {
+      "text": "// SAFETY: The caller guarantees AppKit main-thread access. `is_gpui_window` ensures the",
+      "line": 384
+    },
+    {
+      "text": "// window has our WINDOW_STATE_IVAR before reading it.",
+      "line": 385
+    },
+    {
+      "text": "// `NSApplicationPresentationOptions` bits (see `NSApplication.PresentationOptions`).",
+      "line": 561
+    },
+    {
+      "text": "// State captured when entering simple (borderless) fullscreen, used to restore",
+      "line": 565
+    },
+    {
+      "text": "// the window on exit.",
+      "line": 566
+    },
+    {
+      "text": "// Changing the style mask makes AppKit resign the window's key status and",
+      "line": 641
+    },
+    {
+      "text": "// first responder, so keyboard input stops reaching the editor. Re-make the",
+      "line": 642
+    },
+    {
+      "text": "// window key and restore the GPUI view as first responder.",
+      "line": 643
+    },
+    {
+      "text": "/// What paces a window's frames. The choice depends only on the OS version,",
+      "line": 649
+    },
+    {
+      "text": "/// so it is made once per window.",
+      "line": 650
+    },
+    {
+      "text": "/// macOS 14+: the view's `CADisplayLink`.",
+      "line": 652
+    },
+    {
+      "text": "/// Earlier systems: the shared `CVDisplayLink` registry, joined on first start.",
+      "line": 654
+    },
+    {
+      "text": "// `None` until a callback is registered, so notifications during",
+      "line": 674
+    },
+    {
+      "text": "// construction are not queued for delivery to a callback registered later.",
+      "line": 675
+    },
+    {
+      "text": "// Whether the next left-mouse click is also the focusing click.",
+      "line": 696
+    },
+    {
+      "text": "// When true, the whole content view is reported as app-owned titlebar content via",
+      "line": 698
+    },
+    {
+      "text": "// `_opaqueRectForWindowMoveWhenInTitlebar`, so AppKit does not drag the window from",
+      "line": 699
+    },
+    {
+      "text": "// the titlebar or delay titlebar clicks (a delay first observed on macOS 27). Such",
+      "line": 700
+    },
+    {
+      "text": "// windows draw their own titlebar and move the window via `start_window_move`.",
+      "line": 701
+    },
+    {
+      "text": "// The parent window if this window is a sheet (Dialog kind)",
+      "line": 714
+    },
+    {
+      "text": "// AppKit can recreate standard buttons, so fetch the live views for each layout pass.",
+      "line": 737
+    },
+    {
+      "text": "// SAFETY: `MacWindow::open` initializes this pointer with an `NSWindow` or `NSPanel` instance.",
+      "line": 837
+    },
+    {
+      "text": "// Both types can be borrowed as `NSWindow`.",
+      "line": 838
+    },
+    {
+      "text": "// SAFETY: `close_button` comes from AppKit's `standardWindowButton(_:)`.",
+      "line": 852
+    },
+    {
+      "text": "// Although `superview` is unsafe, objc2 returns each result as `Retained<NSView>`.",
+      "line": 853
+    },
+    {
+      "text": "// AppKit can temporarily report no screen while displays are being reconfigured.",
+      "line": 898
+    },
+    {
+      "text": "// If the window is in native fullscreen, simple fullscreen would conflict",
+      "line": 939
+    },
+    {
+      "text": "// with AppKit's own fullscreen handling, so ignore the request.",
+      "line": 940
+    },
+    {
+      "text": "// Flip the y coordinate to be top-left origin",
+      "line": 969
+    },
+    {
+      "text": "/// The view link's frame waker, kept outside the lock so waking never",
+      "line": 1011
+    },
+    {
+      "text": "/// waits on it. `None` when a `CVDisplayLink` paces frames.",
+      "line": 1012
+    },
+    {
+      "text": "// `AnchoredPopup` is rejected in `MacPlatform::open_window`, grouped here only",
+      "line": 1073
+    },
+    {
+      "text": "// for exhaustiveness.",
+      "line": 1074
+    },
+    {
+      "text": "// `native_view` is a live `GPUIView` (`NSView` subclass), and",
+      "line": 1157
+    },
+    {
+      "text": "// `DisplayLink` supplies a target implementing `selector`.",
+      "line": 1158
+    },
+    {
+      "text": "// From winit crate: On Mojave, views automatically become layer-backed shortly after",
+      "line": 1274
+    },
+    {
+      "text": "// being added to a native_window. Changing the layer-backedness of a view breaks the",
+      "line": 1275
+    },
+    {
+      "text": "// association between the view and its associated OpenGL context. To work around this,",
+      "line": 1276
+    },
+    {
+      "text": "// on we explicitly make the view layer-backed up front so that AppKit doesn't do it",
+      "line": 1277
+    },
+    {
+      "text": "// itself and break the association with its context.",
+      "line": 1278
+    },
+    {
+      "text": "// SAFETY: This is the live GPUIView (an NSView subclass) added to the",
+      "line": 1293
+    },
+    {
+      "text": "// content view above, and window creation runs on the main thread.",
+      "line": 1294
+    },
+    {
+      "text": "// Let the window float keep above normal windows.",
+      "line": 1300
+    },
+    {
+      "text": "// `AnchoredPopup` is rejected in `MacPlatform::open_window`, grouped here only",
+      "line": 1316
+    },
+    {
+      "text": "// for exhaustiveness.",
+      "line": 1317
+    },
+    {
+      "text": "// Ensure the window is visible immediately after adding the tab, since the tab bar is updated with a new entry at this point.",
+      "line": 1367
+    },
+    {
+      "text": "// Note: Calling orderFront here can break fullscreen mode (makes fullscreen windows exit fullscreen), so only do this if the main window is not fullscreen.",
+      "line": 1368
+    },
+    {
+      "text": "// Set the initial position of the window to the specified origin.",
+      "line": 1384
+    },
+    {
+      "text": "// Although we already specified the position using `initWithContentRect_styleMask_backing_defer_screen_`,",
+      "line": 1385
+    },
+    {
+      "text": "// the window position might be incorrect if the main screen (the screen that contains the window that has focus)",
+      "line": 1386
+    },
+    {
+      "text": "//  is different from the primary screen.",
+      "line": 1387
+    },
+    {
+      "text": "// `accesskit_macos::SubclassingAdapter::for_window` strong-retains the",
+      "line": 1466
+    },
+    {
+      "text": "// window's content view, and that content view keeps the `GPUIView` it",
+      "line": 1467
+    },
+    {
+      "text": "// hosts alive. Together with the `Rc<Mutex<MacWindowState>>` parked in",
+      "line": 1468
+    },
+    {
+      "text": "// both views' `windowState` ivar, that forms",
+      "line": 1469
+    },
+    {
+      "text": "// `MacWindowState -> adapter -> content view -> GPUIView -> MacWindowState`,",
+      "line": 1470
+    },
+    {
+      "text": "// a cycle the delegate/`frame_source` teardown below cannot break. Drop",
+      "line": 1471
+    },
+    {
+      "text": "// the adapter here so the native view, its `CAMetalLayer` and the",
+      "line": 1472
+    },
+    {
+      "text": "// renderer's command queue are actually released with the window.",
+      "line": 1473
+    },
+    {
+      "text": "// A delivery task queued by `report_visibility` may still run after the",
+      "line": 1486
+    },
+    {
+      "text": "// GPUI window is gone; without a callback it has nothing to notify.",
+      "line": 1487
+    },
+    {
+      "text": "/// Calls `f` if the window is not closed.",
+      "line": 1503
+    },
+    {
+      "text": "///",
+      "line": 1504
+    },
+    {
+      "text": "/// This should be used when spawning foreground tasks interacting with the",
+      "line": 1505
+    },
+    {
+      "text": "/// window, as some messages will end hard faulting if dispatched to no longer",
+      "line": 1506
+    },
+    {
+      "text": "/// valid window handles.",
+      "line": 1507
+    },
+    {
+      "text": "// SAFETY: `native_window` is a live `NSWindow` retained by this window's state, and the",
+      "line": 1615
+    },
+    {
+      "text": "// selectors below are AppKit/Foundation methods sent with their documented signatures. The",
+      "line": 1616
+    },
+    {
+      "text": "// archived bytes are copied into an owned `Vec` before the objects we allocated are",
+      "line": 1617
+    },
+    {
+      "text": "// released, so no pointer into Objective-C memory escapes this block.",
+      "line": 1618
+    },
+    {
+      "text": "// The archiver holds a weak reference to its delegate; clear it before the delegate",
+      "line": 1631
+    },
+    {
+      "text": "// is released below.",
+      "line": 1632
+    },
+    {
+      "text": "// SAFETY: `native_window` is a live `NSWindow` retained by this window's state. The NSData,",
+      "line": 1660
+    },
+    {
+      "text": "// NSKeyedUnarchiver and `restoreStateWithCoder:` selectors are sent with their documented",
+      "line": 1661
+    },
+    {
+      "text": "// signatures, and the `NSData` only borrows `state` for the duration of this synchronous",
+      "line": 1662
+    },
+    {
+      "text": "// call (it is consumed before `state` could be freed).",
+      "line": 1663
+    },
+    {
+      "text": "// On macOS < 15 the `NSWindowRestoresWorkspaceAtLaunch` user default controls whether",
+      "line": 1678
+    },
+    {
+      "text": "// the window is restored to its original Space. On macOS 15+ that default is broken",
+      "line": 1679
+    },
+    {
+      "text": "// (FB15644170), and the `_windowRestorationOptions` override on our unarchiver subclass",
+      "line": 1680
+    },
+    {
+      "text": "// handles it instead.",
+      "line": 1681
+    },
+    {
+      "text": "// NSAlert's first button keeps Return and Cancel keeps Escape, but the keyboard",
+      "line": 1787
+    },
+    {
+      "text": "// focus (and therefore Space) defaults to Cancel, leaving the middle button of",
+      "line": 1788
+    },
+    {
+      "text": "// prompts like \"Save / Don't Save / Cancel\" unreachable from the keyboard. Move",
+      "line": 1789
+    },
+    {
+      "text": "// the initial focus onto the last non-cancel, non-default button instead.",
+      "line": 1790
+    },
+    {
+      "text": "// is_hovered is unused on macOS. See Window::is_window_hovered.",
+      "line": 1903
+    },
+    {
+      "text": "// Not using `+[NSColor clearColor]` to avoid broken shadow.",
+      "line": 1944
+    },
+    {
+      "text": "// Changing the document edited state resets the traffic light position,",
+      "line": 1988
+    },
+    {
+      "text": "// so we have to move it again.",
+      "line": 1989
+    },
+    {
+      "text": "// Changing the document path state resets the traffic light position,",
+      "line": 2000
+    },
+    {
+      "text": "// so we have to move it again.",
+      "line": 2001
+    },
+    {
+      "text": "// SAFETY: The caller guarantees `view` is a live `NSView` with no superview, and",
+      "line": 2212
+    },
+    {
+      "text": "// platform windows are only used on the main thread.",
+      "line": 2213
+    },
+    {
+      "text": "// GPUI calls this without waking the frame waker when a window only needs",
+      "line": 2236
+    },
+    {
+      "text": "// a present, so a paused view link must resume here too.",
+      "line": 2237
+    },
+    {
+      "text": "// \"Do Nothing\" selected, so do no action",
+      "line": 2365
+    },
+    {
+      "text": "// Unlike `zoom:`, AppKit's private Fill action honors the system's",
+      "line": 2379
+    },
+    {
+      "text": "// \"Tiled windows have margins\" setting.",
+      "line": 2380
+    },
+    {
+      "text": "// SAFETY: This method runs on the AppKit/foreground path during drag initiation. The",
+      "line": 2441
+    },
+    {
+      "text": "// native view/window are retained by MacWindowState, copied out under a short lock above,",
+      "line": 2442
+    },
+    {
+      "text": "// and all pointers passed to Objective-C remain valid for their respective calls.",
+      "line": 2443
+    },
+    {
+      "text": "// AppKit keeps this frame's distance from the event's location as the drag image's",
+      "line": 2449
+    },
+    {
+      "text": "// offset from the cursor, so it has to stay anchored on `event`.",
+      "line": 2450
+    },
+    {
+      "text": "// Preserve non-UTF-8 paths",
+      "line": 2458
+    },
+    {
+      "text": "// Resolve drag images lazily via `imageComponentsProvider` (Apple's",
+      "line": 2477
+    },
+    {
+      "text": "// recommendation for large item counts), and by file *type* rather than",
+      "line": 2478
+    },
+    {
+      "text": "// `iconForFile:`, which can synchronously hit LaunchServices, network",
+      "line": 2479
+    },
+    {
+      "text": "// mounts, or iCloud for every selected path and beachball drag startup.",
+      "line": 2480
+    },
+    {
+      "text": "// Component frames are relative to the item's dragging frame.",
+      "line": 2503
+    },
+    {
+      "text": "// macOS handles window bounds tracking automatically via NSAccessibility.",
+      "line": 2581
+    },
+    {
+      "text": "// SAFETY: The AppKitWindowHandle is a wrapper around a pointer to an NSView",
+      "line": 2605
+    },
+    {
+      "text": "// We are not certain what triggers this, but it seems that sometimes",
+      "line": 2629
+    },
+    {
+      "text": "// this method would return 0 (https://github.com/zed-industries/zed/issues/6412)",
+      "line": 2630
+    },
+    {
+      "text": "// It seems most likely that this would happen if the window has no screen",
+      "line": 2631
+    },
+    {
+      "text": "// (if it is off-screen), though we'd expect to see viewDidChangeBackingProperties before",
+      "line": 2632
+    },
+    {
+      "text": "// it was rendered for real.",
+      "line": 2633
+    },
+    {
+      "text": "// Regardless, attempt to avoid the issue here.",
+      "line": 2634
+    },
+    {
+      "text": "/// Returns whether `window` is one of GPUI's managed windows.",
+      "line": 2638
+    },
+    {
+      "text": "/// Returns the window state, or `None` before it is set or after it is dropped.",
+      "line": 2690
+    },
+    {
+      "text": "///",
+      "line": 2691
+    },
+    {
+      "text": "/// AppKit can call methods it defines on a window, unlike the delegate methods",
+      "line": 2692
+    },
+    {
+      "text": "/// GPUI adds, while the window is still being initialized or deallocated.",
+      "line": 2693
+    },
+    {
+      "text": "// Cleared so that anything the superclass calls while deallocating sees no state.",
+      "line": 2718
+    },
+    {
+      "text": "// Track even when another application is active so visible",
+      "line": 2747
+    },
+    {
+      "text": "// windows can respond to hover without being focused.",
+      "line": 2748
+    },
+    {
+      "text": "// SAFETY: NSView provides the tracking-event callbacks, and the owner is",
+      "line": 2752
+    },
+    {
+      "text": "// the same view that retains the tracking area. No user info is supplied.",
+      "line": 2753
+    },
+    {
+      "text": "/// # Safety",
+      "line": 2766
+    },
+    {
+      "text": "///",
+      "line": 2767
+    },
+    {
+      "text": "/// Must be called on the AppKit main thread.",
+      "line": 2768
+    },
+    {
+      "text": "// SAFETY: Each selector is an `NSCursor` class method returning a cursor.",
+      "line": 2770
+    },
+    {
+      "text": "// Undocumented, private class methods:",
+      "line": 2788
+    },
+    {
+      "text": "// https://stackoverflow.com/questions/27242353/cocoa-predefined-resize-mouse-cursor",
+      "line": 2789
+    },
+    {
+      "text": "// SAFETY: AppKit invokes cursor-rect updates on the main thread for GPUIView instances,",
+      "line": 2811
+    },
+    {
+      "text": "// whose WINDOW_STATE_IVAR is initialized when the view is created. The cursor registered",
+      "line": 2812
+    },
+    {
+      "text": "// below is a valid NSCursor.",
+      "line": 2813
+    },
+    {
+      "text": "// A handled key equivalent never reaches `keyDown:`, so draw for it here.",
+      "line": 2842
+    },
+    {
+      "text": "// Things to test if you're modifying this method:",
+      "line": 2858
+    },
+    {
+      "text": "//  U.S. layout:",
+      "line": 2859
+    },
+    {
+      "text": "//   - The IME consumes characters like 'j' and 'k', which makes paging through `less` in",
+      "line": 2860
+    },
+    {
+      "text": "//     the terminal behave incorrectly by default. This behavior should be patched by our",
+      "line": 2861
+    },
+    {
+      "text": "//     IME integration",
+      "line": 2862
+    },
+    {
+      "text": "//   - `alt-t` should open the tasks menu",
+      "line": 2863
+    },
+    {
+      "text": "//   - In vim mode, this keybinding should work:",
+      "line": 2864
+    },
+    {
+      "text": "//     ```",
+      "line": 2865
+    },
+    {
+      "text": "//        {",
+      "line": 2866
+    },
+    {
+      "text": "//          \"context\": \"Editor && vim_mode == insert\",",
+      "line": 2867
+    },
+    {
+      "text": "//          \"bindings\": {\"j j\": \"vim::NormalBefore\"}",
+      "line": 2868
+    },
+    {
+      "text": "//        }",
+      "line": 2869
+    },
+    {
+      "text": "//     ```",
+      "line": 2870
+    },
+    {
+      "text": "//     and typing 'j k' in insert mode with this keybinding should insert the two characters",
+      "line": 2871
+    },
+    {
+      "text": "//  Brazilian layout:",
+      "line": 2872
+    },
+    {
+      "text": "//   - `\" space` should create an unmarked quote",
+      "line": 2873
+    },
+    {
+      "text": "//   - `\" backspace` should delete the marked quote",
+      "line": 2874
+    },
+    {
+      "text": "//   - `\" \"`should create an unmarked quote and a second marked quote",
+      "line": 2875
+    },
+    {
+      "text": "//   - `\" up` should insert a quote, unmark it, and move up one line",
+      "line": 2876
+    },
+    {
+      "text": "//   - `\" cmd-down` should insert a quote, unmark it, and move to the end of the file",
+      "line": 2877
+    },
+    {
+      "text": "//   - `cmd-ctrl-space` and clicking on an emoji should type it",
+      "line": 2878
+    },
+    {
+      "text": "//  Czech (QWERTY) layout:",
+      "line": 2879
+    },
+    {
+      "text": "//   - in vim mode `option-4`  should go to end of line (same as $)",
+      "line": 2880
+    },
+    {
+      "text": "//  Japanese (Romaji) layout:",
+      "line": 2881
+    },
+    {
+      "text": "//   - type `a i left down up enter enter` should create an unmarked text \"愛\"",
+      "line": 2882
+    },
+    {
+      "text": "//   - In vim mode with `jj` bound to `vim::NormalBefore` in insert mode, typing 'j i' with",
+      "line": 2883
+    },
+    {
+      "text": "//     Japanese IME should produce \"じ\" (ji), not \"jい\"",
+      "line": 2884
+    },
+    {
+      "text": "/// Returns true if the current keyboard input source is a composition-based IME",
+      "line": 2886
+    },
+    {
+      "text": "/// (e.g. Japanese Hiragana, Korean, Chinese Pinyin) that produces non-ASCII output.",
+      "line": 2887
+    },
+    {
+      "text": "///",
+      "line": 2888
+    },
+    {
+      "text": "/// This checks two properties:",
+      "line": 2889
+    },
+    {
+      "text": "/// 1. The source type is `kTISTypeKeyboardInputMode` (an IME input mode, not a plain",
+      "line": 2890
+    },
+    {
+      "text": "///    keyboard layout). This excludes non-ASCII layouts like Armenian and Ukrainian",
+      "line": 2891
+    },
+    {
+      "text": "///    that map keys directly without composition.",
+      "line": 2892
+    },
+    {
+      "text": "/// 2. The source is not ASCII-capable, which excludes modes like Japanese Romaji that",
+      "line": 2893
+    },
+    {
+      "text": "///    produce ASCII characters and should allow multi-stroke keybindings like `jj`.",
+      "line": 2894
+    },
+    {
+      "text": "// For certain keystrokes, macOS will first dispatch a \"key equivalent\" event.",
+      "line": 2950
+    },
+    {
+      "text": "// If that event isn't handled, it will then dispatch a \"key down\" event. GPUI",
+      "line": 2951
+    },
+    {
+      "text": "// makes no distinction between these two types of events, so we need to ignore",
+      "line": 2952
+    },
+    {
+      "text": "// the \"key down\" event if we've already just processed its \"key equivalent\" version.",
+      "line": 2953
+    },
+    {
+      "text": "// If we're composing, send the key to the input handler first;",
+      "line": 2967
+    },
+    {
+      "text": "// otherwise we only send to the input handler if we don't have a matching binding.",
+      "line": 2968
+    },
+    {
+      "text": "// The input handler may call `do_command_by_selector` if it doesn't know how to handle",
+      "line": 2969
+    },
+    {
+      "text": "// a key. If it does so, it will return YES so we won't send the key twice.",
+      "line": 2970
+    },
+    {
+      "text": "// We also do this for non-printing keys (like arrow keys and escape) as the IME menu",
+      "line": 2971
+    },
+    {
+      "text": "// may need them even if there is no marked text;",
+      "line": 2972
+    },
+    {
+      "text": "// however we skip keys with control or the input handler adds control-characters to the buffer.",
+      "line": 2973
+    },
+    {
+      "text": "// and keys with function, as the input handler swallows them.",
+      "line": 2974
+    },
+    {
+      "text": "// and keys with platform (Cmd), so that Cmd+key events (e.g. Cmd+`) are not",
+      "line": 2975
+    },
+    {
+      "text": "// consumed by the IME on non-QWERTY / dead-key layouts.",
+      "line": 2976
+    },
+    {
+      "text": "// We also send printable keys to the IME first when an IME input source (e.g. Japanese,",
+      "line": 2977
+    },
+    {
+      "text": "// Korean, Chinese) is active and the input handler accepts text input. This prevents",
+      "line": 2978
+    },
+    {
+      "text": "// multi-stroke keybindings like `jj` from intercepting keys that the IME should compose",
+      "line": 2979
+    },
+    {
+      "text": "// (e.g. typing 'ji' should produce 'じ', not 'jい'). If the IME doesn't handle the key,",
+      "line": 2980
+    },
+    {
+      "text": "// it calls `doCommandBySelector:` which routes it back to keybinding matching.",
+      "line": 2981
+    },
+    {
+      "text": "// Don't send key equivalents to the input handler if there are key modifiers other",
+      "line": 3050
+    },
+    {
+      "text": "// than Function key, or macOS shortcuts like cmd-` will stop working.",
+      "line": 3051
+    },
+    {
+      "text": "// AppKit owns `native_event` for the callback; retain it so the drag session can still",
+      "line": 3083
+    },
+    {
+      "text": "// be started later, once the pointer leaves the window.",
+      "line": 3084
+    },
+    {
+      "text": "// AppKit unhides the cursor on the next mouse movement; mirror that here.",
+      "line": 3095
+    },
+    {
+      "text": "// On mac, a ctrl-left click should be handled as a right click.",
+      "line": 3117
+    },
+    {
+      "text": "// Handles focusing click.",
+      "line": 3129
+    },
+    {
+      "text": "// Because we map a ctrl-left_down to a right_down -> right_up let's ignore",
+      "line": 3143
+    },
+    {
+      "text": "// the ctrl-left_up to avoid having a mismatch in button down/up events if the",
+      "line": 3144
+    },
+    {
+      "text": "// user is still holding ctrl when releasing the left mouse button",
+      "line": 3145
+    },
+    {
+      "text": "// Synthetic drag is used for selecting long buffer contents while buffer is being scrolled.",
+      "line": 3184
+    },
+    {
+      "text": "// External file drag and drop is able to emit its own synthetic mouse events which will conflict",
+      "line": 3185
+    },
+    {
+      "text": "// with these ones.",
+      "line": 3186
+    },
+    {
+      "text": "// Only raise modifiers changed event when they have actually changed",
+      "line": 3209
+    },
+    {
+      "text": "// AppKit can notify while GPUI is updating a window. Deliver observers",
+      "line": 3254
+    },
+    {
+      "text": "// after that update completes, as activation notifications do. The state",
+      "line": 3255
+    },
+    {
+      "text": "// is read at delivery rather than captured here so a burst of",
+      "line": 3256
+    },
+    {
+      "text": "// notifications collapses to the final value.",
+      "line": 3257
+    },
+    {
+      "text": "// The only visibility source: AppKit posts this for covering, minimizing,",
+      "line": 3292
+    },
+    {
+      "text": "// hiding, Space switches, and display sleep alike.",
+      "line": 3293
+    },
+    {
+      "text": "// SAFETY: This method is registered only on GPUI window classes, which initialize",
+      "line": 3339
+    },
+    {
+      "text": "// WINDOW_STATE_IVAR with an Rc<Mutex<MacWindowState>> during window creation.",
+      "line": 3340
+    },
+    {
+      "text": "// Moving the buttons during the transition captures their fullscreen frames.",
+      "line": 3344
+    },
+    {
+      "text": "// Keep using the native windowed frames when restoring them on the next entry.",
+      "line": 3345
+    },
+    {
+      "text": "// Update the window scale factor and drawable size, and call the resize callback if any.",
+      "line": 3374
+    },
+    {
+      "text": "// AppKit can post screen changes while GPUI is updating a window, e.g.",
+      "line": 3414
+    },
+    {
+      "text": "// from `setFrame:`, so deliver after that update completes.",
+      "line": 3415
+    },
+    {
+      "text": "// AppKit also unhides the cursor on activation changes, so mirror that here.",
+      "line": 3436
+    },
+    {
+      "text": "// When opening a pop-up while the application isn't active, Cocoa sends a spurious",
+      "line": 3439
+    },
+    {
+      "text": "// `windowDidBecomeKey` message to the previous key window even though that window",
+      "line": 3440
+    },
+    {
+      "text": "// isn't actually key. This causes a bug if the application is later activated while",
+      "line": 3441
+    },
+    {
+      "text": "// the pop-up is still open, making it impossible to activate the previous key window",
+      "line": 3442
+    },
+    {
+      "text": "// even if the pop-up gets closed. The only way to activate it again is to de-activate",
+      "line": 3443
+    },
+    {
+      "text": "// the app and re-activate it, which is a pretty bad UX.",
+      "line": 3444
+    },
+    {
+      "text": "// The following code detects the spurious event and invokes `resignKeyWindow`:",
+      "line": 3445
+    },
+    {
+      "text": "// in theory, we're not supposed to invoke this method manually but it balances out",
+      "line": 3446
+    },
+    {
+      "text": "// the spurious `becomeKeyWindow` event and helps us work around that bug.",
+      "line": 3447
+    },
+    {
+      "text": "// When a window becomes active, trigger an immediate synchronous frame request to prevent",
+      "line": 3471
+    },
+    {
+      "text": "// tab flicker when switching between windows in native tabs mode.",
+      "line": 3472
+    },
+    {
+      "text": "//",
+      "line": 3473
+    },
+    {
+      "text": "// This is only done on subsequent activations (not the first) to ensure the initial focus",
+      "line": 3474
+    },
+    {
+      "text": "// path is properly established. Without this guard, the focus state would remain unset until",
+      "line": 3475
+    },
+    {
+      "text": "// the first mouse click, causing keybindings to be non-functional.",
+      "line": 3476
+    },
+    {
+      "text": "/// Draws immediately after a key press instead of waiting up to a full refresh",
+      "line": 3674
+    },
+    {
+      "text": "/// for the next `CADisplayLink` tick, as long as GPUI has not already presented",
+      "line": 3675
+    },
+    {
+      "text": "/// since the previous tick.",
+      "line": 3676
+    },
+    {
+      "text": "// We ignore which selector it asks us to do because the user may have",
+      "line": 3851
+    },
+    {
+      "text": "// bound the shortcut to something else.",
+      "line": 3852
+    },
+    {
+      "text": "// AppKit can relayout the standard traffic light buttons as part of",
+      "line": 3885
+    },
+    {
+      "text": "// applying a new appearance, so reapply GPUI's custom position.",
+      "line": 3886
+    },
+    {
+      "text": "// Reports which region of the view AppKit should treat as app-owned titlebar content",
+      "line": 3898
+    },
+    {
+      "text": "// (rather than a system-owned window-move region). When `app_owns_titlebar_drag` is",
+      "line": 3899
+    },
+    {
+      "text": "// true, we claim the entire view so AppKit neither drags the window from the titlebar",
+      "line": 3900
+    },
+    {
+      "text": "// nor waits to disambiguate double-clicks before delivering titlebar clicks (the macOS",
+      "line": 3901
+    },
+    {
+      "text": "// 27 delay); such windows implement dragging themselves via [`Window::start_window_move`].",
+      "line": 3902
+    },
+    {
+      "text": "// Otherwise we return an empty rect so AppKit's native titlebar dragging keeps working.",
+      "line": 3903
+    },
+    {
+      "text": "// This is independent of `NSWindow.isMovable`, so the Window-menu tiling items stay",
+      "line": 3904
+    },
+    {
+      "text": "// enabled regardless.",
+      "line": 3905
+    },
+    {
+      "text": "// SAFETY: AppKit invokes this selector on the GPUIWindow instance registered in build_classes,",
+      "line": 4048
+    },
+    {
+      "text": "// which always has WINDOW_STATE_IVAR initialized to the owning MacWindowState.",
+      "line": 4049
+    },
+    {
+      "text": "// Native menu tracking can consume mouse-up, leaving stale drag events replaying.",
+      "line": 4086
+    },
+    {
+      "text": "// Check whether the original mouse button is still physically pressed before replaying.",
+      "line": 4087
+    },
+    {
+      "text": "/// Sends the specified FileDropEvent using `PlatformInput::FileDrop` to the window",
+      "line": 4101
+    },
+    {
+      "text": "/// state and updates the window state according to the event passed.",
+      "line": 4102
+    },
+    {
+      "text": "// A window-background material, whose tint and extra saturation",
+      "line": 4181
+    },
+    {
+      "text": "// `blurred_view_update_layer` strips, leaving only the blur. `Selection`, used before,",
+      "line": 4182
+    },
+    {
+      "text": "// has no `CABackdropLayer` on macOS 27, so nothing behind the window was blurred. (Setting",
+      "line": 4183
+    },
+    {
+      "text": "// a material also avoids the deprecated default, `AppearanceBased`.)",
+      "line": 4184
+    },
+    {
+      "text": "// The default, but blurring what's behind the window is this view's whole purpose.",
+      "line": 4186
+    },
+    {
+      "text": "// Remove the desktop tinting effect.",
+      "line": 4209
+    },
+    {
+      "text": "// Remove the increased saturation.",
+      "line": 4216
+    },
+    {
+      "text": "// The effect of a `CAFilter` or `CIFilter` is determined by its name, and the",
+      "line": 4217
+    },
+    {
+      "text": "// `description` reflects its name and some parameters. Currently `NSVisualEffectView`",
+      "line": 4218
+    },
+    {
+      "text": "// uses a `CAFilter` named \"colorSaturate\". If one day they switch to `CIFilter`, the",
+      "line": 4219
+    },
+    {
+      "text": "// `description` will still contain \"Saturat\" (\"... inputSaturation = ...\").",
+      "line": 4220
+    },
+    {
+      "text": "// Hide the native tab bar and set its height to 0, since we render our own.",
+      "line": 4263
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 4337
+    }
+  ],
+  "production_lines": 4337,
+  "production_bytes": 171009,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 4338,
+      "end_line": 4389
+    }
+  ]
+}

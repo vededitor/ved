@@ -1,0 +1,59 @@
+module main
+
+import sync.arc
+
+__global (releases int)
+
+struct Probe implements Owned, Drop {
+ id int
+}
+@[markused]
+fn (mut probe Probe) drop() { release_probe(mut probe) }
+fn release_probe(mut probe Probe) { assert probe.id == 7; releases++ }
+
+struct Sender implements Owned, IClone, Drop {
+ owner arc.Arc[Probe]
+}
+fn (sender &Sender) clone() Sender { return clone_sender(sender) }
+fn clone_sender(sender &Sender) Sender { return Sender{owner: sender.owner.clone()} }
+@[markused]
+fn (mut sender Sender) drop() { release_sender(mut sender) }
+fn release_sender(mut sender Sender) { sender.owner.drop() }
+
+struct Request implements Owned {
+mut:
+ state []int
+ senders []Sender
+ text string
+}
+
+fn receive(request &Request) {
+ println('receive owners: ${request.senders.len}')
+ retained := clone_sender(&request.senders[0])
+ assert retained.owner.strong_count() == 2
+ println('sender clone retained exactly twice')
+}
+
+fn invoke(call Request) {
+ mut request := call
+ if request.state.len == 0 {
+  $if old_shape ? {
+   request = Request{...request, state: [1]}
+  } $else {
+   request.state << 1
+  }
+ }
+ receive(&request)
+ assert request.senders[0].owner.strong_count() == 1
+}
+
+fn exercise() {
+ sender := Sender{owner: arc.new(Probe{id: 7})}
+ invoke(Request{senders: [sender], text: 'prompt'.to_owned()})
+}
+
+fn main() {
+ exercise()
+ assert releases == 1
+ println('final native release exactly once')
+}
