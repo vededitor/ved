@@ -387,19 +387,49 @@ fn test_search_token_routing_survives_focus_changes_and_ignores_missing_left() {
 	assert calls(.update_matches).len == before
 }
 
+fn assert_diff_control_layout(ui &UiElement) {
+	assert ui.layout == .horizontal_flex && ui.gap == 1
+	assert ui.children[0].small_icon && ui.children[1].small_icon
+	tooltip := &ui.children[1].children[0]
+	assert tooltip.layout == .vertical_flex
+	hint := &tooltip.children[1]
+	assert hint.layout == .horizontal_flex && hint.gap == 0.5
+	assert hint.small_text && hint.muted
+	assert hint.children[0].kind == .modifiers && hint.children[0].text == 'secondary'
+	assert hint.children[0].small_text
+	assert hint.children[1].text == 'click to change min width'
+}
+
 fn test_control_render_pending_state_and_secondary_click() {
 	fixture_reset()
 	owner := fixture_handle(7, .split_editor)
 	mut editor := fixture_editor(&owner)
 	editor.width_changed(1, WidthMetrics{minimum_columns: 10, font_size_pixels: 8}) or { panic(err) }
+	unified_controls := new_diff_style_controls(&editor) or { panic(err) }
+	unified_ui := unified_controls.render(&editor, 10) or { panic(err) }
+	assert_diff_control_layout(&unified_ui)
+	assert unified_ui.children[0].selected && !unified_ui.children[1].selected
+	assert unified_ui.children[1].icon == 'DiffSplit'
+	assert unified_ui.children[1].children[0].children[0].text == 'Split'
 	controls := new_diff_style_controls(&editor) or { panic(err) }
 	controls.set_diff_view_style(.split, mut editor) or { panic(err) }
 	assert calls(.persist_diff_style).len == 1 && !editor.is_split()
 	controls.click_split(true, mut editor) or { panic(err) }
 	assert calls(.open_minimum_split_width).last().text == 'minimum_split_diff_width'
+	assert calls(.persist_diff_style).len == 1 && editor.diff_view_style() == .split
 	ui := controls.render(&editor, 10) or { panic(err) }
+	assert_diff_control_layout(&ui)
+	assert !ui.children[0].selected
 	assert ui.children[1].icon == 'DiffSplitAuto' && ui.children[1].selected
 	assert ui.children[1].children[0].children[0].text == 'Split when wider than 10 columns'
+	editor.width_changed(80, WidthMetrics{minimum_columns: 10, font_size_pixels: 8}) or { panic(err) }
+	assert editor.is_split()
+	split_controls := new_diff_style_controls(&editor) or { panic(err) }
+	split_ui := split_controls.render(&editor, 10) or { panic(err) }
+	assert_diff_control_layout(&split_ui)
+	assert !split_ui.children[0].selected && split_ui.children[1].selected
+	assert split_ui.children[1].icon == 'DiffSplit'
+	assert split_ui.children[1].children[0].children[0].text == 'Split'
 }
 
 fn test_render_defers_only_changed_width_and_exposes_action_capture() {

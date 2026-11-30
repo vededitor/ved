@@ -1,11 +1,11 @@
 {
-  "recorded_at_utc": "2026-11-29T23:57:26.411496+00:00",
+  "recorded_at_utc": "2026-11-30T01:09:42.405010+00:00",
   "ranks": [
     38,
     40,
     42
   ],
-  "base_commit": "6c30dd6a408f0c6756c597f17af34c5c8421611f",
+  "base_commit": "51ad14c6f3dd85862aed5706cb9f6a1de50f8518",
   "upstream_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
   "upstream_sources_sha256": {
     "crates/language/src/buffer.rs": "f3d88d5502e370bbfaeeab95a65ceb17b9938600f226f365640fd3dc5e40c854",
@@ -15,6 +15,24 @@
   "repository_scope_after_batch": {
     "ranked_sources": 35,
     "v_modules": 34
+  },
+  "follow_up_review": {
+    "reviewed_commit": "51ad14c6f3dd85862aed5706cb9f6a1de50f8518",
+    "parallel_ranks": [
+      38,
+      40,
+      42
+    ],
+    "changes": [
+      "Correct the rank-38 audit summary to distinguish borrowed cursors from owning yielded results; all V source/test bytes remain unchanged.",
+      "Retain optional call-hierarchy command items through private owning storage; regress repeated serialization, command/item cloning, decoding and exact final native release.",
+      "Preserve horizontal/vertical split-control layouts and small hint/modifier text in native UI descriptors across unified, pending and realized split states."
+    ],
+    "changed_module_gates_rerun": [
+      "lspcommand",
+      "editorsplit"
+    ],
+    "languagebuffer_validation_retained_by_exact_source_hash_match": true
   },
   "compiler": {
     "version": "V 0.5.2 947109a",
@@ -86,18 +104,19 @@
       "function_bodies": 319,
       "trait_declarations": 9,
       "prefix_comments": 40,
-      "native_tests": 48,
-      "address_sanitizer_tests": 48,
+      "native_tests": 49,
+      "address_sanitizer_tests": 49,
       "rejected_invalid_ownership_cases": 11,
       "accepted_valid_ownership_cases": 2,
       "validation_record": "docs/lsp_command_validation.json",
-      "validation_record_sha256": "04112fbfde4e692d9ed484643defd3d6cc1ebaf3b000438e2fd082a8a64477cd",
+      "validation_record_sha256": "e3b9bda351a06782398723619b3e59b7bdde97fc2e4398b9e23b0f869fd5a0b9",
       "ownership_record": "docs/lsp_command_ownership_validation.json",
       "ownership_record_sha256": "6dcb3fd8798f325e096522e35cce8d4ecac93c7aa3cecd5aded90475ca48b935",
       "source_files_sha256": {
         "lspcommand/borrow_views.v": "ed9bc6a7c70dcf812184862e17cb0903e757170dc8729a112a54cdbd16fa30e5",
         "lspcommand/buffer.v": "09cec857a988e6ba9dbd866f4e29f3490bd980d3300ad157e723d11f18436574",
-        "lspcommand/commands.v": "c6945d463f01b5c3f3a29acbf1d981a0c6532efc8952160b504ca0e10bbdd6b5",
+        "lspcommand/call_hierarchy_owner.v": "454575bf5dc7588f3ab63878098dd939393275d926cc3c4d2432f4b0e53673ba",
+        "lspcommand/commands.v": "dd67392fecb03e1d47524c6ec46592dffc1bf50d1ce3857c20c4e04ad4ad7545",
         "lspcommand/commands_test.v": "bdca0474ea7e210a4a38b6a13e361d318958ee849354eff0887044fc5ec8b898",
         "lspcommand/completion_inlay_test.v": "104611aa07b41436d4d07783b5b0df3e0b83e9a07ca7485a1b9e81acf4d7d1a5",
         "lspcommand/completions.v": "ba34f90470f3b018ecc1ac67037067e98ec8536a23f87670d2d0cd8016d0d31f",
@@ -108,7 +127,7 @@
         "lspcommand/language.v": "dcf8850906d4e6e4895a208d047d4bcb9d085b499fa507137faf85d74e728157",
         "lspcommand/locations.v": "fbe9a2f56cf7aa91d2a4257829b35df9be1a9f03d37497ec0a66ae12d10bc8a5",
         "lspcommand/names.v": "0d8ff89714237e5cb85c14e17c39186057bdff28c00d07db816957bde0d15382",
-        "lspcommand/ownership_test.v": "b293e4f0535245b5a53f6c1bbdac0f0aacb4e06017967383ea2462c029bc6a27",
+        "lspcommand/ownership_test.v": "f7c1a9a92fa9601bfdc06dc00df73711f4c1f3b00ff89081eb6b5887ad14f798",
         "lspcommand/proto_responses.v": "e0cef7308fece0805d99893dc6181aaee2b79cd1afbb690ad034a9c63e04ca1a",
         "lspcommand/protocol.v": "92da1fd8f034d56f4f24e70bb3ae1e24388611823da075c5f4698e1dd366795f",
         "lspcommand/public_views_test.v": "3f0d6ebeb8d95e5636934fb322f49b1c40774a9800664f22d2d7203a22eeac91",
@@ -135,11 +154,11 @@
       "rejected_invalid_ownership_cases": 8,
       "accepted_valid_ownership_cases": 1,
       "validation_record": "docs/editor_split_validation.json",
-      "validation_record_sha256": "35cad32747ec5f31aa2e815c41d0f7ab250342a267dd1ff49f3d4af485a5aa3f",
+      "validation_record_sha256": "83c09316953ea83b81584e8dd161fc15f10686c10b941e0aa5dba174310cf56b",
       "ownership_record": "docs/editor_split_ownership_validation.json",
       "ownership_record_sha256": "9998df362024f715f0b412e99f185e35577b39cae445188c8dedea9d815fcbeb",
       "source_files_sha256": {
-        "editorsplit/behavior_test.v": "1f0943ba252a0cc405872490c6e0a4f3fc35f9d6a7fc24dc6f92fbe2d900288d",
+        "editorsplit/behavior_test.v": "463f0d8a1f879a3b9fc84c1feb9b324200086c71d604f31ec4b48999f404f1e1",
         "editorsplit/editor.v": "41c532cccbc4912f1be6d59f74dde1ae97a6af2f5aee7aa3327f87cd05de50de",
         "editorsplit/example.v": "f5e068aba4e6b27c90663af02ebccea98e059a0615ee07a88b14ab406692f34a",
         "editorsplit/excerpts.v": "966c0707c7a93609fe5297b2b426617c6b126869843aeea795580fd918b1cf4c",
@@ -147,15 +166,15 @@
         "editorsplit/native.v": "af1c0ffe30dfd405395a492bfb51cb80fb3d2e24ff7764c7ea732bc06a5ee6fe",
         "editorsplit/ownership.v": "3d09f1b6f9ffbd0facfae7baeaf9d4bf1c94a7c186fbaeba27ef54f98b06dfd9",
         "editorsplit/patches.v": "f5502a7bb720905899bdf399e11a9314bd5c6f224971f745939cc17c5fe4f605",
-        "editorsplit/render.v": "359c48e430d85b0e71e68aaa18c41ce2f6296270f343b3d086d98709c0cab5fd",
+        "editorsplit/render.v": "245efc891ca80dd050c0babe9c9563ddba4c2fc740e2f420a58e99d0db56950a",
         "editorsplit/search.v": "0ad3df65fb24544ba5477fa49314992cb42d145161040fd245b20084b7e32209",
         "editorsplit/source_comments.v": "23a5949cd0cf6086a560589f8c250cd4d9453fccc51db4043cf6f44cc58794d9",
-        "editorsplit/types.v": "059917f738be2682364c7a4bb9b7a468a259c4bf75a8f8bc6d09c28935517dff"
+        "editorsplit/types.v": "b76db904073cbb0005a55d8182c0531199bf2edb84dd7cb9a74efe0aadc64c5d"
       },
       "shared_artifact": {
         "path": "build/libeditorsplit.so",
-        "bytes": 1189352,
-        "sha256": "e7f99ccafdeeeaee58ea6e0fc49d6ed641ffc4d4fce826af40a08e683ed7002a"
+        "bytes": 1189408,
+        "sha256": "0401ce30fd439754b8fec659a760d9dfe98b52333e28934dc1b6ee3dbde705cb"
       },
       "all_recorded_gates_passed": true
     }
@@ -164,8 +183,8 @@
     "function_bodies": 649,
     "trait_declarations": 21,
     "prefix_comments": 615,
-    "native_tests": 103,
-    "address_sanitizer_tests": 103,
+    "native_tests": 104,
+    "address_sanitizer_tests": 104,
     "rejected_invalid_ownership_cases": 31,
     "accepted_valid_ownership_cases": 4
   },
@@ -182,8 +201,8 @@
     "output": "acpthread: 431 production function mappings present; 4 test helpers excluded.\nconversation: 140 production function mappings present; 3 test helpers excluded.\nworkspace: 393 production function mappings and 30 interface declarations present; 5 test helpers excluded.\nlspstore: 383 production function mappings present; 8 test helpers excluded.\nlspstore: all 421 production-prefix comments preserved.\ngitpanel: 329 production function mappings present; 4 test helpers excluded.\ngitpanel: all 280 production-prefix comments preserved.\nthread_view: 315 production function mappings present; 7 test helpers excluded.\nthread_view: all 376 source-prefix comments preserved.\nagentpanel: 238 production function mappings present; 14 test helpers excluded.\nagentpanel: all 233 source-prefix comments preserved.\neditorelement: 168 production function mappings present; 0 test helpers excluded.\neditorelement: all 262 production-prefix comments preserved.\nsettingspage: 124 production function mappings present; 0 test helpers excluded.\nsettingspage: all 24 production-prefix comments and concatenation macro preserved.\ngitstore: 386 production function mappings present; 6 test helpers excluded.\ngitstore: all 304 production comments preserved, including the production suffix.\noutlinepanel: 143 production function mappings present; 0 test helpers excluded.\noutlinepanel: all 31 production comments and the 18-action macro preserved.\neditorcore: 491 production function mappings and 26 interface declarations present; 6 test helpers excluded.\neditorcore: all 349 source comments preserved.\ngpuiwindow: 432 production function mappings and 1 interface declarations present; 15 test helpers excluded.\ngpuiwindow: all 1,124 production-prefix comments preserved.\nnativeagent: 143 production function mappings and 2 interface declarations present; 1 test helpers excluded.\nnativeagent: all 342 production comments preserved, including the production suffix.\nacpv1: 93 production function mappings present; 1 test helpers excluded.\nacpv1: all 55 comments preserved, including the production suffix.\ndevcontainer: 80 production function mappings present; 0 test helpers excluded.\ndevcontainer: all 158 production comments preserved; inline tests excluded.\nzedapp: 58 production function mappings and 1 interface declarations present; 0 test helpers excluded.\nzedapp: all 89 production comments and 17 action declarations preserved.\nworkspacepane: 165 production function mappings present; 0 test helpers excluded.\nworkspacepane: all 148 source comments, test exclusions and 23 macro mappings preserved.\nacpv2: 84 production function mappings present; 0 test helpers excluded.\nacpv2: all 30 source comments, test exclusions and 0 macro mappings preserved.\ngitgraph: 151 production function mappings present; 7 test helpers excluded.\ngitgraph: all 109 source comments, test exclusions and 7 macro mappings preserved.\nagentthread: 271 production function mappings and 20 interface declarations present; 18 test helpers excluded.\nagentthread: all 569 source comments preserved; inline tests excluded.\nmarkdownview: 210 production function mappings present; 3 test helpers excluded.\nmarkdownview: all 176 source comments preserved; inline tests excluded.\nprojectsearch: 127 production function mappings present; 2 test helpers excluded.\nprojectsearch: all 63 source comments preserved; inline tests excluded.\nprojectpanel: 198 production function mappings present; 0 test helpers excluded.\nprojectpanel: all 249 source comments, test exclusions and 1 macro mappings preserved.\nsidebar: 204 production function mappings present; 2 test helpers excluded.\nsidebar: all 260 source comments, test exclusions and 2 macro mappings preserved.\nmultibuffer: 413 production function mappings and 8 interface declarations present; 11 test helpers excluded.\nmultibuffer: all 187 source comments, test exclusions and 5 macro mappings preserved.\nworktree: 304 production function mappings present; 14 test helpers excluded.\nworktree: all 450 source comments, test exclusions and 0 macro mappings preserved.\nsettingsui: 137 production function mappings and 7 interface declarations present; 0 test helpers excluded.\nsettingsui: all 189 source comments, test exclusions and 2 macro mappings preserved.\nworkspacepersistence: 92 production function mappings present; 1 test helpers excluded.\nworkspacepersistence: all 97 source comments, test exclusions and 120 macro mappings preserved.\nbedrock: 101 production function mappings present; 0 test helpers excluded.\nbedrock: all 190 source comments, test exclusions and 0 macro mappings preserved.\nzetaprompt: 104 production function mappings present; 0 test helpers excluded.\nzetaprompt: all 284 source comments, test exclusions and 0 macro mappings preserved.\nblockmap: 97 production function mappings present; 1 test helpers excluded.\nblockmap: all 83 source comments, test exclusions and 1 macro mappings preserved.\nlanguagebuffer: 251 production function mappings and 12 interface declarations present; 17 test helpers excluded.\nlanguagebuffer: all 535 source comments, test exclusions and 0 macro mappings preserved.\nlspcommand: 319 production function mappings and 9 interface declarations present; 0 test helpers excluded.\nlspcommand: all 40 source comments, test exclusions and 0 macro mappings preserved.\neditorsplit: 79 production function mappings present; 8 test helpers excluded.\neditorsplit: all 40 source comments, test exclusions and 0 macro mappings preserved.\n"
   },
   "focused_integration": {
-    "started_at_utc": "2026-11-29T23:52:45.573059+00:00",
-    "finished_at_utc": "2026-11-29T23:52:59.005028+00:00",
+    "started_at_utc": "2026-11-30T01:06:38.430468+00:00",
+    "finished_at_utc": "2026-11-30T01:06:52.158205+00:00",
     "command": [
       "bash",
       "scripts/build_ranks_38_40_42.sh"
@@ -200,16 +219,16 @@
       "TMPDIR": "build/tmp"
     },
     "exit_code": 0,
-    "elapsed_seconds": 13.42,
+    "elapsed_seconds": 13.722,
     "stdout": "languagebuffer: indent=2; trailing_ranges=2; unicode_word=true; preview=\"first line\"; more=true\nlspcommand: Get code actions, supported=true, UTF-16 range bytes=1..5, file:///workspace/example%20zed.v\nEditor split: 2 projected edits; 4 excerpt rows\n",
     "stderr": "languagebuffer/buffer.v:112:17: notice: left-side of assignment expects a mutable reference, but variable `ranges` is immutable, declare it with `mut` to make it mutable or clone it\n  110 |     base:=buffer.base_buffer() or{panic('not a branch buffer')}\n  111 |     base_snapshot:=base.read(&base)\n  112 |     mut selection:=ranges\n      |                    ~~~~~~\n  113 |     if selection.len==0{selection<<OffsetRange{0,2147483647}}\n  114 |     mut index:=0;mut edits:=[]TextEdit{}\nlanguagebuffer/chunks.v:90:2: notice: variable `language` shadows a function declaration\n   88 | }\n   89 | pub fn (snapshot &BufferSnapshot) cached_highlight_runs(range OffsetRange) ?[]HighlightRun {\n   90 |     language:=snapshot.language_value or{return none};if !language.get().has_grammar{return none}\n      |     ~~~~~~~~\n   91 |     if range.len()==0{return []HighlightRun{}}\n   92 |     data:=snapshot.tree_sitter_data.get();mut result:=[]HighlightRun{}\nlanguagebuffer/chunks.v:119:4: notice: unused function: `init_buffer_chunks`\n  117 |  return chunks\n  118 | }\n  119 | fn init_buffer_chunks[^a](text &^a TextSnapshot,range OffsetRange,captures []CaptureHighlight,runs []HighlightRun,cached bool,language_aware bool,diagnostics bool,snapshot ?&^a BufferSnapshot) InternalBufferChunks[^a]{\n      |    ~~~~~~~~~~~~~~~~~~\n  120 |     mut chunks:=InternalBufferChunks[^a]{text:text,snapshot:snapshot,current_range:range,query_range:range,captures:captures,runs:runs,cached:cached,language_aware:language_aware,diagnostics:diagnostics}\n  121 |     chunks.initialize_diagnostic_endpoints();return chunks\nlanguagebuffer/operations.v:51:14: notice: left-side of assignment expects a mutable reference, but variable `triggers` is immutable, declare it with `mut` to make it mutable or clone it\n   49 | pub fn (mut buffer Buffer) set_completion_triggers(server u64,triggers []string,mut cx Context){\n   50 |     buffer.completion_triggers_timestamp=buffer.text.tick()\n   51 |     mut sorted:=triggers;sorted.sort();mut unique:=[]string{}\n      |                 ~~~~~~~~\n   52 |     for value in sorted{if unique.len==0||unique.last()!=value{unique<<value.clone()}}\n   53 |     if unique.len==0{buffer.completion_triggers_per_server.delete(server)}else{buffer.completion_triggers_per_server[server]=unique.clone()}\nlanguagebuffer/outline_queries.v:213:3: notice: variable `language` shadows a function declaration\n  211 |     mut result := []ObjectRange{}\n  212 |     for mat in snapshot.matches(range, query, options) {\n  213 |         language := snapshot.syntax.layers[mat.layer].language.get()\n      |         ~~~~~~~~\n  214 |         mut captures := []ObjectRange{}\n  215 |         for capture in mat.captures {\nlanguagebuffer/outline_queries.v:255:3: notice: variable `language` shadows a function declaration\n  253 |         for capture in mat.captures { if capture.index == index { found = snapshot.syntax.layers[capture.layer].nodes[capture.node].range; break } }\n  254 |         span := found or { break }\n  255 |         language := snapshot.language_at(span.start) or { break }\n      |         ~~~~~~~~\n  256 |         result << InjectionRange{span, language}\n  257 |     }\nlanguagebuffer/parsing.v:11:2: notice: variable `language` shadows a function declaration\n    9 |     if !buffer.text.snapshot.version.equals(buffer.tree_sitter_data.get().version()){buffer.invalidate_tree_sitter_data()}\n   10 |     if buffer.parse_finishing||buffer.parsing_id()!=none{return}\n   11 |     language:=buffer.language() or{return}\n      |     ~~~~~~~~\n   12 |     text:=buffer.text_snapshot()\n   13 |     mut syntax:=buffer.adapters.interpolate(&buffer.syntax,&text)\n",
     "log": "build/ranks_38_40_42_integration.log",
     "log_sha256": "60b9ca8f374cec36a237a1abf990a861088f716cce77a509832d873ee7e390a2",
     "artifact": "build/ranks_38_40_42",
-    "artifact_sha256": "eebb3dd3babc65c383e1dc6805055528a4ec265ed90a5589be6e0abe2f22fe4c",
-    "artifact_bytes": 2091164,
+    "artifact_sha256": "60bacf25a66cf59f9a53a659f7f443c2b5199b807dc82c8eb587ab5a2eefa33a",
+    "artifact_bytes": 2096192,
     "source_files_sha256": {
-      "editorsplit/behavior_test.v": "1f0943ba252a0cc405872490c6e0a4f3fc35f9d6a7fc24dc6f92fbe2d900288d",
+      "editorsplit/behavior_test.v": "463f0d8a1f879a3b9fc84c1feb9b324200086c71d604f31ec4b48999f404f1e1",
       "editorsplit/editor.v": "41c532cccbc4912f1be6d59f74dde1ae97a6af2f5aee7aa3327f87cd05de50de",
       "editorsplit/example.v": "f5e068aba4e6b27c90663af02ebccea98e059a0615ee07a88b14ab406692f34a",
       "editorsplit/excerpts.v": "966c0707c7a93609fe5297b2b426617c6b126869843aeea795580fd918b1cf4c",
@@ -217,10 +236,10 @@
       "editorsplit/native.v": "af1c0ffe30dfd405395a492bfb51cb80fb3d2e24ff7764c7ea732bc06a5ee6fe",
       "editorsplit/ownership.v": "3d09f1b6f9ffbd0facfae7baeaf9d4bf1c94a7c186fbaeba27ef54f98b06dfd9",
       "editorsplit/patches.v": "f5502a7bb720905899bdf399e11a9314bd5c6f224971f745939cc17c5fe4f605",
-      "editorsplit/render.v": "359c48e430d85b0e71e68aaa18c41ce2f6296270f343b3d086d98709c0cab5fd",
+      "editorsplit/render.v": "245efc891ca80dd050c0babe9c9563ddba4c2fc740e2f420a58e99d0db56950a",
       "editorsplit/search.v": "0ad3df65fb24544ba5477fa49314992cb42d145161040fd245b20084b7e32209",
       "editorsplit/source_comments.v": "23a5949cd0cf6086a560589f8c250cd4d9453fccc51db4043cf6f44cc58794d9",
-      "editorsplit/types.v": "059917f738be2682364c7a4bb9b7a468a259c4bf75a8f8bc6d09c28935517dff",
+      "editorsplit/types.v": "b76db904073cbb0005a55d8182c0531199bf2edb84dd7cb9a74efe0aadc64c5d",
       "examples/ranks_38_40_42/main.v": "9d51c7c41f647020f0d10617dde7a9053e567041e23ec5339d84685957a12945",
       "languagebuffer/adapters.v": "62c9c6083c97d789fd3e624d65bf166374d8073a8f46de299b88298f234cd29b",
       "languagebuffer/autoindent.v": "ca221ba8edfd6622ceaecc39872d83764960a0ff9ab7f54cc667be39aee843e0",
@@ -249,7 +268,8 @@
       "languagebuffer/value_helpers.v": "e968e23fc6afd6a5ef9f345533db342206d21348876175d7d9ce77522a79bd5e",
       "lspcommand/borrow_views.v": "ed9bc6a7c70dcf812184862e17cb0903e757170dc8729a112a54cdbd16fa30e5",
       "lspcommand/buffer.v": "09cec857a988e6ba9dbd866f4e29f3490bd980d3300ad157e723d11f18436574",
-      "lspcommand/commands.v": "c6945d463f01b5c3f3a29acbf1d981a0c6532efc8952160b504ca0e10bbdd6b5",
+      "lspcommand/call_hierarchy_owner.v": "454575bf5dc7588f3ab63878098dd939393275d926cc3c4d2432f4b0e53673ba",
+      "lspcommand/commands.v": "dd67392fecb03e1d47524c6ec46592dffc1bf50d1ce3857c20c4e04ad4ad7545",
       "lspcommand/commands_test.v": "bdca0474ea7e210a4a38b6a13e361d318958ee849354eff0887044fc5ec8b898",
       "lspcommand/completion_inlay_test.v": "104611aa07b41436d4d07783b5b0df3e0b83e9a07ca7485a1b9e81acf4d7d1a5",
       "lspcommand/completions.v": "ba34f90470f3b018ecc1ac67037067e98ec8536a23f87670d2d0cd8016d0d31f",
@@ -260,7 +280,7 @@
       "lspcommand/language.v": "dcf8850906d4e6e4895a208d047d4bcb9d085b499fa507137faf85d74e728157",
       "lspcommand/locations.v": "fbe9a2f56cf7aa91d2a4257829b35df9be1a9f03d37497ec0a66ae12d10bc8a5",
       "lspcommand/names.v": "0d8ff89714237e5cb85c14e17c39186057bdff28c00d07db816957bde0d15382",
-      "lspcommand/ownership_test.v": "b293e4f0535245b5a53f6c1bbdac0f0aacb4e06017967383ea2462c029bc6a27",
+      "lspcommand/ownership_test.v": "f7c1a9a92fa9601bfdc06dc00df73711f4c1f3b00ff89081eb6b5887ad14f798",
       "lspcommand/proto_responses.v": "e0cef7308fece0805d99893dc6181aaee2b79cd1afbb690ad034a9c63e04ca1a",
       "lspcommand/protocol.v": "92da1fd8f034d56f4f24e70bb3ae1e24388611823da075c5f4698e1dd366795f",
       "lspcommand/public_views_test.v": "3f0d6ebeb8d95e5636934fb322f49b1c40774a9800664f22d2d7203a22eeac91",
@@ -281,6 +301,7 @@
     "passed": true
   },
   "integration_dependency_fix": {
+    "introduced_in_commit": "51ad14c6f3dd85862aed5706cb9f6a1de50f8518",
     "file": "multibuffer/runtime.v",
     "symbol": "NativeAnchorWait.drop",
     "change": "Add markused to retain the existing destructor referenced by generated array cleanup. No destructor logic changed.",

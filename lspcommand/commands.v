@@ -42,7 +42,7 @@ pub mut:
 	position Point
 	anchor Anchor
 	range AnchorRange
-	item ?CallHierarchyItem
+	item OptionalCallHierarchyItem
 	new_name string
 	push_to_history bool
 	server_id ?u64
@@ -197,7 +197,7 @@ pub fn (command &Command) to_lsp(path &string, buffer &BufferHandle, server &Ser
     mut item := ?LspCallHierarchyItem(none)
     mut diagnostics := []Diagnostic{}
     match command.kind {
-        .incoming_calls, .outgoing_calls { hierarchy_item := command.item or { return error('missing item') }; item = call_hierarchy_item_to_lsp(&hierarchy_item, path, snapshot)! }
+        .incoming_calls, .outgoing_calls { if !command.item.is_some() { return error('missing item') }; item = call_hierarchy_item_to_lsp(&command.item.values[0], path, snapshot)! }
         .completions, .linked_editing_ranges { position = snapshot.anchor_point(command.anchor)! }
         .code_actions { range = range_to_points(command.range, snapshot)!; diagnostics = code_action_diagnostics(command, snapshot, server.id())! }
         .inlay_hints { range = range_to_points(command.range, snapshot)! }
@@ -228,7 +228,7 @@ pub fn (command &Command) to_proto(project_id u64, buffer &BufferHandle, host &H
 	mut message := ProtoRequest{kind: command.kind, project_id: project_id, buffer_id: buffer.id()}
 	message.version = snapshot.version.clone()
 	match command.kind {
-		.incoming_calls, .outgoing_calls { item := command.item or { panic('missing item') }; message.item = call_hierarchy_item_to_proto(&item, buffer.id(), host) }
+		.incoming_calls, .outgoing_calls { if !command.item.is_some() { panic('missing item') }; message.item = call_hierarchy_item_to_proto(&command.item.values[0], buffer.id(), host) }
 		.code_actions, .inlay_hints { message.start = command.range.start; message.end = command.range.end }
 		.completions, .linked_editing_ranges { message.position = command.anchor }
 		.signature_help { message.position = snapshot.anchor_after(command.position) }
@@ -264,7 +264,7 @@ pub fn command_from_proto(message ProtoRequest, buffer &BufferHandle, host &Host
     }
     snapshot := ready.snapshot()
     match message.kind {
-        .incoming_calls, .outgoing_calls { item := message.item or { return error('missing item') }; command.item = call_hierarchy_item_fields_from_proto(item.clone(), ready.clone(), host)! }
+        .incoming_calls, .outgoing_calls { item := message.item or { return error('missing item') }; command.item = some_call_hierarchy_item(call_hierarchy_item_fields_from_proto(item.clone(), ready.clone(), host)!) }
         .code_actions, .inlay_hints, .document_symbols, .semantic_tokens_full, .code_lens {}
         .signature_help { command.position = snapshot.anchor_point(required_anchor(message.position, 'invalid position')!)! }
         .linked_editing_ranges { anchor := required_anchor(message.position, 'invalid position')!; host.wait_anchors_only(&ready, [anchor])!; command.anchor = anchor }

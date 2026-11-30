@@ -116,6 +116,16 @@ action capture. The host supplies platform modifier glyphs, theme/font
 interpretation, native layout and GPUI rendering. These descriptions do not
 create a working graphical window without the adapters.
 
+`UiElement.layout` preserves the source layout helper: `flow` uses an ordinary
+`div`, `horizontal_flex` uses `h_flex`, and `vertical_flex` uses `v_flex`, including
+the native helper's alignment defaults. A tooltip applies this field to its
+content. The toolbar is horizontal, the split tooltip content is vertical, and
+its modifier-hint row is horizontal. `small_text` on that row requests
+`text_ui_sm`; on its modifier node it requests the explicit `TextSize::Small`
+glyph size. The hint inherits the muted text color and keeps its half-unit gap.
+The regression checks these descriptors for unified, pending-split and realized
+split states, preserving the separate selection, icon and message branches.
+
 ## Buffer-diff callbacks
 
 `DiffAdapters` supplies four functions from the separate buffer-diff module.

@@ -26,8 +26,8 @@ compilation: the recorded compiler/runner process exits are zero.
 
 `editor_split_validation.json` records the pinned Rust source hash, compiler
 hash, all twelve module/test V hashes, test names, command flags and artifact
-hashes. The V hashes stayed unchanged through the final native, shared-library
-and ownership-boundary checks.
+hashes. The V hashes stayed unchanged through the final native, sanitizer,
+shared-library and ownership-boundary checks.
 
 ## Behavior and resource coverage
 
@@ -45,8 +45,10 @@ of suppressed selection callbacks after an error. Event tests project LHS
 excerpt expansion and opening selections, forward folding changes, and route
 search events using the selected side rather than later focus changes. Item
 and rendering tests distinguish RHS metadata from focused-side navigation,
-pending split controls, secondary-modifier settings navigation, width deferral
-and expired renderer captures. Missing adapters and wrong reply tags fail.
+unified/pending/realized split controls, horizontal toolbar and hint layouts,
+vertical tooltip content, small hint text and modifier glyphs, secondary-modifier
+settings navigation, width deferral and expired renderer captures. Missing
+adapters and wrong reply tags fail.
 
 The hosted-state lifecycle regression places the actual returned V
 `SplittableEditor` in the native registration. After the original owner is

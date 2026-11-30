@@ -149,3 +149,57 @@ fn test_hover_captures_language_owner_before_anchor_wait() {
         assert hover.language.is_some() && hover.language.name() == 'V'
     } else { assert false }
 }
+
+struct LSerializedCallRequests {
+    lsp LspRequest
+    proto ProtoRequest
+}
+fn l_call_symbol_identity(kind int) int { return kind }
+fn l_assert_call_request_contents(requests &LSerializedCallRequests, kind CommandKind) {
+    assert requests.lsp.kind == kind && requests.proto.kind == kind
+    lsp_item := requests.lsp.item or { panic('missing LSP call item') }
+    proto_item := requests.proto.item or { panic('missing protobuf call item') }
+    assert lsp_item.name == 'owned caller' && proto_item.name == 'owned caller'
+    assert lsp_item.detail or { '' } == 'owned detail'
+    assert proto_item.detail or { '' } == 'owned detail'
+    assert (lsp_item.data or { panic('missing LSP data') }).encoded == '{"call":7}'
+    assert (proto_item.data or { panic('missing protobuf data') }).bytestr() == '{"call":7}'
+}
+fn l_assert_call_item_clones(command &Command) {
+    original_count := command.item.values[0].buffer.owner.strong_count()
+    cloned_command := command.clone()
+    assert cloned_command.item.is_some()
+    assert cloned_command.item.values[0].buffer.owner.strong_count() == original_count + 1
+    copied_item := cloned_command.item.copy_value() or { panic('missing copied call item') }
+    assert copied_item.buffer.id() == 40 && copied_item.name == 'owned caller'
+    assert copied_item.buffer.owner.strong_count() == original_count + 2
+}
+fn l_serialized_call_requests(kind CommandKind) LSerializedCallRequests {
+    buffer := l_buffer()
+    range := AnchorRange{start: Anchor{buffer_id: 40}, end: Anchor{buffer_id: 40, offset: 5}}
+    command := Command{kind: kind, item: some_call_hierarchy_item(CallHierarchyItem{buffer: buffer.clone(), server_id: 7, name: 'owned caller'.to_owned(), kind: 2, detail: 'owned detail'.to_owned(), data: JsonData{encoded: '{"call":7}'.to_owned()}, range: range, selection_range: range})}
+    l_assert_call_item_clones(&command)
+    assert buffer.owner.strong_count() == 2
+    server := l_server()
+    host := new_host(HostAdapters{id: 3, release: l_release, symbol_from_lsp: l_call_symbol_identity, symbol_to_proto: l_call_symbol_identity, symbol_from_proto: l_call_symbol_identity, symbol_to_lsp: l_call_symbol_identity})
+    path := '/workspace/caller.v'
+    first := LSerializedCallRequests{lsp: command.to_lsp(&path, &buffer, &server) or { panic(err) }, proto: command.to_proto(11, &buffer, &host)}
+    second := LSerializedCallRequests{lsp: command.to_lsp(&path, &buffer, &server) or { panic(err) }, proto: command.to_proto(11, &buffer, &host)}
+    l_assert_call_request_contents(&first, kind)
+    l_assert_call_request_contents(&second, kind)
+    decoded_command := command_from_proto(second.proto.clone(), &buffer, &host) or { panic(err) }
+    assert decoded_command.kind == kind && decoded_command.item.is_some()
+    decoded_request := decoded_command.to_lsp(&path, &buffer, &server) or { panic(err) }
+    assert (decoded_request.item or { panic('missing decoded call item') }).name == 'owned caller'
+    assert command.kind == kind && buffer.snapshot().text == 'owned text'
+    assert l_releases[1] == 0 && l_releases[4] == 0
+    return second
+}
+fn test_call_hierarchy_serialization_preserves_borrowed_item_and_final_release() {
+    for kind in [CommandKind.incoming_calls, .outgoing_calls] {
+        l_reset()
+        requests := l_serialized_call_requests(kind)
+        assert l_releases[1] == 1 && l_releases[2] == 1 && l_releases[3] == 1 && l_releases[4] == 1, '${kind}: ${l_releases}'
+        l_assert_call_request_contents(&requests, kind)
+    }
+}

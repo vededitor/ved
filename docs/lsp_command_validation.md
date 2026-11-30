@@ -28,16 +28,16 @@ by this pinned compiler; a different V revision is not implicitly validated.
 | Exact upstream identity and source inventory | Passed: all 328 entries mapped and all 40 comments preserved. |
 | Whole-module ownership/type check | Passed with `-check -shared`. |
 | Native shared-module compilation | Passed; every production file participates in the module build. |
-| Native behavior suites | Passed: 48 tests in 5 suites, with runtime free warnings treated as failures. |
+| Native behavior suites | Passed: 49 tests in 5 suites, with runtime free warnings treated as failures. |
 | Public negative ownership fixtures | Passed: all 11 reject at the expected fixture file and line, with no unrelated errors. |
 | Public positive ownership fixtures | Passed: 2 compile successfully. |
-| AddressSanitizer suites | Passed: the same 48 tests in 5 suites using GCC and `-gc none`. |
+| AddressSanitizer suites | Passed: the same 49 tests in 5 suites using GCC and `-gc none`. |
 
 | Behavior suite | Test functions | Focus |
 | --- | ---: | --- |
 | `commands_test.v` | 11 | All command capability families, request/protobuf fields, version/anchor order, rename validation, URI encoding, UTF-16 clipping, and diagnostic routing. |
 | `completion_inlay_test.v` | 10 | Edit/default precedence, shared defaults, token revalidation, inlay bias and edit merging, JSON resolve data, and version joins. |
-| `ownership_test.v` | 9 | Real Arc counts and native release callbacks, nested language resources, optional location copies, hover capture order, continuation success/error cleanup, and rejected constructors. |
+| `ownership_test.v` | 10 | Real Arc counts and native release callbacks, nested language resources, optional location/call-item copies, repeated call-hierarchy serialization and decoding, hover capture order, continuation success/error cleanup, and rejected constructors. |
 | `public_views_test.v` | 3 | Capability absence versus an empty static list, independently owned completion-default copies, and owned language/server metadata. |
 | `responses_test.v` | 15 | Definition/call locations, symbols, highlights, hover, actions, folding, semantic tokens, diagnostics, links, colors, and protocol edge cases. |
 
@@ -55,6 +55,12 @@ language before a wait can replace it; and that an explicitly copied definition
 origin survives its originating link. They also exercise successful and failed
 local continuations, remote request/response continuations, and native leases
 transferred into constructors that reject invalid IDs.
+
+The call-hierarchy regression serializes incoming and outgoing requests twice
+from the same borrowed command, checks independently cloned command/item owners,
+and decodes a request back into an owning command. Returned name/detail/JSON
+contents remain readable after the originating scope ends, while each native
+buffer, server, host and language registration is released exactly once.
 
 The tests use actual `sync.arc` owners. The counters observe final native release
 callbacks; they do not replace ownership or simulate reference counting.

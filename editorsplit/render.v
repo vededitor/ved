@@ -28,10 +28,10 @@ pub fn (controls DiffStyleControls) render(editor &SplittableEditor, minimum_col
 	is_split_set := editor.diff_view_style() == .split
 	pending := is_split_set && !editor.is_split()
 	message := if pending { 'Split when wider than ${minimum_columns} columns' } else { 'Split' }
-	return UiElement{kind: .container, gap: 1, children: [
+	return UiElement{kind: .container, layout: .horizontal_flex, gap: 1, children: [
 		UiElement{kind: .icon_button, id: 'diff-style-unified', icon: 'DiffUnified', small_icon: true, selected: editor.diff_view_style() == .unified, action: .unified, target: controls.owner.clone(), children: [UiElement{kind: .tooltip, text: 'Unified'}]},
 		UiElement{kind: .icon_button, id: 'diff-style-split', icon: if pending { 'DiffSplitAuto' } else { 'DiffSplit' }, small_icon: true, selected: is_split_set, action: .split, secondary_action: .open_minimum_split_width, target: controls.owner.clone(), children: [
-			UiElement{kind: .tooltip, children: [UiElement{kind: .text, text: message}, UiElement{kind: .container, gap: 0.5, muted: true, children: [UiElement{kind: .modifiers, text: 'secondary'}, UiElement{kind: .text, text: 'click to change min width'}]}]}
+			UiElement{kind: .tooltip, layout: .vertical_flex, children: [UiElement{kind: .text, text: message}, UiElement{kind: .container, layout: .horizontal_flex, gap: 0.5, muted: true, small_text: true, children: [UiElement{kind: .modifiers, text: 'secondary', small_text: true}, UiElement{kind: .text, text: 'click to change min width'}]}]}
 		]}
 	]}
 }

@@ -5,6 +5,13 @@ The three sources were translated in parallel from Zed commit
 [`top50.txt`](../top50.txt). This batch adds `languagebuffer`, `lspcommand` and
 `editorsplit`, bringing the repository to 35 ranked source files in 34 V modules.
 
+A subsequent parallel review of commit `51ad14c` corrected the split toolbar's
+layout/text-size metadata and the final release of an optional call-hierarchy
+command item. It also corrected the buffer map's summary of borrowed cursors
+versus owning yielded values. Rank 38's V source and tests remain unchanged;
+its recorded hashes still match. The changed rank-40 and rank-42 modules were
+validated again, and the combined example was rebuilt against the updated code.
+
 ## Source coverage
 
 | Rank | Rust source | V module | Function bodies | Trait declarations | Preserved prefix comments |
@@ -105,6 +112,12 @@ pinned semantic-token and diagnostic decoding branches. Split diff callbacks
 use a distinct inclusive range type; an edit at the final union point is covered
 by a regression.
 
+The split toolbar also preserves the source's layout and text sizing: horizontal
+toolbar, vertical tooltip content, horizontal modifier-hint row, small hint
+text and small modifier glyphs. These are explicit fields in the native UI
+description. The render regression checks them in unified, pending-split and
+realized-split states, including secondary-click settings behavior.
+
 ## Native and sibling-module boundaries
 
 | Module | Dependencies supplied through typed adapters |
@@ -125,9 +138,9 @@ result represents completed external work. See the
 | Module | Native tests | AddressSanitizer tests | Invalid ownership programs rejected | Valid ownership programs accepted | Shared library |
 | --- | ---: | ---: | ---: | ---: | --- |
 | `languagebuffer` | 30 | 30 | 12 | 1 | Passed |
-| `lspcommand` | 48 | 48 | 11 | 2 | Passed |
+| `lspcommand` | 49 | 49 | 11 | 2 | Passed |
 | `editorsplit` | 25 | 25 | 8 | 1 | Passed |
-| Total | 103 | 103 | 31 | 4 | All three passed |
+| Total | 104 | 104 | 31 | 4 | All three passed |
 
 The language-buffer positive consumer also ran and read retained results after
 the original cursor and snapshot were destroyed. Every negative ownership case

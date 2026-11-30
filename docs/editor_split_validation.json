@@ -1,7 +1,7 @@
 {
   "rank": 42,
   "module": "editorsplit",
-  "validated_at_utc": "2026-11-29T23:19:19.315763+00:00",
+  "validated_at_utc": "2026-11-30T00:57:34.765483+00:00",
   "upstream": {
     "rank": 42,
     "repository": "https://github.com/zed-industries/zed",
@@ -40,7 +40,7 @@
     "tmpdir": "build/tmp"
   },
   "source_files_sha256": {
-    "editorsplit/behavior_test.v": "1f0943ba252a0cc405872490c6e0a4f3fc35f9d6a7fc24dc6f92fbe2d900288d",
+    "editorsplit/behavior_test.v": "463f0d8a1f879a3b9fc84c1feb9b324200086c71d604f31ec4b48999f404f1e1",
     "editorsplit/editor.v": "41c532cccbc4912f1be6d59f74dde1ae97a6af2f5aee7aa3327f87cd05de50de",
     "editorsplit/example.v": "f5e068aba4e6b27c90663af02ebccea98e059a0615ee07a88b14ab406692f34a",
     "editorsplit/excerpts.v": "966c0707c7a93609fe5297b2b426617c6b126869843aeea795580fd918b1cf4c",
@@ -48,10 +48,10 @@
     "editorsplit/native.v": "af1c0ffe30dfd405395a492bfb51cb80fb3d2e24ff7764c7ea732bc06a5ee6fe",
     "editorsplit/ownership.v": "3d09f1b6f9ffbd0facfae7baeaf9d4bf1c94a7c186fbaeba27ef54f98b06dfd9",
     "editorsplit/patches.v": "f5502a7bb720905899bdf399e11a9314bd5c6f224971f745939cc17c5fe4f605",
-    "editorsplit/render.v": "359c48e430d85b0e71e68aaa18c41ce2f6296270f343b3d086d98709c0cab5fd",
+    "editorsplit/render.v": "245efc891ca80dd050c0babe9c9563ddba4c2fc740e2f420a58e99d0db56950a",
     "editorsplit/search.v": "0ad3df65fb24544ba5477fa49314992cb42d145161040fd245b20084b7e32209",
     "editorsplit/source_comments.v": "23a5949cd0cf6086a560589f8c250cd4d9453fccc51db4043cf6f44cc58794d9",
-    "editorsplit/types.v": "059917f738be2682364c7a4bb9b7a468a259c4bf75a8f8bc6d09c28935517dff"
+    "editorsplit/types.v": "b76db904073cbb0005a55d8182c0531199bf2edb84dd7cb9a74efe0aadc64c5d"
   },
   "source_hashes_unchanged_during_final_native_shared_and_ownership_checks": true,
   "gates": {
@@ -69,7 +69,12 @@
       "script": "scripts/test_editorsplit.sh",
       "test_functions": 25,
       "log": "build/editorsplit_native_runner.log",
-      "log_sha256": "7830dab5ba97f644e12aa9ccced2eaa7134e8ca3bef2a89987afb99bb6aea788"
+      "log_sha256": "7830dab5ba97f644e12aa9ccced2eaa7134e8ca3bef2a89987afb99bb6aea788",
+      "command": [
+        "bash",
+        "scripts/test_editorsplit.sh"
+      ],
+      "elapsed_seconds": 11.322
     },
     "asan": {
       "exit_code": 0,
@@ -91,7 +96,12 @@
       "log": "build/editorsplit_asan_runner.log",
       "log_sha256": "807360cf5ff34226e896a6e560b1c4c0ea970488953a8fdfc76feaff722f0e62",
       "memory_error_diagnostics": false,
-      "leak_detection_enabled": false
+      "leak_detection_enabled": false,
+      "command": [
+        "bash",
+        "scripts/test_editorsplit_asan.sh"
+      ],
+      "elapsed_seconds": 20.541
     },
     "public_ownership": {
       "exit_code": 0,
@@ -100,7 +110,15 @@
       "accepted_valid_cases": 1,
       "record": "docs/editor_split_ownership_validation.json",
       "fixture_filename_and_line_required": true,
-      "unrelated_diagnostics_allowed": false
+      "unrelated_diagnostics_allowed": false,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "scripts/check_editorsplit_ownership.py"
+      ],
+      "elapsed_seconds": 55.701,
+      "log": "build/editorsplit_ownership_runner.log",
+      "log_sha256": "0caf639c56d3ff7469586ffba855e2957f13d57f50396b6938fe0cfe6b31bfc6"
     },
     "shared_library": {
       "exit_code": 0,
@@ -111,10 +129,22 @@
         "editorsplit"
       ],
       "artifact": "build/libeditorsplit.so",
-      "artifact_bytes": 1189352,
-      "artifact_sha256": "e7f99ccafdeeeaee58ea6e0fc49d6ed641ffc4d4fce826af40a08e683ed7002a",
+      "artifact_bytes": 1189408,
+      "artifact_sha256": "0401ce30fd439754b8fec659a760d9dfe98b52333e28934dc1b6ee3dbde705cb",
       "log": "build/editorsplit_shared.log",
-      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "/workspace/scratch/5c928f8b486d/v/v_ownership_serial",
+        "-ownership",
+        "-enable-globals",
+        "-nocache",
+        "-no-parallel",
+        "-shared",
+        "-o",
+        "build/libeditorsplit.so",
+        "editorsplit"
+      ],
+      "elapsed_seconds": 9.947
     }
   },
   "test_functions": [
@@ -157,5 +187,21 @@
     "Original Rust inline tests and cfg(test) diagnostic helpers are excluded under top50.txt; V regression coverage is recorded separately.",
     "AddressSanitizer leak scanning is disabled; native resource release and cancellation counts are asserted separately.",
     "No full graphical application or Rust end-to-end test run is claimed."
-  ]
+  ],
+  "source_hashes_unchanged_during_all_final_gates": true,
+  "render_metadata_revalidation": {
+    "started_at_utc": "2026-11-30T00:55:57.249731+00:00",
+    "rust_source_lines": [
+      460,
+      504
+    ],
+    "change": "Preserve horizontal toolbar and hint layout, vertical tooltip content, small hint text and modifier glyph size. The existing render regression checks unified, pending-split and realized-split states plus secondary settings clicks.",
+    "test_function_count_unchanged": 25
+  },
+  "validation_scripts_sha256": {
+    "scripts/audit_editor_split.py": "479f17ea0c42f61063faa650c9c2099f0a2b4289306272b3330ce62ae174385b",
+    "scripts/test_editorsplit.sh": "7af98ede2b573fdfd2ecfa39381b3b40d6ac24c8111e61b72c4c0a7fa46898ea",
+    "scripts/test_editorsplit_asan.sh": "464305d7d4025e9f7dd16461fd29a7bc519e0e0c885ed49b1afb5aebbc86de6b",
+    "scripts/check_editorsplit_ownership.py": "4596386ac005e9a445112fa8828d39315f71c1ee0f5590acc4bded4824647d5c"
+  }
 }

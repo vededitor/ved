@@ -130,7 +130,7 @@ def main():
             'source': SOURCE, 'commit': COMMIT, 'module': 'languagebuffer',
             'production_function_bodies': 251, 'trait_declarations': 12,
             'functions': mapped,
-            'ownership': 'Owned Buffer, work objects and DTO aggregates; actual Arc resources for File, Language, settings, caches and task leases; named-lifetime text/chunk/node/diagnostic views; explicit completion and cancellation ownership.',
+            'ownership': 'Owned Buffer, work objects and DTO aggregates; actual Arc/Weak resources and explicit completion/cancellation ownership. TextView and snapshot/buffer cursors carry named-lifetime owner borrows. Yielded diagnostics and groups own payload copies; chunks and selections retain their existing text/array Arcs; syntax results own selected node/layer DTOs and retain native tree resource Arcs.',
         },
         'language_buffer_comment_preservation.json': {'source': SOURCE, 'commit': COMMIT, 'comments': ledger},
         'language_buffer_upstream.json': {

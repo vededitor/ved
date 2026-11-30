@@ -30,6 +30,17 @@ wire conversion borrows the contained location without unwrapping an owning
 Option. Protocol-only optional locations contain scalar IDs and coordinates and
 retain their ordinary Option shape.
 
+The previous `Command.item` optional native call item failed a final-release
+regression after successful repeated incoming/outgoing serialization: its
+buffer registration was still retained after the command's scope ended.
+`OptionalCallHierarchyItem` now uses the same private zero-or-one owner storage.
+Serializers borrow its stored item, and cloning explicitly retains the buffer.
+The regression checks both request kinds, command clones, decoded commands,
+owned name/detail/JSON contents after the originating scope, and final native
+buffer/server/host/language release counts. This records the observed failure
+and tested representation; it does not attribute the failure to an unverified
+compiler implementation detail.
+
 ## Aggregate cleanup and continuation consumption
 
 A custom destructor replaces generated aggregate field cleanup. Native lease

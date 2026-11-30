@@ -168,16 +168,22 @@ pub:
 }
 
 pub enum UiKind { empty container native_editor split_view icon_button tooltip canvas text modifiers native_element }
+// Preserve the source's div(), h_flex() and v_flex() choices in native UI
+// descriptions. A tooltip applies this layout to its content, not its shell.
+pub enum UiLayout { flow horizontal_flex vertical_flex }
 pub enum UiAction { none unified split toggle_split activate_left activate_right toggle_breakpoint enable_breakpoint disable_breakpoint edit_log_breakpoint inline_assist toggle_soft_wrap open_minimum_split_width }
 
 pub struct UiElement {
 pub:
 	kind UiKind
+	layout UiLayout
 	id string
 	text string
 	icon string
 	selected bool
 	small_icon bool
+	// text_ui_sm for text containers; TextSize::Small for modifier glyphs.
+	small_text bool
 	muted bool
 	full_size bool
 	absolute bool

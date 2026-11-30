@@ -56,6 +56,7 @@ checking or replace native ownership with integer counters.
 | `Arc<Language>` retained by hover | `LanguageHandle`, containing a real `Arc[LanguagePayload]`. |
 | `Option<Arc<Language>>` | `OptionalLanguage`, owning a private zero-or-one array of language handles with explicit Arc cloning. |
 | Optional definition origin | `OptionalLocation`, owning a private zero-or-one array of locations; `to_owned()` clones its buffer owner explicitly. |
+| Optional incoming/outgoing command item | `OptionalCallHierarchyItem`, owning a private zero-or-one array; serializers borrow the item, and `copy_value()` explicitly retains an independent item and buffer owner. |
 | `Arc<CompletionListItemDefaults>` shared across completions | `SharedCompletionDefaults`, containing one shared allocation cloned for each completion. |
 | Borrowed capability slice | Presence-tagged `SupportedActionKinds[^a]`, borrowing its `Capabilities` owner and preserving static-before-dynamic precedence. |
 | Borrowed completion defaults | `CompletionDefaultsView[^a]`, retaining an explicit borrowed owner and providing an explicit `to_owned()` copy. |
@@ -96,6 +97,15 @@ location and its buffer lease for independent use. Protocol conversion borrows
 the private array element directly. This avoids extracting an owning location
 alias from an array-indexed Option. The wire `ProtoLocationLink.origin` retains
 its optional scalar protocol representation.
+
+`Command.item` uses `OptionalCallHierarchyItem{}` for absence and
+`some_call_hierarchy_item(item)` for presence. The constructor consumes the
+item; cloning the slot or calling `copy_value()` retains its actual buffer
+owner. Incoming/outgoing LSP and protobuf serialization borrow the private
+array element directly, so repeated serialization preserves the command.
+Request decoding still waits for the required buffer version before converting
+the item and moving it into the slot. A regression checks copied commands,
+decoded commands, returned name/detail/JSON data, and exact final release.
 
 Public language and server metadata accessors return owned copies:
 `LanguageHandle.name()`, `ServerHandle.capabilities_owned()`, and
