@@ -1,0 +1,310 @@
+{
+  "source": "crates/markdown_preview/src/markdown_preview_view.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 85,
+      "text": "/// Search results depend on the parsed markdown, which lags behind the source while a",
+      "marker": "markdown_preview_view.rs:L85:C001",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 86,
+      "text": "/// background parse is in flight. Tracked so matches can be invalidated once it lands.",
+      "marker": "markdown_preview_view.rs:L86:C002",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 93,
+      "text": "/// The preview will always show the contents of the provided editor.",
+      "marker": "markdown_preview_view.rs:L93:C003",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 95,
+      "text": "/// The preview will \"follow\" the currently active editor.",
+      "marker": "markdown_preview_view.rs:L95:C004",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 219,
+      "text": "// Check if there's already a following preview",
+      "marker": "markdown_preview_view.rs:L219:C005",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 307,
+      "text": "// Only look for independent (Default mode) previews, not Follow previews.",
+      "marker": "markdown_preview_view.rs:L307:C006",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 308,
+      "text": "// Match by buffer entity rather than editor entity so the lookup survives",
+      "marker": "markdown_preview_view.rs:L308:C007",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 309,
+      "text": "// workspace restoration, where the preview's bound editor may differ from",
+      "marker": "markdown_preview_view.rs:L309:C008",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 310,
+      "text": "// the editor the user is currently invoking the action on even though both",
+      "marker": "markdown_preview_view.rs:L310:C009",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 311,
+      "text": "// wrap the same source buffer.",
+      "marker": "markdown_preview_view.rs:L311:C010",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 449,
+      "text": "// After workspace restoration the bound editor may be an orphan that",
+      "marker": "markdown_preview_view.rs:L449:C011",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 450,
+      "text": "// wraps the right buffer but isn't the canonical Editor instance in",
+      "marker": "markdown_preview_view.rs:L450:C012",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 451,
+      "text": "// any pane. Re-binding to the workspace's editor for our buffer is",
+      "marker": "markdown_preview_view.rs:L451:C013",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 452,
+      "text": "// what restores cursor-driven scroll sync — `SelectionsChanged` only",
+      "marker": "markdown_preview_view.rs:L452:C014",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 453,
+      "text": "// fires from the editor the user actually interacts with.",
+      "marker": "markdown_preview_view.rs:L453:C015",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 454,
+      "text": "//",
+      "marker": "markdown_preview_view.rs:L454:C016",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 455,
+      "text": "// Subscribing to `workspace::Event` (rather than `observe`) keeps the",
+      "marker": "markdown_preview_view.rs:L455:C017",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 456,
+      "text": "// rebind check off the cursor-move hot path; `observe` would fire on",
+      "marker": "markdown_preview_view.rs:L456:C018",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 457,
+      "text": "// every workspace `cx.notify`.",
+      "marker": "markdown_preview_view.rs:L457:C019",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 656,
+      "text": "// if there is already a task to update the ui and the current task is also debounced (not high priority), do nothing",
+      "marker": "markdown_preview_view.rs:L656:C020",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 680,
+      "text": "// Wait for the user to stop typing",
+      "marker": "markdown_preview_view.rs:L680:C021",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 826,
+      "text": "/// The absolute path of the file that is currently being previewed.",
+      "marker": "markdown_preview_view.rs:L826:C022",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 941,
+      "text": "// Scroll no more than the rough equivalent of a large headline",
+      "marker": "markdown_preview_view.rs:L941:C023",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 960,
+      "text": "// Scroll no more than the rough equivalent of a large headline",
+      "marker": "markdown_preview_view.rs:L960:C024",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1043,
+      "text": "// Re-adding the source emits `ItemAdded`; suppress its automatic preview for the editor's lifetime.",
+      "marker": "markdown_preview_view.rs:L1043:C025",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1074,
+      "text": "/// Returns the theme chosen in `markdown_preview.theme`, or `None` if the",
+      "marker": "markdown_preview_view.rs:L1074:C026",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1075,
+      "text": "/// user hasn't set one or it can't be resolved.",
+      "marker": "markdown_preview_view.rs:L1075:C027",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1310,
+      "text": "// Only `://` URLs skip local handling (a scheme check would misclassify `main.rs:2`); ambiguous links like `tel:123` are tried as files first, then fall back to the URL handler.",
+      "marker": "markdown_preview_view.rs:L1310:C028",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1583,
+      "text": "// A second leading separator leaves a rooted path, which would replace",
+      "marker": "markdown_preview_view.rs:L1583:C029",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1584,
+      "text": "// the workspace root when joined.",
+      "marker": "markdown_preview_view.rs:L1584:C030",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1675,
+      "text": "// Like editor tabs, the title is only the file name, since `tab_content_text` can be a",
+      "marker": "markdown_preview_view.rs:L1675:C031",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1676,
+      "text": "// full path for files outside the project. The directories needed to tell apart files",
+      "marker": "markdown_preview_view.rs:L1676:C032",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1677,
+      "text": "// with the same name are shown in the description.",
+      "marker": "markdown_preview_view.rs:L1677:C033",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1736,
+      "text": "// Save As writes the source file, so suggest its name rather than the tab text, which can be a",
+      "marker": "markdown_preview_view.rs:L1736:C034",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1737,
+      "text": "// full path for files outside the project.",
+      "marker": "markdown_preview_view.rs:L1737:C035",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1836,
+      "text": "// The preview is not the owner of the source editor's buffer, so force-closing it should not discard editor changes.",
+      "marker": "markdown_preview_view.rs:L1836:C036",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2195,
+      "text": "/// `non_rendered_ranges` must be sorted by start and disjoint, as returned by",
+      "marker": "markdown_preview_view.rs:L2195:C037",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2196,
+      "text": "/// [`Markdown::non_rendered_source_ranges`]. Matches may arrive in any order.",
+      "marker": "markdown_preview_view.rs:L2196:C038",
+      "v_files": [
+        "markdownpreview/source_comments.v"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "module": "displaymap",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-check"
+  ],
+  "cases": [
+    {
+      "case": "moved_snapshot",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "moved_snapshot.v",
+          "line": 7,
+          "message": "use of moved value: `value`; move occurs because `value` has type `displaymap.DisplaySnapshot`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "moved_native_handle",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "moved_native_handle.v",
+          "line": 7,
+          "message": "use of moved value: `value`; move occurs because `value` has type `displaymap.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "move_borrowed_snapshot",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 7,
+      "expected_diagnostic": "borrowed",
+      "diagnostics": [
+        {
+          "file": "move_borrowed_snapshot.v",
+          "line": 7,
+          "message": "cannot move `value.semantic_token_highlights` because `value` is borrowed by `borrowed`"
+        },
+        {
+          "file": "move_borrowed_snapshot.v",
+          "line": 7,
+          "message": "cannot move `value.text_highlights` because `value` is borrowed by `borrowed`"
+        },
+        {
+          "file": "move_borrowed_snapshot.v",
+          "line": 7,
+          "message": "cannot move `value` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "moved_display_map",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "moved_display_map.v",
+          "line": 7,
+          "message": "use of moved value: `value`; move occurs because `value` has type `displaymap.DisplayMap`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "moved_snapshot_reused_by_converter",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "moved_snapshot_reused_by_converter.v",
+          "line": 8,
+          "message": "use of moved value: `value`; move occurs because `value` has type `displaymap.DisplaySnapshot`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "file": "moved_snapshot_reused_by_converter.v",
+          "line": 8,
+          "message": "use of moved value: `value`; move occurs because `value` has type `displaymap.DisplaySnapshot`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "moved_inserted_blocks",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "moved_inserted_blocks.v",
+          "line": 7,
+          "message": "use of moved value: `values`; move occurs because `values` has type `displaymap.BlockBatch`, which does not implement `Copy`; value moved into function `displaymap.insert_blocks`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "borrow_clone_positive",
+      "passed": true,
+      "exit_code": 0
+    }
+  ],
+  "all_passed": true
+}

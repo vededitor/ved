@@ -1,0 +1,184 @@
+{
+  "module": "hoverpopover",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "production_functions": 43,
+  "production_comments": 35,
+  "production_macro_invocations": 13,
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "checks": {
+    "whole_module_typecheck": {
+      "passed": true,
+      "additional_flags": [
+        "-no-skip-unused",
+        "-check",
+        "-shared"
+      ]
+    },
+    "whole_module_native_library": {
+      "passed": true,
+      "additional_flags": [
+        "-no-skip-unused",
+        "-shared"
+      ],
+      "artifact": "build/hoverpopover/libhoverpopover.so"
+    },
+    "format_verify": {
+      "passed": true
+    },
+    "behavior_and_lifecycle_regressions": {
+      "passed": true,
+      "tests": 8,
+      "zero_native_leases_after_all_behavior_tests": true,
+      "runner": "scripts/test_hoverpopover.sh"
+    },
+    "ownership_compile_gate": {
+      "module": "hoverpopover",
+      "flags": [
+        "-ownership",
+        "-enable-globals",
+        "-nocache",
+        "-no-parallel",
+        "-check"
+      ],
+      "cases": [
+        {
+          "case": "moved_native_owner",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 8,
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "moved_native_owner.v",
+              "line": 8,
+              "message": "use of moved value: `owner`; move occurs because `owner` has type `hoverpopover.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+            },
+            {
+              "file": "moved_native_owner.v",
+              "line": 8,
+              "message": "use of moved value: `owner`; move occurs because `owner` has type `hoverpopover.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "move_while_owner_borrowed",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 8,
+          "expected_diagnostic": "borrowed",
+          "diagnostics": [
+            {
+              "file": "move_while_owner_borrowed.v",
+              "line": 8,
+              "message": "cannot move `owner.resource` because `owner` is borrowed by `borrowed`"
+            },
+            {
+              "file": "move_while_owner_borrowed.v",
+              "line": 8,
+              "message": "cannot move `owner` because it is borrowed by `borrowed`"
+            }
+          ]
+        },
+        {
+          "case": "move_while_text_borrowed",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 7,
+          "expected_diagnostic": "borrowed",
+          "diagnostics": [
+            {
+              "file": "move_while_text_borrowed.v",
+              "line": 7,
+              "message": "cannot move `text` because it is borrowed by `borrowed`"
+            }
+          ]
+        },
+        {
+          "case": "moved_owned_prefix",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 8,
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "moved_owned_prefix.v",
+              "line": 8,
+              "message": "use of moved value: `prefix`; move occurs because `prefix` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "reused_semantic_completion",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 8,
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "reused_semantic_completion.v",
+              "line": 8,
+              "message": "use of moved value: `values`; move occurs because `values` has type `[]hoverpopover.HoverResult`, which does not implement `Copy`; value moved into function `hoverpopover.complete_semantic_hover`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "reused_debugger_completion",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 8,
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "reused_debugger_completion.v",
+              "line": 8,
+              "message": "use of moved value: `values`; move occurs because `values` has type `[]hoverpopover.DebuggerResponse`, which does not implement `Copy`; value moved into function `hoverpopover.complete_debugger_hover`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "reused_document_links_completion",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 8,
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "reused_document_links_completion.v",
+              "line": 8,
+              "message": "use of moved value: `values`; move occurs because `values` has type `[]hoverpopover.DocumentLink`, which does not implement `Copy`; value moved into function `hoverpopover.complete_document_links`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "borrow_and_clone_positive_control",
+          "passed": true,
+          "exit_code": 0
+        }
+      ],
+      "all_passed": true
+    },
+    "address_sanitizer": {
+      "passed": true,
+      "tests": 8,
+      "gc": "none",
+      "cc": "gcc",
+      "cflags": [
+        "-fsanitize=address",
+        "-fno-omit-frame-pointer"
+      ],
+      "ldflags": [
+        "-fsanitize=address"
+      ],
+      "environment": "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1",
+      "scope": "Invalid access/free detection; standard-library allocator leak detection is disabled. Exact native final release is asserted separately."
+    }
+  },
+  "lowerings": "See hover_popover_compiler_limitations.md for copied prefix returns, full target capture, terminating continuation branches and explicit owning getter wrapper.",
+  "integration_scope": "Standalone translated module and typed native adapters; no claim of a running native Zed GUI."
+}

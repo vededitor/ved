@@ -1,0 +1,991 @@
+{
+  "file": "crates/markdown_preview/src/markdown_preview_view.rs",
+  "production_last_line": 2357,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "reset_persisted_font_size",
+      "source_line": 65,
+      "end_line": 69,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewMode",
+      "rust_name": "to_db",
+      "source_line": 100,
+      "end_line": 105,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewMode",
+      "rust_name": "from_db",
+      "source_line": 107,
+      "end_line": 112,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "register",
+      "source_line": 137,
+      "end_line": 241,
+      "test_only": false,
+      "body_comments": [
+        "// Check if there's already a following preview"
+      ]
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "open_preview_in_pane",
+      "source_line": 243,
+      "end_line": 251,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "open_preview_to_the_side_of_pane",
+      "source_line": 253,
+      "end_line": 271,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "activate_or_add_preview",
+      "source_line": 273,
+      "end_line": 298,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "find_existing_independent_preview_item_idx",
+      "source_line": 300,
+      "end_line": 317,
+      "test_only": false,
+      "body_comments": [
+        "// Only look for independent (Default mode) previews, not Follow previews.",
+        "// Match by buffer entity rather than editor entity so the lookup survives",
+        "// workspace restoration, where the preview's bound editor may differ from",
+        "// the editor the user is currently invoking the action on even though both",
+        "// wrap the same source buffer."
+      ]
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "is_previewing",
+      "source_line": 319,
+      "end_line": 330,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "resolve_active_item_as_markdown_editor",
+      "source_line": 332,
+      "end_line": 344,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "create_markdown_view",
+      "source_line": 346,
+      "end_line": 362,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "create_following_markdown_view",
+      "source_line": 364,
+      "end_line": 380,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "new",
+      "source_line": 382,
+      "end_line": 467,
+      "test_only": false,
+      "body_comments": [
+        "// After workspace restoration the bound editor may be an orphan that",
+        "// wraps the right buffer but isn't the canonical Editor instance in",
+        "// any pane. Re-binding to the workspace's editor for our buffer is",
+        "// what restores cursor-driven scroll sync — `SelectionsChanged` only",
+        "// fires from the editor the user actually interacts with.",
+        "//",
+        "// Subscribing to `workspace::Event` (rather than `observe`) keeps the",
+        "// rebind check off the cursor-move hot path; `observe` would fire on",
+        "// every workspace `cx.notify`."
+      ]
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "workspace_updated",
+      "source_line": 469,
+      "end_line": 482,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "is_markdown_path",
+      "source_line": 484,
+      "end_line": 492,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "open_for_project_path",
+      "source_line": 494,
+      "end_line": 523,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "is_markdown_file",
+      "source_line": 525,
+      "end_line": 533,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "is_markdown_editor",
+      "source_line": 535,
+      "end_line": 551,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "set_editor",
+      "source_line": 553,
+      "end_line": 606,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "on_workspace_event",
+      "source_line": 608,
+      "end_line": 630,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "find_canonical_editor",
+      "source_line": 632,
+      "end_line": 646,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "update_markdown_from_active_editor",
+      "source_line": 648,
+      "end_line": 668,
+      "test_only": false,
+      "body_comments": [
+        "// if there is already a task to update the ui and the current task is also debounced (not high priority), do nothing"
+      ]
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "schedule_markdown_update",
+      "source_line": 670,
+      "end_line": 721,
+      "test_only": false,
+      "body_comments": [
+        "// Wait for the user to stop typing"
+      ]
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "selected_source_index",
+      "source_line": 723,
+      "end_line": 741,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "sync_preview_to_source_index",
+      "source_line": 743,
+      "end_line": 756,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "sync_active_root_block",
+      "source_line": 758,
+      "end_line": 762,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "navigate_to_link_target",
+      "source_line": 764,
+      "end_line": 803,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "change_selection_to_source_index",
+      "source_line": 805,
+      "end_line": 824,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "get_folder_for_active_editor",
+      "source_line": 826,
+      "end_line": 835,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "project_path_for_active_editor",
+      "source_line": 837,
+      "end_line": 840,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "line_scroll_amount",
+      "source_line": 842,
+      "end_line": 845,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "increase_font_size",
+      "source_line": 847,
+      "end_line": 854,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "decrease_font_size",
+      "source_line": 856,
+      "end_line": 863,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "adjust_font_size",
+      "source_line": 865,
+      "end_line": 881,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "reset_font_size",
+      "source_line": 883,
+      "end_line": 902,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "scroll_by_amount",
+      "source_line": 904,
+      "end_line": 908,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "scroll_page_up",
+      "source_line": 910,
+      "end_line": 918,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "scroll_page_down",
+      "source_line": 920,
+      "end_line": 933,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "scroll_up",
+      "source_line": 935,
+      "end_line": 952,
+      "test_only": false,
+      "body_comments": [
+        "// Scroll no more than the rough equivalent of a large headline"
+      ]
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "scroll_down",
+      "source_line": 954,
+      "end_line": 971,
+      "test_only": false,
+      "body_comments": [
+        "// Scroll no more than the rough equivalent of a large headline"
+      ]
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "scroll_up_by_item",
+      "source_line": 973,
+      "end_line": 986,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "scroll_down_by_item",
+      "source_line": 988,
+      "end_line": 1001,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "scroll_to_top",
+      "source_line": 1003,
+      "end_line": 1006,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "scroll_to_bottom",
+      "source_line": 1008,
+      "end_line": 1016,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "close_and_return_to_editor",
+      "source_line": 1018,
+      "end_line": 1072,
+      "test_only": false,
+      "body_comments": [
+        "// Re-adding the source emits `ItemAdded`; suppress its automatic preview for the editor's lifetime."
+      ]
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "resolve_preview_theme",
+      "source_line": 1074,
+      "end_line": 1081,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "render_markdown_element",
+      "source_line": 1083,
+      "end_line": 1199,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "apply_checkbox_toggle_to_editor",
+      "source_line": 1201,
+      "end_line": 1230,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MarkdownPreviewView",
+      "rust_name": "refresh_preview",
+      "source_line": 1232,
+      "end_line": 1243,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_url_click",
+      "source_line": 1246,
+      "end_line": 1297,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_preview_url",
+      "source_line": 1299,
+      "end_line": 1383,
+      "test_only": false,
+      "body_comments": [
+        "// Only `://` URLs skip local handling (a scheme check would misclassify `main.rs:2`); ambiguous links like `tel:123` are tried as files first, then fall back to the URL handler."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_preview_for_buffer",
+      "source_line": 1385,
+      "end_line": 1396,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_markdown_link_in_preview",
+      "source_line": 1398,
+      "end_line": 1487,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_preview_path_with_position",
+      "source_line": 1489,
+      "end_line": 1524,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_preview_image",
+      "source_line": 1526,
+      "end_line": 1597,
+      "test_only": false,
+      "body_comments": [
+        "// A second leading separator leaves a rooted path, which would replace",
+        "// the workspace root when joined."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_project_path_for_preview_image",
+      "source_line": 1599,
+      "end_line": 1632,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Focusable for MarkdownPreviewView",
+      "rust_name": "focus_handle",
+      "source_line": 1635,
+      "end_line": 1637,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "act_as_type",
+      "source_line": 1646,
+      "end_line": 1661,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "tab_icon",
+      "source_line": 1663,
+      "end_line": 1665,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "tab_content",
+      "source_line": 1667,
+      "end_line": 1724,
+      "test_only": false,
+      "body_comments": [
+        "// Like editor tabs, the title is only the file name, since `tab_content_text` can be a",
+        "// full path for files outside the project. The directories needed to tell apart files",
+        "// with the same name are shown in the description."
+      ]
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "tab_content_text",
+      "source_line": 1726,
+      "end_line": 1734,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "suggested_filename",
+      "source_line": 1736,
+      "end_line": 1743,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "tab_tooltip_text",
+      "source_line": 1745,
+      "end_line": 1751,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "telemetry_event_text",
+      "source_line": 1753,
+      "end_line": 1755,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "tab_extra_context_menu_actions",
+      "source_line": 1757,
+      "end_line": 1763,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "added_to_workspace",
+      "source_line": 1765,
+      "end_line": 1782,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "can_save",
+      "source_line": 1784,
+      "end_line": 1788,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "can_save_as",
+      "source_line": 1790,
+      "end_line": 1794,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "save",
+      "source_line": 1796,
+      "end_line": 1811,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "save_as",
+      "source_line": 1813,
+      "end_line": 1828,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "reload",
+      "source_line": 1830,
+      "end_line": 1838,
+      "test_only": false,
+      "body_comments": [
+        "// The preview is not the owner of the source editor's buffer, so force-closing it should not discard editor changes."
+      ]
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "to_item_events",
+      "source_line": 1840,
+      "end_line": 1848,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "buffer_kind",
+      "source_line": 1850,
+      "end_line": 1852,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "as_searchable",
+      "source_line": 1854,
+      "end_line": 1860,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "can_split",
+      "source_line": 1862,
+      "end_line": 1864,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "clone_on_split",
+      "source_line": 1866,
+      "end_line": 1893,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "set_nav_history",
+      "source_line": 1895,
+      "end_line": 1902,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for MarkdownPreviewView",
+      "rust_name": "deactivated",
+      "source_line": 1904,
+      "end_line": 1908,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Render for MarkdownPreviewView",
+      "rust_name": "render",
+      "source_line": 1912,
+      "end_line": 2041,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for MarkdownPreviewView",
+      "rust_name": "supported_options",
+      "source_line": 2047,
+      "end_line": 2057,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for MarkdownPreviewView",
+      "rust_name": "get_matches",
+      "source_line": 2059,
+      "end_line": 2064,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for MarkdownPreviewView",
+      "rust_name": "clear_matches",
+      "source_line": 2066,
+      "end_line": 2074,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for MarkdownPreviewView",
+      "rust_name": "update_matches",
+      "source_line": 2076,
+      "end_line": 2097,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for MarkdownPreviewView",
+      "rust_name": "query_suggestion",
+      "source_line": 2099,
+      "end_line": 2110,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for MarkdownPreviewView",
+      "rust_name": "activate_match",
+      "source_line": 2112,
+      "end_line": 2127,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for MarkdownPreviewView",
+      "rust_name": "select_matches",
+      "source_line": 2129,
+      "end_line": 2136,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for MarkdownPreviewView",
+      "rust_name": "replace",
+      "source_line": 2138,
+      "end_line": 2146,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for MarkdownPreviewView",
+      "rust_name": "find_matches",
+      "source_line": 2148,
+      "end_line": 2160,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchableItem for MarkdownPreviewView",
+      "rust_name": "active_match_index",
+      "source_line": 2162,
+      "end_line": 2192,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "filter_non_rendered_matches",
+      "source_line": 2195,
+      "end_line": 2212,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SerializableItem for MarkdownPreviewView",
+      "rust_name": "serialized_item_kind",
+      "source_line": 2215,
+      "end_line": 2217,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SerializableItem for MarkdownPreviewView",
+      "rust_name": "deserialize",
+      "source_line": 2219,
+      "end_line": 2258,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SerializableItem for MarkdownPreviewView",
+      "rust_name": "cleanup",
+      "source_line": 2260,
+      "end_line": 2268,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SerializableItem for MarkdownPreviewView",
+      "rust_name": "serialize",
+      "source_line": 2270,
+      "end_line": 2293,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SerializableItem for MarkdownPreviewView",
+      "rust_name": "should_serialize",
+      "source_line": 2295,
+      "end_line": 2301,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "save_preview",
+      "source_line": 2337,
+      "end_line": 2345,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_preview",
+      "source_line": 2349,
+      "end_line": 2353,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Search results depend on the parsed markdown, which lags behind the source while a",
+      "line": 85
+    },
+    {
+      "text": "/// background parse is in flight. Tracked so matches can be invalidated once it lands.",
+      "line": 86
+    },
+    {
+      "text": "/// The preview will always show the contents of the provided editor.",
+      "line": 93
+    },
+    {
+      "text": "/// The preview will \"follow\" the currently active editor.",
+      "line": 95
+    },
+    {
+      "text": "// Check if there's already a following preview",
+      "line": 219
+    },
+    {
+      "text": "// Only look for independent (Default mode) previews, not Follow previews.",
+      "line": 307
+    },
+    {
+      "text": "// Match by buffer entity rather than editor entity so the lookup survives",
+      "line": 308
+    },
+    {
+      "text": "// workspace restoration, where the preview's bound editor may differ from",
+      "line": 309
+    },
+    {
+      "text": "// the editor the user is currently invoking the action on even though both",
+      "line": 310
+    },
+    {
+      "text": "// wrap the same source buffer.",
+      "line": 311
+    },
+    {
+      "text": "// After workspace restoration the bound editor may be an orphan that",
+      "line": 449
+    },
+    {
+      "text": "// wraps the right buffer but isn't the canonical Editor instance in",
+      "line": 450
+    },
+    {
+      "text": "// any pane. Re-binding to the workspace's editor for our buffer is",
+      "line": 451
+    },
+    {
+      "text": "// what restores cursor-driven scroll sync — `SelectionsChanged` only",
+      "line": 452
+    },
+    {
+      "text": "// fires from the editor the user actually interacts with.",
+      "line": 453
+    },
+    {
+      "text": "//",
+      "line": 454
+    },
+    {
+      "text": "// Subscribing to `workspace::Event` (rather than `observe`) keeps the",
+      "line": 455
+    },
+    {
+      "text": "// rebind check off the cursor-move hot path; `observe` would fire on",
+      "line": 456
+    },
+    {
+      "text": "// every workspace `cx.notify`.",
+      "line": 457
+    },
+    {
+      "text": "// if there is already a task to update the ui and the current task is also debounced (not high priority), do nothing",
+      "line": 656
+    },
+    {
+      "text": "// Wait for the user to stop typing",
+      "line": 680
+    },
+    {
+      "text": "/// The absolute path of the file that is currently being previewed.",
+      "line": 826
+    },
+    {
+      "text": "// Scroll no more than the rough equivalent of a large headline",
+      "line": 941
+    },
+    {
+      "text": "// Scroll no more than the rough equivalent of a large headline",
+      "line": 960
+    },
+    {
+      "text": "// Re-adding the source emits `ItemAdded`; suppress its automatic preview for the editor's lifetime.",
+      "line": 1043
+    },
+    {
+      "text": "/// Returns the theme chosen in `markdown_preview.theme`, or `None` if the",
+      "line": 1074
+    },
+    {
+      "text": "/// user hasn't set one or it can't be resolved.",
+      "line": 1075
+    },
+    {
+      "text": "// Only `://` URLs skip local handling (a scheme check would misclassify `main.rs:2`); ambiguous links like `tel:123` are tried as files first, then fall back to the URL handler.",
+      "line": 1310
+    },
+    {
+      "text": "// A second leading separator leaves a rooted path, which would replace",
+      "line": 1583
+    },
+    {
+      "text": "// the workspace root when joined.",
+      "line": 1584
+    },
+    {
+      "text": "// Like editor tabs, the title is only the file name, since `tab_content_text` can be a",
+      "line": 1675
+    },
+    {
+      "text": "// full path for files outside the project. The directories needed to tell apart files",
+      "line": 1676
+    },
+    {
+      "text": "// with the same name are shown in the description.",
+      "line": 1677
+    },
+    {
+      "text": "// Save As writes the source file, so suggest its name rather than the tab text, which can be a",
+      "line": 1736
+    },
+    {
+      "text": "// full path for files outside the project.",
+      "line": 1737
+    },
+    {
+      "text": "// The preview is not the owner of the source editor's buffer, so force-closing it should not discard editor changes.",
+      "line": 1836
+    },
+    {
+      "text": "/// `non_rendered_ranges` must be sorted by start and disjoint, as returned by",
+      "line": 2195
+    },
+    {
+      "text": "/// [`Markdown::non_rendered_source_ranges`]. Matches may arrive in any order.",
+      "line": 2196
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 2357
+    }
+  ],
+  "production_lines": 2357,
+  "production_bytes": 84954,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 2358,
+      "end_line": 5031
+    }
+  ]
+}

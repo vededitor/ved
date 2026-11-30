@@ -1,0 +1,829 @@
+{
+  "source": "crates/editor/src/hover_popover.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "hoverpopover",
+  "scope": "All 43 production function bodies and 35 comments in lines 1–1837. Inline tests are excluded.",
+  "production_function_bodies": 43,
+  "functions": [
+    {
+      "source_line": 46,
+      "end_line": 50,
+      "rust_owner": "free",
+      "rust_name": "hover",
+      "status": "translated",
+      "v_symbols": [
+        "hover"
+      ],
+      "v_files": [
+        "hoverpopover/state.v"
+      ]
+    },
+    {
+      "source_line": 52,
+      "end_line": 108,
+      "rust_owner": "free",
+      "rust_name": "hover_at",
+      "status": "translated",
+      "v_symbols": [
+        "hover_at",
+        "finish_hiding_delay"
+      ],
+      "v_files": [
+        "hoverpopover/state.v"
+      ]
+    },
+    {
+      "source_line": 110,
+      "end_line": 143,
+      "rust_owner": "free",
+      "rust_name": "show_keyboard_hover",
+      "status": "translated",
+      "v_symbols": [
+        "show_keyboard_hover"
+      ],
+      "v_files": [
+        "hoverpopover/state.v"
+      ]
+    },
+    {
+      "source_line": 150,
+      "end_line": 163,
+      "rust_owner": "free",
+      "rust_name": "find_hovered_hint_part",
+      "status": "translated",
+      "v_symbols": [
+        "find_hovered_hint_part"
+      ],
+      "v_files": [
+        "hoverpopover/ranges.v"
+      ]
+    },
+    {
+      "source_line": 165,
+      "end_line": 223,
+      "rust_owner": "free",
+      "rust_name": "hover_at_inlay",
+      "status": "translated",
+      "v_symbols": [
+        "hover_at_inlay",
+        "finish_inlay_delay"
+      ],
+      "v_files": [
+        "hoverpopover/state.v"
+      ]
+    },
+    {
+      "source_line": 225,
+      "end_line": 231,
+      "rust_owner": "free",
+      "rust_name": "hide_hover",
+      "status": "translated",
+      "v_symbols": [
+        "hide_hover"
+      ],
+      "v_files": [
+        "hoverpopover/state.v"
+      ]
+    },
+    {
+      "source_line": 233,
+      "end_line": 687,
+      "rust_owner": "free",
+      "rust_name": "show_hover",
+      "status": "translated",
+      "v_symbols": [
+        "show_hover",
+        "start_hover_requests",
+        "hover_timer_elapsed",
+        "apply_local_diagnostic",
+        "progress_hover",
+        "publish_hover",
+        "append_debugger_documentation",
+        "complete_semantic_hover",
+        "complete_debugger_hover",
+        "complete_document_links"
+      ],
+      "v_files": [
+        "hoverpopover/hover.v"
+      ]
+    },
+    {
+      "source_line": 689,
+      "end_line": 731,
+      "rust_owner": "free",
+      "rust_name": "fallback_hover_range",
+      "status": "translated",
+      "v_symbols": [
+        "fallback_hover_range"
+      ],
+      "v_files": [
+        "hoverpopover/ranges.v"
+      ]
+    },
+    {
+      "source_line": 733,
+      "end_line": 766,
+      "rust_owner": "free",
+      "rust_name": "same_info_hover",
+      "status": "translated",
+      "v_symbols": [
+        "same_info_hover"
+      ],
+      "v_files": [
+        "hoverpopover/ranges.v"
+      ]
+    },
+    {
+      "source_line": 768,
+      "end_line": 784,
+      "rust_owner": "free",
+      "rust_name": "same_diagnostic_hover",
+      "status": "translated",
+      "v_symbols": [
+        "same_diagnostic_hover"
+      ],
+      "v_files": [
+        "hoverpopover/ranges.v"
+      ]
+    },
+    {
+      "source_line": 786,
+      "end_line": 807,
+      "rust_owner": "free",
+      "rust_name": "parse_blocks",
+      "status": "translated",
+      "v_symbols": [
+        "parse_blocks"
+      ],
+      "v_files": [
+        "hoverpopover/adapters.v"
+      ]
+    },
+    {
+      "source_line": 809,
+      "end_line": 889,
+      "rust_owner": "free",
+      "rust_name": "combine_hover_blocks",
+      "status": "translated",
+      "v_symbols": [
+        "combine_hover_blocks"
+      ],
+      "v_files": [
+        "hoverpopover/markdown.v"
+      ]
+    },
+    {
+      "source_line": 897,
+      "end_line": 905,
+      "rust_owner": "free",
+      "rust_name": "fit_in_budget",
+      "status": "translated",
+      "v_symbols": [
+        "fit_in_budget"
+      ],
+      "v_files": [
+        "hoverpopover/markdown.v"
+      ]
+    },
+    {
+      "source_line": 907,
+      "end_line": 913,
+      "rust_owner": "free",
+      "rust_name": "truncated_to_byte_budget",
+      "status": "translated",
+      "v_symbols": [
+        "truncated_to_byte_budget"
+      ],
+      "v_files": [
+        "hoverpopover/markdown.v"
+      ]
+    },
+    {
+      "source_line": 915,
+      "end_line": 927,
+      "rust_owner": "free",
+      "rust_name": "wrapping_code_fence",
+      "status": "translated",
+      "v_symbols": [
+        "wrapping_code_fence"
+      ],
+      "v_files": [
+        "hoverpopover/markdown.v"
+      ]
+    },
+    {
+      "source_line": 929,
+      "end_line": 969,
+      "rust_owner": "free",
+      "rust_name": "truncate_hover_markdown",
+      "status": "translated",
+      "v_symbols": [
+        "truncate_hover_markdown"
+      ],
+      "v_files": [
+        "hoverpopover/markdown.v"
+      ]
+    },
+    {
+      "source_line": 971,
+      "end_line": 975,
+      "rust_owner": "free",
+      "rust_name": "ends_with_code_fence_line",
+      "status": "translated",
+      "v_symbols": [
+        "ends_with_code_fence_line"
+      ],
+      "v_files": [
+        "hoverpopover/markdown.v"
+      ]
+    },
+    {
+      "source_line": 983,
+      "end_line": 1004,
+      "rust_owner": "free",
+      "rust_name": "parse_code_fence",
+      "status": "translated",
+      "v_symbols": [
+        "parse_code_fence"
+      ],
+      "v_files": [
+        "hoverpopover/markdown.v"
+      ]
+    },
+    {
+      "source_line": 1006,
+      "end_line": 1022,
+      "rust_owner": "free",
+      "rust_name": "unclosed_code_fence",
+      "status": "translated",
+      "v_symbols": [
+        "unclosed_code_fence"
+      ],
+      "v_files": [
+        "hoverpopover/markdown.v"
+      ]
+    },
+    {
+      "source_line": 1024,
+      "end_line": 1082,
+      "rust_owner": "free",
+      "rust_name": "hover_markdown_style",
+      "status": "translated",
+      "v_symbols": [
+        "hover_markdown_style"
+      ],
+      "v_files": [
+        "hoverpopover/style.v"
+      ]
+    },
+    {
+      "source_line": 1084,
+      "end_line": 1136,
+      "rust_owner": "free",
+      "rust_name": "diagnostics_markdown_style",
+      "status": "translated",
+      "v_symbols": [
+        "diagnostics_markdown_style"
+      ],
+      "v_files": [
+        "hoverpopover/style.v"
+      ]
+    },
+    {
+      "source_line": 1138,
+      "end_line": 1151,
+      "rust_owner": "free",
+      "rust_name": "parse_file_link",
+      "status": "translated",
+      "v_symbols": [
+        "parse_file_link"
+      ],
+      "v_files": [
+        "hoverpopover/markdown.v"
+      ]
+    },
+    {
+      "source_line": 1153,
+      "end_line": 1215,
+      "rust_owner": "free",
+      "rust_name": "open_markdown_url",
+      "status": "translated",
+      "v_symbols": [
+        "open_markdown_url",
+        "complete_open_file",
+        "fragment_row"
+      ],
+      "v_files": [
+        "hoverpopover/adapters.v",
+        "hoverpopover/markdown.v"
+      ]
+    },
+    {
+      "source_line": 1229,
+      "end_line": 1236,
+      "rust_owner": "impl HoverState",
+      "rust_name": "debugger_menu_open",
+      "status": "translated",
+      "v_symbols": [
+        "debugger_menu_open"
+      ],
+      "v_files": [
+        "hoverpopover/state.v"
+      ]
+    },
+    {
+      "source_line": 1237,
+      "end_line": 1239,
+      "rust_owner": "impl HoverState",
+      "rust_name": "visible",
+      "status": "translated",
+      "v_symbols": [
+        "visible"
+      ],
+      "v_files": [
+        "hoverpopover/state.v"
+      ]
+    },
+    {
+      "source_line": 1241,
+      "end_line": 1247,
+      "rust_owner": "impl HoverState",
+      "rust_name": "is_single_debugger_hover",
+      "status": "translated",
+      "v_symbols": [
+        "is_single_debugger_hover"
+      ],
+      "v_files": [
+        "hoverpopover/state.v"
+      ]
+    },
+    {
+      "source_line": 1249,
+      "end_line": 1253,
+      "rust_owner": "impl HoverState",
+      "rust_name": "stable_debugger_hover_origin",
+      "status": "translated",
+      "v_symbols": [
+        "stable_debugger_hover_origin"
+      ],
+      "v_files": [
+        "hoverpopover/state.v"
+      ]
+    },
+    {
+      "source_line": 1255,
+      "end_line": 1261,
+      "rust_owner": "impl HoverState",
+      "rust_name": "keyboard_debugger_hover",
+      "status": "translated",
+      "v_symbols": [
+        "keyboard_debugger_hover"
+      ],
+      "v_files": [
+        "hoverpopover/state.v"
+      ]
+    },
+    {
+      "source_line": 1263,
+      "end_line": 1265,
+      "rust_owner": "impl HoverState",
+      "rust_name": "keyboard_debugger_hover_active",
+      "status": "translated",
+      "v_symbols": [
+        "keyboard_debugger_hover_active"
+      ],
+      "v_files": [
+        "hoverpopover/state.v"
+      ]
+    },
+    {
+      "source_line": 1267,
+      "end_line": 1303,
+      "rust_owner": "impl HoverState",
+      "rust_name": "is_mouse_getting_closer",
+      "status": "translated",
+      "v_symbols": [
+        "is_mouse_getting_closer"
+      ],
+      "v_files": [
+        "hoverpopover/state.v"
+      ]
+    },
+    {
+      "source_line": 1305,
+      "end_line": 1319,
+      "rust_owner": "impl HoverState",
+      "rust_name": "distance_from_point_to_bounds",
+      "status": "translated",
+      "v_symbols": [
+        "distance_from_point_to_bounds"
+      ],
+      "v_files": [
+        "hoverpopover/state.v"
+      ]
+    },
+    {
+      "source_line": 1321,
+      "end_line": 1394,
+      "rust_owner": "impl HoverState",
+      "rust_name": "render",
+      "status": "translated",
+      "v_symbols": [
+        "render_hover_state"
+      ],
+      "v_files": [
+        "hoverpopover/render.v"
+      ]
+    },
+    {
+      "source_line": 1396,
+      "end_line": 1420,
+      "rust_owner": "impl HoverState",
+      "rust_name": "focused",
+      "status": "translated",
+      "v_symbols": [
+        "focused"
+      ],
+      "v_files": [
+        "hoverpopover/render.v"
+      ]
+    },
+    {
+      "source_line": 1424,
+      "end_line": 1460,
+      "rust_owner": "impl Editor",
+      "rust_name": "ensure_debugger_hover_selection_visible",
+      "status": "translated",
+      "v_symbols": [
+        "ensure_debugger_hover_selection_visible"
+      ],
+      "v_files": [
+        "hoverpopover/render.v"
+      ]
+    },
+    {
+      "source_line": 1462,
+      "end_line": 1471,
+      "rust_owner": "impl Editor",
+      "rust_name": "debugger_hover_expand_selected",
+      "status": "translated",
+      "v_symbols": [
+        "debugger_hover_expand_selected"
+      ],
+      "v_files": [
+        "hoverpopover/render.v"
+      ]
+    },
+    {
+      "source_line": 1473,
+      "end_line": 1484,
+      "rust_owner": "impl Editor",
+      "rust_name": "debugger_hover_collapse_selected",
+      "status": "translated",
+      "v_symbols": [
+        "debugger_hover_collapse_selected"
+      ],
+      "v_files": [
+        "hoverpopover/render.v"
+      ]
+    },
+    {
+      "source_line": 1486,
+      "end_line": 1496,
+      "rust_owner": "impl Editor",
+      "rust_name": "debugger_hover_select_next",
+      "status": "translated",
+      "v_symbols": [
+        "debugger_hover_select_next"
+      ],
+      "v_files": [
+        "hoverpopover/render.v"
+      ]
+    },
+    {
+      "source_line": 1498,
+      "end_line": 1508,
+      "rust_owner": "impl Editor",
+      "rust_name": "debugger_hover_select_previous",
+      "status": "translated",
+      "v_symbols": [
+        "debugger_hover_select_previous"
+      ],
+      "v_files": [
+        "hoverpopover/render.v"
+      ]
+    },
+    {
+      "source_line": 1530,
+      "end_line": 1540,
+      "rust_owner": "impl FallbackHoverState",
+      "rust_name": "new",
+      "status": "translated",
+      "v_symbols": [
+        "new_fallback_hover_state"
+      ],
+      "v_files": [
+        "hoverpopover/ranges.v"
+      ]
+    },
+    {
+      "source_line": 1544,
+      "end_line": 1682,
+      "rust_owner": "impl InfoPopover",
+      "rust_name": "render",
+      "status": "translated",
+      "v_symbols": [
+        "render_info_popover",
+        "popover_canvas",
+        "popover_mouse_move",
+        "popover_left_mouse_down",
+        "popover_url_click"
+      ],
+      "v_files": [
+        "hoverpopover/render.v"
+      ]
+    },
+    {
+      "source_line": 1684,
+      "end_line": 1692,
+      "rust_owner": "impl InfoPopover",
+      "rust_name": "scroll",
+      "status": "translated",
+      "v_symbols": [
+        "scroll"
+      ],
+      "v_files": [
+        "hoverpopover/render.v"
+      ]
+    },
+    {
+      "source_line": 1708,
+      "end_line": 1816,
+      "rust_owner": "impl DiagnosticPopover",
+      "rust_name": "render",
+      "status": "translated",
+      "v_symbols": [
+        "render_diagnostic_popover",
+        "popover_canvas",
+        "popover_mouse_move",
+        "popover_left_mouse_down",
+        "popover_url_click"
+      ],
+      "v_files": [
+        "hoverpopover/render.v"
+      ]
+    },
+    {
+      "source_line": 1819,
+      "end_line": 1836,
+      "rust_owner": "free",
+      "rust_name": "hide_popovers",
+      "status": "translated",
+      "v_symbols": [
+        "hide_popovers"
+      ],
+      "v_files": [
+        "hoverpopover/state.v"
+      ]
+    }
+  ],
+  "ownership_adaptations": {
+    "String/Vec/Box/owned task captures": "Owning V structs, strings and arrays with consuming by-value parameters and explicit independent clones.",
+    "Shared Entity/Arc": "NativeHandle wraps sync.arc.Arc, with the last owner invoking the typed release callback exactly once.",
+    "WeakEntity captures": "WeakHandle wraps sync.arc.Weak; native callbacks check live weak identity and generation tokens. Debugger project capture stays weak; the captured HoverTarget buffer and provider remain strong.",
+    "Rc<RefCell<bool>>/Rc<Cell<Bounds>>/ScrollHandle": "PopoverCells owns shared atomic cells. Render callbacks retain them. Deferred documentation shares grace but owns separate bounds and scroll cells.",
+    "Task replacement and cancellation": "PendingHover, PendingInlay and DelayTask own timer/request leases. Replacement and clear drop those leases. Stale completions are rejected.",
+    "Semantic/debugger/document-link completions": "Public completion calls consume whole result arrays into PendingHover. Imported-module compile probes reject indexed scalar reuse after each call, while explicit clones preserve caller ownership.",
+    "Borrowed UTF-8 slice": "The private Rust &str helper borrows its V input and returns independently owned bounded bytes. This deliberate copy avoids the pinned compiler returned-loan gap; moved-prefix rejection and source-move independence are tested.",
+    "Optional owners": "Zero-or-one arrays represent optional handles, language/fragment text and tasks, avoiding aliased optional-owner bindings in the pinned compiler.",
+    "Imported-method cleanup": "Production logic is in ordinary functions with explicit borrowed/mutable receiver arguments. Drop and IClone methods forward to ordinary helpers."
+  },
+  "async_order": [
+    "initial half-delay",
+    "launch LSP and debugger requests",
+    "remaining display delay",
+    "local diagnostic selection/render",
+    "await debugger first",
+    "publish debugger or await LSP and document links",
+    "append late LSP Markdown only to the matching debugger view"
+  ],
+  "native_boundaries": [
+    "GPUI timers/observe/effects",
+    "semantic provider requests",
+    "Markdown entities",
+    "diagnostic renderer",
+    "debugger view construction/navigation",
+    "MultiBuffer anchor/syntax/classifier facts",
+    "display-map movement",
+    "workspace opening"
+  ],
+  "macros": [
+    {
+      "source_line": 208,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "hover_at_inlay",
+        "finish_inlay_delay"
+      ],
+      "v_files": [
+        "hoverpopover/state.v"
+      ]
+    },
+    {
+      "source_line": 456,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "show_hover",
+        "start_hover_requests",
+        "hover_timer_elapsed",
+        "apply_local_diagnostic",
+        "progress_hover",
+        "publish_hover",
+        "append_debugger_documentation",
+        "complete_semantic_hover",
+        "complete_debugger_hover",
+        "complete_document_links"
+      ],
+      "v_files": [
+        "hoverpopover/hover.v"
+      ]
+    },
+    {
+      "source_line": 457,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "show_hover",
+        "start_hover_requests",
+        "hover_timer_elapsed",
+        "apply_local_diagnostic",
+        "progress_hover",
+        "publish_hover",
+        "append_debugger_documentation",
+        "complete_semantic_hover",
+        "complete_debugger_hover",
+        "complete_document_links"
+      ],
+      "v_files": [
+        "hoverpopover/hover.v"
+      ]
+    },
+    {
+      "source_line": 467,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "show_hover",
+        "start_hover_requests",
+        "hover_timer_elapsed",
+        "apply_local_diagnostic",
+        "progress_hover",
+        "publish_hover",
+        "append_debugger_documentation",
+        "complete_semantic_hover",
+        "complete_debugger_hover",
+        "complete_document_links"
+      ],
+      "v_files": [
+        "hoverpopover/hover.v"
+      ]
+    },
+    {
+      "source_line": 536,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "show_hover",
+        "start_hover_requests",
+        "hover_timer_elapsed",
+        "apply_local_diagnostic",
+        "progress_hover",
+        "publish_hover",
+        "append_debugger_documentation",
+        "complete_semantic_hover",
+        "complete_debugger_hover",
+        "complete_document_links"
+      ],
+      "v_files": [
+        "hoverpopover/hover.v"
+      ]
+    },
+    {
+      "source_line": 568,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "show_hover",
+        "start_hover_requests",
+        "hover_timer_elapsed",
+        "apply_local_diagnostic",
+        "progress_hover",
+        "publish_hover",
+        "append_debugger_documentation",
+        "complete_semantic_hover",
+        "complete_debugger_hover",
+        "complete_document_links"
+      ],
+      "v_files": [
+        "hoverpopover/hover.v"
+      ]
+    },
+    {
+      "source_line": 587,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "show_hover",
+        "start_hover_requests",
+        "hover_timer_elapsed",
+        "apply_local_diagnostic",
+        "progress_hover",
+        "publish_hover",
+        "append_debugger_documentation",
+        "complete_semantic_hover",
+        "complete_debugger_hover",
+        "complete_document_links"
+      ],
+      "v_files": [
+        "hoverpopover/hover.v"
+      ]
+    },
+    {
+      "source_line": 670,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "show_hover",
+        "start_hover_requests",
+        "hover_timer_elapsed",
+        "apply_local_diagnostic",
+        "progress_hover",
+        "publish_hover",
+        "append_debugger_documentation",
+        "complete_semantic_hover",
+        "complete_debugger_hover",
+        "complete_document_links"
+      ],
+      "v_files": [
+        "hoverpopover/hover.v"
+      ]
+    },
+    {
+      "source_line": 865,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "combine_hover_blocks"
+      ],
+      "v_files": [
+        "hoverpopover/markdown.v"
+      ]
+    },
+    {
+      "source_line": 871,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "combine_hover_blocks"
+      ],
+      "v_files": [
+        "hoverpopover/markdown.v"
+      ]
+    },
+    {
+      "source_line": 963,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "truncate_hover_markdown"
+      ],
+      "v_files": [
+        "hoverpopover/markdown.v"
+      ]
+    },
+    {
+      "source_line": 964,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "truncate_hover_markdown"
+      ],
+      "v_files": [
+        "hoverpopover/markdown.v"
+      ]
+    },
+    {
+      "source_line": 1380,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "render_hover_state"
+      ],
+      "v_files": [
+        "hoverpopover/render.v"
+      ]
+    }
+  ]
+}

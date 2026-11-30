@@ -1,0 +1,960 @@
+{
+  "source": "crates/editor/src/display_map.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 1,
+      "marker": "display_map.rs:L1:C001",
+      "text": "//! This module defines where the text should be displayed in an [`Editor`][Editor].",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2,
+      "marker": "display_map.rs:L2:C002",
+      "text": "//!",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 3,
+      "marker": "display_map.rs:L3:C003",
+      "text": "//! Not literally though - rendering, layout and all that jazz is a responsibility of [`EditorElement`][EditorElement].",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "marker": "display_map.rs:L4:C004",
+      "text": "//! Instead, [`DisplayMap`] decides where Inlays/Inlay hints are displayed, when",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "marker": "display_map.rs:L5:C005",
+      "text": "//! to apply a soft wrap, where to add fold indicators, whether there are any tabs in the buffer that",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "marker": "display_map.rs:L6:C006",
+      "text": "//! we display as spaces and where to display custom blocks (like diagnostics).",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "marker": "display_map.rs:L7:C007",
+      "text": "//! Seems like a lot? That's because it is. [`DisplayMap`] is conceptually made up",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "marker": "display_map.rs:L8:C008",
+      "text": "//! of several smaller structures that form a hierarchy (starting at the bottom):",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 9,
+      "marker": "display_map.rs:L9:C009",
+      "text": "//! - [`InlayMap`] that decides where the [`Inlay`]s should be displayed.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 10,
+      "marker": "display_map.rs:L10:C010",
+      "text": "//! - [`FoldMap`] that decides where the fold indicators should be; it also tracks parts of a source file that are currently folded.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 11,
+      "marker": "display_map.rs:L11:C011",
+      "text": "//! - [`TabMap`] that keeps track of hard tabs in a buffer.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 12,
+      "marker": "display_map.rs:L12:C012",
+      "text": "//! - [`WrapMap`] that handles soft wrapping.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 13,
+      "marker": "display_map.rs:L13:C013",
+      "text": "//! - [`BlockMap`] that tracks custom blocks such as diagnostics that should be displayed within buffer.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 14,
+      "marker": "display_map.rs:L14:C014",
+      "text": "//! - [`DisplayMap`] that adds background highlights to the regions of text.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 15,
+      "marker": "display_map.rs:L15:C015",
+      "text": "//!   Each one of those builds on top of preceding map.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 16,
+      "marker": "display_map.rs:L16:C016",
+      "text": "//!",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 17,
+      "marker": "display_map.rs:L17:C017",
+      "text": "//! ## Structure of the display map layers",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 18,
+      "marker": "display_map.rs:L18:C018",
+      "text": "//!",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 19,
+      "marker": "display_map.rs:L19:C019",
+      "text": "//! Each layer in the map (and the multibuffer itself to some extent) has a few",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 20,
+      "marker": "display_map.rs:L20:C020",
+      "text": "//! structures that are used to implement the public API available to the layer",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 21,
+      "marker": "display_map.rs:L21:C021",
+      "text": "//! above:",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 22,
+      "marker": "display_map.rs:L22:C022",
+      "text": "//! - a `Transform` type - this represents a region of text that the layer in",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 23,
+      "marker": "display_map.rs:L23:C023",
+      "text": "//!   question is \"managing\", that it transforms into a more \"processed\" text",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 24,
+      "marker": "display_map.rs:L24:C024",
+      "text": "//!   for the layer above. For example, the inlay map has an `enum Transform`",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 25,
+      "marker": "display_map.rs:L25:C025",
+      "text": "//!   that has two variants:",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 26,
+      "marker": "display_map.rs:L26:C026",
+      "text": "//!     - `Isomorphic`, representing a region of text that has no inlay hints (i.e.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 27,
+      "marker": "display_map.rs:L27:C027",
+      "text": "//!       is passed through the map transparently)",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 28,
+      "marker": "display_map.rs:L28:C028",
+      "text": "//!     - `Inlay`, representing a location where an inlay hint is to be inserted.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 29,
+      "marker": "display_map.rs:L29:C029",
+      "text": "//! - a `TransformSummary` type, which is usually a struct with two fields:",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 30,
+      "marker": "display_map.rs:L30:C030",
+      "text": "//!   [`input: TextSummary`][`TextSummary`] and [`output: TextSummary`][`TextSummary`]. Here,",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 31,
+      "marker": "display_map.rs:L31:C031",
+      "text": "//!   `input` corresponds to \"text in the layer below\", and `output` corresponds to the text",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 32,
+      "marker": "display_map.rs:L32:C032",
+      "text": "//!   exposed to the layer above. So in the inlay map case, a `Transform::Isomorphic`'s summary is",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 33,
+      "marker": "display_map.rs:L33:C033",
+      "text": "//!   just `input = output = summary`, where `summary` is the [`TextSummary`] stored in that",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 34,
+      "marker": "display_map.rs:L34:C034",
+      "text": "//!   variant. Conversely, a `Transform::Inlay` always has an empty `input` summary, because it's",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 35,
+      "marker": "display_map.rs:L35:C035",
+      "text": "//!   not \"replacing\" any text that exists on disk. The `output` is the summary of the inlay text",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 36,
+      "marker": "display_map.rs:L36:C036",
+      "text": "//!   to be injected. - Various newtype wrappers for co-ordinate spaces (e.g. [`WrapRow`]",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 37,
+      "marker": "display_map.rs:L37:C037",
+      "text": "//!   represents a row index, after soft-wrapping (and all lower layers)).",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 38,
+      "marker": "display_map.rs:L38:C038",
+      "text": "//! - A `Snapshot` type (e.g. [`InlaySnapshot`]) that captures the state of a layer at a specific",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 39,
+      "marker": "display_map.rs:L39:C039",
+      "text": "//!   point in time.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 40,
+      "marker": "display_map.rs:L40:C040",
+      "text": "//! - various APIs which drill through the layers below to work with the underlying text. Notably:",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 41,
+      "marker": "display_map.rs:L41:C041",
+      "text": "//!   - `fn text_summary_for_offset()` returns a [`TextSummary`] for the range in the co-ordinate",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 42,
+      "marker": "display_map.rs:L42:C042",
+      "text": "//!     space that the map in question is responsible for.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 43,
+      "marker": "display_map.rs:L43:C043",
+      "text": "//!   - `fn <A>_point_to_<B>_point()` converts a point in co-ordinate space `A` into co-ordinate",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "marker": "display_map.rs:L44:C044",
+      "text": "//!     space `B`.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "marker": "display_map.rs:L45:C045",
+      "text": "//!   - A [`RowInfo`] iterator (e.g. [`InlayBufferRows`]) and a [`Chunk`] iterator",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 46,
+      "marker": "display_map.rs:L46:C046",
+      "text": "//!     (e.g. [`InlayChunks`])",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 47,
+      "marker": "display_map.rs:L47:C047",
+      "text": "//!   - A `sync` function (e.g. [`InlayMap::sync`]) that takes a snapshot and list of [`Edit<T>`]s,",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 48,
+      "marker": "display_map.rs:L48:C048",
+      "text": "//!     and returns a new snapshot and a list of transformed [`Edit<S>`]s. Note that the generic",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 49,
+      "marker": "display_map.rs:L49:C049",
+      "text": "//!     parameter on `Edit` changes, since these methods take in edits in the co-ordinate space of",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 50,
+      "marker": "display_map.rs:L50:C050",
+      "text": "//!     the lower layer, and return edits in their own co-ordinate space. The term \"edit\" is",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 51,
+      "marker": "display_map.rs:L51:C051",
+      "text": "//!     slightly misleading, since an [`Edit<T>`] doesn't tell you what changed - rather it can be",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 52,
+      "marker": "display_map.rs:L52:C052",
+      "text": "//!     thought of as a \"region to invalidate\". In theory, it would be correct to always use a",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 53,
+      "marker": "display_map.rs:L53:C053",
+      "text": "//!     single edit that covers the entire range. However, this would lead to lots of unnecessary",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 54,
+      "marker": "display_map.rs:L54:C054",
+      "text": "//!     recalculation.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 55,
+      "marker": "display_map.rs:L55:C055",
+      "text": "//!",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 56,
+      "marker": "display_map.rs:L56:C056",
+      "text": "//! See the docs for the [`inlay_map`] module for a more in-depth explanation of how a single layer",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 57,
+      "marker": "display_map.rs:L57:C057",
+      "text": "//! works.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 58,
+      "marker": "display_map.rs:L58:C058",
+      "text": "//!",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 59,
+      "marker": "display_map.rs:L59:C059",
+      "text": "//! [Editor]: crate::Editor",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 60,
+      "marker": "display_map.rs:L60:C060",
+      "text": "//! [EditorElement]: crate::element::EditorElement",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 61,
+      "marker": "display_map.rs:L61:C061",
+      "text": "//! [`TextSummary`]: multi_buffer::MBTextSummary",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 62,
+      "marker": "display_map.rs:L62:C062",
+      "text": "//! [`WrapRow`]: wrap_map::WrapRow",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 63,
+      "marker": "display_map.rs:L63:C063",
+      "text": "//! [`InlayBufferRows`]: inlay_map::InlayBufferRows",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 64,
+      "marker": "display_map.rs:L64:C064",
+      "text": "//! [`InlayChunks`]: inlay_map::InlayChunks",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 65,
+      "marker": "display_map.rs:L65:C065",
+      "text": "//! [`Edit<T>`]: text::Edit",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 66,
+      "marker": "display_map.rs:L66:C066",
+      "text": "//! [`Edit<S>`]: text::Edit",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 67,
+      "marker": "display_map.rs:L67:C067",
+      "text": "//! [`Chunk`]: language::Chunk",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 154,
+      "marker": "display_map.rs:L154:C068",
+      "text": "/// Keys for tagging text highlights.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 155,
+      "marker": "display_map.rs:L155:C069",
+      "text": "///",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 156,
+      "marker": "display_map.rs:L156:C070",
+      "text": "/// Note the order is important as it determines the priority of the highlights, lower means higher priority",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 159,
+      "marker": "display_map.rs:L159:C071",
+      "text": "// Note we want semantic tokens > colorized brackets",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 160,
+      "marker": "display_map.rs:L160:C072",
+      "text": "// to allow language server highlights to work over brackets.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 163,
+      "marker": "display_map.rs:L163:C073",
+      "text": "// below is sorted lexicographically, as there is no relevant ordering for these aside from coming after the above",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 206,
+      "marker": "display_map.rs:L206:C074",
+      "text": "/// Decides how text in a [`MultiBuffer`] should be displayed in a buffer, handling inlay hints,",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 207,
+      "marker": "display_map.rs:L207:C075",
+      "text": "/// folding, hard tabs, soft wrapping, custom blocks (like diagnostics), and highlighting.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 208,
+      "marker": "display_map.rs:L208:C076",
+      "text": "///",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 209,
+      "marker": "display_map.rs:L209:C077",
+      "text": "/// See the [module level documentation](self) for more information.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 212,
+      "marker": "display_map.rs:L212:C078",
+      "text": "/// The buffer that we are displaying.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 215,
+      "marker": "display_map.rs:L215:C079",
+      "text": "/// Decides where the [`Inlay`]s should be displayed.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 217,
+      "marker": "display_map.rs:L217:C080",
+      "text": "/// Decides where the fold indicators should be and tracks parts of a source file that are currently folded.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 219,
+      "marker": "display_map.rs:L219:C081",
+      "text": "/// Keeps track of hard tabs in a buffer.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 221,
+      "marker": "display_map.rs:L221:C082",
+      "text": "/// Handles soft wrapping.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 223,
+      "marker": "display_map.rs:L223:C083",
+      "text": "/// Tracks custom blocks such as diagnostics that should be displayed within buffer.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 225,
+      "marker": "display_map.rs:L225:C084",
+      "text": "/// Regions of text that should be highlighted.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 227,
+      "marker": "display_map.rs:L227:C085",
+      "text": "/// Regions of inlays that should be highlighted.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 229,
+      "marker": "display_map.rs:L229:C086",
+      "text": "/// The semantic tokens from the language server.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 231,
+      "marker": "display_map.rs:L231:C087",
+      "text": "/// A container for explicitly foldable ranges, which supersede indentation based fold range suggestions.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 352,
+      "marker": "display_map.rs:L352:C088",
+      "text": "/// A `SemanticToken`, but positioned to an offset in a buffer, and stylized.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 376,
+      "marker": "display_map.rs:L376:C089",
+      "text": "// Important: obtain the snapshot BEFORE creating the subscription.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 377,
+      "marker": "display_map.rs:L377:C090",
+      "text": "// snapshot() may call sync() which publishes edits. If we subscribe first,",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 378,
+      "marker": "display_map.rs:L378:C091",
+      "text": "// those edits would be captured but the InlayMap would already be at the",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 379,
+      "marker": "display_map.rs:L379:C092",
+      "text": "// post-edit state, causing a desync.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 419,
+      "marker": "display_map.rs:L419:C093",
+      "text": "// Reverting to no companion, recompute the block map to clear spacers",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 420,
+      "marker": "display_map.rs:L420:C094",
+      "text": "// and balancing blocks.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 445,
+      "marker": "display_map.rs:L445:C095",
+      "text": "// Note, throwing away the wrap edits because we defer spacer computation to the first render.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 481,
+      "marker": "display_map.rs:L481:C096",
+      "text": "// Sync folded buffers from RHS to LHS. Also clean up stale",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 482,
+      "marker": "display_map.rs:L482:C097",
+      "text": "// entries: the block map doesn't remove buffers from",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 483,
+      "marker": "display_map.rs:L483:C098",
+      "text": "// `folded_buffers` when they leave the multibuffer, so we",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 484,
+      "marker": "display_map.rs:L484:C099",
+      "text": "// unfold any RHS buffers whose companion mapping is missing.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 710,
+      "marker": "display_map.rs:L710:C100",
+      "text": "/// Creates folds for the given creases.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 784,
+      "marker": "display_map.rs:L784:C101",
+      "text": "/// Removes any folds with the given ranges.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 814,
+      "marker": "display_map.rs:L814:C102",
+      "text": "/// Removes any folds whose ranges intersect any of the given ranges.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 942,
+      "marker": "display_map.rs:L942:C103",
+      "text": "/// Replaces the LSP folding-range creases for a single buffer.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 943,
+      "marker": "display_map.rs:L943:C104",
+      "text": "/// Converts the supplied buffer-anchor ranges into multi-buffer creases",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 944,
+      "marker": "display_map.rs:L944:C105",
+      "text": "/// by mapping them through the appropriate excerpts.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 995,
+      "marker": "display_map.rs:L995:C106",
+      "text": "/// Removes all LSP folding-range creases for a single buffer.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1003,
+      "marker": "display_map.rs:L1003:C107",
+      "text": "/// Returns `true` when at least one buffer has LSP folding-range creases.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1506,
+      "marker": "display_map.rs:L1506:C108",
+      "text": "/// When true, LSP folding ranges are used via the crease map and the",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1507,
+      "marker": "display_map.rs:L1507:C109",
+      "text": "/// indent-based fallback in `crease_for_buffer_row` is skipped.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1648,
+      "marker": "display_map.rs:L1648:C110",
+      "text": "/// Returns whether tree-sitter syntax highlighting should be used.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1649,
+      "marker": "display_map.rs:L1649:C111",
+      "text": "/// Returns `false` if any buffer with semantic token highlights has the \"full\" mode setting,",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1650,
+      "marker": "display_map.rs:L1650:C112",
+      "text": "/// meaning LSP semantic tokens should replace tree-sitter highlighting.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1711,
+      "marker": "display_map.rs:L1711:C113",
+      "text": "// used by line_mode selections and tries to match vim behavior",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1737,
+      "marker": "display_map.rs:L1737:C114",
+      "text": "/// Converts a buffer offset range into one or more `DisplayPoint` ranges",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1738,
+      "marker": "display_map.rs:L1738:C115",
+      "text": "/// that cover only actual buffer text, excluding any inlay hint text that",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1739,
+      "marker": "display_map.rs:L1739:C116",
+      "text": "/// falls within the range.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1747,
+      "marker": "display_map.rs:L1747:C117",
+      "text": "/// Converts a non-empty buffer range into one contiguous display range.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1748,
+      "marker": "display_map.rs:L1748:C118",
+      "text": "/// Inlays at either boundary are excluded, while inlays between selected",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1749,
+      "marker": "display_map.rs:L1749:C119",
+      "text": "/// buffer characters are included.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1777,
+      "marker": "display_map.rs:L1777:C120",
+      "text": "/// Returns a converter that maps buffer offset ranges to `DisplayPoint`",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1778,
+      "marker": "display_map.rs:L1778:C121",
+      "text": "/// ranges (as in [`Self::isomorphic_display_point_ranges_for_buffer_range`])",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1779,
+      "marker": "display_map.rs:L1779:C122",
+      "text": "/// while reusing cursor state across calls. Use this when converting many",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1780,
+      "marker": "display_map.rs:L1780:C123",
+      "text": "/// ranges in a single pass; the inputs must be supplied with non-decreasing",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1781,
+      "marker": "display_map.rs:L1781:C124",
+      "text": "/// offsets so the underlying cursors only advance forward.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1842,
+      "marker": "display_map.rs:L1842:C125",
+      "text": "/// Returns text chunks starting at the given display row until the end of the file",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1858,
+      "marker": "display_map.rs:L1858:C126",
+      "text": "/// Returns text chunks starting at the end of the given display row in reverse until the start of the file",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1915,
+      "marker": "display_map.rs:L1915:C127",
+      "text": "// track the current underline style so that we can apply it to",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1916,
+      "marker": "display_map.rs:L1916:C128",
+      "text": "// inlay hints within the diagnostic's span",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1927,
+      "marker": "display_map.rs:L1927:C129",
+      "text": "// For color inlays, blend the color with the editor background",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1928,
+      "marker": "display_map.rs:L1928:C130",
+      "text": "// if the color has transparency (alpha < 1.0)",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1996,
+      "marker": "display_map.rs:L1996:C131",
+      "text": "/// Returns combined highlight styles (tree-sitter syntax + semantic tokens)",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1997,
+      "marker": "display_map.rs:L1997:C132",
+      "text": "/// for a byte range within the specified buffer.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 1998,
+      "marker": "display_map.rs:L1998:C133",
+      "text": "/// Returned ranges are 0-based relative to `buffer_range.start`.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2319,
+      "marker": "display_map.rs:L2319:C134",
+      "text": "/// Returns the indent length of `row` if it starts with a closing bracket.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2389,
+      "marker": "display_map.rs:L2389:C135",
+      "text": "// End byte of the smallest syntactic node enclosing `buffer_row`.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2390,
+      "marker": "display_map.rs:L2390:C136",
+      "text": "// Used to tell standalone top-level comments (which terminate the",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2391,
+      "marker": "display_map.rs:L2391:C137",
+      "text": "// fold) apart from unindented content inside a multi-line string",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2392,
+      "marker": "display_map.rs:L2392:C138",
+      "text": "// or block comment belonging to the folded node (which does not).",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2436,
+      "marker": "display_map.rs:L2436:C139",
+      "text": "// Include newline and whitespace before closing delimiter,",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2437,
+      "marker": "display_map.rs:L2437:C140",
+      "text": "// so it appears on the same display line as the fold placeholder",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2509,
+      "marker": "display_map.rs:L2509:C141",
+      "text": "/// Given a `DisplayPoint`, returns another `DisplayPoint` corresponding to",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2510,
+      "marker": "display_map.rs:L2510:C142",
+      "text": "/// the start of the buffer row that is a given number of buffer rows away",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2511,
+      "marker": "display_map.rs:L2511:C143",
+      "text": "/// from the provided point.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2512,
+      "marker": "display_map.rs:L2512:C144",
+      "text": "///",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2513,
+      "marker": "display_map.rs:L2513:C145",
+      "text": "/// This moves by buffer rows instead of display rows, a distinction that is",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2514,
+      "marker": "display_map.rs:L2514:C146",
+      "text": "/// important when soft wrapping is enabled.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2580,
+      "marker": "display_map.rs:L2580:C147",
+      "text": "/// A zero-indexed point in a text buffer consisting of a row and column adjusted for inserted blocks.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2722,
+      "marker": "display_map.rs:L2722:C148",
+      "text": "/// Maps buffer offset ranges to `DisplayPoint` ranges covering only buffer text",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2723,
+      "marker": "display_map.rs:L2723:C149",
+      "text": "/// (excluding inlay text), reusing cursor state across calls.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2724,
+      "marker": "display_map.rs:L2724:C150",
+      "text": "///",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2725,
+      "marker": "display_map.rs:L2725:C151",
+      "text": "/// Created via [`DisplaySnapshot::display_point_converter`]. Each layer",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2726,
+      "marker": "display_map.rs:L2726:C152",
+      "text": "/// (inlay -> fold -> tab -> wrap -> block) is backed by a forward-only cursor,",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2727,
+      "marker": "display_map.rs:L2727:C153",
+      "text": "/// so it is most efficient when ranges are supplied with non-decreasing",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2728,
+      "marker": "display_map.rs:L2728:C154",
+      "text": "/// offsets. If a range starts before the previous one ended, the cursors are",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2729,
+      "marker": "display_map.rs:L2729:C155",
+      "text": "/// transparently reset so the result stays correct (at the cost of an extra",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2730,
+      "marker": "display_map.rs:L2730:C156",
+      "text": "/// seek), which keeps the converter robust to overlapping inputs such as the",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2731,
+      "marker": "display_map.rs:L2731:C157",
+      "text": "/// base and buffer word diffs of an inline modified hunk.",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2744,
+      "marker": "display_map.rs:L2744:C158",
+      "text": "// The input went backward relative to where the cursors are",
+      "v_file": "displaymap/source_comments.v"
+    },
+    {
+      "source_line": 2745,
+      "marker": "display_map.rs:L2745:C159",
+      "text": "// positioned; reset them so they can seek freely.",
+      "v_file": "displaymap/source_comments.v"
+    }
+  ]
+}

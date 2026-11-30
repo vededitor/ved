@@ -1,0 +1,126 @@
+{
+  "module": "hoverpopover",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-check"
+  ],
+  "cases": [
+    {
+      "case": "moved_native_owner",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "moved_native_owner.v",
+          "line": 8,
+          "message": "use of moved value: `owner`; move occurs because `owner` has type `hoverpopover.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "file": "moved_native_owner.v",
+          "line": 8,
+          "message": "use of moved value: `owner`; move occurs because `owner` has type `hoverpopover.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "move_while_owner_borrowed",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "borrowed",
+      "diagnostics": [
+        {
+          "file": "move_while_owner_borrowed.v",
+          "line": 8,
+          "message": "cannot move `owner.resource` because `owner` is borrowed by `borrowed`"
+        },
+        {
+          "file": "move_while_owner_borrowed.v",
+          "line": 8,
+          "message": "cannot move `owner` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "move_while_text_borrowed",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 7,
+      "expected_diagnostic": "borrowed",
+      "diagnostics": [
+        {
+          "file": "move_while_text_borrowed.v",
+          "line": 7,
+          "message": "cannot move `text` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "moved_owned_prefix",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "moved_owned_prefix.v",
+          "line": 8,
+          "message": "use of moved value: `prefix`; move occurs because `prefix` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "reused_semantic_completion",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "reused_semantic_completion.v",
+          "line": 8,
+          "message": "use of moved value: `values`; move occurs because `values` has type `[]hoverpopover.HoverResult`, which does not implement `Copy`; value moved into function `hoverpopover.complete_semantic_hover`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "reused_debugger_completion",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "reused_debugger_completion.v",
+          "line": 8,
+          "message": "use of moved value: `values`; move occurs because `values` has type `[]hoverpopover.DebuggerResponse`, which does not implement `Copy`; value moved into function `hoverpopover.complete_debugger_hover`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "reused_document_links_completion",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "reused_document_links_completion.v",
+          "line": 8,
+          "message": "use of moved value: `values`; move occurs because `values` has type `[]hoverpopover.DocumentLink`, which does not implement `Copy`; value moved into function `hoverpopover.complete_document_links`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "borrow_and_clone_positive_control",
+      "passed": true,
+      "exit_code": 0
+    }
+  ],
+  "all_passed": true
+}

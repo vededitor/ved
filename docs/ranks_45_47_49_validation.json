@@ -1,0 +1,632 @@
+{
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "full_module_flags": [
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "sanitizer_environment": {
+    "OWNERSHIP_CC": "gcc",
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1"
+  },
+  "modules": [
+    {
+      "rank": 45,
+      "module": "displaymap",
+      "upstream": {
+        "repository": "https://github.com/zed-industries/zed",
+        "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+        "path": "crates/editor/src/display_map.rs",
+        "rank": 45,
+        "rank_file": "top50.txt",
+        "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/display_map.rs",
+        "blob_sha": "53ca35f3ea44d43d1b89e88958747acb532eb1d8",
+        "sha256": "a9ad581e4cfa5e978b252472c939a10db818a9ae3fb8336e1624c67bd7574274",
+        "bytes": 187040,
+        "lines": 4963,
+        "production_sections": [
+          {
+            "start_line": 1,
+            "end_line": 2772
+          }
+        ],
+        "production_lines": 2772,
+        "production_bytes": 104580,
+        "production_function_entries": 147,
+        "production_functions": 146,
+        "trait_declarations": 1,
+        "excluded_test_helpers": 4,
+        "production_comments": 159,
+        "excluded_inline_test_modules": [
+          {
+            "start_line": 2773,
+            "end_line": 4963
+          }
+        ],
+        "license": "GPL-3.0-or-later",
+        "license_evidence": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/Cargo.toml",
+        "production_macros": 10
+      },
+      "regression_functions": [
+        "test_snapshot_before_subscription_and_exact_layer_order",
+        "test_utf8_coordinates_ranges_and_converter_overlap",
+        "test_copy_on_write_highlight_ranges_and_source_merge_priority",
+        "test_lsp_crease_replacement_and_empty_ranges_clear_old_ids",
+        "test_indentation_folds_skip_embedded_comment_and_include_closing_delimiter",
+        "test_diagnostic_visibility_underlines_and_invisible_replacement",
+        "test_arc_clones_release_and_weak_handles_expire",
+        "test_missing_adapters_fail_explicitly",
+        "test_contiguous_selection_includes_interior_inlays_and_excludes_boundaries",
+        "test_inlays_inherit_diagnostic_underlines_and_blend_transparency",
+        "test_unique_highlight_merge_retains_style_and_predicate_return_matches_source",
+        "test_converter_resets_all_stages_when_snapshot_changes",
+        "test_owned_block_insertion_forwards_and_releases_renderers",
+        "test_zzz_all_native_resources_released_after_suite"
+      ],
+      "regression_count": 14,
+      "nested_scenario_functions": [],
+      "nested_scenario_count": 0,
+      "native_regression_output": "",
+      "ownership_cases": [
+        {
+          "case": "moved_snapshot",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 7,
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "moved_snapshot.v",
+              "line": 7,
+              "message": "use of moved value: `value`; move occurs because `value` has type `displaymap.DisplaySnapshot`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "moved_native_handle",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 7,
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "moved_native_handle.v",
+              "line": 7,
+              "message": "use of moved value: `value`; move occurs because `value` has type `displaymap.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "move_borrowed_snapshot",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 7,
+          "expected_diagnostic": "borrowed",
+          "diagnostics": [
+            {
+              "file": "move_borrowed_snapshot.v",
+              "line": 7,
+              "message": "cannot move `value.semantic_token_highlights` because `value` is borrowed by `borrowed`"
+            },
+            {
+              "file": "move_borrowed_snapshot.v",
+              "line": 7,
+              "message": "cannot move `value.text_highlights` because `value` is borrowed by `borrowed`"
+            },
+            {
+              "file": "move_borrowed_snapshot.v",
+              "line": 7,
+              "message": "cannot move `value` because it is borrowed by `borrowed`"
+            }
+          ]
+        },
+        {
+          "case": "moved_display_map",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 7,
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "moved_display_map.v",
+              "line": 7,
+              "message": "use of moved value: `value`; move occurs because `value` has type `displaymap.DisplayMap`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "moved_snapshot_reused_by_converter",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 8,
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "moved_snapshot_reused_by_converter.v",
+              "line": 8,
+              "message": "use of moved value: `value`; move occurs because `value` has type `displaymap.DisplaySnapshot`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+            },
+            {
+              "file": "moved_snapshot_reused_by_converter.v",
+              "line": 8,
+              "message": "use of moved value: `value`; move occurs because `value` has type `displaymap.DisplaySnapshot`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "moved_inserted_blocks",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 7,
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "moved_inserted_blocks.v",
+              "line": 7,
+              "message": "use of moved value: `values`; move occurs because `values` has type `displaymap.BlockBatch`, which does not implement `Copy`; value moved into function `displaymap.insert_blocks`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "borrow_clone_positive",
+          "passed": true,
+          "exit_code": 0
+        }
+      ],
+      "native_library": "build/libdisplaymap.so"
+    },
+    {
+      "rank": 47,
+      "module": "markdownpreview",
+      "upstream": {
+        "rank": 47,
+        "repository": "https://github.com/zed-industries/zed",
+        "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+        "path": "crates/markdown_preview/src/markdown_preview_view.rs",
+        "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/markdown_preview/src/markdown_preview_view.rs",
+        "blob_sha": "48aef3c7d99b11d401d6fbbf6527178573faa79b",
+        "sha256": "5ff7028c4b2675213827aca7f4218e79776173c551921f0a25afe88918449c6d",
+        "bytes": 182055,
+        "lines": 5031,
+        "production_sections": [
+          {
+            "start_line": 1,
+            "end_line": 2357
+          }
+        ],
+        "production_lines": 2357,
+        "production_bytes": 84954,
+        "production_functions": 97,
+        "production_comments": 38,
+        "production_macros": 17,
+        "excluded_inline_test_modules": [
+          {
+            "start_line": 2358,
+            "end_line": 5031
+          }
+        ],
+        "excluded_test_helpers": 0,
+        "license": "GPL-3.0-or-later",
+        "license_source": "crates/markdown_preview/Cargo.toml",
+        "tests": "Inline Rust tests excluded per top50 scope; focused original V behavior and ownership regressions validate the port."
+      },
+      "regression_functions": [
+        "test_all_scenarios_release_every_native_resource"
+      ],
+      "regression_count": 1,
+      "nested_scenario_functions": [
+        "scenario_native_arc_scope_release_and_weak_expiry",
+        "scenario_update_debounce_replacement_completion_and_scope_cancellation",
+        "scenario_canonical_rebinding_and_follow_selection_projection",
+        "scenario_search_exclusions_boundaries_and_direction_wrap",
+        "scenario_scroll_geometry_font_reset_and_render_callbacks",
+        "scenario_fragment_decode_and_local_link_routing",
+        "scenario_image_local_remote_roots_and_separator_rejection",
+        "scenario_workspace_auto_preview_reuse_and_close_suppression",
+        "scenario_item_save_reload_and_persistence_contracts"
+      ],
+      "nested_scenario_count": 9,
+      "native_regression_output": "markdownpreview native resources: acquired=115, released=115\n",
+      "ownership_cases": [
+        {
+          "case": "positive",
+          "passed": true,
+          "exit_code": 0,
+          "expected_line": null,
+          "expected_diagnostic": null,
+          "diagnostics": [],
+          "diagnostic": ""
+        },
+        {
+          "case": "moved_native_owner",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 8,
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/markdownpreview/ownership_7k3rcghn/moved_native_owner.v",
+              "line": 8,
+              "column": 13,
+              "message": "use of moved value: `owner`; move occurs because `owner` has type `markdownpreview.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+            }
+          ],
+          "diagnostic": "build/markdownpreview/ownership_7k3rcghn/moved_native_owner.v:8:13: error: use of moved value: `owner`; move occurs because `owner` has type `markdownpreview.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value\n    6 |     owner := mp.new_native_handle(1, .editor, release)\n    7 |     consume(owner)\n    8 |     println(owner.id)\n      |             ~~~~~~~~\n    9 | }"
+        },
+        {
+          "case": "borrowed_native_owner",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 8,
+          "expected_diagnostic": "borrowed|borrow",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/markdownpreview/ownership_7k3rcghn/borrowed_native_owner.v",
+              "line": 8,
+              "column": 13,
+              "message": "cannot move `owner.resource` because `owner` is borrowed by `borrowed`"
+            },
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/markdownpreview/ownership_7k3rcghn/borrowed_native_owner.v",
+              "line": 8,
+              "column": 13,
+              "message": "cannot move `owner` because it is borrowed by `borrowed`"
+            }
+          ],
+          "diagnostic": "build/markdownpreview/ownership_7k3rcghn/borrowed_native_owner.v:8:13: error: cannot move `owner.resource` because `owner` is borrowed by `borrowed`\n    6 |     owner := mp.new_native_handle(1, .editor, release)\n    7 |     borrowed := &owner\n    8 |     consume(owner)\n      |             ~~~~~\n    9 |     println(borrowed.id)\n   10 | }\nbuild/markdownpreview/ownership_7k3rcghn/borrowed_native_owner.v:8:13: error: cannot move `owner` because it is borrowed by `borrowed`\n    6 |     owner := mp.new_native_handle(1, .editor, release)\n    7 |     borrowed := &owner\n    8 |     consume(owner)\n      |             ~~~~~\n    9 |     println(borrowed.id)\n   10 | }"
+        },
+        {
+          "case": "escaping_owner_borrow",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 8,
+          "expected_diagnostic": "cannot return a reference to local storage",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/markdownpreview/ownership_7k3rcghn/escaping_owner_borrow.v",
+              "line": 8,
+              "column": 12,
+              "message": "cannot return a reference to local storage `owner`"
+            }
+          ],
+          "diagnostic": "build/markdownpreview/ownership_7k3rcghn/escaping_owner_borrow.v:4:4: notice: unused function: `consume`\n    2 | import markdownpreview as mp\n    3 | fn release(_ mp.NativeKind, _ u64) {}\n    4 | fn consume(owner mp.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn borrow_owner['a](owner &'a mp.NativeHandle) &'a mp.NativeHandle { return owner }\n    6 | fn escape() &mp.NativeHandle {\nbuild/markdownpreview/ownership_7k3rcghn/escaping_owner_borrow.v:8:12: error: cannot return a reference to local storage `owner`\n    6 | fn escape() &mp.NativeHandle {\n    7 |     owner := mp.new_native_handle(1, .editor, release)\n    8 |     return borrow_owner(&owner)\n      |            ~~~~~~~~~~~~~~~~~~~~\n    9 | }\n   10 | fn main() { println(escape().id) }"
+        },
+        {
+          "case": "moved_following_editor_input",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 8,
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/markdownpreview/ownership_7k3rcghn/moved_following_editor_input.v",
+              "line": 8,
+              "column": 13,
+              "message": "use of moved value: `input`; move occurs because `input` has type `markdownpreview.EditorInput`, which does not implement `Copy`; value moved into function `markdownpreview.workspace_updated`; consider cloning the value"
+            }
+          ],
+          "diagnostic": "build/markdownpreview/ownership_7k3rcghn/moved_following_editor_input.v:4:4: notice: unused function: `consume`\n    2 | import markdownpreview as mp\n    3 | fn release(_ mp.NativeKind, _ u64) {}\n    4 | fn consume(owner mp.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn invalid_follow(mut view mp.MarkdownPreviewView, input mp.EditorInput) {\n    6 |     mp.workspace_updated(mut view, 1, input)\nbuild/markdownpreview/ownership_7k3rcghn/moved_following_editor_input.v:5:4: notice: unused function: `invalid_follow`\n    3 | fn release(_ mp.NativeKind, _ u64) {}\n    4 | fn consume(owner mp.NativeHandle) { println(owner.id) }\n    5 | fn invalid_follow(mut view mp.MarkdownPreviewView, input mp.EditorInput) {\n      |    ~~~~~~~~~~~~~~\n    6 |     mp.workspace_updated(mut view, 1, input)\n    7 |     // The public API consumed the optional editor and its native payload.\nbuild/markdownpreview/ownership_7k3rcghn/moved_following_editor_input.v:8:13: error: use of moved value: `input`; move occurs because `input` has type `markdownpreview.EditorInput`, which does not implement `Copy`; value moved into function `markdownpreview.workspace_updated`; consider cloning the value\n    6 |     mp.workspace_updated(mut view, 1, input)\n    7 |     // The public API consumed the optional editor and its native payload.\n    8 |     println(input.items[0].handle.id)\n      |             ~~~~~~~~~~~~~~~~~~~~~~~~\n    9 | }\n   10 | fn main() {}"
+        },
+        {
+          "case": "moved_preview",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 8,
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/markdownpreview/ownership_7k3rcghn/moved_preview.v",
+              "line": 8,
+              "column": 13,
+              "message": "use of moved value: `view`; move occurs because `view` has type `markdownpreview.MarkdownPreviewView`, which does not implement `Copy`; value moved into function `take_view`; consider cloning the value"
+            }
+          ],
+          "diagnostic": "build/markdownpreview/ownership_7k3rcghn/moved_preview.v:4:4: notice: unused function: `consume`\n    2 | import markdownpreview as mp\n    3 | fn release(_ mp.NativeKind, _ u64) {}\n    4 | fn consume(owner mp.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn take_view(view mp.MarkdownPreviewView) { println(view.mode) }\n    6 | fn invalid(view mp.MarkdownPreviewView) {\nbuild/markdownpreview/ownership_7k3rcghn/moved_preview.v:6:4: notice: unused function: `invalid`\n    4 | fn consume(owner mp.NativeHandle) { println(owner.id) }\n    5 | fn take_view(view mp.MarkdownPreviewView) { println(view.mode) }\n    6 | fn invalid(view mp.MarkdownPreviewView) {\n      |    ~~~~~~~\n    7 |     take_view(view)\n    8 |     println(view.mode)\nbuild/markdownpreview/ownership_7k3rcghn/moved_preview.v:8:13: error: use of moved value: `view`; move occurs because `view` has type `markdownpreview.MarkdownPreviewView`, which does not implement `Copy`; value moved into function `take_view`; consider cloning the value\n    6 | fn invalid(view mp.MarkdownPreviewView) {\n    7 |     take_view(view)\n    8 |     println(view.mode)\n      |             ~~~~~~~~~\n    9 | }\n   10 | fn main() {}"
+        }
+      ],
+      "native_library": "build/libmarkdownpreview.so"
+    },
+    {
+      "rank": 49,
+      "module": "hoverpopover",
+      "upstream": {
+        "repository": "https://github.com/zed-industries/zed",
+        "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+        "path": "crates/editor/src/hover_popover.rs",
+        "rank": 49,
+        "rank_file": "top50.txt",
+        "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/hover_popover.rs",
+        "blob_sha": "da97cfc48ff8cf26de3b630eb8a66e04899b4117",
+        "sha256": "1c7397c732cb9bd28bef3688ccf7b3da4f493b4f1f2304dbca09951db7e1b1a8",
+        "bytes": 181591,
+        "lines": 4710,
+        "production_sections": [
+          {
+            "start_line": 1,
+            "end_line": 1837
+          }
+        ],
+        "production_lines": 1837,
+        "production_bytes": 71561,
+        "production_function_entries": 43,
+        "production_functions": 43,
+        "excluded_test_helpers": 0,
+        "production_comments": 35,
+        "excluded_inline_test_modules": [
+          {
+            "start_line": 1838,
+            "end_line": 4710
+          }
+        ],
+        "license": "GPL-3.0-or-later",
+        "license_evidence": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/Cargo.toml",
+        "production_macros": 13
+      },
+      "regression_functions": [
+        "test_markdown_budget_unicode_and_balanced_fences",
+        "test_file_links_decode_once_and_scan_fragment",
+        "test_fallback_ranges_edit_and_syntax_version_invalidation",
+        "test_delays_request_order_replacement_and_stale_completion",
+        "test_debugger_first_late_docs_shared_grace_and_navigation",
+        "test_sticky_distance_timers_menu_and_render_clamp",
+        "test_diagnostic_selection_debugger_precedence_and_inlay_ranges",
+        "test_native_ownership_scope_cancellation_and_weak_expiry"
+      ],
+      "regression_count": 8,
+      "nested_scenario_functions": [],
+      "nested_scenario_count": 0,
+      "native_regression_output": "",
+      "ownership_cases": [
+        {
+          "case": "moved_native_owner",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 8,
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "moved_native_owner.v",
+              "line": 8,
+              "message": "use of moved value: `owner`; move occurs because `owner` has type `hoverpopover.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+            },
+            {
+              "file": "moved_native_owner.v",
+              "line": 8,
+              "message": "use of moved value: `owner`; move occurs because `owner` has type `hoverpopover.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "move_while_owner_borrowed",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 8,
+          "expected_diagnostic": "borrowed",
+          "diagnostics": [
+            {
+              "file": "move_while_owner_borrowed.v",
+              "line": 8,
+              "message": "cannot move `owner.resource` because `owner` is borrowed by `borrowed`"
+            },
+            {
+              "file": "move_while_owner_borrowed.v",
+              "line": 8,
+              "message": "cannot move `owner` because it is borrowed by `borrowed`"
+            }
+          ]
+        },
+        {
+          "case": "move_while_text_borrowed",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 7,
+          "expected_diagnostic": "borrowed",
+          "diagnostics": [
+            {
+              "file": "move_while_text_borrowed.v",
+              "line": 7,
+              "message": "cannot move `text` because it is borrowed by `borrowed`"
+            }
+          ]
+        },
+        {
+          "case": "moved_owned_prefix",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 8,
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "moved_owned_prefix.v",
+              "line": 8,
+              "message": "use of moved value: `prefix`; move occurs because `prefix` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "reused_semantic_completion",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 8,
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "reused_semantic_completion.v",
+              "line": 8,
+              "message": "use of moved value: `values`; move occurs because `values` has type `[]hoverpopover.HoverResult`, which does not implement `Copy`; value moved into function `hoverpopover.complete_semantic_hover`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "reused_debugger_completion",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 8,
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "reused_debugger_completion.v",
+              "line": 8,
+              "message": "use of moved value: `values`; move occurs because `values` has type `[]hoverpopover.DebuggerResponse`, which does not implement `Copy`; value moved into function `hoverpopover.complete_debugger_hover`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "reused_document_links_completion",
+          "passed": true,
+          "exit_code": 1,
+          "expected_line": 8,
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "reused_document_links_completion.v",
+              "line": 8,
+              "message": "use of moved value: `values`; move occurs because `values` has type `[]hoverpopover.DocumentLink`, which does not implement `Copy`; value moved into function `hoverpopover.complete_document_links`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "borrow_and_clone_positive_control",
+          "passed": true,
+          "exit_code": 0
+        }
+      ],
+      "native_library": "build/libhoverpopover.so"
+    }
+  ],
+  "checks": [
+    {
+      "name": "formatting",
+      "command": "v fmt -verify displaymap/*.v markdownpreview/*.v hoverpopover/*.v examples/ranks_45_47_49/main.v",
+      "exit_code": 0,
+      "duration_seconds": 4.097,
+      "output": ""
+    },
+    {
+      "name": "repository_source_coverage",
+      "command": "python3 scripts/check_translation.py",
+      "exit_code": 0,
+      "duration_seconds": 1.408,
+      "output": "acpthread: 431 production function mappings present; 4 test helpers excluded.\nconversation: 140 production function mappings present; 3 test helpers excluded.\nworkspace: 393 production function mappings and 30 interface declarations present; 5 test helpers excluded.\nlspstore: 383 production function mappings present; 8 test helpers excluded.\nlspstore: all 421 production-prefix comments preserved.\ngitpanel: 329 production function mappings present; 4 test helpers excluded.\ngitpanel: all 280 production-prefix comments preserved.\nthread_view: 315 production function mappings present; 7 test helpers excluded.\nthread_view: all 376 source-prefix comments preserved.\nagentpanel: 238 production function mappings present; 14 test helpers excluded.\nagentpanel: all 233 source-prefix comments preserved.\neditorelement: 168 production function mappings present; 0 test helpers excluded.\neditorelement: all 262 production-prefix comments preserved.\nsettingspage: 124 production function mappings present; 0 test helpers excluded.\nsettingspage: all 24 production-prefix comments and concatenation macro preserved.\ngitstore: 386 production function mappings present; 6 test helpers excluded.\ngitstore: all 304 production comments preserved, including the production suffix.\noutlinepanel: 143 production function mappings present; 0 test helpers excluded.\noutlinepanel: all 31 production comments and the 18-action macro preserved.\neditorcore: 491 production function mappings and 26 interface declarations present; 6 test helpers excluded.\neditorcore: all 349 source comments preserved.\ngpuiwindow: 432 production function mappings and 1 interface declarations present; 15 test helpers excluded.\ngpuiwindow: all 1,124 production-prefix comments preserved.\nnativeagent: 143 production function mappings and 2 interface declarations present; 1 test helpers excluded.\nnativeagent: all 342 production comments preserved, including the production suffix.\nacpv1: 93 production function mappings present; 1 test helpers excluded.\nacpv1: all 55 comments preserved, including the production suffix.\ndevcontainer: 80 production function mappings present; 0 test helpers excluded.\ndevcontainer: all 158 production comments preserved; inline tests excluded.\nzedapp: 58 production function mappings and 1 interface declarations present; 0 test helpers excluded.\nzedapp: all 89 production comments and 17 action declarations preserved.\nworkspacepane: 165 production function mappings present; 0 test helpers excluded.\nworkspacepane: all 148 source comments, test exclusions and 23 macro mappings preserved.\nacpv2: 84 production function mappings present; 0 test helpers excluded.\nacpv2: all 30 source comments, test exclusions and 0 macro mappings preserved.\ngitgraph: 151 production function mappings present; 7 test helpers excluded.\ngitgraph: all 109 source comments, test exclusions and 7 macro mappings preserved.\nagentthread: 271 production function mappings and 20 interface declarations present; 18 test helpers excluded.\nagentthread: all 569 source comments preserved; inline tests excluded.\nmarkdownview: 210 production function mappings present; 3 test helpers excluded.\nmarkdownview: all 176 source comments preserved; inline tests excluded.\nprojectsearch: 127 production function mappings present; 2 test helpers excluded.\nprojectsearch: all 63 source comments preserved; inline tests excluded.\nprojectpanel: 198 production function mappings present; 0 test helpers excluded.\nprojectpanel: all 249 source comments, test exclusions and 1 macro mappings preserved.\nsidebar: 204 production function mappings present; 2 test helpers excluded.\nsidebar: all 260 source comments, test exclusions and 2 macro mappings preserved.\nmultibuffer: 413 production function mappings and 8 interface declarations present; 11 test helpers excluded.\nmultibuffer: all 187 source comments, test exclusions and 5 macro mappings preserved.\nworktree: 304 production function mappings present; 14 test helpers excluded.\nworktree: all 450 source comments, test exclusions and 0 macro mappings preserved.\nsettingsui: 137 production function mappings and 7 interface declarations present; 0 test helpers excluded.\nsettingsui: all 189 source comments, test exclusions and 2 macro mappings preserved.\nworkspacepersistence: 92 production function mappings present; 1 test helpers excluded.\nworkspacepersistence: all 97 source comments, test exclusions and 120 macro mappings preserved.\nbedrock: 101 production function mappings present; 0 test helpers excluded.\nbedrock: all 190 source comments, test exclusions and 0 macro mappings preserved.\nzetaprompt: 104 production function mappings present; 0 test helpers excluded.\nzetaprompt: all 284 source comments, test exclusions and 0 macro mappings preserved.\nblockmap: 97 production function mappings present; 1 test helpers excluded.\nblockmap: all 83 source comments, test exclusions and 1 macro mappings preserved.\nlanguagebuffer: 251 production function mappings and 12 interface declarations present; 17 test helpers excluded.\nlanguagebuffer: all 535 source comments, test exclusions and 0 macro mappings preserved.\nlspcommand: 319 production function mappings and 9 interface declarations present; 0 test helpers excluded.\nlspcommand: all 40 source comments, test exclusions and 0 macro mappings preserved.\neditorsplit: 79 production function mappings present; 8 test helpers excluded.\neditorsplit: all 40 source comments, test exclusions and 0 macro mappings preserved.\nbuffersearch: 71 production function mappings present; 0 test helpers excluded.\nbuffersearch: all 24 source comments, test exclusions and 3 macro mappings preserved.\ndisplaymap: 146 production function mappings and 1 interface declarations present; 4 test helpers excluded.\ndisplaymap: all 159 source comments, test exclusions and 10 macro mappings preserved.\nvimmotion: 72 production function mappings present; 0 test helpers excluded.\nvimmotion: all 149 source comments, test exclusions and 8 macro mappings preserved.\nmarkdownpreview: 97 production function mappings present; 0 test helpers excluded.\nmarkdownpreview: all 38 source comments, test exclusions and 17 macro mappings preserved.\nopenaicompletion: 37 production function mappings present; 0 test helpers excluded.\nopenaicompletion: all 29 source comments, test exclusions and 0 macro mappings preserved.\nhoverpopover: 43 production function mappings present; 0 test helpers excluded.\nhoverpopover: all 35 source comments, test exclusions and 13 macro mappings preserved.\nvimhelix: 50 production function mappings present; 0 test helpers excluded.\nvimhelix: all 117 source comments, test exclusions and 4 macro mappings preserved.\nmacoswindow: 206 production function mappings present; 1 test helpers excluded.\nmacoswindow: all 289 source comments, test exclusions and 428 macro mappings preserved.\nthreadmetadatastore: 78 production function mappings present; 3 test helpers excluded.\nthreadmetadatastore: all 144 source comments, test exclusions and 20 macro mappings preserved.\nbufferdiff: 86 production function mappings and 3 interface declarations present; 11 test helpers excluded.\nbufferdiff: all 105 source comments, test exclusions and 23 macro mappings preserved.\ncontextmenu: 93 production function mappings present; 0 test helpers excluded.\ncontextmenu: all 67 source comments, test exclusions and 14 macro mappings preserved.\ngpuilist: 75 production function mappings present; 0 test helpers excluded.\ngpuilist: all 184 source comments, test exclusions and 7 macro mappings preserved.\n"
+    },
+    {
+      "name": "pinned_source_and_sql_audit",
+      "command": "python3 scripts/audit_ranks_45_47_49.py /path/to/pinned/zed",
+      "exit_code": 0,
+      "duration_seconds": 0.874,
+      "output": "displaymap: 146 production function mappings and 1 interface declarations present; 4 test helpers excluded.\ndisplaymap: all 159 source comments, test exclusions and 10 macro mappings preserved.\nrank 45: exact pinned source, functions, comments and V declarations agree\nmarkdownpreview: 97 production function mappings present; 0 test helpers excluded.\nmarkdownpreview: all 38 source comments, test exclusions and 17 macro mappings preserved.\nrank 47: exact pinned source, functions, comments and V declarations agree\nhoverpopover: 43 production function mappings present; 0 test helpers excluded.\nhoverpopover: all 35 source comments, test exclusions and 13 macro mappings preserved.\nrank 49: exact pinned source, functions, comments and V declarations agree\nmarkdownpreview SQL: exact migration and two queries; BLOB paths, replacement, workspace isolation, defaults and cascade passed\n"
+    },
+    {
+      "name": "native_modules_and_combined_example",
+      "command": "V_COMPILER=/absolute/path/to/v_ownership ./scripts/build_ranks_45_47_49.sh",
+      "exit_code": 0,
+      "duration_seconds": 34.504,
+      "output": "display position: row 4, column 2\nvisible Markdown search hits: 2\nhover Markdown (96 bytes):\nA preview owns its document and borrows its editor state.\n\n```v\nfn render(view &Preview) \u2026\n```\n"
+    },
+    {
+      "name": "displaymap_regressions",
+      "command": "V_COMPILER=/absolute/path/to/v_ownership ./scripts/test_displaymap.sh",
+      "exit_code": 0,
+      "duration_seconds": 2.947,
+      "output": "displaymap: 14 behavior and ownership regressions passed\n"
+    },
+    {
+      "name": "displaymap_ownership",
+      "command": "V_COMPILER=/absolute/path/to/v_ownership python3 scripts/check_displaymap_ownership.py",
+      "exit_code": 0,
+      "duration_seconds": 9.387,
+      "output": "moved_snapshot: rejected as required\nmoved_native_handle: rejected as required\nmove_borrowed_snapshot: rejected as required\nmoved_display_map: rejected as required\nmoved_snapshot_reused_by_converter: rejected as required\nmoved_inserted_blocks: rejected as required\nborrow_clone_positive: passed\n"
+    },
+    {
+      "name": "markdownpreview_regressions",
+      "command": "V_COMPILER=/absolute/path/to/v_ownership ./scripts/test_markdownpreview.sh",
+      "exit_code": 0,
+      "duration_seconds": 2.633,
+      "output": "markdownpreview: 9 behavior and ownership regression groups passed\n"
+    },
+    {
+      "name": "markdownpreview_ownership",
+      "command": "V_COMPILER=/absolute/path/to/v_ownership python3 scripts/check_markdownpreview_ownership.py",
+      "exit_code": 0,
+      "duration_seconds": 7.842,
+      "output": "markdownpreview: positive control and five ownership rejection cases passed\n"
+    },
+    {
+      "name": "hoverpopover_regressions",
+      "command": "V_COMPILER=/absolute/path/to/v_ownership ./scripts/test_hoverpopover.sh",
+      "exit_code": 0,
+      "duration_seconds": 2.822,
+      "output": "hoverpopover: 8 behavior and lifecycle regressions passed\n"
+    },
+    {
+      "name": "hoverpopover_ownership",
+      "command": "V_COMPILER=/absolute/path/to/v_ownership python3 scripts/check_hoverpopover_ownership.py",
+      "exit_code": 0,
+      "duration_seconds": 11.592,
+      "output": "moved_native_owner: rejected as required\nmove_while_owner_borrowed: rejected as required\nmove_while_text_borrowed: rejected as required\nmoved_owned_prefix: rejected as required\nreused_semantic_completion: rejected as required\nreused_debugger_completion: rejected as required\nreused_document_links_completion: rejected as required\nborrow_and_clone_positive_control: passed\n"
+    },
+    {
+      "name": "address_sanitizer",
+      "command": "V_COMPILER=/absolute/path/to/v_ownership ./scripts/sanitize_ranks_45_47_49.sh",
+      "exit_code": 0,
+      "duration_seconds": 21.873,
+      "output": "displaymap/display_map_test: AddressSanitizer passed\nmarkdownpreview native resources: acquired=115, released=115\nmarkdownpreview/markdown_preview_test: AddressSanitizer passed\nhoverpopover/hover_popover_test: AddressSanitizer passed\n"
+    },
+    {
+      "name": "diff_whitespace",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "duration_seconds": 0.008,
+      "output": ""
+    }
+  ],
+  "validated_v_source_sha256": {
+    "displaymap/adapters.v": "00e7ea4fbda37ba1ace040cae6314a41c5cbdcf744dd81f1f53f025be38b6e67",
+    "displaymap/companion.v": "096d0178ec485da29473bd0c7c3118ce3cacff0134f92ae33b50ed8a60f2e96e",
+    "displaymap/core.v": "adfdfa28cd474d9917e9d3414461b0895d7833aadde2391df59c0d86c5993774",
+    "displaymap/display_map_test.v": "8b5b77d45f1539d0d3cfb9bb846622b283d0827eeb832a42cda09c2c1d3383b8",
+    "displaymap/highlights.v": "0f25e79bebe03c8da12c1563c46d398582dab16f7014b8c68d9e72001b2133a9",
+    "displaymap/ownership.v": "09daca3652f70661e32fc2bd6eb8505c4e8995b65d4a3a57245b20aa8d6e29eb",
+    "displaymap/points.v": "47684b36a58ffc6a61c53d718eb9888e1ba172ee72ea3959c3eaa6b4eba45096",
+    "displaymap/primitives.v": "bde11d8217f1dacab039d2647f101ceaba9e14ba1e38ed06b147cb5d29caf54a",
+    "displaymap/snapshot.v": "55b3fa1e54d528a3420910c370c3243907bdf3e05bdfe40e5bb9559ad019e82e",
+    "displaymap/source_comments.v": "241485c88ae230b9a50339d383d1fd3ad036b01e75e3ef10f044e60ff61b9ced",
+    "displaymap/types.v": "935ef2e8b8e5f56c728edf2e0e548dfe9ae1c3665c9b01e99bc2cb7e71cdabde",
+    "hoverpopover/adapters.v": "386713aaf676e3dcb5f811a85fd6c81c58f788896fdaaa308f4c15357232b06a",
+    "hoverpopover/hover.v": "0a315588ebf091af065ec63ef7b8cb89a67bbd3b201632dc38609d12bb7aeede",
+    "hoverpopover/hover_popover_test.v": "c21d7ce2e6f614049a67e38c9a6e6e19c9c06a69f7b0a368aa6d4b153f1dc35f",
+    "hoverpopover/markdown.v": "f840cbd245608ba8c55d7d7ad3ba1252ff6fb744aabfc744111a5447d5d284ba",
+    "hoverpopover/ownership.v": "b4ba81e184b207d2b8269b26db4ebaf5a90b498426f23c364ffe81033cf82b81",
+    "hoverpopover/ranges.v": "89692a19ada19e84feff99e11f1712eeaba60052b8313c37c0c32fd5f9f8a858",
+    "hoverpopover/render.v": "b61d0a3209e6724f32fdc0a184c94e96f11828fcb2856f25a2da605a9d7a3ad4",
+    "hoverpopover/source_comments.v": "96424ce16d4161b338fdd91779a137697e090c54cf50a6e683712c68549037da",
+    "hoverpopover/state.v": "ebfad39b8dfa6b124c6b668232d74e7e151c3f9470a3d57dce5901080e085c2e",
+    "hoverpopover/style.v": "43596df81f153049406a97f183d8c55ffb37a0620742549bc100828788ddf0e0",
+    "hoverpopover/types.v": "39c6a9f47fe1e3a3c43d824690d94a4059a909b08d66aba49a21d8049a586e77",
+    "markdownpreview/adapters.v": "1aee692c882a306a957fbffb5a35fdfbb4337457eaa99a608019587740fb7074",
+    "markdownpreview/core.v": "4eb1b686f6e8ea6eced6989b2c6632df46160e225b48c9e126d881df4fc9f3ab",
+    "markdownpreview/item.v": "382f019559ce3cbc2cb554fde46995516fe30df47270bca54e0ee3e75c35d253",
+    "markdownpreview/links.v": "39b2c47224acda292c21d87e24419701459f009d77c6f141633cce89a3bd731e",
+    "markdownpreview/markdown_preview_test.v": "7505a6fc2cdedf40b0bb191b00d101c17ff1c1e719e6ec22de0e78bb856a6fa6",
+    "markdownpreview/ownership.v": "41d012689ee9bae25412f557f94da4db5f763318585d59747a2d5aa8118d788c",
+    "markdownpreview/paths.v": "4f420f9a54d7bf1ddf1721a1edb8610215cab92d314ff352dc6dfaabee59e010",
+    "markdownpreview/persistence.v": "510d7013952167c20556045383add92e015d86e1f619bf57e29ea300aeb78f79",
+    "markdownpreview/search.v": "aa39c30b7568ff5409223bdd8e0ad933c50b4d40f0fa555983bfbd022b003d15",
+    "markdownpreview/source_comments.v": "5af2c674b8a204c6dd9b478d9931f94a56175d00ede6ef8a9b93e7718a04a0ac",
+    "markdownpreview/types.v": "169f2f99beb00b4ee199aa532417b192cf7ee018e6c2720cb826c5d731cdfa52",
+    "markdownpreview/view.v": "a7be4a749cc3e353cb0a7c0ef974e54d4fc5bd117fef635ab1c24a7053de6bca",
+    "markdownpreview/workspace.v": "242c5b83bb1cb734f59b3fb1091607735a77e85d8ca10ddabe17c665cdbe1a3c",
+    "examples/ranks_45_47_49/main.v": "a07020d314da2eff548c5e348616b9afe9feb71de030b6115172aa852db3e3ea"
+  },
+  "all_checks_passed": true,
+  "scope": "All three complete modules, their combined production example, focused behavior and ownership gates; earlier modules receive source-coverage checks only.",
+  "external_dependencies": "Native and sibling operations remain explicit typed host adapters; this does not establish a native Zed GUI.",
+  "sanitizer_scope": "GCC AddressSanitizer with -gc none checks invalid accesses/frees in the focused regressions. Leak detection is disabled; final native release is checked by reference-count and callback assertions. This is not a whole-program leak audit."
+}

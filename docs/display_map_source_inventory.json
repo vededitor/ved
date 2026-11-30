@@ -1,0 +1,1897 @@
+{
+  "file": "crates/editor/src/display_map.rs",
+  "production_last_line": 4963,
+  "functions": [
+    {
+      "rust_owner": "impl NavigationOverlayKey",
+      "rust_name": "unique",
+      "source_line": 149,
+      "end_line": 151,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait ToDisplayPoint",
+      "rust_name": "to_display_point",
+      "source_line": 190,
+      "end_line": 190,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl Companion",
+      "rust_name": "new",
+      "source_line": 248,
+      "end_line": 254,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Companion",
+      "rust_name": "is_rhs",
+      "source_line": 256,
+      "end_line": 258,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Companion",
+      "rust_name": "custom_block_to_balancing_block",
+      "source_line": 260,
+      "end_line": 269,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Companion",
+      "rust_name": "convert_rows_to_companion",
+      "source_line": 271,
+      "end_line": 283,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Companion",
+      "rust_name": "convert_point_from_companion",
+      "source_line": 285,
+      "end_line": 308,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Companion",
+      "rust_name": "convert_point_to_companion",
+      "source_line": 310,
+      "end_line": 327,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HighlightStyleInterner",
+      "rust_name": "intern",
+      "source_line": 336,
+      "end_line": 338,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ops::Index<HighlightStyleId> for HighlightStyleInterner",
+      "rust_name": "index",
+      "source_line": 344,
+      "end_line": 346,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "new",
+      "source_line": 364,
+      "end_line": 411,
+      "test_only": false,
+      "body_comments": [
+        "// Important: obtain the snapshot BEFORE creating the subscription.",
+        "// snapshot() may call sync() which publishes edits. If we subscribe first,",
+        "// those edits would be captured but the InlayMap would already be at the",
+        "// post-edit state, causing a desync."
+      ]
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "set_companion",
+      "source_line": 413,
+      "end_line": 545,
+      "test_only": false,
+      "body_comments": [
+        "// Reverting to no companion, recompute the block map to clear spacers",
+        "// and balancing blocks.",
+        "// Note, throwing away the wrap edits because we defer spacer computation to the first render.",
+        "// Sync folded buffers from RHS to LHS. Also clean up stale",
+        "// entries: the block map doesn't remove buffers from",
+        "// `folded_buffers` when they leave the multibuffer, so we",
+        "// unfold any RHS buffers whose companion mapping is missing."
+      ]
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "companion",
+      "source_line": 547,
+      "end_line": 549,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "sync_through_wrap",
+      "source_line": 551,
+      "end_line": 561,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "with_synced_companion_mut",
+      "source_line": 563,
+      "end_line": 595,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "snapshot",
+      "source_line": 598,
+      "end_line": 661,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "snapshot_simple",
+      "source_line": 663,
+      "end_line": 685,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "crease_snapshot",
+      "source_line": 687,
+      "end_line": 689,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "set_state",
+      "source_line": 692,
+      "end_line": 708,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "fold",
+      "source_line": 712,
+      "end_line": 782,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "remove_folds_with_type",
+      "source_line": 786,
+      "end_line": 812,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "unfold_intersecting",
+      "source_line": 816,
+      "end_line": 850,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "disable_header_for_buffer",
+      "source_line": 853,
+      "end_line": 858,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "fold_buffers",
+      "source_line": 861,
+      "end_line": 884,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "unfold_buffers",
+      "source_line": 887,
+      "end_line": 910,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "is_buffer_folded",
+      "source_line": 913,
+      "end_line": 915,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "folded_buffers",
+      "source_line": 918,
+      "end_line": 920,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "insert_creases",
+      "source_line": 923,
+      "end_line": 930,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "remove_creases",
+      "source_line": 933,
+      "end_line": 940,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "set_lsp_folding_ranges",
+      "source_line": 942,
+      "end_line": 993,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "clear_lsp_folding_ranges",
+      "source_line": 995,
+      "end_line": 1001,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "has_lsp_folding_ranges",
+      "source_line": 1003,
+      "end_line": 1006,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "insert_blocks",
+      "source_line": 1009,
+      "end_line": 1029,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "resize_blocks",
+      "source_line": 1032,
+      "end_line": 1049,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "replace_blocks",
+      "source_line": 1052,
+      "end_line": 1054,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "remove_blocks",
+      "source_line": 1057,
+      "end_line": 1074,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "row_for_block",
+      "source_line": 1077,
+      "end_line": 1125,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "highlight_text",
+      "source_line": 1128,
+      "end_line": 1163,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "highlight_inlays",
+      "source_line": 1166,
+      "end_line": 1183,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "text_highlights",
+      "source_line": 1186,
+      "end_line": 1189,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "all_text_highlights",
+      "source_line": 1191,
+      "end_line": 1195,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "all_semantic_token_highlights",
+      "source_line": 1197,
+      "end_line": 1206,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "clear_highlights",
+      "source_line": 1208,
+      "end_line": 1214,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "clear_highlights_with",
+      "source_line": 1216,
+      "end_line": 1229,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "set_font",
+      "source_line": 1231,
+      "end_line": 1234,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "set_wrap_width",
+      "source_line": 1236,
+      "end_line": 1239,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "set_soft_wrap_indent",
+      "source_line": 1241,
+      "end_line": 1244,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "update_fold_widths",
+      "source_line": 1247,
+      "end_line": 1275,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "current_inlays",
+      "source_line": 1277,
+      "end_line": 1279,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "splice_inlays",
+      "source_line": 1282,
+      "end_line": 1358,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "tab_size",
+      "source_line": 1361,
+      "end_line": 1367,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "is_rewrapping",
+      "source_line": 1369,
+      "end_line": 1371,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayMap",
+      "rust_name": "invalidate_semantic_highlights",
+      "source_line": 1373,
+      "end_line": 1375,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> HighlightedChunk<'a>",
+      "rust_name": "highlight_invisibles",
+      "source_line": 1415,
+      "end_line": 1490,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "companion_snapshot",
+      "source_line": 1512,
+      "end_line": 1514,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "inlay_hint_at",
+      "source_line": 1516,
+      "end_line": 1549,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "is_inlay_visible",
+      "source_line": 1551,
+      "end_line": 1574,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "diagnostics_visible",
+      "source_line": 1576,
+      "end_line": 1578,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "diagnostic_severity_is_visible",
+      "source_line": 1580,
+      "end_line": 1584,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "diagnostic_underline_style",
+      "source_line": 1586,
+      "end_line": 1602,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "wrap_snapshot",
+      "source_line": 1604,
+      "end_line": 1606,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "tab_snapshot",
+      "source_line": 1607,
+      "end_line": 1609,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "fold_snapshot",
+      "source_line": 1611,
+      "end_line": 1613,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "has_collapsed_content",
+      "source_line": 1616,
+      "end_line": 1618,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "inlay_snapshot",
+      "source_line": 1620,
+      "end_line": 1627,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "buffer_snapshot",
+      "source_line": 1629,
+      "end_line": 1637,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "fold_count",
+      "source_line": 1640,
+      "end_line": 1642,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "is_empty",
+      "source_line": 1644,
+      "end_line": 1646,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "use_tree_sitter_for_syntax",
+      "source_line": 1648,
+      "end_line": 1659,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "row_infos",
+      "source_line": 1661,
+      "end_line": 1663,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "widest_line_number",
+      "source_line": 1665,
+      "end_line": 1667,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "prev_line_boundary",
+      "source_line": 1670,
+      "end_line": 1686,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "next_line_boundary",
+      "source_line": 1689,
+      "end_line": 1709,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "expand_to_line",
+      "source_line": 1711,
+      "end_line": 1725,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "point_to_display_point",
+      "source_line": 1728,
+      "end_line": 1735,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "isomorphic_display_point_ranges_for_buffer_range",
+      "source_line": 1737,
+      "end_line": 1745,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "contiguous_display_point_range_for_buffer_range",
+      "source_line": 1747,
+      "end_line": 1775,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "display_point_converter",
+      "source_line": 1777,
+      "end_line": 1791,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "display_point_to_point",
+      "source_line": 1793,
+      "end_line": 1796,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "display_point_to_inlay_offset",
+      "source_line": 1798,
+      "end_line": 1801,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "display_point_to_anchor",
+      "source_line": 1803,
+      "end_line": 1806,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "display_point_to_inlay_point",
+      "source_line": 1809,
+      "end_line": 1818,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "display_point_to_fold_point",
+      "source_line": 1821,
+      "end_line": 1828,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "fold_point_to_display_point",
+      "source_line": 1831,
+      "end_line": 1836,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "max_point",
+      "source_line": 1838,
+      "end_line": 1840,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "text_chunks",
+      "source_line": 1844,
+      "end_line": 1856,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "reverse_text_chunks",
+      "source_line": 1860,
+      "end_line": 1877,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "chunks",
+      "source_line": 1880,
+      "end_line": 1897,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "highlighted_chunks",
+      "source_line": 1900,
+      "end_line": 1994,
+      "test_only": false,
+      "body_comments": [
+        "// track the current underline style so that we can apply it to",
+        "// inlay hints within the diagnostic's span",
+        "// For color inlays, blend the color with the editor background",
+        "// if the color has transparency (alpha < 1.0)"
+      ]
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "combined_highlights",
+      "source_line": 1996,
+      "end_line": 2043,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "layout_row",
+      "source_line": 2046,
+      "end_line": 2093,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "x_for_display_point",
+      "source_line": 2095,
+      "end_line": 2102,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "display_column_for_x",
+      "source_line": 2104,
+      "end_line": 2112,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "grapheme_at",
+      "source_line": 2115,
+      "end_line": 2146,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "buffer_chars_at",
+      "source_line": 2148,
+      "end_line": 2157,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "reverse_buffer_chars_at",
+      "source_line": 2159,
+      "end_line": 2169,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "clip_point",
+      "source_line": 2171,
+      "end_line": 2177,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "clip_ignoring_line_ends",
+      "source_line": 2179,
+      "end_line": 2181,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "inlay_bias_at",
+      "source_line": 2183,
+      "end_line": 2196,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "clip_at_line_end",
+      "source_line": 2198,
+      "end_line": 2207,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "folds_in_range",
+      "source_line": 2209,
+      "end_line": 2214,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "blocks_in_range",
+      "source_line": 2216,
+      "end_line": 2223,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "sticky_header_excerpt",
+      "source_line": 2225,
+      "end_line": 2227,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "block_for_id",
+      "source_line": 2229,
+      "end_line": 2231,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "intersects_fold",
+      "source_line": 2233,
+      "end_line": 2235,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "is_line_folded",
+      "source_line": 2237,
+      "end_line": 2240,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "is_block_line",
+      "source_line": 2242,
+      "end_line": 2244,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "is_folded_buffer_header",
+      "source_line": 2246,
+      "end_line": 2249,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "soft_wrap_indent",
+      "source_line": 2251,
+      "end_line": 2257,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "text",
+      "source_line": 2259,
+      "end_line": 2261,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "line",
+      "source_line": 2263,
+      "end_line": 2274,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "line_indent_for_buffer_row",
+      "source_line": 2276,
+      "end_line": 2278,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "line_len",
+      "source_line": 2280,
+      "end_line": 2282,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "longest_row",
+      "source_line": 2284,
+      "end_line": 2286,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "longest_row_in_range",
+      "source_line": 2288,
+      "end_line": 2292,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "starts_indent",
+      "source_line": 2294,
+      "end_line": 2317,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "closing_bracket_indent_len",
+      "source_line": 2319,
+      "end_line": 2340,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "crease_for_buffer_row",
+      "source_line": 2343,
+      "end_line": 2456,
+      "test_only": false,
+      "body_comments": [
+        "// End byte of the smallest syntactic node enclosing `buffer_row`.",
+        "// Used to tell standalone top-level comments (which terminate the",
+        "// fold) apart from unindented content inside a multi-line string",
+        "// or block comment belonging to the folded node (which does not).",
+        "// Include newline and whitespace before closing delimiter,",
+        "// so it appears on the same display line as the fold placeholder"
+      ]
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "text_highlight_ranges",
+      "source_line": 2460,
+      "end_line": 2465,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "all_text_highlight_ranges",
+      "source_line": 2469,
+      "end_line": 2490,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "inlay_highlights",
+      "source_line": 2494,
+      "end_line": 2499,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "buffer_header_height",
+      "source_line": 2501,
+      "end_line": 2503,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "excerpt_header_height",
+      "source_line": 2505,
+      "end_line": 2507,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "start_of_relative_buffer_row",
+      "source_line": 2516,
+      "end_line": 2528,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "fully_replaced_tab_rows",
+      "source_line": 2530,
+      "end_line": 2553,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplaySnapshot",
+      "rust_name": "inlay_offset_to_display_point",
+      "source_line": 2555,
+      "end_line": 2559,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "diagnostic_style",
+      "source_line": 2562,
+      "end_line": 2570,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::ops::Deref for DisplaySnapshot",
+      "rust_name": "deref",
+      "source_line": 2575,
+      "end_line": 2577,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Debug for DisplayPoint",
+      "rust_name": "fmt",
+      "source_line": 2585,
+      "end_line": 2591,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Add for DisplayPoint",
+      "rust_name": "add",
+      "source_line": 2597,
+      "end_line": 2599,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Sub for DisplayPoint",
+      "rust_name": "sub",
+      "source_line": 2605,
+      "end_line": 2607,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayRow",
+      "rust_name": "as_display_point",
+      "source_line": 2615,
+      "end_line": 2617,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Add<DisplayRow> for DisplayRow",
+      "rust_name": "add",
+      "source_line": 2623,
+      "end_line": 2625,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Add<u32> for DisplayRow",
+      "rust_name": "add",
+      "source_line": 2631,
+      "end_line": 2633,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Sub<DisplayRow> for DisplayRow",
+      "rust_name": "sub",
+      "source_line": 2639,
+      "end_line": 2641,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Sub<u32> for DisplayRow",
+      "rust_name": "sub",
+      "source_line": 2647,
+      "end_line": 2649,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayPoint",
+      "rust_name": "new",
+      "source_line": 2653,
+      "end_line": 2655,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayPoint",
+      "rust_name": "zero",
+      "source_line": 2657,
+      "end_line": 2659,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayPoint",
+      "rust_name": "is_zero",
+      "source_line": 2661,
+      "end_line": 2663,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayPoint",
+      "rust_name": "row",
+      "source_line": 2665,
+      "end_line": 2667,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayPoint",
+      "rust_name": "column",
+      "source_line": 2669,
+      "end_line": 2671,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayPoint",
+      "rust_name": "row_mut",
+      "source_line": 2673,
+      "end_line": 2675,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayPoint",
+      "rust_name": "column_mut",
+      "source_line": 2677,
+      "end_line": 2679,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayPoint",
+      "rust_name": "to_point",
+      "source_line": 2681,
+      "end_line": 2683,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayPoint",
+      "rust_name": "to_offset",
+      "source_line": 2685,
+      "end_line": 2695,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToDisplayPoint for MultiBufferOffset",
+      "rust_name": "to_display_point",
+      "source_line": 2699,
+      "end_line": 2701,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToDisplayPoint for MultiBufferOffsetUtf16",
+      "rust_name": "to_display_point",
+      "source_line": 2705,
+      "end_line": 2707,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToDisplayPoint for Point",
+      "rust_name": "to_display_point",
+      "source_line": 2711,
+      "end_line": 2713,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToDisplayPoint for Anchor",
+      "rust_name": "to_display_point",
+      "source_line": 2717,
+      "end_line": 2719,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayPointConverter<'_>",
+      "rust_name": "map",
+      "source_line": 2742,
+      "end_line": 2763,
+      "test_only": false,
+      "body_comments": [
+        "// The input went backward relative to where the cursors are",
+        "// positioned; reset them so they can seek freely."
+      ]
+    },
+    {
+      "rust_owner": "impl DisplayPointConverter<'_>",
+      "rust_name": "inlay_point_to_display_point",
+      "source_line": 2765,
+      "end_line": 2770,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "//! This module defines where the text should be displayed in an [`Editor`][Editor].",
+      "line": 1
+    },
+    {
+      "text": "//!",
+      "line": 2
+    },
+    {
+      "text": "//! Not literally though - rendering, layout and all that jazz is a responsibility of [`EditorElement`][EditorElement].",
+      "line": 3
+    },
+    {
+      "text": "//! Instead, [`DisplayMap`] decides where Inlays/Inlay hints are displayed, when",
+      "line": 4
+    },
+    {
+      "text": "//! to apply a soft wrap, where to add fold indicators, whether there are any tabs in the buffer that",
+      "line": 5
+    },
+    {
+      "text": "//! we display as spaces and where to display custom blocks (like diagnostics).",
+      "line": 6
+    },
+    {
+      "text": "//! Seems like a lot? That's because it is. [`DisplayMap`] is conceptually made up",
+      "line": 7
+    },
+    {
+      "text": "//! of several smaller structures that form a hierarchy (starting at the bottom):",
+      "line": 8
+    },
+    {
+      "text": "//! - [`InlayMap`] that decides where the [`Inlay`]s should be displayed.",
+      "line": 9
+    },
+    {
+      "text": "//! - [`FoldMap`] that decides where the fold indicators should be; it also tracks parts of a source file that are currently folded.",
+      "line": 10
+    },
+    {
+      "text": "//! - [`TabMap`] that keeps track of hard tabs in a buffer.",
+      "line": 11
+    },
+    {
+      "text": "//! - [`WrapMap`] that handles soft wrapping.",
+      "line": 12
+    },
+    {
+      "text": "//! - [`BlockMap`] that tracks custom blocks such as diagnostics that should be displayed within buffer.",
+      "line": 13
+    },
+    {
+      "text": "//! - [`DisplayMap`] that adds background highlights to the regions of text.",
+      "line": 14
+    },
+    {
+      "text": "//!   Each one of those builds on top of preceding map.",
+      "line": 15
+    },
+    {
+      "text": "//!",
+      "line": 16
+    },
+    {
+      "text": "//! ## Structure of the display map layers",
+      "line": 17
+    },
+    {
+      "text": "//!",
+      "line": 18
+    },
+    {
+      "text": "//! Each layer in the map (and the multibuffer itself to some extent) has a few",
+      "line": 19
+    },
+    {
+      "text": "//! structures that are used to implement the public API available to the layer",
+      "line": 20
+    },
+    {
+      "text": "//! above:",
+      "line": 21
+    },
+    {
+      "text": "//! - a `Transform` type - this represents a region of text that the layer in",
+      "line": 22
+    },
+    {
+      "text": "//!   question is \"managing\", that it transforms into a more \"processed\" text",
+      "line": 23
+    },
+    {
+      "text": "//!   for the layer above. For example, the inlay map has an `enum Transform`",
+      "line": 24
+    },
+    {
+      "text": "//!   that has two variants:",
+      "line": 25
+    },
+    {
+      "text": "//!     - `Isomorphic`, representing a region of text that has no inlay hints (i.e.",
+      "line": 26
+    },
+    {
+      "text": "//!       is passed through the map transparently)",
+      "line": 27
+    },
+    {
+      "text": "//!     - `Inlay`, representing a location where an inlay hint is to be inserted.",
+      "line": 28
+    },
+    {
+      "text": "//! - a `TransformSummary` type, which is usually a struct with two fields:",
+      "line": 29
+    },
+    {
+      "text": "//!   [`input: TextSummary`][`TextSummary`] and [`output: TextSummary`][`TextSummary`]. Here,",
+      "line": 30
+    },
+    {
+      "text": "//!   `input` corresponds to \"text in the layer below\", and `output` corresponds to the text",
+      "line": 31
+    },
+    {
+      "text": "//!   exposed to the layer above. So in the inlay map case, a `Transform::Isomorphic`'s summary is",
+      "line": 32
+    },
+    {
+      "text": "//!   just `input = output = summary`, where `summary` is the [`TextSummary`] stored in that",
+      "line": 33
+    },
+    {
+      "text": "//!   variant. Conversely, a `Transform::Inlay` always has an empty `input` summary, because it's",
+      "line": 34
+    },
+    {
+      "text": "//!   not \"replacing\" any text that exists on disk. The `output` is the summary of the inlay text",
+      "line": 35
+    },
+    {
+      "text": "//!   to be injected. - Various newtype wrappers for co-ordinate spaces (e.g. [`WrapRow`]",
+      "line": 36
+    },
+    {
+      "text": "//!   represents a row index, after soft-wrapping (and all lower layers)).",
+      "line": 37
+    },
+    {
+      "text": "//! - A `Snapshot` type (e.g. [`InlaySnapshot`]) that captures the state of a layer at a specific",
+      "line": 38
+    },
+    {
+      "text": "//!   point in time.",
+      "line": 39
+    },
+    {
+      "text": "//! - various APIs which drill through the layers below to work with the underlying text. Notably:",
+      "line": 40
+    },
+    {
+      "text": "//!   - `fn text_summary_for_offset()` returns a [`TextSummary`] for the range in the co-ordinate",
+      "line": 41
+    },
+    {
+      "text": "//!     space that the map in question is responsible for.",
+      "line": 42
+    },
+    {
+      "text": "//!   - `fn <A>_point_to_<B>_point()` converts a point in co-ordinate space `A` into co-ordinate",
+      "line": 43
+    },
+    {
+      "text": "//!     space `B`.",
+      "line": 44
+    },
+    {
+      "text": "//!   - A [`RowInfo`] iterator (e.g. [`InlayBufferRows`]) and a [`Chunk`] iterator",
+      "line": 45
+    },
+    {
+      "text": "//!     (e.g. [`InlayChunks`])",
+      "line": 46
+    },
+    {
+      "text": "//!   - A `sync` function (e.g. [`InlayMap::sync`]) that takes a snapshot and list of [`Edit<T>`]s,",
+      "line": 47
+    },
+    {
+      "text": "//!     and returns a new snapshot and a list of transformed [`Edit<S>`]s. Note that the generic",
+      "line": 48
+    },
+    {
+      "text": "//!     parameter on `Edit` changes, since these methods take in edits in the co-ordinate space of",
+      "line": 49
+    },
+    {
+      "text": "//!     the lower layer, and return edits in their own co-ordinate space. The term \"edit\" is",
+      "line": 50
+    },
+    {
+      "text": "//!     slightly misleading, since an [`Edit<T>`] doesn't tell you what changed - rather it can be",
+      "line": 51
+    },
+    {
+      "text": "//!     thought of as a \"region to invalidate\". In theory, it would be correct to always use a",
+      "line": 52
+    },
+    {
+      "text": "//!     single edit that covers the entire range. However, this would lead to lots of unnecessary",
+      "line": 53
+    },
+    {
+      "text": "//!     recalculation.",
+      "line": 54
+    },
+    {
+      "text": "//!",
+      "line": 55
+    },
+    {
+      "text": "//! See the docs for the [`inlay_map`] module for a more in-depth explanation of how a single layer",
+      "line": 56
+    },
+    {
+      "text": "//! works.",
+      "line": 57
+    },
+    {
+      "text": "//!",
+      "line": 58
+    },
+    {
+      "text": "//! [Editor]: crate::Editor",
+      "line": 59
+    },
+    {
+      "text": "//! [EditorElement]: crate::element::EditorElement",
+      "line": 60
+    },
+    {
+      "text": "//! [`TextSummary`]: multi_buffer::MBTextSummary",
+      "line": 61
+    },
+    {
+      "text": "//! [`WrapRow`]: wrap_map::WrapRow",
+      "line": 62
+    },
+    {
+      "text": "//! [`InlayBufferRows`]: inlay_map::InlayBufferRows",
+      "line": 63
+    },
+    {
+      "text": "//! [`InlayChunks`]: inlay_map::InlayChunks",
+      "line": 64
+    },
+    {
+      "text": "//! [`Edit<T>`]: text::Edit",
+      "line": 65
+    },
+    {
+      "text": "//! [`Edit<S>`]: text::Edit",
+      "line": 66
+    },
+    {
+      "text": "//! [`Chunk`]: language::Chunk",
+      "line": 67
+    },
+    {
+      "text": "/// Keys for tagging text highlights.",
+      "line": 154
+    },
+    {
+      "text": "///",
+      "line": 155
+    },
+    {
+      "text": "/// Note the order is important as it determines the priority of the highlights, lower means higher priority",
+      "line": 156
+    },
+    {
+      "text": "// Note we want semantic tokens > colorized brackets",
+      "line": 159
+    },
+    {
+      "text": "// to allow language server highlights to work over brackets.",
+      "line": 160
+    },
+    {
+      "text": "// below is sorted lexicographically, as there is no relevant ordering for these aside from coming after the above",
+      "line": 163
+    },
+    {
+      "text": "/// Decides how text in a [`MultiBuffer`] should be displayed in a buffer, handling inlay hints,",
+      "line": 206
+    },
+    {
+      "text": "/// folding, hard tabs, soft wrapping, custom blocks (like diagnostics), and highlighting.",
+      "line": 207
+    },
+    {
+      "text": "///",
+      "line": 208
+    },
+    {
+      "text": "/// See the [module level documentation](self) for more information.",
+      "line": 209
+    },
+    {
+      "text": "/// The buffer that we are displaying.",
+      "line": 212
+    },
+    {
+      "text": "/// Decides where the [`Inlay`]s should be displayed.",
+      "line": 215
+    },
+    {
+      "text": "/// Decides where the fold indicators should be and tracks parts of a source file that are currently folded.",
+      "line": 217
+    },
+    {
+      "text": "/// Keeps track of hard tabs in a buffer.",
+      "line": 219
+    },
+    {
+      "text": "/// Handles soft wrapping.",
+      "line": 221
+    },
+    {
+      "text": "/// Tracks custom blocks such as diagnostics that should be displayed within buffer.",
+      "line": 223
+    },
+    {
+      "text": "/// Regions of text that should be highlighted.",
+      "line": 225
+    },
+    {
+      "text": "/// Regions of inlays that should be highlighted.",
+      "line": 227
+    },
+    {
+      "text": "/// The semantic tokens from the language server.",
+      "line": 229
+    },
+    {
+      "text": "/// A container for explicitly foldable ranges, which supersede indentation based fold range suggestions.",
+      "line": 231
+    },
+    {
+      "text": "/// A `SemanticToken`, but positioned to an offset in a buffer, and stylized.",
+      "line": 352
+    },
+    {
+      "text": "// Important: obtain the snapshot BEFORE creating the subscription.",
+      "line": 376
+    },
+    {
+      "text": "// snapshot() may call sync() which publishes edits. If we subscribe first,",
+      "line": 377
+    },
+    {
+      "text": "// those edits would be captured but the InlayMap would already be at the",
+      "line": 378
+    },
+    {
+      "text": "// post-edit state, causing a desync.",
+      "line": 379
+    },
+    {
+      "text": "// Reverting to no companion, recompute the block map to clear spacers",
+      "line": 419
+    },
+    {
+      "text": "// and balancing blocks.",
+      "line": 420
+    },
+    {
+      "text": "// Note, throwing away the wrap edits because we defer spacer computation to the first render.",
+      "line": 445
+    },
+    {
+      "text": "// Sync folded buffers from RHS to LHS. Also clean up stale",
+      "line": 481
+    },
+    {
+      "text": "// entries: the block map doesn't remove buffers from",
+      "line": 482
+    },
+    {
+      "text": "// `folded_buffers` when they leave the multibuffer, so we",
+      "line": 483
+    },
+    {
+      "text": "// unfold any RHS buffers whose companion mapping is missing.",
+      "line": 484
+    },
+    {
+      "text": "/// Creates folds for the given creases.",
+      "line": 710
+    },
+    {
+      "text": "/// Removes any folds with the given ranges.",
+      "line": 784
+    },
+    {
+      "text": "/// Removes any folds whose ranges intersect any of the given ranges.",
+      "line": 814
+    },
+    {
+      "text": "/// Replaces the LSP folding-range creases for a single buffer.",
+      "line": 942
+    },
+    {
+      "text": "/// Converts the supplied buffer-anchor ranges into multi-buffer creases",
+      "line": 943
+    },
+    {
+      "text": "/// by mapping them through the appropriate excerpts.",
+      "line": 944
+    },
+    {
+      "text": "/// Removes all LSP folding-range creases for a single buffer.",
+      "line": 995
+    },
+    {
+      "text": "/// Returns `true` when at least one buffer has LSP folding-range creases.",
+      "line": 1003
+    },
+    {
+      "text": "/// When true, LSP folding ranges are used via the crease map and the",
+      "line": 1506
+    },
+    {
+      "text": "/// indent-based fallback in `crease_for_buffer_row` is skipped.",
+      "line": 1507
+    },
+    {
+      "text": "/// Returns whether tree-sitter syntax highlighting should be used.",
+      "line": 1648
+    },
+    {
+      "text": "/// Returns `false` if any buffer with semantic token highlights has the \"full\" mode setting,",
+      "line": 1649
+    },
+    {
+      "text": "/// meaning LSP semantic tokens should replace tree-sitter highlighting.",
+      "line": 1650
+    },
+    {
+      "text": "// used by line_mode selections and tries to match vim behavior",
+      "line": 1711
+    },
+    {
+      "text": "/// Converts a buffer offset range into one or more `DisplayPoint` ranges",
+      "line": 1737
+    },
+    {
+      "text": "/// that cover only actual buffer text, excluding any inlay hint text that",
+      "line": 1738
+    },
+    {
+      "text": "/// falls within the range.",
+      "line": 1739
+    },
+    {
+      "text": "/// Converts a non-empty buffer range into one contiguous display range.",
+      "line": 1747
+    },
+    {
+      "text": "/// Inlays at either boundary are excluded, while inlays between selected",
+      "line": 1748
+    },
+    {
+      "text": "/// buffer characters are included.",
+      "line": 1749
+    },
+    {
+      "text": "/// Returns a converter that maps buffer offset ranges to `DisplayPoint`",
+      "line": 1777
+    },
+    {
+      "text": "/// ranges (as in [`Self::isomorphic_display_point_ranges_for_buffer_range`])",
+      "line": 1778
+    },
+    {
+      "text": "/// while reusing cursor state across calls. Use this when converting many",
+      "line": 1779
+    },
+    {
+      "text": "/// ranges in a single pass; the inputs must be supplied with non-decreasing",
+      "line": 1780
+    },
+    {
+      "text": "/// offsets so the underlying cursors only advance forward.",
+      "line": 1781
+    },
+    {
+      "text": "/// Returns text chunks starting at the given display row until the end of the file",
+      "line": 1842
+    },
+    {
+      "text": "/// Returns text chunks starting at the end of the given display row in reverse until the start of the file",
+      "line": 1858
+    },
+    {
+      "text": "// track the current underline style so that we can apply it to",
+      "line": 1915
+    },
+    {
+      "text": "// inlay hints within the diagnostic's span",
+      "line": 1916
+    },
+    {
+      "text": "// For color inlays, blend the color with the editor background",
+      "line": 1927
+    },
+    {
+      "text": "// if the color has transparency (alpha < 1.0)",
+      "line": 1928
+    },
+    {
+      "text": "/// Returns combined highlight styles (tree-sitter syntax + semantic tokens)",
+      "line": 1996
+    },
+    {
+      "text": "/// for a byte range within the specified buffer.",
+      "line": 1997
+    },
+    {
+      "text": "/// Returned ranges are 0-based relative to `buffer_range.start`.",
+      "line": 1998
+    },
+    {
+      "text": "/// Returns the indent length of `row` if it starts with a closing bracket.",
+      "line": 2319
+    },
+    {
+      "text": "// End byte of the smallest syntactic node enclosing `buffer_row`.",
+      "line": 2389
+    },
+    {
+      "text": "// Used to tell standalone top-level comments (which terminate the",
+      "line": 2390
+    },
+    {
+      "text": "// fold) apart from unindented content inside a multi-line string",
+      "line": 2391
+    },
+    {
+      "text": "// or block comment belonging to the folded node (which does not).",
+      "line": 2392
+    },
+    {
+      "text": "// Include newline and whitespace before closing delimiter,",
+      "line": 2436
+    },
+    {
+      "text": "// so it appears on the same display line as the fold placeholder",
+      "line": 2437
+    },
+    {
+      "text": "/// Given a `DisplayPoint`, returns another `DisplayPoint` corresponding to",
+      "line": 2509
+    },
+    {
+      "text": "/// the start of the buffer row that is a given number of buffer rows away",
+      "line": 2510
+    },
+    {
+      "text": "/// from the provided point.",
+      "line": 2511
+    },
+    {
+      "text": "///",
+      "line": 2512
+    },
+    {
+      "text": "/// This moves by buffer rows instead of display rows, a distinction that is",
+      "line": 2513
+    },
+    {
+      "text": "/// important when soft wrapping is enabled.",
+      "line": 2514
+    },
+    {
+      "text": "/// A zero-indexed point in a text buffer consisting of a row and column adjusted for inserted blocks.",
+      "line": 2580
+    },
+    {
+      "text": "/// Maps buffer offset ranges to `DisplayPoint` ranges covering only buffer text",
+      "line": 2722
+    },
+    {
+      "text": "/// (excluding inlay text), reusing cursor state across calls.",
+      "line": 2723
+    },
+    {
+      "text": "///",
+      "line": 2724
+    },
+    {
+      "text": "/// Created via [`DisplaySnapshot::display_point_converter`]. Each layer",
+      "line": 2725
+    },
+    {
+      "text": "/// (inlay -> fold -> tab -> wrap -> block) is backed by a forward-only cursor,",
+      "line": 2726
+    },
+    {
+      "text": "/// so it is most efficient when ranges are supplied with non-decreasing",
+      "line": 2727
+    },
+    {
+      "text": "/// offsets. If a range starts before the previous one ended, the cursors are",
+      "line": 2728
+    },
+    {
+      "text": "/// transparently reset so the result stays correct (at the cost of an extra",
+      "line": 2729
+    },
+    {
+      "text": "/// seek), which keeps the converter robust to overlapping inputs such as the",
+      "line": 2730
+    },
+    {
+      "text": "/// base and buffer word diffs of an inline modified hunk.",
+      "line": 2731
+    },
+    {
+      "text": "// The input went backward relative to where the cursors are",
+      "line": 2744
+    },
+    {
+      "text": "// positioned; reset them so they can seek freely.",
+      "line": 2745
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 2772
+    }
+  ],
+  "production_lines": 2772,
+  "production_bytes": 104580,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 2773,
+      "end_line": 4963
+    }
+  ]
+}

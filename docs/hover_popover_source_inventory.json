@@ -1,0 +1,541 @@
+{
+  "file": "crates/editor/src/hover_popover.rs",
+  "production_last_line": 4710,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "hover",
+      "source_line": 46,
+      "end_line": 50,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "hover_at",
+      "source_line": 52,
+      "end_line": 108,
+      "test_only": false,
+      "body_comments": [
+        "// If we are moving away and a timer is already running, just let it count down.",
+        "// If we are moving closer, or if no timer is running at all, start/restart the timer."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "show_keyboard_hover",
+      "source_line": 110,
+      "end_line": 143,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_hovered_hint_part",
+      "source_line": 150,
+      "end_line": 163,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "hover_at_inlay",
+      "source_line": 165,
+      "end_line": 223,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "hide_hover",
+      "source_line": 225,
+      "end_line": 231,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "show_hover",
+      "source_line": 233,
+      "end_line": 687,
+      "test_only": false,
+      "body_comments": [
+        "// Hover triggered from same location as last time. Don't show again.",
+        "// If we need to delay, delay a set amount initially before making the lsp request",
+        "// Construct delay task to wait for later",
+        "// Find the entry with the most specific range",
+        "// Create symbol range of anchors for highlighting and filtering of future requests.",
+        "// Highlight the selected symbol using a background highlight",
+        "// todo update theme"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "fallback_hover_range",
+      "source_line": 689,
+      "end_line": 731,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "same_info_hover",
+      "source_line": 733,
+      "end_line": 766,
+      "test_only": false,
+      "body_comments": [
+        "// LSP returns a hover result for the end index of ranges that should be hovered, so we need to",
+        "// use an inclusive range here to check if we should dismiss the popover"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "same_diagnostic_hover",
+      "source_line": 768,
+      "end_line": 784,
+      "test_only": false,
+      "body_comments": [
+        "// Here we do basically the same as in `same_info_hover`, see comment there for an explanation"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_blocks",
+      "source_line": 786,
+      "end_line": 807,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "combine_hover_blocks",
+      "source_line": 809,
+      "end_line": 889,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "fit_in_budget",
+      "source_line": 897,
+      "end_line": 905,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "truncated_to_byte_budget",
+      "source_line": 907,
+      "end_line": 913,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "wrapping_code_fence",
+      "source_line": 915,
+      "end_line": 927,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "truncate_hover_markdown",
+      "source_line": 929,
+      "end_line": 969,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "ends_with_code_fence_line",
+      "source_line": 971,
+      "end_line": 975,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_code_fence",
+      "source_line": 983,
+      "end_line": 1004,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "unclosed_code_fence",
+      "source_line": 1006,
+      "end_line": 1022,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "hover_markdown_style",
+      "source_line": 1024,
+      "end_line": 1082,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "diagnostics_markdown_style",
+      "source_line": 1084,
+      "end_line": 1136,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_file_link",
+      "source_line": 1138,
+      "end_line": 1151,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_markdown_url",
+      "source_line": 1153,
+      "end_line": 1215,
+      "test_only": false,
+      "body_comments": [
+        "// Ruby LSP uses URLs with #L1,1-4,4",
+        "// we'll just take the first number and assume it's a line number"
+      ]
+    },
+    {
+      "rust_owner": "impl HoverState",
+      "rust_name": "debugger_menu_open",
+      "source_line": 1229,
+      "end_line": 1236,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HoverState",
+      "rust_name": "visible",
+      "source_line": 1237,
+      "end_line": 1239,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HoverState",
+      "rust_name": "is_single_debugger_hover",
+      "source_line": 1241,
+      "end_line": 1247,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HoverState",
+      "rust_name": "stable_debugger_hover_origin",
+      "source_line": 1249,
+      "end_line": 1253,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HoverState",
+      "rust_name": "keyboard_debugger_hover",
+      "source_line": 1255,
+      "end_line": 1261,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HoverState",
+      "rust_name": "keyboard_debugger_hover_active",
+      "source_line": 1263,
+      "end_line": 1265,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HoverState",
+      "rust_name": "is_mouse_getting_closer",
+      "source_line": 1267,
+      "end_line": 1303,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HoverState",
+      "rust_name": "distance_from_point_to_bounds",
+      "source_line": 1305,
+      "end_line": 1319,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HoverState",
+      "rust_name": "render",
+      "source_line": 1321,
+      "end_line": 1394,
+      "test_only": false,
+      "body_comments": [
+        "// If there is a diagnostic, position the popovers based on that.",
+        "// Otherwise use the start of the hover range",
+        "// Clamp the point within the visible rows in case the popup source spans multiple lines"
+      ]
+    },
+    {
+      "rust_owner": "impl HoverState",
+      "rust_name": "focused",
+      "source_line": 1396,
+      "end_line": 1420,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "ensure_debugger_hover_selection_visible",
+      "source_line": 1424,
+      "end_line": 1460,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "debugger_hover_expand_selected",
+      "source_line": 1462,
+      "end_line": 1471,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "debugger_hover_collapse_selected",
+      "source_line": 1473,
+      "end_line": 1484,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "debugger_hover_select_next",
+      "source_line": 1486,
+      "end_line": 1496,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "debugger_hover_select_previous",
+      "source_line": 1498,
+      "end_line": 1508,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FallbackHoverState",
+      "rust_name": "new",
+      "source_line": 1530,
+      "end_line": 1540,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl InfoPopover",
+      "rust_name": "render",
+      "source_line": 1544,
+      "end_line": 1682,
+      "test_only": false,
+      "body_comments": [
+        "// Prevent a mouse down/move on the popover from being propagated to the editor,",
+        "// because that would dismiss the popover."
+      ]
+    },
+    {
+      "rust_owner": "impl InfoPopover",
+      "rust_name": "scroll",
+      "source_line": 1684,
+      "end_line": 1692,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiagnosticPopover",
+      "rust_name": "render",
+      "source_line": 1708,
+      "end_line": 1816,
+      "test_only": false,
+      "body_comments": [
+        "// Don't draw the background color if the theme",
+        "// allows transparent surfaces.",
+        "// Prevent a mouse move on the popover from being propagated to the editor,",
+        "// because that would dismiss the popover.",
+        "// Prevent a mouse down on the popover from being propagated to the editor,",
+        "// because that would move the cursor."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "hide_popovers",
+      "source_line": 1819,
+      "end_line": 1836,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Bindable action which uses the most recent selection head to trigger a hover",
+      "line": 46
+    },
+    {
+      "text": "/// The internal hover action dispatches between `show_hover` or `hide_hover`",
+      "line": 52
+    },
+    {
+      "text": "/// depending on whether a point to hover over is provided.",
+      "line": 53
+    },
+    {
+      "text": "// If we are moving away and a timer is already running, just let it count down.",
+      "line": 89
+    },
+    {
+      "text": "// If we are moving closer, or if no timer is running at all, start/restart the timer.",
+      "line": 94
+    },
+    {
+      "text": "/// Hides the type information popup.",
+      "line": 225
+    },
+    {
+      "text": "/// Triggered by the `Hover` action when the cursor is not over a symbol or when the",
+      "line": 226
+    },
+    {
+      "text": "/// selections changed.",
+      "line": 227
+    },
+    {
+      "text": "/// Queries the LSP and shows type info and documentation",
+      "line": 233
+    },
+    {
+      "text": "/// about the symbol the mouse is currently hovering over.",
+      "line": 234
+    },
+    {
+      "text": "/// Triggered by the `Hover` action when the cursor may be over a symbol.",
+      "line": 235
+    },
+    {
+      "text": "// Hover triggered from same location as last time. Don't show again.",
+      "line": 271
+    },
+    {
+      "text": "// If we need to delay, delay a set amount initially before making the lsp request",
+      "line": 285
+    },
+    {
+      "text": "// Construct delay task to wait for later",
+      "line": 296
+    },
+    {
+      "text": "// Find the entry with the most specific range",
+      "line": 322
+    },
+    {
+      "text": "// Create symbol range of anchors for highlighting and filtering of future requests.",
+      "line": 548
+    },
+    {
+      "text": "// Highlight the selected symbol using a background highlight",
+      "line": 620
+    },
+    {
+      "text": "// todo update theme",
+      "line": 624
+    },
+    {
+      "text": "/// The range to use for a hover result whose language server reported no usable range.",
+      "line": 689
+    },
+    {
+      "text": "// LSP returns a hover result for the end index of ranges that should be hovered, so we need to",
+      "line": 759
+    },
+    {
+      "text": "// use an inclusive range here to check if we should dismiss the popover",
+      "line": 760
+    },
+    {
+      "text": "// Here we do basically the same as in `same_info_hover`, see comment there for an explanation",
+      "line": 780
+    },
+    {
+      "text": "// Ruby LSP uses URLs with #L1,1-4,4",
+      "line": 1175
+    },
+    {
+      "text": "// we'll just take the first number and assume it's a line number",
+      "line": 1176
+    },
+    {
+      "text": "// If there is a diagnostic, position the popovers based on that.",
+      "line": 1333
+    },
+    {
+      "text": "// Otherwise use the start of the hover range",
+      "line": 1334
+    },
+    {
+      "text": "// Clamp the point within the visible rows in case the popup source spans multiple lines",
+      "line": 1356
+    },
+    {
+      "text": "// Prevent a mouse down/move on the popover from being propagated to the editor,",
+      "line": 1589
+    },
+    {
+      "text": "// because that would dismiss the popover.",
+      "line": 1590
+    },
+    {
+      "text": "// Don't draw the background color if the theme",
+      "line": 1733
+    },
+    {
+      "text": "// allows transparent surfaces.",
+      "line": 1734
+    },
+    {
+      "text": "// Prevent a mouse move on the popover from being propagated to the editor,",
+      "line": 1738
+    },
+    {
+      "text": "// because that would dismiss the popover.",
+      "line": 1739
+    },
+    {
+      "text": "// Prevent a mouse down on the popover from being propagated to the editor,",
+      "line": 1752
+    },
+    {
+      "text": "// because that would move the cursor.",
+      "line": 1753
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1837
+    }
+  ],
+  "production_lines": 1837,
+  "production_bytes": 71561,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1838,
+      "end_line": 4710
+    }
+  ]
+}

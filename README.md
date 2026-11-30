@@ -1,6 +1,6 @@
 # Zed source files in V
 
-Ownership-checked V translations of the production code in **forty-four Zed Rust source files: ranks 1–28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58 and 60 by on-disk byte size**. The forty-four source files are split into forty-three modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, and `gpuilist`. The sixth file, `ThreadView`, extends the existing `conversation` module.
+Ownership-checked V translations of the production code in **forty-seven Zed Rust source files: ranks 1–28, 30, 32, 34, 36, 38, 40, 42, 44–50, 52, 54, 56, 58 and 60 by on-disk byte size**. The forty-seven source files are split into forty-six modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, and `hoverpopover`. The sixth file, `ThreadView`, extends the existing `conversation` module.
 
 [top50.txt](top50.txt) records the ranked Rust sources, including byte sizes, line counts, and the pinned source revision. The list has been extended to **100 entries** while retaining its original filename. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed --limit 100 > top50.txt`.
 
@@ -82,9 +82,15 @@ Rank 42 is [`crates/editor/src/split.rs` at the pinned revision](https://github.
 
 Rank 44 is [`crates/search/src/buffer_search.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/search/src/buffer_search.rs): **189,164 bytes and 4,919 lines**. The `buffersearch` module translates **71 production function bodies and 24 comments** through line **1,914**. Its scope includes search-bar lifecycle, settings and smart case, search and replacement continuations, match navigation, selection search, history, split-editor routing and toolbar rendering. Native searchable items, query compilation, editors and GPUI use typed adapters. See [provenance](docs/buffer_search_upstream.json), [function map](docs/buffer_search_translation_map.json), and [adapter guide](docs/buffer_search_adapters.md).
 
+Rank 45 is [`crates/editor/src/display_map.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/display_map.rs): **187,040 bytes and 4,963 lines**. The `displaymap` module translates **146 production function bodies and one trait declaration**, with **159 comments**, through line **2,772**; four test-only helpers are excluded. Its scope includes display-map synchronization and companions, folding and creases, inlays and blocks, highlights and diagnostics, text/point projection, layout and indentation. Missing sibling transform stages and native services have typed adapters. See [provenance](docs/display_map_upstream.json), [function map](docs/display_map_translation_map.json), and [adapter guide](docs/display_map_adapters.md).
+
 Rank 46 is [`crates/vim/src/motion.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/vim/src/motion.rs): **186,828 bytes and 5,689 lines**. The `vimmotion` module translates **72 production function bodies and 149 comments** through line **3,398**. Its scope includes motion dispatch and selection expansion, word and subword movement, character searches, sentences, paragraphs, brackets, document and screen movement, text objects, operators and action registration. Text positions retain UTF-8 byte coordinates; native display projection, syntax and editor operations have explicit contracts. See [provenance](docs/vim_motion_upstream.json), [function map](docs/vim_motion_translation_map.json), and [adapter guide](docs/vim_motion_adapters.md).
 
+Rank 47 is [`crates/markdown_preview/src/markdown_preview_view.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/markdown_preview/src/markdown_preview_view.rs): **182,055 bytes and 5,031 lines**. The `markdownpreview` module translates **97 production functions and 38 comments** through line **2,357**. It covers preview creation and following, editor synchronization, source navigation, font and scroll behavior, local and external links, image resolution, search filtering, Item behavior and preview persistence. Native Markdown, editor, workspace, filesystem and database services have typed adapters. See [provenance](docs/markdown_preview_upstream.json), [function map](docs/markdown_preview_translation_map.json), and [adapter guide](docs/markdown_preview_adapters.md).
+
 Rank 48 is [`crates/open_ai/src/completion.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/open_ai/src/completion.rs): **181,931 bytes and 4,995 lines**. The `openaicompletion` module translates **37 production function bodies and 29 comments** through line **1,547**. It covers Chat Completions and Responses request conversion, reasoning and compaction metadata, function/custom tool streams, refusals, provider-error classification and token usage. Owned streams and messages move in V; shared text and JSON use `sync.arc`, with direct owner borrows and explicit independent copies. See [provenance](docs/open_ai_completion_upstream.json), [function map](docs/open_ai_completion_translation_map.json), and [adapter guide](docs/open_ai_completion_adapters.md).
+
+Rank 49 is [`crates/editor/src/hover_popover.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/hover_popover.rs): **181,591 bytes and 4,710 lines**. The `hoverpopover` module translates **43 production functions and 35 comments** through line **1,837**. It covers hover scheduling and cancellation, semantic and debugger hover results, fallback ranges, bounded Markdown assembly and balanced code fences, diagnostic popovers, mouse-distance tracking and debugger navigation. Native project, editor, Markdown and GPUI services have typed adapters. See [provenance](docs/hover_popover_upstream.json), [function map](docs/hover_popover_translation_map.json), and [adapter guide](docs/hover_popover_adapters.md).
 
 Rank 50 is [`crates/vim/src/helix.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/vim/src/helix.rs): **176,341 bytes and 4,959 lines**. The `vimhelix` module translates **50 production functions and 117 comments** through line **1,936**. It includes Helix selections, motions, editing and search continuations, jump labels and label fitting. Native editor and rendering operations use typed adapters. See [provenance](docs/vim_helix_upstream.json), [function map](docs/vim_helix_translation_map.json), and [adapter guide](docs/vim_helix_adapters.md).
 
@@ -98,10 +104,47 @@ Rank 58 is [`crates/ui/src/components/context_menu.rs` at the pinned revision](h
 
 Rank 60 is [`crates/gpui/src/elements/list.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui/src/elements/list.rs): **146,386 bytes and 3,884 lines**. The `gpuilist` module covers **75 production functions and 184 comments** through line **1,747**. It includes variable-height list layout and measurement, item caches and splices, scroll anchors and bounds, tail following, visible-range selection, focus retention, prepaint and paint. External GPUI elements and window operations use typed adapters. This source and its translation are **Apache-2.0** licensed. See [provenance](docs/gpui_list_upstream.json), [function map](docs/gpui_list_translation_map.json), and [adapter guide](docs/gpui_list_adapters.md).
 
-Run `python3 scripts/check_translation.py` to verify all forty-four complete function inventories against the V declarations and check the indexed comment ledgers, including all **736 comments** from ranks 26, 28 and 30 and **696 comments** from ranks 23, 25 and 27. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. The opt-in qualified-function inventory also covers native unsafe/ABI callbacks without changing earlier source inventories. Test-only interface declarations do not contribute to production counts. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
+Run `python3 scripts/check_translation.py` to verify all forty-seven complete function inventories against the V declarations and check the indexed comment ledgers, including all **736 comments** from ranks 26, 28 and 30 and **696 comments** from ranks 23, 25 and 27. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. The opt-in qualified-function inventory also covers native unsafe/ABI callbacks without changing earlier source inventories. Test-only interface declarations do not contribute to production counts. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
 
 
 ## Build
+
+### Ranks 45, 47 and 49
+
+These three modules use the ownership-enabled V compiler recorded in
+[the toolchain record](docs/ranks_45_47_49_toolchain.json), the same compiler
+artifact as ranks 44/46/48 and 50/52/54. They use the current `'a` lifetime
+syntax. Build every production declaration and the combined example with:
+
+```sh
+V_COMPILER=/absolute/path/to/v_ownership ./scripts/build_ranks_45_47_49.sh
+python3 scripts/check_translation.py
+python3 scripts/audit_ranks_45_47_49.py /path/to/pinned/zed
+```
+
+The independent source audit checks **286 function bodies, one trait declaration,
+232 comments and 40 macro invocations** against the exact pinned Rust files.
+It also compares the preview migration and queries with Rust and exercises their
+SQLite behavior, including replacement, workspace isolation and cleanup.
+The focused behavior and ownership runners use the same compiler:
+
+```sh
+export V_COMPILER=/absolute/path/to/v_ownership
+for module in displaymap markdownpreview hoverpopover; do
+  ./scripts/test_${module}.sh
+  python3 scripts/check_${module}_ownership.py
+done
+./scripts/sanitize_ranks_45_47_49.sh
+```
+
+See [ownership mapping](docs/ranks_45_47_49_ownership.md) and
+[validation results](docs/ranks_45_47_49_validation.json) for the tested scope.
+The sanitizer run uses `-gc none` and AddressSanitizer to check invalid accesses
+and frees. Leak detection is disabled; the regression suites separately account
+for every native resource's final release.
+Missing native or sibling functionality is isolated in each module's typed
+adapter contracts. Earlier modules retain their separately recorded toolchains;
+this batch does not migrate their legacy lifetime syntax.
 
 ### Ranks 56, 58 and 60
 
@@ -731,7 +774,7 @@ See [validation results](docs/validation.md) for current editor build/regression
 
 ## Attribution
 
-Except for the GPUI modules described below, these translations derive from Zed, copyright its contributors, under **GPL-3.0-or-later**, as specified by `crates/acp_thread/Cargo.toml`, `crates/agent_ui/Cargo.toml`, `crates/workspace/Cargo.toml`, `crates/worktree/Cargo.toml`, `crates/project/Cargo.toml`, `crates/git_ui/Cargo.toml`, `crates/editor/Cargo.toml`, `crates/settings_ui/Cargo.toml`, `crates/outline_panel/Cargo.toml`, `crates/agent/Cargo.toml`, `crates/agent_servers/Cargo.toml`, `crates/zed/Cargo.toml`, `crates/markdown/Cargo.toml`, `crates/search/Cargo.toml`, `crates/vim/Cargo.toml`, and `crates/open_ai/Cargo.toml`. This modified V derivative is not an upstream Zed release. See [LICENSE](LICENSE).
+Except for the GPUI modules described below, these translations derive from Zed, copyright its contributors, under **GPL-3.0-or-later**, as specified by `crates/acp_thread/Cargo.toml`, `crates/agent_ui/Cargo.toml`, `crates/workspace/Cargo.toml`, `crates/worktree/Cargo.toml`, `crates/project/Cargo.toml`, `crates/git_ui/Cargo.toml`, `crates/editor/Cargo.toml`, `crates/settings_ui/Cargo.toml`, `crates/outline_panel/Cargo.toml`, `crates/agent/Cargo.toml`, `crates/agent_servers/Cargo.toml`, `crates/zed/Cargo.toml`, `crates/markdown/Cargo.toml`, `crates/markdown_preview/Cargo.toml`, `crates/search/Cargo.toml`, `crates/vim/Cargo.toml`, and `crates/open_ai/Cargo.toml`. This modified V derivative is not an upstream Zed release. See [LICENSE](LICENSE).
 
 The dev-container source has no crate-specific license override and follows the upstream README’s GPL-3.0-or-later default. The adapted shlex helper retains its MIT notice, and generated Unicode tables retain Rust/Unicode attribution in their source and provenance record.
 

@@ -1,0 +1,108 @@
+{
+  "compiler": "/home/agent/.codex/skills/remote-skills/.tmp-zed-v-toolchain-2a6752597684/v_ownership",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-check"
+  ],
+  "cases": [
+    {
+      "case": "positive",
+      "passed": true,
+      "exit_code": 0,
+      "expected_line": null,
+      "expected_diagnostic": null,
+      "diagnostics": [],
+      "diagnostic": ""
+    },
+    {
+      "case": "moved_native_owner",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/markdownpreview/ownership_7k3rcghn/moved_native_owner.v",
+          "line": 8,
+          "column": 13,
+          "message": "use of moved value: `owner`; move occurs because `owner` has type `markdownpreview.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "diagnostic": "build/markdownpreview/ownership_7k3rcghn/moved_native_owner.v:8:13: error: use of moved value: `owner`; move occurs because `owner` has type `markdownpreview.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value\n    6 |     owner := mp.new_native_handle(1, .editor, release)\n    7 |     consume(owner)\n    8 |     println(owner.id)\n      |             ~~~~~~~~\n    9 | }"
+    },
+    {
+      "case": "borrowed_native_owner",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "borrowed|borrow",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/markdownpreview/ownership_7k3rcghn/borrowed_native_owner.v",
+          "line": 8,
+          "column": 13,
+          "message": "cannot move `owner.resource` because `owner` is borrowed by `borrowed`"
+        },
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/markdownpreview/ownership_7k3rcghn/borrowed_native_owner.v",
+          "line": 8,
+          "column": 13,
+          "message": "cannot move `owner` because it is borrowed by `borrowed`"
+        }
+      ],
+      "diagnostic": "build/markdownpreview/ownership_7k3rcghn/borrowed_native_owner.v:8:13: error: cannot move `owner.resource` because `owner` is borrowed by `borrowed`\n    6 |     owner := mp.new_native_handle(1, .editor, release)\n    7 |     borrowed := &owner\n    8 |     consume(owner)\n      |             ~~~~~\n    9 |     println(borrowed.id)\n   10 | }\nbuild/markdownpreview/ownership_7k3rcghn/borrowed_native_owner.v:8:13: error: cannot move `owner` because it is borrowed by `borrowed`\n    6 |     owner := mp.new_native_handle(1, .editor, release)\n    7 |     borrowed := &owner\n    8 |     consume(owner)\n      |             ~~~~~\n    9 |     println(borrowed.id)\n   10 | }"
+    },
+    {
+      "case": "escaping_owner_borrow",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "cannot return a reference to local storage",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/markdownpreview/ownership_7k3rcghn/escaping_owner_borrow.v",
+          "line": 8,
+          "column": 12,
+          "message": "cannot return a reference to local storage `owner`"
+        }
+      ],
+      "diagnostic": "build/markdownpreview/ownership_7k3rcghn/escaping_owner_borrow.v:4:4: notice: unused function: `consume`\n    2 | import markdownpreview as mp\n    3 | fn release(_ mp.NativeKind, _ u64) {}\n    4 | fn consume(owner mp.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn borrow_owner['a](owner &'a mp.NativeHandle) &'a mp.NativeHandle { return owner }\n    6 | fn escape() &mp.NativeHandle {\nbuild/markdownpreview/ownership_7k3rcghn/escaping_owner_borrow.v:8:12: error: cannot return a reference to local storage `owner`\n    6 | fn escape() &mp.NativeHandle {\n    7 |     owner := mp.new_native_handle(1, .editor, release)\n    8 |     return borrow_owner(&owner)\n      |            ~~~~~~~~~~~~~~~~~~~~\n    9 | }\n   10 | fn main() { println(escape().id) }"
+    },
+    {
+      "case": "moved_following_editor_input",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/markdownpreview/ownership_7k3rcghn/moved_following_editor_input.v",
+          "line": 8,
+          "column": 13,
+          "message": "use of moved value: `input`; move occurs because `input` has type `markdownpreview.EditorInput`, which does not implement `Copy`; value moved into function `markdownpreview.workspace_updated`; consider cloning the value"
+        }
+      ],
+      "diagnostic": "build/markdownpreview/ownership_7k3rcghn/moved_following_editor_input.v:4:4: notice: unused function: `consume`\n    2 | import markdownpreview as mp\n    3 | fn release(_ mp.NativeKind, _ u64) {}\n    4 | fn consume(owner mp.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn invalid_follow(mut view mp.MarkdownPreviewView, input mp.EditorInput) {\n    6 |     mp.workspace_updated(mut view, 1, input)\nbuild/markdownpreview/ownership_7k3rcghn/moved_following_editor_input.v:5:4: notice: unused function: `invalid_follow`\n    3 | fn release(_ mp.NativeKind, _ u64) {}\n    4 | fn consume(owner mp.NativeHandle) { println(owner.id) }\n    5 | fn invalid_follow(mut view mp.MarkdownPreviewView, input mp.EditorInput) {\n      |    ~~~~~~~~~~~~~~\n    6 |     mp.workspace_updated(mut view, 1, input)\n    7 |     // The public API consumed the optional editor and its native payload.\nbuild/markdownpreview/ownership_7k3rcghn/moved_following_editor_input.v:8:13: error: use of moved value: `input`; move occurs because `input` has type `markdownpreview.EditorInput`, which does not implement `Copy`; value moved into function `markdownpreview.workspace_updated`; consider cloning the value\n    6 |     mp.workspace_updated(mut view, 1, input)\n    7 |     // The public API consumed the optional editor and its native payload.\n    8 |     println(input.items[0].handle.id)\n      |             ~~~~~~~~~~~~~~~~~~~~~~~~\n    9 | }\n   10 | fn main() {}"
+    },
+    {
+      "case": "moved_preview",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/markdownpreview/ownership_7k3rcghn/moved_preview.v",
+          "line": 8,
+          "column": 13,
+          "message": "use of moved value: `view`; move occurs because `view` has type `markdownpreview.MarkdownPreviewView`, which does not implement `Copy`; value moved into function `take_view`; consider cloning the value"
+        }
+      ],
+      "diagnostic": "build/markdownpreview/ownership_7k3rcghn/moved_preview.v:4:4: notice: unused function: `consume`\n    2 | import markdownpreview as mp\n    3 | fn release(_ mp.NativeKind, _ u64) {}\n    4 | fn consume(owner mp.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn take_view(view mp.MarkdownPreviewView) { println(view.mode) }\n    6 | fn invalid(view mp.MarkdownPreviewView) {\nbuild/markdownpreview/ownership_7k3rcghn/moved_preview.v:6:4: notice: unused function: `invalid`\n    4 | fn consume(owner mp.NativeHandle) { println(owner.id) }\n    5 | fn take_view(view mp.MarkdownPreviewView) { println(view.mode) }\n    6 | fn invalid(view mp.MarkdownPreviewView) {\n      |    ~~~~~~~\n    7 |     take_view(view)\n    8 |     println(view.mode)\nbuild/markdownpreview/ownership_7k3rcghn/moved_preview.v:8:13: error: use of moved value: `view`; move occurs because `view` has type `markdownpreview.MarkdownPreviewView`, which does not implement `Copy`; value moved into function `take_view`; consider cloning the value\n    6 | fn invalid(view mp.MarkdownPreviewView) {\n    7 |     take_view(view)\n    8 |     println(view.mode)\n      |             ~~~~~~~~~\n    9 | }\n   10 | fn main() {}"
+    }
+  ]
+}

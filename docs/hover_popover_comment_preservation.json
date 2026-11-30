@@ -1,0 +1,216 @@
+{
+  "source": "crates/editor/src/hover_popover.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 46,
+      "marker": "hover_popover.rs:L46:C001",
+      "text": "/// Bindable action which uses the most recent selection head to trigger a hover",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 52,
+      "marker": "hover_popover.rs:L52:C002",
+      "text": "/// The internal hover action dispatches between `show_hover` or `hide_hover`",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 53,
+      "marker": "hover_popover.rs:L53:C003",
+      "text": "/// depending on whether a point to hover over is provided.",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 89,
+      "marker": "hover_popover.rs:L89:C004",
+      "text": "// If we are moving away and a timer is already running, just let it count down.",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 94,
+      "marker": "hover_popover.rs:L94:C005",
+      "text": "// If we are moving closer, or if no timer is running at all, start/restart the timer.",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 225,
+      "marker": "hover_popover.rs:L225:C006",
+      "text": "/// Hides the type information popup.",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 226,
+      "marker": "hover_popover.rs:L226:C007",
+      "text": "/// Triggered by the `Hover` action when the cursor is not over a symbol or when the",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 227,
+      "marker": "hover_popover.rs:L227:C008",
+      "text": "/// selections changed.",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 233,
+      "marker": "hover_popover.rs:L233:C009",
+      "text": "/// Queries the LSP and shows type info and documentation",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 234,
+      "marker": "hover_popover.rs:L234:C010",
+      "text": "/// about the symbol the mouse is currently hovering over.",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 235,
+      "marker": "hover_popover.rs:L235:C011",
+      "text": "/// Triggered by the `Hover` action when the cursor may be over a symbol.",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 271,
+      "marker": "hover_popover.rs:L271:C012",
+      "text": "// Hover triggered from same location as last time. Don't show again.",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 285,
+      "marker": "hover_popover.rs:L285:C013",
+      "text": "// If we need to delay, delay a set amount initially before making the lsp request",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 296,
+      "marker": "hover_popover.rs:L296:C014",
+      "text": "// Construct delay task to wait for later",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 322,
+      "marker": "hover_popover.rs:L322:C015",
+      "text": "// Find the entry with the most specific range",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 548,
+      "marker": "hover_popover.rs:L548:C016",
+      "text": "// Create symbol range of anchors for highlighting and filtering of future requests.",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 620,
+      "marker": "hover_popover.rs:L620:C017",
+      "text": "// Highlight the selected symbol using a background highlight",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 624,
+      "marker": "hover_popover.rs:L624:C018",
+      "text": "// todo update theme",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 689,
+      "marker": "hover_popover.rs:L689:C019",
+      "text": "/// The range to use for a hover result whose language server reported no usable range.",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 759,
+      "marker": "hover_popover.rs:L759:C020",
+      "text": "// LSP returns a hover result for the end index of ranges that should be hovered, so we need to",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 760,
+      "marker": "hover_popover.rs:L760:C021",
+      "text": "// use an inclusive range here to check if we should dismiss the popover",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 780,
+      "marker": "hover_popover.rs:L780:C022",
+      "text": "// Here we do basically the same as in `same_info_hover`, see comment there for an explanation",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 1175,
+      "marker": "hover_popover.rs:L1175:C023",
+      "text": "// Ruby LSP uses URLs with #L1,1-4,4",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 1176,
+      "marker": "hover_popover.rs:L1176:C024",
+      "text": "// we'll just take the first number and assume it's a line number",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 1333,
+      "marker": "hover_popover.rs:L1333:C025",
+      "text": "// If there is a diagnostic, position the popovers based on that.",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 1334,
+      "marker": "hover_popover.rs:L1334:C026",
+      "text": "// Otherwise use the start of the hover range",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 1356,
+      "marker": "hover_popover.rs:L1356:C027",
+      "text": "// Clamp the point within the visible rows in case the popup source spans multiple lines",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 1589,
+      "marker": "hover_popover.rs:L1589:C028",
+      "text": "// Prevent a mouse down/move on the popover from being propagated to the editor,",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 1590,
+      "marker": "hover_popover.rs:L1590:C029",
+      "text": "// because that would dismiss the popover.",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 1733,
+      "marker": "hover_popover.rs:L1733:C030",
+      "text": "// Don't draw the background color if the theme",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 1734,
+      "marker": "hover_popover.rs:L1734:C031",
+      "text": "// allows transparent surfaces.",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 1738,
+      "marker": "hover_popover.rs:L1738:C032",
+      "text": "// Prevent a mouse move on the popover from being propagated to the editor,",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 1739,
+      "marker": "hover_popover.rs:L1739:C033",
+      "text": "// because that would dismiss the popover.",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 1752,
+      "marker": "hover_popover.rs:L1752:C034",
+      "text": "// Prevent a mouse down on the popover from being propagated to the editor,",
+      "v_file": "hoverpopover/source_comments.v"
+    },
+    {
+      "source_line": 1753,
+      "marker": "hover_popover.rs:L1753:C035",
+      "text": "// because that would move the cursor.",
+      "v_file": "hoverpopover/source_comments.v"
+    }
+  ]
+}
