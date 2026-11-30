@@ -1,0 +1,883 @@
+{
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "full_module_flags": [
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "sanitizer_environment": {
+    "OWNERSHIP_CC": "gcc",
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1"
+  },
+  "modules": [
+    {
+      "rank": 51,
+      "module": "keymapeditor",
+      "upstream": {
+        "rank": 51,
+        "repository": "https://github.com/zed-industries/zed",
+        "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+        "path": "crates/keymap_editor/src/keymap_editor.rs",
+        "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/keymap_editor/src/keymap_editor.rs",
+        "blob_sha": "8ea4f82c4db63be7343ea567db2763e89750792e",
+        "sha256": "f287122a4b6f62049f78a08c9be79ab36cb0abd31f5b8f32c7d895e599feba51",
+        "bytes": 173913,
+        "lines": 4539,
+        "production_sections": [
+          {
+            "start_line": 1,
+            "end_line": 4054
+          }
+        ],
+        "production_lines": 4054,
+        "production_bytes": 154780,
+        "production_functions": 146,
+        "production_comments": 57,
+        "production_macros": 61,
+        "excluded_inline_test_modules": [
+          {
+            "start_line": 4055,
+            "end_line": 4539
+          }
+        ],
+        "excluded_test_helpers": 0,
+        "license": "GPL-3.0-or-later",
+        "license_source": "crates/keymap_editor/Cargo.toml",
+        "supplemental_sources": [
+          {
+            "path": "crates/settings/src/keymap_file.rs",
+            "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+            "sha256": "3068240bd5b4967185ea23f00fdab563257ca863efa136e853502510bc99f498",
+            "blob_sha": "bf504afa610894fd8b4b0dce52882f9235ddc7fc",
+            "evidence": "KeybindSource enum at lines 1408\u20131415 derives Ord in User, Vim, Base, Default, Unknown order; name() immediately follows."
+          }
+        ]
+      },
+      "regression_functions": [
+        "test_behavior_and_native_ownership"
+      ],
+      "regression_count": 1,
+      "nested_scenario_functions": [
+        "scenario_arc_and_weak",
+        "scenario_predicates_and_completions",
+        "scenario_matching_catalog_and_getters",
+        "scenario_queries_and_selection",
+        "scenario_workspace_observer_and_render",
+        "scenario_modal_validation_save_and_focus",
+        "scenario_dynamic_arguments_and_context_provider",
+        "scenario_file_mutation_order_and_failures",
+        "scenario_arguments_buffer_and_fallback",
+        "scenario_restore_and_delete",
+        "scenario_persistence_and_missing_adapters",
+        "scenario_detached_mutations_outlive_ui",
+        "scenario_backing_resource_drop_order",
+        "scenario_catalog_and_setup_executors",
+        "scenario_argument_lookup_failure_is_async",
+        "scenario_detached_context_outlives_modal"
+      ],
+      "nested_scenario_count": 16,
+      "native_regression_output": "keymapeditor: 16 behavior/ownership scenarios; 283 native acquisitions and 283 final releases\n",
+      "ownership_cases": [
+        {
+          "case": "positive",
+          "passed": true,
+          "exit_code": 0,
+          "expected_lines": [],
+          "expected_diagnostic": null,
+          "diagnostics": [],
+          "diagnostic": ""
+        },
+        {
+          "case": "moved_native_owner",
+          "passed": true,
+          "exit_code": 1,
+          "expected_lines": [
+            8
+          ],
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/moved_native_owner.v",
+              "line": 8,
+              "column": 13,
+              "message": "use of moved value: `owner`; move occurs because `owner` has type `keymapeditor.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+            }
+          ],
+          "diagnostic": "build/keymapeditor/ownership_odrzmu3k/moved_native_owner.v:8:13: error: use of moved value: `owner`; move occurs because `owner` has type `keymapeditor.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value\n    6 |     owner := ke.new_native_handle(1, .editor, release)\n    7 |     consume(owner)\n    8 |     println(owner.id) // ERROR\n      |             ~~~~~~~~\n    9 | }"
+        },
+        {
+          "case": "borrowed_native_owner",
+          "passed": true,
+          "exit_code": 1,
+          "expected_lines": [
+            8
+          ],
+          "expected_diagnostic": "borrowed|borrow",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/borrowed_native_owner.v",
+              "line": 8,
+              "column": 13,
+              "message": "cannot move `owner.resource` because `owner` is borrowed by `read`"
+            },
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/borrowed_native_owner.v",
+              "line": 8,
+              "column": 13,
+              "message": "cannot move `owner` because it is borrowed by `read`"
+            }
+          ],
+          "diagnostic": "build/keymapeditor/ownership_odrzmu3k/borrowed_native_owner.v:8:13: error: cannot move `owner.resource` because `owner` is borrowed by `read`\n    6 |     owner := ke.new_native_handle(1, .editor, release)\n    7 |     read := &owner\n    8 |     consume(owner) // ERROR\n      |             ~~~~~\n    9 |     println(read.id)\n   10 | }\nbuild/keymapeditor/ownership_odrzmu3k/borrowed_native_owner.v:8:13: error: cannot move `owner` because it is borrowed by `read`\n    6 |     owner := ke.new_native_handle(1, .editor, release)\n    7 |     read := &owner\n    8 |     consume(owner) // ERROR\n      |             ~~~~~\n    9 |     println(read.id)\n   10 | }"
+        },
+        {
+          "case": "escaping_owner_borrow",
+          "passed": true,
+          "exit_code": 1,
+          "expected_lines": [
+            8
+          ],
+          "expected_diagnostic": "cannot return a reference to local storage",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/escaping_owner_borrow.v",
+              "line": 8,
+              "column": 12,
+              "message": "cannot return a reference to local storage `owner`"
+            }
+          ],
+          "diagnostic": "build/keymapeditor/ownership_odrzmu3k/escaping_owner_borrow.v:4:4: notice: unused function: `consume`\n    2 | import keymapeditor as ke\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn borrow_owner['a](owner &'a ke.NativeHandle) &'a ke.NativeHandle { return owner }\n    6 | fn escape() &ke.NativeHandle {\nbuild/keymapeditor/ownership_odrzmu3k/escaping_owner_borrow.v:6:4: notice: unused function: `escape`\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n    5 | fn borrow_owner['a](owner &'a ke.NativeHandle) &'a ke.NativeHandle { return owner }\n    6 | fn escape() &ke.NativeHandle {\n      |    ~~~~~~\n    7 |     owner := ke.new_native_handle(1, .editor, release)\n    8 |     return borrow_owner(&owner) // ERROR\nbuild/keymapeditor/ownership_odrzmu3k/escaping_owner_borrow.v:8:12: error: cannot return a reference to local storage `owner`\n    6 | fn escape() &ke.NativeHandle {\n    7 |     owner := ke.new_native_handle(1, .editor, release)\n    8 |     return borrow_owner(&owner) // ERROR\n      |            ~~~~~~~~~~~~~~~~~~~~\n    9 | }\n   10 | fn main() {}"
+        },
+        {
+          "case": "moved_catalog_completion",
+          "passed": true,
+          "exit_code": 1,
+          "expected_lines": [
+            7
+          ],
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/moved_catalog_completion.v",
+              "line": 7,
+              "column": 13,
+              "message": "use of moved value: `catalog`; move occurs because `catalog` has type `keymapeditor.Catalog`, which does not implement `Copy`; value moved into function `keymapeditor.complete_catalog`; consider cloning the value"
+            }
+          ],
+          "diagnostic": "build/keymapeditor/ownership_odrzmu3k/moved_catalog_completion.v:4:4: notice: unused function: `consume`\n    2 | import keymapeditor as ke\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn invalid(mut editor ke.KeymapEditor, catalog ke.Catalog) {\n    6 |     ke.complete_catalog(mut editor, 1, catalog) or {}\nbuild/keymapeditor/ownership_odrzmu3k/moved_catalog_completion.v:5:4: notice: unused function: `invalid`\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n    5 | fn invalid(mut editor ke.KeymapEditor, catalog ke.Catalog) {\n      |    ~~~~~~~\n    6 |     ke.complete_catalog(mut editor, 1, catalog) or {}\n    7 |     println(catalog.no_action_name) // ERROR\nbuild/keymapeditor/ownership_odrzmu3k/moved_catalog_completion.v:7:13: error: use of moved value: `catalog`; move occurs because `catalog` has type `keymapeditor.Catalog`, which does not implement `Copy`; value moved into function `keymapeditor.complete_catalog`; consider cloning the value\n    5 | fn invalid(mut editor ke.KeymapEditor, catalog ke.Catalog) {\n    6 |     ke.complete_catalog(mut editor, 1, catalog) or {}\n    7 |     println(catalog.no_action_name) // ERROR\n      |             ~~~~~~~~~~~~~~~~~~~~~~\n    8 | }\n    9 | fn main() {}"
+        },
+        {
+          "case": "moved_save_binding",
+          "passed": true,
+          "exit_code": 1,
+          "expected_lines": [
+            8
+          ],
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/moved_save_binding.v",
+              "line": 8,
+              "column": 13,
+              "message": "use of moved value: `binding`; move occurs because `binding` has type `keymapeditor.ProcessedBinding`, which does not implement `Copy`; value moved into function `keymapeditor.save_keybinding_update`; consider cloning the value"
+            }
+          ],
+          "diagnostic": "build/keymapeditor/ownership_odrzmu3k/moved_save_binding.v:4:4: notice: unused function: `consume`\n    2 | import keymapeditor as ke\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn invalid(binding ke.ProcessedBinding, context &ke.MutationContext, host &ke.Host) {\n    6 |     mapping := ke.ActionMapping{}\nbuild/keymapeditor/ownership_odrzmu3k/moved_save_binding.v:5:4: notice: unused function: `invalid`\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n    5 | fn invalid(binding ke.ProcessedBinding, context &ke.MutationContext, host &ke.Host) {\n      |    ~~~~~~~\n    6 |     mapping := ke.ActionMapping{}\n    7 |     ke.save_keybinding_update(false, binding, &mapping, none, context, host) or {}\nbuild/keymapeditor/ownership_odrzmu3k/moved_save_binding.v:8:13: error: use of moved value: `binding`; move occurs because `binding` has type `keymapeditor.ProcessedBinding`, which does not implement `Copy`; value moved into function `keymapeditor.save_keybinding_update`; consider cloning the value\n    6 |     mapping := ke.ActionMapping{}\n    7 |     ke.save_keybinding_update(false, binding, &mapping, none, context, host) or {}\n    8 |     println(binding.mapped) // ERROR\n      |             ~~~~~~~~~~~~~~\n    9 | }\n   10 | fn main() {}"
+        },
+        {
+          "case": "moved_remove_binding",
+          "passed": true,
+          "exit_code": 1,
+          "expected_lines": [
+            7
+          ],
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/moved_remove_binding.v",
+              "line": 7,
+              "column": 13,
+              "message": "use of moved value: `binding`; move occurs because `binding` has type `keymapeditor.ProcessedBinding`, which does not implement `Copy`; value moved into function `keymapeditor.remove_keybinding`; consider cloning the value"
+            }
+          ],
+          "diagnostic": "build/keymapeditor/ownership_odrzmu3k/moved_remove_binding.v:4:4: notice: unused function: `consume`\n    2 | import keymapeditor as ke\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn invalid(binding ke.ProcessedBinding, context &ke.MutationContext, host &ke.Host) {\n    6 |     ke.remove_keybinding(binding, context, host) or {}\nbuild/keymapeditor/ownership_odrzmu3k/moved_remove_binding.v:5:4: notice: unused function: `invalid`\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n    5 | fn invalid(binding ke.ProcessedBinding, context &ke.MutationContext, host &ke.Host) {\n      |    ~~~~~~~\n    6 |     ke.remove_keybinding(binding, context, host) or {}\n    7 |     println(binding.mapped) // ERROR\nbuild/keymapeditor/ownership_odrzmu3k/moved_remove_binding.v:7:13: error: use of moved value: `binding`; move occurs because `binding` has type `keymapeditor.ProcessedBinding`, which does not implement `Copy`; value moved into function `keymapeditor.remove_keybinding`; consider cloning the value\n    5 | fn invalid(binding ke.ProcessedBinding, context &ke.MutationContext, host &ke.Host) {\n    6 |     ke.remove_keybinding(binding, context, host) or {}\n    7 |     println(binding.mapped) // ERROR\n      |             ~~~~~~~~~~~~~~\n    8 | }\n    9 | fn main() {}"
+        },
+        {
+          "case": "moved_temp_project",
+          "passed": true,
+          "exit_code": 1,
+          "expected_lines": [
+            7
+          ],
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/moved_temp_project.v",
+              "line": 7,
+              "column": 13,
+              "message": "use of moved value: `project`; move occurs because `project` has type `keymapeditor.WeakHandle`, which does not implement `Copy`; value moved into function `keymapeditor.create_temp_buffer`; consider cloning the value"
+            }
+          ],
+          "diagnostic": "build/keymapeditor/ownership_odrzmu3k/moved_temp_project.v:4:4: notice: unused function: `consume`\n    2 | import keymapeditor as ke\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn invalid(project ke.WeakHandle, filesystem ke.NativeHandle, host &ke.Host) {\n    6 |     ke.create_temp_buffer(none, 'args.json', project, filesystem, host) or {}\nbuild/keymapeditor/ownership_odrzmu3k/moved_temp_project.v:5:4: notice: unused function: `invalid`\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n    5 | fn invalid(project ke.WeakHandle, filesystem ke.NativeHandle, host &ke.Host) {\n      |    ~~~~~~~\n    6 |     ke.create_temp_buffer(none, 'args.json', project, filesystem, host) or {}\n    7 |     println(project.id) // ERROR\nbuild/keymapeditor/ownership_odrzmu3k/moved_temp_project.v:7:13: error: use of moved value: `project`; move occurs because `project` has type `keymapeditor.WeakHandle`, which does not implement `Copy`; value moved into function `keymapeditor.create_temp_buffer`; consider cloning the value\n    5 | fn invalid(project ke.WeakHandle, filesystem ke.NativeHandle, host &ke.Host) {\n    6 |     ke.create_temp_buffer(none, 'args.json', project, filesystem, host) or {}\n    7 |     println(project.id) // ERROR\n      |             ~~~~~~~~~~\n    8 | }\n    9 | fn main() {}"
+        },
+        {
+          "case": "moved_language_workspace",
+          "passed": true,
+          "exit_code": 1,
+          "expected_lines": [
+            7
+          ],
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/moved_language_workspace.v",
+              "line": 7,
+              "column": 13,
+              "message": "use of moved value: `workspace`; move occurs because `workspace` has type `keymapeditor.WeakHandle`, which does not implement `Copy`; value moved into function `keymapeditor.load_json_language`; consider cloning the value"
+            }
+          ],
+          "diagnostic": "build/keymapeditor/ownership_odrzmu3k/moved_language_workspace.v:4:4: notice: unused function: `consume`\n    2 | import keymapeditor as ke\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn invalid(workspace ke.WeakHandle, host &ke.Host) {\n    6 |     ke.load_json_language(workspace, host) or {}\nbuild/keymapeditor/ownership_odrzmu3k/moved_language_workspace.v:5:4: notice: unused function: `invalid`\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n    5 | fn invalid(workspace ke.WeakHandle, host &ke.Host) {\n      |    ~~~~~~~\n    6 |     ke.load_json_language(workspace, host) or {}\n    7 |     println(workspace.id) // ERROR\nbuild/keymapeditor/ownership_odrzmu3k/moved_language_workspace.v:7:13: error: use of moved value: `workspace`; move occurs because `workspace` has type `keymapeditor.WeakHandle`, which does not implement `Copy`; value moved into function `keymapeditor.load_json_language`; consider cloning the value\n    5 | fn invalid(workspace ke.WeakHandle, host &ke.Host) {\n    6 |     ke.load_json_language(workspace, host) or {}\n    7 |     println(workspace.id) // ERROR\n      |             ~~~~~~~~~~~~\n    8 | }\n    9 | fn main() {}"
+        },
+        {
+          "case": "moved_detached_request",
+          "passed": true,
+          "exit_code": 1,
+          "expected_lines": [
+            7
+          ],
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/moved_detached_request.v",
+              "line": 7,
+              "column": 13,
+              "message": "use of moved value: `request`; move occurs because `request` has type `keymapeditor.Request`, which does not implement `Copy`; value moved into function `keymapeditor.execute_mutation_request`; consider cloning the value"
+            }
+          ],
+          "diagnostic": "build/keymapeditor/ownership_odrzmu3k/moved_detached_request.v:4:4: notice: unused function: `consume`\n    2 | import keymapeditor as ke\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn invalid(request ke.Request, host &ke.Host) {\n    6 |     completed := ke.execute_mutation_request(request, host)\nbuild/keymapeditor/ownership_odrzmu3k/moved_detached_request.v:5:4: notice: unused function: `invalid`\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n    5 | fn invalid(request ke.Request, host &ke.Host) {\n      |    ~~~~~~~\n    6 |     completed := ke.execute_mutation_request(request, host)\n    7 |     println(request.kind) // ERROR\nbuild/keymapeditor/ownership_odrzmu3k/moved_detached_request.v:7:13: error: use of moved value: `request`; move occurs because `request` has type `keymapeditor.Request`, which does not implement `Copy`; value moved into function `keymapeditor.execute_mutation_request`; consider cloning the value\n    5 | fn invalid(request ke.Request, host &ke.Host) {\n    6 |     completed := ke.execute_mutation_request(request, host)\n    7 |     println(request.kind) // ERROR\n      |             ~~~~~~~~~~~~\n    8 |     println(completed.succeeded)\n    9 | }"
+        },
+        {
+          "case": "moved_editor",
+          "passed": true,
+          "exit_code": 1,
+          "expected_lines": [
+            8
+          ],
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/moved_editor.v",
+              "line": 8,
+              "column": 13,
+              "message": "use of moved value: `editor`; move occurs because `editor` has type `keymapeditor.KeymapEditor`, which does not implement `Copy`; value moved into function `take`; consider cloning the value"
+            }
+          ],
+          "diagnostic": "build/keymapeditor/ownership_odrzmu3k/moved_editor.v:4:4: notice: unused function: `consume`\n    2 | import keymapeditor as ke\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn take(editor ke.KeymapEditor) { println(editor.show_hover_menus) }\n    6 | fn invalid(editor ke.KeymapEditor) {\nbuild/keymapeditor/ownership_odrzmu3k/moved_editor.v:6:4: notice: unused function: `invalid`\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n    5 | fn take(editor ke.KeymapEditor) { println(editor.show_hover_menus) }\n    6 | fn invalid(editor ke.KeymapEditor) {\n      |    ~~~~~~~\n    7 |     take(editor)\n    8 |     println(editor.show_hover_menus) // ERROR\nbuild/keymapeditor/ownership_odrzmu3k/moved_editor.v:8:13: error: use of moved value: `editor`; move occurs because `editor` has type `keymapeditor.KeymapEditor`, which does not implement `Copy`; value moved into function `take`; consider cloning the value\n    6 | fn invalid(editor ke.KeymapEditor) {\n    7 |     take(editor)\n    8 |     println(editor.show_hover_menus) // ERROR\n      |             ~~~~~~~~~~~~~~~~~~~~~~~\n    9 | }\n   10 | fn main() {}"
+        }
+      ],
+      "native_library": "build/libkeymapeditor.so"
+    },
+    {
+      "rank": 53,
+      "module": "migrator",
+      "upstream": {
+        "rank": 53,
+        "repository": "https://github.com/zed-industries/zed",
+        "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+        "path": "crates/migrator/src/migrator.rs",
+        "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/migrator/src/migrator.rs",
+        "blob_sha": "955938d3952b41cb5b48bf9520e9b0ef1c447074",
+        "sha256": "39ae79bca2fadc6120ce552447743721d3975e7d529106e1f3aa9f94c1aa3613",
+        "bytes": 166662,
+        "lines": 5423,
+        "production_sections": [
+          {
+            "start_line": 1,
+            "end_line": 390
+          }
+        ],
+        "production_lines": 390,
+        "production_bytes": 14125,
+        "production_functions": 4,
+        "production_comments": 19,
+        "production_macros": 31,
+        "excluded_inline_test_modules": [
+          {
+            "start_line": 391,
+            "end_line": 5423
+          }
+        ],
+        "excluded_test_helpers": 0,
+        "license": "GPL-3.0-or-later",
+        "license_source": "crates/migrator/Cargo.toml"
+      },
+      "regression_functions": [
+        "test_all_migration_scenarios_release_every_native_resource"
+      ],
+      "regression_count": 1,
+      "nested_scenario_functions": [
+        "scenario_catalog_query_initialization_and_cache",
+        "scenario_tree_sort_overlap_and_match_dispatch",
+        "scenario_empty_range_boundary_and_unicode_owned_result",
+        "scenario_noop_edits_log_and_none",
+        "scenario_json_edit_order_and_once_only_indent",
+        "scenario_final_filter_and_unicode_blank_early_return",
+        "scenario_tree_to_blank_discards_earlier_change",
+        "scenario_plan_retains_query_owners_after_engine_drops",
+        "scenario_error_cleanup_and_missing_adapter",
+        "scenario_json_semantic_equality_and_deep_clone"
+      ],
+      "nested_scenario_count": 10,
+      "native_regression_output": "migrator native resources: acquired=74, released=74\n",
+      "ownership_cases": [
+        {
+          "case": "positive",
+          "passed": true,
+          "exit_code": 0,
+          "expected_lines": [],
+          "expected_diagnostic": null,
+          "diagnostics": [],
+          "diagnostic": ""
+        },
+        {
+          "case": "moved_edit_batch",
+          "passed": true,
+          "exit_code": 1,
+          "expected_lines": [
+            14
+          ],
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/migrator/ownership_ubv7zgl0/moved_edit_batch.v",
+              "line": 14,
+              "column": 13,
+              "message": "use of moved value: `batch`; move occurs because `batch` has type `migrator.EditBatch`, which does not implement `Copy`; value moved into function `migrator.apply_tree_edits`; consider cloning the value"
+            }
+          ],
+          "diagnostic": "build/migrator/ownership_ubv7zgl0/moved_edit_batch.v:4:4: notice: unused function: `take_handle`\n    2 | import migrator as m\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~~~~~\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\nbuild/migrator/ownership_ubv7zgl0/moved_edit_batch.v:5:4: notice: unused function: `take_result`\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n      |    ~~~~~~~~~~~\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\nbuild/migrator/ownership_ubv7zgl0/moved_edit_batch.v:6:4: notice: unused function: `take_text`\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n      |    ~~~~~~~~~\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\nbuild/migrator/ownership_ubv7zgl0/moved_edit_batch.v:7:4: notice: unused function: `take_plan`\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n      |    ~~~~~~~~~\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n    9 | fn main() {\nbuild/migrator/ownership_ubv7zgl0/moved_edit_batch.v:8:4: notice: unused function: `take_engine`\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n      |    ~~~~~~~~~~~\n    9 | fn main() {\n   10 |     text := 'abc'.to_owned()\nbuild/migrator/ownership_ubv7zgl0/moved_edit_batch.v:14:13: error: use of moved value: `batch`; move occurs because `batch` has type `migrator.EditBatch`, which does not implement `Copy`; value moved into function `migrator.apply_tree_edits`; consider cloning the value\n   12 |     host := m.Host{}\n   13 |     _ = m.apply_tree_edits(&text, batch, &host) or { panic(err) }\n   14 |     println(batch.values[0].replacement) // INVALID_OWNER_USE\n      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~\n   15 | }"
+        },
+        {
+          "case": "moved_native_query_owner",
+          "passed": true,
+          "exit_code": 1,
+          "expected_lines": [
+            12
+          ],
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/migrator/ownership_ubv7zgl0/moved_native_query_owner.v",
+              "line": 12,
+              "column": 29,
+              "message": "use of moved value: `owner`; move occurs because `owner` has type `migrator.NativeHandle`, which does not implement `Copy`; value moved into function `take_handle`; consider cloning the value"
+            },
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/migrator/ownership_ubv7zgl0/moved_native_query_owner.v",
+              "line": 12,
+              "column": 28,
+              "message": "use of moved value: `owner`; move occurs because `owner` has type `migrator.NativeHandle`, which does not implement `Copy`; value moved into function `take_handle`; consider cloning the value"
+            }
+          ],
+          "diagnostic": "build/migrator/ownership_ubv7zgl0/moved_native_query_owner.v:5:4: notice: unused function: `take_result`\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n      |    ~~~~~~~~~~~\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\nbuild/migrator/ownership_ubv7zgl0/moved_native_query_owner.v:6:4: notice: unused function: `take_text`\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n      |    ~~~~~~~~~\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\nbuild/migrator/ownership_ubv7zgl0/moved_native_query_owner.v:7:4: notice: unused function: `take_plan`\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n      |    ~~~~~~~~~\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n    9 | fn main() {\nbuild/migrator/ownership_ubv7zgl0/moved_native_query_owner.v:8:4: notice: unused function: `take_engine`\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n      |    ~~~~~~~~~~~\n    9 | fn main() {\n   10 |     owner := m.new_native_handle(1, .query, release)\nbuild/migrator/ownership_ubv7zgl0/moved_native_query_owner.v:12:29: error: use of moved value: `owner`; move occurs because `owner` has type `migrator.NativeHandle`, which does not implement `Copy`; value moved into function `take_handle`; consider cloning the value\n   10 |     owner := m.new_native_handle(1, .query, release)\n   11 |     take_handle(owner)\n   12 |     println(m.strong_count(&owner)) // INVALID_OWNER_USE\n      |                             ~~~~~\n   13 | }\nbuild/migrator/ownership_ubv7zgl0/moved_native_query_owner.v:12:28: error: use of moved value: `owner`; move occurs because `owner` has type `migrator.NativeHandle`, which does not implement `Copy`; value moved into function `take_handle`; consider cloning the value\n   10 |     owner := m.new_native_handle(1, .query, release)\n   11 |     take_handle(owner)\n   12 |     println(m.strong_count(&owner)) // INVALID_OWNER_USE\n      |                            ~~~~~~\n   13 | }"
+        },
+        {
+          "case": "moved_migration_result",
+          "passed": true,
+          "exit_code": 1,
+          "expected_lines": [
+            15
+          ],
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/migrator/ownership_ubv7zgl0/moved_migration_result.v",
+              "line": 15,
+              "column": 13,
+              "message": "use of moved value: `result`; move occurs because `result` has type `migrator.MigrationResult`, which does not implement `Copy`; value moved into function `take_result`; consider cloning the value"
+            }
+          ],
+          "diagnostic": "build/migrator/ownership_ubv7zgl0/moved_migration_result.v:4:4: notice: unused function: `take_handle`\n    2 | import migrator as m\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~~~~~\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\nbuild/migrator/ownership_ubv7zgl0/moved_migration_result.v:6:4: notice: unused function: `take_text`\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n      |    ~~~~~~~~~\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\nbuild/migrator/ownership_ubv7zgl0/moved_migration_result.v:7:4: notice: unused function: `take_plan`\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n      |    ~~~~~~~~~\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n    9 | fn main() {\nbuild/migrator/ownership_ubv7zgl0/moved_migration_result.v:8:4: notice: unused function: `take_engine`\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n      |    ~~~~~~~~~~~\n    9 | fn main() {\n   10 |     text := 'abc'.to_owned()\nbuild/migrator/ownership_ubv7zgl0/moved_migration_result.v:15:13: error: use of moved value: `result`; move occurs because `result` has type `migrator.MigrationResult`, which does not implement `Copy`; value moved into function `take_result`; consider cloning the value\n   13 |     result := m.apply_tree_edits(&text, batch, &host) or { panic(err) }\n   14 |     take_result(result)\n   15 |     println(result.text) // INVALID_OWNER_USE\n      |             ~~~~~~~~~~~\n   16 | }"
+        },
+        {
+          "case": "move_borrowed_migration_input",
+          "passed": true,
+          "exit_code": 1,
+          "expected_lines": [
+            12
+          ],
+          "expected_diagnostic": "borrowed|borrow",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/migrator/ownership_ubv7zgl0/move_borrowed_migration_input.v",
+              "line": 12,
+              "column": 15,
+              "message": "cannot move `text` because it is borrowed by `read`"
+            }
+          ],
+          "diagnostic": "build/migrator/ownership_ubv7zgl0/move_borrowed_migration_input.v:4:4: notice: unused function: `take_handle`\n    2 | import migrator as m\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~~~~~\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\nbuild/migrator/ownership_ubv7zgl0/move_borrowed_migration_input.v:5:4: notice: unused function: `take_result`\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n      |    ~~~~~~~~~~~\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\nbuild/migrator/ownership_ubv7zgl0/move_borrowed_migration_input.v:7:4: notice: unused function: `take_plan`\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n      |    ~~~~~~~~~\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n    9 | fn main() {\nbuild/migrator/ownership_ubv7zgl0/move_borrowed_migration_input.v:8:4: notice: unused function: `take_engine`\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n      |    ~~~~~~~~~~~\n    9 | fn main() {\n   10 |     text := 'abc'.to_owned()\nbuild/migrator/ownership_ubv7zgl0/move_borrowed_migration_input.v:12:15: error: cannot move `text` because it is borrowed by `read`\n   10 |     text := 'abc'.to_owned()\n   11 |     read := &text\n   12 |     take_text(text) // INVALID_OWNER_USE\n      |               ~~~~\n   13 |     host := m.Host{}\n   14 |     _ = m.apply_tree_edits(read, m.EditBatch{}, &host) or { panic(err) }"
+        },
+        {
+          "case": "move_borrowed_prepared_plan",
+          "passed": true,
+          "exit_code": 1,
+          "expected_lines": [
+            12
+          ],
+          "expected_diagnostic": "borrowed|borrow",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/migrator/ownership_ubv7zgl0/move_borrowed_prepared_plan.v",
+              "line": 12,
+              "column": 15,
+              "message": "cannot move `plan` because it is borrowed by `read`"
+            }
+          ],
+          "diagnostic": "build/migrator/ownership_ubv7zgl0/move_borrowed_prepared_plan.v:4:4: notice: unused function: `take_handle`\n    2 | import migrator as m\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~~~~~\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\nbuild/migrator/ownership_ubv7zgl0/move_borrowed_prepared_plan.v:5:4: notice: unused function: `take_result`\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n      |    ~~~~~~~~~~~\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\nbuild/migrator/ownership_ubv7zgl0/move_borrowed_prepared_plan.v:6:4: notice: unused function: `take_text`\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n      |    ~~~~~~~~~\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\nbuild/migrator/ownership_ubv7zgl0/move_borrowed_prepared_plan.v:8:4: notice: unused function: `take_engine`\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n      |    ~~~~~~~~~~~\n    9 | fn main() {\n   10 |     plan := m.PreparedPlan{}\nbuild/migrator/ownership_ubv7zgl0/move_borrowed_prepared_plan.v:12:15: error: cannot move `plan` because it is borrowed by `read`\n   10 |     plan := m.PreparedPlan{}\n   11 |     read := &plan\n   12 |     take_plan(plan) // INVALID_OWNER_USE\n      |               ~~~~\n   13 |     text := ''.to_owned()\n   14 |     host := m.Host{}"
+        },
+        {
+          "case": "moved_migrator_cache",
+          "passed": true,
+          "exit_code": 1,
+          "expected_lines": [
+            12
+          ],
+          "expected_diagnostic": "use of moved value",
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/migrator/ownership_ubv7zgl0/moved_migrator_cache.v",
+              "line": 12,
+              "column": 35,
+              "message": "use of moved value: `engine`; move occurs because `engine` has type `migrator.Migrator`, which does not implement `Copy`; value moved into function `take_engine`; consider cloning the value"
+            },
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/migrator/ownership_ubv7zgl0/moved_migrator_cache.v",
+              "line": 12,
+              "column": 34,
+              "message": "use of moved value: `engine`; move occurs because `engine` has type `migrator.Migrator`, which does not implement `Copy`; value moved into function `take_engine`; consider cloning the value"
+            }
+          ],
+          "diagnostic": "build/migrator/ownership_ubv7zgl0/moved_migrator_cache.v:4:4: notice: unused function: `take_handle`\n    2 | import migrator as m\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~~~~~\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\nbuild/migrator/ownership_ubv7zgl0/moved_migrator_cache.v:5:4: notice: unused function: `take_result`\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n      |    ~~~~~~~~~~~\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\nbuild/migrator/ownership_ubv7zgl0/moved_migrator_cache.v:6:4: notice: unused function: `take_text`\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n      |    ~~~~~~~~~\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\nbuild/migrator/ownership_ubv7zgl0/moved_migrator_cache.v:7:4: notice: unused function: `take_plan`\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n      |    ~~~~~~~~~\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n    9 | fn main() {\nbuild/migrator/ownership_ubv7zgl0/moved_migrator_cache.v:12:35: error: use of moved value: `engine`; move occurs because `engine` has type `migrator.Migrator`, which does not implement `Copy`; value moved into function `take_engine`; consider cloning the value\n   10 |     engine := m.new_migrator(m.Host{})\n   11 |     take_engine(engine)\n   12 |     println(m.cached_query_count(&engine)) // INVALID_OWNER_USE\n      |                                   ~~~~~~\n   13 | }\nbuild/migrator/ownership_ubv7zgl0/moved_migrator_cache.v:12:34: error: use of moved value: `engine`; move occurs because `engine` has type `migrator.Migrator`, which does not implement `Copy`; value moved into function `take_engine`; consider cloning the value\n   10 |     engine := m.new_migrator(m.Host{})\n   11 |     take_engine(engine)\n   12 |     println(m.cached_query_count(&engine)) // INVALID_OWNER_USE\n      |                                  ~~~~~~~\n   13 | }"
+        }
+      ],
+      "native_library": "build/libmigrator.so"
+    },
+    {
+      "rank": 55,
+      "module": "collabpanel",
+      "upstream": {
+        "repository": "https://github.com/zed-industries/zed",
+        "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+        "path": "crates/collab_ui/src/collab_panel.rs",
+        "rank": 55,
+        "rank_file": "top50.txt",
+        "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/collab_ui/src/collab_panel.rs",
+        "blob_sha": "7a2dc03df1e8d0565c223782bd2a0147ce8a2627",
+        "sha256": "0561ede87df79f95eac8353ac85c38fd6e213fa740b0573d29732db00d54cc05",
+        "bytes": 164693,
+        "lines": 4346,
+        "production_sections": [
+          {
+            "start_line": 1,
+            "end_line": 4346
+          }
+        ],
+        "production_lines": 4346,
+        "production_bytes": 164693,
+        "production_function_entries": 118,
+        "production_functions": 118,
+        "excluded_test_helpers": 1,
+        "production_comments": 27,
+        "production_macros": 37,
+        "excluded_test_macros": 11,
+        "excluded_inline_test_modules": [],
+        "license": "GPL-3.0-or-later",
+        "license_evidence": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/collab_ui/Cargo.toml",
+        "supplemental_sources": [
+          {
+            "path": "crates/zed/src/main.rs",
+            "blob_sha": "b9eb541d878915ce04e6dc9f65eab77516ae276f",
+            "lines": [
+              391,
+              395
+            ],
+            "purpose": "Production session IDs originate as Uuid::new_v4().to_string().",
+            "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+            "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/zed/src/main.rs"
+          },
+          {
+            "path": "crates/session/src/session.rs",
+            "blob_sha": "2c9d340913e4d951a55f0a66fec5d9b203ed56cc",
+            "lines": [
+              [
+                58,
+                60
+              ],
+              [
+                117,
+                119
+              ]
+            ],
+            "purpose": "Session/AppSession return unchanged IDs; Session::new itself accepts arbitrary strings.",
+            "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+            "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/session/src/session.rs"
+          },
+          {
+            "path": "crates/workspace/src/workspace.rs",
+            "blob_sha": "07517c27a66c9c0045fb613804dddc4decfb06de",
+            "lines": [
+              [
+                2057,
+                2057
+              ],
+              [
+                7818,
+                7820
+              ]
+            ],
+            "purpose": "Workspace copies and returns the session ID.",
+            "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+            "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/workspace/src/workspace.rs"
+          },
+          {
+            "path": "crates/ui/src/styles/units.rs",
+            "blob_sha": "e5e22c4a4921c4299cd8d014911d88191d451e71",
+            "sha256": "4e41d37c8071f55975f57b23ff7ba4f4cf0b9f9a4a987a0ce4944817e83af591",
+            "lines": [
+              [
+                4,
+                4
+              ],
+              [
+                13,
+                15
+              ]
+            ],
+            "purpose": "rems_from_px divides by a 16px base rem size.",
+            "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+            "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/ui/src/styles/units.rs"
+          },
+          {
+            "path": "crates/gpui/src/platform/scap_screen_capture.rs",
+            "blob_sha": "797e19ba23f715c372d76fd349577dde16a66f6f",
+            "sha256": "b6492678395e5a9a3335fd6babaa60192dc5b971efd32f896e33fb8fbbd7e484",
+            "lines": [
+              18,
+              20
+            ],
+            "purpose": "Screen capture enumeration returns native Rc<dyn ScreenCaptureSource> owners.",
+            "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+            "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui/src/platform/scap_screen_capture.rs"
+          },
+          {
+            "path": "crates/gpui/src/app/context.rs",
+            "blob_sha": "aba73617e38c094b09fe21e5b9fce6f449b48bc3",
+            "sha256": "66f967fb132e67ab415ee2d05f09a9a953533d185dd6e13cfef5ce1015d1d090",
+            "lines": [
+              [
+                225,
+                234
+              ],
+              [
+                649,
+                656
+              ]
+            ],
+            "purpose": "spawn/spawn_in pass WeakEntity<T> to asynchronous closures.",
+            "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+            "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/gpui/src/app/context.rs"
+          }
+        ]
+      },
+      "regression_functions": [
+        "test_collab_panel_behavior_and_lifetimes"
+      ],
+      "regression_count": 1,
+      "nested_scenario_functions": [
+        "scenario_arc_missing_adapters",
+        "scenario_empty_and_load",
+        "scenario_entries_filter_favorites_call",
+        "scenario_selection_scrolling_and_editors",
+        "scenario_persistence_cancellation_and_favorites",
+        "scenario_actions_and_actual_completions",
+        "scenario_menus_render_and_captured_contacts",
+        "scenario_notifications_toasts_and_dedup",
+        "scenario_detached_and_attached_lifetimes",
+        "scenario_workspace_deferred_sources_and_navigation",
+        "scenario_expired_room_releases_sources",
+        "scenario_expired_panel_success_continuations"
+      ],
+      "nested_scenario_count": 12,
+      "native_regression_output": "collabpanel: 12 scenarios; native acquisitions=445, releases=445\n",
+      "ownership_cases": [
+        {
+          "case": "positive",
+          "status": "accepted",
+          "exit_code": 0,
+          "diagnostics": []
+        },
+        {
+          "case": "moved_work",
+          "status": "rejected",
+          "expected_line": 8,
+          "expected_diagnostic": "use of moved value",
+          "exit_code": 1,
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/moved_work.v",
+              "line": 8,
+              "column": 41,
+              "message": "use of moved value: `request`; move occurs because `request` has type `collabpanel.Work`, which does not implement `Copy`; value moved into function `collabpanel.dispatch_work`; consider cloning the value"
+            },
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/moved_work.v",
+              "line": 8,
+              "column": 40,
+              "message": "use of moved value: `request`; move occurs because `request` has type `collabpanel.Work`, which does not implement `Copy`; value moved into function `collabpanel.dispatch_work`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "borrowed_work_move",
+          "status": "rejected",
+          "expected_line": 8,
+          "expected_diagnostic": "borrowed",
+          "exit_code": 1,
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/borrowed_work_move.v",
+              "line": 8,
+              "column": 28,
+              "message": "cannot move `request.strong[0]` because `request` is borrowed by `borrowed`"
+            },
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/borrowed_work_move.v",
+              "line": 8,
+              "column": 28,
+              "message": "cannot move `request` because it is borrowed by `borrowed`"
+            }
+          ]
+        },
+        {
+          "case": "moved_capture_sources",
+          "status": "rejected",
+          "expected_line": 9,
+          "expected_diagnostic": "use of moved value",
+          "exit_code": 1,
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/moved_capture_sources.v",
+              "line": 9,
+              "column": 10,
+              "message": "use of moved value: `sources`; move occurs because `sources` has type `collabpanel.ScreenSources`, which does not implement `Copy`; value moved into function `collabpanel.complete_capture_sources`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "moved_snapshot",
+          "status": "rejected",
+          "expected_line": 13,
+          "expected_diagnostic": "use of moved value",
+          "exit_code": 1,
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/moved_snapshot.v",
+              "line": 13,
+              "column": 10,
+              "message": "use of moved value: `snapshot`; move occurs because `snapshot` has type `collabpanel.Snapshot`, which does not implement `Copy`; value moved into function `collabpanel.new_panel`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "moved_resources",
+          "status": "rejected",
+          "expected_line": 13,
+          "expected_diagnostic": "use of moved value",
+          "exit_code": 1,
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/moved_resources.v",
+              "line": 13,
+              "column": 36,
+              "message": "use of moved value: `value.client`; move occurs because `value.client` has type `collabpanel.NativeHandle`, which does not implement `Copy`; value moved into function `collabpanel.new_panel`; consider cloning the value"
+            },
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/moved_resources.v",
+              "line": 13,
+              "column": 35,
+              "message": "use of moved value: `value.client`; move occurs because `value.client` has type `collabpanel.NativeHandle`, which does not implement `Copy`; value moved into function `collabpanel.new_panel`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "moved_native_owner",
+          "status": "rejected",
+          "expected_line": 9,
+          "expected_diagnostic": "use of moved value",
+          "exit_code": 1,
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/moved_native_owner.v",
+              "line": 9,
+              "column": 36,
+              "message": "use of moved value: `value`; move occurs because `value` has type `collabpanel.NativeHandle`, which does not implement `Copy`; value moved to `request.strong[0]`; consider cloning the value"
+            },
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/moved_native_owner.v",
+              "line": 9,
+              "column": 35,
+              "message": "use of moved value: `value`; move occurs because `value` has type `collabpanel.NativeHandle`, which does not implement `Copy`; value moved to `request.strong[0]`; consider cloning the value"
+            }
+          ]
+        },
+        {
+          "case": "borrowed_native_move",
+          "status": "rejected",
+          "expected_line": 8,
+          "expected_diagnostic": "borrowed",
+          "exit_code": 1,
+          "diagnostics": [
+            {
+              "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/borrowed_native_move.v",
+              "line": 8,
+              "column": 45,
+              "message": "cannot move `value` because it is borrowed by `borrowed`"
+            }
+          ]
+        }
+      ],
+      "native_library": "build/libcollabpanel.so"
+    }
+  ],
+  "checks": [
+    {
+      "name": "formatting",
+      "command": "v fmt -verify keymapeditor/*.v migrator/*.v collabpanel/*.v examples/ranks_51_53_55/main.v",
+      "exit_code": 0,
+      "duration_seconds": 4.328,
+      "output": ""
+    },
+    {
+      "name": "repository_source_coverage",
+      "command": "python3 scripts/check_translation.py",
+      "exit_code": 0,
+      "duration_seconds": 1.593,
+      "output": "acpthread: 431 production function mappings present; 4 test helpers excluded.\nconversation: 140 production function mappings present; 3 test helpers excluded.\nworkspace: 393 production function mappings and 30 interface declarations present; 5 test helpers excluded.\nlspstore: 383 production function mappings present; 8 test helpers excluded.\nlspstore: all 421 production-prefix comments preserved.\ngitpanel: 329 production function mappings present; 4 test helpers excluded.\ngitpanel: all 280 production-prefix comments preserved.\nthread_view: 315 production function mappings present; 7 test helpers excluded.\nthread_view: all 376 source-prefix comments preserved.\nagentpanel: 238 production function mappings present; 14 test helpers excluded.\nagentpanel: all 233 source-prefix comments preserved.\neditorelement: 168 production function mappings present; 0 test helpers excluded.\neditorelement: all 262 production-prefix comments preserved.\nsettingspage: 124 production function mappings present; 0 test helpers excluded.\nsettingspage: all 24 production-prefix comments and concatenation macro preserved.\ngitstore: 386 production function mappings present; 6 test helpers excluded.\ngitstore: all 304 production comments preserved, including the production suffix.\noutlinepanel: 143 production function mappings present; 0 test helpers excluded.\noutlinepanel: all 31 production comments and the 18-action macro preserved.\neditorcore: 491 production function mappings and 26 interface declarations present; 6 test helpers excluded.\neditorcore: all 349 source comments preserved.\ngpuiwindow: 432 production function mappings and 1 interface declarations present; 15 test helpers excluded.\ngpuiwindow: all 1,124 production-prefix comments preserved.\nnativeagent: 143 production function mappings and 2 interface declarations present; 1 test helpers excluded.\nnativeagent: all 342 production comments preserved, including the production suffix.\nacpv1: 93 production function mappings present; 1 test helpers excluded.\nacpv1: all 55 comments preserved, including the production suffix.\ndevcontainer: 80 production function mappings present; 0 test helpers excluded.\ndevcontainer: all 158 production comments preserved; inline tests excluded.\nzedapp: 58 production function mappings and 1 interface declarations present; 0 test helpers excluded.\nzedapp: all 89 production comments and 17 action declarations preserved.\nworkspacepane: 165 production function mappings present; 0 test helpers excluded.\nworkspacepane: all 148 source comments, test exclusions and 23 macro mappings preserved.\nacpv2: 84 production function mappings present; 0 test helpers excluded.\nacpv2: all 30 source comments, test exclusions and 0 macro mappings preserved.\ngitgraph: 151 production function mappings present; 7 test helpers excluded.\ngitgraph: all 109 source comments, test exclusions and 7 macro mappings preserved.\nagentthread: 271 production function mappings and 20 interface declarations present; 18 test helpers excluded.\nagentthread: all 569 source comments preserved; inline tests excluded.\nmarkdownview: 210 production function mappings present; 3 test helpers excluded.\nmarkdownview: all 176 source comments preserved; inline tests excluded.\nprojectsearch: 127 production function mappings present; 2 test helpers excluded.\nprojectsearch: all 63 source comments preserved; inline tests excluded.\nprojectpanel: 198 production function mappings present; 0 test helpers excluded.\nprojectpanel: all 249 source comments, test exclusions and 1 macro mappings preserved.\nsidebar: 204 production function mappings present; 2 test helpers excluded.\nsidebar: all 260 source comments, test exclusions and 2 macro mappings preserved.\nmultibuffer: 413 production function mappings and 8 interface declarations present; 11 test helpers excluded.\nmultibuffer: all 187 source comments, test exclusions and 5 macro mappings preserved.\nworktree: 304 production function mappings present; 14 test helpers excluded.\nworktree: all 450 source comments, test exclusions and 0 macro mappings preserved.\nsettingsui: 137 production function mappings and 7 interface declarations present; 0 test helpers excluded.\nsettingsui: all 189 source comments, test exclusions and 2 macro mappings preserved.\nworkspacepersistence: 92 production function mappings present; 1 test helpers excluded.\nworkspacepersistence: all 97 source comments, test exclusions and 120 macro mappings preserved.\nbedrock: 101 production function mappings present; 0 test helpers excluded.\nbedrock: all 190 source comments, test exclusions and 0 macro mappings preserved.\nzetaprompt: 104 production function mappings present; 0 test helpers excluded.\nzetaprompt: all 284 source comments, test exclusions and 0 macro mappings preserved.\nblockmap: 97 production function mappings present; 1 test helpers excluded.\nblockmap: all 83 source comments, test exclusions and 1 macro mappings preserved.\nlanguagebuffer: 251 production function mappings and 12 interface declarations present; 17 test helpers excluded.\nlanguagebuffer: all 535 source comments, test exclusions and 0 macro mappings preserved.\nlspcommand: 319 production function mappings and 9 interface declarations present; 0 test helpers excluded.\nlspcommand: all 40 source comments, test exclusions and 0 macro mappings preserved.\neditorsplit: 79 production function mappings present; 8 test helpers excluded.\neditorsplit: all 40 source comments, test exclusions and 0 macro mappings preserved.\nbuffersearch: 71 production function mappings present; 0 test helpers excluded.\nbuffersearch: all 24 source comments, test exclusions and 3 macro mappings preserved.\ndisplaymap: 146 production function mappings and 1 interface declarations present; 4 test helpers excluded.\ndisplaymap: all 159 source comments, test exclusions and 10 macro mappings preserved.\nvimmotion: 72 production function mappings present; 0 test helpers excluded.\nvimmotion: all 149 source comments, test exclusions and 8 macro mappings preserved.\nmarkdownpreview: 97 production function mappings present; 0 test helpers excluded.\nmarkdownpreview: all 38 source comments, test exclusions and 17 macro mappings preserved.\nopenaicompletion: 37 production function mappings present; 0 test helpers excluded.\nopenaicompletion: all 29 source comments, test exclusions and 0 macro mappings preserved.\nhoverpopover: 43 production function mappings present; 0 test helpers excluded.\nhoverpopover: all 35 source comments, test exclusions and 13 macro mappings preserved.\nvimhelix: 50 production function mappings present; 0 test helpers excluded.\nvimhelix: all 117 source comments, test exclusions and 4 macro mappings preserved.\nkeymapeditor: 146 production function mappings present; 0 test helpers excluded.\nkeymapeditor: all 57 source comments, test exclusions and 61 macro mappings preserved.\nmacoswindow: 206 production function mappings present; 1 test helpers excluded.\nmacoswindow: all 289 source comments, test exclusions and 428 macro mappings preserved.\nmigrator: 4 production function mappings present; 0 test helpers excluded.\nmigrator: all 19 source comments, test exclusions and 31 macro mappings preserved.\nthreadmetadatastore: 78 production function mappings present; 3 test helpers excluded.\nthreadmetadatastore: all 144 source comments, test exclusions and 20 macro mappings preserved.\ncollabpanel: 118 production function mappings present; 1 test helpers excluded.\ncollabpanel: all 27 source comments, test exclusions and 37 macro mappings preserved.\nbufferdiff: 86 production function mappings and 3 interface declarations present; 11 test helpers excluded.\nbufferdiff: all 105 source comments, test exclusions and 23 macro mappings preserved.\ncontextmenu: 93 production function mappings present; 0 test helpers excluded.\ncontextmenu: all 67 source comments, test exclusions and 14 macro mappings preserved.\ngpuilist: 75 production function mappings present; 0 test helpers excluded.\ngpuilist: all 184 source comments, test exclusions and 7 macro mappings preserved.\n"
+    },
+    {
+      "name": "pinned_source_and_sql_audit",
+      "command": "python3 scripts/audit_ranks_51_53_55.py /path/to/pinned/zed",
+      "exit_code": 0,
+      "duration_seconds": 0.954,
+      "output": "keymapeditor: 146 production function mappings present; 0 test helpers excluded.\nkeymapeditor: all 57 source comments, test exclusions and 61 macro mappings preserved.\nrank 51: exact pinned source, functions, comments and V declarations agree\nmigrator: 4 production function mappings present; 0 test helpers excluded.\nmigrator: all 19 source comments, test exclusions and 31 macro mappings preserved.\nrank 53: exact pinned source, functions, comments and V declarations agree\ncollabpanel: 118 production function mappings present; 1 test helpers excluded.\ncollabpanel: all 27 source comments, test exclusions and 37 macro mappings preserved.\nrank 55: exact pinned source, functions, comments and V declarations agree\nkeymapeditor SQL: exact migration and queries; item uniqueness, workspace lookup, replacement, strict types and cascade passed\nmigrator registry: exact 7 keymap stages, 39 settings stages and 26 lazy-query definitions passed\n"
+    },
+    {
+      "name": "native_modules_and_combined_example",
+      "command": "V_COMPILER=/absolute/path/to/v_ownership ./scripts/build_ranks_51_53_55.sh",
+      "exit_code": 0,
+      "duration_seconds": 37.251,
+      "output": "keymap search: keystroke=true, exact=true\nmigration stages: 7 keymap, 39 settings\nmigrated configuration: {\"new\": true}\ncollaboration view visible: true\n"
+    },
+    {
+      "name": "keymapeditor_regressions",
+      "command": "V_COMPILER=/absolute/path/to/v_ownership ./scripts/test_keymapeditor.sh",
+      "exit_code": 0,
+      "duration_seconds": 3.326,
+      "output": "keymapeditor: 16 behavior/ownership scenarios; 283 native acquisitions and 283 final releases\n"
+    },
+    {
+      "name": "keymapeditor_ownership",
+      "command": "V_COMPILER=/absolute/path/to/v_ownership python3 scripts/check_keymapeditor_ownership.py",
+      "exit_code": 0,
+      "duration_seconds": 17.255,
+      "output": "keymapeditor: positive control and ten public ownership rejection cases passed\n"
+    },
+    {
+      "name": "migrator_regressions",
+      "command": "V_COMPILER=/absolute/path/to/v_ownership ./scripts/test_migrator.sh",
+      "exit_code": 0,
+      "duration_seconds": 2.603,
+      "output": "migrator native resources: acquired=74, released=74\nmigrator: ten source behavior and resource lifetime scenarios passed\n"
+    },
+    {
+      "name": "migrator_ownership",
+      "command": "V_COMPILER=/absolute/path/to/v_ownership python3 scripts/check_migrator_ownership.py",
+      "exit_code": 0,
+      "duration_seconds": 9.249,
+      "output": "migrator: positive control and six public ownership rejection cases passed\n"
+    },
+    {
+      "name": "collabpanel_regressions",
+      "command": "V_COMPILER=/absolute/path/to/v_ownership ./scripts/test_collabpanel.sh",
+      "exit_code": 0,
+      "duration_seconds": 6.312,
+      "output": "collabpanel: 12 scenarios; native acquisitions=445, releases=445\n"
+    },
+    {
+      "name": "collabpanel_ownership",
+      "command": "V_COMPILER=/absolute/path/to/v_ownership python3 scripts/check_collabpanel_ownership.py",
+      "exit_code": 0,
+      "duration_seconds": 24.747,
+      "output": "collabpanel: positive ownership fixture and 7 exact-location rejection fixtures passed\n"
+    },
+    {
+      "name": "address_sanitizer",
+      "command": "V_COMPILER=/absolute/path/to/v_ownership ./scripts/sanitize_ranks_51_53_55.sh",
+      "exit_code": 0,
+      "duration_seconds": 32.052,
+      "output": "keymapeditor: 16 behavior/ownership scenarios; 283 native acquisitions and 283 final releases\nkeymapeditor/keymap_editor_test: AddressSanitizer passed\nmigrator native resources: acquired=74, released=74\nmigrator/migrator_test: AddressSanitizer passed\ncollabpanel: 12 scenarios; native acquisitions=445, releases=445\ncollabpanel/collab_panel_test: AddressSanitizer passed\n"
+    },
+    {
+      "name": "diff_whitespace",
+      "command": "git diff HEAD --check",
+      "exit_code": 0,
+      "duration_seconds": 0.006,
+      "output": ""
+    }
+  ],
+  "validated_v_source_sha256": {
+    "collabpanel/actions.v": "0ca190d13f350df44b875c256a3147e815a26a06a290ab74adcc777ef034e4dd",
+    "collabpanel/adapters.v": "6f6811d3d0e4ba8dab3645bba355b4247d989ee1ed60a79a53ed75ad30bc7b9f",
+    "collabpanel/collab_panel_test.v": "3f023feb5fa6115d119d909b38b909514535a6c67ea26fdbef91e2b4409288ec",
+    "collabpanel/core.v": "5deca7843ec540b8a81d61757e0dd281b74a4d8db82b8a7288637556dd21d32e",
+    "collabpanel/entries.v": "d61494d29fd76da50f330c4393732f01bc81e9cd236e5b95f6ed6b7443e073de",
+    "collabpanel/menus.v": "f42683d7ffe1e5b7a78b63cc05298764fabd675dc083e8781b8473f421491761",
+    "collabpanel/notifications.v": "6897dd6341df464f3761a25f72d2bf060c0d315670f04d4ec010371e9f0d7a2c",
+    "collabpanel/ownership.v": "cbc237849bc5838d1ad60f589e93264fb7198b74111c5306ef7f1a9a527c3c98",
+    "collabpanel/render.v": "9b3e5a4e3d820b37ea1c772115961aeceeaa583483df11e6fd4e11be37f0dd15",
+    "collabpanel/source_comments.v": "eaa401b856a47ad1f3e8b639913c90c7ba8245be579e24d9f25bcc525504bdb3",
+    "collabpanel/types.v": "d506a7280a5227939d548b39b4a906512ed99afec3099f89fff974e29bede0ab",
+    "keymapeditor/adapters.v": "de61a90bef0acbc6243a6a020f9bea7093758060c48852c79c48922c0aa0f970",
+    "keymapeditor/arguments.v": "6487514859ef2df4ff2c58f115df7083c30055ceea5f3ae0c0951dcaf5fcf8cf",
+    "keymapeditor/bindings.v": "f0eba2b905762c3f291ed5fa9d2a0e17b9c69cee81a3bdb0b3c566104f685f85",
+    "keymapeditor/editor.v": "786cda4c0971b0ac39f9e7e305416cf443e593aae320bebf54529d13fe2411d0",
+    "keymapeditor/file_operations.v": "541462dcefbc1b34ce2a86b2cc1f4edeed8f65a53c1ed7868c9092ec6edd155d",
+    "keymapeditor/keymap_editor_test.v": "37a2605b3191bc8bcad0f55c85388c6c66def623e998290db936c096960045a4",
+    "keymapeditor/modal.v": "43eeb972ccf2384061b8977ccfe3afcf933dfe069c1862ed4281a290a5d3e49b",
+    "keymapeditor/ownership.v": "06337be24490bc07bb89b065d5455979224b69f16b69a271382193a15be72596",
+    "keymapeditor/persistence.v": "724d1885ec446fb392666c5b0be0967e72815e8a638e0c91ac844d39bdec32c9",
+    "keymapeditor/predicates.v": "e7a8c056876a0b4517e63a62ab33900117a50129d35e33ca4db80ae544f22fb8",
+    "keymapeditor/render.v": "4718bfcdd2cf14f47e61ca4b7e60f7b9f0dc419bbbc28ae7910efdf512f8aad8",
+    "keymapeditor/source_comments.v": "559c94d0783ae4eb45808853febc6d81ce0529547b89d2ae6af958d9359cc58e",
+    "keymapeditor/types.v": "fcfb80b8a55d244df4dffe6f1644267afe6f066e4bdc1f43879d0a555d4e4ea6",
+    "migrator/adapters.v": "fd34e3a4b6c90577309f66e79d8ae861c8855d1c19ce5dbb7a7f08e0000ca0a3",
+    "migrator/catalog.v": "b48cbd5f295798fea0bfc3281ece3b7babc12d9a3ec99acbe6217220e6b18e12",
+    "migrator/core.v": "71307f5c9f833df0f7653f1d892651ed620061f273793739497bb83cdd81de82",
+    "migrator/json_value.v": "846d605ffb1e557b043f28abb703212abf55601956e05e30077bc9f71d784cf5",
+    "migrator/migrator_test.v": "0af98188fb2d61a44673f830bdffd898645c589db196a6a53f59805fc729bbc3",
+    "migrator/ownership.v": "357696b9beb58a7116b220fc10661a7358492feb0fb7a8cd769f48bdff8d27b0",
+    "migrator/source_comments.v": "e5a2ac7886bae33438052933674ee9b844f68d955a9d2d917ed9b8d9d8ab1095",
+    "migrator/types.v": "85915c0739296dd8cc6719058b92e601f2d28ba70a9155aff5af379d7bddb694",
+    "examples/ranks_51_53_55/main.v": "6446d94a3427e200766716e7ebfe6cd82bfc2d4a9617ff5430ae2bf0606e3a65"
+  },
+  "all_checks_passed": true,
+  "scope": "All three complete modules, their combined production example, focused behavior and ownership gates; earlier modules receive source-coverage checks only.",
+  "external_dependencies": "Native and sibling operations remain explicit typed host adapters; this does not establish a native Zed GUI.",
+  "sanitizer_scope": "GCC AddressSanitizer with -gc none checks invalid accesses/frees in the focused regressions. Leak detection is disabled; final native release is checked by reference-count and callback assertions. This is not a whole-program leak audit."
+}

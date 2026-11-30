@@ -1,0 +1,158 @@
+{
+  "source": "crates/migrator/src/migrator.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! ## When to create a migration and why?",
+      "marker": "migrator.rs:L1:C001",
+      "v_files": [
+        "migrator/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2,
+      "text": "//! A migration is necessary when keymap actions or settings are renamed or transformed (e.g., from an array to a string, a string to an array, a boolean to an enum, etc.).",
+      "marker": "migrator.rs:L2:C002",
+      "v_files": [
+        "migrator/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3,
+      "text": "//!",
+      "marker": "migrator.rs:L3:C003",
+      "v_files": [
+        "migrator/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 4,
+      "text": "//! This ensures that users with outdated settings are automatically updated to use the corresponding new settings internally.",
+      "marker": "migrator.rs:L4:C004",
+      "v_files": [
+        "migrator/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 5,
+      "text": "//! It also provides a quick way to migrate their existing settings to the latest state using button in UI.",
+      "marker": "migrator.rs:L5:C005",
+      "v_files": [
+        "migrator/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 6,
+      "text": "//!",
+      "marker": "migrator.rs:L6:C006",
+      "v_files": [
+        "migrator/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 7,
+      "text": "//! ## How to create a migration?",
+      "marker": "migrator.rs:L7:C007",
+      "v_files": [
+        "migrator/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 8,
+      "text": "//! Migrations use Tree-sitter to query commonly used patterns, such as actions with a string or actions with an array where the second argument is an object, etc.",
+      "marker": "migrator.rs:L8:C008",
+      "v_files": [
+        "migrator/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 9,
+      "text": "//! Once queried, *you can filter out the modified items* and write the replacement logic.",
+      "marker": "migrator.rs:L9:C009",
+      "v_files": [
+        "migrator/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 10,
+      "text": "//!",
+      "marker": "migrator.rs:L10:C010",
+      "v_files": [
+        "migrator/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 11,
+      "text": "//! You *must not* modify previous migrations; always create new ones instead.",
+      "marker": "migrator.rs:L11:C011",
+      "v_files": [
+        "migrator/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 12,
+      "text": "//! This is important because if a user is in an intermediate state, they can smoothly transition to the latest state.",
+      "marker": "migrator.rs:L12:C012",
+      "v_files": [
+        "migrator/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 13,
+      "text": "//! Modifying existing migrations means they will only work for users upgrading from version x-1 to x, but not from x-2 to x, and so on, where x is the latest version.",
+      "marker": "migrator.rs:L13:C013",
+      "v_files": [
+        "migrator/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 14,
+      "text": "//!",
+      "marker": "migrator.rs:L14:C014",
+      "v_files": [
+        "migrator/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 15,
+      "text": "//! You only need to write replacement logic for x-1 to x because you can be certain that, internally, every user will be at x-1, regardless of their on disk state.",
+      "marker": "migrator.rs:L15:C015",
+      "v_files": [
+        "migrator/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 67,
+      "text": "/// Runs the provided migrations on the given text.",
+      "marker": "migrator.rs:L67:C016",
+      "v_files": [
+        "migrator/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 68,
+      "text": "/// Will automatically return `Ok(None)` if there's no content to migrate.",
+      "marker": "migrator.rs:L68:C017",
+      "v_files": [
+        "migrator/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 283,
+      "text": "// keymap",
+      "marker": "migrator.rs:L283:C018",
+      "v_files": [
+        "migrator/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 305,
+      "text": "// settings",
+      "marker": "migrator.rs:L305:C019",
+      "v_files": [
+        "migrator/source_comments.v"
+      ]
+    }
+  ]
+}

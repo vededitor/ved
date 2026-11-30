@@ -1,0 +1,855 @@
+{
+  "source": "crates/migrator/src/migrator.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "migrator",
+  "scope": "All four production functions, 19 comments and 31 macros through line 390; inline Rust tests excluded.",
+  "functions": [
+    {
+      "source_line": 26,
+      "end_line": 65,
+      "rust_owner": "free",
+      "rust_name": "migrate",
+      "status": "translated",
+      "v_symbols": [
+        "migrate",
+        "apply_tree_edits",
+        "compare_edits",
+        "contains",
+        "replace_range"
+      ],
+      "v_files": [
+        "migrator/core.v"
+      ]
+    },
+    {
+      "source_line": 67,
+      "end_line": 116,
+      "rust_owner": "free",
+      "rust_name": "run_migrations",
+      "status": "translated",
+      "v_symbols": [
+        "run_migrations",
+        "unicode_blank",
+        "json_values_equal",
+        "json_nodes_equal"
+      ],
+      "v_files": [
+        "migrator/core.v",
+        "migrator/json_value.v"
+      ]
+    },
+    {
+      "source_line": 118,
+      "end_line": 150,
+      "rust_owner": "free",
+      "rust_name": "migrate_keymap",
+      "status": "translated",
+      "v_symbols": [
+        "migrate_keymap",
+        "keymap_migrations",
+        "prepare_migrations"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ]
+    },
+    {
+      "source_line": 157,
+      "end_line": 261,
+      "rust_owner": "free",
+      "rust_name": "migrate_settings",
+      "status": "translated",
+      "v_symbols": [
+        "migrate_settings",
+        "settings_migrations",
+        "prepare_migrations"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 36,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "migrate",
+        "apply_tree_edits",
+        "compare_edits",
+        "contains",
+        "replace_range"
+      ],
+      "v_files": [
+        "migrator/core.v"
+      ]
+    },
+    {
+      "source_line": 56,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "migrate",
+        "apply_tree_edits",
+        "compare_edits",
+        "contains",
+        "replace_range"
+      ],
+      "v_files": [
+        "migrator/core.v"
+      ]
+    },
+    {
+      "source_line": 91,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "run_migrations",
+        "unicode_blank",
+        "json_values_equal",
+        "json_nodes_equal"
+      ],
+      "v_files": [
+        "migrator/core.v",
+        "migrator/json_value.v"
+      ]
+    },
+    {
+      "source_line": 94,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "run_migrations",
+        "unicode_blank",
+        "json_values_equal",
+        "json_nodes_equal"
+      ],
+      "v_files": [
+        "migrator/core.v",
+        "migrator/json_value.v"
+      ]
+    },
+    {
+      "source_line": 268,
+      "rust_name": "macro_rules!",
+      "status": "translated",
+      "v_symbols": [
+        "prepare_tree",
+        "join_pattern_source"
+      ],
+      "v_files": [
+        "migrator/core.v"
+      ],
+      "definition": "define_query"
+    },
+    {
+      "source_line": 284,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "KEYMAP_QUERY_2025_01_29",
+      "module_name": "m_2025_01_29",
+      "member_name": "KEYMAP_PATTERNS"
+    },
+    {
+      "source_line": 288,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "KEYMAP_QUERY_2025_01_30",
+      "module_name": "m_2025_01_30",
+      "member_name": "KEYMAP_PATTERNS"
+    },
+    {
+      "source_line": 292,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "KEYMAP_QUERY_2025_03_03",
+      "module_name": "m_2025_03_03",
+      "member_name": "KEYMAP_PATTERNS"
+    },
+    {
+      "source_line": 296,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "KEYMAP_QUERY_2025_03_06",
+      "module_name": "m_2025_03_06",
+      "member_name": "KEYMAP_PATTERNS"
+    },
+    {
+      "source_line": 300,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "KEYMAP_QUERY_2025_04_15",
+      "module_name": "m_2025_04_15",
+      "member_name": "KEYMAP_PATTERNS"
+    },
+    {
+      "source_line": 306,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "SETTINGS_QUERY_2025_01_02",
+      "module_name": "m_2025_01_02",
+      "member_name": "SETTINGS_PATTERNS"
+    },
+    {
+      "source_line": 310,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "SETTINGS_QUERY_2025_01_29",
+      "module_name": "m_2025_01_29",
+      "member_name": "SETTINGS_PATTERNS"
+    },
+    {
+      "source_line": 314,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "SETTINGS_QUERY_2025_01_30",
+      "module_name": "m_2025_01_30",
+      "member_name": "SETTINGS_PATTERNS"
+    },
+    {
+      "source_line": 318,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "SETTINGS_QUERY_2025_03_29",
+      "module_name": "m_2025_03_29",
+      "member_name": "SETTINGS_PATTERNS"
+    },
+    {
+      "source_line": 322,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "SETTINGS_QUERY_2025_04_15",
+      "module_name": "m_2025_04_15",
+      "member_name": "SETTINGS_PATTERNS"
+    },
+    {
+      "source_line": 326,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "SETTINGS_QUERY_2025_04_21",
+      "module_name": "m_2025_04_21",
+      "member_name": "SETTINGS_PATTERNS"
+    },
+    {
+      "source_line": 330,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "SETTINGS_QUERY_2025_04_23",
+      "module_name": "m_2025_04_23",
+      "member_name": "SETTINGS_PATTERNS"
+    },
+    {
+      "source_line": 334,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "SETTINGS_QUERY_2025_05_05",
+      "module_name": "m_2025_05_05",
+      "member_name": "SETTINGS_PATTERNS"
+    },
+    {
+      "source_line": 338,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "SETTINGS_QUERY_2025_05_08",
+      "module_name": "m_2025_05_08",
+      "member_name": "SETTINGS_PATTERNS"
+    },
+    {
+      "source_line": 342,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "SETTINGS_QUERY_2025_06_25",
+      "module_name": "m_2025_06_25",
+      "member_name": "SETTINGS_PATTERNS"
+    },
+    {
+      "source_line": 346,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "SETTINGS_QUERY_2025_06_27",
+      "module_name": "m_2025_06_27",
+      "member_name": "SETTINGS_PATTERNS"
+    },
+    {
+      "source_line": 350,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "SETTINGS_QUERY_2025_07_08",
+      "module_name": "m_2025_07_08",
+      "member_name": "SETTINGS_PATTERNS"
+    },
+    {
+      "source_line": 354,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "SETTINGS_QUERY_2025_10_03",
+      "module_name": "m_2025_10_03",
+      "member_name": "SETTINGS_PATTERNS"
+    },
+    {
+      "source_line": 358,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "SETTINGS_QUERY_2025_11_12",
+      "module_name": "m_2025_11_12",
+      "member_name": "SETTINGS_PATTERNS"
+    },
+    {
+      "source_line": 362,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "SETTINGS_QUERY_2025_12_01",
+      "module_name": "m_2025_12_01",
+      "member_name": "SETTINGS_PATTERNS"
+    },
+    {
+      "source_line": 366,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "SETTINGS_QUERY_2025_11_20",
+      "module_name": "m_2025_11_20",
+      "member_name": "SETTINGS_PATTERNS"
+    },
+    {
+      "source_line": 370,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "KEYMAP_QUERY_2025_12_08",
+      "module_name": "m_2025_12_08",
+      "member_name": "KEYMAP_PATTERNS"
+    },
+    {
+      "source_line": 374,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "SETTINGS_QUERY_2025_12_15",
+      "module_name": "m_2025_12_15",
+      "member_name": "SETTINGS_PATTERNS"
+    },
+    {
+      "source_line": 378,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "SETTINGS_QUERY_2026_03_16",
+      "module_name": "m_2026_03_16",
+      "member_name": "SETTINGS_PATTERNS"
+    },
+    {
+      "source_line": 382,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "KEYMAP_QUERY_2026_03_23",
+      "module_name": "m_2026_03_23",
+      "member_name": "KEYMAP_PATTERNS"
+    },
+    {
+      "source_line": 386,
+      "rust_name": "define_query!",
+      "status": "translated",
+      "v_symbols": [
+        "query_definitions",
+        "prepare_tree"
+      ],
+      "v_files": [
+        "migrator/catalog.v",
+        "migrator/core.v"
+      ],
+      "query_name": "SETTINGS_QUERY_2026_05_04",
+      "module_name": "m_2026_05_04",
+      "member_name": "SETTINGS_PATTERNS"
+    }
+  ],
+  "migration_registry": {
+    "migrate_keymap": [
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_01_29",
+        "member_name": "KEYMAP_PATTERNS",
+        "query_name": "KEYMAP_QUERY_2025_01_29"
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_01_30",
+        "member_name": "KEYMAP_PATTERNS",
+        "query_name": "KEYMAP_QUERY_2025_01_30"
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_03_03",
+        "member_name": "KEYMAP_PATTERNS",
+        "query_name": "KEYMAP_QUERY_2025_03_03"
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_03_06",
+        "member_name": "KEYMAP_PATTERNS",
+        "query_name": "KEYMAP_QUERY_2025_03_06"
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_04_15",
+        "member_name": "KEYMAP_PATTERNS",
+        "query_name": "KEYMAP_QUERY_2025_04_15"
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_12_08",
+        "member_name": "KEYMAP_PATTERNS",
+        "query_name": "KEYMAP_QUERY_2025_12_08"
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2026_03_23",
+        "member_name": "KEYMAP_PATTERNS",
+        "query_name": "KEYMAP_QUERY_2026_03_23"
+      }
+    ],
+    "migrate_settings": [
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_01_02",
+        "member_name": "SETTINGS_PATTERNS",
+        "query_name": "SETTINGS_QUERY_2025_01_02"
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_01_29",
+        "member_name": "SETTINGS_PATTERNS",
+        "query_name": "SETTINGS_QUERY_2025_01_29"
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_01_30",
+        "member_name": "SETTINGS_PATTERNS",
+        "query_name": "SETTINGS_QUERY_2025_01_30"
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_03_29",
+        "member_name": "SETTINGS_PATTERNS",
+        "query_name": "SETTINGS_QUERY_2025_03_29"
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_04_15",
+        "member_name": "SETTINGS_PATTERNS",
+        "query_name": "SETTINGS_QUERY_2025_04_15"
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_04_21",
+        "member_name": "SETTINGS_PATTERNS",
+        "query_name": "SETTINGS_QUERY_2025_04_21"
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_04_23",
+        "member_name": "SETTINGS_PATTERNS",
+        "query_name": "SETTINGS_QUERY_2025_04_23"
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_05_05",
+        "member_name": "SETTINGS_PATTERNS",
+        "query_name": "SETTINGS_QUERY_2025_05_05"
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_05_08",
+        "member_name": "SETTINGS_PATTERNS",
+        "query_name": "SETTINGS_QUERY_2025_05_08"
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_06_25",
+        "member_name": "SETTINGS_PATTERNS",
+        "query_name": "SETTINGS_QUERY_2025_06_25"
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_06_27",
+        "member_name": "SETTINGS_PATTERNS",
+        "query_name": "SETTINGS_QUERY_2025_06_27"
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_07_08",
+        "member_name": "SETTINGS_PATTERNS",
+        "query_name": "SETTINGS_QUERY_2025_07_08"
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2025_10_01",
+        "member_name": "flatten_code_actions_formatters",
+        "query_name": ""
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2025_10_02",
+        "member_name": "remove_formatters_on_save",
+        "query_name": ""
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_10_03",
+        "member_name": "SETTINGS_PATTERNS",
+        "query_name": "SETTINGS_QUERY_2025_10_03"
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2025_10_16",
+        "member_name": "restore_code_actions_on_format",
+        "query_name": ""
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2025_10_17",
+        "member_name": "make_file_finder_include_ignored_an_enum",
+        "query_name": ""
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2025_10_21",
+        "member_name": "make_relative_line_numbers_an_enum",
+        "query_name": ""
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_11_12",
+        "member_name": "SETTINGS_PATTERNS",
+        "query_name": "SETTINGS_QUERY_2025_11_12"
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_12_01",
+        "member_name": "SETTINGS_PATTERNS",
+        "query_name": "SETTINGS_QUERY_2025_12_01"
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_11_20",
+        "member_name": "SETTINGS_PATTERNS",
+        "query_name": "SETTINGS_QUERY_2025_11_20"
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2025_11_25",
+        "member_name": "remove_context_server_source",
+        "query_name": ""
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2025_12_15",
+        "member_name": "SETTINGS_PATTERNS",
+        "query_name": "SETTINGS_QUERY_2025_12_15"
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2025_01_27",
+        "member_name": "make_auto_indent_an_enum",
+        "query_name": ""
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2026_02_02",
+        "member_name": "move_edit_prediction_provider_to_edit_predictions",
+        "query_name": ""
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2026_02_03",
+        "member_name": "migrate_experimental_sweep_mercury",
+        "query_name": ""
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2026_02_04",
+        "member_name": "migrate_tool_permission_defaults",
+        "query_name": ""
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2026_02_25",
+        "member_name": "migrate_builtin_agent_servers_to_registry",
+        "query_name": ""
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2026_03_16",
+        "member_name": "SETTINGS_PATTERNS",
+        "query_name": "SETTINGS_QUERY_2026_03_16"
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2026_03_30",
+        "member_name": "make_play_sound_when_agent_done_an_enum",
+        "query_name": ""
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2026_04_01",
+        "member_name": "restructure_profiles_with_settings_key",
+        "query_name": ""
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2026_04_10",
+        "member_name": "rename_web_search_to_search_web",
+        "query_name": ""
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2026_04_17",
+        "member_name": "promote_show_branch_icon_true_to_show_branch_status_icon",
+        "query_name": ""
+      },
+      {
+        "kind": "TreeSitter",
+        "module_name": "m_2026_05_04",
+        "member_name": "SETTINGS_PATTERNS",
+        "query_name": "SETTINGS_QUERY_2026_05_04"
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2026_08_17",
+        "member_name": "make_git_gutter_width_an_enum",
+        "query_name": ""
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2026_08_26",
+        "member_name": "rename_folder_icons_to_folder_indicator",
+        "query_name": ""
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2026_08_30",
+        "member_name": "nest_markdown_preview_settings",
+        "query_name": ""
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2026_09_16",
+        "member_name": "nest_agent_threads_sidebar_settings",
+        "query_name": ""
+      },
+      {
+        "kind": "Json",
+        "module_name": "m_2026_09_29",
+        "member_name": "move_copilot_enterprise_uri",
+        "query_name": ""
+      }
+    ]
+  },
+  "ownership_adaptations": {
+    "Borrows": "Input strings, pattern/query data, plans and callbacks use explicit shared borrows. EditBatch is an owning argument transferred into apply_tree_edits; results own independent strings.",
+    "LazyLock": "The 26 static LazyLock values become an explicit Migrator-scoped query cache. Every PreparedPlan retains native query owners and survives cache destruction. Public entry points prepare every referenced query before runner early returns.",
+    "Native_resources": "Parser, syntax tree, query and cursor handles own sync.arc.Arc resources. Cloning retains the same allocation; final release invokes the supplied native destructor once. ParsedTree and MatchBatch are explicit Owned collection wrappers.",
+    "JSON": "The serde JSON value is an owning typed arena with deep clone and semantic equality. Old and new documents remain independent while callback updates borrow the mutable new document.",
+    "Macros": "vec! produces typed owning arrays; log::error! routes an edit borrow to the logging adapter; define_query! concatenates pattern query strings without a separator and populates the query cache.",
+    "Missing_modules": "Dated sibling patterns/callbacks, Tree-sitter native operations, settings_json indentation/comment-aware parsing/edit generation use typed Host callbacks with explicit unavailable defaults."
+  }
+}

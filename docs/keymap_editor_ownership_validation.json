@@ -1,0 +1,208 @@
+{
+  "compiler": "/home/agent/.codex/skills/remote-skills/.tmp-zed-v-toolchain-2a6752597684/v_ownership",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-check"
+  ],
+  "cases": [
+    {
+      "case": "positive",
+      "passed": true,
+      "exit_code": 0,
+      "expected_lines": [],
+      "expected_diagnostic": null,
+      "diagnostics": [],
+      "diagnostic": ""
+    },
+    {
+      "case": "moved_native_owner",
+      "passed": true,
+      "exit_code": 1,
+      "expected_lines": [
+        8
+      ],
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/moved_native_owner.v",
+          "line": 8,
+          "column": 13,
+          "message": "use of moved value: `owner`; move occurs because `owner` has type `keymapeditor.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ],
+      "diagnostic": "build/keymapeditor/ownership_odrzmu3k/moved_native_owner.v:8:13: error: use of moved value: `owner`; move occurs because `owner` has type `keymapeditor.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value\n    6 |     owner := ke.new_native_handle(1, .editor, release)\n    7 |     consume(owner)\n    8 |     println(owner.id) // ERROR\n      |             ~~~~~~~~\n    9 | }"
+    },
+    {
+      "case": "borrowed_native_owner",
+      "passed": true,
+      "exit_code": 1,
+      "expected_lines": [
+        8
+      ],
+      "expected_diagnostic": "borrowed|borrow",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/borrowed_native_owner.v",
+          "line": 8,
+          "column": 13,
+          "message": "cannot move `owner.resource` because `owner` is borrowed by `read`"
+        },
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/borrowed_native_owner.v",
+          "line": 8,
+          "column": 13,
+          "message": "cannot move `owner` because it is borrowed by `read`"
+        }
+      ],
+      "diagnostic": "build/keymapeditor/ownership_odrzmu3k/borrowed_native_owner.v:8:13: error: cannot move `owner.resource` because `owner` is borrowed by `read`\n    6 |     owner := ke.new_native_handle(1, .editor, release)\n    7 |     read := &owner\n    8 |     consume(owner) // ERROR\n      |             ~~~~~\n    9 |     println(read.id)\n   10 | }\nbuild/keymapeditor/ownership_odrzmu3k/borrowed_native_owner.v:8:13: error: cannot move `owner` because it is borrowed by `read`\n    6 |     owner := ke.new_native_handle(1, .editor, release)\n    7 |     read := &owner\n    8 |     consume(owner) // ERROR\n      |             ~~~~~\n    9 |     println(read.id)\n   10 | }"
+    },
+    {
+      "case": "escaping_owner_borrow",
+      "passed": true,
+      "exit_code": 1,
+      "expected_lines": [
+        8
+      ],
+      "expected_diagnostic": "cannot return a reference to local storage",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/escaping_owner_borrow.v",
+          "line": 8,
+          "column": 12,
+          "message": "cannot return a reference to local storage `owner`"
+        }
+      ],
+      "diagnostic": "build/keymapeditor/ownership_odrzmu3k/escaping_owner_borrow.v:4:4: notice: unused function: `consume`\n    2 | import keymapeditor as ke\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn borrow_owner['a](owner &'a ke.NativeHandle) &'a ke.NativeHandle { return owner }\n    6 | fn escape() &ke.NativeHandle {\nbuild/keymapeditor/ownership_odrzmu3k/escaping_owner_borrow.v:6:4: notice: unused function: `escape`\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n    5 | fn borrow_owner['a](owner &'a ke.NativeHandle) &'a ke.NativeHandle { return owner }\n    6 | fn escape() &ke.NativeHandle {\n      |    ~~~~~~\n    7 |     owner := ke.new_native_handle(1, .editor, release)\n    8 |     return borrow_owner(&owner) // ERROR\nbuild/keymapeditor/ownership_odrzmu3k/escaping_owner_borrow.v:8:12: error: cannot return a reference to local storage `owner`\n    6 | fn escape() &ke.NativeHandle {\n    7 |     owner := ke.new_native_handle(1, .editor, release)\n    8 |     return borrow_owner(&owner) // ERROR\n      |            ~~~~~~~~~~~~~~~~~~~~\n    9 | }\n   10 | fn main() {}"
+    },
+    {
+      "case": "moved_catalog_completion",
+      "passed": true,
+      "exit_code": 1,
+      "expected_lines": [
+        7
+      ],
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/moved_catalog_completion.v",
+          "line": 7,
+          "column": 13,
+          "message": "use of moved value: `catalog`; move occurs because `catalog` has type `keymapeditor.Catalog`, which does not implement `Copy`; value moved into function `keymapeditor.complete_catalog`; consider cloning the value"
+        }
+      ],
+      "diagnostic": "build/keymapeditor/ownership_odrzmu3k/moved_catalog_completion.v:4:4: notice: unused function: `consume`\n    2 | import keymapeditor as ke\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn invalid(mut editor ke.KeymapEditor, catalog ke.Catalog) {\n    6 |     ke.complete_catalog(mut editor, 1, catalog) or {}\nbuild/keymapeditor/ownership_odrzmu3k/moved_catalog_completion.v:5:4: notice: unused function: `invalid`\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n    5 | fn invalid(mut editor ke.KeymapEditor, catalog ke.Catalog) {\n      |    ~~~~~~~\n    6 |     ke.complete_catalog(mut editor, 1, catalog) or {}\n    7 |     println(catalog.no_action_name) // ERROR\nbuild/keymapeditor/ownership_odrzmu3k/moved_catalog_completion.v:7:13: error: use of moved value: `catalog`; move occurs because `catalog` has type `keymapeditor.Catalog`, which does not implement `Copy`; value moved into function `keymapeditor.complete_catalog`; consider cloning the value\n    5 | fn invalid(mut editor ke.KeymapEditor, catalog ke.Catalog) {\n    6 |     ke.complete_catalog(mut editor, 1, catalog) or {}\n    7 |     println(catalog.no_action_name) // ERROR\n      |             ~~~~~~~~~~~~~~~~~~~~~~\n    8 | }\n    9 | fn main() {}"
+    },
+    {
+      "case": "moved_save_binding",
+      "passed": true,
+      "exit_code": 1,
+      "expected_lines": [
+        8
+      ],
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/moved_save_binding.v",
+          "line": 8,
+          "column": 13,
+          "message": "use of moved value: `binding`; move occurs because `binding` has type `keymapeditor.ProcessedBinding`, which does not implement `Copy`; value moved into function `keymapeditor.save_keybinding_update`; consider cloning the value"
+        }
+      ],
+      "diagnostic": "build/keymapeditor/ownership_odrzmu3k/moved_save_binding.v:4:4: notice: unused function: `consume`\n    2 | import keymapeditor as ke\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn invalid(binding ke.ProcessedBinding, context &ke.MutationContext, host &ke.Host) {\n    6 |     mapping := ke.ActionMapping{}\nbuild/keymapeditor/ownership_odrzmu3k/moved_save_binding.v:5:4: notice: unused function: `invalid`\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n    5 | fn invalid(binding ke.ProcessedBinding, context &ke.MutationContext, host &ke.Host) {\n      |    ~~~~~~~\n    6 |     mapping := ke.ActionMapping{}\n    7 |     ke.save_keybinding_update(false, binding, &mapping, none, context, host) or {}\nbuild/keymapeditor/ownership_odrzmu3k/moved_save_binding.v:8:13: error: use of moved value: `binding`; move occurs because `binding` has type `keymapeditor.ProcessedBinding`, which does not implement `Copy`; value moved into function `keymapeditor.save_keybinding_update`; consider cloning the value\n    6 |     mapping := ke.ActionMapping{}\n    7 |     ke.save_keybinding_update(false, binding, &mapping, none, context, host) or {}\n    8 |     println(binding.mapped) // ERROR\n      |             ~~~~~~~~~~~~~~\n    9 | }\n   10 | fn main() {}"
+    },
+    {
+      "case": "moved_remove_binding",
+      "passed": true,
+      "exit_code": 1,
+      "expected_lines": [
+        7
+      ],
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/moved_remove_binding.v",
+          "line": 7,
+          "column": 13,
+          "message": "use of moved value: `binding`; move occurs because `binding` has type `keymapeditor.ProcessedBinding`, which does not implement `Copy`; value moved into function `keymapeditor.remove_keybinding`; consider cloning the value"
+        }
+      ],
+      "diagnostic": "build/keymapeditor/ownership_odrzmu3k/moved_remove_binding.v:4:4: notice: unused function: `consume`\n    2 | import keymapeditor as ke\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn invalid(binding ke.ProcessedBinding, context &ke.MutationContext, host &ke.Host) {\n    6 |     ke.remove_keybinding(binding, context, host) or {}\nbuild/keymapeditor/ownership_odrzmu3k/moved_remove_binding.v:5:4: notice: unused function: `invalid`\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n    5 | fn invalid(binding ke.ProcessedBinding, context &ke.MutationContext, host &ke.Host) {\n      |    ~~~~~~~\n    6 |     ke.remove_keybinding(binding, context, host) or {}\n    7 |     println(binding.mapped) // ERROR\nbuild/keymapeditor/ownership_odrzmu3k/moved_remove_binding.v:7:13: error: use of moved value: `binding`; move occurs because `binding` has type `keymapeditor.ProcessedBinding`, which does not implement `Copy`; value moved into function `keymapeditor.remove_keybinding`; consider cloning the value\n    5 | fn invalid(binding ke.ProcessedBinding, context &ke.MutationContext, host &ke.Host) {\n    6 |     ke.remove_keybinding(binding, context, host) or {}\n    7 |     println(binding.mapped) // ERROR\n      |             ~~~~~~~~~~~~~~\n    8 | }\n    9 | fn main() {}"
+    },
+    {
+      "case": "moved_temp_project",
+      "passed": true,
+      "exit_code": 1,
+      "expected_lines": [
+        7
+      ],
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/moved_temp_project.v",
+          "line": 7,
+          "column": 13,
+          "message": "use of moved value: `project`; move occurs because `project` has type `keymapeditor.WeakHandle`, which does not implement `Copy`; value moved into function `keymapeditor.create_temp_buffer`; consider cloning the value"
+        }
+      ],
+      "diagnostic": "build/keymapeditor/ownership_odrzmu3k/moved_temp_project.v:4:4: notice: unused function: `consume`\n    2 | import keymapeditor as ke\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn invalid(project ke.WeakHandle, filesystem ke.NativeHandle, host &ke.Host) {\n    6 |     ke.create_temp_buffer(none, 'args.json', project, filesystem, host) or {}\nbuild/keymapeditor/ownership_odrzmu3k/moved_temp_project.v:5:4: notice: unused function: `invalid`\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n    5 | fn invalid(project ke.WeakHandle, filesystem ke.NativeHandle, host &ke.Host) {\n      |    ~~~~~~~\n    6 |     ke.create_temp_buffer(none, 'args.json', project, filesystem, host) or {}\n    7 |     println(project.id) // ERROR\nbuild/keymapeditor/ownership_odrzmu3k/moved_temp_project.v:7:13: error: use of moved value: `project`; move occurs because `project` has type `keymapeditor.WeakHandle`, which does not implement `Copy`; value moved into function `keymapeditor.create_temp_buffer`; consider cloning the value\n    5 | fn invalid(project ke.WeakHandle, filesystem ke.NativeHandle, host &ke.Host) {\n    6 |     ke.create_temp_buffer(none, 'args.json', project, filesystem, host) or {}\n    7 |     println(project.id) // ERROR\n      |             ~~~~~~~~~~\n    8 | }\n    9 | fn main() {}"
+    },
+    {
+      "case": "moved_language_workspace",
+      "passed": true,
+      "exit_code": 1,
+      "expected_lines": [
+        7
+      ],
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/moved_language_workspace.v",
+          "line": 7,
+          "column": 13,
+          "message": "use of moved value: `workspace`; move occurs because `workspace` has type `keymapeditor.WeakHandle`, which does not implement `Copy`; value moved into function `keymapeditor.load_json_language`; consider cloning the value"
+        }
+      ],
+      "diagnostic": "build/keymapeditor/ownership_odrzmu3k/moved_language_workspace.v:4:4: notice: unused function: `consume`\n    2 | import keymapeditor as ke\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn invalid(workspace ke.WeakHandle, host &ke.Host) {\n    6 |     ke.load_json_language(workspace, host) or {}\nbuild/keymapeditor/ownership_odrzmu3k/moved_language_workspace.v:5:4: notice: unused function: `invalid`\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n    5 | fn invalid(workspace ke.WeakHandle, host &ke.Host) {\n      |    ~~~~~~~\n    6 |     ke.load_json_language(workspace, host) or {}\n    7 |     println(workspace.id) // ERROR\nbuild/keymapeditor/ownership_odrzmu3k/moved_language_workspace.v:7:13: error: use of moved value: `workspace`; move occurs because `workspace` has type `keymapeditor.WeakHandle`, which does not implement `Copy`; value moved into function `keymapeditor.load_json_language`; consider cloning the value\n    5 | fn invalid(workspace ke.WeakHandle, host &ke.Host) {\n    6 |     ke.load_json_language(workspace, host) or {}\n    7 |     println(workspace.id) // ERROR\n      |             ~~~~~~~~~~~~\n    8 | }\n    9 | fn main() {}"
+    },
+    {
+      "case": "moved_detached_request",
+      "passed": true,
+      "exit_code": 1,
+      "expected_lines": [
+        7
+      ],
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/moved_detached_request.v",
+          "line": 7,
+          "column": 13,
+          "message": "use of moved value: `request`; move occurs because `request` has type `keymapeditor.Request`, which does not implement `Copy`; value moved into function `keymapeditor.execute_mutation_request`; consider cloning the value"
+        }
+      ],
+      "diagnostic": "build/keymapeditor/ownership_odrzmu3k/moved_detached_request.v:4:4: notice: unused function: `consume`\n    2 | import keymapeditor as ke\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn invalid(request ke.Request, host &ke.Host) {\n    6 |     completed := ke.execute_mutation_request(request, host)\nbuild/keymapeditor/ownership_odrzmu3k/moved_detached_request.v:5:4: notice: unused function: `invalid`\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n    5 | fn invalid(request ke.Request, host &ke.Host) {\n      |    ~~~~~~~\n    6 |     completed := ke.execute_mutation_request(request, host)\n    7 |     println(request.kind) // ERROR\nbuild/keymapeditor/ownership_odrzmu3k/moved_detached_request.v:7:13: error: use of moved value: `request`; move occurs because `request` has type `keymapeditor.Request`, which does not implement `Copy`; value moved into function `keymapeditor.execute_mutation_request`; consider cloning the value\n    5 | fn invalid(request ke.Request, host &ke.Host) {\n    6 |     completed := ke.execute_mutation_request(request, host)\n    7 |     println(request.kind) // ERROR\n      |             ~~~~~~~~~~~~\n    8 |     println(completed.succeeded)\n    9 | }"
+    },
+    {
+      "case": "moved_editor",
+      "passed": true,
+      "exit_code": 1,
+      "expected_lines": [
+        8
+      ],
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/keymapeditor/ownership_odrzmu3k/moved_editor.v",
+          "line": 8,
+          "column": 13,
+          "message": "use of moved value: `editor`; move occurs because `editor` has type `keymapeditor.KeymapEditor`, which does not implement `Copy`; value moved into function `take`; consider cloning the value"
+        }
+      ],
+      "diagnostic": "build/keymapeditor/ownership_odrzmu3k/moved_editor.v:4:4: notice: unused function: `consume`\n    2 | import keymapeditor as ke\n    3 | fn release(_ ke.NativeKind, _ u64) {}\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~\n    5 | fn take(editor ke.KeymapEditor) { println(editor.show_hover_menus) }\n    6 | fn invalid(editor ke.KeymapEditor) {\nbuild/keymapeditor/ownership_odrzmu3k/moved_editor.v:6:4: notice: unused function: `invalid`\n    4 | fn consume(owner ke.NativeHandle) { println(owner.id) }\n    5 | fn take(editor ke.KeymapEditor) { println(editor.show_hover_menus) }\n    6 | fn invalid(editor ke.KeymapEditor) {\n      |    ~~~~~~~\n    7 |     take(editor)\n    8 |     println(editor.show_hover_menus) // ERROR\nbuild/keymapeditor/ownership_odrzmu3k/moved_editor.v:8:13: error: use of moved value: `editor`; move occurs because `editor` has type `keymapeditor.KeymapEditor`, which does not implement `Copy`; value moved into function `take`; consider cloning the value\n    6 | fn invalid(editor ke.KeymapEditor) {\n    7 |     take(editor)\n    8 |     println(editor.show_hover_menus) // ERROR\n      |             ~~~~~~~~~~~~~~~~~~~~~~~\n    9 | }\n   10 | fn main() {}"
+    }
+  ]
+}

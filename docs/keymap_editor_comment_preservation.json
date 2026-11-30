@@ -1,0 +1,462 @@
+{
+  "source": "crates/keymap_editor/src/keymap_editor.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 63,
+      "text": "/// Edits the selected key binding.",
+      "marker": "keymap_editor.rs:L63:C001",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 65,
+      "text": "/// Creates a new key binding for the selected action.",
+      "marker": "keymap_editor.rs:L65:C002",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 67,
+      "text": "/// Creates a new key binding from scratch, prompting for the action.",
+      "marker": "keymap_editor.rs:L67:C003",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 69,
+      "text": "/// Deletes the selected key binding.",
+      "marker": "keymap_editor.rs:L69:C004",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 71,
+      "text": "/// Copies the action name to clipboard.",
+      "marker": "keymap_editor.rs:L71:C005",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 73,
+      "text": "/// Copies the context predicate to clipboard.",
+      "marker": "keymap_editor.rs:L73:C006",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 75,
+      "text": "/// Toggles Conflict Filtering",
+      "marker": "keymap_editor.rs:L75:C007",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 77,
+      "text": "/// Toggles whether NoAction bindings are shown",
+      "marker": "keymap_editor.rs:L77:C008",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 79,
+      "text": "/// Toggle Keystroke search",
+      "marker": "keymap_editor.rs:L79:C009",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 81,
+      "text": "/// Toggles exact matching for keystroke search",
+      "marker": "keymap_editor.rs:L81:C010",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 83,
+      "text": "/// Shows matching keystrokes for the currently selected binding",
+      "marker": "keymap_editor.rs:L83:C011",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 182,
+      "text": "// don't panic if no global defined. This usually happens in tests",
+      "marker": "keymap_editor.rs:L182:C012",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 186,
+      "text": "/* triggers observers in KeymapEditors */",
+      "marker": "keymap_editor.rs:L186:C013",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 443,
+      "text": "// corresponds 1 to 1 with keybindings",
+      "marker": "keymap_editor.rs:L443:C014",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 456,
+      "text": "/// In order for the JSON LSP to run in the actions arguments editor, we",
+      "marker": "keymap_editor.rs:L456:C015",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 457,
+      "text": "/// require a backing file In order to avoid issues (primarily log spam)",
+      "marker": "keymap_editor.rs:L457:C016",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 458,
+      "text": "/// with drop order between the buffer, file, worktree, etc, we create a",
+      "marker": "keymap_editor.rs:L458:C017",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 459,
+      "text": "/// temporary directory for these backing files in the keymap editor struct",
+      "marker": "keymap_editor.rs:L459:C018",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 460,
+      "text": "/// instead of here. This has the added benefit of only having to create a",
+      "marker": "keymap_editor.rs:L460:C019",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 461,
+      "text": "/// worktree and directory once, although the perf improvement is negligible.",
+      "marker": "keymap_editor.rs:L461:C020",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 467,
+      "text": "/// When deleting, we want to maintain the same scroll position",
+      "marker": "keymap_editor.rs:L467:C021",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 469,
+      "text": "/// When editing or creating, because the new keybinding could be in a different position in the sort order",
+      "marker": "keymap_editor.rs:L469:C022",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 470,
+      "text": "/// we store metadata about the new binding (either the modified version or newly created one)",
+      "marker": "keymap_editor.rs:L470:C023",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 471,
+      "text": "/// and upon reload, we search for this binding in the list of keybindings, and if we find the one that matches",
+      "marker": "keymap_editor.rs:L471:C024",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 472,
+      "text": "/// this metadata, we set the selected index to it and scroll to it,",
+      "marker": "keymap_editor.rs:L472:C025",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 473,
+      "text": "/// and if we don't find it, we scroll to 0 and don't set a selected index",
+      "marker": "keymap_editor.rs:L473:C026",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 477,
+      "text": "/// The scrollbar position to fallback to if we don't find the keybinding during a refresh",
+      "marker": "keymap_editor.rs:L477:C027",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 478,
+      "text": "/// this can happen if there's a filter applied to the search and the keybinding modification",
+      "marker": "keymap_editor.rs:L478:C028",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 479,
+      "text": "/// filters the binding from the search results",
+      "marker": "keymap_editor.rs:L479:C029",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 495,
+      "text": "/// Helper function to check if two keystroke sequences match exactly",
+      "marker": "keymap_editor.rs:L495:C030",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 514,
+      "text": "// Releasing a modifier records it as a key. Partial search must still find shortcuts",
+      "marker": "keymap_editor.rs:L514:C031",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 515,
+      "text": "// using that modifier, just as it does while the modifier is held.",
+      "marker": "keymap_editor.rs:L515:C032",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 974,
+      "text": "// calls cx.notify",
+      "marker": "keymap_editor.rs:L974:C033",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 979,
+      "text": "// should remove scroll from process_query",
+      "marker": "keymap_editor.rs:L979:C034",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 983,
+      "text": "// set selected index and scroll",
+      "marker": "keymap_editor.rs:L983:C035",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2066,
+      "text": "// Make sure this min-width value aligns with the spacer",
+      "marker": "keymap_editor.rs:L2066:C036",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2067,
+      "text": "// div in the keystroke search input",
+      "marker": "keymap_editor.rs:L2067:C037",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2136,
+      "text": "// Spacer div to align with the search input",
+      "marker": "keymap_editor.rs:L2136:C038",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2380,
+      "text": "// This ensures that the menu is not dismissed in cases where scroll events",
+      "marker": "keymap_editor.rs:L2380:C039",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2381,
+      "text": "// with a delta of zero are emitted",
+      "marker": "keymap_editor.rs:L2381:C040",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2437,
+      "text": "// Add un-highlighted text before the current highlight",
+      "marker": "keymap_editor.rs:L2437:C041",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2447,
+      "text": "// add the highlighted range",
+      "marker": "keymap_editor.rs:L2447:C042",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2452,
+      "text": "// Add any remaining un-highlighted text",
+      "marker": "keymap_editor.rs:L2452:C043",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2926,
+      "text": "// .action(\"Undo\", f) todo: wire the undo functionality",
+      "marker": "keymap_editor.rs:L2926:C044",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3048,
+      "text": "// Don't count the binding we're currently editing",
+      "marker": "keymap_editor.rs:L3048:C045",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3067,
+      "text": "// Dismiss the modal",
+      "marker": "keymap_editor.rs:L3067:C046",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3070,
+      "text": "// Update the keymap editor to show matching keystrokes",
+      "marker": "keymap_editor.rs:L3070:C047",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3290,
+      "text": "/// See documentation in `KeymapEditor` for why a temp dir is needed.",
+      "marker": "keymap_editor.rs:L3290:C048",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3291,
+      "text": "/// This field exists because the keymap editor temp dir creation may fail,",
+      "marker": "keymap_editor.rs:L3291:C049",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3292,
+      "text": "/// and rather than implement a complicated retry mechanism, we simply",
+      "marker": "keymap_editor.rs:L3292:C050",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3293,
+      "text": "/// fallback to trying to create a temporary directory in this editor on",
+      "marker": "keymap_editor.rs:L3293:C051",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3294,
+      "text": "/// demand. Of note is that the TempDir struct will remove the directory",
+      "marker": "keymap_editor.rs:L3294:C052",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3295,
+      "text": "/// when dropped.",
+      "marker": "keymap_editor.rs:L3295:C053",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3390,
+      "text": "// .context(\"Failed to load JSON language for editing keybinding action arguments input\")",
+      "marker": "keymap_editor.rs:L3390:C054",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3418,
+      "text": "// TODO: default value from schema?",
+      "marker": "keymap_editor.rs:L3418:C055",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3852,
+      "text": "// Handle double negation: !(!a) == a",
+      "marker": "keymap_editor.rs:L3852:C056",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3936,
+      "text": "// For each operand in a, find a matching operand in b",
+      "marker": "keymap_editor.rs:L3936:C057",
+      "v_files": [
+        "keymapeditor/source_comments.v"
+      ]
+    }
+  ]
+}

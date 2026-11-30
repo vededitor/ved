@@ -1,0 +1,151 @@
+{
+  "module": "collabpanel",
+  "compiler": "/home/agent/.codex/skills/remote-skills/.tmp-zed-v-toolchain-2a6752597684/v_ownership",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-check",
+    "-path",
+    "/workspace/scratch/100c8ac2bfa2/zed.v|@vlib|@vmodules"
+  ],
+  "cases": [
+    {
+      "case": "positive",
+      "status": "accepted",
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    {
+      "case": "moved_work",
+      "status": "rejected",
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/moved_work.v",
+          "line": 8,
+          "column": 41,
+          "message": "use of moved value: `request`; move occurs because `request` has type `collabpanel.Work`, which does not implement `Copy`; value moved into function `collabpanel.dispatch_work`; consider cloning the value"
+        },
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/moved_work.v",
+          "line": 8,
+          "column": 40,
+          "message": "use of moved value: `request`; move occurs because `request` has type `collabpanel.Work`, which does not implement `Copy`; value moved into function `collabpanel.dispatch_work`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "borrowed_work_move",
+      "status": "rejected",
+      "expected_line": 8,
+      "expected_diagnostic": "borrowed",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/borrowed_work_move.v",
+          "line": 8,
+          "column": 28,
+          "message": "cannot move `request.strong[0]` because `request` is borrowed by `borrowed`"
+        },
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/borrowed_work_move.v",
+          "line": 8,
+          "column": 28,
+          "message": "cannot move `request` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "moved_capture_sources",
+      "status": "rejected",
+      "expected_line": 9,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/moved_capture_sources.v",
+          "line": 9,
+          "column": 10,
+          "message": "use of moved value: `sources`; move occurs because `sources` has type `collabpanel.ScreenSources`, which does not implement `Copy`; value moved into function `collabpanel.complete_capture_sources`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "moved_snapshot",
+      "status": "rejected",
+      "expected_line": 13,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/moved_snapshot.v",
+          "line": 13,
+          "column": 10,
+          "message": "use of moved value: `snapshot`; move occurs because `snapshot` has type `collabpanel.Snapshot`, which does not implement `Copy`; value moved into function `collabpanel.new_panel`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "moved_resources",
+      "status": "rejected",
+      "expected_line": 13,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/moved_resources.v",
+          "line": 13,
+          "column": 36,
+          "message": "use of moved value: `value.client`; move occurs because `value.client` has type `collabpanel.NativeHandle`, which does not implement `Copy`; value moved into function `collabpanel.new_panel`; consider cloning the value"
+        },
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/moved_resources.v",
+          "line": 13,
+          "column": 35,
+          "message": "use of moved value: `value.client`; move occurs because `value.client` has type `collabpanel.NativeHandle`, which does not implement `Copy`; value moved into function `collabpanel.new_panel`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "moved_native_owner",
+      "status": "rejected",
+      "expected_line": 9,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/moved_native_owner.v",
+          "line": 9,
+          "column": 36,
+          "message": "use of moved value: `value`; move occurs because `value` has type `collabpanel.NativeHandle`, which does not implement `Copy`; value moved to `request.strong[0]`; consider cloning the value"
+        },
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/moved_native_owner.v",
+          "line": 9,
+          "column": 35,
+          "message": "use of moved value: `value`; move occurs because `value` has type `collabpanel.NativeHandle`, which does not implement `Copy`; value moved to `request.strong[0]`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "borrowed_native_move",
+      "status": "rejected",
+      "expected_line": 8,
+      "expected_diagnostic": "borrowed",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/collabpanel/ownership/borrowed_native_move.v",
+          "line": 8,
+          "column": 45,
+          "message": "cannot move `value` because it is borrowed by `borrowed`"
+        }
+      ]
+    }
+  ]
+}

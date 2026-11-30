@@ -1,0 +1,1456 @@
+{
+  "file": "crates/keymap_editor/src/keymap_editor.rs",
+  "production_last_line": 4054,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "init",
+      "source_line": 88,
+      "end_line": 146,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_keymap_editor",
+      "source_line": 92,
+      "end_line": 130,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_binding_modal_after_loading",
+      "source_line": 148,
+      "end_line": 169,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEventChannel",
+      "rust_name": "new",
+      "source_line": 176,
+      "end_line": 178,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEventChannel",
+      "rust_name": "trigger_keymap_changed",
+      "source_line": 180,
+      "end_line": 188,
+      "test_only": false,
+      "body_comments": [
+        "// don't panic if no global defined. This usually happens in tests",
+        "/* triggers observers in KeymapEditors */"
+      ]
+    },
+    {
+      "rust_owner": "impl SearchMode",
+      "rust_name": "invert",
+      "source_line": 201,
+      "end_line": 206,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SearchMode",
+      "rust_name": "exact_match",
+      "source_line": 208,
+      "end_line": 213,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FilterState",
+      "rust_name": "invert",
+      "source_line": 224,
+      "end_line": 229,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SourceFilters",
+      "rust_name": "allows",
+      "source_line": 240,
+      "end_line": 248,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ConflictOrigin",
+      "rust_name": "new",
+      "source_line": 271,
+      "end_line": 277,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ConflictOrigin",
+      "rust_name": "with_overridden_source",
+      "source_line": 279,
+      "end_line": 284,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ConflictOrigin",
+      "rust_name": "get_conflict_with",
+      "source_line": 286,
+      "end_line": 299,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ConflictOrigin",
+      "rust_name": "is_user_keybind_conflict",
+      "source_line": 301,
+      "end_line": 304,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ConflictState",
+      "rust_name": "new",
+      "source_line": 323,
+      "end_line": 381,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ConflictState",
+      "rust_name": "conflicting_indices_for_mapping",
+      "source_line": 383,
+      "end_line": 416,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ConflictState",
+      "rust_name": "conflict_for_idx",
+      "source_line": 418,
+      "end_line": 420,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ConflictState",
+      "rust_name": "has_user_conflict",
+      "source_line": 422,
+      "end_line": 425,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ConflictState",
+      "rust_name": "any_user_binding_conflicts",
+      "source_line": 427,
+      "end_line": 429,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Focusable for KeymapEditor",
+      "rust_name": "focus_handle",
+      "source_line": 487,
+      "end_line": 493,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "keystrokes_match_exactly",
+      "source_line": 495,
+      "end_line": 504,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "keystroke_matches_partially",
+      "source_line": 506,
+      "end_line": 531,
+      "test_only": false,
+      "body_comments": [
+        "// Releasing a modifier records it as a key. Partial search must still find shortcuts",
+        "// using that modifier, just as it does while the modifier is held."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "disabled_binding_matches_context",
+      "source_line": 533,
+      "end_line": 545,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "binding_is_unbound_by_unbind",
+      "source_line": 547,
+      "end_line": 565,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "new",
+      "source_line": 568,
+      "end_line": 679,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "current_action_query",
+      "source_line": 681,
+      "end_line": 683,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "current_keystroke_query",
+      "source_line": 685,
+      "end_line": 690,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "clear_action_query",
+      "source_line": 692,
+      "end_line": 695,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "on_query_changed",
+      "source_line": 697,
+      "end_line": 731,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "update_matches",
+      "source_line": 733,
+      "end_line": 826,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "get_conflict",
+      "source_line": 828,
+      "end_line": 833,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "process_bindings",
+      "source_line": 835,
+      "end_line": 935,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "on_keymap_changed",
+      "source_line": 937,
+      "end_line": 1021,
+      "test_only": false,
+      "body_comments": [
+        "// calls cx.notify",
+        "// should remove scroll from process_query",
+        "// set selected index and scroll"
+      ]
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "key_context",
+      "source_line": 1023,
+      "end_line": 1029,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "scroll_to_item",
+      "source_line": 1031,
+      "end_line": 1036,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "focus_search",
+      "source_line": 1038,
+      "end_line": 1056,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "selected_keybind_index",
+      "source_line": 1058,
+      "end_line": 1062,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "selected_keybind_and_index",
+      "source_line": 1064,
+      "end_line": 1067,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "selected_binding",
+      "source_line": 1069,
+      "end_line": 1072,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "select_index",
+      "source_line": 1074,
+      "end_line": 1089,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "create_context_menu",
+      "source_line": 1091,
+      "end_line": 1151,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "dismiss_context_menu",
+      "source_line": 1153,
+      "end_line": 1157,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "context_menu_deployed",
+      "source_line": 1159,
+      "end_line": 1161,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "create_row_button",
+      "source_line": 1163,
+      "end_line": 1256,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "render_no_matches_hint",
+      "source_line": 1258,
+      "end_line": 1274,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "select_next",
+      "source_line": 1276,
+      "end_line": 1288,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "select_previous",
+      "source_line": 1290,
+      "end_line": 1312,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "select_first",
+      "source_line": 1314,
+      "end_line": 1319,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "select_last",
+      "source_line": 1321,
+      "end_line": 1327,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "open_edit_keybinding_modal",
+      "source_line": 1329,
+      "end_line": 1389,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "edit_binding",
+      "source_line": 1391,
+      "end_line": 1393,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "create_binding",
+      "source_line": 1395,
+      "end_line": 1397,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "open_create_keybinding_modal",
+      "source_line": 1399,
+      "end_line": 1442,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "delete_binding",
+      "source_line": 1444,
+      "end_line": 1475,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "copy_context_to_clipboard",
+      "source_line": 1477,
+      "end_line": 1494,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "copy_action_to_clipboard",
+      "source_line": 1496,
+      "end_line": 1511,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "toggle_conflict_filter",
+      "source_line": 1513,
+      "end_line": 1520,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "toggle_no_action_bindings",
+      "source_line": 1522,
+      "end_line": 1530,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "toggle_user_bindings_filter",
+      "source_line": 1532,
+      "end_line": 1535,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "toggle_zed_defaults_filter",
+      "source_line": 1537,
+      "end_line": 1540,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "toggle_vim_defaults_filter",
+      "source_line": 1542,
+      "end_line": 1545,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "set_filter_state",
+      "source_line": 1547,
+      "end_line": 1552,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "toggle_keystroke_search",
+      "source_line": 1554,
+      "end_line": 1577,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "toggle_exact_keystroke_matching",
+      "source_line": 1579,
+      "end_line": 1591,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "show_matching_keystrokes",
+      "source_line": 1593,
+      "end_line": 1614,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "has_binding_for",
+      "source_line": 1616,
+      "end_line": 1621,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "render_filter_dropdown",
+      "source_line": 1623,
+      "end_line": 1742,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeymapEditor",
+      "rust_name": "add_filter",
+      "source_line": 1715,
+      "end_line": 1741,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HumanizedActionNameCache",
+      "rust_name": "new",
+      "source_line": 1750,
+      "end_line": 1758,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HumanizedActionNameCache",
+      "rust_name": "get",
+      "source_line": 1760,
+      "end_line": 1765,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeyBinding",
+      "rust_name": "new",
+      "source_line": 1775,
+      "end_line": 1780,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindInformation",
+      "rust_name": "get_action_mapping",
+      "source_line": 1794,
+      "end_line": 1799,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionInformation",
+      "rust_name": "new",
+      "source_line": 1812,
+      "end_line": 1826,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProcessedBinding",
+      "rust_name": "new_mapped",
+      "source_line": 1836,
+      "end_line": 1856,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProcessedBinding",
+      "rust_name": "is_unbound",
+      "source_line": 1858,
+      "end_line": 1860,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProcessedBinding",
+      "rust_name": "get_action_mapping",
+      "source_line": 1862,
+      "end_line": 1865,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProcessedBinding",
+      "rust_name": "keystrokes",
+      "source_line": 1867,
+      "end_line": 1870,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProcessedBinding",
+      "rust_name": "keybind_information",
+      "source_line": 1872,
+      "end_line": 1877,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProcessedBinding",
+      "rust_name": "keybind_source",
+      "source_line": 1879,
+      "end_line": 1881,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProcessedBinding",
+      "rust_name": "context",
+      "source_line": 1883,
+      "end_line": 1885,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProcessedBinding",
+      "rust_name": "key_binding",
+      "source_line": 1887,
+      "end_line": 1889,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProcessedBinding",
+      "rust_name": "is_no_action",
+      "source_line": 1891,
+      "end_line": 1894,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProcessedBinding",
+      "rust_name": "is_unbound_by_unbind",
+      "source_line": 1896,
+      "end_line": 1899,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProcessedBinding",
+      "rust_name": "keystroke_text",
+      "source_line": 1901,
+      "end_line": 1904,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProcessedBinding",
+      "rust_name": "action",
+      "source_line": 1906,
+      "end_line": 1910,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ProcessedBinding",
+      "rust_name": "cmp",
+      "source_line": 1912,
+      "end_line": 1926,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindContextString",
+      "rust_name": "local",
+      "source_line": 1938,
+      "end_line": 1943,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindContextString",
+      "rust_name": "local_str",
+      "source_line": 1945,
+      "end_line": 1950,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RenderOnce for KeybindContextString",
+      "rust_name": "render",
+      "source_line": 1954,
+      "end_line": 1963,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "muted_styled_text",
+      "source_line": 1966,
+      "end_line": 1972,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Item for KeymapEditor",
+      "rust_name": "tab_content_text",
+      "source_line": 1977,
+      "end_line": 1979,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Render for KeymapEditor",
+      "rust_name": "render",
+      "source_line": 1983,
+      "end_line": 2396,
+      "test_only": false,
+      "body_comments": [
+        "// Make sure this min-width value aligns with the spacer",
+        "// div in the keystroke search input",
+        "// Spacer div to align with the search input",
+        "// This ensures that the menu is not dismissed in cases where scroll events",
+        "// with a delta of zero are emitted"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "row_group_id",
+      "source_line": 2399,
+      "end_line": 2401,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "base_button_style",
+      "source_line": 2403,
+      "end_line": 2407,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SyntaxHighlightedText",
+      "rust_name": "new",
+      "source_line": 2416,
+      "end_line": 2421,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RenderOnce for SyntaxHighlightedText",
+      "rust_name": "render",
+      "source_line": 2425,
+      "end_line": 2458,
+      "test_only": false,
+      "body_comments": [
+        "// Add un-highlighted text before the current highlight",
+        "// add the highlighted range",
+        "// Add any remaining un-highlighted text"
+      ]
+    },
+    {
+      "rust_owner": "impl InputError",
+      "rust_name": "warning",
+      "source_line": 2468,
+      "end_line": 2473,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl InputError",
+      "rust_name": "error",
+      "source_line": 2475,
+      "end_line": 2480,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Focusable for KeybindingEditorModal",
+      "rust_name": "focus_handle",
+      "source_line": 2505,
+      "end_line": 2510,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModal",
+      "rust_name": "new",
+      "source_line": 2514,
+      "end_line": 2654,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModal",
+      "rust_name": "add_action_arguments_input",
+      "source_line": 2656,
+      "end_line": 2713,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModal",
+      "rust_name": "rebuild_focus_state",
+      "source_line": 2715,
+      "end_line": 2724,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModal",
+      "rust_name": "set_error",
+      "source_line": 2726,
+      "end_line": 2738,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModal",
+      "rust_name": "get_selected_action_name",
+      "source_line": 2740,
+      "end_line": 2755,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModal",
+      "rust_name": "validate_action_arguments",
+      "source_line": 2757,
+      "end_line": 2775,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModal",
+      "rust_name": "validate_keystrokes",
+      "source_line": 2777,
+      "end_line": 2783,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModal",
+      "rust_name": "validate_context",
+      "source_line": 2785,
+      "end_line": 2795,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModal",
+      "rust_name": "save_or_display_error",
+      "source_line": 2797,
+      "end_line": 2799,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModal",
+      "rust_name": "save",
+      "source_line": 2801,
+      "end_line": 2951,
+      "test_only": false,
+      "body_comments": [
+        "// .action(\"Undo\", f) todo: wire the undo functionality"
+      ]
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModal",
+      "rust_name": "is_any_editor_showing_completions",
+      "source_line": 2953,
+      "end_line": 2990,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModal",
+      "rust_name": "key_context",
+      "source_line": 2992,
+      "end_line": 2996,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModal",
+      "rust_name": "key_context_internal",
+      "source_line": 2998,
+      "end_line": 3006,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModal",
+      "rust_name": "focus_next",
+      "source_line": 3008,
+      "end_line": 3013,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModal",
+      "rust_name": "focus_prev",
+      "source_line": 3015,
+      "end_line": 3025,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModal",
+      "rust_name": "confirm",
+      "source_line": 3027,
+      "end_line": 3029,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModal",
+      "rust_name": "cancel",
+      "source_line": 3031,
+      "end_line": 3033,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModal",
+      "rust_name": "get_matching_bindings_count",
+      "source_line": 3035,
+      "end_line": 3058,
+      "test_only": false,
+      "body_comments": [
+        "// Don't count the binding we're currently editing"
+      ]
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModal",
+      "rust_name": "show_matching_bindings",
+      "source_line": 3060,
+      "end_line": 3078,
+      "test_only": false,
+      "body_comments": [
+        "// Dismiss the modal",
+        "// Update the keymap editor to show matching keystrokes"
+      ]
+    },
+    {
+      "rust_owner": "impl Render for KeybindingEditorModal",
+      "rust_name": "render",
+      "source_line": 3082,
+      "end_line": 3222,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModalFocusState",
+      "rust_name": "new",
+      "source_line": 3230,
+      "end_line": 3248,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModalFocusState",
+      "rust_name": "focused_index",
+      "source_line": 3250,
+      "end_line": 3255,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModalFocusState",
+      "rust_name": "focus_index",
+      "source_line": 3257,
+      "end_line": 3265,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModalFocusState",
+      "rust_name": "focus_next",
+      "source_line": 3267,
+      "end_line": 3274,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl KeybindingEditorModalFocusState",
+      "rust_name": "focus_previous",
+      "source_line": 3276,
+      "end_line": 3283,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Focusable for ActionArgumentsEditor",
+      "rust_name": "focus_handle",
+      "source_line": 3300,
+      "end_line": 3302,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionArgumentsEditor",
+      "rust_name": "new",
+      "source_line": 3306,
+      "end_line": 3407,
+      "test_only": false,
+      "body_comments": [
+        "// .context(\"Failed to load JSON language for editing keybinding action arguments input\")"
+      ]
+    },
+    {
+      "rust_owner": "impl ActionArgumentsEditor",
+      "rust_name": "set_editor_text",
+      "source_line": 3409,
+      "end_line": 3421,
+      "test_only": false,
+      "body_comments": [
+        "// TODO: default value from schema?"
+      ]
+    },
+    {
+      "rust_owner": "impl ActionArgumentsEditor",
+      "rust_name": "create_temp_buffer",
+      "source_line": 3423,
+      "end_line": 3472,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Render for ActionArgumentsEditor",
+      "rust_name": "render",
+      "source_line": 3476,
+      "end_line": 3512,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CompletionProvider for KeyContextCompletionProvider",
+      "rust_name": "completions",
+      "source_line": 3520,
+      "end_line": 3562,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CompletionProvider for KeyContextCompletionProvider",
+      "rust_name": "is_completion_trigger",
+      "source_line": 3564,
+      "end_line": 3575,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "load_json_language",
+      "source_line": 3578,
+      "end_line": 3602,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "load_keybind_context_language",
+      "source_line": 3604,
+      "end_line": 3634,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "save_keybinding_update",
+      "source_line": 3636,
+      "end_line": 3712,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove_keybinding",
+      "source_line": 3714,
+      "end_line": 3767,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "collect_contexts_from_assets",
+      "source_line": 3769,
+      "end_line": 3833,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "normalized_ctx_eq",
+      "source_line": 3835,
+      "end_line": 3954,
+      "test_only": false,
+      "body_comments": [
+        "// Handle double negation: !(!a) == a",
+        "// For each operand in a, find a matching operand in b"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "flatten_and",
+      "source_line": 3900,
+      "end_line": 3912,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "flatten_or",
+      "source_line": 3914,
+      "end_line": 3926,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compare_operand_sets",
+      "source_line": 3928,
+      "end_line": 3953,
+      "test_only": false,
+      "body_comments": [
+        "// For each operand in a, find a matching operand in b"
+      ]
+    },
+    {
+      "rust_owner": "impl SerializableItem for KeymapEditor",
+      "rust_name": "serialized_item_kind",
+      "source_line": 3957,
+      "end_line": 3959,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SerializableItem for KeymapEditor",
+      "rust_name": "cleanup",
+      "source_line": 3961,
+      "end_line": 3969,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SerializableItem for KeymapEditor",
+      "rust_name": "deserialize",
+      "source_line": 3971,
+      "end_line": 3987,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SerializableItem for KeymapEditor",
+      "rust_name": "serialize",
+      "source_line": 3989,
+      "end_line": 4001,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SerializableItem for KeymapEditor",
+      "rust_name": "should_serialize",
+      "source_line": 4003,
+      "end_line": 4005,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "save_keybinding_editor",
+      "source_line": 4033,
+      "end_line": 4039,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_keybinding_editor",
+      "source_line": 4043,
+      "end_line": 4050,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Edits the selected key binding.",
+      "line": 63
+    },
+    {
+      "text": "/// Creates a new key binding for the selected action.",
+      "line": 65
+    },
+    {
+      "text": "/// Creates a new key binding from scratch, prompting for the action.",
+      "line": 67
+    },
+    {
+      "text": "/// Deletes the selected key binding.",
+      "line": 69
+    },
+    {
+      "text": "/// Copies the action name to clipboard.",
+      "line": 71
+    },
+    {
+      "text": "/// Copies the context predicate to clipboard.",
+      "line": 73
+    },
+    {
+      "text": "/// Toggles Conflict Filtering",
+      "line": 75
+    },
+    {
+      "text": "/// Toggles whether NoAction bindings are shown",
+      "line": 77
+    },
+    {
+      "text": "/// Toggle Keystroke search",
+      "line": 79
+    },
+    {
+      "text": "/// Toggles exact matching for keystroke search",
+      "line": 81
+    },
+    {
+      "text": "/// Shows matching keystrokes for the currently selected binding",
+      "line": 83
+    },
+    {
+      "text": "// don't panic if no global defined. This usually happens in tests",
+      "line": 182
+    },
+    {
+      "text": "/* triggers observers in KeymapEditors */",
+      "line": 186
+    },
+    {
+      "text": "// corresponds 1 to 1 with keybindings",
+      "line": 443
+    },
+    {
+      "text": "/// In order for the JSON LSP to run in the actions arguments editor, we",
+      "line": 456
+    },
+    {
+      "text": "/// require a backing file In order to avoid issues (primarily log spam)",
+      "line": 457
+    },
+    {
+      "text": "/// with drop order between the buffer, file, worktree, etc, we create a",
+      "line": 458
+    },
+    {
+      "text": "/// temporary directory for these backing files in the keymap editor struct",
+      "line": 459
+    },
+    {
+      "text": "/// instead of here. This has the added benefit of only having to create a",
+      "line": 460
+    },
+    {
+      "text": "/// worktree and directory once, although the perf improvement is negligible.",
+      "line": 461
+    },
+    {
+      "text": "/// When deleting, we want to maintain the same scroll position",
+      "line": 467
+    },
+    {
+      "text": "/// When editing or creating, because the new keybinding could be in a different position in the sort order",
+      "line": 469
+    },
+    {
+      "text": "/// we store metadata about the new binding (either the modified version or newly created one)",
+      "line": 470
+    },
+    {
+      "text": "/// and upon reload, we search for this binding in the list of keybindings, and if we find the one that matches",
+      "line": 471
+    },
+    {
+      "text": "/// this metadata, we set the selected index to it and scroll to it,",
+      "line": 472
+    },
+    {
+      "text": "/// and if we don't find it, we scroll to 0 and don't set a selected index",
+      "line": 473
+    },
+    {
+      "text": "/// The scrollbar position to fallback to if we don't find the keybinding during a refresh",
+      "line": 477
+    },
+    {
+      "text": "/// this can happen if there's a filter applied to the search and the keybinding modification",
+      "line": 478
+    },
+    {
+      "text": "/// filters the binding from the search results",
+      "line": 479
+    },
+    {
+      "text": "/// Helper function to check if two keystroke sequences match exactly",
+      "line": 495
+    },
+    {
+      "text": "// Releasing a modifier records it as a key. Partial search must still find shortcuts",
+      "line": 514
+    },
+    {
+      "text": "// using that modifier, just as it does while the modifier is held.",
+      "line": 515
+    },
+    {
+      "text": "// calls cx.notify",
+      "line": 974
+    },
+    {
+      "text": "// should remove scroll from process_query",
+      "line": 979
+    },
+    {
+      "text": "// set selected index and scroll",
+      "line": 983
+    },
+    {
+      "text": "// Make sure this min-width value aligns with the spacer",
+      "line": 2066
+    },
+    {
+      "text": "// div in the keystroke search input",
+      "line": 2067
+    },
+    {
+      "text": "// Spacer div to align with the search input",
+      "line": 2136
+    },
+    {
+      "text": "// This ensures that the menu is not dismissed in cases where scroll events",
+      "line": 2380
+    },
+    {
+      "text": "// with a delta of zero are emitted",
+      "line": 2381
+    },
+    {
+      "text": "// Add un-highlighted text before the current highlight",
+      "line": 2437
+    },
+    {
+      "text": "// add the highlighted range",
+      "line": 2447
+    },
+    {
+      "text": "// Add any remaining un-highlighted text",
+      "line": 2452
+    },
+    {
+      "text": "// .action(\"Undo\", f) todo: wire the undo functionality",
+      "line": 2926
+    },
+    {
+      "text": "// Don't count the binding we're currently editing",
+      "line": 3048
+    },
+    {
+      "text": "// Dismiss the modal",
+      "line": 3067
+    },
+    {
+      "text": "// Update the keymap editor to show matching keystrokes",
+      "line": 3070
+    },
+    {
+      "text": "/// See documentation in `KeymapEditor` for why a temp dir is needed.",
+      "line": 3290
+    },
+    {
+      "text": "/// This field exists because the keymap editor temp dir creation may fail,",
+      "line": 3291
+    },
+    {
+      "text": "/// and rather than implement a complicated retry mechanism, we simply",
+      "line": 3292
+    },
+    {
+      "text": "/// fallback to trying to create a temporary directory in this editor on",
+      "line": 3293
+    },
+    {
+      "text": "/// demand. Of note is that the TempDir struct will remove the directory",
+      "line": 3294
+    },
+    {
+      "text": "/// when dropped.",
+      "line": 3295
+    },
+    {
+      "text": "// .context(\"Failed to load JSON language for editing keybinding action arguments input\")",
+      "line": 3390
+    },
+    {
+      "text": "// TODO: default value from schema?",
+      "line": 3418
+    },
+    {
+      "text": "// Handle double negation: !(!a) == a",
+      "line": 3852
+    },
+    {
+      "text": "// For each operand in a, find a matching operand in b",
+      "line": 3936
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 4054
+    }
+  ],
+  "production_lines": 4054,
+  "production_bytes": 154780,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 4055,
+      "end_line": 4539
+    }
+  ]
+}

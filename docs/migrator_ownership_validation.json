@@ -1,0 +1,143 @@
+{
+  "compiler": "/home/agent/.codex/skills/remote-skills/.tmp-zed-v-toolchain-2a6752597684/v_ownership",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-check"
+  ],
+  "all_passed": true,
+  "cases": [
+    {
+      "case": "positive",
+      "passed": true,
+      "exit_code": 0,
+      "expected_lines": [],
+      "expected_diagnostic": null,
+      "diagnostics": [],
+      "diagnostic": ""
+    },
+    {
+      "case": "moved_edit_batch",
+      "passed": true,
+      "exit_code": 1,
+      "expected_lines": [
+        14
+      ],
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/migrator/ownership_ubv7zgl0/moved_edit_batch.v",
+          "line": 14,
+          "column": 13,
+          "message": "use of moved value: `batch`; move occurs because `batch` has type `migrator.EditBatch`, which does not implement `Copy`; value moved into function `migrator.apply_tree_edits`; consider cloning the value"
+        }
+      ],
+      "diagnostic": "build/migrator/ownership_ubv7zgl0/moved_edit_batch.v:4:4: notice: unused function: `take_handle`\n    2 | import migrator as m\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~~~~~\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\nbuild/migrator/ownership_ubv7zgl0/moved_edit_batch.v:5:4: notice: unused function: `take_result`\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n      |    ~~~~~~~~~~~\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\nbuild/migrator/ownership_ubv7zgl0/moved_edit_batch.v:6:4: notice: unused function: `take_text`\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n      |    ~~~~~~~~~\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\nbuild/migrator/ownership_ubv7zgl0/moved_edit_batch.v:7:4: notice: unused function: `take_plan`\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n      |    ~~~~~~~~~\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n    9 | fn main() {\nbuild/migrator/ownership_ubv7zgl0/moved_edit_batch.v:8:4: notice: unused function: `take_engine`\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n      |    ~~~~~~~~~~~\n    9 | fn main() {\n   10 |     text := 'abc'.to_owned()\nbuild/migrator/ownership_ubv7zgl0/moved_edit_batch.v:14:13: error: use of moved value: `batch`; move occurs because `batch` has type `migrator.EditBatch`, which does not implement `Copy`; value moved into function `migrator.apply_tree_edits`; consider cloning the value\n   12 |     host := m.Host{}\n   13 |     _ = m.apply_tree_edits(&text, batch, &host) or { panic(err) }\n   14 |     println(batch.values[0].replacement) // INVALID_OWNER_USE\n      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~\n   15 | }"
+    },
+    {
+      "case": "moved_native_query_owner",
+      "passed": true,
+      "exit_code": 1,
+      "expected_lines": [
+        12
+      ],
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/migrator/ownership_ubv7zgl0/moved_native_query_owner.v",
+          "line": 12,
+          "column": 29,
+          "message": "use of moved value: `owner`; move occurs because `owner` has type `migrator.NativeHandle`, which does not implement `Copy`; value moved into function `take_handle`; consider cloning the value"
+        },
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/migrator/ownership_ubv7zgl0/moved_native_query_owner.v",
+          "line": 12,
+          "column": 28,
+          "message": "use of moved value: `owner`; move occurs because `owner` has type `migrator.NativeHandle`, which does not implement `Copy`; value moved into function `take_handle`; consider cloning the value"
+        }
+      ],
+      "diagnostic": "build/migrator/ownership_ubv7zgl0/moved_native_query_owner.v:5:4: notice: unused function: `take_result`\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n      |    ~~~~~~~~~~~\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\nbuild/migrator/ownership_ubv7zgl0/moved_native_query_owner.v:6:4: notice: unused function: `take_text`\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n      |    ~~~~~~~~~\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\nbuild/migrator/ownership_ubv7zgl0/moved_native_query_owner.v:7:4: notice: unused function: `take_plan`\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n      |    ~~~~~~~~~\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n    9 | fn main() {\nbuild/migrator/ownership_ubv7zgl0/moved_native_query_owner.v:8:4: notice: unused function: `take_engine`\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n      |    ~~~~~~~~~~~\n    9 | fn main() {\n   10 |     owner := m.new_native_handle(1, .query, release)\nbuild/migrator/ownership_ubv7zgl0/moved_native_query_owner.v:12:29: error: use of moved value: `owner`; move occurs because `owner` has type `migrator.NativeHandle`, which does not implement `Copy`; value moved into function `take_handle`; consider cloning the value\n   10 |     owner := m.new_native_handle(1, .query, release)\n   11 |     take_handle(owner)\n   12 |     println(m.strong_count(&owner)) // INVALID_OWNER_USE\n      |                             ~~~~~\n   13 | }\nbuild/migrator/ownership_ubv7zgl0/moved_native_query_owner.v:12:28: error: use of moved value: `owner`; move occurs because `owner` has type `migrator.NativeHandle`, which does not implement `Copy`; value moved into function `take_handle`; consider cloning the value\n   10 |     owner := m.new_native_handle(1, .query, release)\n   11 |     take_handle(owner)\n   12 |     println(m.strong_count(&owner)) // INVALID_OWNER_USE\n      |                            ~~~~~~\n   13 | }"
+    },
+    {
+      "case": "moved_migration_result",
+      "passed": true,
+      "exit_code": 1,
+      "expected_lines": [
+        15
+      ],
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/migrator/ownership_ubv7zgl0/moved_migration_result.v",
+          "line": 15,
+          "column": 13,
+          "message": "use of moved value: `result`; move occurs because `result` has type `migrator.MigrationResult`, which does not implement `Copy`; value moved into function `take_result`; consider cloning the value"
+        }
+      ],
+      "diagnostic": "build/migrator/ownership_ubv7zgl0/moved_migration_result.v:4:4: notice: unused function: `take_handle`\n    2 | import migrator as m\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~~~~~\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\nbuild/migrator/ownership_ubv7zgl0/moved_migration_result.v:6:4: notice: unused function: `take_text`\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n      |    ~~~~~~~~~\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\nbuild/migrator/ownership_ubv7zgl0/moved_migration_result.v:7:4: notice: unused function: `take_plan`\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n      |    ~~~~~~~~~\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n    9 | fn main() {\nbuild/migrator/ownership_ubv7zgl0/moved_migration_result.v:8:4: notice: unused function: `take_engine`\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n      |    ~~~~~~~~~~~\n    9 | fn main() {\n   10 |     text := 'abc'.to_owned()\nbuild/migrator/ownership_ubv7zgl0/moved_migration_result.v:15:13: error: use of moved value: `result`; move occurs because `result` has type `migrator.MigrationResult`, which does not implement `Copy`; value moved into function `take_result`; consider cloning the value\n   13 |     result := m.apply_tree_edits(&text, batch, &host) or { panic(err) }\n   14 |     take_result(result)\n   15 |     println(result.text) // INVALID_OWNER_USE\n      |             ~~~~~~~~~~~\n   16 | }"
+    },
+    {
+      "case": "move_borrowed_migration_input",
+      "passed": true,
+      "exit_code": 1,
+      "expected_lines": [
+        12
+      ],
+      "expected_diagnostic": "borrowed|borrow",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/migrator/ownership_ubv7zgl0/move_borrowed_migration_input.v",
+          "line": 12,
+          "column": 15,
+          "message": "cannot move `text` because it is borrowed by `read`"
+        }
+      ],
+      "diagnostic": "build/migrator/ownership_ubv7zgl0/move_borrowed_migration_input.v:4:4: notice: unused function: `take_handle`\n    2 | import migrator as m\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~~~~~\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\nbuild/migrator/ownership_ubv7zgl0/move_borrowed_migration_input.v:5:4: notice: unused function: `take_result`\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n      |    ~~~~~~~~~~~\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\nbuild/migrator/ownership_ubv7zgl0/move_borrowed_migration_input.v:7:4: notice: unused function: `take_plan`\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n      |    ~~~~~~~~~\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n    9 | fn main() {\nbuild/migrator/ownership_ubv7zgl0/move_borrowed_migration_input.v:8:4: notice: unused function: `take_engine`\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n      |    ~~~~~~~~~~~\n    9 | fn main() {\n   10 |     text := 'abc'.to_owned()\nbuild/migrator/ownership_ubv7zgl0/move_borrowed_migration_input.v:12:15: error: cannot move `text` because it is borrowed by `read`\n   10 |     text := 'abc'.to_owned()\n   11 |     read := &text\n   12 |     take_text(text) // INVALID_OWNER_USE\n      |               ~~~~\n   13 |     host := m.Host{}\n   14 |     _ = m.apply_tree_edits(read, m.EditBatch{}, &host) or { panic(err) }"
+    },
+    {
+      "case": "move_borrowed_prepared_plan",
+      "passed": true,
+      "exit_code": 1,
+      "expected_lines": [
+        12
+      ],
+      "expected_diagnostic": "borrowed|borrow",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/migrator/ownership_ubv7zgl0/move_borrowed_prepared_plan.v",
+          "line": 12,
+          "column": 15,
+          "message": "cannot move `plan` because it is borrowed by `read`"
+        }
+      ],
+      "diagnostic": "build/migrator/ownership_ubv7zgl0/move_borrowed_prepared_plan.v:4:4: notice: unused function: `take_handle`\n    2 | import migrator as m\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~~~~~\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\nbuild/migrator/ownership_ubv7zgl0/move_borrowed_prepared_plan.v:5:4: notice: unused function: `take_result`\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n      |    ~~~~~~~~~~~\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\nbuild/migrator/ownership_ubv7zgl0/move_borrowed_prepared_plan.v:6:4: notice: unused function: `take_text`\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n      |    ~~~~~~~~~\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\nbuild/migrator/ownership_ubv7zgl0/move_borrowed_prepared_plan.v:8:4: notice: unused function: `take_engine`\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n      |    ~~~~~~~~~~~\n    9 | fn main() {\n   10 |     plan := m.PreparedPlan{}\nbuild/migrator/ownership_ubv7zgl0/move_borrowed_prepared_plan.v:12:15: error: cannot move `plan` because it is borrowed by `read`\n   10 |     plan := m.PreparedPlan{}\n   11 |     read := &plan\n   12 |     take_plan(plan) // INVALID_OWNER_USE\n      |               ~~~~\n   13 |     text := ''.to_owned()\n   14 |     host := m.Host{}"
+    },
+    {
+      "case": "moved_migrator_cache",
+      "passed": true,
+      "exit_code": 1,
+      "expected_lines": [
+        12
+      ],
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/migrator/ownership_ubv7zgl0/moved_migrator_cache.v",
+          "line": 12,
+          "column": 35,
+          "message": "use of moved value: `engine`; move occurs because `engine` has type `migrator.Migrator`, which does not implement `Copy`; value moved into function `take_engine`; consider cloning the value"
+        },
+        {
+          "file": "/workspace/scratch/100c8ac2bfa2/zed.v/build/migrator/ownership_ubv7zgl0/moved_migrator_cache.v",
+          "line": 12,
+          "column": 34,
+          "message": "use of moved value: `engine`; move occurs because `engine` has type `migrator.Migrator`, which does not implement `Copy`; value moved into function `take_engine`; consider cloning the value"
+        }
+      ],
+      "diagnostic": "build/migrator/ownership_ubv7zgl0/moved_migrator_cache.v:4:4: notice: unused function: `take_handle`\n    2 | import migrator as m\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n      |    ~~~~~~~~~~~\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\nbuild/migrator/ownership_ubv7zgl0/moved_migrator_cache.v:5:4: notice: unused function: `take_result`\n    3 | fn release(_ m.NativeKind, _ u64) {}\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n      |    ~~~~~~~~~~~\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\nbuild/migrator/ownership_ubv7zgl0/moved_migrator_cache.v:6:4: notice: unused function: `take_text`\n    4 | fn take_handle(owner m.NativeHandle) { println(owner.id) }\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n      |    ~~~~~~~~~\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\nbuild/migrator/ownership_ubv7zgl0/moved_migrator_cache.v:7:4: notice: unused function: `take_plan`\n    5 | fn take_result(result m.MigrationResult) { println(result.changed) }\n    6 | fn take_text(text string) { println(text) }\n    7 | fn take_plan(plan m.PreparedPlan) { println(plan.values.len) }\n      |    ~~~~~~~~~\n    8 | fn take_engine(engine m.Migrator) { println(m.cached_query_count(&engine)) }\n    9 | fn main() {\nbuild/migrator/ownership_ubv7zgl0/moved_migrator_cache.v:12:35: error: use of moved value: `engine`; move occurs because `engine` has type `migrator.Migrator`, which does not implement `Copy`; value moved into function `take_engine`; consider cloning the value\n   10 |     engine := m.new_migrator(m.Host{})\n   11 |     take_engine(engine)\n   12 |     println(m.cached_query_count(&engine)) // INVALID_OWNER_USE\n      |                                   ~~~~~~\n   13 | }\nbuild/migrator/ownership_ubv7zgl0/moved_migrator_cache.v:12:34: error: use of moved value: `engine`; move occurs because `engine` has type `migrator.Migrator`, which does not implement `Copy`; value moved into function `take_engine`; consider cloning the value\n   10 |     engine := m.new_migrator(m.Host{})\n   11 |     take_engine(engine)\n   12 |     println(m.cached_query_count(&engine)) // INVALID_OWNER_USE\n      |                                  ~~~~~~~\n   13 | }"
+    }
+  ]
+}
