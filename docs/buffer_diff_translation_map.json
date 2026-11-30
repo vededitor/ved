@@ -1,0 +1,1528 @@
+{
+  "source": "crates/buffer_diff/src/buffer_diff.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "bufferdiff",
+  "production_function_bodies": 86,
+  "trait_declarations": 3,
+  "functions": [
+    {
+      "rust_owner": "pub trait DiffOperations",
+      "rust_name": "supports_staging",
+      "source_line": 32,
+      "end_line": 32,
+      "status": "translated",
+      "v_symbols": [
+        "operations_supports_staging"
+      ],
+      "v_files": [
+        "bufferdiff/native.v"
+      ]
+    },
+    {
+      "rust_owner": "pub trait DiffOperations",
+      "rust_name": "supports_unstaging",
+      "source_line": 33,
+      "end_line": 33,
+      "status": "translated",
+      "v_symbols": [
+        "operations_supports_unstaging"
+      ],
+      "v_files": [
+        "bufferdiff/native.v"
+      ]
+    },
+    {
+      "rust_owner": "pub trait DiffOperations",
+      "rust_name": "supports_restore",
+      "source_line": 34,
+      "end_line": 34,
+      "status": "translated",
+      "v_symbols": [
+        "operations_supports_restore"
+      ],
+      "v_files": [
+        "bufferdiff/native.v"
+      ]
+    },
+    {
+      "rust_owner": "pub trait DiffOperations",
+      "rust_name": "stage",
+      "source_line": 35,
+      "end_line": 42,
+      "status": "translated",
+      "v_symbols": [
+        "operations_default_stage"
+      ],
+      "v_files": [
+        "bufferdiff/native.v"
+      ]
+    },
+    {
+      "rust_owner": "pub trait DiffOperations",
+      "rust_name": "unstage",
+      "source_line": 43,
+      "end_line": 50,
+      "status": "translated",
+      "v_symbols": [
+        "operations_default_unstage"
+      ],
+      "v_files": [
+        "bufferdiff/native.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffOperations for RestoreDiffOperations",
+      "rust_name": "supports_staging",
+      "source_line": 56,
+      "end_line": 58,
+      "status": "translated",
+      "v_symbols": [
+        "restore_supports_staging"
+      ],
+      "v_files": [
+        "bufferdiff/native.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffOperations for RestoreDiffOperations",
+      "rust_name": "supports_unstaging",
+      "source_line": 60,
+      "end_line": 62,
+      "status": "translated",
+      "v_symbols": [
+        "restore_supports_unstaging"
+      ],
+      "v_files": [
+        "bufferdiff/native.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffOperations for RestoreDiffOperations",
+      "rust_name": "supports_restore",
+      "source_line": 64,
+      "end_line": 66,
+      "status": "translated",
+      "v_symbols": [
+        "restore_supports_restore"
+      ],
+      "v_files": [
+        "bufferdiff/native.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffOperations for TestDiffOperations",
+      "rust_name": "supports_staging",
+      "source_line": 74,
+      "end_line": 76,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": [],
+      "note": "cfg(test/test-support) helper, excluded by the production scope"
+    },
+    {
+      "rust_owner": "impl DiffOperations for TestDiffOperations",
+      "rust_name": "supports_unstaging",
+      "source_line": 78,
+      "end_line": 80,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": [],
+      "note": "cfg(test/test-support) helper, excluded by the production scope"
+    },
+    {
+      "rust_owner": "impl DiffOperations for TestDiffOperations",
+      "rust_name": "supports_restore",
+      "source_line": 82,
+      "end_line": 84,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": [],
+      "note": "cfg(test/test-support) helper, excluded by the production scope"
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for BufferDiffSnapshot",
+      "rust_name": "fmt",
+      "source_line": 98,
+      "end_line": 104,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_debug"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffUpdate",
+      "rust_name": "set_base_text_snapshot",
+      "source_line": 116,
+      "end_line": 123,
+      "status": "translated",
+      "v_symbols": [
+        "update_set_base_text_snapshot"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl PendingHunk",
+      "rust_name": "new",
+      "source_line": 190,
+      "end_line": 202,
+      "status": "translated",
+      "v_symbols": [
+        "pending_hunk_new"
+      ],
+      "v_files": [
+        "bufferdiff/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl sum_tree::Item for InternalDiffHunk",
+      "rust_name": "summary",
+      "source_line": 226,
+      "end_line": 239,
+      "status": "translated",
+      "v_symbols": [
+        "internal_hunk_summary"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl sum_tree::Item for PendingHunk",
+      "rust_name": "summary",
+      "source_line": 245,
+      "end_line": 252,
+      "status": "translated",
+      "v_symbols": [
+        "pending_hunk_summary"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl sum_tree::Summary for DiffHunkSummary",
+      "rust_name": "zero",
+      "source_line": 258,
+      "end_line": 265,
+      "status": "translated",
+      "v_symbols": [
+        "summary_zero"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl sum_tree::Summary for DiffHunkSummary",
+      "rust_name": "add_summary",
+      "source_line": 267,
+      "end_line": 285,
+      "status": "translated",
+      "v_symbols": [
+        "summary_add"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl sum_tree::SeekTarget<'_, DiffHunkSummary, DiffHunkSummary> for Anchor",
+      "rust_name": "cmp",
+      "source_line": 289,
+      "end_line": 300,
+      "status": "translated",
+      "v_symbols": [
+        "anchor_summary_cmp"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl sum_tree::SeekTarget<'_, DiffHunkSummary, DiffHunkSummary> for usize",
+      "rust_name": "cmp",
+      "source_line": 304,
+      "end_line": 312,
+      "status": "translated",
+      "v_symbols": [
+        "offset_summary_cmp"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "new_sync",
+      "source_line": 317,
+      "end_line": 324,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": [],
+      "note": "cfg(test/test-support) helper, excluded by the production scope"
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "buffer_id",
+      "source_line": 326,
+      "end_line": 328,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_buffer_id"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "buffer_snapshot",
+      "source_line": 330,
+      "end_line": 332,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_buffer_snapshot"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "is_empty",
+      "source_line": 334,
+      "end_line": 336,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_is_empty"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "changed_row_counts",
+      "source_line": 338,
+      "end_line": 341,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_changed_row_counts"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "base_text_string",
+      "source_line": 343,
+      "end_line": 345,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_base_text_string"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "base_text_exists",
+      "source_line": 347,
+      "end_line": 349,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_base_text_exists"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "secondary_diff",
+      "source_line": 351,
+      "end_line": 353,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_secondary_diff"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "buffer_version",
+      "source_line": 355,
+      "end_line": 357,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_buffer_version"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "original_buffer_snapshot",
+      "source_line": 359,
+      "end_line": 361,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_original_buffer_snapshot"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "hunks_intersecting_range",
+      "source_line": 364,
+      "end_line": 378,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_hunks_intersecting_range"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "raw_hunks_intersecting_range",
+      "source_line": 380,
+      "end_line": 406,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_raw_hunks_intersecting_range"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "base_text_range_for_buffer_range",
+      "source_line": 408,
+      "end_line": 428,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_base_text_range_for_buffer_range"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "hunks_intersecting_range_rev",
+      "source_line": 430,
+      "end_line": 441,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_hunks_intersecting_range_rev"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "hunks_intersecting_base_text_range",
+      "source_line": 443,
+      "end_line": 455,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_hunks_intersecting_base_text_range"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "hunks_intersecting_base_text_range_rev",
+      "source_line": 457,
+      "end_line": 468,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_hunks_intersecting_base_text_range_rev"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "hunks",
+      "source_line": 470,
+      "end_line": 478,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_hunks"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "hunks_in_row_range",
+      "source_line": 480,
+      "end_line": 488,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_hunks_in_row_range"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "range_to_hunk_range",
+      "source_line": 490,
+      "end_line": 505,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_range_to_hunk_range"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "base_text",
+      "source_line": 507,
+      "end_line": 509,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_base_text"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "base_texts_definitely_eq",
+      "source_line": 511,
+      "end_line": 525,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_base_texts_definitely_eq"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "hunk_before_base_text_offset",
+      "source_line": 527,
+      "end_line": 543,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_hunk_before_base_text_offset"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "hunk_before_buffer_anchor",
+      "source_line": 545,
+      "end_line": 561,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_hunk_before_buffer_anchor"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "patch_for_buffer_range",
+      "source_line": 563,
+      "end_line": 637,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_patch_for_buffer_range",
+        "patch_compose",
+        "patch_old_to_new"
+      ],
+      "v_files": [
+        "bufferdiff/mapping.v",
+        "bufferdiff/patch.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "patch_for_buffer_range_naive",
+      "source_line": 640,
+      "end_line": 678,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": [],
+      "note": "cfg(test/test-support) helper, excluded by the production scope"
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "patch_for_base_text_range",
+      "source_line": 680,
+      "end_line": 756,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_patch_for_base_text_range",
+        "patch_compose"
+      ],
+      "v_files": [
+        "bufferdiff/mapping.v",
+        "bufferdiff/patch.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "patch_for_base_text_range_naive",
+      "source_line": 759,
+      "end_line": 789,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": [],
+      "note": "cfg(test/test-support) helper, excluded by the production scope"
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "buffer_point_to_base_text_range",
+      "source_line": 791,
+      "end_line": 799,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_buffer_point_to_base_text_range"
+      ],
+      "v_files": [
+        "bufferdiff/mapping.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "buffer_point_to_base_text_point",
+      "source_line": 801,
+      "end_line": 813,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_buffer_point_to_base_text_point"
+      ],
+      "v_files": [
+        "bufferdiff/mapping.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "base_text_point_to_buffer_point",
+      "source_line": 815,
+      "end_line": 827,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_base_text_point_to_buffer_point"
+      ],
+      "v_files": [
+        "bufferdiff/mapping.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "compute_uncommitted_index_edits",
+      "source_line": 831,
+      "end_line": 1028,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_compute_uncommitted_index_edits",
+        "merge_index_edit",
+        "validate_index_edits"
+      ],
+      "v_files": [
+        "bufferdiff/staging.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "hunks_intersecting_range_impl",
+      "source_line": 1032,
+      "end_line": 1161,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_hunks_intersecting_range_impl"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiffSnapshot",
+      "rust_name": "hunks_intersecting_range_rev_impl",
+      "source_line": 1163,
+      "end_line": 1186,
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_hunks_intersecting_range_rev_impl"
+      ],
+      "v_files": [
+        "bufferdiff/snapshot.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_diff_options",
+      "source_line": 1189,
+      "end_line": 1212,
+      "status": "translated",
+      "v_symbols": [
+        "build_diff_options"
+      ],
+      "v_files": [
+        "bufferdiff/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compute_hunks",
+      "source_line": 1214,
+      "end_line": 1272,
+      "status": "translated",
+      "v_symbols": [
+        "compute_hunks",
+        "hunk_sink_process_change"
+      ],
+      "v_files": [
+        "bufferdiff/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<'a> HunkSink<'a>",
+      "rust_name": "new",
+      "source_line": 1282,
+      "end_line": 1296,
+      "status": "translated",
+      "v_symbols": [
+        "hunk_sink_new"
+      ],
+      "v_files": [
+        "bufferdiff/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<'a> HunkSink<'a>",
+      "rust_name": "compute_line_offsets",
+      "source_line": 1298,
+      "end_line": 1306,
+      "status": "translated",
+      "v_symbols": [
+        "hunk_sink_compute_line_offsets"
+      ],
+      "v_files": [
+        "bufferdiff/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl HunkSink<'_>",
+      "rust_name": "process_change",
+      "source_line": 1310,
+      "end_line": 1374,
+      "status": "translated",
+      "v_symbols": [
+        "hunk_sink_process_change"
+      ],
+      "v_files": [
+        "bufferdiff/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl HunkSink<'_>",
+      "rust_name": "finish",
+      "source_line": 1376,
+      "end_line": 1378,
+      "status": "translated",
+      "v_symbols": [
+        "hunk_sink_finish"
+      ],
+      "v_files": [
+        "bufferdiff/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compare_hunks",
+      "source_line": 1381,
+      "end_line": 1581,
+      "status": "translated",
+      "v_symbols": [
+        "compare_hunks"
+      ],
+      "v_files": [
+        "bufferdiff/compare.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for BufferDiff",
+      "rust_name": "fmt",
+      "source_line": 1584,
+      "end_line": 1588,
+      "status": "translated",
+      "v_symbols": [
+        "diff_debug"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "new",
+      "source_line": 1608,
+      "end_line": 1632,
+      "status": "translated",
+      "v_symbols": [
+        "diff_new"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "new_with_base_text_buffer",
+      "source_line": 1634,
+      "end_line": 1647,
+      "status": "translated",
+      "v_symbols": [
+        "diff_new_with_base_text_buffer"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "new_unchanged",
+      "source_line": 1649,
+      "end_line": 1685,
+      "status": "translated",
+      "v_symbols": [
+        "diff_new_unchanged"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "new_with_base_text",
+      "source_line": 1688,
+      "end_line": 1712,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": [],
+      "note": "cfg(test/test-support) helper, excluded by the production scope"
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "set_secondary_diff",
+      "source_line": 1714,
+      "end_line": 1716,
+      "status": "translated",
+      "v_symbols": [
+        "diff_set_secondary_diff"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "set_operations",
+      "source_line": 1718,
+      "end_line": 1720,
+      "status": "translated",
+      "v_symbols": [
+        "diff_set_operations"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "operations",
+      "source_line": 1722,
+      "end_line": 1724,
+      "status": "translated",
+      "v_symbols": [
+        "diff_operations"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "secondary_diff",
+      "source_line": 1726,
+      "end_line": 1728,
+      "status": "translated",
+      "v_symbols": [
+        "diff_secondary_diff"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "clear_pending_hunks",
+      "source_line": 1730,
+      "end_line": 1752,
+      "status": "translated",
+      "v_symbols": [
+        "diff_clear_pending_hunks"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "set_pending_hunks",
+      "source_line": 1754,
+      "end_line": 1831,
+      "status": "translated",
+      "v_symbols": [
+        "diff_set_pending_hunks"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "mark_all_hunks_pending",
+      "source_line": 1833,
+      "end_line": 1863,
+      "status": "translated",
+      "v_symbols": [
+        "diff_mark_all_hunks_pending"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "suppress_all_hunks_pending",
+      "source_line": 1865,
+      "end_line": 1887,
+      "status": "translated",
+      "v_symbols": [
+        "diff_suppress_all_hunks_pending"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "unstage_staged_hunks",
+      "source_line": 1889,
+      "end_line": 1920,
+      "status": "translated",
+      "v_symbols": [
+        "diff_unstage_staged_hunks",
+        "stable_sort_index_edits",
+        "compare_edit_order"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v",
+        "bufferdiff/staging.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "stage_or_unstage_hunks",
+      "source_line": 1923,
+      "end_line": 1951,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": [],
+      "note": "cfg(test/test-support) helper, excluded by the production scope"
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "stage_or_unstage_all_hunks",
+      "source_line": 1954,
+      "end_line": 1966,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": [],
+      "note": "cfg(test/test-support) helper, excluded by the production scope"
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "update_diff",
+      "source_line": 1968,
+      "end_line": 2025,
+      "status": "translated",
+      "v_symbols": [
+        "diff_update_diff",
+        "normalize_base_text",
+        "run_update_task"
+      ],
+      "v_files": [
+        "bufferdiff/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "set_snapshot_with_secondary",
+      "source_line": 2027,
+      "end_line": 2173,
+      "status": "translated",
+      "v_symbols": [
+        "diff_set_snapshot_with_secondary"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "set_snapshot",
+      "source_line": 2175,
+      "end_line": 2181,
+      "status": "translated",
+      "v_symbols": [
+        "diff_set_snapshot"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "base_text",
+      "source_line": 2183,
+      "end_line": 2185,
+      "status": "translated",
+      "v_symbols": [
+        "diff_base_text"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "base_text_exists",
+      "source_line": 2187,
+      "end_line": 2191,
+      "status": "translated",
+      "v_symbols": [
+        "diff_base_text_exists"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "changed_row_counts",
+      "source_line": 2193,
+      "end_line": 2197,
+      "status": "translated",
+      "v_symbols": [
+        "diff_changed_row_counts"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "snapshot",
+      "source_line": 2199,
+      "end_line": 2216,
+      "status": "translated",
+      "v_symbols": [
+        "diff_snapshot"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "set_base_text",
+      "source_line": 2218,
+      "end_line": 2294,
+      "status": "translated",
+      "v_symbols": [
+        "diff_set_base_text",
+        "poll_set_base_text",
+        "advance_base_task",
+        "take_base_task_work",
+        "complete_base_task_work",
+        "run_base_task_background"
+      ],
+      "v_files": [
+        "bufferdiff/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "base_text_string",
+      "source_line": 2296,
+      "end_line": 2304,
+      "status": "translated",
+      "v_symbols": [
+        "diff_base_text_string"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "recalculate_diff_sync",
+      "source_line": 2307,
+      "end_line": 2318,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": [],
+      "note": "cfg(test/test-support) helper, excluded by the production scope"
+    },
+    {
+      "rust_owner": "impl BufferDiff",
+      "rust_name": "base_text_buffer",
+      "source_line": 2320,
+      "end_line": 2322,
+      "status": "translated",
+      "v_symbols": [
+        "diff_base_text_buffer"
+      ],
+      "v_files": [
+        "bufferdiff/diff.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffHunk",
+      "rust_name": "is_created_file",
+      "source_line": 2326,
+      "end_line": 2330,
+      "status": "translated",
+      "v_symbols": [
+        "hunk_is_created_file"
+      ],
+      "v_files": [
+        "bufferdiff/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffHunk",
+      "rust_name": "status",
+      "source_line": 2332,
+      "end_line": 2344,
+      "status": "translated",
+      "v_symbols": [
+        "hunk_status"
+      ],
+      "v_files": [
+        "bufferdiff/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffHunkStatus",
+      "rust_name": "has_secondary_hunk",
+      "source_line": 2348,
+      "end_line": 2355,
+      "status": "translated",
+      "v_symbols": [
+        "status_has_secondary_hunk"
+      ],
+      "v_files": [
+        "bufferdiff/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffHunkStatus",
+      "rust_name": "is_pending",
+      "source_line": 2357,
+      "end_line": 2363,
+      "status": "translated",
+      "v_symbols": [
+        "status_is_pending"
+      ],
+      "v_files": [
+        "bufferdiff/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffHunkStatus",
+      "rust_name": "is_deleted",
+      "source_line": 2365,
+      "end_line": 2367,
+      "status": "translated",
+      "v_symbols": [
+        "status_is_deleted"
+      ],
+      "v_files": [
+        "bufferdiff/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffHunkStatus",
+      "rust_name": "is_modified",
+      "source_line": 2369,
+      "end_line": 2371,
+      "status": "translated",
+      "v_symbols": [
+        "status_is_modified"
+      ],
+      "v_files": [
+        "bufferdiff/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffHunkStatus",
+      "rust_name": "added",
+      "source_line": 2373,
+      "end_line": 2378,
+      "status": "translated",
+      "v_symbols": [
+        "status_added"
+      ],
+      "v_files": [
+        "bufferdiff/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffHunkStatus",
+      "rust_name": "modified",
+      "source_line": 2380,
+      "end_line": 2385,
+      "status": "translated",
+      "v_symbols": [
+        "status_modified"
+      ],
+      "v_files": [
+        "bufferdiff/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffHunkStatus",
+      "rust_name": "deleted",
+      "source_line": 2387,
+      "end_line": 2392,
+      "status": "translated",
+      "v_symbols": [
+        "status_deleted"
+      ],
+      "v_files": [
+        "bufferdiff/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffHunkStatus",
+      "rust_name": "deleted_none",
+      "source_line": 2394,
+      "end_line": 2399,
+      "status": "translated",
+      "v_symbols": [
+        "status_deleted_none"
+      ],
+      "v_files": [
+        "bufferdiff/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffHunkStatus",
+      "rust_name": "added_none",
+      "source_line": 2401,
+      "end_line": 2406,
+      "status": "translated",
+      "v_symbols": [
+        "status_added_none"
+      ],
+      "v_files": [
+        "bufferdiff/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffHunkStatus",
+      "rust_name": "modified_none",
+      "source_line": 2408,
+      "end_line": 2413,
+      "status": "translated",
+      "v_symbols": [
+        "status_modified_none"
+      ],
+      "v_files": [
+        "bufferdiff/types.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "assert_hunks",
+      "source_line": 2418,
+      "end_line": 2454,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": [],
+      "note": "cfg(test/test-support) helper, excluded by the production scope"
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 573,
+      "name": "vec",
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_patch_for_buffer_range"
+      ]
+    },
+    {
+      "source_line": 690,
+      "name": "vec",
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_patch_for_base_text_range"
+      ]
+    },
+    {
+      "source_line": 857,
+      "name": "log::debug",
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_compute_uncommitted_index_edits",
+        "merge_index_edit",
+        "validate_index_edits"
+      ]
+    },
+    {
+      "source_line": 860,
+      "name": "log::debug",
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_compute_uncommitted_index_edits",
+        "merge_index_edit",
+        "validate_index_edits"
+      ]
+    },
+    {
+      "source_line": 864,
+      "name": "vec",
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_compute_uncommitted_index_edits",
+        "merge_index_edit",
+        "validate_index_edits"
+      ]
+    },
+    {
+      "source_line": 871,
+      "name": "vec",
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_compute_uncommitted_index_edits",
+        "merge_index_edit",
+        "validate_index_edits"
+      ]
+    },
+    {
+      "source_line": 976,
+      "name": "log::debug",
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_compute_uncommitted_index_edits",
+        "merge_index_edit",
+        "validate_index_edits"
+      ]
+    },
+    {
+      "source_line": 983,
+      "name": "log::debug",
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_compute_uncommitted_index_edits",
+        "merge_index_edit",
+        "validate_index_edits"
+      ]
+    },
+    {
+      "source_line": 999,
+      "name": "debug_assert",
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_compute_uncommitted_index_edits",
+        "merge_index_edit",
+        "validate_index_edits"
+      ]
+    },
+    {
+      "source_line": 1000,
+      "name": "debug_assert",
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_compute_uncommitted_index_edits",
+        "merge_index_edit",
+        "validate_index_edits"
+      ]
+    },
+    {
+      "source_line": 1016,
+      "name": "debug_assert",
+      "status": "translated",
+      "v_symbols": [
+        "snapshot_compute_uncommitted_index_edits",
+        "merge_index_edit",
+        "validate_index_edits"
+      ]
+    },
+    {
+      "source_line": 1299,
+      "name": "vec",
+      "status": "translated",
+      "v_symbols": [
+        "hunk_sink_compute_line_offsets"
+      ]
+    },
+    {
+      "source_line": 1976,
+      "name": "debug_assert_eq",
+      "status": "translated",
+      "v_symbols": [
+        "diff_update_diff"
+      ]
+    },
+    {
+      "source_line": 1980,
+      "name": "debug_assert_eq",
+      "status": "translated",
+      "v_symbols": [
+        "diff_update_diff"
+      ]
+    },
+    {
+      "source_line": 2034,
+      "name": "log::debug",
+      "status": "translated",
+      "v_symbols": [
+        "diff_set_snapshot_with_secondary"
+      ]
+    },
+    {
+      "source_line": 2212,
+      "name": "debug_assert",
+      "status": "translated",
+      "v_symbols": [
+        "diff_snapshot"
+      ]
+    },
+    {
+      "source_line": 2247,
+      "name": "log::warn",
+      "status": "translated",
+      "v_symbols": [
+        "advance_base_task",
+        "poll_set_base_text"
+      ]
+    },
+    {
+      "source_line": 2248,
+      "name": "debug_panic",
+      "status": "translated",
+      "v_symbols": [
+        "advance_base_task",
+        "poll_set_base_text"
+      ]
+    },
+    {
+      "source_line": 2254,
+      "name": "assert",
+      "status": "translated",
+      "v_symbols": [
+        "advance_base_task",
+        "poll_set_base_text"
+      ]
+    },
+    {
+      "source_line": 2282,
+      "name": "log::warn",
+      "status": "translated",
+      "v_symbols": [
+        "advance_base_task",
+        "poll_set_base_text"
+      ]
+    },
+    {
+      "source_line": 2283,
+      "name": "debug_panic",
+      "status": "translated",
+      "v_symbols": [
+        "advance_base_task",
+        "poll_set_base_text"
+      ]
+    },
+    {
+      "source_line": 2349,
+      "name": "matches",
+      "status": "translated",
+      "v_symbols": [
+        "status_has_secondary_hunk"
+      ]
+    },
+    {
+      "source_line": 2358,
+      "name": "matches",
+      "status": "translated",
+      "v_symbols": [
+        "status_is_pending"
+      ]
+    }
+  ],
+  "excluded_macros": [
+    {
+      "source_line": 2453,
+      "name": "pretty_assertions::assert_eq",
+      "status": "excluded_test"
+    }
+  ],
+  "ownership_adaptations": {
+    "Arc<str>": "SharedText retains Arc allocation identity; OptionalText has private zero-or-one owned storage.",
+    "Arc<BufferDiffSnapshot>": "SharedSnapshot retains immutable snapshots; explicit copies keep native TextSnapshot leases alive.",
+    "Entity/WeakEntity/Task": "NativeHandle/WeakHandle own Arc/Weak native resources. Final Drop releases or cancels through the supplied hook.",
+    "SumTree/cursors": "Sorted owned arrays and monotonic cursor indices preserve inclusive Left seeks, preceding/suffix slices, filtering and row summaries.",
+    "borrowed iterators": "Hunks owns the fully materialized output for an immutable snapshot; iterator closure bodies execute in source order.",
+    "async move": "UpdateTask owns its captures. SetBaseTextTask uses explicit pending phases and a weak target, two source version checks, native request leases, and background completion delivery.",
+    "borrowed accessors": "Public snapshot/lease accessors return retained owners instead of unchecked nested Arc views.",
+    "ordinary functions": "Explicit receiver functions preserve pinned compiler local/return cleanup metadata; only IClone/Drop hooks are methods.",
+    "owning result arrays": "Owned aggregate wrappers retain array cleanup metadata; no owning Option/map conditional projections."
+  },
+  "native_adapter_boundaries": [
+    "imara_diff Histogram computation AND postprocess_lines canonicalization",
+    "language::word_diff_ranges and LanguageSettings::resolve",
+    "text CRDT anchor creation/resolution/order/validity and edit history",
+    "GPUI native buffer/entity operations, tasks, executor dispatch, event delivery",
+    "language buffer diff, set_line_ending, snapshot_with_edits and fast_forward"
+  ]
+}

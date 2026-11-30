@@ -1,0 +1,100 @@
+{
+  "module": "gpuilist",
+  "rank": 60,
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler_source_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "ownership_flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "production_function_bodies": 75,
+  "production_comments": 184,
+  "production_macros": 7,
+  "production_closure_sites": 36,
+  "source_audit_passed": true,
+  "formatter_passed": true,
+  "behavior_tests": {
+    "count": 22,
+    "all_passed": true,
+    "tests": [
+      "test_virtualization_reuses_overdraw_and_drops_all_elements",
+      "test_unknown_items_measure_only_visible_and_overdraw",
+      "test_measure_all_retries_only_unready_measurements",
+      "test_remeasurement_preserves_proportional_and_absolute_anchors",
+      "test_provisional_backfill_keeps_anchor_and_releases_discarded_elements",
+      "test_pending_end_retries_tail_after_provisional_height_changes",
+      "test_tail_resumes_at_one_pixel_threshold",
+      "test_splice_adjusts_anchor_and_preserves_focus_ownership",
+      "test_wheel_callback_coalesces_against_captured_anchor_and_reports_incoming_range",
+      "test_child_bubble_handler_stops_list_scroll_before_parent",
+      "test_scrollbar_freezes_height_and_resumes_tail_at_frozen_end",
+      "test_item_bounds_visibility_and_reveal_preserve_padding_semantics",
+      "test_inferred_layout_releases_temporary_elements_and_uses_exact_measure_closure",
+      "test_fractional_padding_and_absolute_border_geometry",
+      "test_width_or_horizontal_inset_change_invalidates_all_cached_heights",
+      "test_autoscroll_above_walks_previous_items_and_rolls_back_first_prepaint",
+      "test_autoscroll_below_and_start_clamping",
+      "test_padding_without_visible_content_releases_all_layout_elements",
+      "test_offscreen_focused_item_is_rendered_and_retained_until_frame_drop",
+      "test_deferred_scroll_capture_retains_state_and_final_callback_owners",
+      "test_aggregate_count_height_bias_zero_heights_and_filtered_focus",
+      "test_scroll_delta_sign_switch_units_and_nan_match_pinned_f32_semantics"
+    ],
+    "log": "build/gpuilist/test_run.log"
+  },
+  "ownership_negative_tests": 7,
+  "ownership_positive_native_controls": 1,
+  "ownership_all_passed": true,
+  "full_native_library": {
+    "passed": true,
+    "no_skip_unused": true,
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "mapped_symbols": 98,
+    "all_mapped_symbols_present": true,
+    "log": "build/gpuilist/final_native.log"
+  },
+  "address_sanitizer": {
+    "passed": true,
+    "tests": 22,
+    "compiler": "gcc",
+    "gc": "none",
+    "pie": false,
+    "detect_leaks": false,
+    "guarded_duplicate_free_diagnostics": false,
+    "log": "build/gpuilist/final_asan.log",
+    "runtime_log": "build/sanitizers/gpuilist_behavior_test.log"
+  },
+  "example": {
+    "passed": true,
+    "output": "gpuilist: 10 items; splice-preserved anchor 4+15.0px; tail=true"
+  },
+  "source_files_sha256": {
+    "gpuilist/behavior_test.v": "baf3f2d0c7ad0764422dd47bd56d6137d849f03dfdc456adc9647587718c7b00",
+    "gpuilist/element.v": "df28cd514869cf6dfa8427f991d71c46dff6957cf9606b6a0e7ce6696fef54d0",
+    "gpuilist/example.v": "d8859a24d47ff0d494c79a56191782cb7d67aa36d3057842e0e0b4a0485cbc12",
+    "gpuilist/geometry.v": "545e5f59c9c7f1b88998495a46d7039fd074627cf7fa949c96ea123de6feb28d",
+    "gpuilist/layout.v": "7f6e3ecc897aace4e9cef7c8761d60631cb3d864bd524992da6d31da6892f63e",
+    "gpuilist/ownership.v": "eb3162592ca628fd20a41d6f4629ff12a36e1708f567e30e47b54277275c524a",
+    "gpuilist/scroll.v": "bec15e8fc3d6cf212e1701118c824ad26d461a0eb8b6cf207004bf8a719b502f",
+    "gpuilist/source_comments.v": "389f4c2cfcc85eb0131d4910c73c606e76ba9f483eb0fc5148891d1346cff857",
+    "gpuilist/state.v": "214cdcff556df4820e9c2da96c699e7d314a5c94f8d018938769f7a2011c496c",
+    "gpuilist/tree.v": "60cc1b079f1efd6adcea2b896018b4c5fb31bf553a6fbf332cb332a93f75636c",
+    "gpuilist/types.v": "d3b844da354fa433c69e3c7eb91be34b28417dfc636d9b9bef3a60c2418ad85a",
+    "examples/gpuilist/main.v": "225c7fa41575f9458c10728439f583d8fb970b321b00324600e4efe29f6343ad"
+  },
+  "limits": [
+    "GPUI rendering, native hit testing and complete style/layout integration require the documented required typed host callbacks; no live Zed UI was run.",
+    "Immutable aggregate updates rebuild in O(n), unlike upstream structural path sharing; legal different B-tree grouping can affect pathological floating-point rounding.",
+    "ASan disables allocation leak detection under the documented standard-library GC policy; exact native lease lifetime assertions are separate."
+  ]
+}

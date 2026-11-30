@@ -1,0 +1,1110 @@
+{
+  "source": "crates/gpui/src/elements/list.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 1,
+      "marker": "list.rs:L1:C0001",
+      "text": "//! A list element that can be used to render a large number of differently sized elements",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 2,
+      "marker": "list.rs:L2:C0002",
+      "text": "//! efficiently. Clients of this API need to ensure that elements outside of the scrolled",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 3,
+      "marker": "list.rs:L3:C0003",
+      "text": "//! area do not change their height for this element to function correctly. If your elements",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 4,
+      "marker": "list.rs:L4:C0004",
+      "text": "//! do change height, notify the list element via [`ListState::splice`] or [`ListState::reset`].",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 5,
+      "marker": "list.rs:L5:C0005",
+      "text": "//! In order to minimize re-renders, this element's state is stored intrusively",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 6,
+      "marker": "list.rs:L6:C0006",
+      "text": "//! on your own views, so that your code can coordinate directly with the list element's cached state.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 7,
+      "marker": "list.rs:L7:C0007",
+      "text": "//!",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 8,
+      "marker": "list.rs:L8:C0008",
+      "text": "//! If all of your elements are the same height, see [`crate::UniformList`] for a simpler API",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 23,
+      "marker": "list.rs:L23:C0009",
+      "text": "/// Construct a new list element",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 36,
+      "marker": "list.rs:L36:C0010",
+      "text": "/// A list element",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 45,
+      "marker": "list.rs:L45:C0011",
+      "text": "/// Set the sizing behavior for the list.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 52,
+      "marker": "list.rs:L52:C0012",
+      "text": "/// The list state that views must hold on behalf of the list element.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 96,
+      "marker": "list.rs:L96:C0013",
+      "text": "/// Controls whether the list automatically follows new content at the end.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 99,
+      "marker": "list.rs:L99:C0014",
+      "text": "/// Normal scrolling — no automatic following.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 102,
+      "marker": "list.rs:L102:C0015",
+      "text": "/// The list should auto-scroll along with the tail, when scrolled to bottom.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 147,
+      "marker": "list.rs:L147:C0016",
+      "text": "/// Whether the list is scrolling from top to bottom or bottom to top.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 150,
+      "marker": "list.rs:L150:C0017",
+      "text": "/// The list is scrolling from top to bottom, like most lists.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 152,
+      "marker": "list.rs:L152:C0018",
+      "text": "/// The list is scrolling from bottom to top, like a chat log.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 156,
+      "marker": "list.rs:L156:C0019",
+      "text": "/// A scroll event that has been converted to be in terms of the list's items.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 158,
+      "marker": "list.rs:L158:C0020",
+      "text": "/// The range of items currently visible in the list, after applying the scroll event.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 161,
+      "marker": "list.rs:L161:C0021",
+      "text": "/// The number of items that are currently visible in the list, after applying the scroll event.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 164,
+      "marker": "list.rs:L164:C0022",
+      "text": "/// Whether the list has been scrolled.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 167,
+      "marker": "list.rs:L167:C0023",
+      "text": "/// Whether the list is currently in follow-tail mode (auto-scrolling to end).",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 171,
+      "marker": "list.rs:L171:C0024",
+      "text": "/// The sizing behavior to apply during layout.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 174,
+      "marker": "list.rs:L174:C0025",
+      "text": "/// The list should calculate its size based on the size of its items.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 176,
+      "marker": "list.rs:L176:C0026",
+      "text": "/// The list should not calculate a fixed size.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 181,
+      "marker": "list.rs:L181:C0027",
+      "text": "/// The measuring behavior to apply during layout.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 184,
+      "marker": "list.rs:L184:C0028",
+      "text": "/// Measure all items in the list.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 185,
+      "marker": "list.rs:L185:C0029",
+      "text": "/// Note: This can be expensive for the first frame in a large list.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 187,
+      "marker": "list.rs:L187:C0030",
+      "text": "/// Only measure visible items",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 201,
+      "marker": "list.rs:L201:C0031",
+      "text": "/// The horizontal sizing behavior to apply during layout.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 204,
+      "marker": "list.rs:L204:C0032",
+      "text": "/// List items' width can never exceed the width of the list.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 207,
+      "marker": "list.rs:L207:C0033",
+      "text": "/// List items' width may go over the width of the list, if any item is wider.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 223,
+      "marker": "list.rs:L223:C0034",
+      "text": "/// Frame state used by the [List] element after layout.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 307,
+      "marker": "list.rs:L307:C0035",
+      "text": "/// Construct a new list state, for storage on a view.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 308,
+      "marker": "list.rs:L308:C0036",
+      "text": "///",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 309,
+      "marker": "list.rs:L309:C0037",
+      "text": "/// The overdraw parameter controls how much extra space is rendered",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 310,
+      "marker": "list.rs:L310:C0038",
+      "text": "/// above and below the visible area. Elements within this area will",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 311,
+      "marker": "list.rs:L311:C0039",
+      "text": "/// be measured even though they are not visible. This can help ensure",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 312,
+      "marker": "list.rs:L312:C0040",
+      "text": "/// that the list doesn't flicker or pop in when scrolling.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 332,
+      "marker": "list.rs:L332:C0041",
+      "text": "/// Set the list to measure all items in the list in the first layout phase.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 333,
+      "marker": "list.rs:L333:C0042",
+      "text": "///",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 334,
+      "marker": "list.rs:L334:C0043",
+      "text": "/// This is useful for ensuring that the scrollbar size is correct instead of based on only rendered elements.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 340,
+      "marker": "list.rs:L340:C0044",
+      "text": "/// Pre-populate every unmeasured item with a uniform height hint so the scrollbar thumb",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 341,
+      "marker": "list.rs:L341:C0045",
+      "text": "/// is correctly sized from the first frame, without measuring all items up front.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 342,
+      "marker": "list.rs:L342:C0046",
+      "text": "///",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 343,
+      "marker": "list.rs:L343:C0047",
+      "text": "/// As items are actually rendered their real heights replace the hint, so the scrollbar",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 344,
+      "marker": "list.rs:L344:C0048",
+      "text": "/// converges to the exact size over time. This is a cheaper alternative to [`Self::measure_all`]",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 345,
+      "marker": "list.rs:L345:C0049",
+      "text": "/// for lists where items have roughly uniform heights (e.g. table rows).",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 351,
+      "marker": "list.rs:L351:C0050",
+      "text": "/// Reset this instantiation of the list state.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 352,
+      "marker": "list.rs:L352:C0051",
+      "text": "///",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 353,
+      "marker": "list.rs:L353:C0052",
+      "text": "/// Note that this will cause scroll events to be dropped until the next paint.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 367,
+      "marker": "list.rs:L367:C0053",
+      "text": "/// Reset the list to `element_count` items, pre-populating every item with a",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 368,
+      "marker": "list.rs:L368:C0054",
+      "text": "/// uniform height hint so the scrollbar thumb is correctly sized from the first",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 369,
+      "marker": "list.rs:L369:C0055",
+      "text": "/// frame even for off-screen items.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 394,
+      "marker": "list.rs:L394:C0056",
+      "text": "/// Remeasure all items while preserving proportional scroll position.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 395,
+      "marker": "list.rs:L395:C0057",
+      "text": "///",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 396,
+      "marker": "list.rs:L396:C0058",
+      "text": "/// Use this when item heights may have changed (e.g., font size changes)",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 397,
+      "marker": "list.rs:L397:C0059",
+      "text": "/// but the number and identity of items remains the same.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 403,
+      "marker": "list.rs:L403:C0060",
+      "text": "/// Mark items in `range` as needing remeasurement while preserving",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 404,
+      "marker": "list.rs:L404:C0061",
+      "text": "/// the current scroll position. Unlike [`Self::splice`], this does",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 405,
+      "marker": "list.rs:L405:C0062",
+      "text": "/// not change the number of items or blow away `logical_scroll_top`.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 406,
+      "marker": "list.rs:L406:C0063",
+      "text": "///",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 407,
+      "marker": "list.rs:L407:C0064",
+      "text": "/// Use this when an item's content has changed and its rendered",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 408,
+      "marker": "list.rs:L408:C0065",
+      "text": "/// height may be different (e.g., streaming text, tool results",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 409,
+      "marker": "list.rs:L409:C0066",
+      "text": "/// loading), but the item itself still exists at the same index.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 443,
+      "marker": "list.rs:L443:C0067",
+      "text": "// Rebuild the tree, replacing items in the range with",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 444,
+      "marker": "list.rs:L444:C0068",
+      "text": "// Unmeasured copies that keep their focus handles.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 463,
+      "marker": "list.rs:L463:C0069",
+      "text": "/// The number of items in this list.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 468,
+      "marker": "list.rs:L468:C0070",
+      "text": "/// Whether the list is scrolled to the end, or `None` if the list is",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 469,
+      "marker": "list.rs:L469:C0071",
+      "text": "/// not scrollable or the total content height is not yet known.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 487,
+      "marker": "list.rs:L487:C0072",
+      "text": "/// Inform the list state that the items in `old_range` have been replaced",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 488,
+      "marker": "list.rs:L488:C0073",
+      "text": "/// by `count` new items that must be recalculated.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 493,
+      "marker": "list.rs:L493:C0074",
+      "text": "/// Register with the list state that the items in `old_range` have been replaced",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 494,
+      "marker": "list.rs:L494:C0075",
+      "text": "/// by new items. As opposed to [`Self::splice`], this method allows an iterator of optional focus handles",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 495,
+      "marker": "list.rs:L495:C0076",
+      "text": "/// to be supplied to properly integrate with items in the list that can be focused. If a focused item",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 496,
+      "marker": "list.rs:L496:C0077",
+      "text": "/// is scrolled out of view, the list will continue to render it to allow keyboard interaction.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 540,
+      "marker": "list.rs:L540:C0078",
+      "text": "/// Set a handler that will be called when the list is scrolled.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 548,
+      "marker": "list.rs:L548:C0079",
+      "text": "/// Get the current scroll offset, in terms of the list's items.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 553,
+      "marker": "list.rs:L553:C0080",
+      "text": "/// Scroll the list by the given offset",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 585,
+      "marker": "list.rs:L585:C0081",
+      "text": "/// Scroll the list to the very end (past the last item).",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 586,
+      "marker": "list.rs:L586:C0082",
+      "text": "///",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 587,
+      "marker": "list.rs:L587:C0083",
+      "text": "/// Unlike [`scroll_to_reveal_item`], this uses the total item count as the",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 588,
+      "marker": "list.rs:L588:C0084",
+      "text": "/// anchor, so the list's layout pass will walk backwards from the end and",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 589,
+      "marker": "list.rs:L589:C0085",
+      "text": "/// always show the bottom of the last item — even when that item is still",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 590,
+      "marker": "list.rs:L590:C0086",
+      "text": "/// growing (e.g. during streaming).",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 600,
+      "marker": "list.rs:L600:C0087",
+      "text": "/// Set the follow mode for the list. In `Tail` mode, the list",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 601,
+      "marker": "list.rs:L601:C0088",
+      "text": "/// will auto-scroll to the end and re-engage after the user",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 602,
+      "marker": "list.rs:L602:C0089",
+      "text": "/// scrolls back to the bottom. In `Normal` mode, no automatic",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 603,
+      "marker": "list.rs:L603:C0090",
+      "text": "/// following occurs.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 627,
+      "marker": "list.rs:L627:C0091",
+      "text": "/// Pause tail-following, freezing the list at its current scroll",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 628,
+      "marker": "list.rs:L628:C0092",
+      "text": "/// position. Unlike [`Self::set_follow_mode`] with [`FollowMode::Normal`],",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 629,
+      "marker": "list.rs:L629:C0093",
+      "text": "/// this keeps the list in `Tail` mode, so it will resume following",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 630,
+      "marker": "list.rs:L630:C0094",
+      "text": "/// automatically once the view returns to the bottom. No-op when the list",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 631,
+      "marker": "list.rs:L631:C0095",
+      "text": "/// isn't currently following.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 632,
+      "marker": "list.rs:L632:C0096",
+      "text": "///",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 633,
+      "marker": "list.rs:L633:C0097",
+      "text": "/// Useful when something other than the user grows an item (e.g. zooming a",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 634,
+      "marker": "list.rs:L634:C0098",
+      "text": "/// diagram) and the current position should stay put rather than snapping",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 635,
+      "marker": "list.rs:L635:C0099",
+      "text": "/// to the end.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 646,
+      "marker": "list.rs:L646:C0100",
+      "text": "/// Sets a predicate queried after item layout to determine whether the measured height is stable.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 647,
+      "marker": "list.rs:L647:C0101",
+      "text": "/// Measurements reported as `false` remain provisional and are retried on later layouts.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 648,
+      "marker": "list.rs:L648:C0102",
+      "text": "/// The consumer must request a new frame when measurement becomes ready.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 653,
+      "marker": "list.rs:L653:C0103",
+      "text": "/// Returns whether the list is currently actively following the",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 654,
+      "marker": "list.rs:L654:C0104",
+      "text": "/// tail (snapping to the end on each layout).",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 662,
+      "marker": "list.rs:L662:C0105",
+      "text": "/// Scroll the list to the given offset",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 678,
+      "marker": "list.rs:L678:C0106",
+      "text": "/// Scroll the list to the given item, such that the item is fully visible.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 710,
+      "marker": "list.rs:L710:C0107",
+      "text": "/// Get the bounds for the given item in window coordinates, if it's",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 711,
+      "marker": "list.rs:L711:C0108",
+      "text": "/// been rendered.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 741,
+      "marker": "list.rs:L741:C0109",
+      "text": "/// Call this method when the user starts dragging the scrollbar.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 742,
+      "marker": "list.rs:L742:C0110",
+      "text": "///",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 743,
+      "marker": "list.rs:L743:C0111",
+      "text": "/// This will prevent the height reported to the scrollbar from changing during the drag",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 744,
+      "marker": "list.rs:L744:C0112",
+      "text": "/// as items in the overdraw get measured, and help offset scroll position changes accordingly.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 750,
+      "marker": "list.rs:L750:C0113",
+      "text": "/// Called when the user stops dragging the scrollbar.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 751,
+      "marker": "list.rs:L751:C0114",
+      "text": "///",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 752,
+      "marker": "list.rs:L752:C0115",
+      "text": "/// See `scrollbar_drag_started`.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 757,
+      "marker": "list.rs:L757:C0116",
+      "text": "/// Returns `true` if the scrollbar is currently being dragged.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 758,
+      "marker": "list.rs:L758:C0117",
+      "text": "///",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 759,
+      "marker": "list.rs:L759:C0118",
+      "text": "/// This is set between [`scrollbar_drag_started`](Self::scrollbar_drag_started)",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 760,
+      "marker": "list.rs:L760:C0119",
+      "text": "/// and [`scrollbar_drag_ended`](Self::scrollbar_drag_ended) calls. Useful for",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 761,
+      "marker": "list.rs:L761:C0120",
+      "text": "/// consumers that need to distinguish scrollbar drags from wheel/trackpad scrolls,",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 762,
+      "marker": "list.rs:L762:C0121",
+      "text": "/// e.g. to suppress auto-scroll behavior during manual positioning.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 767,
+      "marker": "list.rs:L767:C0122",
+      "text": "/// Set the offset from the scrollbar",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 772,
+      "marker": "list.rs:L772:C0123",
+      "text": "/// Returns the maximum scroll offset according to the items we have measured.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 773,
+      "marker": "list.rs:L773:C0124",
+      "text": "/// This value remains constant while dragging to prevent the scrollbar from moving away unexpectedly.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 779,
+      "marker": "list.rs:L779:C0125",
+      "text": "/// Returns the current scroll offset adjusted for the scrollbar.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 780,
+      "marker": "list.rs:L780:C0126",
+      "text": "///",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 781,
+      "marker": "list.rs:L781:C0127",
+      "text": "/// The returned offset has a negative `y` component representing",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 782,
+      "marker": "list.rs:L782:C0128",
+      "text": "/// how far the content has scrolled.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 800,
+      "marker": "list.rs:L800:C0129",
+      "text": "/// Return the bounds of the viewport in pixels.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 805,
+      "marker": "list.rs:L805:C0130",
+      "text": "/// Returns whether the item is entirely above the viewport, or `None` if",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 806,
+      "marker": "list.rs:L806:C0131",
+      "text": "/// the list has not measured enough layout to know.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 807,
+      "marker": "list.rs:L807:C0132",
+      "text": "///",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 808,
+      "marker": "list.rs:L808:C0133",
+      "text": "/// A zero-height viewport still yields a definitive answer: callers may",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 809,
+      "marker": "list.rs:L809:C0134",
+      "text": "/// size sibling UI based on this query (potentially squeezing the list",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 810,
+      "marker": "list.rs:L810:C0135",
+      "text": "/// itself to zero height), so returning `None` in that case would make",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 811,
+      "marker": "list.rs:L811:C0136",
+      "text": "/// the answer oscillate from frame to frame.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 817,
+      "marker": "list.rs:L817:C0137",
+      "text": "// Rows before the logical scroll top have no item bounds, but",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 818,
+      "marker": "list.rs:L818:C0138",
+      "text": "// their position relative to the viewport is known from scroll state.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 826,
+      "marker": "list.rs:L826:C0139",
+      "text": "/// Returns whether the item is entirely below the viewport, or `None` if",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 827,
+      "marker": "list.rs:L827:C0140",
+      "text": "/// the list has not measured enough layout to know.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 828,
+      "marker": "list.rs:L828:C0141",
+      "text": "///",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 829,
+      "marker": "list.rs:L829:C0142",
+      "text": "/// See [`Self::item_is_above_viewport`] for why a zero-height viewport",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 830,
+      "marker": "list.rs:L830:C0143",
+      "text": "/// still yields a definitive answer.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 836,
+      "marker": "list.rs:L836:C0144",
+      "text": "// Rows before the logical scroll top have no item bounds, but",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 837,
+      "marker": "list.rs:L837:C0145",
+      "text": "// their position relative to the viewport is known from scroll state.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 876,
+      "marker": "list.rs:L876:C0146",
+      "text": "// Drop scroll events after a reset, since we can't calculate",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 877,
+      "marker": "list.rs:L877:C0147",
+      "text": "// the new logical scroll top without the item heights",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1078,
+      "marker": "list.rs:L1078:C0148",
+      "text": "// Render items after the scroll top, including those in the trailing overdraw",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1130,
+      "marker": "list.rs:L1130:C0149",
+      "text": "// Prepare to start walking upward from the item at the scroll top.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1133,
+      "marker": "list.rs:L1133:C0150",
+      "text": "// If the rendered items do not fill the visible region, then adjust",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1134,
+      "marker": "list.rs:L1134:C0151",
+      "text": "// the scroll top upward.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1194,
+      "marker": "list.rs:L1194:C0152",
+      "text": "// Measure items in the leading overdraw",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1227,
+      "marker": "list.rs:L1227:C0153",
+      "text": "// If follow_tail mode is on but the user scrolled away",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1228,
+      "marker": "list.rs:L1228:C0154",
+      "text": "// (is_following is false), check whether the current scroll",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1229,
+      "marker": "list.rs:L1229:C0155",
+      "text": "// position has returned to the bottom.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1239,
+      "marker": "list.rs:L1239:C0156",
+      "text": "// If none of the visible items are focused, check if an off-screen item is focused",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1240,
+      "marker": "list.rs:L1240:C0157",
+      "text": "// and include it to be rendered after the visible items so keyboard interaction continues",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1241,
+      "marker": "list.rs:L1241:C0158",
+      "text": "// to work for it.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1297,
+      "marker": "list.rs:L1297:C0159",
+      "text": "// Avoid honoring autoscroll requests from elements other than our children.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1300,
+      "marker": "list.rs:L1300:C0160",
+      "text": "// Only paint the visible items, if there is actually any space for them (taking padding into account)",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1316,
+      "marker": "list.rs:L1316:C0161",
+      "text": "// The requested top can sit above this item's own",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1317,
+      "marker": "list.rs:L1317:C0162",
+      "text": "// top. Walk into earlier items so the offset stays",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1318,
+      "marker": "list.rs:L1318:C0163",
+      "text": "// non-negative and no blank space appears above the",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1319,
+      "marker": "list.rs:L1319:C0164",
+      "text": "// list.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1349,
+      "marker": "list.rs:L1349:C0165",
+      "text": "// Account for the height of the element down until the autoscroll bottom.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1352,
+      "marker": "list.rs:L1352:C0166",
+      "text": "// Keep decreasing the scroll top until we fill all the available space.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1387,
+      "marker": "list.rs:L1387:C0167",
+      "text": "// Scrollbar support",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1396,
+      "marker": "list.rs:L1396:C0168",
+      "text": "// Scrollbar drag positions are computed from the content height",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1397,
+      "marker": "list.rs:L1397:C0169",
+      "text": "// captured at drag start, so map them back using the same height.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1404,
+      "marker": "list.rs:L1404:C0170",
+      "text": "// If content grew during the drag, the frozen bottom is below the",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1405,
+      "marker": "list.rs:L1405:C0171",
+      "text": "// live bottom. Treat dragging to the frozen end as resuming tail follow.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1445,
+      "marker": "list.rs:L1445:C0172",
+      "text": "/// An offset into the list's items, in terms of the item index and the number",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1446,
+      "marker": "list.rs:L1446:C0173",
+      "text": "/// of pixels off the top left of the item.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1449,
+      "marker": "list.rs:L1449:C0174",
+      "text": "/// The index of an item in the list",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1451,
+      "marker": "list.rs:L1451:C0175",
+      "text": "/// The number of pixels to offset from the item index.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1485,
+      "marker": "list.rs:L1485:C0176",
+      "text": "// If we don't have the last layout bounds (first render),",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1486,
+      "marker": "list.rs:L1486:C0177",
+      "text": "// we might just use the overdraw value as the available height to layout enough items.",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1562,
+      "marker": "list.rs:L1562:C0178",
+      "text": "// If the width of the list or the list content insets have changed,",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1563,
+      "marker": "list.rs:L1563:C0179",
+      "text": "// invalidate all cached item heights",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1621,
+      "marker": "list.rs:L1621:C0180",
+      "text": "// Register the scroll listener before painting children so that, in",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1622,
+      "marker": "list.rs:L1622:C0181",
+      "text": "// the bubble phase (which runs in reverse registration order),",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1623,
+      "marker": "list.rs:L1623:C0182",
+      "text": "// children's scroll-wheel handlers run first and can stop propagation",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1624,
+      "marker": "list.rs:L1624:C0183",
+      "text": "// to prevent the list from scrolling. This matches the ordering of",
+      "v_file": "gpuilist/source_comments.v"
+    },
+    {
+      "source_line": 1625,
+      "marker": "list.rs:L1625:C0184",
+      "text": "// div-based scroll containers.",
+      "v_file": "gpuilist/source_comments.v"
+    }
+  ]
+}

@@ -458,5 +458,11 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('macoswindow','macos_window','window.rs',289,4337,minimum_macros=428),
         check('threadmetadatastore','thread_metadata_store_translation_map.json','thread_metadata_store_source_inventory.json',expected_production_count=78),
         check_ranked_comments_and_macros('threadmetadatastore','thread_metadata_store','thread_metadata_store.rs',144,1865,minimum_macros=20),
+        check('bufferdiff','buffer_diff_translation_map.json','buffer_diff_source_inventory.json',expected_production_count=89),
+        check_ranked_comments_and_macros('bufferdiff','buffer_diff','buffer_diff.rs',105,2455,minimum_macros=23),
+        check('contextmenu','context_menu_translation_map.json','context_menu_source_inventory.json',expected_production_count=93),
+        check_ranked_comments_and_macros('contextmenu','context_menu','context_menu.rs',67,2546,minimum_macros=14),
+        check('gpuilist','gpui_list_translation_map.json','gpui_list_source_inventory.json',expected_production_count=75),
+        check_ranked_comments_and_macros('gpuilist','gpui_list','list.rs',184,1747,minimum_macros=7),
     ]
     sys.exit(0 if all(results) else 1)

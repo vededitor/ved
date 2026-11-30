@@ -1,0 +1,131 @@
+{
+  "module": "gpuilist",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "cases": [
+    {
+      "case": "moved_state",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 19,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "moved_state.v",
+          "line": 19,
+          "message": "use of moved value: `state`; move occurs because `state` has type `gpuilist.ListState`, which does not implement `Copy`; value moved into function `consume_state`; consider cloning the value"
+        },
+        {
+          "file": "moved_state.v",
+          "line": 19,
+          "message": "use of moved value: `state`; move occurs because `state` has type `gpuilist.ListState`, which does not implement `Copy`; value moved into function `consume_state`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "state_move_while_borrowed",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 19,
+      "expected_diagnostic": "borrowed",
+      "diagnostics": [
+        {
+          "file": "state_move_while_borrowed.v",
+          "line": 19,
+          "message": "cannot move `state.core` because `state` is borrowed by `borrowed`"
+        },
+        {
+          "file": "state_move_while_borrowed.v",
+          "line": 19,
+          "message": "cannot move `state` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "moved_list",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 19,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "moved_list.v",
+          "line": 19,
+          "message": "use of moved value: `list`; move occurs because `list` has type `gpuilist.List`, which does not implement `Copy`; value moved into function `consume_list`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "list_move_while_borrowed",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 19,
+      "expected_diagnostic": "borrowed",
+      "diagnostics": [
+        {
+          "file": "list_move_while_borrowed.v",
+          "line": 19,
+          "message": "cannot move `list` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "moved_render_callback",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 19,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "moved_render_callback.v",
+          "line": 19,
+          "message": "use of moved value: `renderer`; move occurs because `renderer` has type `gpuilist.RenderItem`, which does not implement `Copy`; value moved into function `gpuilist.list`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "resource_move_while_borrowed",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 19,
+      "expected_diagnostic": "borrowed",
+      "diagnostics": [
+        {
+          "file": "resource_move_while_borrowed.v",
+          "line": 19,
+          "message": "cannot move `owner.core` because `owner` is borrowed by `borrowed`"
+        },
+        {
+          "file": "resource_move_while_borrowed.v",
+          "line": 19,
+          "message": "cannot move `owner` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "moved_element",
+      "passed": true,
+      "exit_code": 1,
+      "expected_line": 19,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "file": "moved_element.v",
+          "line": 19,
+          "message": "use of moved value: `element`; move occurs because `element` has type `gpuilist.Element`, which does not implement `Copy`; value moved to `item.element`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "borrow_clone_move_and_exact_native_release_positive_control",
+      "passed": true,
+      "compile_exit_code": 0,
+      "run_exit_code": 0
+    }
+  ],
+  "all_passed": true
+}

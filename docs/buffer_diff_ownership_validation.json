@@ -1,0 +1,127 @@
+{
+  "module": "bufferdiff",
+  "mode": "-ownership",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "positive": {
+    "fixture": "borrow_clone_release_positive.v",
+    "compiled": true,
+    "executed": true,
+    "assertions": [
+      "direct borrowed read",
+      "Arc clone retains allocation",
+      "consumed clone releases exactly one owner",
+      "BufferDiff consumes a base entity",
+      "getter returns a retained owning native lease",
+      "weak upgrade releases its temporary strong owner",
+      "last owner releases native resource exactly once"
+    ]
+  },
+  "negative_compile_checks": [
+    {
+      "case": "snapshot_move",
+      "fixture": "snapshot_move.v",
+      "expected_line": 6,
+      "expected_diagnostic": "moved value",
+      "exit_code": 1,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "snapshot_move.v",
+          "line": 6,
+          "column": 35,
+          "message": "use of moved value: `snapshot`; move occurs because `snapshot` has type `bufferdiff.DiffSnapshot`, which does not implement `Copy`; value moved into function `bufferdiff.share_snapshot`; consider cloning the value"
+        },
+        {
+          "file": "snapshot_move.v",
+          "line": 6,
+          "column": 34,
+          "message": "use of moved value: `snapshot`; move occurs because `snapshot` has type `bufferdiff.DiffSnapshot`, which does not implement `Copy`; value moved into function `bufferdiff.share_snapshot`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "native_entity_move",
+      "fixture": "native_entity_move.v",
+      "expected_line": 8,
+      "expected_diagnostic": "moved value",
+      "exit_code": 1,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "native_entity_move.v",
+          "line": 8,
+          "column": 35,
+          "message": "use of moved value: `base`; move occurs because `base` has type `bufferdiff.NativeHandle`, which does not implement `Copy`; value moved into function `bufferdiff.diff_new_with_base_text_buffer`; consider cloning the value"
+        },
+        {
+          "file": "native_entity_move.v",
+          "line": 8,
+          "column": 34,
+          "message": "use of moved value: `base`; move occurs because `base` has type `bufferdiff.NativeHandle`, which does not implement `Copy`; value moved into function `bufferdiff.diff_new_with_base_text_buffer`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "update_move",
+      "fixture": "update_move.v",
+      "expected_line": 7,
+      "expected_diagnostic": "moved value",
+      "exit_code": 1,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "update_move.v",
+          "line": 7,
+          "column": 10,
+          "message": "use of moved value: `update.base_text.text`; move occurs because `update.base_text.text` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "borrow_live_during_move",
+      "fixture": "borrow_live_during_move.v",
+      "expected_line": 7,
+      "expected_diagnostic": "because it is borrowed",
+      "exit_code": 1,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "borrow_live_during_move.v",
+          "line": 7,
+          "column": 10,
+          "message": "cannot move `owner.owner.inner.value` because `owner` is borrowed by `borrowed`"
+        },
+        {
+          "file": "borrow_live_during_move.v",
+          "line": 7,
+          "column": 10,
+          "message": "cannot move `owner` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "borrow_live_during_assignment",
+      "fixture": "borrow_live_during_assignment.v",
+      "expected_line": 6,
+      "expected_diagnostic": "because it is borrowed",
+      "exit_code": 1,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "borrow_live_during_assignment.v",
+          "line": 6,
+          "column": 62,
+          "message": "cannot assign to `owner` because it is borrowed by `borrowed`"
+        }
+      ]
+    }
+  ],
+  "additional_positive": "scripts/test_bufferdiff.sh; native task cancellation and exact payload release regression"
+}

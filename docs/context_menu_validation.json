@@ -1,0 +1,102 @@
+{
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "full_native_command": "V_COMPILER=../v/v_ownership V_FORMATTER=../v/v TMPDIR=/home/agent/.codex/skills/remote-skills/.tmp-zed-v-toolchain-2a6752597684/tmp bash scripts/test_contextmenu.sh",
+  "full_native_flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-shared",
+    "-path",
+    "$PWD|@vlib|@vmodules"
+  ],
+  "full_native_scope": "All production bodies, not only example/test-reachable functions",
+  "library": {
+    "path": "build/contextmenu/libcontextmenu.so",
+    "bytes": 1469640,
+    "sha256": "b1cbd48c06f554cdca11fd12a202560ec643ec84b1d8898e6ebb514da4bda96d",
+    "primary_mapped_symbols_verified": 93,
+    "contextmenu_defined_symbols": 215
+  },
+  "formatter": {
+    "command": "../v/v fmt -verify contextmenu examples/contextmenu",
+    "passed": true
+  },
+  "behavior": {
+    "groups": 10,
+    "functions": [
+      "test_navigation_and_confirmation",
+      "test_persistent_submenu_identity_rebuild_and_focus",
+      "test_empty_child_is_deferred_and_rechecked",
+      "test_accessibility_and_blur_deadlines",
+      "test_action_dispatch_delay_and_expired_weak_capture",
+      "test_render_choices_geometry_and_retained_callbacks",
+      "test_rendered_handler_outlives_menu_without_retaining_it",
+      "test_pointer_hover_padding_and_mouse_capture",
+      "test_native_handle_clone_and_builder_capture_release",
+      "test_missing_adapter_and_builder_errors_release_partial_owners"
+    ],
+    "compiled": true,
+    "executed": true,
+    "native_lifetime_assertions": "Every test scope asserts zero live native resources; clone controls verify counts 2 then 1 and exactly-once final release."
+  },
+  "ownership": {
+    "negative_checks": 5,
+    "positive_checks": 1,
+    "record": "docs/context_menu_ownership_validation.json"
+  },
+  "example": {
+    "compiled": true,
+    "executed": true,
+    "output": "contextmenu: 4 rows, nearest selectable row 1, disabled rows skipped"
+  },
+  "asan": {
+    "command": "V_COMPILER=../v/v_ownership TMPDIR=/home/agent/.codex/skills/remote-skills/.tmp-zed-v-toolchain-2a6752597684/tmp bash scripts/sanitize_ranks_56_58_60.sh contextmenu",
+    "passed": true,
+    "groups": 10,
+    "flags": [
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-g",
+      "-cflags",
+      "-fsanitize=address -fno-omit-frame-pointer -fno-pie",
+      "-ldflags",
+      "-fsanitize=address -no-pie"
+    ],
+    "runtime_options": "detect_leaks=0:halt_on_error=1",
+    "scope": "Invalid accesses and frees; no V guarded double-free diagnostics. Exact native cleanup checked separately. Does not claim whole-program allocation leak freedom."
+  },
+  "inventory": {
+    "functions": 93,
+    "comments": 67,
+    "macros": 14,
+    "production_ranges": [
+      [
+        1,
+        2546
+      ]
+    ],
+    "excluded_inline_tests": [
+      [
+        2547,
+        3742
+      ]
+    ]
+  },
+  "files_sha256": {
+    "contextmenu/behavior_test.v": "0e472cbb27898b1a52c8286419bc9856f6fb5de847cbbdcb34547a12ddcc4045",
+    "contextmenu/builders.v": "32a122562c5a555539a5a35fa476ad5fd7008dceddcc22e3d0b8dcf9631590b6",
+    "contextmenu/events.v": "120492a984784b042140e43935a5c4358e5baac113161824dd75497e42eab2fa",
+    "contextmenu/example.v": "90b787164c4602b1a589e201e143767bc5e27a93b2719c4f99749157f4541f86",
+    "contextmenu/navigation.v": "dde0cf89f0f2f03fffa4026cd615fdd97c043ce342286e1a942780bcbb957cf1",
+    "contextmenu/ownership.v": "1d1daad2a5149f3268ae59d3d249bd9586e7ebda1c6af82c13c24e632336735d",
+    "contextmenu/render.v": "40a3a1fa62ef6198a69f593c03d831d5cd89d5b8bc6b104872863d02a8bed6e7",
+    "contextmenu/source_comments.v": "a2fdef358f7be326abf2c3a503df71db48baf6b8d89d7e8eeb650d34bd240a2f",
+    "contextmenu/state.v": "164b2edbc2767177c64d32fd9af67aa684c38e342d1cc7cf68a5ddc92fce1a08",
+    "contextmenu/types.v": "5000582894c1913c88ade481be10311c346c38ff824e17b30324f4da7d718f8e"
+  }
+}

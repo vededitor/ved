@@ -1,0 +1,541 @@
+{
+  "source": "crates/ui/src/components/context_menu.rs",
+  "comments": [
+    {
+      "source_line": 137,
+      "text": "// Clear other icon sources if custom path is set",
+      "marker": "context_menu.rs:L137:C001",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 144,
+      "text": "// Clear other icon sources if custom path is set",
+      "marker": "context_menu.rs:L144:C002",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 237,
+      "text": "/// Preserves the submenu across parent rebuilds; must be unique within the parent.",
+      "marker": "context_menu.rs:L237:C003",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 258,
+      "text": "/// Replaces the trigger's visual content, including its icon and chevron.",
+      "marker": "context_menu.rs:L258:C004",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 259,
+      "text": "/// The label passed to [`Self::new`] remains the accessible name, and the",
+      "marker": "context_menu.rs:L259:C005",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 260,
+      "text": "/// menu retains responsibility for interaction and disabled behavior.",
+      "marker": "context_menu.rs:L260:C006",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 261,
+      "text": "/// Custom content controls its own styling, including disabled colors.",
+      "marker": "context_menu.rs:L261:C007",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 295,
+      "text": "// The parent owns the open submenu. A strong back-reference would keep both alive",
+      "marker": "context_menu.rs:L295:C008",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 296,
+      "text": "// when the parent is dismissed without first closing its submenu.",
+      "marker": "context_menu.rs:L296:C009",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 299,
+      "text": "// Docs aide-related fields",
+      "marker": "context_menu.rs:L299:C010",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 302,
+      "text": "// Submenu-related fields",
+      "marker": "context_menu.rs:L302:C011",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 311,
+      "text": "/// When set to true, the next on_focus_in callback will not automatically",
+      "marker": "context_menu.rs:L311:C012",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 312,
+      "text": "/// select an item. This prevents a visual flash where a submenu close in",
+      "marker": "context_menu.rs:L312:C013",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 313,
+      "text": "/// on_hover(false) returns focus to the main menu and on_focus_in",
+      "marker": "context_menu.rs:L313:C014",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 314,
+      "text": "/// re-selects the first item before the next on_hover(true) clears it.",
+      "marker": "context_menu.rs:L314:C015",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 315,
+      "text": "/// Always true when accessibility support is disabled.",
+      "marker": "context_menu.rs:L315:C016",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 366,
+      "text": "/// Builds a [`ContextMenu`] that will stay open when making changes instead of closing after each confirmation.",
+      "marker": "context_menu.rs:L366:C017",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 367,
+      "text": "///",
+      "marker": "context_menu.rs:L367:C018",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 368,
+      "text": "/// The main difference from [`ContextMenu::build`] is the type of the `builder`, as we need to be able to hold onto",
+      "marker": "context_menu.rs:L368:C019",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 369,
+      "text": "/// it to call it again.",
+      "marker": "context_menu.rs:L369:C020",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 406,
+      "text": "// See the note in `ContextMenu::new_inner`: select an item when the menu",
+      "marker": "context_menu.rs:L406:C021",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 407,
+      "text": "// opens so screen readers announce it instead of just \"menu\".",
+      "marker": "context_menu.rs:L407:C022",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 453,
+      "text": "/// Rebuilds persistent menus and submenus, preserving open submenus by ID.",
+      "marker": "context_menu.rs:L453:C023",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 454,
+      "text": "/// No-op without a retained builder.",
+      "marker": "context_menu.rs:L454:C024",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 569,
+      "text": "// The parent may still be inside rebuild.",
+      "marker": "context_menu.rs:L569:C025",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 710,
+      "text": "/// Like [`Self::toggleable_entry`], but the entry is rendered disabled (and its handler is not",
+      "marker": "context_menu.rs:L710:C026",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 711,
+      "text": "/// invoked) when `disabled` is `true`.",
+      "marker": "context_menu.rs:L711:C027",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 936,
+      "text": "/// Submenus must opt in separately.",
+      "marker": "context_menu.rs:L936:C028",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 942,
+      "text": "/// Requires keep-open confirmation, a rebuildable parent, and a [`ContextMenuSubmenu::id`].",
+      "marker": "context_menu.rs:L942:C029",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 953,
+      "text": "/// Focuses this handle instead of the menu when it opens as a submenu.",
+      "marker": "context_menu.rs:L953:C030",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 954,
+      "text": "/// The handle must be tracked by an element inside the menu.",
+      "marker": "context_menu.rs:L954:C031",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1107,
+      "text": "// Avoid re-entering this submenu through the parent's rebuild.",
+      "marker": "context_menu.rs:L1107:C032",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1128,
+      "text": "// Restore keyboard focus to the parent menu so arrow keys / Escape / Enter work again.",
+      "marker": "context_menu.rs:L1128:C033",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1171,
+      "text": "/// Selects the currently-checked entry if one exists (e.g. the active value",
+      "marker": "context_menu.rs:L1171:C034",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1172,
+      "text": "/// in a single-select dropdown), otherwise the first selectable item.",
+      "marker": "context_menu.rs:L1172:C035",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1173,
+      "text": "///",
+      "marker": "context_menu.rs:L1173:C036",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1174,
+      "text": "/// This is intended to be called when the menu opens. Per the ARIA menu",
+      "marker": "context_menu.rs:L1174:C037",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1175,
+      "text": "/// button pattern, opening a menu should place focus on a menu item rather",
+      "marker": "context_menu.rs:L1175:C038",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1176,
+      "text": "/// than the menu container, so that assistive technology immediately",
+      "marker": "context_menu.rs:L1176:C039",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1177,
+      "text": "/// announces a meaningful item (ideally the current selection) instead of",
+      "marker": "context_menu.rs:L1177:C040",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1178,
+      "text": "/// just \"menu\".",
+      "marker": "context_menu.rs:L1178:C041",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1446,
+      "text": "// If the submenu is already open for this item, don't recreate it.",
+      "marker": "context_menu.rs:L1446:C042",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1460,
+      "text": "// When opening a submenu via keyboard, there is a brief moment where focus/hover can",
+      "marker": "context_menu.rs:L1460:C043",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1461,
+      "text": "// transition in a way that triggers the parent menu's `on_blur` dismissal.",
+      "marker": "context_menu.rs:L1461:C044",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1531,
+      "text": "// The menu keeps real focus on its container, so for assistive",
+      "marker": "context_menu.rs:L1531:C045",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1532,
+      "text": "// technology to track the selected item we report it as the active",
+      "marker": "context_menu.rs:L1532:C046",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1533,
+      "text": "// descendant. GPUI only honors this while the menu actually holds",
+      "marker": "context_menu.rs:L1533:C047",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1534,
+      "text": "// focus, so we mark the selected item unconditionally here.",
+      "marker": "context_menu.rs:L1534:C048",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1668,
+      "text": "// This prevents on_hover(false) from closing the submenu during a click.",
+      "marker": "context_menu.rs:L1668:C049",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1678,
+      "text": "// Hovering opens and focuses the submenu, so the pointer usually still rests here",
+      "marker": "context_menu.rs:L1678:C050",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1679,
+      "text": "// while the user types. A keypress must not count as the pointer leaving.",
+      "marker": "context_menu.rs:L1679:C051",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1851,
+      "text": "// Anchored uses its own layout origin; this zero-sized child pins that",
+      "marker": "context_menu.rs:L1851:C052",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1852,
+      "text": "// origin to the trigger's top-left instead of below the row's contents.",
+      "marker": "context_menu.rs:L1852:C053",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1909,
+      "text": "// Report the item's keyboard shortcut to assistive technology, resolving",
+      "marker": "context_menu.rs:L1909:C054",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1910,
+      "text": "// the action's binding the same way the visible accelerator (rendered",
+      "marker": "context_menu.rs:L1910:C055",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1911,
+      "text": "// below) is.",
+      "marker": "context_menu.rs:L1911:C056",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2261,
+      "text": "// When the menu first receives focus (i.e. when it opens), move the",
+      "marker": "context_menu.rs:L2261:C057",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2262,
+      "text": "// selection onto a menu item so assistive technology announces a real",
+      "marker": "context_menu.rs:L2262:C058",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2263,
+      "text": "// item rather than the bare menu container. Per the ARIA menu button",
+      "marker": "context_menu.rs:L2263:C059",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2264,
+      "text": "// pattern, opening a menu places focus on a menu item; for select-style",
+      "marker": "context_menu.rs:L2264:C060",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2265,
+      "text": "// menus we prefer the currently-checked item. We only do this when",
+      "marker": "context_menu.rs:L2265:C061",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2266,
+      "text": "// nothing is selected yet so we don't override an existing selection.",
+      "marker": "context_menu.rs:L2266:C062",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2327,
+      "text": "// Menus can be deferred from inside elements that override the text",
+      "marker": "context_menu.rs:L2327:C063",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2328,
+      "text": "// style (e.g. the editor with a custom `buffer_line_height`), so always",
+      "marker": "context_menu.rs:L2328:C064",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2329,
+      "text": "// apply the default line height to render the same everywhere.",
+      "marker": "context_menu.rs:L2329:C065",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2492,
+      "text": "// Clicking content that can't take focus leaves focus on the submenu itself.",
+      "marker": "context_menu.rs:L2492:C066",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2519,
+      "text": "// Only render the aside once we have trigger bounds to avoid flicker.",
+      "marker": "context_menu.rs:L2519:C067",
+      "v_files": [
+        "contextmenu/source_comments.v"
+      ]
+    }
+  ]
+}

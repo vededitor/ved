@@ -1,0 +1,443 @@
+{
+  "source_repository": "https://github.com/zed-industries/zed",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "target_repository": "https://github.com/vlang/zed.v",
+  "base_commit": "3d6e3df3d56ca7f19935d6dafc252e831ee2c589",
+  "validated_utc": "2026-11-30T07:19:30.767901+00:00",
+  "compiler_record": "docs/ranks_56_58_60_toolchain.json",
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "compiler_source_patches": [],
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "full_module_flags": [
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "totals": {
+    "production_function_bodies": 254,
+    "interface_declarations": 3,
+    "production_function_entries": 257,
+    "production_comments": 356,
+    "production_macro_invocations": 44,
+    "behavior_test_functions": 46,
+    "rejected_ownership_misuse_fixtures": 17,
+    "positive_ownership_controls": 3,
+    "mapped_native_symbols_verified": 331
+  },
+  "modules": [
+    {
+      "rank": 56,
+      "module": "bufferdiff",
+      "rust_source": "crates/buffer_diff/src/buffer_diff.rs",
+      "rust_sha256": "926c3b05a08f0413cf49166d49b9bb2a540306f2a4a8f60d5fd1f3ecf6cf4dd5",
+      "rust_blob_sha": "0c0aa900697adc78b2912c0e333dcaa4eac17379",
+      "production_line_range": [
+        1,
+        2455
+      ],
+      "production_function_bodies": 86,
+      "interface_declarations": 3,
+      "production_function_entries": 89,
+      "production_comments": 105,
+      "production_macro_invocations": 23,
+      "excluded_test_helpers": 11,
+      "license": "GPL-3.0-or-later",
+      "license_evidence_blob_sha": "c66cbd85afab9f462ad41dd2ee13f9071b32886e",
+      "source_inventory": "docs/buffer_diff_source_inventory.json",
+      "translation_map": "docs/buffer_diff_translation_map.json",
+      "adapter_guide": "docs/buffer_diff_adapters.md",
+      "compiler_limitations": "docs/buffer_diff_compiler_limitations.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libbufferdiff.so",
+        "sha256": "19795a49b4e538c81a1fd7811a9666ae709d02d0265ecffb9b52c140c07f1667",
+        "mapped_v_symbols": 102,
+        "missing_mapped_symbols": [],
+        "symbol_scope": "All function, declaration, macro and closure mapping symbols",
+        "defined_module_symbols": 199
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 14,
+        "tests": [
+          "test_patch_composition_inclusive_positions_and_point_arithmetic",
+          "test_snapshot_mapping_prefix_and_absent_base",
+          "test_hunk_sink_newline_special_case_word_ranges_and_missing_adapter",
+          "test_forward_pending_rounding_suppression_and_raw_reverse",
+          "test_secondary_overlap_empty_hunks_invalid_anchors_and_inclusive_filters",
+          "test_index_presence_whole_file_and_already_desired_hunks",
+          "test_index_merges_overlaps_keeps_original_unstage_range_and_clamps",
+          "test_pending_newest_wins_touching_and_repaints_replaced_extent",
+          "test_comparison_extends_only_changed_hunks_and_snapshot_events_order",
+          "test_update_task_normalization_reuse_and_snapshot_replacement",
+          "test_native_base_task_pending_commit_and_exact_release",
+          "test_native_task_cancel_error_and_both_concurrent_version_checks",
+          "test_constructors_secondary_operations_and_owned_getters",
+          "test_arc_native_snapshot_clones_and_default_operations_release"
+        ],
+        "runner": "scripts/test_bufferdiff.sh",
+        "binary": "build/bufferdiff/behavior",
+        "binary_sha256": "cd776e98717c371ff8fdca9f724936f567512d4c63002d85f057cf9c93e2ec93",
+        "exit_code": 0,
+        "output": "",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_56_58_60/bufferdiff_behavior_run.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "snapshot_move",
+          "native_entity_move",
+          "update_move",
+          "borrow_live_during_move",
+          "borrow_live_during_assignment"
+        ],
+        "positive_controls": [
+          "borrow_clone_release_positive.v"
+        ],
+        "record": "docs/buffer_diff_ownership_validation.json"
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "leak_detection": false,
+        "binary": "build/sanitizers/bufferdiff_behavior_test",
+        "binary_sha256": "0ad32cb892add2b6e4ad6dad0d426637815c25dc99759120f910ed39c1ea74db",
+        "exit_code": 0,
+        "output": "",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_56_58_60/bufferdiff_asan_run.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "v_source_sha256": {
+        "bufferdiff/behavior_test.v": "6e465e3571e4e3333f64d52c4bb4dbc998453a2790288c9a932d3474c59ed217",
+        "bufferdiff/compare.v": "f993307ba128aa8a0e5736347d9f1016543d37a35ca5fd0e28ae95a37ad22774",
+        "bufferdiff/diff.v": "310c37520625d6d67466d65cd886ba71b9f28f5513cce20e529fac8c62faa586",
+        "bufferdiff/example.v": "54cd278039030fdb3b186dabb82fb02334ec12bcd43ff4ab47a4c8cbae491006",
+        "bufferdiff/hunks.v": "96db2458a163e272322e17b718bb0325afc0ed1bcffa8ee01cda8f954e67bb3e",
+        "bufferdiff/mapping.v": "36b8016e04952cee3d53a496bbc134c241abf1c7d9e8601aa3441ce50aa5249a",
+        "bufferdiff/native.v": "816f5f620901b613061f457e6480845d043b98e69fe98bc791a5d1cd5157bb2b",
+        "bufferdiff/ownership.v": "6c9024a893e728614820a0950efff301ebf1910da472a2c836b68f2f3936e4c4",
+        "bufferdiff/patch.v": "f506f19b361c4cf7b0dd891daa9a9b1f8869764e76ef7923f5d8982efe6d57a9",
+        "bufferdiff/snapshot.v": "3b5c5961977ba9bd0fad75c1ff615c1d6083a152051e1e3acd6c451cd951115d",
+        "bufferdiff/source_comments.v": "d4b438f46edff0a8cbf41a234ed794b21c2553eaca8af738033b27813a44dfec",
+        "bufferdiff/staging.v": "c4ae00ad222cf915e5307f385d7e2af44a33aebcf14ceffbd750f8a0d1a80876",
+        "bufferdiff/tasks.v": "470443b839d693ce8fbeb4ad27a596962f5a5cf7cef7d5c8420080cd74398916",
+        "bufferdiff/text.v": "be3e05f1de4f56cf988b5429b207f77c255836452d4782e10a421449beab624b",
+        "bufferdiff/types.v": "add1aaab20ad20f094963c81e87bb68c60d37114e5f1aaa8173565fe71d1a1b2"
+      }
+    },
+    {
+      "rank": 58,
+      "module": "contextmenu",
+      "rust_source": "crates/ui/src/components/context_menu.rs",
+      "rust_sha256": "2e8c6eed8a073a54046366d7ec6582be06b9235d48f3fd1ab348e4ea965af69d",
+      "rust_blob_sha": "e53e2e883b376f7864d6113826baba0187f03f2c",
+      "production_line_range": [
+        1,
+        2546
+      ],
+      "production_function_bodies": 93,
+      "interface_declarations": 0,
+      "production_function_entries": 93,
+      "production_comments": 67,
+      "production_macro_invocations": 14,
+      "excluded_test_helpers": 0,
+      "license": "GPL-3.0-or-later",
+      "license_evidence_blob_sha": "e1a9812cec8efef942fffd642581cfe87815b0f2",
+      "source_inventory": "docs/context_menu_source_inventory.json",
+      "translation_map": "docs/context_menu_translation_map.json",
+      "adapter_guide": "docs/context_menu_adapters.md",
+      "compiler_limitations": "docs/context_menu_compiler_limitations.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libcontextmenu.so",
+        "sha256": "b1cbd48c06f554cdca11fd12a202560ec643ec84b1d8898e6ebb514da4bda96d",
+        "mapped_v_symbols": 131,
+        "missing_mapped_symbols": [],
+        "symbol_scope": "All function, declaration, macro and closure mapping symbols",
+        "defined_module_symbols": 215
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 10,
+        "tests": [
+          "test_navigation_and_confirmation",
+          "test_persistent_submenu_identity_rebuild_and_focus",
+          "test_empty_child_is_deferred_and_rechecked",
+          "test_accessibility_and_blur_deadlines",
+          "test_action_dispatch_delay_and_expired_weak_capture",
+          "test_render_choices_geometry_and_retained_callbacks",
+          "test_rendered_handler_outlives_menu_without_retaining_it",
+          "test_pointer_hover_padding_and_mouse_capture",
+          "test_native_handle_clone_and_builder_capture_release",
+          "test_missing_adapter_and_builder_errors_release_partial_owners"
+        ],
+        "runner": "scripts/test_contextmenu.sh",
+        "binary": "build/contextmenu/behavior",
+        "binary_sha256": "96399baeac16a2753b480f4a841da538985ea9b21831be495aefd958e6ca2ec8",
+        "exit_code": 0,
+        "output": "",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_56_58_60/contextmenu_behavior_run.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "entry_moved_into_item",
+          "menu_consumed_by_builder",
+          "handler_consumed_by_entry",
+          "native_handle_use_after_move",
+          "move_borrowed_native_handle"
+        ],
+        "positive_controls": [
+          "borrow_clone_positive"
+        ],
+        "record": "docs/context_menu_ownership_validation.json"
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "leak_detection": false,
+        "binary": "build/sanitizers/contextmenu_behavior_test",
+        "binary_sha256": "31f724140d51a89528995d6d9ab07c882238002b6ebb90be7b46251dc0087fba",
+        "exit_code": 0,
+        "output": "",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_56_58_60/contextmenu_asan_run.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "v_source_sha256": {
+        "contextmenu/behavior_test.v": "0e472cbb27898b1a52c8286419bc9856f6fb5de847cbbdcb34547a12ddcc4045",
+        "contextmenu/builders.v": "32a122562c5a555539a5a35fa476ad5fd7008dceddcc22e3d0b8dcf9631590b6",
+        "contextmenu/events.v": "120492a984784b042140e43935a5c4358e5baac113161824dd75497e42eab2fa",
+        "contextmenu/example.v": "90b787164c4602b1a589e201e143767bc5e27a93b2719c4f99749157f4541f86",
+        "contextmenu/navigation.v": "dde0cf89f0f2f03fffa4026cd615fdd97c043ce342286e1a942780bcbb957cf1",
+        "contextmenu/ownership.v": "1d1daad2a5149f3268ae59d3d249bd9586e7ebda1c6af82c13c24e632336735d",
+        "contextmenu/render.v": "40a3a1fa62ef6198a69f593c03d831d5cd89d5b8bc6b104872863d02a8bed6e7",
+        "contextmenu/source_comments.v": "a2fdef358f7be326abf2c3a503df71db48baf6b8d89d7e8eeb650d34bd240a2f",
+        "contextmenu/state.v": "164b2edbc2767177c64d32fd9af67aa684c38e342d1cc7cf68a5ddc92fce1a08",
+        "contextmenu/types.v": "5000582894c1913c88ade481be10311c346c38ff824e17b30324f4da7d718f8e"
+      }
+    },
+    {
+      "rank": 60,
+      "module": "gpuilist",
+      "rust_source": "crates/gpui/src/elements/list.rs",
+      "rust_sha256": "39a64767bbf4b58761729dabd539461ffbda1fa600f0dc077c92aa98fa9e89ac",
+      "rust_blob_sha": "eecfd76dc88fa35616e06088a5868b132cd10ed2",
+      "production_line_range": [
+        1,
+        1747
+      ],
+      "production_function_bodies": 75,
+      "interface_declarations": 0,
+      "production_function_entries": 75,
+      "production_comments": 184,
+      "production_macro_invocations": 7,
+      "excluded_test_helpers": 0,
+      "license": "Apache-2.0",
+      "license_evidence_blob_sha": "415400b4738c51f34a23e2e93d84e8fee8707106",
+      "source_inventory": "docs/gpui_list_source_inventory.json",
+      "translation_map": "docs/gpui_list_translation_map.json",
+      "adapter_guide": "docs/gpui_list_adapters.md",
+      "compiler_limitations": "docs/gpui_list_compiler_limitations.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libgpuilist.so",
+        "sha256": "bedbc6f96949f23b7edbd58e4b1690413cdd57acc9e58c9d6f187ee38c116d0d",
+        "mapped_v_symbols": 98,
+        "missing_mapped_symbols": [],
+        "symbol_scope": "All function, declaration, macro and closure mapping symbols",
+        "defined_module_symbols": 168
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 22,
+        "tests": [
+          "test_virtualization_reuses_overdraw_and_drops_all_elements",
+          "test_unknown_items_measure_only_visible_and_overdraw",
+          "test_measure_all_retries_only_unready_measurements",
+          "test_remeasurement_preserves_proportional_and_absolute_anchors",
+          "test_provisional_backfill_keeps_anchor_and_releases_discarded_elements",
+          "test_pending_end_retries_tail_after_provisional_height_changes",
+          "test_tail_resumes_at_one_pixel_threshold",
+          "test_splice_adjusts_anchor_and_preserves_focus_ownership",
+          "test_wheel_callback_coalesces_against_captured_anchor_and_reports_incoming_range",
+          "test_child_bubble_handler_stops_list_scroll_before_parent",
+          "test_scrollbar_freezes_height_and_resumes_tail_at_frozen_end",
+          "test_item_bounds_visibility_and_reveal_preserve_padding_semantics",
+          "test_inferred_layout_releases_temporary_elements_and_uses_exact_measure_closure",
+          "test_fractional_padding_and_absolute_border_geometry",
+          "test_width_or_horizontal_inset_change_invalidates_all_cached_heights",
+          "test_autoscroll_above_walks_previous_items_and_rolls_back_first_prepaint",
+          "test_autoscroll_below_and_start_clamping",
+          "test_padding_without_visible_content_releases_all_layout_elements",
+          "test_offscreen_focused_item_is_rendered_and_retained_until_frame_drop",
+          "test_deferred_scroll_capture_retains_state_and_final_callback_owners",
+          "test_aggregate_count_height_bias_zero_heights_and_filtered_focus",
+          "test_scroll_delta_sign_switch_units_and_nan_match_pinned_f32_semantics"
+        ],
+        "runner": "scripts/test_gpuilist.sh",
+        "binary": "build/gpuilist/regressions",
+        "binary_sha256": "695b0227e9daf298fc6cd85611d1706f388e3c6d9d8dc2d8b00ee6912c4e1d7e",
+        "exit_code": 0,
+        "output": "",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_56_58_60/gpuilist_behavior_run.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "moved_state",
+          "state_move_while_borrowed",
+          "moved_list",
+          "list_move_while_borrowed",
+          "moved_render_callback",
+          "resource_move_while_borrowed",
+          "moved_element"
+        ],
+        "positive_controls": [
+          "borrow_clone_move_and_exact_native_release_positive_control"
+        ],
+        "record": "docs/gpui_list_ownership_validation.json"
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "leak_detection": false,
+        "binary": "build/sanitizers/gpuilist_behavior_test",
+        "binary_sha256": "52e2a3cb739fd6b3ab64857d318268db23bf700e4dc8d3ece15494f023ee36fb",
+        "exit_code": 0,
+        "output": "",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_56_58_60/gpuilist_asan_run.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "v_source_sha256": {
+        "gpuilist/behavior_test.v": "baf3f2d0c7ad0764422dd47bd56d6137d849f03dfdc456adc9647587718c7b00",
+        "gpuilist/element.v": "df28cd514869cf6dfa8427f991d71c46dff6957cf9606b6a0e7ce6696fef54d0",
+        "gpuilist/example.v": "d8859a24d47ff0d494c79a56191782cb7d67aa36d3057842e0e0b4a0485cbc12",
+        "gpuilist/geometry.v": "545e5f59c9c7f1b88998495a46d7039fd074627cf7fa949c96ea123de6feb28d",
+        "gpuilist/layout.v": "7f6e3ecc897aace4e9cef7c8761d60631cb3d864bd524992da6d31da6892f63e",
+        "gpuilist/ownership.v": "eb3162592ca628fd20a41d6f4629ff12a36e1708f567e30e47b54277275c524a",
+        "gpuilist/scroll.v": "bec15e8fc3d6cf212e1701118c824ad26d461a0eb8b6cf207004bf8a719b502f",
+        "gpuilist/source_comments.v": "389f4c2cfcc85eb0131d4910c73c606e76ba9f483eb0fc5148891d1346cff857",
+        "gpuilist/state.v": "214cdcff556df4820e9c2da96c699e7d314a5c94f8d018938769f7a2011c496c",
+        "gpuilist/tree.v": "60cc1b079f1efd6adcea2b896018b4c5fb31bf553a6fbf332cb332a93f75636c",
+        "gpuilist/types.v": "d3b844da354fa433c69e3c7eb91be34b28417dfc636d9b9bef3a60c2418ad85a"
+      }
+    }
+  ],
+  "repository_source_coverage": {
+    "source_files": 44,
+    "modules": 43,
+    "command": "python3 scripts/check_translation.py",
+    "exit_code": 0,
+    "output": "acpthread: 431 production function mappings present; 4 test helpers excluded.\nconversation: 140 production function mappings present; 3 test helpers excluded.\nworkspace: 393 production function mappings and 30 interface declarations present; 5 test helpers excluded.\nlspstore: 383 production function mappings present; 8 test helpers excluded.\nlspstore: all 421 production-prefix comments preserved.\ngitpanel: 329 production function mappings present; 4 test helpers excluded.\ngitpanel: all 280 production-prefix comments preserved.\nthread_view: 315 production function mappings present; 7 test helpers excluded.\nthread_view: all 376 source-prefix comments preserved.\nagentpanel: 238 production function mappings present; 14 test helpers excluded.\nagentpanel: all 233 source-prefix comments preserved.\neditorelement: 168 production function mappings present; 0 test helpers excluded.\neditorelement: all 262 production-prefix comments preserved.\nsettingspage: 124 production function mappings present; 0 test helpers excluded.\nsettingspage: all 24 production-prefix comments and concatenation macro preserved.\ngitstore: 386 production function mappings present; 6 test helpers excluded.\ngitstore: all 304 production comments preserved, including the production suffix.\noutlinepanel: 143 production function mappings present; 0 test helpers excluded.\noutlinepanel: all 31 production comments and the 18-action macro preserved.\neditorcore: 491 production function mappings and 26 interface declarations present; 6 test helpers excluded.\neditorcore: all 349 source comments preserved.\ngpuiwindow: 432 production function mappings and 1 interface declarations present; 15 test helpers excluded.\ngpuiwindow: all 1,124 production-prefix comments preserved.\nnativeagent: 143 production function mappings and 2 interface declarations present; 1 test helpers excluded.\nnativeagent: all 342 production comments preserved, including the production suffix.\nacpv1: 93 production function mappings present; 1 test helpers excluded.\nacpv1: all 55 comments preserved, including the production suffix.\ndevcontainer: 80 production function mappings present; 0 test helpers excluded.\ndevcontainer: all 158 production comments preserved; inline tests excluded.\nzedapp: 58 production function mappings and 1 interface declarations present; 0 test helpers excluded.\nzedapp: all 89 production comments and 17 action declarations preserved.\nworkspacepane: 165 production function mappings present; 0 test helpers excluded.\nworkspacepane: all 148 source comments, test exclusions and 23 macro mappings preserved.\nacpv2: 84 production function mappings present; 0 test helpers excluded.\nacpv2: all 30 source comments, test exclusions and 0 macro mappings preserved.\ngitgraph: 151 production function mappings present; 7 test helpers excluded.\ngitgraph: all 109 source comments, test exclusions and 7 macro mappings preserved.\nagentthread: 271 production function mappings and 20 interface declarations present; 18 test helpers excluded.\nagentthread: all 569 source comments preserved; inline tests excluded.\nmarkdownview: 210 production function mappings present; 3 test helpers excluded.\nmarkdownview: all 176 source comments preserved; inline tests excluded.\nprojectsearch: 127 production function mappings present; 2 test helpers excluded.\nprojectsearch: all 63 source comments preserved; inline tests excluded.\nprojectpanel: 198 production function mappings present; 0 test helpers excluded.\nprojectpanel: all 249 source comments, test exclusions and 1 macro mappings preserved.\nsidebar: 204 production function mappings present; 2 test helpers excluded.\nsidebar: all 260 source comments, test exclusions and 2 macro mappings preserved.\nmultibuffer: 413 production function mappings and 8 interface declarations present; 11 test helpers excluded.\nmultibuffer: all 187 source comments, test exclusions and 5 macro mappings preserved.\nworktree: 304 production function mappings present; 14 test helpers excluded.\nworktree: all 450 source comments, test exclusions and 0 macro mappings preserved.\nsettingsui: 137 production function mappings and 7 interface declarations present; 0 test helpers excluded.\nsettingsui: all 189 source comments, test exclusions and 2 macro mappings preserved.\nworkspacepersistence: 92 production function mappings present; 1 test helpers excluded.\nworkspacepersistence: all 97 source comments, test exclusions and 120 macro mappings preserved.\nbedrock: 101 production function mappings present; 0 test helpers excluded.\nbedrock: all 190 source comments, test exclusions and 0 macro mappings preserved.\nzetaprompt: 104 production function mappings present; 0 test helpers excluded.\nzetaprompt: all 284 source comments, test exclusions and 0 macro mappings preserved.\nblockmap: 97 production function mappings present; 1 test helpers excluded.\nblockmap: all 83 source comments, test exclusions and 1 macro mappings preserved.\nlanguagebuffer: 251 production function mappings and 12 interface declarations present; 17 test helpers excluded.\nlanguagebuffer: all 535 source comments, test exclusions and 0 macro mappings preserved.\nlspcommand: 319 production function mappings and 9 interface declarations present; 0 test helpers excluded.\nlspcommand: all 40 source comments, test exclusions and 0 macro mappings preserved.\neditorsplit: 79 production function mappings present; 8 test helpers excluded.\neditorsplit: all 40 source comments, test exclusions and 0 macro mappings preserved.\nbuffersearch: 71 production function mappings present; 0 test helpers excluded.\nbuffersearch: all 24 source comments, test exclusions and 3 macro mappings preserved.\nvimmotion: 72 production function mappings present; 0 test helpers excluded.\nvimmotion: all 149 source comments, test exclusions and 8 macro mappings preserved.\nopenaicompletion: 37 production function mappings present; 0 test helpers excluded.\nopenaicompletion: all 29 source comments, test exclusions and 0 macro mappings preserved.\nvimhelix: 50 production function mappings present; 0 test helpers excluded.\nvimhelix: all 117 source comments, test exclusions and 4 macro mappings preserved.\nmacoswindow: 206 production function mappings present; 1 test helpers excluded.\nmacoswindow: all 289 source comments, test exclusions and 428 macro mappings preserved.\nthreadmetadatastore: 78 production function mappings present; 3 test helpers excluded.\nthreadmetadatastore: all 144 source comments, test exclusions and 20 macro mappings preserved.\nbufferdiff: 86 production function mappings and 3 interface declarations present; 11 test helpers excluded.\nbufferdiff: all 105 source comments, test exclusions and 23 macro mappings preserved.\ncontextmenu: 93 production function mappings present; 0 test helpers excluded.\ncontextmenu: all 67 source comments, test exclusions and 14 macro mappings preserved.\ngpuilist: 75 production function mappings present; 0 test helpers excluded.\ngpuilist: all 184 source comments, test exclusions and 7 macro mappings preserved.\n"
+  },
+  "exact_source_audit": {
+    "command": "python3 scripts/audit_ranks_56_58_60.py ../upstream",
+    "exit_code": 0,
+    "output": "bufferdiff: 86 production function mappings and 3 interface declarations present; 11 test helpers excluded.\nbufferdiff: all 105 source comments, test exclusions and 23 macro mappings preserved.\nrank 56: exact pinned source, 86 bodies, 3 interface declarations, comments and macros agree\ncontextmenu: 93 production function mappings present; 0 test helpers excluded.\ncontextmenu: all 67 source comments, test exclusions and 14 macro mappings preserved.\nrank 58: exact pinned source, 93 bodies, 0 interface declarations, comments and macros agree\ngpuilist: 75 production function mappings present; 0 test helpers excluded.\ngpuilist: all 184 source comments, test exclusions and 7 macro mappings preserved.\nrank 60: exact pinned source, 75 bodies, 0 interface declarations, comments and macros agree\n"
+  },
+  "format_verification": {
+    "command": "v fmt -verify bufferdiff contextmenu gpuilist examples/bufferdiff examples/contextmenu examples/gpuilist examples/ranks_56_58_60",
+    "exit_code": 0,
+    "output": "",
+    "file_count": 40
+  },
+  "script_syntax": {
+    "shell": {
+      "command": "bash -n scripts/build_ranks_56_58_60.sh scripts/sanitize_ranks_56_58_60.sh scripts/test_bufferdiff.sh scripts/test_contextmenu.sh scripts/test_gpuilist.sh",
+      "exit_code": 0,
+      "output": ""
+    },
+    "python": {
+      "command": "ast.parse for all new/changed Python scripts",
+      "exit_code": 0,
+      "file_count": 8,
+      "output": ""
+    }
+  },
+  "complete_build_and_combined_example": {
+    "command": "V_COMPILER=/path/to/v_ownership bash scripts/build_ranks_56_58_60.sh",
+    "exit_code": 0,
+    "stdout": "bufferdiff: 1 added-file hunk; 1 staged edit; base point 0:0\ncontextmenu: 4 rows, nearest selectable row 1, disabled rows skipped\ngpuilist: 10 items; splice-preserved anchor 4+15.0px; tail=true\n",
+    "binary_sha256": "5948711346b64d831a69ca7d5074e958614d622311bcba4620cd5cb6d0486c84",
+    "changed_during_build": [],
+    "dependencies": "V standard library, including sync.arc; no earlier translated module is imported by these three ports.",
+    "combined_example_sha256": "f8fadb9f2847b69cad0cefc6b80220148baef797a4b13475690674fca89ce7b0"
+  },
+  "sanitizer_reproduction": {
+    "command": "V_COMPILER=/path/to/v_ownership bash scripts/sanitize_ranks_56_58_60.sh",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-g",
+      "-cflags",
+      "-fsanitize=address -fno-omit-frame-pointer -fno-pie",
+      "-ldflags",
+      "-fsanitize=address -no-pie"
+    ],
+    "runtime_options": "detect_leaks=0:halt_on_error=1",
+    "all_three_suites_passed": true,
+    "scope": "Invalid memory accesses and frees in the focused regression suites; native final release is checked with Arc counts, callbacks and acquisition-versus-release assertions. Leak detection is disabled. Non-builtin standard-library allocations and some value-only temporary arrays are not deterministically freed by this pinned ownership compiler and rely on the normal GC policy outside the sanitizer runs. This is not a whole-program allocation leak audit."
+  },
+  "source_review": {
+    "bufferdiff": [
+      "compute_uncommitted_index_edits: distinguish absent edits (file deletion) from present empty edits; filter already desired states; merge inclusive overlaps and touching index edits; clamp stale projections to index length; unstage text uses original first diff_base_byte_range even after buffer-range merging.",
+      "Forward hunk iterator rounds a partial end row except at EOF; pending status/suppression requires exact normalized range and no edits since pending version; empty secondary buffer+base hunks are ignored. Reverse iterator keeps raw points and NoSecondaryHunk.",
+      "compute_hunks: absent base creates min/max whole-buffer hunk; newline-only buffer vs longer newline-terminated base creates deletion excluding final LF. Histogram diff must include postprocess_lines canonicalization; do not substitute arbitrary LCS silently.",
+      "HunkSink lines are LF-terminated source lines with byte offsets; word diff only nonempty equal line counts within max. Word-diff buffer anchors use after bias; main hunk boundaries use before bias.",
+      "compare_hunks: equal hunk values can still change when base-text characters differ; extended range uses anchored edits outside changed range up to adjacent unchanged hunks. Return base_text_changed=false here; caller handles base-text change events separately. Preserve before/after anchor bias differences.",
+      "Staging seek comparison preserves inclusive boundary: Anchor target compares Equal inside summary range, so Bias::Left skips only hunks whose end is strictly before the acted-on start.",
+      "Independent second-agent review of production patch projection/range mapping found no mismatch: missing-base patches, inverted edit projection, prefix range expansion, cursor rewind, inclusive termination, composition order, endpoint semantics and clamping."
+    ],
+    "contextmenu": [
+      "Persistent rebuild keeps submenu by ID and same entity/subscription, remaps selected trigger and bounds, recursively swaps child builder; disabled/missing replacement closes/refocuses; empty child defers select-parent and rechecks.",
+      "confirm with no selection dismisses; secondary_confirm with none does nothing. end_slot passes no action context and rebuilds/notifies; no independent disabled check in that method.",
+      "select_nearest minimizes absolute distance over selectable entries; ties use first (lower index). select_index clears aside, retains old selection for invalid/unselectable entries; returns Some(ix) for in-bounds nonselectable item.",
+      "on_action_dispatch: clicked propagates; matching enabled action selects, sets delayed, notifies, retains clone in weak-target task delayed50ms, then cancels and redispatches. Parent blur ignore window is200ms with strict before comparison.",
+      "finish_confirm parent rebuild deferred to avoid reentry, and only acts if parent still has this exact submenu entity open.",
+      "select_toggled_or_first intentionally finds checked entries without filtering disabled; select_index itself rejects unselectable selection, exactly matching source lines1179\u20131198."
+    ],
+    "gpuilist": [
+      "Scroll callback visible_range uses incoming logical scroll top; count is total item count. max_scroll_offset excludes padding while other scroll maxima include it; scrollbar uses frozen drag-start content height.",
+      "Preserve exact Bias Left/Right for count/height seeks and zero-height boundary behavior; visible_range end is cursor count+1.",
+      "Remeasurement uses measured size for proportional pending; set_scroll_anchor can convert provisional/proportional to absolute; splice clears provisional/pending and adjusts anchor count exactly.",
+      "layout_items: provisional upward backfill can retain measurements but remove backfill layouts, preserve original focused flag; pending_end resumes after unknown readiness; one-pixel tail threshold; off-screen focused item appended after visible items.",
+      "prepaint_items returns layout or retry scroll offset; native Window transaction rolls back native drawing state, not independent list measurements. Prepaint retries with autoscroll=false, discards unrelated prior autoscroll, honors padding/no-room clear, and walks backward if requested top precedes own item.",
+      "Paint registers list scroll listener before children, bubble order reverses it; coalesce ScrollDelta and convert line delta with20px, only on handled bubble events.",
+      "Infer sizing uses known width but ignores known height, clamps total height to definite available height; initial measurement height uses overdraw. Content insets combine style padding and border.",
+      "Source-sensitive corrections were tested: f32 NaN coalescing and clamp behavior, absolute border versus fractional padding lengths, and scroll_by retaining the initial count cursor for forward height seeking."
+    ]
+  },
+  "native_lifetime_verification": [
+    "Buffer diff controls cover retained base/snapshot handles, weak upgrades, consumed task payloads, completion, error, concurrent-update rejection and cancellation with exact final-release assertions.",
+    "Every context-menu behavior scope asserts no remaining acquired native leases; clone controls verify counts 2 then 1 and final release once. Tests cover persistent rebuilds, deferred weak callbacks and failed builders.",
+    "List scenarios assert final host-lease release, including invisible overdraw measurements, discarded provisional backfill, inferred layout, autoscroll retries, cached focus handles and deferred mouse-listener captures."
+  ],
+  "limits": [
+    "Production scope follows top50.txt; trailing inline Rust tests and documented test/test-support helpers are excluded.",
+    "Source inventories and native-symbol presence establish coverage. Focused runtime suites exercise the named regressions; they do not constitute a complete Rust/V differential equivalence test.",
+    "The complete-module builds cover the three new modules and V standard-library dependencies. Earlier modules retain their own compiler records and are not revalidated as a complete application by this batch.",
+    "CRDT text/version queries, Histogram plus postprocess_lines, language word diff/settings, GPUI native buffers, UI rendering/focus/keymaps and other sibling services require the documented typed adapters. Missing required adapters report errors or require explicit host functions.",
+    "Buffer diff uses sorted owned arrays for hunk storage and materialized query results. It preserves relevant cursor and range semantics but uses linear scans instead of the upstream sum-tree query complexity.",
+    "The list aggregate tree preserves biased seeks and ownership but rebuilds its immutable sequence in O(n) on structural mutation. Different legal aggregate grouping can cause pathological floating-point rounding differences; the adapter guide records this representation limit.",
+    "Known compiler partial-move cleanup, returned-owner and returned-borrow limitations are addressed by documented ordinary-function lowerings, explicit retained clones and consuming helpers. These tests do not prove general compiler soundness.",
+    "Invalid memory accesses and frees in the focused regression suites; native final release is checked with Arc counts, callbacks and acquisition-versus-release assertions. Leak detection is disabled. Non-builtin standard-library allocations and some value-only temporary arrays are not deterministically freed by this pinned ownership compiler and rely on the normal GC policy outside the sanitizer runs. This is not a whole-program allocation leak audit.",
+    "No running native Zed GUI integration is claimed."
+  ]
+}

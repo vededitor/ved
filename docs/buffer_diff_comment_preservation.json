@@ -1,0 +1,636 @@
+{
+  "source": "crates/buffer_diff/src/buffer_diff.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 140,
+      "text": "/// Diff of Working Copy vs Index",
+      "marker": "buffer_diff.rs:L140:C001",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 141,
+      "text": "/// aka 'is this hunk staged or not'",
+      "marker": "buffer_diff.rs:L141:C002",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 143,
+      "text": "/// Unstaged",
+      "marker": "buffer_diff.rs:L143:C003",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 145,
+      "text": "/// Partially staged",
+      "marker": "buffer_diff.rs:L145:C004",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 147,
+      "text": "/// Staged",
+      "marker": "buffer_diff.rs:L147:C005",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 149,
+      "text": "/// We are unstaging",
+      "marker": "buffer_diff.rs:L149:C006",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 151,
+      "text": "/// We are stagind",
+      "marker": "buffer_diff.rs:L151:C007",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 155,
+      "text": "/// A diff hunk resolved to rows in the buffer.",
+      "marker": "buffer_diff.rs:L155:C008",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 158,
+      "text": "/// The buffer range as points.",
+      "marker": "buffer_diff.rs:L158:C009",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 160,
+      "text": "/// The range in the buffer to which this hunk corresponds.",
+      "marker": "buffer_diff.rs:L160:C010",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 162,
+      "text": "/// The range in the buffer's diff base text to which this hunk corresponds.",
+      "marker": "buffer_diff.rs:L162:C011",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 165,
+      "text": "// Anchors representing the word diff locations in the active buffer",
+      "marker": "buffer_diff.rs:L165:C012",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 167,
+      "text": "// Offsets relative to the start of the deleted diff that represent word diff locations",
+      "marker": "buffer_diff.rs:L167:C013",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 171,
+      "text": "/// We store [`InternalDiffHunk`]s internally so we don't need to store the additional row range.",
+      "marker": "buffer_diff.rs:L171:C014",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 207,
+      "text": "/// Override the secondary status of the matched hunk (used by the",
+      "marker": "buffer_diff.rs:L207:C015",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 208,
+      "text": "/// uncommitted diff to show a hunk as staging/unstaging in place).",
+      "marker": "buffer_diff.rs:L208:C016",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 210,
+      "text": "/// Suppress the matched hunk entirely (used by the unstaged/staged diffs so",
+      "marker": "buffer_diff.rs:L210:C017",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 211,
+      "text": "/// that a hunk disappears the moment it is staged/unstaged).",
+      "marker": "buffer_diff.rs:L211:C018",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 380,
+      "text": "/// Like [`hunks_intersecting_range`], but ignores optimistic pending hunks",
+      "marker": "buffer_diff.rs:L380:C019",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 381,
+      "text": "/// (both secondary-status overrides and suppressions) and does not compute a",
+      "marker": "buffer_diff.rs:L381:C020",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 382,
+      "text": "/// secondary status.",
+      "marker": "buffer_diff.rs:L382:C021",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 408,
+      "text": "/// Maps a range in this diff's main buffer to the range it covers in the",
+      "marker": "buffer_diff.rs:L408:C022",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 409,
+      "text": "/// base text, expanding to whole hunks wherever the range endpoints fall",
+      "marker": "buffer_diff.rs:L409:C023",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 410,
+      "text": "/// inside or touch a hunk (`edit_for_old_position` is inclusive on both",
+      "marker": "buffer_diff.rs:L410:C024",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 411,
+      "text": "/// boundaries, matching `raw_hunks_intersecting_range`). Used by the",
+      "marker": "buffer_diff.rs:L411:C025",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 412,
+      "text": "/// index-write path to compute the index-coordinate footprint of a staging",
+      "marker": "buffer_diff.rs:L412:C026",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 413,
+      "text": "/// operation; like the raw hunks, the mapping ignores optimistic pending",
+      "marker": "buffer_diff.rs:L413:C027",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 414,
+      "text": "/// hunks.",
+      "marker": "buffer_diff.rs:L414:C028",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 511,
+      "text": "/// If this function returns `true`, the base texts are equal. If this",
+      "marker": "buffer_diff.rs:L511:C029",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 512,
+      "text": "/// function returns `false`, they might be equal, but might not. This",
+      "marker": "buffer_diff.rs:L512:C030",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 513,
+      "text": "/// result is used to avoid recalculating diffs in situations where we know",
+      "marker": "buffer_diff.rs:L513:C031",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 514,
+      "text": "/// nothing has changed.",
+      "marker": "buffer_diff.rs:L514:C032",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 527,
+      "text": "/// Returns the last hunk whose start is less than or equal to the given position.",
+      "marker": "buffer_diff.rs:L527:C033",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 563,
+      "text": "/// Returns a patch mapping the provided main buffer snapshot to the base text of this diff.",
+      "marker": "buffer_diff.rs:L563:C034",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 564,
+      "text": "///",
+      "marker": "buffer_diff.rs:L564:C035",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 565,
+      "text": "/// The returned patch is guaranteed to be accurate for all main buffer points in the provided range,",
+      "marker": "buffer_diff.rs:L565:C036",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 566,
+      "text": "/// but not necessarily for points outside that range.",
+      "marker": "buffer_diff.rs:L566:C037",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 680,
+      "text": "/// Returns a patch mapping the base text of this diff to the provided main buffer snapshot.",
+      "marker": "buffer_diff.rs:L680:C038",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 681,
+      "text": "///",
+      "marker": "buffer_diff.rs:L681:C039",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 682,
+      "text": "/// The returned patch is guaranteed to be accurate for all base text points in the provided range,",
+      "marker": "buffer_diff.rs:L682:C040",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 683,
+      "text": "/// but not necessarily for points outside that range.",
+      "marker": "buffer_diff.rs:L683:C041",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 831,
+      "text": "// Compute the edits to apply to the index, and the resulting pending hunks,",
+      "marker": "buffer_diff.rs:L831:C042",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 832,
+      "text": "// for a stage or unstage operation on the uncommitted diff.",
+      "marker": "buffer_diff.rs:L832:C043",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 850,
+      "text": "// If the file doesn't exist in either HEAD or the index, then the",
+      "marker": "buffer_diff.rs:L850:C044",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 851,
+      "text": "// entire file must be either created or deleted in the index.",
+      "marker": "buffer_diff.rs:L851:C045",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 884,
+      "text": "// Process only the hunks the user acted on, skipping any already in the",
+      "marker": "buffer_diff.rs:L884:C046",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 885,
+      "text": "// desired state.",
+      "marker": "buffer_diff.rs:L885:C047",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 905,
+      "text": "// Advance unstaged_hunk_cursor to skip unstaged hunks before current hunk",
+      "marker": "buffer_diff.rs:L905:C048",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 913,
+      "text": "// Find where this hunk is in the index if it doesn't overlap",
+      "marker": "buffer_diff.rs:L913:C049",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 919,
+      "text": "// Merge this hunk with any overlapping unstaged hunks.",
+      "marker": "buffer_diff.rs:L919:C050",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 938,
+      "text": "// If any unstaged hunks were merged, then subsequent acted-on hunks",
+      "marker": "buffer_diff.rs:L938:C051",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 939,
+      "text": "// may now overlap this hunk. Merge them.",
+      "marker": "buffer_diff.rs:L939:C052",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 964,
+      "text": "// Clamp to the index text bounds. The overshoot mapping assumes that",
+      "marker": "buffer_diff.rs:L964:C053",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 965,
+      "text": "// text between unstaged hunks is identical in the buffer and index.",
+      "marker": "buffer_diff.rs:L965:C054",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 966,
+      "text": "// When the buffer has been edited since the diff was computed, anchor",
+      "marker": "buffer_diff.rs:L966:C055",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 967,
+      "text": "// positions shift while diff_base_byte_range values don't, which can",
+      "marker": "buffer_diff.rs:L967:C056",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 968,
+      "text": "// cause index_end to exceed index_text.len().",
+      "marker": "buffer_diff.rs:L968:C057",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 969,
+      "text": "// See `test_stage_all_with_stale_buffer` which would hit an assert",
+      "marker": "buffer_diff.rs:L969:C058",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 970,
+      "text": "// without these min calls",
+      "marker": "buffer_diff.rs:L970:C059",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 991,
+      "text": "// Distinct worktree hunks can project to touching index ranges",
+      "marker": "buffer_diff.rs:L991:C060",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 992,
+      "text": "// (e.g. a staged deletion ending exactly where the next hunk's",
+      "marker": "buffer_diff.rs:L992:C061",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 993,
+      "text": "// index position starts). Merge them so the edit list stays",
+      "marker": "buffer_diff.rs:L993:C062",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 994,
+      "text": "// strictly disjoint, which the pending-edit eviction logic relies",
+      "marker": "buffer_diff.rs:L994:C063",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 995,
+      "text": "// on to not evict one of these edits when the other is inserted.",
+      "marker": "buffer_diff.rs:L995:C064",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1012,
+      "text": "// invariants: non-overlapping and sorted",
+      "marker": "buffer_diff.rs:L1012:C065",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1142,
+      "text": "// ignore",
+      "marker": "buffer_diff.rs:L1142:C066",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1180,
+      "text": "// The secondary status is not used by callers of this method.",
+      "marker": "buffer_diff.rs:L1180:C067",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1224,
+      "text": "// A common case in Zed is that the empty buffer is represented as just a newline,",
+      "marker": "buffer_diff.rs:L1224:C068",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1225,
+      "text": "// but if we just compute a naive diff you get a \"preserved\" line in the middle,",
+      "marker": "buffer_diff.rs:L1225:C069",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1226,
+      "text": "// which is a bit odd.",
+      "marker": "buffer_diff.rs:L1226:C070",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1244,
+      "text": "// Canonicalize the placement of ambiguous hunks (git's slider/indent",
+      "marker": "buffer_diff.rs:L1244:C071",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1245,
+      "text": "// heuristic). Without this, diffs of the same buffer against different",
+      "marker": "buffer_diff.rs:L1245:C072",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1246,
+      "text": "// base texts (e.g. HEAD vs index) can anchor the same logical change at",
+      "marker": "buffer_diff.rs:L1246:C073",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1247,
+      "text": "// different rows, and code that correlates hunks across those diffs",
+      "marker": "buffer_diff.rs:L1247:C074",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1248,
+      "text": "// misbehaves: hunks render as staged when they aren't, and staging or",
+      "marker": "buffer_diff.rs:L1248:C075",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1249,
+      "text": "// unstaging them corrupts the index.",
+      "marker": "buffer_diff.rs:L1249:C076",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1754,
+      "text": "/// Installs optimistic pending hunks in this diff, merging them with any",
+      "marker": "buffer_diff.rs:L1754:C077",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1755,
+      "text": "/// existing pending hunks (newest wins on overlap) and emitting a",
+      "marker": "buffer_diff.rs:L1755:C078",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1756,
+      "text": "/// `DiffChanged` covering both the new hunks and any existing pending hunks",
+      "marker": "buffer_diff.rs:L1756:C079",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1757,
+      "text": "/// they replace. `hunks` must be sorted by `buffer_range.start` and",
+      "marker": "buffer_diff.rs:L1757:C080",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1758,
+      "text": "/// non-overlapping.",
+      "marker": "buffer_diff.rs:L1758:C081",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1759,
+      "text": "///",
+      "marker": "buffer_diff.rs:L1759:C082",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1760,
+      "text": "/// `buffer` must be a current snapshot of this diff's main buffer: the",
+      "marker": "buffer_diff.rs:L1760:C083",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1761,
+      "text": "/// incoming hunks carry anchors minted from the current buffer, which this",
+      "marker": "buffer_diff.rs:L1761:C084",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1762,
+      "text": "/// diff's internal snapshot (from the last settled recalculation) may not",
+      "marker": "buffer_diff.rs:L1762:C085",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1763,
+      "text": "/// have observed yet.",
+      "marker": "buffer_diff.rs:L1763:C086",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1799,
+      "text": "// Drop any overlapping or adjacent existing pending hunks, folding",
+      "marker": "buffer_diff.rs:L1799:C087",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1800,
+      "text": "// them into the changed range so that views repaint their full",
+      "marker": "buffer_diff.rs:L1800:C088",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1801,
+      "text": "// extent (a replaced hunk can be wider than its replacement).",
+      "marker": "buffer_diff.rs:L1801:C089",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1833,
+      "text": "/// Optimistically marks every stageable (resp. unstageable) hunk in this diff",
+      "marker": "buffer_diff.rs:L1833:C090",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1834,
+      "text": "/// as staging (resp. unstaging). Used by whole-file staging from the git",
+      "marker": "buffer_diff.rs:L1834:C091",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1835,
+      "text": "/// panel, where the actual index change is performed by `git add`/`reset`",
+      "marker": "buffer_diff.rs:L1835:C092",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1836,
+      "text": "/// rather than the optimistic index patch.",
+      "marker": "buffer_diff.rs:L1836:C093",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1889,
+      "text": "/// Computes the index-text edits for unstaging the given staged (HEAD-vs-index)",
+      "marker": "buffer_diff.rs:L1889:C094",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1890,
+      "text": "/// hunks. `index_buffer` is this diff's main buffer (the index text). The",
+      "marker": "buffer_diff.rs:L1890:C095",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1891,
+      "text": "/// returned edits are in index coordinates.",
+      "marker": "buffer_diff.rs:L1891:C096",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1900,
+      "text": "// With no HEAD, the whole file is one staged addition; unstaging it",
+      "marker": "buffer_diff.rs:L1900:C097",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 1901,
+      "text": "// removes the file from the index entirely.",
+      "marker": "buffer_diff.rs:L1901:C098",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 2218,
+      "text": "/// Used in cases where the change set isn't derived from git.",
+      "marker": "buffer_diff.rs:L2218:C099",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 2219,
+      "text": "///",
+      "marker": "buffer_diff.rs:L2219:C100",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 2220,
+      "text": "/// Dropping the returned task cancels the update, leaving the diff",
+      "marker": "buffer_diff.rs:L2220:C101",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 2221,
+      "text": "/// unchanged. Calls must not overlap; to re-run this when the buffer or",
+      "marker": "buffer_diff.rs:L2221:C102",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 2222,
+      "text": "/// base text changes, store the task somewhere that the next call will",
+      "marker": "buffer_diff.rs:L2222:C103",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 2223,
+      "text": "/// overwrite, so that the previous call is cancelled.",
+      "marker": "buffer_diff.rs:L2223:C104",
+      "v_file": "bufferdiff/source_comments.v"
+    },
+    {
+      "source_line": 2422,
+      "text": "// Line range, deleted, added, status",
+      "marker": "buffer_diff.rs:L2422:C105",
+      "v_file": "bufferdiff/source_comments.v"
+    }
+  ]
+}
