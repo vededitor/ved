@@ -1,0 +1,309 @@
+{
+  "source": "crates/recent_projects/src/remote_servers.rs",
+  "comments": [
+    {
+      "source_line": 395,
+      "text": "// The project is freshly connected and has no worktrees yet, so resolve",
+      "marker": "remote_servers.rs:L395:C001",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 396,
+      "text": "// `./` and `../` against the remote home directory, never the client's cwd.",
+      "marker": "remote_servers.rs:L396:C002",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 416,
+      "text": "// Not implemented as a project picker at this time",
+      "marker": "remote_servers.rs:L416:C003",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 658,
+      "text": "/// Extra text to match against that isn't shown in the primary label.",
+      "marker": "remote_servers.rs:L658:C004",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 659,
+      "text": "/// When an SSH connection has a nickname, [`display_host`] surfaces the",
+      "marker": "remote_servers.rs:L659:C005",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 660,
+      "text": "/// nickname and the real host is only shown as a muted aux label, so we",
+      "marker": "remote_servers.rs:L660:C006",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 661,
+      "text": "/// index the host here to keep it searchable.",
+      "marker": "remote_servers.rs:L661:C007",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 689,
+      "text": "/// `None` when no filter is active; `Some` carries the fuzzy match results",
+      "marker": "remote_servers.rs:L689:C008",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 690,
+      "text": "/// (server/project indices plus highlight positions) sorted by score.",
+      "marker": "remote_servers.rs:L690:C009",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 808,
+      "text": "/// The default mode is backed by [`RemoteServerProjects::default_picker`],",
+      "marker": "remote_servers.rs:L808:C010",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 809,
+      "text": "/// which is rebuilt from settings independently, so this just selects the",
+      "marker": "remote_servers.rs:L809:C011",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 810,
+      "text": "/// variant and ignores its arguments.",
+      "marker": "remote_servers.rs:L810:C012",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 888,
+      "text": "// Settings/ssh-config changes are rare, so re-applying the active query",
+      "marker": "remote_servers.rs:L888:C013",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 889,
+      "text": "// synchronously here is fine; the per-keystroke path filters off-thread.",
+      "marker": "remote_servers.rs:L889:C014",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 894,
+      "text": "/// Flattens the current (already-filtered) `DefaultState` into the picker's",
+      "marker": "remote_servers.rs:L894:C015",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 895,
+      "text": "/// match list. The fuzzy filtering itself runs separately (off-thread on the",
+      "marker": "remote_servers.rs:L895:C016",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 896,
+      "text": "/// keystroke path, see [`Self::update_matches`]); this only reads",
+      "marker": "remote_servers.rs:L896:C017",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 897,
+      "text": "/// [`DefaultState::filtered_servers`].",
+      "marker": "remote_servers.rs:L897:C018",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1127,
+      "text": "// A fresh, never-set cancel flag: stale runs are abandoned when the",
+      "marker": "remote_servers.rs:L1127:C019",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1128,
+      "text": "// Picker drops this task on the next keystroke, so out-of-order",
+      "marker": "remote_servers.rs:L1128:C020",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1129,
+      "text": "// results can't be applied (mirrors `command_palette`).",
+      "marker": "remote_servers.rs:L1129:C021",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1430,
+      "text": "/// Creates a new RemoteServerProjects modal that opens directly in dev container creation mode.",
+      "marker": "remote_servers.rs:L1430:C022",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1431,
+      "text": "/// Used when suggesting dev container connection from toast notification.",
+      "marker": "remote_servers.rs:L1431:C023",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1497,
+      "text": "// The modal is constructed inside a `workspace.update`, so the workspace",
+      "marker": "remote_servers.rs:L1497:C024",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1498,
+      "text": "// entity can't be read here; start with conservative defaults and refresh",
+      "marker": "remote_servers.rs:L1498:C025",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1499,
+      "text": "// the real flags via `defer_in` once construction completes.",
+      "marker": "remote_servers.rs:L1499:C026",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1803,
+      "text": "// can be None if another copy of this modal opened in the meantime",
+      "marker": "remote_servers.rs:L1803:C027",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1956,
+      "text": "/// Rebuilds the default picker's data from the latest settings/ssh-config",
+      "marker": "remote_servers.rs:L1956:C028",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1957,
+      "text": "/// and re-applies the current filter query.",
+      "marker": "remote_servers.rs:L1957:C029",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1989,
+      "text": "/// Opens a saved remote project, mirroring whether a new window should be",
+      "marker": "remote_servers.rs:L1989:C030",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1990,
+      "text": "/// created based on the modal's `create_new_window` preference and whether",
+      "marker": "remote_servers.rs:L1990:C031",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1991,
+      "text": "/// the confirm was a secondary (platform-modifier) confirm.",
+      "marker": "remote_servers.rs:L1991:C032",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2995,
+      "text": "// Setup User Watcher",
+      "marker": "remote_servers.rs:L2995:C033",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2999,
+      "text": "// We clone 'fs' here because we might need it again for the global watcher.",
+      "marker": "remote_servers.rs:L2999:C034",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3004,
+      "text": "// Setup Global Watcher",
+      "marker": "remote_servers.rs:L3004:C035",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3015,
+      "text": "// Combine into a single stream so that only one is parsed at once.",
+      "marker": "remote_servers.rs:L3015:C036",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3019,
+      "text": "// Keeps the background watchers alive",
+      "marker": "remote_servers.rs:L3019:C037",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3033,
+      "text": "// Sync to Model",
+      "marker": "remote_servers.rs:L3033:C038",
+      "v_files": [
+        "remoteservers/source_comments.v"
+      ]
+    }
+  ]
+}

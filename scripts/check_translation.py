@@ -488,5 +488,11 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('vimcommand','vim_command','command.rs',46,2620,minimum_macros=33),
         check('waylandclient','wayland_client_translation_map.json','wayland_client_source_inventory.json',expected_production_count=101),
         check_ranked_comments_and_macros('waylandclient','wayland_client','client.rs',86,3199,minimum_macros=47),
+        check('terminalpanel','terminal_panel_translation_map.json','terminal_panel_source_inventory.json',expected_production_count=63),
+        check_ranked_comments_and_macros('terminalpanel','terminal_panel','terminal_panel.rs',18,1887,minimum_macros=10),
+        check('randomizedelementtree','randomized_element_tree_translation_map.json','randomized_element_tree_source_inventory.json',expected_production_count=113),
+        check_ranked_comments_and_macros('randomizedelementtree','randomized_element_tree','randomized_element_tree.rs',206,2979,minimum_macros=7),
+        check('remoteservers','remote_servers_translation_map.json','remote_servers_source_inventory.json',expected_production_count=92),
+        check_ranked_comments_and_macros('remoteservers','remote_servers','remote_servers.rs',38,3152,minimum_macros=32,production_sections=[{'start_line': 1, 'end_line': 3116}, {'start_line': 3152, 'end_line': 3152}]),
     ]
     sys.exit(0 if all(results) else 1)

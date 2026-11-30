@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import remoteservers
+__global (
+ released int
+ context_alive bool
+)
+fn release(id u64) {
+ assert context_alive
+ if id == 1 { assert released == 1; context_alive = false }
+ released++
+}
+fn returned_owner() remoteservers.Lease {
+ context_alive = true
+ host := remoteservers.Host{owners: [remoteservers.new_lease(1, release)]}
+ native := remoteservers.new_lease(2, release)
+ return remoteservers.retain_callback_context(&native, &host)
+}
+fn borrowed_id(owner &remoteservers.Lease) u64 { return owner.id }
+fn main() {
+ owner := returned_owner()
+ assert borrowed_id(&owner) == 2
+ clone := owner.clone()
+ assert remoteservers.lease_count(&owner) == 2
+ weak := remoteservers.downgrade_lease(&owner)
+ remoteservers.consume_lease(owner)
+ assert remoteservers.lease_count(&clone) == 1
+ remoteservers.consume_lease(clone)
+ assert released == 1 && context_alive
+ upgraded := remoteservers.upgrade_lease(&weak)
+ assert upgraded.values.len == 0
+ drop_owned(weak)
+ assert released == 2 && !context_alive
+ action := remoteservers.Action{kind: .cancel}
+ copy := action.clone()
+ remoteservers.consume_action(action)
+ assert copy.kind == .cancel
+ println('positive ownership control: 2 acquisitions, 2 final releases; clone/borrow/move/weak/context order verified')
+}

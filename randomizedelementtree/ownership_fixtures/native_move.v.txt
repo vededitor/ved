@@ -1,0 +1,9 @@
+module main
+import randomizedelementtree as r
+fn release(_ u64) {}
+fn consume(value r.Native) { _ = r.native_strong_count(&value) }
+fn main() {
+ value := r.new_native(1, release)
+ consume(value)
+ _ = r.native_strong_count(&value) // expected ownership error
+}

@@ -1,0 +1,8 @@
+module main
+import randomizedelementtree as r
+fn consume(value r.RenderPlan) { _ = value.elements.len }
+fn main() {
+ plan := r.RenderPlan{}
+ consume(plan)
+ _ = plan.elements.len // expected ownership error
+}

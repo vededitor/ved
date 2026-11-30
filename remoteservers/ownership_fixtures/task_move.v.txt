@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import remoteservers
+fn main() {
+ owner := remoteservers.Task{kind: .filter}
+ remoteservers.consume_task(owner)
+ println(owner.phase) // expected ownership error
+}

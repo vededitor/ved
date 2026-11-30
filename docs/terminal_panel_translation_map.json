@@ -1,0 +1,4329 @@
+{
+  "source": "crates/terminal_view/src/terminal_panel.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "terminalpanel",
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "init",
+      "source_line": 55,
+      "end_line": 75,
+      "status": "translated",
+      "v_symbols": [
+        "init",
+        "workspace_created",
+        "workspace_toggle",
+        "action_descriptors"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "new",
+      "source_line": 93,
+      "end_line": 113,
+      "status": "translated",
+      "v_symbols": [
+        "panel_new"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "set_assistant_enabled",
+      "source_line": 115,
+      "end_line": 120,
+      "status": "translated",
+      "v_symbols": [
+        "set_assistant_enabled"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "apply_tab_bar_buttons",
+      "source_line": 122,
+      "end_line": 227,
+      "status": "translated",
+      "v_symbols": [
+        "apply_tab_bar_buttons",
+        "render_tab_bar_buttons",
+        "render_tab_bar_buttons_with_assistant",
+        "new_terminal_menu",
+        "split_menu",
+        "menu_action",
+        "dispatch_ui_binding"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "serialization_key",
+      "source_line": 229,
+      "end_line": 235,
+      "status": "translated",
+      "v_symbols": [
+        "serialization_key"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "load",
+      "source_line": 237,
+      "end_line": 275,
+      "status": "translated",
+      "v_symbols": [
+        "load",
+        "start_restore",
+        "advance_restore",
+        "finish_restore_task"
+      ],
+      "v_files": [
+        "terminalpanel/persistence.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "finish_restoration",
+      "source_line": 277,
+      "end_line": 309,
+      "status": "translated",
+      "v_symbols": [
+        "finish_restoration"
+      ],
+      "v_files": [
+        "terminalpanel/persistence.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "restore_serialized_state",
+      "source_line": 311,
+      "end_line": 426,
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "handle_pane_event",
+      "source_line": 428,
+      "end_line": 543,
+      "status": "translated",
+      "v_symbols": [
+        "handle_pane_event",
+        "advance_split",
+        "set_panes_zoomed",
+        "focus_pane"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/runtime.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "new_pane_with_active_terminal",
+      "source_line": 545,
+      "end_line": 622,
+      "status": "translated",
+      "v_symbols": [
+        "new_pane_with_active_terminal",
+        "begin_factory",
+        "finish_creation",
+        "create_terminal_view",
+        "finish_center_creation",
+        "finish_dock_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "open_terminal",
+      "source_line": 624,
+      "end_line": 645,
+      "status": "translated",
+      "v_symbols": [
+        "open_terminal",
+        "workspace_open_terminal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "spawn_task",
+      "source_line": 647,
+      "end_line": 727,
+      "status": "translated",
+      "v_symbols": [
+        "spawn_task",
+        "advance_deferred_spawn",
+        "new_channel",
+        "send_outcome",
+        "delivery_outcome",
+        "cancel_delivery",
+        "advance_task"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "spawn_in_new_terminal",
+      "source_line": 729,
+      "end_line": 748,
+      "status": "translated",
+      "v_symbols": [
+        "spawn_in_new_terminal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "new_terminal",
+      "source_line": 750,
+      "end_line": 793,
+      "status": "translated",
+      "v_symbols": [
+        "new_terminal",
+        "workspace_new_terminal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "terminals_for_task",
+      "source_line": 795,
+      "end_line": 835,
+      "status": "translated",
+      "v_symbols": [
+        "terminals_for_task"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "activate_terminal_view",
+      "source_line": 837,
+      "end_line": 848,
+      "status": "translated",
+      "v_symbols": [
+        "activate_terminal_view"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "add_center_terminal",
+      "source_line": 850,
+      "end_line": 894,
+      "status": "translated",
+      "v_symbols": [
+        "add_center_terminal",
+        "begin_factory",
+        "finish_creation",
+        "create_terminal_view",
+        "finish_center_creation",
+        "finish_dock_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "add_terminal_task",
+      "source_line": 896,
+      "end_line": 945,
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_task",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "add_terminal_shell",
+      "source_line": 947,
+      "end_line": 1017,
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_shell",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "insert_failed_terminal",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "spawn_pending_terminal",
+      "source_line": 1019,
+      "end_line": 1058,
+      "status": "translated",
+      "v_symbols": [
+        "spawn_pending_terminal",
+        "new_task",
+        "release_task_core",
+        "queue_cancellation",
+        "drain_cancellations",
+        "finish_cancellation",
+        "poll_task",
+        "poll_runtime"
+      ],
+      "v_files": [
+        "terminalpanel/cancellation.v",
+        "terminalpanel/ownership.v",
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "finish_pending_terminal",
+      "source_line": 1060,
+      "end_line": 1063,
+      "status": "translated",
+      "v_symbols": [
+        "finish_pending_terminal"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "serialize",
+      "source_line": 1065,
+      "end_line": 1109,
+      "status": "translated",
+      "v_symbols": [
+        "serialize",
+        "advance_serialization"
+      ],
+      "v_files": [
+        "terminalpanel/persistence.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "replace_terminal",
+      "source_line": 1111,
+      "end_line": 1214,
+      "status": "translated",
+      "v_symbols": [
+        "replace_terminal",
+        "begin_factory",
+        "finish_creation",
+        "finish_replacement",
+        "defer_workspace_reveal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "has_no_terminals",
+      "source_line": 1216,
+      "end_line": 1218,
+      "status": "translated",
+      "v_symbols": [
+        "has_no_terminals"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "assistant_enabled",
+      "source_line": 1220,
+      "end_line": 1222,
+      "status": "translated",
+      "v_symbols": [
+        "assistant_enabled"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "panes",
+      "source_line": 1224,
+      "end_line": 1227,
+      "status": "translated",
+      "v_symbols": [
+        "panes"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "terminal_selections",
+      "source_line": 1229,
+      "end_line": 1248,
+      "status": "translated",
+      "v_symbols": [
+        "terminal_selections"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "is_enabled",
+      "source_line": 1250,
+      "end_line": 1254,
+      "status": "translated",
+      "v_symbols": [
+        "is_enabled"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "activate_pane_in_direction",
+      "source_line": 1256,
+      "end_line": 1274,
+      "status": "translated",
+      "v_symbols": [
+        "activate_pane_in_direction"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "swap_pane_in_direction",
+      "source_line": 1276,
+      "end_line": 1285,
+      "status": "translated",
+      "v_symbols": [
+        "swap_pane_in_direction"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "move_pane_to_border",
+      "source_line": 1287,
+      "end_line": 1295,
+      "status": "translated",
+      "v_symbols": [
+        "move_pane_to_border"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "prepare_task_for_spawn",
+      "source_line": 1298,
+      "end_line": 1316,
+      "status": "translated",
+      "v_symbols": [
+        "prepare_task_for_spawn"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_enabled_in_workspace",
+      "source_line": 1318,
+      "end_line": 1320,
+      "status": "translated",
+      "v_symbols": [
+        "is_enabled_in_workspace"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "new_terminal_pane",
+      "source_line": 1322,
+      "end_line": 1393,
+      "status": "translated",
+      "v_symbols": [
+        "new_terminal_pane",
+        "can_split"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "wait_for_terminals_tasks",
+      "source_line": 1395,
+      "end_line": 1407,
+      "status": "translated",
+      "v_symbols": [
+        "wait_for_terminals_tasks",
+        "advance_deferred_spawn"
+      ],
+      "v_files": [
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Focusable for FailedToSpawnTerminal",
+      "rust_name": "focus_handle",
+      "source_line": 1415,
+      "end_line": 1417,
+      "status": "translated",
+      "v_symbols": [
+        "failed_focus_handle"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Render for FailedToSpawnTerminal",
+      "rust_name": "render",
+      "source_line": 1421,
+      "end_line": 1472,
+      "status": "translated",
+      "v_symbols": [
+        "render_failed"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl workspace::Item for FailedToSpawnTerminal",
+      "rust_name": "tab_content_text",
+      "source_line": 1480,
+      "end_line": 1482,
+      "status": "translated",
+      "v_symbols": [
+        "failed_tab_content_text"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Render for TerminalPanel",
+      "rust_name": "render",
+      "source_line": 1488,
+      "end_line": 1681,
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Focusable for TerminalPanel",
+      "rust_name": "focus_handle",
+      "source_line": 1685,
+      "end_line": 1687,
+      "status": "translated",
+      "v_symbols": [
+        "panel_focus_handle"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "activation_focus_handle",
+      "source_line": 1691,
+      "end_line": 1693,
+      "status": "translated",
+      "v_symbols": [
+        "activation_focus_handle"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "position",
+      "source_line": 1695,
+      "end_line": 1697,
+      "status": "translated",
+      "v_symbols": [
+        "position"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "position_is_valid",
+      "source_line": 1699,
+      "end_line": 1701,
+      "status": "translated",
+      "v_symbols": [
+        "position_is_valid"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "starts_open",
+      "source_line": 1703,
+      "end_line": 1705,
+      "status": "translated",
+      "v_symbols": [
+        "starts_open"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "set_position",
+      "source_line": 1707,
+      "end_line": 1721,
+      "status": "translated",
+      "v_symbols": [
+        "set_position"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "default_size",
+      "source_line": 1723,
+      "end_line": 1729,
+      "status": "translated",
+      "v_symbols": [
+        "default_size"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "supports_flexible_size",
+      "source_line": 1731,
+      "end_line": 1733,
+      "status": "translated",
+      "v_symbols": [
+        "supports_flexible_size"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "has_flexible_size",
+      "source_line": 1735,
+      "end_line": 1737,
+      "status": "translated",
+      "v_symbols": [
+        "has_flexible_size"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "set_flexible_size",
+      "source_line": 1739,
+      "end_line": 1743,
+      "status": "translated",
+      "v_symbols": [
+        "set_flexible_size"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "is_zoomed",
+      "source_line": 1745,
+      "end_line": 1747,
+      "status": "translated",
+      "v_symbols": [
+        "is_zoomed"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "set_zoomed",
+      "source_line": 1749,
+      "end_line": 1756,
+      "status": "translated",
+      "v_symbols": [
+        "set_zoomed",
+        "set_panes_zoomed"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "set_active",
+      "source_line": 1758,
+      "end_line": 1775,
+      "status": "translated",
+      "v_symbols": [
+        "set_active",
+        "advance_task"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/runtime.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "icon_label",
+      "source_line": 1777,
+      "end_line": 1792,
+      "status": "translated",
+      "v_symbols": [
+        "icon_label"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "persistent_name",
+      "source_line": 1794,
+      "end_line": 1796,
+      "status": "translated",
+      "v_symbols": [
+        "persistent_name"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "panel_key",
+      "source_line": 1798,
+      "end_line": 1800,
+      "status": "translated",
+      "v_symbols": [
+        "panel_key"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "icon",
+      "source_line": 1802,
+      "end_line": 1810,
+      "status": "translated",
+      "v_symbols": [
+        "icon"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "icon_tooltip",
+      "source_line": 1812,
+      "end_line": 1814,
+      "status": "translated",
+      "v_symbols": [
+        "icon_tooltip"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "toggle_action",
+      "source_line": 1816,
+      "end_line": 1818,
+      "status": "translated",
+      "v_symbols": [
+        "toggle_action"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "pane",
+      "source_line": 1820,
+      "end_line": 1822,
+      "status": "translated",
+      "v_symbols": [
+        "panel_pane"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "activation_priority",
+      "source_line": 1824,
+      "end_line": 1826,
+      "status": "translated",
+      "v_symbols": [
+        "activation_priority"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "hide_button_setting",
+      "source_line": 1828,
+      "end_line": 1832,
+      "status": "translated",
+      "v_symbols": [
+        "hide_button_setting",
+        "hide_button_apply"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "rust_owner": "impl workspace::TerminalProvider for TerminalProvider",
+      "rust_name": "spawn",
+      "source_line": 1838,
+      "end_line": 1863,
+      "status": "translated",
+      "v_symbols": [
+        "provider_spawn",
+        "advance_provider"
+      ],
+      "v_files": [
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl RenderOnce for InlineAssistTabBarButton",
+      "rust_name": "render",
+      "source_line": 1872,
+      "end_line": 1885,
+      "status": "translated",
+      "v_symbols": [
+        "render_inline_assist",
+        "inline_assist_into_element",
+        "dispatch_ui_binding"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 45,
+      "rust_name": "actions!",
+      "status": "translated",
+      "v_symbols": [
+        "action_descriptors",
+        "default_toggle",
+        "default_toggle_focus",
+        "clone_action",
+        "action_eq",
+        "action_name",
+        "action_debug",
+        "build_action",
+        "action_has_json_schema",
+        "action_deprecated_aliases",
+        "action_deprecation_message",
+        "action_documentation"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ]
+    },
+    {
+      "source_line": 234,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "serialization_key"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ]
+    },
+    {
+      "source_line": 352,
+      "rust_name": "log::debug!",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ]
+    },
+    {
+      "source_line": 496,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "handle_pane_event",
+        "advance_split",
+        "set_panes_zoomed",
+        "focus_pane"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/runtime.v"
+      ]
+    },
+    {
+      "source_line": 654,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "spawn_task",
+        "advance_deferred_spawn",
+        "new_channel",
+        "send_outcome",
+        "delivery_outcome",
+        "cancel_delivery",
+        "advance_task"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ]
+    },
+    {
+      "source_line": 660,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "spawn_task",
+        "advance_deferred_spawn",
+        "new_channel",
+        "send_outcome",
+        "delivery_outcome",
+        "cancel_delivery",
+        "advance_task"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ]
+    },
+    {
+      "source_line": 861,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "add_center_terminal",
+        "begin_factory",
+        "finish_creation",
+        "create_terminal_view",
+        "finish_center_creation",
+        "finish_dock_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ]
+    },
+    {
+      "source_line": 906,
+      "rust_name": "anyhow::bail!",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_task",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ]
+    },
+    {
+      "source_line": 958,
+      "rust_name": "anyhow::bail!",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_shell",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "insert_failed_terminal",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1156,
+      "rust_name": "anyhow::ensure!",
+      "status": "translated",
+      "v_symbols": [
+        "replace_terminal",
+        "begin_factory",
+        "finish_creation",
+        "finish_replacement",
+        "defer_workspace_reveal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ]
+    }
+  ],
+  "closures": [
+    {
+      "source_line": 57,
+      "source_parameters": "|workspace: &mut Workspace, _window, _: &mut Context<Workspace>|",
+      "status": "translated",
+      "v_symbols": [
+        "init",
+        "workspace_created",
+        "workspace_toggle",
+        "action_descriptors"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ],
+      "ownership": "Observer registration owns action metadata. Invocation borrows the live workspace; Toggle/ToggleFocus check terminal support locally before dispatch."
+    },
+    {
+      "source_line": 60,
+      "source_parameters": "|workspace, _: &ToggleFocus, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "init",
+        "workspace_created",
+        "workspace_toggle",
+        "action_descriptors"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ],
+      "ownership": "Observer registration owns action metadata. Invocation borrows the live workspace; Toggle/ToggleFocus check terminal support locally before dispatch."
+    },
+    {
+      "source_line": 65,
+      "source_parameters": "|workspace, _: &Toggle, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "init",
+        "workspace_created",
+        "workspace_toggle",
+        "action_descriptors"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ],
+      "ownership": "Observer registration owns action metadata. Invocation borrows the live workspace; Toggle/ToggleFocus check terminal support locally before dispatch."
+    },
+    {
+      "source_line": 128,
+      "source_parameters": "|pane, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "apply_tab_bar_buttons",
+        "render_tab_bar_buttons",
+        "render_tab_bar_buttons_with_assistant",
+        "new_terminal_menu",
+        "split_menu",
+        "menu_action",
+        "dispatch_ui_binding"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The render callback captures the assistant boolean. Rendered menus retain focus and actual context-menu native owners; inline-assist click and tooltip each retain focus. Event targets are weak panel handles."
+    },
+    {
+      "source_line": 129,
+      "source_parameters": "|pane, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "apply_tab_bar_buttons",
+        "render_tab_bar_buttons",
+        "render_tab_bar_buttons_with_assistant",
+        "new_terminal_menu",
+        "split_menu",
+        "menu_action",
+        "dispatch_ui_binding"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The render callback captures the assistant boolean. Rendered menus retain focus and actual context-menu native owners; inline-assist click and tooltip each retain focus. Event targets are weak panel handles."
+    },
+    {
+      "source_line": 132,
+      "source_parameters": "|item|",
+      "status": "translated",
+      "v_symbols": [
+        "apply_tab_bar_buttons",
+        "render_tab_bar_buttons",
+        "render_tab_bar_buttons_with_assistant",
+        "new_terminal_menu",
+        "split_menu",
+        "menu_action",
+        "dispatch_ui_binding"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The render callback captures the assistant boolean. Rendered menus retain focus and actual context-menu native owners; inline-assist click and tooltip each retain focus. Event targets are weak panel handles."
+    },
+    {
+      "source_line": 133,
+      "source_parameters": "|terminal_view|",
+      "status": "translated",
+      "v_symbols": [
+        "apply_tab_bar_buttons",
+        "render_tab_bar_buttons",
+        "render_tab_bar_buttons_with_assistant",
+        "new_terminal_menu",
+        "split_menu",
+        "menu_action",
+        "dispatch_ui_binding"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The render callback captures the assistant boolean. Rendered menus retain focus and actual context-menu native owners; inline-assist click and tooltip each retain focus. Event targets are weak panel handles."
+    },
+    {
+      "source_line": 136,
+      "source_parameters": "|item|",
+      "status": "translated",
+      "v_symbols": [
+        "apply_tab_bar_buttons",
+        "render_tab_bar_buttons",
+        "render_tab_bar_buttons_with_assistant",
+        "new_terminal_menu",
+        "split_menu",
+        "menu_action",
+        "dispatch_ui_binding"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The render callback captures the assistant boolean. Rendered menus retain focus and actual context-menu native owners; inline-assist click and tooltip each retain focus. Event targets are weak panel handles."
+    },
+    {
+      "source_line": 137,
+      "source_parameters": "|view|",
+      "status": "translated",
+      "v_symbols": [
+        "apply_tab_bar_buttons",
+        "render_tab_bar_buttons",
+        "render_tab_bar_buttons_with_assistant",
+        "new_terminal_menu",
+        "split_menu",
+        "menu_action",
+        "dispatch_ui_binding"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The render callback captures the assistant boolean. Rendered menus retain focus and actual context-menu native owners; inline-assist click and tooltip each retain focus. Event targets are weak panel handles."
+    },
+    {
+      "source_line": 155,
+      "source_parameters": "|window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "apply_tab_bar_buttons",
+        "render_tab_bar_buttons",
+        "render_tab_bar_buttons_with_assistant",
+        "new_terminal_menu",
+        "split_menu",
+        "menu_action",
+        "dispatch_ui_binding"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The render callback captures the assistant boolean. Rendered menus retain focus and actual context-menu native owners; inline-assist click and tooltip each retain focus. Event targets are weak panel handles."
+    },
+    {
+      "source_line": 157,
+      "source_parameters": "|menu, _, _|",
+      "status": "translated",
+      "v_symbols": [
+        "apply_tab_bar_buttons",
+        "render_tab_bar_buttons",
+        "render_tab_bar_buttons_with_assistant",
+        "new_terminal_menu",
+        "split_menu",
+        "menu_action",
+        "dispatch_ui_binding"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The render callback captures the assistant boolean. Rendered menus retain focus and actual context-menu native owners; inline-assist click and tooltip each retain focus. Event targets are weak panel handles."
+    },
+    {
+      "source_line": 175,
+      "source_parameters": "|this|",
+      "status": "translated",
+      "v_symbols": [
+        "apply_tab_bar_buttons",
+        "render_tab_bar_buttons",
+        "render_tab_bar_buttons_with_assistant",
+        "new_terminal_menu",
+        "split_menu",
+        "menu_action",
+        "dispatch_ui_binding"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The render callback captures the assistant boolean. Rendered menus retain focus and actual context-menu native owners; inline-assist click and tooltip each retain focus. Event targets are weak panel handles."
+    },
+    {
+      "source_line": 176,
+      "source_parameters": "|this, focus_handle|",
+      "status": "translated",
+      "v_symbols": [
+        "apply_tab_bar_buttons",
+        "render_tab_bar_buttons",
+        "render_tab_bar_buttons_with_assistant",
+        "new_terminal_menu",
+        "split_menu",
+        "menu_action",
+        "dispatch_ui_binding"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The render callback captures the assistant boolean. Rendered menus retain focus and actual context-menu native owners; inline-assist click and tooltip each retain focus. Event targets are weak panel handles."
+    },
+    {
+      "source_line": 190,
+      "source_parameters": "|window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "apply_tab_bar_buttons",
+        "render_tab_bar_buttons",
+        "render_tab_bar_buttons_with_assistant",
+        "new_terminal_menu",
+        "split_menu",
+        "menu_action",
+        "dispatch_ui_binding"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The render callback captures the assistant boolean. Rendered menus retain focus and actual context-menu native owners; inline-assist click and tooltip each retain focus. Event targets are weak panel handles."
+    },
+    {
+      "source_line": 191,
+      "source_parameters": "|menu, _, _|",
+      "status": "translated",
+      "v_symbols": [
+        "apply_tab_bar_buttons",
+        "render_tab_bar_buttons",
+        "render_tab_bar_buttons_with_assistant",
+        "new_terminal_menu",
+        "split_menu",
+        "menu_action",
+        "dispatch_ui_binding"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The render callback captures the assistant boolean. Rendered menus retain focus and actual context-menu native owners; inline-assist click and tooltip each retain focus. Event targets are weak panel handles."
+    },
+    {
+      "source_line": 194,
+      "source_parameters": "|menu, split_context|",
+      "status": "translated",
+      "v_symbols": [
+        "apply_tab_bar_buttons",
+        "render_tab_bar_buttons",
+        "render_tab_bar_buttons_with_assistant",
+        "new_terminal_menu",
+        "split_menu",
+        "menu_action",
+        "dispatch_ui_binding"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The render callback captures the assistant boolean. Rendered menus retain focus and actual context-menu native owners; inline-assist click and tooltip each retain focus. Event targets are weak panel handles."
+    },
+    {
+      "source_line": 211,
+      "source_parameters": "|pane, _, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "apply_tab_bar_buttons",
+        "render_tab_bar_buttons",
+        "render_tab_bar_buttons_with_assistant",
+        "new_terminal_menu",
+        "split_menu",
+        "menu_action",
+        "dispatch_ui_binding"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The render callback captures the assistant boolean. Rendered menus retain focus and actual context-menu native owners; inline-assist click and tooltip each retain focus. Event targets are weak panel handles."
+    },
+    {
+      "source_line": 214,
+      "source_parameters": "|_window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "apply_tab_bar_buttons",
+        "render_tab_bar_buttons",
+        "render_tab_bar_buttons_with_assistant",
+        "new_terminal_menu",
+        "split_menu",
+        "menu_action",
+        "dispatch_ui_binding"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The render callback captures the assistant boolean. Rendered menus retain focus and actual context-menu native owners; inline-assist click and tooltip each retain focus. Event targets are weak panel handles."
+    },
+    {
+      "source_line": 232,
+      "source_parameters": "|id|",
+      "status": "translated",
+      "v_symbols": [
+        "serialization_key"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "The optional key owns independent Rust-debug-formatted strings; database id is preferred over session id. Exact std::fmt::Debug is a typed host leaf."
+    },
+    {
+      "source_line": 234,
+      "source_parameters": "|id|",
+      "status": "translated",
+      "v_symbols": [
+        "serialization_key"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "The optional key owns independent Rust-debug-formatted strings; database id is preferred over session id. Exact std::fmt::Debug is a typed host leaf."
+    },
+    {
+      "source_line": 241,
+      "source_parameters": "|workspace, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "load",
+        "start_restore",
+        "advance_restore",
+        "finish_restore_task"
+      ],
+      "v_files": [
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Load returns a strong panel and installs a strong provider; the stored restoration continuation targets the panel/workspace weakly and owns pending receivers and Host context."
+    },
+    {
+      "source_line": 242,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "v_symbols": [
+        "load",
+        "start_restore",
+        "advance_restore",
+        "finish_restore_task"
+      ],
+      "v_files": [
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Load returns a strong panel and installs a strong provider; the stored restoration continuation targets the panel/workspace weakly and owns pending receivers and Host context."
+    },
+    {
+      "source_line": 246,
+      "source_parameters": "|workspace, _|",
+      "status": "translated",
+      "v_symbols": [
+        "load",
+        "start_restore",
+        "advance_restore",
+        "finish_restore_task"
+      ],
+      "v_files": [
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Load returns a strong panel and installs a strong provider; the stored restoration continuation targets the panel/workspace weakly and owns pending receivers and Host context."
+    },
+    {
+      "source_line": 251,
+      "source_parameters": "|panel, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "load",
+        "start_restore",
+        "advance_restore",
+        "finish_restore_task"
+      ],
+      "v_files": [
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Load returns a strong panel and installs a strong provider; the stored restoration continuation targets the panel/workspace weakly and owns pending receivers and Host context."
+    },
+    {
+      "source_line": 255,
+      "source_parameters": "|terminal_panel, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "load",
+        "start_restore",
+        "advance_restore",
+        "finish_restore_task"
+      ],
+      "v_files": [
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Load returns a strong panel and installs a strong provider; the stored restoration continuation targets the panel/workspace weakly and owns pending receivers and Host context."
+    },
+    {
+      "source_line": 262,
+      "source_parameters": "|terminal_panel, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "load",
+        "start_restore",
+        "advance_restore",
+        "finish_restore_task"
+      ],
+      "v_files": [
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Load returns a strong panel and installs a strong provider; the stored restoration continuation targets the panel/workspace weakly and owns pending receivers and Host context."
+    },
+    {
+      "source_line": 288,
+      "source_parameters": "|pane|",
+      "status": "translated",
+      "v_symbols": [
+        "finish_restoration"
+      ],
+      "v_files": [
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Pane snapshots are retained owners during the local scan. Default-shell tasks own their captured factory values and retain only weak panel/workspace targets."
+    },
+    {
+      "source_line": 296,
+      "source_parameters": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "finish_restoration"
+      ],
+      "v_files": [
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Pane snapshots are retained owners during the local scan. Default-shell tasks own their captured factory values and retain only weak panel/workspace targets."
+    },
+    {
+      "source_line": 318,
+      "source_parameters": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false."
+    },
+    {
+      "source_line": 322,
+      "source_parameters": "|(id, key)|",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false."
+    },
+    {
+      "source_line": 331,
+      "source_parameters": "|panel|",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false."
+    },
+    {
+      "source_line": 338,
+      "source_parameters": "|workspace, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false."
+    },
+    {
+      "source_line": 360,
+      "source_parameters": "|workspace, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false."
+    },
+    {
+      "source_line": 361,
+      "source_parameters": "|terminal_panel|",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false."
+    },
+    {
+      "source_line": 367,
+      "source_parameters": "|pane|",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false."
+    },
+    {
+      "source_line": 368,
+      "source_parameters": "|item|",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false."
+    },
+    {
+      "source_line": 373,
+      "source_parameters": "|(alive_item_ids, workspace_id)|",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false."
+    },
+    {
+      "source_line": 382,
+      "source_parameters": "|terminal_panel, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false."
+    },
+    {
+      "source_line": 387,
+      "source_parameters": "|pane|",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false."
+    },
+    {
+      "source_line": 390,
+      "source_parameters": "|item|",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false."
+    },
+    {
+      "source_line": 393,
+      "source_parameters": "|item|",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false."
+    },
+    {
+      "source_line": 398,
+      "source_parameters": "|terminal_view, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false."
+    },
+    {
+      "source_line": 407,
+      "source_parameters": "|workspace, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false."
+    },
+    {
+      "source_line": 409,
+      "source_parameters": "|terminal_panel|",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false."
+    },
+    {
+      "source_line": 418,
+      "source_parameters": "|panel, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false."
+    },
+    {
+      "source_line": 419,
+      "source_parameters": "|pane, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false."
+    },
+    {
+      "source_line": 442,
+      "source_parameters": "|_, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "handle_pane_event",
+        "advance_split",
+        "set_panes_zoomed",
+        "focus_pane"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/runtime.v"
+      ],
+      "ownership": "Synchronous event branches borrow the pane. Detached clone/empty splits own the source pane and child task, and target the panel weakly. Move split consumes the taken item before workspace lookup."
+    },
+    {
+      "source_line": 454,
+      "source_parameters": "|pane, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "handle_pane_event",
+        "advance_split",
+        "set_panes_zoomed",
+        "focus_pane"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/runtime.v"
+      ],
+      "ownership": "Synchronous event branches borrow the pane. Detached clone/empty splits own the source pane and child task, and target the panel weakly. Move split consumes the taken item before workspace lookup."
+    },
+    {
+      "source_line": 459,
+      "source_parameters": "||",
+      "status": "translated",
+      "v_symbols": [
+        "handle_pane_event",
+        "advance_split",
+        "set_panes_zoomed",
+        "focus_pane"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/runtime.v"
+      ],
+      "ownership": "Synchronous event branches borrow the pane. Detached clone/empty splits own the source pane and child task, and target the panel weakly. Move split consumes the taken item before workspace lookup."
+    },
+    {
+      "source_line": 466,
+      "source_parameters": "|pane, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "handle_pane_event",
+        "advance_split",
+        "set_panes_zoomed",
+        "focus_pane"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/runtime.v"
+      ],
+      "ownership": "Synchronous event branches borrow the pane. Detached clone/empty splits own the source pane and child task, and target the panel weakly. Move split consumes the taken item before workspace lookup."
+    },
+    {
+      "source_line": 475,
+      "source_parameters": "|pane, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "handle_pane_event",
+        "advance_split",
+        "set_panes_zoomed",
+        "focus_pane"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/runtime.v"
+      ],
+      "ownership": "Synchronous event branches borrow the pane. Detached clone/empty splits own the source pane and child task, and target the panel weakly. Move split consumes the taken item before workspace lookup."
+    },
+    {
+      "source_line": 484,
+      "source_parameters": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "handle_pane_event",
+        "advance_split",
+        "set_panes_zoomed",
+        "focus_pane"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/runtime.v"
+      ],
+      "ownership": "Synchronous event branches borrow the pane. Detached clone/empty splits own the source pane and child task, and target the panel weakly. Move split consumes the taken item before workspace lookup."
+    },
+    {
+      "source_line": 499,
+      "source_parameters": "|panel, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "handle_pane_event",
+        "advance_split",
+        "set_panes_zoomed",
+        "focus_pane"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/runtime.v"
+      ],
+      "ownership": "Synchronous event branches borrow the pane. Detached clone/empty splits own the source pane and child task, and target the panel weakly. Move split consumes the taken item before workspace lookup."
+    },
+    {
+      "source_line": 504,
+      "source_parameters": "|panel, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "handle_pane_event",
+        "advance_split",
+        "set_panes_zoomed",
+        "focus_pane"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/runtime.v"
+      ],
+      "ownership": "Synchronous event branches borrow the pane. Detached clone/empty splits own the source pane and child task, and target the panel weakly. Move split consumes the taken item before workspace lookup."
+    },
+    {
+      "source_line": 514,
+      "source_parameters": "|pane, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "handle_pane_event",
+        "advance_split",
+        "set_panes_zoomed",
+        "focus_pane"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/runtime.v"
+      ],
+      "ownership": "Synchronous event branches borrow the pane. Detached clone/empty splits own the source pane and child task, and target the panel weakly. Move split consumes the taken item before workspace lookup."
+    },
+    {
+      "source_line": 520,
+      "source_parameters": "|workspace, _|",
+      "status": "translated",
+      "v_symbols": [
+        "handle_pane_event",
+        "advance_split",
+        "set_panes_zoomed",
+        "focus_pane"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/runtime.v"
+      ],
+      "ownership": "Synchronous event branches borrow the pane. Detached clone/empty splits own the source pane and child task, and target the panel weakly. Move split consumes the taken item before workspace lookup."
+    },
+    {
+      "source_line": 526,
+      "source_parameters": "|pane, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "handle_pane_event",
+        "advance_split",
+        "set_panes_zoomed",
+        "focus_pane"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/runtime.v"
+      ],
+      "ownership": "Synchronous event branches borrow the pane. Detached clone/empty splits own the source pane and child task, and target the panel weakly. Move split consumes the taken item before workspace lookup."
+    },
+    {
+      "source_line": 563,
+      "source_parameters": "|item|",
+      "status": "translated",
+      "v_symbols": [
+        "new_pane_with_active_terminal",
+        "begin_factory",
+        "finish_creation",
+        "create_terminal_view",
+        "finish_center_creation",
+        "finish_dock_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The continuation strongly retains project and captured terminal view, weakly retains workspace/panel, copies database id and zoom, and owns the cwd snapshot. It resolves the view current terminal when the factory starts."
+    },
+    {
+      "source_line": 570,
+      "source_parameters": "|terminal_view|",
+      "status": "translated",
+      "v_symbols": [
+        "new_pane_with_active_terminal",
+        "begin_factory",
+        "finish_creation",
+        "create_terminal_view",
+        "finish_center_creation",
+        "finish_dock_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The continuation strongly retains project and captured terminal view, weakly retains workspace/panel, copies database id and zoom, and owns the cwd snapshot. It resolves the view current terminal when the factory starts."
+    },
+    {
+      "source_line": 577,
+      "source_parameters": "||",
+      "status": "translated",
+      "v_symbols": [
+        "new_pane_with_active_terminal",
+        "begin_factory",
+        "finish_creation",
+        "create_terminal_view",
+        "finish_center_creation",
+        "finish_dock_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The continuation strongly retains project and captured terminal view, weakly retains workspace/panel, copies database id and zoom, and owns the cwd snapshot. It resolves the view current terminal when the factory starts."
+    },
+    {
+      "source_line": 587,
+      "source_parameters": "|panel, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "new_pane_with_active_terminal",
+        "begin_factory",
+        "finish_creation",
+        "create_terminal_view",
+        "finish_center_creation",
+        "finish_dock_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The continuation strongly retains project and captured terminal view, weakly retains workspace/panel, copies database id and zoom, and owns the cwd snapshot. It resolves the view current terminal when the factory starts."
+    },
+    {
+      "source_line": 589,
+      "source_parameters": "|project, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "new_pane_with_active_terminal",
+        "begin_factory",
+        "finish_creation",
+        "create_terminal_view",
+        "finish_center_creation",
+        "finish_dock_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The continuation strongly retains project and captured terminal view, weakly retains workspace/panel, copies database id and zoom, and owns the cwd snapshot. It resolves the view current terminal when the factory starts."
+    },
+    {
+      "source_line": 601,
+      "source_parameters": "|terminal_panel, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "new_pane_with_active_terminal",
+        "begin_factory",
+        "finish_creation",
+        "create_terminal_view",
+        "finish_center_creation",
+        "finish_dock_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The continuation strongly retains project and captured terminal view, weakly retains workspace/panel, copies database id and zoom, and owns the cwd snapshot. It resolves the view current terminal when the factory starts."
+    },
+    {
+      "source_line": 602,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "v_symbols": [
+        "new_pane_with_active_terminal",
+        "begin_factory",
+        "finish_creation",
+        "create_terminal_view",
+        "finish_center_creation",
+        "finish_dock_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The continuation strongly retains project and captured terminal view, weakly retains workspace/panel, copies database id and zoom, and owns the cwd snapshot. It resolves the view current terminal when the factory starts."
+    },
+    {
+      "source_line": 614,
+      "source_parameters": "|pane, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "new_pane_with_active_terminal",
+        "begin_factory",
+        "finish_creation",
+        "create_terminal_view",
+        "finish_center_creation",
+        "finish_dock_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The continuation strongly retains project and captured terminal view, weakly retains workspace/panel, copies database id and zoom, and owns the cwd snapshot. It resolves the view current terminal when the factory starts."
+    },
+    {
+      "source_line": 635,
+      "source_parameters": "|panel, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "open_terminal",
+        "workspace_open_terminal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Optional panel lookup is represented by Panels; absent panels are a source no-op. Open tasks are transferred to the detached executor."
+    },
+    {
+      "source_line": 667,
+      "source_parameters": "|remote_client|",
+      "status": "translated",
+      "v_symbols": [
+        "spawn_task",
+        "advance_deferred_spawn",
+        "new_channel",
+        "send_outcome",
+        "delivery_outcome",
+        "cancel_delivery",
+        "advance_task"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Deferred runs own prepared task, remaining matched terminal/view/pane owners, selected view/pane, native wait receivers, and a true one-shot sender. Same-ID replacement drops the old task. The independent receiver retains delivered outcomes after sender destruction."
+    },
+    {
+      "source_line": 704,
+      "source_parameters": "|terminal_panel, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "spawn_task",
+        "advance_deferred_spawn",
+        "new_channel",
+        "send_outcome",
+        "delivery_outcome",
+        "cancel_delivery",
+        "advance_task"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Deferred runs own prepared task, remaining matched terminal/view/pane owners, selected view/pane, native wait receivers, and a true one-shot sender. Same-ID replacement drops the old task. The independent receiver retains delivered outcomes after sender destruction."
+    },
+    {
+      "source_line": 706,
+      "source_parameters": "|terminal_panel, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "spawn_task",
+        "advance_deferred_spawn",
+        "new_channel",
+        "send_outcome",
+        "delivery_outcome",
+        "cancel_delivery",
+        "advance_task"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Deferred runs own prepared task, remaining matched terminal/view/pane owners, selected view/pane, native wait receivers, and a true one-shot sender. Same-ID replacement drops the old task. The independent receiver retains delivered outcomes after sender destruction."
+    },
+    {
+      "source_line": 726,
+      "source_parameters": "|_, _|",
+      "status": "translated",
+      "v_symbols": [
+        "spawn_task",
+        "advance_deferred_spawn",
+        "new_channel",
+        "send_outcome",
+        "delivery_outcome",
+        "cancel_delivery",
+        "advance_task"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Deferred runs own prepared task, remaining matched terminal/view/pane owners, selected view/pane, native wait receivers, and a true one-shot sender. Same-ID replacement drops the old task. The independent receiver retains delivered outcomes after sender destruction."
+    },
+    {
+      "source_line": 740,
+      "source_parameters": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "spawn_in_new_terminal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The consumed prepared task is copied into the chosen factory; native creation is asynchronous and captures remain owned until completion."
+    },
+    {
+      "source_line": 741,
+      "source_parameters": "|project, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "spawn_in_new_terminal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The consumed prepared task is copied into the chosen factory; native creation is asynchronous and captures remain owned until completion."
+    },
+    {
+      "source_line": 745,
+      "source_parameters": "|e|",
+      "status": "translated",
+      "v_symbols": [
+        "spawn_in_new_terminal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The consumed prepared task is copied into the chosen factory; native creation is asynchronous and captures remain owned until completion."
+    },
+    {
+      "source_line": 762,
+      "source_parameters": "|item|",
+      "status": "translated",
+      "v_symbols": [
+        "new_terminal",
+        "workspace_new_terminal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The center path works without a panel; the dock path checks optional panel presence after center eligibility. Detached tasks own local/cwd factory captures."
+    },
+    {
+      "source_line": 767,
+      "source_parameters": "|project, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "new_terminal",
+        "workspace_new_terminal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The center path works without a panel; the dock path checks optional panel presence after center eligibility. Detached tasks own local/cwd factory captures."
+    },
+    {
+      "source_line": 783,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "new_terminal",
+        "workspace_new_terminal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The center path works without a panel; the dock path checks optional panel presence after center eligibility. Detached tasks own local/cwd factory captures."
+    },
+    {
+      "source_line": 804,
+      "source_parameters": "|pane: Entity<Pane>|",
+      "status": "translated",
+      "v_symbols": [
+        "terminals_for_task"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Matching terminal views and panes are retained, then stably sorted by view entity id. The caller pops the final match; the remaining owner collection alone is waited."
+    },
+    {
+      "source_line": 808,
+      "source_parameters": "|(index, item)|",
+      "status": "translated",
+      "v_symbols": [
+        "terminals_for_task"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Matching terminal views and panes are retained, then stably sorted by view entity id. The caller pops the final match; the remaining owner collection alone is waited."
+    },
+    {
+      "source_line": 809,
+      "source_parameters": "|(index, terminal_view)|",
+      "status": "translated",
+      "v_symbols": [
+        "terminals_for_task"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Matching terminal views and panes are retained, then stably sorted by view entity id. The caller pops the final match; the remaining owner collection alone is waited."
+    },
+    {
+      "source_line": 817,
+      "source_parameters": "|(index, terminal_view)|",
+      "status": "translated",
+      "v_symbols": [
+        "terminals_for_task"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Matching terminal views and panes are retained, then stably sorted by view entity id. The caller pops the final match; the remaining owner collection alone is waited."
+    },
+    {
+      "source_line": 833,
+      "source_parameters": "|(_, _, terminal_view)|",
+      "status": "translated",
+      "v_symbols": [
+        "terminals_for_task"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Matching terminal views and panes are retained, then stably sorted by view entity id. The caller pops the final match; the remaining owner collection alone is waited."
+    },
+    {
+      "source_line": 845,
+      "source_parameters": "|pane, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "activate_terminal_view"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "The activation request temporarily retains the pane and borrows scalar index/focus flags."
+    },
+    {
+      "source_line": 866,
+      "source_parameters": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "add_center_terminal",
+        "begin_factory",
+        "finish_creation",
+        "create_terminal_view",
+        "finish_center_creation",
+        "finish_dock_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Center creation weakly retains the project until invocation and workspace through completion. A native terminal owner is retained while the view is constructed; its returned handle is weak."
+    },
+    {
+      "source_line": 869,
+      "source_parameters": "|workspace, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "add_center_terminal",
+        "begin_factory",
+        "finish_creation",
+        "create_terminal_view",
+        "finish_center_creation",
+        "finish_dock_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Center creation weakly retains the project until invocation and workspace through completion. A native terminal owner is retained while the view is constructed; its returned handle is weak."
+    },
+    {
+      "source_line": 870,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "v_symbols": [
+        "add_center_terminal",
+        "begin_factory",
+        "finish_creation",
+        "create_terminal_view",
+        "finish_center_creation",
+        "finish_dock_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Center creation weakly retains the project until invocation and workspace through completion. A native terminal owner is retained while the view is constructed; its returned handle is weak."
+    },
+    {
+      "source_line": 904,
+      "source_parameters": "|terminal_panel, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_task",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "A counted task owns prepared task/project/factory/native receiver and Host while panel/workspace remain weak. Modal state is read after creation, immediately before insertion."
+    },
+    {
+      "source_line": 905,
+      "source_parameters": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_task",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "A counted task owns prepared task/project/factory/native receiver and Host while panel/workspace remain weak. Modal state is read after creation, immediately before insertion."
+    },
+    {
+      "source_line": 908,
+      "source_parameters": "|workspace, _|",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_task",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "A counted task owns prepared task/project/factory/native receiver and Host while panel/workspace remain weak. Modal state is read after creation, immediately before insertion."
+    },
+    {
+      "source_line": 910,
+      "source_parameters": "|project, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_task",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "A counted task owns prepared task/project/factory/native receiver and Host while panel/workspace remain weak. Modal state is read after creation, immediately before insertion."
+    },
+    {
+      "source_line": 913,
+      "source_parameters": "|terminal_panel, _|",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_task",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "A counted task owns prepared task/project/factory/native receiver and Host while panel/workspace remain weak. Modal state is read after creation, immediately before insertion."
+    },
+    {
+      "source_line": 914,
+      "source_parameters": "|workspace, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_task",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "A counted task owns prepared task/project/factory/native receiver and Host while panel/workspace remain weak. Modal state is read after creation, immediately before insertion."
+    },
+    {
+      "source_line": 915,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_task",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "A counted task owns prepared task/project/factory/native receiver and Host while panel/workspace remain weak. Modal state is read after creation, immediately before insertion."
+    },
+    {
+      "source_line": 938,
+      "source_parameters": "|pane, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_task",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "A counted task owns prepared task/project/factory/native receiver and Host while panel/workspace remain weak. Modal state is read after creation, immediately before insertion."
+    },
+    {
+      "source_line": 956,
+      "source_parameters": "|terminal_panel, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_shell",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "insert_failed_terminal",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "A counted shell task owns cwd/local settings and receiver. Failed startup creates an owned error item using the current pane focus; success observes modal state after creation."
+    },
+    {
+      "source_line": 957,
+      "source_parameters": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_shell",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "insert_failed_terminal",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "A counted shell task owns cwd/local settings and receiver. Failed startup creates an owned error item using the current pane focus; success observes modal state after creation."
+    },
+    {
+      "source_line": 960,
+      "source_parameters": "|workspace, _|",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_shell",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "insert_failed_terminal",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "A counted shell task owns cwd/local settings and receiver. Failed startup creates an owned error item using the current pane focus; success observes modal state after creation."
+    },
+    {
+      "source_line": 963,
+      "source_parameters": "|project, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_shell",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "insert_failed_terminal",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "A counted shell task owns cwd/local settings and receiver. Failed startup creates an owned error item using the current pane focus; success observes modal state after creation."
+    },
+    {
+      "source_line": 967,
+      "source_parameters": "|project, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_shell",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "insert_failed_terminal",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "A counted shell task owns cwd/local settings and receiver. Failed startup creates an owned error item using the current pane focus; success observes modal state after creation."
+    },
+    {
+      "source_line": 972,
+      "source_parameters": "|terminal_panel, _|",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_shell",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "insert_failed_terminal",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "A counted shell task owns cwd/local settings and receiver. Failed startup creates an owned error item using the current pane focus; success observes modal state after creation."
+    },
+    {
+      "source_line": 974,
+      "source_parameters": "|workspace, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_shell",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "insert_failed_terminal",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "A counted shell task owns cwd/local settings and receiver. Failed startup creates an owned error item using the current pane focus; success observes modal state after creation."
+    },
+    {
+      "source_line": 975,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_shell",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "insert_failed_terminal",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "A counted shell task owns cwd/local settings and receiver. Failed startup creates an owned error item using the current pane focus; success observes modal state after creation."
+    },
+    {
+      "source_line": 998,
+      "source_parameters": "|pane, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_shell",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "insert_failed_terminal",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "A counted shell task owns cwd/local settings and receiver. Failed startup creates an owned error item using the current pane focus; success observes modal state after creation."
+    },
+    {
+      "source_line": 1005,
+      "source_parameters": "|pane, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_shell",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "insert_failed_terminal",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "A counted shell task owns cwd/local settings and receiver. Failed startup creates an owned error item using the current pane focus; success observes modal state after creation."
+    },
+    {
+      "source_line": 1007,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "v_symbols": [
+        "add_terminal_shell",
+        "begin_factory",
+        "finish_creation",
+        "finish_dock_creation",
+        "insert_failed_terminal",
+        "reveal_creation"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "A counted shell task owns cwd/local settings and receiver. Failed startup creates an owned error item using the current pane focus; success observes modal state after creation."
+    },
+    {
+      "source_line": 1034,
+      "source_parameters": "||",
+      "status": "translated",
+      "v_symbols": [
+        "spawn_pending_terminal",
+        "new_task",
+        "release_task_core",
+        "queue_cancellation",
+        "drain_cancellations",
+        "finish_cancellation",
+        "poll_task",
+        "poll_runtime"
+      ],
+      "v_files": [
+        "terminalpanel/cancellation.v",
+        "terminalpanel/ownership.v",
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "TaskCore destruction invokes a normal ownership-checked cleanup function. It schedules an owned weak-target cancellation callback for the next executor turn, which upgrades only to saturating-decrement once; normal completion disarms cancellation, decrements, and serializes success."
+    },
+    {
+      "source_line": 1035,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "v_symbols": [
+        "spawn_pending_terminal",
+        "new_task",
+        "release_task_core",
+        "queue_cancellation",
+        "drain_cancellations",
+        "finish_cancellation",
+        "poll_task",
+        "poll_runtime"
+      ],
+      "v_files": [
+        "terminalpanel/cancellation.v",
+        "terminalpanel/ownership.v",
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "TaskCore destruction invokes a normal ownership-checked cleanup function. It schedules an owned weak-target cancellation callback for the next executor turn, which upgrades only to saturating-decrement once; normal completion disarms cancellation, decrements, and serializes success."
+    },
+    {
+      "source_line": 1037,
+      "source_parameters": "|terminal_panel, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "spawn_pending_terminal",
+        "new_task",
+        "release_task_core",
+        "queue_cancellation",
+        "drain_cancellations",
+        "finish_cancellation",
+        "poll_task",
+        "poll_runtime"
+      ],
+      "v_files": [
+        "terminalpanel/cancellation.v",
+        "terminalpanel/ownership.v",
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "TaskCore destruction invokes a normal ownership-checked cleanup function. It schedules an owned weak-target cancellation callback for the next executor turn, which upgrades only to saturating-decrement once; normal completion disarms cancellation, decrements, and serializes success."
+    },
+    {
+      "source_line": 1045,
+      "source_parameters": "|terminal_panel, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "spawn_pending_terminal",
+        "new_task",
+        "release_task_core",
+        "queue_cancellation",
+        "drain_cancellations",
+        "finish_cancellation",
+        "poll_task",
+        "poll_runtime"
+      ],
+      "v_files": [
+        "terminalpanel/cancellation.v",
+        "terminalpanel/ownership.v",
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "TaskCore destruction invokes a normal ownership-checked cleanup function. It schedules an owned weak-target cancellation callback for the next executor turn, which upgrades only to saturating-decrement once; normal completion disarms cancellation, decrements, and serializes success."
+    },
+    {
+      "source_line": 1049,
+      "source_parameters": "|terminal_panel, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "spawn_pending_terminal",
+        "new_task",
+        "release_task_core",
+        "queue_cancellation",
+        "drain_cancellations",
+        "finish_cancellation",
+        "poll_task",
+        "poll_runtime"
+      ],
+      "v_files": [
+        "terminalpanel/cancellation.v",
+        "terminalpanel/ownership.v",
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "TaskCore destruction invokes a normal ownership-checked cleanup function. It schedules an owned weak-target cancellation callback for the next executor turn, which upgrades only to saturating-decrement once; normal completion disarms cancellation, decrements, and serializes success."
+    },
+    {
+      "source_line": 1071,
+      "source_parameters": "|workspace, _|",
+      "status": "translated",
+      "v_symbols": [
+        "serialize",
+        "advance_serialization"
+      ],
+      "v_files": [
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "The debounce task owns key, timer and Host, upgrades the weak panel after 50ms, retains that panel through the background write, and releases the previous task on replacement."
+    },
+    {
+      "source_line": 1080,
+      "source_parameters": "|terminal_panel, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "serialize",
+        "advance_serialization"
+      ],
+      "v_files": [
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "The debounce task owns key, timer and Host, upgrades the weak panel after 50ms, retains that panel through the background write, and releases the previous task on replacement."
+    },
+    {
+      "source_line": 1085,
+      "source_parameters": "|terminal_panel, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "serialize",
+        "advance_serialization"
+      ],
+      "v_files": [
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "The debounce task owns key, timer and Host, upgrades the weak panel after 50ms, retains that panel through the background write, and releases the previous task on replacement."
+    },
+    {
+      "source_line": 1122,
+      "source_parameters": "|terminal_panel, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "replace_terminal",
+        "begin_factory",
+        "finish_creation",
+        "finish_replacement",
+        "defer_workspace_reveal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Replacement owns selected pane/view, prepared factory, and receivers; workspace/panel are weak. Dock reveal runs as a separate later executor task. Source modal differences are preserved."
+    },
+    {
+      "source_line": 1123,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "replace_terminal",
+        "begin_factory",
+        "finish_creation",
+        "finish_replacement",
+        "defer_workspace_reveal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Replacement owns selected pane/view, prepared factory, and receivers; workspace/panel are weak. Dock reveal runs as a separate later executor task. Source modal differences are preserved."
+    },
+    {
+      "source_line": 1125,
+      "source_parameters": "|workspace, _|",
+      "status": "translated",
+      "v_symbols": [
+        "replace_terminal",
+        "begin_factory",
+        "finish_creation",
+        "finish_replacement",
+        "defer_workspace_reveal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Replacement owns selected pane/view, prepared factory, and receivers; workspace/panel are weak. Dock reveal runs as a separate later executor task. Source modal differences are preserved."
+    },
+    {
+      "source_line": 1128,
+      "source_parameters": "|project, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "replace_terminal",
+        "begin_factory",
+        "finish_creation",
+        "finish_replacement",
+        "defer_workspace_reveal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Replacement owns selected pane/view, prepared factory, and receivers; workspace/panel are weak. Dock reveal runs as a separate later executor task. Source modal differences are preserved."
+    },
+    {
+      "source_line": 1132,
+      "source_parameters": "|terminal_to_replace, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "replace_terminal",
+        "begin_factory",
+        "finish_creation",
+        "finish_replacement",
+        "defer_workspace_reveal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Replacement owns selected pane/view, prepared factory, and receivers; workspace/panel are weak. Dock reveal runs as a separate later executor task. Source modal differences are preserved."
+    },
+    {
+      "source_line": 1136,
+      "source_parameters": "|panel, _|",
+      "status": "translated",
+      "v_symbols": [
+        "replace_terminal",
+        "begin_factory",
+        "finish_creation",
+        "finish_replacement",
+        "defer_workspace_reveal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Replacement owns selected pane/view, prepared factory, and receivers; workspace/panel are weak. Dock reveal runs as a separate later executor task. Source modal differences are preserved."
+    },
+    {
+      "source_line": 1137,
+      "source_parameters": "|p|",
+      "status": "translated",
+      "v_symbols": [
+        "replace_terminal",
+        "begin_factory",
+        "finish_creation",
+        "finish_replacement",
+        "defer_workspace_reveal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Replacement owns selected pane/view, prepared factory, and receivers; workspace/panel are weak. Dock reveal runs as a separate later executor task. Source modal differences are preserved."
+    },
+    {
+      "source_line": 1147,
+      "source_parameters": "|workspace, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "replace_terminal",
+        "begin_factory",
+        "finish_creation",
+        "finish_replacement",
+        "defer_workspace_reveal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Replacement owns selected pane/view, prepared factory, and receivers; workspace/panel are weak. Dock reveal runs as a separate later executor task. Source modal differences are preserved."
+    },
+    {
+      "source_line": 1162,
+      "source_parameters": "|terminal_panel, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "replace_terminal",
+        "begin_factory",
+        "finish_creation",
+        "finish_replacement",
+        "defer_workspace_reveal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Replacement owns selected pane/view, prepared factory, and receivers; workspace/panel are weak. Dock reveal runs as a separate later executor task. Source modal differences are preserved."
+    },
+    {
+      "source_line": 1172,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "v_symbols": [
+        "replace_terminal",
+        "begin_factory",
+        "finish_creation",
+        "finish_replacement",
+        "defer_workspace_reveal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Replacement owns selected pane/view, prepared factory, and receivers; workspace/panel are weak. Dock reveal runs as a separate later executor task. Source modal differences are preserved."
+    },
+    {
+      "source_line": 1174,
+      "source_parameters": "|workspace, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "replace_terminal",
+        "begin_factory",
+        "finish_creation",
+        "finish_replacement",
+        "defer_workspace_reveal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Replacement owns selected pane/view, prepared factory, and receivers; workspace/panel are weak. Dock reveal runs as a separate later executor task. Source modal differences are preserved."
+    },
+    {
+      "source_line": 1184,
+      "source_parameters": "|workspace, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "replace_terminal",
+        "begin_factory",
+        "finish_creation",
+        "finish_replacement",
+        "defer_workspace_reveal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Replacement owns selected pane/view, prepared factory, and receivers; workspace/panel are weak. Dock reveal runs as a separate later executor task. Source modal differences are preserved."
+    },
+    {
+      "source_line": 1189,
+      "source_parameters": "|terminal_panel, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "replace_terminal",
+        "begin_factory",
+        "finish_creation",
+        "finish_replacement",
+        "defer_workspace_reveal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Replacement owns selected pane/view, prepared factory, and receivers; workspace/panel are weak. Dock reveal runs as a separate later executor task. Source modal differences are preserved."
+    },
+    {
+      "source_line": 1199,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "v_symbols": [
+        "replace_terminal",
+        "begin_factory",
+        "finish_creation",
+        "finish_replacement",
+        "defer_workspace_reveal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Replacement owns selected pane/view, prepared factory, and receivers; workspace/panel are weak. Dock reveal runs as a separate later executor task. Source modal differences are preserved."
+    },
+    {
+      "source_line": 1201,
+      "source_parameters": "|workspace, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "replace_terminal",
+        "begin_factory",
+        "finish_creation",
+        "finish_replacement",
+        "defer_workspace_reveal"
+      ],
+      "v_files": [
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "Replacement owns selected pane/view, prepared factory, and receivers; workspace/panel are weak. Dock reveal runs as a separate later executor task. Source modal differences are preserved."
+    },
+    {
+      "source_line": 1234,
+      "source_parameters": "|pane|",
+      "status": "translated",
+      "v_symbols": [
+        "terminal_selections"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "Selection strings are independent owning copies in pane/item order; only direct terminal items with nonempty selections contribute."
+    },
+    {
+      "source_line": 1235,
+      "source_parameters": "|item|",
+      "status": "translated",
+      "v_symbols": [
+        "terminal_selections"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "Selection strings are independent owning copies in pane/item order; only direct terminal items with nonempty selections contribute."
+    },
+    {
+      "source_line": 1244,
+      "source_parameters": "|text|",
+      "status": "translated",
+      "v_symbols": [
+        "terminal_selections"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "Selection strings are independent owning copies in pane/item order; only direct terminal items with nonempty selections contribute."
+    },
+    {
+      "source_line": 1253,
+      "source_parameters": "|workspace|",
+      "status": "translated",
+      "v_symbols": [
+        "is_enabled"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "The weak workspace upgrade fails closed; support is queried through a retained project snapshot."
+    },
+    {
+      "source_line": 1269,
+      "source_parameters": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "activate_pane_in_direction"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "Directional lookup returns a retained optional pane. Missing panel neighbor falls back to the workspace native leaf."
+    },
+    {
+      "source_line": 1330,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "v_symbols": [
+        "new_terminal_pane",
+        "can_split"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "Pane ownership is native Arc-backed. Split callbacks carry WeakPanel; project/pane/focus/menu service parents remain alive through native release. Native observer dispatch invokes local can_split/handle_pane_event/notify functions."
+    },
+    {
+      "source_line": 1343,
+      "source_parameters": "|_, _|",
+      "status": "translated",
+      "v_symbols": [
+        "new_terminal_pane",
+        "can_split"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "Pane ownership is native Arc-backed. Split callbacks carry WeakPanel; project/pane/focus/menu service parents remain alive through native release. Native observer dispatch invokes local can_split/handle_pane_event/notify functions."
+    },
+    {
+      "source_line": 1347,
+      "source_parameters": "|pane, dragged_item, _window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "new_terminal_pane",
+        "can_split"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "Pane ownership is native Arc-backed. Split callbacks carry WeakPanel; project/pane/focus/menu service parents remain alive through native release. Native observer dispatch invokes local can_split/handle_pane_event/notify functions."
+    },
+    {
+      "source_line": 1351,
+      "source_parameters": "|terminal_panel, _|",
+      "status": "translated",
+      "v_symbols": [
+        "new_terminal_pane",
+        "can_split"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "Pane ownership is native Arc-backed. Split callbacks carry WeakPanel; project/pane/focus/menu service parents remain alive through native release. Native observer dispatch invokes local can_split/handle_pane_event/notify functions."
+    },
+    {
+      "source_line": 1380,
+      "source_parameters": "|_|",
+      "status": "translated",
+      "v_symbols": [
+        "new_terminal_pane",
+        "can_split"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "Pane ownership is native Arc-backed. Split callbacks carry WeakPanel; project/pane/focus/menu service parents remain alive through native release. Native observer dispatch invokes local can_split/handle_pane_event/notify functions."
+    },
+    {
+      "source_line": 1381,
+      "source_parameters": "|toolbar, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "new_terminal_pane",
+        "can_split"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "Pane ownership is native Arc-backed. Split callbacks carry WeakPanel; project/pane/focus/menu service parents remain alive through native release. Native observer dispatch invokes local can_split/handle_pane_event/notify functions."
+    },
+    {
+      "source_line": 1390,
+      "source_parameters": "|_, _, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "new_terminal_pane",
+        "can_split"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "Pane ownership is native Arc-backed. Split callbacks carry WeakPanel; project/pane/focus/menu service parents remain alive through native release. Native observer dispatch invokes local can_split/handle_pane_event/notify functions."
+    },
+    {
+      "source_line": 1399,
+      "source_parameters": "|(_, _, terminal)|",
+      "status": "translated",
+      "v_symbols": [
+        "wait_for_terminals_tasks",
+        "advance_deferred_spawn"
+      ],
+      "v_files": [
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The input match collection retains each terminal; all wait receivers are started before polling any result, preserving join_all behavior."
+    },
+    {
+      "source_line": 1400,
+      "source_parameters": "|terminal_view, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "wait_for_terminals_tasks",
+        "advance_deferred_spawn"
+      ],
+      "v_files": [
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The input match collection retains each terminal; all wait receivers are started before polling any result, preserving join_all behavior."
+    },
+    {
+      "source_line": 1403,
+      "source_parameters": "|terminal, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "wait_for_terminals_tasks",
+        "advance_deferred_spawn"
+      ],
+      "v_files": [
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The input match collection retains each terminal; all wait receivers are started before polling any result, preserving join_all behavior."
+    },
+    {
+      "source_line": 1427,
+      "source_parameters": "|window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_failed"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The error view owns its message and focus; settings button/popover descriptors preserve labels, styles, dispatch actions and focus lifetime."
+    },
+    {
+      "source_line": 1428,
+      "source_parameters": "|context_menu, _, _|",
+      "status": "translated",
+      "v_symbols": [
+        "render_failed"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The error view owns its message and focus; settings button/popover descriptors preserve labels, styles, dispatch actions and focus lifetime."
+    },
+    {
+      "source_line": 1466,
+      "source_parameters": "|_, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_failed"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The error view owns its message and focus; settings button/popover descriptors preserve labels, styles, dispatch actions and focus lifetime."
+    },
+    {
+      "source_line": 1491,
+      "source_parameters": "|callbacks|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1499,
+      "source_parameters": "|pane|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1501,
+      "source_parameters": "||",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1521,
+      "source_parameters": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1543,
+      "source_parameters": "|div|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1545,
+      "source_parameters": "|terminal_panel, _: &ActivatePaneLeft, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1550,
+      "source_parameters": "|terminal_panel, _: &ActivatePaneRight, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1559,
+      "source_parameters": "|terminal_panel, _: &ActivatePaneUp, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1564,
+      "source_parameters": "|terminal_panel, _: &ActivatePaneDown, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1569,
+      "source_parameters": "|terminal_panel, _action: &ActivateNextPane, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1573,
+      "source_parameters": "|pane|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1581,
+      "source_parameters": "|terminal_panel, _action: &ActivatePreviousPane, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1585,
+      "source_parameters": "|pane|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1593,
+      "source_parameters": "|terminal_panel, action: &ActivatePane, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1600,
+      "source_parameters": "|terminal_panel, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1604,
+      "source_parameters": "|terminal_panel, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1620,
+      "source_parameters": "|terminal_panel, _: &SwapPaneLeft, _, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1623,
+      "source_parameters": "|terminal_panel, _: &SwapPaneRight, _, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1626,
+      "source_parameters": "|terminal_panel, _: &SwapPaneUp, _, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1629,
+      "source_parameters": "|terminal_panel, _: &SwapPaneDown, _, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1632,
+      "source_parameters": "|terminal_panel, _: &MovePaneLeft, _, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1635,
+      "source_parameters": "|terminal_panel, _: &MovePaneRight, _, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1638,
+      "source_parameters": "|terminal_panel, _: &MovePaneUp, _, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1641,
+      "source_parameters": "|terminal_panel, _: &MovePaneDown, _, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1645,
+      "source_parameters": "|terminal_panel, action: &MoveItemToPane, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1662,
+      "source_parameters": "|terminal_panel, action: &MoveItemToPaneInDirection, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1680,
+      "source_parameters": "||",
+      "status": "translated",
+      "v_symbols": [
+        "render_panel",
+        "panel_action_bindings",
+        "dispatch_panel_action",
+        "cycle_pane"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local."
+    },
+    {
+      "source_line": 1713,
+      "source_parameters": "|settings, _|",
+      "status": "translated",
+      "v_symbols": [
+        "set_position"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "The settings-update leaf consumes an owning fs clone and copied dock value; any host background writer must retain the request."
+    },
+    {
+      "source_line": 1740,
+      "source_parameters": "|settings, _|",
+      "status": "translated",
+      "v_symbols": [
+        "set_flexible_size"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "The settings-update leaf consumes an owning fs clone and copied flexible value."
+    },
+    {
+      "source_line": 1751,
+      "source_parameters": "|pane, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "set_zoomed",
+        "set_panes_zoomed"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "Each pane is retained during zoom update; notification occurs after all updates."
+    },
+    {
+      "source_line": 1764,
+      "source_parameters": "|this, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "set_active",
+        "advance_task"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/runtime.v"
+      ],
+      "ownership": "The deferred activation owns Host and WeakPanel. The later callback deliberately does not recheck active; it reads default cwd and detaches a counted shell task."
+    },
+    {
+      "source_line": 1767,
+      "source_parameters": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "set_active",
+        "advance_task"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v",
+        "terminalpanel/runtime.v"
+      ],
+      "ownership": "The deferred activation owns Host and WeakPanel. The later callback deliberately does not recheck active; it reads default cwd and detaches a counted shell task."
+    },
+    {
+      "source_line": 1785,
+      "source_parameters": "|pane|",
+      "status": "translated",
+      "v_symbols": [
+        "icon_label"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "The pane snapshot scan counts every item; count badge absence and zero both produce an absent owned Texts result."
+    },
+    {
+      "source_line": 1829,
+      "source_parameters": "|settings|",
+      "status": "translated",
+      "v_symbols": [
+        "hide_button_setting",
+        "hide_button_apply"
+      ],
+      "v_files": [
+        "terminalpanel/panel.v"
+      ],
+      "ownership": "The returned binding applies the source button=false update to mutable settings."
+    },
+    {
+      "source_line": 1845,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "v_symbols": [
+        "provider_spawn",
+        "advance_provider"
+      ],
+      "v_files": [
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The provider continuation strongly owns the panel until task exit completes, unlike ordinary weak panel jobs. It then releases the panel and maps missing terminal/completion to absent."
+    },
+    {
+      "source_line": 1847,
+      "source_parameters": "|terminal_panel, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "provider_spawn",
+        "advance_provider"
+      ],
+      "v_files": [
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The provider continuation strongly owns the panel until task exit completes, unlike ordinary weak panel jobs. It then releases the panel and maps missing terminal/completion to absent."
+    },
+    {
+      "source_line": 1855,
+      "source_parameters": "|terminal, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "provider_spawn",
+        "advance_provider"
+      ],
+      "v_files": [
+        "terminalpanel/runtime.v",
+        "terminalpanel/tasks.v"
+      ],
+      "ownership": "The provider continuation strongly owns the panel until task exit completes, unlike ordinary weak panel jobs. It then releases the panel and maps missing terminal/completion to absent."
+    },
+    {
+      "source_line": 1878,
+      "source_parameters": "|_, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_inline_assist",
+        "inline_assist_into_element",
+        "dispatch_ui_binding"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "RenderOnce consumes the button owner; independent retained focus clones feed both click and tooltip. IntoElement forwards the same consuming behavior."
+    },
+    {
+      "source_line": 1882,
+      "source_parameters": "|_window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "render_inline_assist",
+        "inline_assist_into_element",
+        "dispatch_ui_binding"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "ownership": "RenderOnce consumes the button owner; independent retained focus clones feed both click and tooltip. IntoElement forwards the same consuming behavior."
+    }
+  ],
+  "async_blocks": [
+    {
+      "source_line": 327,
+      "source_prefix": "async move {",
+      "status": "translated",
+      "v_symbols": [
+        "restore_serialized_state",
+        "advance_restore",
+        "begin_cleanup",
+        "mark_new_terminals_after_cleanup",
+        "focus_restored_panel",
+        "monotonic_ns",
+        "duration_debug",
+        "duration_decimal"
+      ],
+      "v_files": [
+        "terminalpanel/channel.v",
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false."
+    },
+    {
+      "source_line": 1093,
+      "source_prefix": "async move {",
+      "status": "translated",
+      "v_symbols": [
+        "serialize",
+        "advance_serialization"
+      ],
+      "v_files": [
+        "terminalpanel/persistence.v"
+      ],
+      "ownership": "The debounce task owns key, timer and Host, upgrades the weak panel after 50ms, retains that panel through the background write, and releases the previous task on replacement."
+    }
+  ],
+  "derives": [
+    {
+      "source_line": 1866,
+      "rust_derive": "IntoElement",
+      "status": "translated",
+      "v_symbols": [
+        "inline_assist_into_element",
+        "render_inline_assist"
+      ],
+      "v_files": [
+        "terminalpanel/render.v"
+      ],
+      "contract": "Consumes InlineAssistTabBarButton and retains focus independently for click and tooltip."
+    }
+  ],
+  "support_symbols": {
+    "v_symbols": [
+      "Delivery.clone",
+      "Delivery.drop",
+      "DeliveryCore.drop",
+      "Native.clone",
+      "Native.drop",
+      "NativeResource.drop",
+      "PanelCore.drop",
+      "Runtime.drop",
+      "Scheduler.clone",
+      "Scheduler.drop",
+      "SchedulerCore.drop",
+      "Sender.clone",
+      "Sender.drop",
+      "SenderCore.drop",
+      "Task.clone",
+      "Task.drop",
+      "TaskCore.drop",
+      "TerminalPanel.clone",
+      "TerminalPanel.drop",
+      "WeakNative.clone",
+      "WeakNative.drop",
+      "WeakPanel.clone",
+      "WeakPanel.drop",
+      "WeakTask.clone",
+      "WeakTask.drop",
+      "action_debug",
+      "action_deprecated_aliases",
+      "action_deprecation_message",
+      "action_descriptors",
+      "action_documentation",
+      "action_eq",
+      "action_has_json_schema",
+      "action_name",
+      "activate_pane_in_direction",
+      "activate_terminal_view",
+      "activation_focus_handle",
+      "activation_priority",
+      "add_center_terminal",
+      "add_terminal_shell",
+      "add_terminal_task",
+      "advance_deferred_spawn",
+      "advance_provider",
+      "advance_restore",
+      "advance_serialization",
+      "advance_split",
+      "advance_task",
+      "apply_tab_bar_buttons",
+      "assistant_enabled",
+      "begin_cleanup",
+      "begin_factory",
+      "build_action",
+      "call",
+      "can_split",
+      "cancel_delivery",
+      "cancel_task",
+      "clone_action",
+      "clone_delivery",
+      "clone_native",
+      "clone_panel",
+      "clone_scheduler",
+      "clone_sender",
+      "clone_task",
+      "clone_weak_native",
+      "clone_weak_panel",
+      "clone_weak_task",
+      "close_scheduler",
+      "create_terminal_view",
+      "cycle_pane",
+      "default_log",
+      "default_size",
+      "default_toggle",
+      "default_toggle_focus",
+      "defer_workspace_reveal",
+      "delivery_outcome",
+      "detach",
+      "dispatch_panel_action",
+      "dispatch_ui_binding",
+      "downgrade_native",
+      "downgrade_panel",
+      "downgrade_task",
+      "drain_cancellations",
+      "duration_debug",
+      "duration_decimal",
+      "effect",
+      "example_summary",
+      "failed_focus_handle",
+      "failed_tab_content_text",
+      "failed_task",
+      "finish_cancellation",
+      "finish_center_creation",
+      "finish_creation",
+      "finish_dock_creation",
+      "finish_pending_terminal",
+      "finish_replacement",
+      "finish_restoration",
+      "finish_restore_task",
+      "focus_pane",
+      "focus_restored_panel",
+      "handle_pane_event",
+      "has_flexible_size",
+      "has_no_terminals",
+      "hide_button_apply",
+      "hide_button_setting",
+      "icon",
+      "icon_label",
+      "icon_tooltip",
+      "init",
+      "inline_assist_into_element",
+      "insert_failed_terminal",
+      "is_enabled",
+      "is_enabled_in_workspace",
+      "is_zoomed",
+      "load",
+      "mark_new_terminals_after_cleanup",
+      "menu_action",
+      "missing_call",
+      "missing_debug_string",
+      "missing_factory",
+      "missing_poll",
+      "missing_release",
+      "missing_shell_build",
+      "monotonic_ns",
+      "move_pane_to_border",
+      "native_strong_count",
+      "new_channel",
+      "new_hosted_native",
+      "new_native",
+      "new_pane_with_active_terminal",
+      "new_scheduler",
+      "new_static_native",
+      "new_task",
+      "new_terminal",
+      "new_terminal_menu",
+      "new_terminal_pane",
+      "notify",
+      "one_native",
+      "open_terminal",
+      "pane_snapshot",
+      "panel_action_bindings",
+      "panel_focus_handle",
+      "panel_host",
+      "panel_key",
+      "panel_new",
+      "panel_pane",
+      "panel_snapshot",
+      "panes",
+      "pending_from_reply",
+      "persistent_name",
+      "poll_pending",
+      "poll_runtime",
+      "poll_task",
+      "position",
+      "position_is_valid",
+      "prepare_task_for_spawn",
+      "project_snapshot",
+      "provider_spawn",
+      "queue_cancellation",
+      "ready_task",
+      "release_native_resource",
+      "release_runtime",
+      "release_task_core",
+      "render_failed",
+      "render_inline_assist",
+      "render_panel",
+      "render_tab_bar_buttons",
+      "render_tab_bar_buttons_with_assistant",
+      "replace_terminal",
+      "require_host",
+      "restore_serialized_state",
+      "reveal_creation",
+      "save_task",
+      "send_outcome",
+      "serialization_key",
+      "serialize",
+      "set_active",
+      "set_assistant_enabled",
+      "set_flexible_size",
+      "set_panes_zoomed",
+      "set_position",
+      "set_zoomed",
+      "spawn_in_new_terminal",
+      "spawn_pending_terminal",
+      "spawn_task",
+      "split_menu",
+      "start_restore",
+      "starts_open",
+      "supports_flexible_size",
+      "swap_pane_in_direction",
+      "task_outcome",
+      "task_snapshot",
+      "terminal_selections",
+      "terminals_for_task",
+      "toggle_action",
+      "upgrade_native",
+      "upgrade_panel",
+      "upgrade_task",
+      "wait_for_terminals_tasks",
+      "workspace_created",
+      "workspace_new_terminal",
+      "workspace_open_terminal",
+      "workspace_snapshot",
+      "workspace_toggle"
+    ],
+    "v_files": [
+      "terminalpanel/cancellation.v",
+      "terminalpanel/channel.v",
+      "terminalpanel/ownership.v",
+      "terminalpanel/panel.v",
+      "terminalpanel/persistence.v",
+      "terminalpanel/render.v",
+      "terminalpanel/runtime.v",
+      "terminalpanel/tasks.v"
+    ]
+  },
+  "ownership_adaptations": {
+    "55": "Observer registration owns action metadata. Invocation borrows the live workspace; Toggle/ToggleFocus check terminal support locally before dispatch.",
+    "122": "The render callback captures the assistant boolean. Rendered menus retain focus and actual context-menu native owners; inline-assist click and tooltip each retain focus. Event targets are weak panel handles.",
+    "229": "The optional key owns independent Rust-debug-formatted strings; database id is preferred over session id. Exact std::fmt::Debug is a typed host leaf.",
+    "237": "Load returns a strong panel and installs a strong provider; the stored restoration continuation targets the panel/workspace weakly and owns pending receivers and Host context.",
+    "277": "Pane snapshots are retained owners during the local scan. Default-shell tasks own their captured factory values and retain only weak panel/workspace targets.",
+    "311": "Restoration owns the read/deserialize/cleanup receivers and key/alive-ID snapshots. Workspace and panel stay weak; cleanup rescans after await. Fatal standalone errors propagate; only load catches them and finishes restoration with false.",
+    "428": "Synchronous event branches borrow the pane. Detached clone/empty splits own the source pane and child task, and target the panel weakly. Move split consumes the taken item before workspace lookup.",
+    "545": "The continuation strongly retains project and captured terminal view, weakly retains workspace/panel, copies database id and zoom, and owns the cwd snapshot. It resolves the view current terminal when the factory starts.",
+    "624": "Optional panel lookup is represented by Panels; absent panels are a source no-op. Open tasks are transferred to the detached executor.",
+    "647": "Deferred runs own prepared task, remaining matched terminal/view/pane owners, selected view/pane, native wait receivers, and a true one-shot sender. Same-ID replacement drops the old task. The independent receiver retains delivered outcomes after sender destruction.",
+    "729": "The consumed prepared task is copied into the chosen factory; native creation is asynchronous and captures remain owned until completion.",
+    "750": "The center path works without a panel; the dock path checks optional panel presence after center eligibility. Detached tasks own local/cwd factory captures.",
+    "795": "Matching terminal views and panes are retained, then stably sorted by view entity id. The caller pops the final match; the remaining owner collection alone is waited.",
+    "837": "The activation request temporarily retains the pane and borrows scalar index/focus flags.",
+    "850": "Center creation weakly retains the project until invocation and workspace through completion. A native terminal owner is retained while the view is constructed; its returned handle is weak.",
+    "896": "A counted task owns prepared task/project/factory/native receiver and Host while panel/workspace remain weak. Modal state is read after creation, immediately before insertion.",
+    "947": "A counted shell task owns cwd/local settings and receiver. Failed startup creates an owned error item using the current pane focus; success observes modal state after creation.",
+    "1019": "TaskCore destruction invokes a normal ownership-checked cleanup function. It schedules an owned weak-target cancellation callback for the next executor turn, which upgrades only to saturating-decrement once; normal completion disarms cancellation, decrements, and serializes success.",
+    "1060": "The mutable shared panel state is locked only for saturating subtraction; notify follows mutation.",
+    "1065": "The debounce task owns key, timer and Host, upgrades the weak panel after 50ms, retains that panel through the background write, and releases the previous task on replacement.",
+    "1111": "Replacement owns selected pane/view, prepared factory, and receivers; workspace/panel are weak. Dock reveal runs as a separate later executor task. Source modal differences are preserved.",
+    "1216": "Read-only functions retain a bounded state/pane snapshot and return copied scalars.",
+    "1224": "The Rust borrowed pane collection is lowered to a retained owning Natives snapshot; callers never receive an unenforced borrowed view.",
+    "1229": "Selection strings are independent owning copies in pane/item order; only direct terminal items with nonempty selections contribute.",
+    "1250": "The weak workspace upgrade fails closed; support is queried through a retained project snapshot.",
+    "1256": "Directional lookup returns a retained optional pane. Missing panel neighbor falls back to the workspace native leaf.",
+    "1276": "Directional lookup owns the destination through swap and notify.",
+    "1287": "The move-to-border leaf preserves the source unwrap contract; notify occurs only on a changed group.",
+    "1322": "Pane ownership is native Arc-backed. Split callbacks carry WeakPanel; project/pane/focus/menu service parents remain alive through native release. Native observer dispatch invokes local can_split/handle_pane_event/notify functions.",
+    "1395": "The input match collection retains each terminal; all wait receivers are started before polling any result, preserving join_all behavior.",
+    "1421": "The error view owns its message and focus; settings button/popover descriptors preserve labels, styles, dispatch actions and focus lifetime.",
+    "1488": "The search-action registrar is cloned whole and extended. Its fields, captures, children and bindings survive. Panel action callbacks target weak panels; navigation/scalar decisions are local.",
+    "1685": "Focus accessors return retained Arc owners; hosted focus/menu owners keep their service context alive after panel and Host destruction.",
+    "1707": "The settings-update leaf consumes an owning fs clone and copied dock value; any host background writer must retain the request.",
+    "1739": "The settings-update leaf consumes an owning fs clone and copied flexible value.",
+    "1749": "Each pane is retained during zoom update; notification occurs after all updates.",
+    "1758": "The deferred activation owns Host and WeakPanel. The later callback deliberately does not recheck active; it reads default cwd and detaches a counted shell task.",
+    "1777": "The pane snapshot scan counts every item; count badge absence and zero both produce an absent owned Texts result.",
+    "1828": "The returned binding applies the source button=false update to mutable settings.",
+    "1838": "The provider continuation strongly owns the panel until task exit completes, unlike ordinary weak panel jobs. It then releases the panel and maps missing terminal/completion to absent.",
+    "1872": "RenderOnce consumes the button owner; independent retained focus clones feed both click and tooltip. IntoElement forwards the same consuming behavior."
+  },
+  "trait_contracts": [
+    "Focusable retained focus clones",
+    "EventEmitter unit and PanelEvent marker contracts",
+    "Panel settings and status metadata",
+    "Render/RenderOnce owning descriptor trees",
+    "TerminalProvider strong panel through task exit"
+  ]
+}

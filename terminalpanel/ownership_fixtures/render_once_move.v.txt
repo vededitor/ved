@@ -1,0 +1,8 @@
+module main
+import terminalpanel
+fn main() {
+	button := terminalpanel.InlineAssistTabBarButton{}
+	element := terminalpanel.inline_assist_into_element(button)
+	println(button.focus.len) // expected ownership error
+	println(element.id)
+}

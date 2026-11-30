@@ -1,0 +1,43 @@
+module main
+import terminalpanel
+__global released int
+__global host_alive bool
+fn release(kind terminalpanel.NativeKind, _ u64) {
+	if kind == .host { host_alive = false } else { assert host_alive }
+	released++
+}
+fn returned_focus() terminalpanel.Native {
+	host_alive = true
+	service := terminalpanel.new_static_native(1, .host, release)
+	focus := terminalpanel.new_hosted_native(2, .focus, release, &service)
+	return focus
+}
+fn positive_owners() terminalpanel.WeakNative {
+	focus := returned_focus()
+	borrowed := &focus
+	assert borrowed.id == 2 && host_alive
+	copy := terminalpanel.clone_native(&focus)
+	assert terminalpanel.native_strong_count(&focus) == 2
+	button := terminalpanel.InlineAssistTabBarButton{ focus: [terminalpanel.clone_native(&copy)] }
+	element := terminalpanel.inline_assist_into_element(button)
+	assert element.id == 'terminal_inline_assistant'
+	return terminalpanel.downgrade_native(&focus)
+}
+fn positive_task() {
+	mut runtime := terminalpanel.Runtime{}
+	task := terminalpanel.ready_task(terminalpanel.Outcome{ kind: .success }, mut runtime)
+	terminalpanel.detach(task, mut runtime)
+	terminalpanel.poll_runtime(mut runtime)
+	assert runtime.detached.len == 0
+	source := terminalpanel.SpawnTask{ id: 'source'.to_owned(), command: ['echo'.to_owned()] }
+	copy := source.clone()
+	assert copy.id == source.id
+}
+fn main() {
+	weak := positive_owners()
+	owners := terminalpanel.upgrade_native(&weak)
+	assert owners.values.len == 0
+	assert released == 2 && !host_alive
+	positive_task()
+	println('terminalpanel ownership positive: borrowed/cloned owners, consuming RenderOnce and Task, service-parent lifetime, weak expiry; 2 native final releases')
+}

@@ -1,0 +1,8 @@
+module main
+import randomizedelementtree as r
+fn main() {
+ mut snapshot := r.Snapshot{}
+ borrowed := &snapshot
+ snapshot = r.Snapshot{} // expected ownership error
+ _ = r.snapshot_descendant_count(borrowed)
+}

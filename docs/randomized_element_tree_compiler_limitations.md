@@ -1,0 +1,20 @@
+# Randomized element tree: ownership lowering and validation scope
+
+The module requires the actual V `-ownership` mode from unmodified source `bcc7f9b287e07a8f2dbaaeed4b01c659445840a4`. Ownership compiler SHA256 is `9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736`; the authoritative ownership document SHA256 is `a4529731125578331ba9428c4a22691b96b7f1a70f6bd4c8292948a717bbf1fd`. No compiler source, generated C, ownership diagnostic or sanitizer option was patched.
+
+Production operations are ordinary functions with explicit borrowed, mutable or consuming parameters. IClone/Drop methods are small trait hooks. Owning optional outputs use zero-or-one aggregate arrays; scalar options remain ordinary V options. Map reads use membership checks and independent clones. Consuming builders and snapshot constructors clone outgoing owned fields to avoid the previously measured partial-transfer cleanup defect. Required custom Drop hooks are marked used so ordinary test builds retain the hooks referenced by generic Arc cleanup.
+
+Two concrete compiler findings influenced this module:
+
+1. A source-shaped `Path` owner popped from a stack and followed by appending another owning path produced a false moved-value diagnostic on the stack's old element storage. `node_paths` clones the last path and deletes the stack entry before pushing child paths. The depth-first ordering and path contents are unchanged.
+2. Native owners declared in conditional rendering/list branches produced a generated-C cleanup referencing `native` outside its lexical scope. Scroll attachment, uniform-list construction and ordinary-list construction now live in ordinary helper functions. Native handles are cloned into the owning plan and their local owners are destroyed within those functions. Both the native C build and exact final-release regressions validate this form.
+
+These follow the repository's earlier measured restrictions on owning Options, map guards, imported owning method returns, temporary borrows, field transfers and custom descendant cleanup. Shared data/registry destructors explicitly clear maps and arrays while locked. Entity destruction releases the native entity, weak registry, shared data and retained Host in safe order. Every native child from a Host/RNG factory retains its parent context in its own Arc container, independent of surrounding field destruction order.
+
+The source's borrowed recursive node/vector APIs are lowered to ordered live-node arenas and checked scalar indices. Public getters return independent owners rather than relying on the pinned compiler's incomplete returned-reference enforcement. Negative fixtures test direct whole-owner borrows, where checking is enforceable. The ownership gate requires the intended file and line plus the specific moved/borrowed diagnostic; an unrelated module failure cannot pass it.
+
+All source bodies must compile with `-ownership -enable-globals -nocache -no-parallel -no-skip-unused -shared`. Plain `-shared` can prune unused functions and is insufficient. The final record recursively collects every mapped function/macro/closure/derive symbol and verifies it with `nm -a --defined-only`.
+
+The sanitizer gate uses GCC, `-gc none`, `-g`, frame pointers, no PIE and `ASAN_OPTIONS=detect_leaks=0:halt_on_error=1`, and rejects guarded `double .*free` diagnostics even if the process exits 0. This validates invalid accesses and frees in the exercised paths; it is not a general allocation-leak audit. V standard-library bodies retain their documented GC allocation policy. Exact native acquisition/final-release counters are separate, and every release callback additionally checks that its required context is still live. The final validation record records source and binary hashes so subsequent execution can verify the tested artifact rather than trusting a pathname.
+
+The adapter guide explains the deliberate performance changes and the remaining actual GPUI/StdRng/primitive Rust Debug leaf integrations. The synthetic test stream is not presented as Rust StdRng compatibility.

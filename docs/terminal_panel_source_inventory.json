@@ -1,0 +1,615 @@
+{
+  "file": "crates/terminal_view/src/terminal_panel.rs",
+  "production_last_line": 1887,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "init",
+      "source_line": 55,
+      "end_line": 75,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "new",
+      "source_line": 93,
+      "end_line": 113,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "set_assistant_enabled",
+      "source_line": 115,
+      "end_line": 120,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "apply_tab_bar_buttons",
+      "source_line": 122,
+      "end_line": 227,
+      "test_only": false,
+      "body_comments": [
+        "// We want the focus to go back to terminal panel once task modal is dismissed,",
+        "// hence we focus that first. Otherwise, we'd end up without a focused element, as",
+        "// context menu will be gone the moment we spawn the modal."
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "serialization_key",
+      "source_line": 229,
+      "end_line": 235,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "load",
+      "source_line": 237,
+      "end_line": 275,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "finish_restoration",
+      "source_line": 277,
+      "end_line": 309,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "restore_serialized_state",
+      "source_line": 311,
+      "end_line": 426,
+      "test_only": false,
+      "body_comments": [
+        "// Since panels/docks are loaded outside from the workspace, we cleanup here, instead of through the workspace."
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "handle_pane_event",
+      "source_line": 428,
+      "end_line": 543,
+      "test_only": false,
+      "body_comments": [
+        "// The workspace only emits item events for its center panes, so",
+        "// forward them for the terminal panel's panes too, letting",
+        "// listeners like the tab switcher see terminals being closed."
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "new_pane_with_active_terminal",
+      "source_line": 545,
+      "end_line": 622,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "open_terminal",
+      "source_line": 624,
+      "end_line": 645,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "spawn_task",
+      "source_line": 647,
+      "end_line": 727,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "spawn_in_new_terminal",
+      "source_line": 729,
+      "end_line": 748,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "new_terminal",
+      "source_line": 750,
+      "end_line": 793,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "terminals_for_task",
+      "source_line": 795,
+      "end_line": 835,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "activate_terminal_view",
+      "source_line": 837,
+      "end_line": 848,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "add_center_terminal",
+      "source_line": 850,
+      "end_line": 894,
+      "test_only": false,
+      "body_comments": [
+        "// Don't steal focus from an open modal (e.g. the command palette):",
+        "// a background terminal can finish starting up after the user has",
+        "// moved on, and focusing it would dismiss whatever they opened."
+      ]
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "add_terminal_task",
+      "source_line": 896,
+      "end_line": 945,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "add_terminal_shell",
+      "source_line": 947,
+      "end_line": 1017,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "spawn_pending_terminal",
+      "source_line": 1019,
+      "end_line": 1058,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "finish_pending_terminal",
+      "source_line": 1060,
+      "end_line": 1063,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "serialize",
+      "source_line": 1065,
+      "end_line": 1109,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "replace_terminal",
+      "source_line": 1111,
+      "end_line": 1214,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "has_no_terminals",
+      "source_line": 1216,
+      "end_line": 1218,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "assistant_enabled",
+      "source_line": 1220,
+      "end_line": 1222,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "panes",
+      "source_line": 1224,
+      "end_line": 1227,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "terminal_selections",
+      "source_line": 1229,
+      "end_line": 1248,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "is_enabled",
+      "source_line": 1250,
+      "end_line": 1254,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "activate_pane_in_direction",
+      "source_line": 1256,
+      "end_line": 1274,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "swap_pane_in_direction",
+      "source_line": 1276,
+      "end_line": 1285,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalPanel",
+      "rust_name": "move_pane_to_border",
+      "source_line": 1287,
+      "end_line": 1295,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "prepare_task_for_spawn",
+      "source_line": 1298,
+      "end_line": 1316,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_enabled_in_workspace",
+      "source_line": 1318,
+      "end_line": 1320,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "new_terminal_pane",
+      "source_line": 1322,
+      "end_line": 1393,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "wait_for_terminals_tasks",
+      "source_line": 1395,
+      "end_line": 1407,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Focusable for FailedToSpawnTerminal",
+      "rust_name": "focus_handle",
+      "source_line": 1415,
+      "end_line": 1417,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Render for FailedToSpawnTerminal",
+      "rust_name": "render",
+      "source_line": 1421,
+      "end_line": 1472,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl workspace::Item for FailedToSpawnTerminal",
+      "rust_name": "tab_content_text",
+      "source_line": 1480,
+      "end_line": 1482,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Render for TerminalPanel",
+      "rust_name": "render",
+      "source_line": 1488,
+      "end_line": 1681,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Focusable for TerminalPanel",
+      "rust_name": "focus_handle",
+      "source_line": 1685,
+      "end_line": 1687,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "activation_focus_handle",
+      "source_line": 1691,
+      "end_line": 1693,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "position",
+      "source_line": 1695,
+      "end_line": 1697,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "position_is_valid",
+      "source_line": 1699,
+      "end_line": 1701,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "starts_open",
+      "source_line": 1703,
+      "end_line": 1705,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "set_position",
+      "source_line": 1707,
+      "end_line": 1721,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "default_size",
+      "source_line": 1723,
+      "end_line": 1729,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "supports_flexible_size",
+      "source_line": 1731,
+      "end_line": 1733,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "has_flexible_size",
+      "source_line": 1735,
+      "end_line": 1737,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "set_flexible_size",
+      "source_line": 1739,
+      "end_line": 1743,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "is_zoomed",
+      "source_line": 1745,
+      "end_line": 1747,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "set_zoomed",
+      "source_line": 1749,
+      "end_line": 1756,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "set_active",
+      "source_line": 1758,
+      "end_line": 1775,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "icon_label",
+      "source_line": 1777,
+      "end_line": 1792,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "persistent_name",
+      "source_line": 1794,
+      "end_line": 1796,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "panel_key",
+      "source_line": 1798,
+      "end_line": 1800,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "icon",
+      "source_line": 1802,
+      "end_line": 1810,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "icon_tooltip",
+      "source_line": 1812,
+      "end_line": 1814,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "toggle_action",
+      "source_line": 1816,
+      "end_line": 1818,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "pane",
+      "source_line": 1820,
+      "end_line": 1822,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "activation_priority",
+      "source_line": 1824,
+      "end_line": 1826,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Panel for TerminalPanel",
+      "rust_name": "hide_button_setting",
+      "source_line": 1828,
+      "end_line": 1832,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl workspace::TerminalProvider for TerminalProvider",
+      "rust_name": "spawn",
+      "source_line": 1838,
+      "end_line": 1863,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RenderOnce for InlineAssistTabBarButton",
+      "rust_name": "render",
+      "source_line": 1872,
+      "end_line": 1885,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Toggles the terminal panel.",
+      "line": 48
+    },
+    {
+      "text": "/// Toggles focus on the terminal panel.",
+      "line": 50
+    },
+    {
+      "text": "// We want the focus to go back to terminal panel once task modal is dismissed,",
+      "line": 163
+    },
+    {
+      "text": "// hence we focus that first. Otherwise, we'd end up without a focused element, as",
+      "line": 164
+    },
+    {
+      "text": "// context menu will be gone the moment we spawn the modal.",
+      "line": 165
+    },
+    {
+      "text": "// Since panels/docks are loaded outside from the workspace, we cleanup here, instead of through the workspace.",
+      "line": 359
+    },
+    {
+      "text": "// The workspace only emits item events for its center panes, so",
+      "line": 438
+    },
+    {
+      "text": "// forward them for the terminal panel's panes too, letting",
+      "line": 439
+    },
+    {
+      "text": "// listeners like the tab switcher see terminals being closed.",
+      "line": 440
+    },
+    {
+      "text": "/// Create a new Terminal in the current working directory or the user's home directory",
+      "line": 750
+    },
+    {
+      "text": "// Don't steal focus from an open modal (e.g. the command palette):",
+      "line": 880
+    },
+    {
+      "text": "// a background terminal can finish starting up after the user has",
+      "line": 881
+    },
+    {
+      "text": "// moved on, and focusing it would dismiss whatever they opened.",
+      "line": 882
+    },
+    {
+      "text": "/// Returns all panes in the terminal panel.",
+      "line": 1224
+    },
+    {
+      "text": "/// Returns all non-empty terminal selections from all terminal views in all panes.",
+      "line": 1229
+    },
+    {
+      "text": "/// Prepares a `SpawnInTerminal` by computing the command, args, and command_label",
+      "line": 1298
+    },
+    {
+      "text": "/// based on the shell configuration. This is a pure function that can be tested",
+      "line": 1299
+    },
+    {
+      "text": "/// without spawning actual terminals.",
+      "line": 1300
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1887
+    }
+  ],
+  "production_lines": 1887,
+  "production_bytes": 72282,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1888,
+      "end_line": 3446
+    }
+  ]
+}

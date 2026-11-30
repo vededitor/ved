@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import remoteservers
+fn main() {
+ owner := remoteservers.Action{kind: .cancel}
+ remoteservers.consume_action(owner)
+ println(owner.kind) // expected ownership error
+}

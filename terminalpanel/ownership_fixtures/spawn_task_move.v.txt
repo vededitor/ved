@@ -1,0 +1,8 @@
+module main
+import terminalpanel
+fn main() {
+	task := terminalpanel.SpawnTask{ id: 'build'.to_owned(), command: ['make'.to_owned()] }
+	taken := task
+	println(task.id) // expected ownership error
+	drop_owned(taken)
+}

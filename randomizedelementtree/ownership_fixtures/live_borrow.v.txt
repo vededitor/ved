@@ -1,0 +1,9 @@
+module main
+import randomizedelementtree as r
+fn consume(value r.Snapshot) { _ = r.snapshot_descendant_count(&value) }
+fn main() {
+ snapshot := r.Snapshot{}
+ borrowed := &snapshot
+ consume(snapshot) // expected ownership error
+ _ = r.snapshot_descendant_count(borrowed)
+}

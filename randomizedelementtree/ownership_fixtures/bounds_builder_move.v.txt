@@ -1,0 +1,7 @@
+module main
+import randomizedelementtree as r
+fn main() {
+ bounds := r.bounds_new(r.IntRange{start: 0, end: 1})
+ other := r.bounds_with_topologies(bounds, [r.Topology.deep])
+ _ = r.bounds_equal(&bounds, &other) // expected ownership error
+}

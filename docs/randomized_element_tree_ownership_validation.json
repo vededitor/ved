@@ -1,0 +1,96 @@
+{
+  "compiler_source_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/home/agent/.codex/skills/remote-skills/.tmp-zed-workspace-2a6752597684/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "randomizedelementtree/ownership_fixtures/snapshot_move.v.txt",
+      "diagnostic_file": "build/randomized_element_tree/ownership/snapshot_move.v",
+      "line": 7,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "013522992c9f119747cb730609250db1e8513cea8ee693a3283f9c5a9dcd5a5c"
+    },
+    {
+      "fixture": "randomizedelementtree/ownership_fixtures/bounds_builder_move.v.txt",
+      "diagnostic_file": "build/randomized_element_tree/ownership/bounds_builder_move.v",
+      "line": 6,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "aef913e93558f88cfd756ba5c897414460c8b118650a5617d886820b5b35b6a9"
+    },
+    {
+      "fixture": "randomizedelementtree/ownership_fixtures/live_borrow.v.txt",
+      "diagnostic_file": "build/randomized_element_tree/ownership/live_borrow.v",
+      "line": 7,
+      "expected": "cannot move .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "f90e3e50d62b063821e383da6687dc057965d7d5a653d683a6f9fd71f2763893"
+    },
+    {
+      "fixture": "randomizedelementtree/ownership_fixtures/reassign_borrow.v.txt",
+      "diagnostic_file": "build/randomized_element_tree/ownership/reassign_borrow.v",
+      "line": 6,
+      "expected": "cannot assign .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "33a86c772f3f4c9a16ac810b62ff3935ab7f82c904c357c2835385ef971df05d"
+    },
+    {
+      "fixture": "randomizedelementtree/ownership_fixtures/native_move.v.txt",
+      "diagnostic_file": "build/randomized_element_tree/ownership/native_move.v",
+      "line": 8,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "a9d3cc4812515396104ddad71e6a2c78f93fd5dfd07abe37ea23abba7f1c1cdb"
+    },
+    {
+      "fixture": "randomizedelementtree/ownership_fixtures/plan_move.v.txt",
+      "diagnostic_file": "build/randomized_element_tree/ownership/plan_move.v",
+      "line": 7,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "4df2142a57fe672d9d07f0bd384b681341c4a4bcba39d20be0b94da1799b60d9"
+    },
+    {
+      "fixture": "randomizedelementtree/ownership_fixtures/rng_move.v.txt",
+      "diagnostic_file": "build/randomized_element_tree/ownership/rng_move.v",
+      "line": 6,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "d981af43b2cc460b8ff7b5ede172cd06398f59cd366347d5771a83db1e6affb6"
+    },
+    {
+      "fixture": "randomizedelementtree/ownership_fixtures/entity_move.v.txt",
+      "diagnostic_file": "build/randomized_element_tree/ownership/entity_move.v",
+      "line": 6,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "268ecbecddd97fed54bcc2f9b426cb8e0c98ff7f81718afd68c68e2ea5bb4ddc"
+    }
+  ],
+  "positive_control": {
+    "fixture": "randomizedelementtree/ownership_fixtures/positive.v.txt",
+    "binary": "build/randomized_element_tree/ownership/positive",
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "ownership positive passed; native acquired=3 released=3; parent context live at release",
+    "binary_sha256": "d0ec137c03a6843f9e1d8ad75735d28a1d28d7de575225ee24dcc7ff3d8e637d"
+  },
+  "scope": "Real ownership-mode rejection at the intended file and line, plus successful cloning/borrowing/builders/Arc-Weak release."
+}

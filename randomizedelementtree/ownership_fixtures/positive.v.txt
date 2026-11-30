@@ -1,0 +1,46 @@
+module main
+import randomizedelementtree as r
+
+__global (
+ released int
+ live [4]bool
+)
+fn release(id u64) {
+ assert live[id]
+ if id == 2 { assert live[1] }
+ live[id] = false
+ released += 1
+}
+fn consume_snapshot(snapshot r.Snapshot) { assert r.snapshot_descendant_count(&snapshot) == 0 }
+fn consume_plan(plan r.RenderPlan) { assert plan.natives.len == 1 }
+fn scenario() {
+ live[1] = true
+ original := r.new_native(1, release)
+ clone := r.clone_native(&original)
+ assert r.native_strong_count(&original) == 2
+ live[2] = true
+ child := r.native_with_parent(2, release, &original)
+ consume_plan(r.RenderPlan{natives: [r.clone_native(&child)]})
+ assert released == 0
+ snapshot := r.Snapshot{}
+ borrow := &snapshot
+ assert r.snapshot_descendant_count(borrow) == 0
+ consume_snapshot(r.snapshot_clone(&snapshot))
+ bounds := r.bounds_with_topologies(r.bounds_new(r.IntRange{0, 2}), [r.Topology.deep])
+ assert bounds.topologies == [r.Topology.deep]
+ assert r.native_strong_count(&clone) == 3
+}
+fn expired_weak() r.WeakNative {
+ live[3] = true
+ native := r.new_native(3, release)
+ return r.downgrade_native(&native)
+}
+fn main() {
+ scenario()
+ assert released == 2
+ weak := expired_weak()
+ upgraded := r.upgrade_native(&weak)
+ assert upgraded.values.len == 0
+ assert released == 3
+ println('ownership positive passed; native acquired=3 released=3; parent context live at release')
+}

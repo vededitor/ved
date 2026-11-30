@@ -1,0 +1,110 @@
+{
+  "compiler_source_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/home/agent/.codex/skills/remote-skills/.tmp-zed-workspace-2a6752597684/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "columns": [
+        10
+      ],
+      "fixture": "remoteservers/ownership_fixtures/lease_move.v.txt",
+      "diagnostic_file": "build/remote_servers/ownership/lease_move.v",
+      "line": 6,
+      "column": 10,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "98b64ba518f1ae99742b84b2beee2d2a98c5e52c362df31e0444686f4b54381f",
+      "log_sha256": "4c29a68774b9baa7b048cbb888c8b5501015559323bcfe2207632318498cd2bc"
+    },
+    {
+      "columns": [
+        10
+      ],
+      "fixture": "remoteservers/ownership_fixtures/action_move.v.txt",
+      "diagnostic_file": "build/remote_servers/ownership/action_move.v",
+      "line": 7,
+      "column": 10,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "702db893f5f5fae463d958a5c65e6be98a3fe791bbefd398da36f9fe55aa8131",
+      "log_sha256": "82beff2d026a1743fd835ec143ce2269867c0635eae497c8dab11b95e13d6a07"
+    },
+    {
+      "columns": [
+        25,
+        26
+      ],
+      "fixture": "remoteservers/ownership_fixtures/modal_move.v.txt",
+      "diagnostic_file": "build/remote_servers/ownership/modal_move.v",
+      "line": 6,
+      "column": 26,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "da8fda021481d77b0f3be8222f72b3da6d92effd63626a630701f098f940fe9d",
+      "log_sha256": "bdcbcba8775ca28aa075185a123c6c7cdd92688f5b99a0cbc03480bc6bb602db"
+    },
+    {
+      "columns": [
+        10
+      ],
+      "fixture": "remoteservers/ownership_fixtures/task_move.v.txt",
+      "diagnostic_file": "build/remote_servers/ownership/task_move.v",
+      "line": 7,
+      "column": 10,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "08ad3257d5ef3d12c48c4a7dd2e0605afdc9621868dbcec62676a59c486f79ba",
+      "log_sha256": "b8c8770147e22ae2510d2c01ab604abb53bb1adf0291490bb0557fe5a47fae82"
+    },
+    {
+      "columns": [
+        30
+      ],
+      "fixture": "remoteservers/ownership_fixtures/live_borrow.v.txt",
+      "diagnostic_file": "build/remote_servers/ownership/live_borrow.v",
+      "line": 6,
+      "column": 30,
+      "expected": "cannot move .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "e2e5d200df24ca37e6ca74009a4786502c2e8039c53fa65fa21dd5ef8f0ba953",
+      "log_sha256": "92fa5c1484e8aca06b83c0d88ebf511ba7a37d8061632721d9b2c73b811e9ebe"
+    },
+    {
+      "columns": [
+        74
+      ],
+      "fixture": "remoteservers/ownership_fixtures/reassign_borrow.v.txt",
+      "diagnostic_file": "build/remote_servers/ownership/reassign_borrow.v",
+      "line": 7,
+      "column": 74,
+      "expected": "cannot assign .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "5fe8e6a1d5e87cc032530a6f52bf9a948f7ced92d3f549fd1f9eafca1c6812ac",
+      "log_sha256": "20f53b07f6065d52908e6582860aeef3377df42b4ceda5f8a1dc06367fb2fe51"
+    }
+  ],
+  "positive_control": {
+    "fixture": "remoteservers/ownership_fixtures/positive.v.txt",
+    "binary": "build/remote_servers/ownership/positive",
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "positive ownership control: 2 acquisitions, 2 final releases; clone/borrow/move/weak/context order verified",
+    "binary_sha256": "7fee7fc962d7735443997d0874dcb6911ae808cab30cc9332a2a87bd5124adc7",
+    "source_sha256": "56593b2b04977fb04962012cd1d12aa6e11847635ae8199d2471caf9cc21b31e"
+  },
+  "scope": "Actual ownership-mode move/borrow rejection at intended file, line and reported column, with no unrelated errors. Positive native owner/Arc-Weak/returned callback-context control."
+}

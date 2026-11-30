@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import remoteservers
+fn invalid(owner remoteservers.Lease) {
+ borrowed := &owner
+ remoteservers.consume_lease(owner) // expected ownership error
+ println(borrowed.id)
+}
+fn main() {}

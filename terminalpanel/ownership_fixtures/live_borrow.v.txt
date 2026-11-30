@@ -1,0 +1,10 @@
+module main
+import terminalpanel
+fn release(_ terminalpanel.NativeKind, _ u64) {}
+fn main() {
+	owner := terminalpanel.new_static_native(1, .terminal, release)
+	borrowed := &owner
+	taken := owner // expected ownership error
+	println(borrowed.id)
+	drop_owned(taken)
+}

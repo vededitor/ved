@@ -1,0 +1,1653 @@
+{
+  "source": "crates/gpui/src/randomized_element_tree.rs",
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! A seeded, mutable element tree for benchmarks and tests of GPUI rendering.",
+      "marker": "randomized_element_tree.rs:L1:C001",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 19,
+      "text": "/// Dispatched to no one: the action generated elements register handlers for. Not",
+      "marker": "randomized_element_tree.rs:L19:C002",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 20,
+      "text": "/// registered, so builds that enable `bench-support` through feature unification (such as",
+      "marker": "randomized_element_tree.rs:L20:C003",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 21,
+      "text": "/// the workspace's tests) don't gain an action namespace.",
+      "marker": "randomized_element_tree.rs:L21:C004",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 26,
+      "text": "/// The initial shape generated for a randomized element tree.",
+      "marker": "randomized_element_tree.rs:L26:C005",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 29,
+      "text": "/// Every generated element is a direct child of the root.",
+      "marker": "randomized_element_tree.rs:L29:C006",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 31,
+      "text": "/// Every generated element is the child of the previous element.",
+      "marker": "randomized_element_tree.rs:L31:C007",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 33,
+      "text": "/// Generated elements choose parents throughout the existing tree.",
+      "marker": "randomized_element_tree.rs:L33:C008",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 35,
+      "text": "/// Generated elements usually extend one deep branch, with occasional root children.",
+      "marker": "randomized_element_tree.rs:L35:C009",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 40,
+      "text": "/// Every topology.",
+      "marker": "randomized_element_tree.rs:L40:C010",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 43,
+      "text": "/// Whether the tree's depth grows with its element count. `Deep` nests every element",
+      "marker": "randomized_element_tree.rs:L43:C011",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 44,
+      "text": "/// under the previous one and `Narrow` nests four in five, so both recurse once per",
+      "marker": "randomized_element_tree.rs:L44:C012",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 45,
+      "text": "/// element through layout and paint; without gpui's `stacker` feature that overflows",
+      "marker": "randomized_element_tree.rs:L45:C013",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 46,
+      "text": "/// a 2 MB thread stack somewhere between 384 and 512 elements in a release build.",
+      "marker": "randomized_element_tree.rs:L46:C014",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 61,
+      "text": "/// Configuration for a reproducible randomized element-tree workload.",
+      "marker": "randomized_element_tree.rs:L61:C015",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 76,
+      "text": "/// Creates an element-only workload whose topology is selected by `seed`.",
+      "marker": "randomized_element_tree.rs:L76:C016",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 91,
+      "text": "/// Use definite-size cached entity boundaries in this separate workload variant.",
+      "marker": "randomized_element_tree.rs:L91:C017",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 97,
+      "text": "/// Sets the probability that each entity-backed element shows a looping animation, like",
+      "marker": "randomized_element_tree.rs:L97:C018",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 98,
+      "text": "/// a spinner, so its entity re-renders on every frame while the window is open.",
+      "marker": "randomized_element_tree.rs:L98:C019",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 104,
+      "text": "/// Gives every element a hover style and a group-hover style keyed to the tree's root.",
+      "marker": "randomized_element_tree.rs:L104:C020",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 105,
+      "text": "/// Off by default, so workloads that never move the pointer don't pay for them.",
+      "marker": "randomized_element_tree.rs:L105:C021",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 111,
+      "text": "/// Whether elements paint vector paths. Path tessellation dominates the cost of",
+      "marker": "randomized_element_tree.rs:L111:C022",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 112,
+      "text": "/// frames that draw them, so turning them off isolates layout and the rest of the",
+      "marker": "randomized_element_tree.rs:L112:C023",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 113,
+      "text": "/// frame; elements keep the canvas that would have painted them, so layout is the same.",
+      "marker": "randomized_element_tree.rs:L113:C024",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 119,
+      "text": "/// Selects the initial tree topology independently of the RNG seed.",
+      "marker": "randomized_element_tree.rs:L119:C025",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 125,
+      "text": "/// Sets the probability that each generated element is backed by a persistent entity.",
+      "marker": "randomized_element_tree.rs:L125:C026",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 131,
+      "text": "/// Sets the probability of each generated interaction feature on an element.",
+      "marker": "randomized_element_tree.rs:L131:C027",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 137,
+      "text": "/// Returns the seed used for generation and subsequent random mutations.",
+      "marker": "randomized_element_tree.rs:L137:C028",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 142,
+      "text": "/// Returns the requested number of initial descendants.",
+      "marker": "randomized_element_tree.rs:L142:C029",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 147,
+      "text": "/// Returns the selected initial topology.",
+      "marker": "randomized_element_tree.rs:L147:C030",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 152,
+      "text": "/// Returns the probability that a generated element is backed by an entity.",
+      "marker": "randomized_element_tree.rs:L152:C031",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 157,
+      "text": "/// Returns the probability of each generated interaction feature.",
+      "marker": "randomized_element_tree.rs:L157:C032",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 163,
+      "text": "/// Bounds an RNG is drawn against to produce a [`RandomizedElementTreeConfig`]: a family",
+      "marker": "randomized_element_tree.rs:L163:C033",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 164,
+      "text": "/// of trees, such as \"tall trees of 32 to 256 elements with up to half of them entities\",",
+      "marker": "randomized_element_tree.rs:L164:C034",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 165,
+      "text": "/// from which one draw picks one member. Every field of the resulting config, and the",
+      "marker": "randomized_element_tree.rs:L165:C035",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 166,
+      "text": "/// tree built from it, follows from the RNG's state, so an RNG seeded by `#[gpui::bench]`",
+      "marker": "randomized_element_tree.rs:L166:C036",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 167,
+      "text": "/// or `#[gpui::test]` samples the family across seeds and any one seed reproduces exactly.",
+      "marker": "randomized_element_tree.rs:L167:C037",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 177,
+      "text": "/// Trees of any topology with `element_count` elements, no entities and no handlers.",
+      "marker": "randomized_element_tree.rs:L177:C038",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 187,
+      "text": "/// Restricts the topologies a seed may pick. An empty list keeps them all.",
+      "marker": "randomized_element_tree.rs:L187:C039",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 199,
+      "text": "/// The range a seed draws the share of entity-backed elements from.",
+      "marker": "randomized_element_tree.rs:L199:C040",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 206,
+      "text": "/// The range a seed draws the per-feature handler probability from.",
+      "marker": "randomized_element_tree.rs:L206:C041",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 213,
+      "text": "/// Draws one config from these bounds. The config's own seed, which drives the tree's",
+      "marker": "randomized_element_tree.rs:L213:C042",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 214,
+      "text": "/// contents and mutation stream, is drawn from `rng` too, so all of it reproduces from",
+      "marker": "randomized_element_tree.rs:L214:C043",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 215,
+      "text": "/// the seed `rng` started from.",
+      "marker": "randomized_element_tree.rs:L215:C044",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 234,
+      "text": "/// Work performed while converting randomized entities and elements into an element tree.",
+      "marker": "randomized_element_tree.rs:L234:C045",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 235,
+      "text": "///",
+      "marker": "randomized_element_tree.rs:L235:C046",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 236,
+      "text": "/// Recorded only in tests: benchmarks must not pay for bookkeeping, and the rendered-ID",
+      "marker": "randomized_element_tree.rs:L236:C047",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 237,
+      "text": "/// history would otherwise grow for as long as a benchmark draws without resetting it.",
+      "marker": "randomized_element_tree.rs:L237:C048",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 279,
+      "text": "/// Returns how many times the persistent root's `Render` implementation ran.",
+      "marker": "randomized_element_tree.rs:L279:C049",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 284,
+      "text": "/// Returns how many randomized child entities rendered.",
+      "marker": "randomized_element_tree.rs:L284:C050",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 289,
+      "text": "/// Returns how many randomized descendant elements were reconstructed.",
+      "marker": "randomized_element_tree.rs:L289:C051",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 294,
+      "text": "/// Returns how many interaction handlers were registered while rendering.",
+      "marker": "randomized_element_tree.rs:L294:C052",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 299,
+      "text": "/// Returns stable IDs for the randomized child entities that rendered, in render order.",
+      "marker": "randomized_element_tree.rs:L299:C053",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 313,
+      "text": "/// A cloneable description of a randomized element tree's renderable state.",
+      "marker": "randomized_element_tree.rs:L313:C054",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 324,
+      "text": "/// Returns the number of randomized elements below the persistent root.",
+      "marker": "randomized_element_tree.rs:L324:C055",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 335,
+      "text": "/// Returns the deepest randomized element below the persistent root.",
+      "marker": "randomized_element_tree.rs:L335:C056",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 336,
+      "text": "///",
+      "marker": "randomized_element_tree.rs:L336:C057",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 337,
+      "text": "/// A snapshot with no descendants has depth zero.",
+      "marker": "randomized_element_tree.rs:L337:C058",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 352,
+      "text": "/// Returns the stable element IDs in depth-first order.",
+      "marker": "randomized_element_tree.rs:L352:C059",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 360,
+      "text": "/// Returns the number of descendants backed by persistent child entities.",
+      "marker": "randomized_element_tree.rs:L360:C060",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 371,
+      "text": "/// Returns the number of interaction handlers in the generated tree.",
+      "marker": "randomized_element_tree.rs:L371:C061",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 393,
+      "text": "/// Returns element IDs for keyed nodes, matching the `\"randomized-element\"` entries",
+      "marker": "randomized_element_tree.rs:L393:C062",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 394,
+      "text": "/// whose element state is recorded during `request_layout`.",
+      "marker": "randomized_element_tree.rs:L394:C063",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 409,
+      "text": "/// A requested class of deterministic randomized-tree mutation.",
+      "marker": "randomized_element_tree.rs:L409:C064",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 412,
+      "text": "/// Change the root background color.",
+      "marker": "randomized_element_tree.rs:L412:C065",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 414,
+      "text": "/// Change the root opacity.",
+      "marker": "randomized_element_tree.rs:L414:C066",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 416,
+      "text": "/// Change the root border.",
+      "marker": "randomized_element_tree.rs:L416:C067",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 418,
+      "text": "/// Change the root width and height.",
+      "marker": "randomized_element_tree.rs:L418:C068",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 420,
+      "text": "/// Toggle clipping on the root.",
+      "marker": "randomized_element_tree.rs:L420:C069",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 422,
+      "text": "/// Toggle root visibility.",
+      "marker": "randomized_element_tree.rs:L422:C070",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 424,
+      "text": "/// Change one field of the root's inherited default text style.",
+      "marker": "randomized_element_tree.rs:L424:C071",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 426,
+      "text": "/// Cycle the root's optional scope wrapper element ID.",
+      "marker": "randomized_element_tree.rs:L426:C072",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 428,
+      "text": "/// Change a seeded random descendant's colors.",
+      "marker": "randomized_element_tree.rs:L428:C073",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 430,
+      "text": "/// Change a seeded random descendant's opacity.",
+      "marker": "randomized_element_tree.rs:L430:C074",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 432,
+      "text": "/// Change a seeded random descendant's border.",
+      "marker": "randomized_element_tree.rs:L432:C075",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 434,
+      "text": "/// Change a seeded random descendant's width and height.",
+      "marker": "randomized_element_tree.rs:L434:C076",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 436,
+      "text": "/// Toggle clipping on a seeded random descendant.",
+      "marker": "randomized_element_tree.rs:L436:C077",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 438,
+      "text": "/// Toggle visibility on a seeded random descendant.",
+      "marker": "randomized_element_tree.rs:L438:C078",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 440,
+      "text": "/// Change a seeded random descendant's text, adding text to one that had none or",
+      "marker": "randomized_element_tree.rs:L440:C079",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 441,
+      "text": "/// removing it from one that didn't always have it.",
+      "marker": "randomized_element_tree.rs:L441:C080",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 443,
+      "text": "/// Toggle `Display::None` on a seeded random descendant.",
+      "marker": "randomized_element_tree.rs:L443:C081",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 445,
+      "text": "/// Mutate layout properties (`auto` sizing, `rems`, margin, flex grow/shrink,",
+      "marker": "randomized_element_tree.rs:L445:C082",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 446,
+      "text": "/// direction, wrap, alignment, aspect ratio, unkeyed ID) on a seeded random descendant.",
+      "marker": "randomized_element_tree.rs:L446:C083",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 448,
+      "text": "/// Mutate text styling (`color`, `font_size`, `line_height`, `white_space`,",
+      "marker": "randomized_element_tree.rs:L448:C084",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 449,
+      "text": "/// `text_overflow`, `line_clamp`, `text_align`, runs/interactive text) on a descendant.",
+      "marker": "randomized_element_tree.rs:L449:C085",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 451,
+      "text": "/// Mutate a descendant's measured leaf or inferred-size list content.",
+      "marker": "randomized_element_tree.rs:L451:C086",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 453,
+      "text": "/// Mutate a descendant's deferred anchored popup.",
+      "marker": "randomized_element_tree.rs:L453:C087",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 455,
+      "text": "/// Reorder a seeded random descendant among its siblings.",
+      "marker": "randomized_element_tree.rs:L455:C088",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 457,
+      "text": "/// Insert a generated descendant below a seeded random parent.",
+      "marker": "randomized_element_tree.rs:L457:C089",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 459,
+      "text": "/// Remove a seeded random descendant and its subtree.",
+      "marker": "randomized_element_tree.rs:L459:C090",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 461,
+      "text": "/// Remove a seeded random childless descendant. Unlike [`Self::Remove`] this changes",
+      "marker": "randomized_element_tree.rs:L461:C091",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 462,
+      "text": "/// the element count by exactly one, so it can alternate with [`Self::Insert`] in a",
+      "marker": "randomized_element_tree.rs:L462:C092",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 463,
+      "text": "/// long benchmark loop without the tree collapsing or growing.",
+      "marker": "randomized_element_tree.rs:L463:C093",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 468,
+      "text": "/// Every supported mutation kind, suitable for parameterized tests and benchmarks.",
+      "marker": "randomized_element_tree.rs:L468:C094",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 497,
+      "text": "/// A deterministic mutation applied to a [`RandomizedElementTree`].",
+      "marker": "randomized_element_tree.rs:L497:C095",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 500,
+      "text": "/// Changed the root background color.",
+      "marker": "randomized_element_tree.rs:L500:C096",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 502,
+      "text": "/// Changed the root opacity.",
+      "marker": "randomized_element_tree.rs:L502:C097",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 504,
+      "text": "/// Changed the root border.",
+      "marker": "randomized_element_tree.rs:L504:C098",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 506,
+      "text": "/// Changed the root width and height.",
+      "marker": "randomized_element_tree.rs:L506:C099",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 508,
+      "text": "/// Toggled clipping on the root.",
+      "marker": "randomized_element_tree.rs:L508:C100",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 510,
+      "text": "/// Toggled root visibility.",
+      "marker": "randomized_element_tree.rs:L510:C101",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 512,
+      "text": "/// Changed the root's inherited default text style.",
+      "marker": "randomized_element_tree.rs:L512:C102",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 514,
+      "text": "/// Changed the root's scope wrapper element ID.",
+      "marker": "randomized_element_tree.rs:L514:C103",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 516,
+      "text": "/// Changed a descendant's colors.",
+      "marker": "randomized_element_tree.rs:L516:C104",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 518,
+      "text": "/// The stable ID of the mutated element.",
+      "marker": "randomized_element_tree.rs:L518:C105",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 521,
+      "text": "/// Changed a descendant's opacity.",
+      "marker": "randomized_element_tree.rs:L521:C106",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 523,
+      "text": "/// The stable ID of the mutated element.",
+      "marker": "randomized_element_tree.rs:L523:C107",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 526,
+      "text": "/// Changed a descendant's border.",
+      "marker": "randomized_element_tree.rs:L526:C108",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 528,
+      "text": "/// The stable ID of the mutated element.",
+      "marker": "randomized_element_tree.rs:L528:C109",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 531,
+      "text": "/// Changed a descendant's width and height.",
+      "marker": "randomized_element_tree.rs:L531:C110",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 533,
+      "text": "/// The stable ID of the mutated element.",
+      "marker": "randomized_element_tree.rs:L533:C111",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 536,
+      "text": "/// Toggled clipping on a descendant.",
+      "marker": "randomized_element_tree.rs:L536:C112",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 538,
+      "text": "/// The stable ID of the mutated element.",
+      "marker": "randomized_element_tree.rs:L538:C113",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 541,
+      "text": "/// Toggled a descendant's visibility.",
+      "marker": "randomized_element_tree.rs:L541:C114",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 543,
+      "text": "/// The stable ID of the mutated element.",
+      "marker": "randomized_element_tree.rs:L543:C115",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 546,
+      "text": "/// Changed a descendant's text.",
+      "marker": "randomized_element_tree.rs:L546:C116",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 548,
+      "text": "/// The stable ID of the mutated element.",
+      "marker": "randomized_element_tree.rs:L548:C117",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 551,
+      "text": "/// Toggled `Display::None` on a descendant.",
+      "marker": "randomized_element_tree.rs:L551:C118",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 553,
+      "text": "/// The stable ID of the mutated element.",
+      "marker": "randomized_element_tree.rs:L553:C119",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 556,
+      "text": "/// Changed a descendant's layout properties.",
+      "marker": "randomized_element_tree.rs:L556:C120",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 558,
+      "text": "/// The stable ID of the mutated element.",
+      "marker": "randomized_element_tree.rs:L558:C121",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 561,
+      "text": "/// Changed a descendant's text styling.",
+      "marker": "randomized_element_tree.rs:L561:C122",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 563,
+      "text": "/// The stable ID of the mutated element.",
+      "marker": "randomized_element_tree.rs:L563:C123",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 566,
+      "text": "/// Changed a descendant's measured leaf or list content.",
+      "marker": "randomized_element_tree.rs:L566:C124",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 568,
+      "text": "/// The stable ID of the mutated element.",
+      "marker": "randomized_element_tree.rs:L568:C125",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 571,
+      "text": "/// Changed a descendant's deferred anchored popup.",
+      "marker": "randomized_element_tree.rs:L571:C126",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 573,
+      "text": "/// The stable ID of the mutated element.",
+      "marker": "randomized_element_tree.rs:L573:C127",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 576,
+      "text": "/// Moved an element to a different position among its siblings.",
+      "marker": "randomized_element_tree.rs:L576:C128",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 578,
+      "text": "/// The stable ID of the moved element.",
+      "marker": "randomized_element_tree.rs:L578:C129",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 580,
+      "text": "/// The stable ID of its parent, or `None` for the persistent root.",
+      "marker": "randomized_element_tree.rs:L580:C130",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 582,
+      "text": "/// The element's previous position.",
+      "marker": "randomized_element_tree.rs:L582:C131",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 584,
+      "text": "/// The element's new position.",
+      "marker": "randomized_element_tree.rs:L584:C132",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 587,
+      "text": "/// Inserted a newly generated element.",
+      "marker": "randomized_element_tree.rs:L587:C133",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 589,
+      "text": "/// The stable ID of the inserted element.",
+      "marker": "randomized_element_tree.rs:L589:C134",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 591,
+      "text": "/// The stable ID of its parent, or `None` for the persistent root.",
+      "marker": "randomized_element_tree.rs:L591:C135",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 593,
+      "text": "/// The position of the inserted element.",
+      "marker": "randomized_element_tree.rs:L593:C136",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 596,
+      "text": "/// Removed an element and all of its descendants.",
+      "marker": "randomized_element_tree.rs:L596:C137",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 598,
+      "text": "/// The stable ID of the removed element.",
+      "marker": "randomized_element_tree.rs:L598:C138",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 600,
+      "text": "/// The stable ID of its parent, or `None` for the persistent root.",
+      "marker": "randomized_element_tree.rs:L600:C139",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 602,
+      "text": "/// The former position of the removed element.",
+      "marker": "randomized_element_tree.rs:L602:C140",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 604,
+      "text": "/// The total number of elements removed with the subtree.",
+      "marker": "randomized_element_tree.rs:L604:C141",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 609,
+      "text": "/// Where the elements changed by one frame sit relative to each other.",
+      "marker": "randomized_element_tree.rs:L609:C142",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 612,
+      "text": "/// Inside one random entity's subtree, as a user action or one component's state",
+      "marker": "randomized_element_tree.rs:L612:C143",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 613,
+      "text": "/// change would be; the change reaches the rest of the tree only if the subtree has",
+      "marker": "randomized_element_tree.rs:L613:C144",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 614,
+      "text": "/// fewer elements than are changing (a common ancestor changing).",
+      "marker": "randomized_element_tree.rs:L614:C145",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 616,
+      "text": "/// Anywhere in the tree, uniformly: the worst case for a renderer that reuses clean",
+      "marker": "randomized_element_tree.rs:L616:C146",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 617,
+      "text": "/// subtrees, since every changed element may sit in a different one.",
+      "marker": "randomized_element_tree.rs:L617:C147",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 621,
+      "text": "/// What [`RandomizedElementTree::recolor_children`] changed.",
+      "marker": "randomized_element_tree.rs:L621:C148",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 624,
+      "text": "/// Descendants whose background changed.",
+      "marker": "randomized_element_tree.rs:L624:C149",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 626,
+      "text": "/// Entity boundaries (or the root) notified, each once.",
+      "marker": "randomized_element_tree.rs:L626:C150",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 630,
+      "text": "/// A persistent root view for randomized GPUI element-tree tests and benchmarks.",
+      "marker": "randomized_element_tree.rs:L630:C151",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 643,
+      "text": "/// Generates a tree with `element_count` descendants and a mutation stream from `seed`.",
+      "marker": "randomized_element_tree.rs:L643:C152",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 644,
+      "text": "///",
+      "marker": "randomized_element_tree.rs:L644:C153",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 645,
+      "text": "/// Different seeds deliberately produce wide, deep, mixed, and narrow initial topologies.",
+      "marker": "randomized_element_tree.rs:L645:C154",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 650,
+      "text": "/// Generates a configured tree and creates its persistent child entities.",
+      "marker": "randomized_element_tree.rs:L650:C155",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 707,
+      "text": "/// Reconstructs a tree from renderable state captured by [`Self::snapshot`].",
+      "marker": "randomized_element_tree.rs:L707:C156",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 721,
+      "text": "/// Reconstructs a snapshot while preserving its randomized entity boundaries.",
+      "marker": "randomized_element_tree.rs:L721:C157",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 731,
+      "text": "/// Captures all state that affects rendering and future element IDs.",
+      "marker": "randomized_element_tree.rs:L731:C158",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 736,
+      "text": "/// Clears render work accumulated since construction or the previous reset.",
+      "marker": "randomized_element_tree.rs:L736:C159",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 742,
+      "text": "/// Returns work accumulated since construction or the previous reset.",
+      "marker": "randomized_element_tree.rs:L742:C160",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 748,
+      "text": "/// Applies one seeded random style or structural mutation.",
+      "marker": "randomized_element_tree.rs:L748:C161",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 749,
+      "text": "///",
+      "marker": "randomized_element_tree.rs:L749:C162",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 750,
+      "text": "/// This does not notify persistent child entities. Entity-aware callers should use",
+      "marker": "randomized_element_tree.rs:L750:C163",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 751,
+      "text": "/// [`Self::apply_random_mutation`] from an entity update instead.",
+      "marker": "randomized_element_tree.rs:L751:C164",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 759,
+      "text": "/// Applies one seeded random mutation and notifies its nearest persistent entity boundary.",
+      "marker": "randomized_element_tree.rs:L759:C165",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 770,
+      "text": "/// Applies a selected mutation kind and notifies its nearest persistent entity boundary.",
+      "marker": "randomized_element_tree.rs:L770:C166",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 784,
+      "text": "/// Picks a seeded random element, at any depth, or `None` if the tree is empty.",
+      "marker": "randomized_element_tree.rs:L784:C167",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 791,
+      "text": "/// Alternates an element's background between two colors without changing the tree's",
+      "marker": "randomized_element_tree.rs:L791:C168",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 792,
+      "text": "/// shape, notifying its nearest persistent entity boundary. Returns `false` if the",
+      "marker": "randomized_element_tree.rs:L792:C169",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 793,
+      "text": "/// element is no longer in the tree.",
+      "marker": "randomized_element_tree.rs:L793:C170",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 817,
+      "text": "/// Gives every element a new ID, as when a list's items are keyed by data that",
+      "marker": "randomized_element_tree.rs:L817:C171",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 818,
+      "text": "/// changes every frame, and re-renders the whole tree. Nothing else changes, so each",
+      "marker": "randomized_element_tree.rs:L818:C172",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 819,
+      "text": "/// element's state is lost but its layout and paint are as before.",
+      "marker": "randomized_element_tree.rs:L819:C173",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 825,
+      "text": "/// Generates and inserts an element below a seeded random parent.",
+      "marker": "randomized_element_tree.rs:L825:C174",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 826,
+      "text": "///",
+      "marker": "randomized_element_tree.rs:L826:C175",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 827,
+      "text": "/// This does not synchronize or notify persistent child entities. Entity-aware callers should",
+      "marker": "randomized_element_tree.rs:L827:C176",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 828,
+      "text": "/// use [`Self::apply_mutation`] with [`RandomizedElementTreeMutationKind::Insert`].",
+      "marker": "randomized_element_tree.rs:L828:C177",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 833,
+      "text": "/// Removes a seeded random element and its subtree.",
+      "marker": "randomized_element_tree.rs:L833:C178",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 834,
+      "text": "///",
+      "marker": "randomized_element_tree.rs:L834:C179",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 835,
+      "text": "/// This does not synchronize or notify persistent child entities. Entity-aware callers should",
+      "marker": "randomized_element_tree.rs:L835:C180",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 836,
+      "text": "/// use [`Self::apply_mutation`] with [`RandomizedElementTreeMutationKind::Remove`].",
+      "marker": "randomized_element_tree.rs:L836:C181",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1014,
+      "text": "/// Recolors `count` distinct seeded random descendants in one pass and notifies each",
+      "marker": "randomized_element_tree.rs:L1014:C182",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1015,
+      "text": "/// affected entity boundary once (the root, for descendants owned by no entity).",
+      "marker": "randomized_element_tree.rs:L1015:C183",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1016,
+      "text": "/// Returns how many descendants changed and how many boundaries were notified.",
+      "marker": "randomized_element_tree.rs:L1016:C184",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1017,
+      "text": "///",
+      "marker": "randomized_element_tree.rs:L1017:C185",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1018,
+      "text": "/// This is the \"share of the scene changing per frame\" knob: `count` calls to",
+      "marker": "randomized_element_tree.rs:L1018:C186",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1019,
+      "text": "/// [`Self::apply_mutation`] would each walk the tree and notify separately, costing",
+      "marker": "randomized_element_tree.rs:L1019:C187",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1020,
+      "text": "/// more than the frame being measured once `count` is a fair share of the tree.",
+      "marker": "randomized_element_tree.rs:L1020:C188",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1032,
+      "text": "// Order the paths so one random entity's subtree comes first: the change",
+      "marker": "randomized_element_tree.rs:L1032:C189",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1033,
+      "text": "// stays inside that entity unless there is more of it than the subtree.",
+      "marker": "randomized_element_tree.rs:L1033:C190",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1052,
+      "text": "// A partial Fisher–Yates shuffle over the first `count` slots: for `Spread`, a",
+      "marker": "randomized_element_tree.rs:L1052:C191",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1053,
+      "text": "// uniform sample of the tree; for `Localized`, a uniform sample of the chosen",
+      "marker": "randomized_element_tree.rs:L1053:C192",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1054,
+      "text": "// subtree, spilling into the rest only once the subtree is exhausted.",
+      "marker": "randomized_element_tree.rs:L1054:C193",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1091,
+      "text": "// Notifying a view also re-renders its ancestors, so this reaches the view that",
+      "marker": "randomized_element_tree.rs:L1091:C194",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1092,
+      "text": "// passes a cached entity's size to `.cached(style)` too.",
+      "marker": "randomized_element_tree.rs:L1092:C195",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1114,
+      "text": "// Occasionally collapse an axis to exercise empty bounds.",
+      "marker": "randomized_element_tree.rs:L1114:C196",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1327,
+      "text": "// Shrinks with a window smaller than the root, so resizing it changes layout.",
+      "marker": "randomized_element_tree.rs:L1327:C197",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1344,
+      "text": "/// Element IDs carry the tree's ID generation above this bit, so churning IDs never",
+      "marker": "randomized_element_tree.rs:L1344:C198",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1345,
+      "text": "/// changes the element number the low bits identify.",
+      "marker": "randomized_element_tree.rs:L1345:C199",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1422,
+      "text": "// Drawn only when enabled, so trees without animations keep the same RNG stream.",
+      "marker": "randomized_element_tree.rs:L1422:C200",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1491,
+      "text": "/// Index into [`LABELS`] of the element's text. Not drawn when generating a tree, so",
+      "marker": "randomized_element_tree.rs:L1491:C201",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1492,
+      "text": "/// adding it left every seed's tree as it was.",
+      "marker": "randomized_element_tree.rs:L1492:C202",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1494,
+      "text": "/// Additional layout and measured-content state used when `rich_layout` is enabled.",
+      "marker": "randomized_element_tree.rs:L1494:C203",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1804,
+      "text": "// Usually tweak a single field so minimal-change invalidation edge cases get tested.",
+      "marker": "randomized_element_tree.rs:L1804:C204",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2254,
+      "text": "/// The texts an element can show. Elements whose number is 1 more than a multiple of 4",
+      "marker": "randomized_element_tree.rs:L2254:C205",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2255,
+      "text": "/// show the first; others show text only once a mutation changes their label.",
+      "marker": "randomized_element_tree.rs:L2255:C206",
+      "v_files": [
+        "randomizedelementtree/source_comments.v"
+      ]
+    }
+  ]
+}

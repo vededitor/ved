@@ -1,0 +1,11 @@
+module main
+import terminalpanel
+fn release(_ terminalpanel.NativeKind, _ u64) {}
+fn main() {
+	owner := terminalpanel.new_static_native(1, .terminal, release)
+	weak := terminalpanel.downgrade_native(&owner)
+	taken := weak
+	upgraded := terminalpanel.upgrade_native(&weak) // expected ownership error
+	println(upgraded.values.len)
+	drop_owned(taken)
+}

@@ -1,0 +1,8 @@
+module main
+import randomizedelementtree as r
+fn consume(value r.ElementEntity) { _ = r.entity_element_id(&value) }
+fn misuse(value r.ElementEntity) {
+ consume(value)
+ _ = r.entity_element_id(&value) // expected ownership error
+}
+fn main() {}

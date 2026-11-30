@@ -1,0 +1,9 @@
+module main
+import terminalpanel
+fn main() {
+	mut runtime := terminalpanel.Runtime{}
+	task := terminalpanel.ready_task(terminalpanel.Outcome{ kind: .success }, mut runtime)
+	terminalpanel.detach(task, mut runtime)
+	result := terminalpanel.task_outcome(&task) // expected ownership error
+	println(result.kind)
+}

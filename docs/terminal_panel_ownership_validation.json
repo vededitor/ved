@@ -1,0 +1,98 @@
+{
+  "compiler_source_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "ownership_doc_sha256": "a4529731125578331ba9428c4a22691b96b7f1a70f6bd4c8292948a717bbf1fd",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/home/agent/.codex/skills/remote-skills/.tmp-zed-workspace-2a6752597684/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "terminalpanel/ownership_fixtures/native_move.v.txt",
+      "fixture_sha256": "31b8ceb7bd68e368c3e4315095cd10ba9c1117da879e271db7df8b3e7d2bc210",
+      "diagnostic_file": "build/terminal_panel/ownership/native_move.v",
+      "line": 7,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "9037a7635da844984c00610fc388a34df5adf849c56470fb4214e9dc40b79dfa"
+    },
+    {
+      "fixture": "terminalpanel/ownership_fixtures/task_move.v.txt",
+      "fixture_sha256": "dacdff857d956f3bc08e365e1a334db40ad7e791d7afd3efe4b84c0a4b576162",
+      "diagnostic_file": "build/terminal_panel/ownership/task_move.v",
+      "line": 7,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "98fd148f3de9cd088bc63e51c27e9d816e44197cd0c5bae5f1331335fa9e79e2"
+    },
+    {
+      "fixture": "terminalpanel/ownership_fixtures/spawn_task_move.v.txt",
+      "fixture_sha256": "a88ea2a1366b07612d617855f396b40cd6a9ef1efd34065909519f0cdc22fe9b",
+      "diagnostic_file": "build/terminal_panel/ownership/spawn_task_move.v",
+      "line": 6,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "d0e656044ec2f00ad4ffa7ba849cd3f3b334026f352a4d348bf1ed4ad5759b40"
+    },
+    {
+      "fixture": "terminalpanel/ownership_fixtures/live_borrow.v.txt",
+      "fixture_sha256": "8fdc6ee2c6a323770eccc6354a1fe064acf16501e4b9340c4ddad68090ae6c30",
+      "diagnostic_file": "build/terminal_panel/ownership/live_borrow.v",
+      "line": 7,
+      "expected": "cannot move .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "2b36972a2f04f6dd8949ac076d6322cfd1ea6b0a1472752e1fc896785b035a63"
+    },
+    {
+      "fixture": "terminalpanel/ownership_fixtures/reassign_borrow.v.txt",
+      "fixture_sha256": "03d995e2c07d82c477b6b90fa5305f29b45e5c5bbdfe7019b8039cd83e955375",
+      "diagnostic_file": "build/terminal_panel/ownership/reassign_borrow.v",
+      "line": 7,
+      "expected": "cannot assign .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "b5b9b5619573fc09d3f9ab605f415323770731bb48eb4c403cdad22cb3b89f0b"
+    },
+    {
+      "fixture": "terminalpanel/ownership_fixtures/weak_move.v.txt",
+      "fixture_sha256": "0ea581da38545bff344f8b2c63785dc0ae131fd8d8d4e1af27b6f8917489199f",
+      "diagnostic_file": "build/terminal_panel/ownership/weak_move.v",
+      "line": 8,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "5d28106e34ee8bdf0e72dd49a1ad7d91e53439445e379af79417f18c97bbd24d"
+    },
+    {
+      "fixture": "terminalpanel/ownership_fixtures/render_once_move.v.txt",
+      "fixture_sha256": "e1c1d1839a1e7b1e4e7687692ff8f13f63e216cb64de744a77f22f7fef48c6a7",
+      "diagnostic_file": "build/terminal_panel/ownership/render_once_move.v",
+      "line": 6,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "193d51719bf419e353e911e705d8e98f9c94555cf40461062c6aaa22ad2af390"
+    }
+  ],
+  "positive_control": {
+    "fixture": "terminalpanel/ownership_fixtures/positive.v.txt",
+    "fixture_sha256": "47c0fb9b60c17763c01e8364aedf0aa1bdab7676f6adaf92e5edb1bbc747824e",
+    "binary": "build/terminal_panel/ownership/positive",
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "terminalpanel ownership positive: borrowed/cloned owners, consuming RenderOnce and Task, service-parent lifetime, weak expiry; 2 native final releases",
+    "native_acquisitions": 2,
+    "native_final_releases": 2,
+    "binary_sha256": "76225cf18fd3c73aed376758ec43f18e59b127b4ad285093d982079613416f02"
+  },
+  "scope": "Actual ownership-mode rejection at exact intended file/line/reason, plus compiled/executed legal clones/borrows, consuming RenderOnce and Task, native parent-service lifetime and failed weak upgrade after final destruction."
+}

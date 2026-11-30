@@ -1,0 +1,841 @@
+{
+  "source_repository": "https://github.com/zed-industries/zed",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "target_repository": "https://github.com/vlang/zed.v",
+  "base_commit": "3a1afd88ed835fab054a29cff6763ff9e1bd8bf9",
+  "validated_utc": "2026-11-30T20:25:22.867388+00:00",
+  "compiler_record": "docs/ranks_74_76_80_toolchain.json",
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "compiler_source_patches": [],
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "full_module_flags": [
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "totals": {
+    "production_function_bodies": 268,
+    "interface_declarations": 0,
+    "production_function_entries": 268,
+    "production_comments": 262,
+    "production_macro_invocations": 49,
+    "behavior_test_functions": 63,
+    "rejected_ownership_misuse_fixtures": 21,
+    "positive_ownership_controls": 3,
+    "mapped_native_symbols_verified": 580,
+    "closure_mappings": 438,
+    "derive_sites": 30,
+    "async_blocks": 2,
+    "native_acquisitions": 641,
+    "native_final_releases": 641
+  },
+  "modules": [
+    {
+      "rank": 74,
+      "module": "terminalpanel",
+      "rust_source": "crates/terminal_view/src/terminal_panel.rs",
+      "rust_sha256": "ac64d5a1da4a1483d8a3a44a4b80c5237b8f131f9315fcde115252e29c9ae4bd",
+      "rust_blob_sha": "e964f9ce4aded6c387eb406ecf8c97bb2b7bcdc4",
+      "production_sections": [
+        {
+          "start_line": 1,
+          "end_line": 1887
+        }
+      ],
+      "production_function_bodies": 63,
+      "interface_declarations": 0,
+      "production_function_entries": 63,
+      "production_comments": 18,
+      "production_macro_invocations": 10,
+      "closure_mappings": 184,
+      "derive_sites": 1,
+      "async_blocks": 2,
+      "native_lifetime_counts": {
+        "native_acquisitions": 363,
+        "native_final_releases": 363
+      },
+      "excluded_test_helpers": 0,
+      "license": "GPL-3.0-or-later",
+      "license_evidence_blob_sha": "de0b777ee3093fc39eeb7a7b386ce4f52dd7eadf",
+      "source_inventory": "docs/terminal_panel_source_inventory.json",
+      "translation_map": "docs/terminal_panel_translation_map.json",
+      "adapter_guide": "docs/terminal_panel_adapters.md",
+      "module_validation_record": "docs/terminal_panel_validation.json",
+      "compiler_limitations": "docs/terminal_panel_compiler_limitations.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libterminalpanel.so",
+        "sha256": "2b12d7ef2a9fae361a81dc1cf112854dea98a604bd93a90c17ec8b4612c214f8",
+        "mapped_v_symbols": 202,
+        "missing_mapped_symbols": [],
+        "symbol_scope": "All recursively mapped V symbols, including functions, declarations, macros, closures and derived traits",
+        "defined_module_symbols": 203
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 27,
+        "tests": [
+          "test_native_ownership_and_expired_weak",
+          "test_construction_settings_and_count",
+          "test_debug_serialization_key_and_shell_preparation",
+          "test_startup_pending_modal_focus_and_persistence",
+          "test_cancelled_startup_decrements_once",
+          "test_failed_shell_inserts_error_item_without_reveal",
+          "test_serialization_debounce_and_restore_guard",
+          "test_task_selection_waits_all_but_latest_and_replaces_latest",
+          "test_same_id_cancels_undelivered_oneshot",
+          "test_delivered_oneshot_survives_sender_replacement",
+          "test_restore_cleanup_race_modal_and_elapsed_log",
+          "test_standalone_restore_reports_error_and_load_finishes_false",
+          "test_load_restoration_and_active_default_terminal",
+          "test_active_defer_and_navigation_wrap",
+          "test_tab_bar_conditions_assistant_menus_and_search_wrapper",
+          "test_exported_focus_and_menu_owners_keep_service_alive",
+          "test_can_split_drag_restrictions_and_pane_events",
+          "test_split_clone_uses_current_view_terminal_and_inherits_zoom",
+          "test_provider_retains_panel_through_task_exit",
+          "test_center_creation_without_panel_and_modal_guard",
+          "test_replacement_reveal_preserves_source_modal_difference",
+          "test_guest_rejection_remote_shell_and_concurrent_new_terminal",
+          "test_unsupported_creation_and_missing_adapters_report_failure",
+          "test_move_split_and_move_item_actions",
+          "test_action_macro_unit_build_and_metadata",
+          "test_executor_shutdown_cancels_pending_write_and_breaks_retention",
+          "test_pending_creation_safely_observes_released_panel"
+        ],
+        "runner": "scripts/test_terminal_panel.sh",
+        "binary": "build/terminal_panel/behavior_test",
+        "binary_sha256": "98c133fae41dc3480b51e9b81def34a3e2746d85c260bc11f17a78f36ba83dc1",
+        "exit_code": 0,
+        "output": "terminalpanel native final releases: 1/1\nterminalpanel native final releases: 11/11\nterminalpanel native final releases: 17/17\nterminalpanel native final releases: 31/31\nterminalpanel native final releases: 43/43\nterminalpanel native final releases: 55/55\nterminalpanel native final releases: 65/65\nterminalpanel native final releases: 88/88\nterminalpanel native final releases: 103/103\nterminalpanel native final releases: 120/120\nterminalpanel native final releases: 137/137\nterminalpanel native final releases: 151/151\nterminalpanel native final releases: 165/165\nterminalpanel native final releases: 181/181\nterminalpanel native final releases: 196/196\nterminalpanel native final releases: 208/208\nterminalpanel native final releases: 224/224\nterminalpanel native final releases: 250/250\nterminalpanel native final releases: 265/265\nterminalpanel native final releases: 278/278\nterminalpanel native final releases: 298/298\nterminalpanel native final releases: 315/315\nterminalpanel native final releases: 325/325\nterminalpanel native final releases: 340/340\nterminalpanel native final releases: 340/340\nterminalpanel native final releases: 351/351\nterminalpanel native final releases: 363/363\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_74_76_80/terminalpanel_behavior_run.log",
+        "log_sha256": "4d0be1da69c9522b1b2bf69f48858073659b12e06b18e42d46f6bb4adb82841f"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "native_move",
+          "task_move",
+          "spawn_task_move",
+          "live_borrow",
+          "reassign_borrow",
+          "weak_move",
+          "render_once_move"
+        ],
+        "positive_controls": [
+          "terminalpanel/ownership_fixtures/positive.v.txt"
+        ],
+        "record": "docs/terminal_panel_ownership_validation.json",
+        "fixture_sha256": {
+          "terminalpanel/ownership_fixtures/live_borrow.v.txt": "8fdc6ee2c6a323770eccc6354a1fe064acf16501e4b9340c4ddad68090ae6c30",
+          "terminalpanel/ownership_fixtures/native_move.v.txt": "31b8ceb7bd68e368c3e4315095cd10ba9c1117da879e271db7df8b3e7d2bc210",
+          "terminalpanel/ownership_fixtures/positive.v.txt": "47c0fb9b60c17763c01e8364aedf0aa1bdab7676f6adaf92e5edb1bbc747824e",
+          "terminalpanel/ownership_fixtures/reassign_borrow.v.txt": "03d995e2c07d82c477b6b90fa5305f29b45e5c5bbdfe7019b8039cd83e955375",
+          "terminalpanel/ownership_fixtures/render_once_move.v.txt": "e1c1d1839a1e7b1e4e7687692ff8f13f63e216cb64de744a77f22f7fef48c6a7",
+          "terminalpanel/ownership_fixtures/spawn_task_move.v.txt": "a88ea2a1366b07612d617855f396b40cd6a9ef1efd34065909519f0cdc22fe9b",
+          "terminalpanel/ownership_fixtures/task_move.v.txt": "dacdff857d956f3bc08e365e1a334db40ad7e791d7afd3efe4b84c0a4b576162",
+          "terminalpanel/ownership_fixtures/weak_move.v.txt": "0ea581da38545bff344f8b2c63785dc0ae131fd8d8d4e1af27b6f8917489199f"
+        }
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "leak_detection": false,
+        "binary": "build/sanitizers/terminalpanel_behavior_test",
+        "binary_sha256": "5f638a17835b1cbae221aafee69e24935c0743866358cf867caf0c44069ce1f2",
+        "exit_code": 0,
+        "output": "terminalpanel native final releases: 1/1\nterminalpanel native final releases: 11/11\nterminalpanel native final releases: 17/17\nterminalpanel native final releases: 31/31\nterminalpanel native final releases: 43/43\nterminalpanel native final releases: 55/55\nterminalpanel native final releases: 65/65\nterminalpanel native final releases: 88/88\nterminalpanel native final releases: 103/103\nterminalpanel native final releases: 120/120\nterminalpanel native final releases: 137/137\nterminalpanel native final releases: 151/151\nterminalpanel native final releases: 165/165\nterminalpanel native final releases: 181/181\nterminalpanel native final releases: 196/196\nterminalpanel native final releases: 208/208\nterminalpanel native final releases: 224/224\nterminalpanel native final releases: 250/250\nterminalpanel native final releases: 265/265\nterminalpanel native final releases: 278/278\nterminalpanel native final releases: 298/298\nterminalpanel native final releases: 315/315\nterminalpanel native final releases: 325/325\nterminalpanel native final releases: 340/340\nterminalpanel native final releases: 340/340\nterminalpanel native final releases: 351/351\nterminalpanel native final releases: 363/363\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_74_76_80/terminalpanel_asan_run.log",
+        "log_sha256": "4d0be1da69c9522b1b2bf69f48858073659b12e06b18e42d46f6bb4adb82841f"
+      },
+      "v_source_sha256": {
+        "terminalpanel/behavior_test.v": "3fdc4887ef2a36a7a8a1604378847642ebe45c8ebefedea187dce3115dd1d8a0",
+        "terminalpanel/cancellation.v": "98cc8d959cfcab17752eefb2743d2d0a1e57ce4dddd9d1f198ccadeace0b63f3",
+        "terminalpanel/channel.v": "9a56a6d8bfe93cf96cd2d2828ce145cb38976c62faa62738418ff065a54168a3",
+        "terminalpanel/ownership.v": "a5d08999f7dae511eda269470e0dc1883f321c32b61fd49be7ccbaa2cb5e04cd",
+        "terminalpanel/panel.v": "947c626ffe4f63d5b18063fc693a2a74ddef8900bc34efd597ace8d7bd756ec5",
+        "terminalpanel/persistence.v": "6fda3a492e17f8acbe8e373f0e54cfcfd765d2bcc058c35cbbd74d0776b10f7e",
+        "terminalpanel/render.v": "a7f9b69e7f5a1fad11503537a213cc46019dcb4c62d2728235bc0ea9d9031330",
+        "terminalpanel/runtime.v": "d0add6df4c9d4b74070d1338fde63abdc72e6d55d917ef0ed59dab9f26837858",
+        "terminalpanel/source_comments.v": "b994403e63bb86bc5a5daad5746fdacb306e64f8e454e02354b22c9b651c1bf5",
+        "terminalpanel/tasks.v": "3bb2c3da4a004da57c55e6685f605853fa329bbae42a2c4d5b1322bd199cb348",
+        "terminalpanel/types.v": "1d900af7738d60836103d54ec682e54520fc317c64850c1907551c721d4dd20a"
+      }
+    },
+    {
+      "rank": 76,
+      "module": "randomizedelementtree",
+      "rust_source": "crates/gpui/src/randomized_element_tree.rs",
+      "rust_sha256": "927f10a757519349c99c351dc458a4781a1b2338c9436149c60f8cdaff06d3d2",
+      "rust_blob_sha": "6fa7efa94e986ebd1e2e9ec7324093432ad7dcba",
+      "production_sections": [
+        {
+          "start_line": 1,
+          "end_line": 2979
+        }
+      ],
+      "production_function_bodies": 113,
+      "interface_declarations": 0,
+      "production_function_entries": 113,
+      "production_comments": 206,
+      "production_macro_invocations": 7,
+      "closure_mappings": 88,
+      "derive_sites": 20,
+      "async_blocks": 0,
+      "native_lifetime_counts": {
+        "native_acquisitions": 68,
+        "native_final_releases": 68
+      },
+      "excluded_test_helpers": 9,
+      "license": "Apache-2.0",
+      "license_evidence_blob_sha": "415400b4738c51f34a23e2e93d84e8fee8707106",
+      "source_inventory": "docs/randomized_element_tree_source_inventory.json",
+      "translation_map": "docs/randomized_element_tree_translation_map.json",
+      "adapter_guide": "docs/randomized_element_tree_adapters.md",
+      "module_validation_record": "docs/randomized_element_tree_validation.json",
+      "compiler_limitations": "docs/randomized_element_tree_compiler_limitations.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/librandomizedelementtree.so",
+        "sha256": "aa5e8c4703a036dd9ff56b0f7039bfd1558a85adec45144f345873979b3825d4",
+        "mapped_v_symbols": 216,
+        "missing_mapped_symbols": [],
+        "symbol_scope": "All recursively mapped V symbols, including functions, declarations, macros, closures and derived traits",
+        "defined_module_symbols": 295
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 12,
+        "tests": [
+          "test_config_and_bounds",
+          "test_generation_shapes_and_reproducibility",
+          "test_mutation_structure_and_notifications",
+          "test_empty_fallbacks_and_recolor",
+          "test_render_captures_outlive_tree",
+          "test_measurement_and_callback_geometry",
+          "test_rng_call_order_and_conditional_draws",
+          "test_all_layout_mutation_branches",
+          "test_measured_versions_and_popup_branches",
+          "test_render_policy_and_cache_versions",
+          "test_plan_and_rng_retain_expired_factories",
+          "test_derived_color_and_recursive_debug_contracts"
+        ],
+        "runner": "scripts/test_randomized_element_tree.sh",
+        "binary": "build/randomized_element_tree/behavior_test",
+        "binary_sha256": "4c3db42f7492fa1789b0c38810e881f7b030eb0abd361be29302b41af233ee1f",
+        "exit_code": 0,
+        "output": "native acquired=2 released=2\nnative acquired=11 released=11\nnative acquired=12 released=12\nnative acquired=14 released=14\nnative acquired=8 released=8\nnative acquired=1 released=1\nnative acquired=2 released=2\nnative acquired=2 released=2\nnative acquired=2 released=2\nnative acquired=6 released=6\nnative acquired=7 released=7\nnative acquired=1 released=1\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_74_76_80/randomizedelementtree_behavior_run.log",
+        "log_sha256": "482474f54bf131ec080a0769232e5a966502e595cffe9003c16290626895dd92"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "snapshot_move",
+          "bounds_builder_move",
+          "live_borrow",
+          "reassign_borrow",
+          "native_move",
+          "plan_move",
+          "rng_move",
+          "entity_move"
+        ],
+        "positive_controls": [
+          "randomizedelementtree/ownership_fixtures/positive.v.txt"
+        ],
+        "record": "docs/randomized_element_tree_ownership_validation.json",
+        "fixture_sha256": {
+          "randomizedelementtree/ownership_fixtures/bounds_builder_move.v.txt": "53e8700fc3363013894de98e757bbf448a0a888404021e07874493aa10bab0f9",
+          "randomizedelementtree/ownership_fixtures/entity_move.v.txt": "bb91e27f5b107f278e650cb06d5bc8a61037b2ecf6d907b5dc71dca27f1d2072",
+          "randomizedelementtree/ownership_fixtures/live_borrow.v.txt": "d6a1589e42e34e0a0968504e2751f89f09a853e845a5df1dfd9e7508c2bf954c",
+          "randomizedelementtree/ownership_fixtures/native_move.v.txt": "94f2b09b850cc41f1199d688eebbb3389d15d6a82cc97cd39d53fcb4d4707ce6",
+          "randomizedelementtree/ownership_fixtures/plan_move.v.txt": "151aa127e282f07701a0a49e479f5c11fe5a4cb939ff5b98bc86106890db9282",
+          "randomizedelementtree/ownership_fixtures/positive.v.txt": "f254884cf9e5a049bc6594f211fa7b2d76c37b579cc336106f8268b7f9a0439e",
+          "randomizedelementtree/ownership_fixtures/reassign_borrow.v.txt": "b6f5820effc12d2032dfc061b237c39443e2dfc2a14daf6010c019cdbf99dcd7",
+          "randomizedelementtree/ownership_fixtures/rng_move.v.txt": "a7416530ee00b28240582fd90f1b80059d0800f3171055fa6b74a24c569e979a",
+          "randomizedelementtree/ownership_fixtures/snapshot_move.v.txt": "e9abbfed681603999146e5a8237eee54ae471ef92089175e758aec321b5aa199"
+        }
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "leak_detection": false,
+        "binary": "build/sanitizers/randomizedelementtree_behavior_test",
+        "binary_sha256": "557fbd6c535633727fa4a1bb8e94072512cefac2347e18a6516a061f9f070178",
+        "exit_code": 0,
+        "output": "native acquired=2 released=2\nnative acquired=11 released=11\nnative acquired=12 released=12\nnative acquired=14 released=14\nnative acquired=8 released=8\nnative acquired=1 released=1\nnative acquired=2 released=2\nnative acquired=2 released=2\nnative acquired=2 released=2\nnative acquired=6 released=6\nnative acquired=7 released=7\nnative acquired=1 released=1\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_74_76_80/randomizedelementtree_asan_run.log",
+        "log_sha256": "482474f54bf131ec080a0769232e5a966502e595cffe9003c16290626895dd92"
+      },
+      "v_source_sha256": {
+        "randomizedelementtree/behavior_test.v": "ed0e5bb40395d8e63a90b8f913fa7d448dc712d3c278a73baf1259925fc2d675",
+        "randomizedelementtree/config.v": "6d9f86729dde25d28e56d4e24e3c0619753ebdb3e002474b6660e6807ebd4b5d",
+        "randomizedelementtree/debug.v": "129f932c638418aa85a605f15bd932c988e28696b8a8d52aa1cbb9803c405ecb",
+        "randomizedelementtree/element.v": "f65cb0977ef58da428496fa17f337574fd2370164af57eacb50c049eda76f5a6",
+        "randomizedelementtree/entities.v": "c0768631513a96b4f2fb8e5d8b7c63919400156dd2e3420d68a39e5722590e69",
+        "randomizedelementtree/example.v": "fb11c820e049b3b2be277cf29b857f9c99cd7fbba374bb15eb7cca3dc1eae683",
+        "randomizedelementtree/measured.v": "5962e159ab9cc0dc5b424beb1eba23411af7504b5a68c1d6164096213fb10319",
+        "randomizedelementtree/ownership.v": "86ce6f7b60e118ec7471dcd43988f552102c105fcb42af1f96fcf764be805edf",
+        "randomizedelementtree/render.v": "d8356e19348e20359c3ad7aca89fd7f00fd33cca693e101a84007dfd078df06a",
+        "randomizedelementtree/render_types.v": "d9ca03ec04fb7e43ec09353fc307060ac23a03df46b3a8ff81221c4581e7414c",
+        "randomizedelementtree/source_comments.v": "813f9afbabafad430d06a14312486bcae9ccc78498d66e91556e74c02b467d29",
+        "randomizedelementtree/styles.v": "684b61c5e0dd5f6ccdba0b57a729809dcedacf4e91987f55b2a368f8a5dc7653",
+        "randomizedelementtree/topology.v": "996991b0f16c911f73be13e6e38040c86a2209962a2e0f968a18fdaf2b942787",
+        "randomizedelementtree/traits.v": "f33698560ddcf0e45bf1a1a94104e216abe245f068287c38fa2eff67d99b194c",
+        "randomizedelementtree/tree.v": "382cc63b94d89b11e91efe9fb4b28e17b41792bfc72aae698f7d31ffb1b7f23b",
+        "randomizedelementtree/types.v": "5634fdc08ed5a49c3328938eb689c177d53910ac192fe08883f621910c60b140"
+      }
+    },
+    {
+      "rank": 80,
+      "module": "remoteservers",
+      "rust_source": "crates/recent_projects/src/remote_servers.rs",
+      "rust_sha256": "b5c5497e79310caee53bbae8444f725a101c6ad11059d5baa56f59f5b537155d",
+      "rust_blob_sha": "da25f9f55860b0504001406b169d9a2d6b82266e",
+      "production_sections": [
+        {
+          "start_line": 1,
+          "end_line": 3116
+        },
+        {
+          "start_line": 3152,
+          "end_line": 3152
+        }
+      ],
+      "production_function_bodies": 92,
+      "interface_declarations": 0,
+      "production_function_entries": 92,
+      "production_comments": 38,
+      "production_macro_invocations": 32,
+      "closure_mappings": 166,
+      "derive_sites": 9,
+      "async_blocks": 0,
+      "native_lifetime_counts": {
+        "native_acquisitions": 210,
+        "native_final_releases": 210
+      },
+      "excluded_test_helpers": 0,
+      "license": "GPL-3.0-or-later",
+      "license_evidence_blob_sha": "0d8a3fe6cdab57a9083b643727539a2808ff7298",
+      "source_inventory": "docs/remote_servers_source_inventory.json",
+      "translation_map": "docs/remote_servers_translation_map.json",
+      "adapter_guide": "docs/remote_servers_adapters.md",
+      "module_validation_record": "docs/remote_servers_validation.json",
+      "compiler_limitations": "docs/remote_servers_compiler_limitations.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libremoteservers.so",
+        "sha256": "9e55eb7f8a68f473a2f49234f31aa3b2cd2b57323196320bce91aa4ba40da73d",
+        "mapped_v_symbols": 162,
+        "missing_mapped_symbols": [],
+        "symbol_scope": "All recursively mapped V symbols, including functions, declarations, macros, closures and derived traits",
+        "defined_module_symbols": 205
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 24,
+        "tests": [
+          "test_picker_sorted_settings_hosts_alias_and_filter_presence",
+          "test_unicode_trim_lowercase_and_derived_contracts",
+          "test_settings_edits_preserve_presence_order_and_connection_options",
+          "test_deferred_workspace_refresh_and_filter_replacement",
+          "test_ssh_parse_error_success_and_exact_retained_client",
+          "test_ssh_cancel_drops_receiver_and_preserves_text",
+          "test_ssh_failure_waits_for_error_prompt_then_restores_editor",
+          "test_wsl_setup_and_cancelled_connection",
+          "test_nickname_confirmation_and_mismatched_options",
+          "test_saved_project_window_xor_and_error_prompt",
+          "test_create_project_failure_and_windows_home_fallback",
+          "test_project_picker_remote_home_saved_paths_and_cursor_positions",
+          "test_project_picker_cancel_reopens_default",
+          "test_container_selection_edit_path_and_failure_state",
+          "test_detached_container_retains_context_but_not_modal_or_app",
+          "test_remove_confirmation_retains_modal_and_context_until_completion",
+          "test_escaped_callback_keeps_service_context_and_weak_workspace",
+          "test_watch_union_settings_toggle_and_background_task_lifetime",
+          "test_missing_adapter_rejected_and_static_context_explicit",
+          "test_returned_focus_owner_keeps_context_after_modal_and_host",
+          "test_container_success_installs_before_dismiss_and_remote_open",
+          "test_removal_yes_and_rendered_modal_confirm_dispatch",
+          "test_dev_constructor_multiple_configs_and_missing_context",
+          "test_zz_final_native_release_balance"
+        ],
+        "runner": "scripts/test_remote_servers.sh",
+        "binary": "build/remote_servers/behavior",
+        "binary_sha256": "12790963556c04265bb1cfa2d181e7e26ad71abc0a77f6ce5805ab8c481eee23",
+        "exit_code": 0,
+        "output": "native scenario 1: 1 acquisitions = 1 releases; context released last\nnative scenario 2: 9 acquisitions = 9 releases; context released last\nnative scenario 3: 11 acquisitions = 11 releases; context released last\nnative scenario 4: 11 acquisitions = 11 releases; context released last\nnative scenario 5: 11 acquisitions = 11 releases; context released last\nnative scenario 6: 13 acquisitions = 13 releases; context released last\nnative scenario 7: 9 acquisitions = 9 releases; context released last\nnative scenario 8: 7 acquisitions = 7 releases; context released last\nnative scenario 9: 12 acquisitions = 12 releases; context released last\nnative scenario 10: 13 acquisitions = 13 releases; context released last\nnative scenario 11: 10 acquisitions = 10 releases; context released last\nnative scenario 12: 20 acquisitions = 20 releases; context released last\nnative scenario 13: 9 acquisitions = 9 releases; context released last\nnative scenario 14: 8 acquisitions = 8 releases; context released last\nnative scenario 15: 11 acquisitions = 11 releases; context released last\nnative scenario 16: 11 acquisitions = 11 releases; context released last\nnative scenario 17: 7 acquisitions = 7 releases; context released last\nnative scenario 18: 11 acquisitions = 11 releases; context released last\nnative scenario 19: 10 acquisitions = 10 releases; context released last\nnative scenario 20: 16 acquisitions = 16 releases; context released last\nREMOTE_SERVERS_NATIVE_TOTAL acquired=210 released=210 scenarios=20; every release asserted callback context still alive\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_74_76_80/remoteservers_behavior_run.log",
+        "log_sha256": "bb32c6ee735f69156b7e96b370dd0bebebed73b3ebb021cd0e8db87bcf44fff1"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "lease_move",
+          "action_move",
+          "modal_move",
+          "task_move",
+          "live_borrow",
+          "reassign_borrow"
+        ],
+        "positive_controls": [
+          "remoteservers/ownership_fixtures/positive.v.txt"
+        ],
+        "record": "docs/remote_servers_ownership_validation.json",
+        "fixture_sha256": {
+          "remoteservers/ownership_fixtures/action_move.v.txt": "702db893f5f5fae463d958a5c65e6be98a3fe791bbefd398da36f9fe55aa8131",
+          "remoteservers/ownership_fixtures/lease_move.v.txt": "98b64ba518f1ae99742b84b2beee2d2a98c5e52c362df31e0444686f4b54381f",
+          "remoteservers/ownership_fixtures/live_borrow.v.txt": "e2e5d200df24ca37e6ca74009a4786502c2e8039c53fa65fa21dd5ef8f0ba953",
+          "remoteservers/ownership_fixtures/modal_move.v.txt": "da8fda021481d77b0f3be8222f72b3da6d92effd63626a630701f098f940fe9d",
+          "remoteservers/ownership_fixtures/positive.v.txt": "56593b2b04977fb04962012cd1d12aa6e11847635ae8199d2471caf9cc21b31e",
+          "remoteservers/ownership_fixtures/reassign_borrow.v.txt": "5fe8e6a1d5e87cc032530a6f52bf9a948f7ced92d3f549fd1f9eafca1c6812ac",
+          "remoteservers/ownership_fixtures/task_move.v.txt": "08ad3257d5ef3d12c48c4a7dd2e0605afdc9621868dbcec62676a59c486f79ba"
+        }
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "leak_detection": false,
+        "binary": "build/sanitizers/remoteservers_behavior_test",
+        "binary_sha256": "5cb4c08590560327887d638323de0ea5b99c888fe8c8ebdbc6f0405fc3bff12b",
+        "exit_code": 0,
+        "output": "native scenario 1: 1 acquisitions = 1 releases; context released last\nnative scenario 2: 9 acquisitions = 9 releases; context released last\nnative scenario 3: 11 acquisitions = 11 releases; context released last\nnative scenario 4: 11 acquisitions = 11 releases; context released last\nnative scenario 5: 11 acquisitions = 11 releases; context released last\nnative scenario 6: 13 acquisitions = 13 releases; context released last\nnative scenario 7: 9 acquisitions = 9 releases; context released last\nnative scenario 8: 7 acquisitions = 7 releases; context released last\nnative scenario 9: 12 acquisitions = 12 releases; context released last\nnative scenario 10: 13 acquisitions = 13 releases; context released last\nnative scenario 11: 10 acquisitions = 10 releases; context released last\nnative scenario 12: 20 acquisitions = 20 releases; context released last\nnative scenario 13: 9 acquisitions = 9 releases; context released last\nnative scenario 14: 8 acquisitions = 8 releases; context released last\nnative scenario 15: 11 acquisitions = 11 releases; context released last\nnative scenario 16: 11 acquisitions = 11 releases; context released last\nnative scenario 17: 7 acquisitions = 7 releases; context released last\nnative scenario 18: 11 acquisitions = 11 releases; context released last\nnative scenario 19: 10 acquisitions = 10 releases; context released last\nnative scenario 20: 16 acquisitions = 16 releases; context released last\nREMOTE_SERVERS_NATIVE_TOTAL acquired=210 released=210 scenarios=20; every release asserted callback context still alive\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_74_76_80/remoteservers_asan_run.log",
+        "log_sha256": "bb32c6ee735f69156b7e96b370dd0bebebed73b3ebb021cd0e8db87bcf44fff1"
+      },
+      "v_source_sha256": {
+        "remoteservers/actions.v": "a95b7c1ce2b789b929db2679e36116472a2403e6e94b673defe939697911b39b",
+        "remoteservers/behavior_test.v": "f2f878e33aeb91dd6e9d0df25fbab9882a1e0ac54b85c4241636c6cf8a29d6d1",
+        "remoteservers/connections.v": "ed08f6a228ef89fa5c2375bf21f56e4a612abd82d544e95199d20eff3b3c2d0e",
+        "remoteservers/container.v": "ed3b60d51c16e8d64068cd875a7a6ca9dd24289615094a22fa19a699417c3521",
+        "remoteservers/modal.v": "4c125608bd54ccffb21b46f18bad5ab599485f897691ac976623b2c85f6feb81",
+        "remoteservers/ownership.v": "cdc42cb62c9346f181806b59e5b30dbd5b7b72f06ce46153c9072f6484c26249",
+        "remoteservers/picker.v": "b0edec4d05f797cb9ea71f6f941f25c0fbd7f7e818a04eba2f959dd7adb8f9d3",
+        "remoteservers/render.v": "064350472e0e4eb4e2644a7f5d4c0630c86c9655f449787949069e9fcb8e3e48",
+        "remoteservers/settings.v": "d169bed7594e2c5b506b6ed57b35b2cacfad5a0fe9e68b33f9dfb9ab3183211f",
+        "remoteservers/source_comments.v": "2af66cdae3119c68d36643206f572c6383e2be91f72e5f939538d1a7e2aae79c",
+        "remoteservers/tasks.v": "7724219f0c6c74cbb36be1dcf9fe20a4154a8ac6101ed4cd0d077bcc61533f07",
+        "remoteservers/types.v": "18d35ede5df3e26129135a6c1615e7fd24fd92fb245901205a1d7df44f71acde"
+      }
+    }
+  ],
+  "repository_source_coverage": {
+    "source_files": 59,
+    "modules": 58,
+    "command": "python3 scripts/check_translation.py",
+    "exit_code": 0,
+    "output": "acpthread: 431 production function mappings present; 4 test helpers excluded.\nconversation: 140 production function mappings present; 3 test helpers excluded.\nworkspace: 393 production function mappings and 30 interface declarations present; 5 test helpers excluded.\nlspstore: 383 production function mappings present; 8 test helpers excluded.\nlspstore: all 421 production-prefix comments preserved.\ngitpanel: 329 production function mappings present; 4 test helpers excluded.\ngitpanel: all 280 production-prefix comments preserved.\nthread_view: 315 production function mappings present; 7 test helpers excluded.\nthread_view: all 376 source-prefix comments preserved.\nagentpanel: 238 production function mappings present; 14 test helpers excluded.\nagentpanel: all 233 source-prefix comments preserved.\neditorelement: 168 production function mappings present; 0 test helpers excluded.\neditorelement: all 262 production-prefix comments preserved.\nsettingspage: 124 production function mappings present; 0 test helpers excluded.\nsettingspage: all 24 production-prefix comments and concatenation macro preserved.\ngitstore: 386 production function mappings present; 6 test helpers excluded.\ngitstore: all 304 production comments preserved, including the production suffix.\noutlinepanel: 143 production function mappings present; 0 test helpers excluded.\noutlinepanel: all 31 production comments and the 18-action macro preserved.\neditorcore: 491 production function mappings and 26 interface declarations present; 6 test helpers excluded.\neditorcore: all 349 source comments preserved.\ngpuiwindow: 432 production function mappings and 1 interface declarations present; 15 test helpers excluded.\ngpuiwindow: all 1,124 production-prefix comments preserved.\nnativeagent: 143 production function mappings and 2 interface declarations present; 1 test helpers excluded.\nnativeagent: all 342 production comments preserved, including the production suffix.\nacpv1: 93 production function mappings present; 1 test helpers excluded.\nacpv1: all 55 comments preserved, including the production suffix.\ndevcontainer: 80 production function mappings present; 0 test helpers excluded.\ndevcontainer: all 158 production comments preserved; inline tests excluded.\nzedapp: 58 production function mappings and 1 interface declarations present; 0 test helpers excluded.\nzedapp: all 89 production comments and 17 action declarations preserved.\nworkspacepane: 165 production function mappings present; 0 test helpers excluded.\nworkspacepane: all 148 source comments, test exclusions and 23 macro mappings preserved.\nacpv2: 84 production function mappings present; 0 test helpers excluded.\nacpv2: all 30 source comments, test exclusions and 0 macro mappings preserved.\ngitgraph: 151 production function mappings present; 7 test helpers excluded.\ngitgraph: all 109 source comments, test exclusions and 7 macro mappings preserved.\nagentthread: 271 production function mappings and 20 interface declarations present; 18 test helpers excluded.\nagentthread: all 569 source comments preserved; inline tests excluded.\nmarkdownview: 210 production function mappings present; 3 test helpers excluded.\nmarkdownview: all 176 source comments preserved; inline tests excluded.\nprojectsearch: 127 production function mappings present; 2 test helpers excluded.\nprojectsearch: all 63 source comments preserved; inline tests excluded.\nprojectpanel: 198 production function mappings present; 0 test helpers excluded.\nprojectpanel: all 249 source comments, test exclusions and 1 macro mappings preserved.\nsidebar: 204 production function mappings present; 2 test helpers excluded.\nsidebar: all 260 source comments, test exclusions and 2 macro mappings preserved.\nmultibuffer: 413 production function mappings and 8 interface declarations present; 11 test helpers excluded.\nmultibuffer: all 187 source comments, test exclusions and 5 macro mappings preserved.\nworktree: 304 production function mappings present; 14 test helpers excluded.\nworktree: all 450 source comments, test exclusions and 0 macro mappings preserved.\nsettingsui: 137 production function mappings and 7 interface declarations present; 0 test helpers excluded.\nsettingsui: all 189 source comments, test exclusions and 2 macro mappings preserved.\nworkspacepersistence: 92 production function mappings present; 1 test helpers excluded.\nworkspacepersistence: all 97 source comments, test exclusions and 120 macro mappings preserved.\nbedrock: 101 production function mappings present; 0 test helpers excluded.\nbedrock: all 190 source comments, test exclusions and 0 macro mappings preserved.\nzetaprompt: 104 production function mappings present; 0 test helpers excluded.\nzetaprompt: all 284 source comments, test exclusions and 0 macro mappings preserved.\nblockmap: 97 production function mappings present; 1 test helpers excluded.\nblockmap: all 83 source comments, test exclusions and 1 macro mappings preserved.\nlanguagebuffer: 251 production function mappings and 12 interface declarations present; 17 test helpers excluded.\nlanguagebuffer: all 535 source comments, test exclusions and 0 macro mappings preserved.\nlspcommand: 319 production function mappings and 9 interface declarations present; 0 test helpers excluded.\nlspcommand: all 40 source comments, test exclusions and 0 macro mappings preserved.\neditorsplit: 79 production function mappings present; 8 test helpers excluded.\neditorsplit: all 40 source comments, test exclusions and 0 macro mappings preserved.\nbuffersearch: 71 production function mappings present; 0 test helpers excluded.\nbuffersearch: all 24 source comments, test exclusions and 3 macro mappings preserved.\ndisplaymap: 146 production function mappings and 1 interface declarations present; 4 test helpers excluded.\ndisplaymap: all 159 source comments, test exclusions and 10 macro mappings preserved.\nvimmotion: 72 production function mappings present; 0 test helpers excluded.\nvimmotion: all 149 source comments, test exclusions and 8 macro mappings preserved.\nmarkdownpreview: 97 production function mappings present; 0 test helpers excluded.\nmarkdownpreview: all 38 source comments, test exclusions and 17 macro mappings preserved.\nopenaicompletion: 37 production function mappings present; 0 test helpers excluded.\nopenaicompletion: all 29 source comments, test exclusions and 0 macro mappings preserved.\nhoverpopover: 43 production function mappings present; 0 test helpers excluded.\nhoverpopover: all 35 source comments, test exclusions and 13 macro mappings preserved.\nvimhelix: 50 production function mappings present; 0 test helpers excluded.\nvimhelix: all 117 source comments, test exclusions and 4 macro mappings preserved.\nkeymapeditor: 146 production function mappings present; 0 test helpers excluded.\nkeymapeditor: all 57 source comments, test exclusions and 61 macro mappings preserved.\nmacoswindow: 206 production function mappings present; 1 test helpers excluded.\nmacoswindow: all 289 source comments, test exclusions and 428 macro mappings preserved.\nmigrator: 4 production function mappings present; 0 test helpers excluded.\nmigrator: all 19 source comments, test exclusions and 31 macro mappings preserved.\nthreadmetadatastore: 78 production function mappings present; 3 test helpers excluded.\nthreadmetadatastore: all 144 source comments, test exclusions and 20 macro mappings preserved.\ncollabpanel: 118 production function mappings present; 1 test helpers excluded.\ncollabpanel: all 27 source comments, test exclusions and 37 macro mappings preserved.\nbufferdiff: 86 production function mappings and 3 interface declarations present; 11 test helpers excluded.\nbufferdiff: all 105 source comments, test exclusions and 23 macro mappings preserved.\ncontextmenu: 93 production function mappings present; 0 test helpers excluded.\ncontextmenu: all 67 source comments, test exclusions and 14 macro mappings preserved.\ngpuilist: 75 production function mappings present; 0 test helpers excluded.\ngpuilist: all 184 source comments, test exclusions and 7 macro mappings preserved.\nzedfs: 85 production function mappings and 42 interface declarations present; 125 test helpers excluded.\nzedfs: all 212 source comments, test exclusions and 43 macro mappings preserved.\neditprediction: 100 production function mappings present; 1 test helpers excluded.\neditprediction: all 66 source comments, test exclusions and 39 macro mappings preserved.\nterminalview: 107 production function mappings present; 0 test helpers excluded.\nterminalview: all 84 source comments, test exclusions and 19 macro mappings preserved.\nutilpaths: 68 production function mappings and 6 interface declarations present; 0 test helpers excluded.\nutilpaths: all 294 source comments, test exclusions and 25 macro mappings preserved.\nvimcommand: 43 production function mappings present; 0 test helpers excluded.\nvimcommand: all 46 source comments, test exclusions and 33 macro mappings preserved.\nwaylandclient: 97 production function mappings and 4 interface declarations present; 0 test helpers excluded.\nwaylandclient: all 86 source comments, test exclusions and 47 macro mappings preserved.\nterminalpanel: 63 production function mappings present; 0 test helpers excluded.\nterminalpanel: all 18 source comments, test exclusions and 10 macro mappings preserved.\nrandomizedelementtree: 113 production function mappings present; 9 test helpers excluded.\nrandomizedelementtree: all 206 source comments, test exclusions and 7 macro mappings preserved.\nremoteservers: 92 production function mappings present; 0 test helpers excluded.\nremoteservers: all 38 source comments, test exclusions and 32 macro mappings preserved.\n"
+  },
+  "exact_source_audit": {
+    "command": "python3 scripts/audit_ranks_74_76_80.py ../upstream",
+    "exit_code": 0,
+    "output": "rank 74: all 184 closure ledger sites agree with pinned source\nrank 74: all 1 derive and 2 async-block sites mapped\nterminalpanel: 63 production function mappings present; 0 test helpers excluded.\nterminalpanel: all 18 source comments, test exclusions and 10 macro mappings preserved.\nrank 74: exact pinned source, 63 bodies, 0 interface declarations, comments and macros agree\nrank 76: all 88 closure ledger sites agree with pinned source\nrank 76: all 20 derive and 0 async-block sites mapped\nrandomizedelementtree: 113 production function mappings present; 9 test helpers excluded.\nrandomizedelementtree: all 206 source comments, test exclusions and 7 macro mappings preserved.\nrank 76: exact pinned source, 113 bodies, 0 interface declarations, comments and macros agree\nrank 80: all 166 closure ledger sites agree with pinned source\nrank 80: all 9 derive and 0 async-block sites mapped\nremoteservers: 92 production function mappings present; 0 test helpers excluded.\nremoteservers: all 38 source comments, test exclusions and 32 macro mappings preserved.\nrank 80: exact pinned source, 92 bodies, 0 interface declarations, comments and macros agree\n"
+  },
+  "format_verification": {
+    "command": "v fmt -verify terminalpanel randomizedelementtree remoteservers examples/terminalpanel examples/randomizedelementtree examples/remoteservers examples/ranks_74_76_80",
+    "exit_code": 0,
+    "output": "",
+    "file_count": 43
+  },
+  "script_syntax": {
+    "shell": {
+      "command": "bash -n for each new/changed shell script",
+      "exit_code": 0,
+      "files": [
+        "scripts/build_ranks_74_76_80.sh",
+        "scripts/check_randomized_element_tree_ownership.sh",
+        "scripts/check_remote_servers_ownership.sh",
+        "scripts/check_terminal_panel_ownership.sh",
+        "scripts/sanitize_ranks_74_76_80.sh",
+        "scripts/test_randomized_element_tree.sh",
+        "scripts/test_remote_servers.sh",
+        "scripts/test_terminal_panel.sh"
+      ],
+      "output": ""
+    },
+    "python": {
+      "command": "ast.parse for all new/changed Python scripts",
+      "exit_code": 0,
+      "file_count": 5,
+      "output": ""
+    }
+  },
+  "complete_build_and_combined_example": {
+    "command": "V_COMPILER=/path/to/v_ownership bash scripts/build_ranks_74_76_80.sh",
+    "exit_code": 0,
+    "stdout": "TerminalPanel: owned pane/task continuations, modal-aware terminal startup, 50 ms persistence debounce\nrandomizedelementtree: 4 topologies, 24 mutations; seed 3 selects Narrow; min-content leaf 40.0 x 30.0\nremoteservers: 2 default actions; owned SSH/WSL/container continuations\n",
+    "binary_sha256": "d1734e8f54435edf1d3262debe9579ee566ed9718e8ea0927701e97c3853f9fb",
+    "changed_during_build": [],
+    "dependencies": [
+      "V standard library, including sync.arc, shared storage and locking, math floating bit conversion, and the monotonic time service",
+      "Typed retained adapters for missing Zed sibling modules, GPUI native services, Rust standard-library formatting and Unicode lowercase, and pinned rand 0.9.4 distribution operations"
+    ],
+    "translated_dependencies": [],
+    "dependency_v_source_sha256": {},
+    "combined_example_sha256": "a7addf099820f3b8f89574105039938a81e268168ba51c80c34d345841125bf5"
+  },
+  "sanitizer_reproduction": {
+    "command": "V_COMPILER=/path/to/v_ownership bash scripts/sanitize_ranks_74_76_80.sh",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-g",
+      "-cflags",
+      "-fsanitize=address -fno-omit-frame-pointer -fno-pie",
+      "-ldflags",
+      "-fsanitize=address -no-pie"
+    ],
+    "runtime_options": "detect_leaks=0:halt_on_error=1",
+    "all_three_suites_passed": true,
+    "scope": "Invalid memory accesses and frees in the focused regression suites; native final release is checked with Arc counts, callbacks and acquisition-versus-release assertions. Leak detection is disabled. Non-builtin standard-library allocations and some value-only temporary arrays are not deterministically freed by this pinned ownership compiler and rely on the normal GC policy outside the sanitizer runs. This is not a whole-program allocation leak audit."
+  },
+  "remote_reconciliation": {
+    "initial_base": "3a1afd88ed835fab054a29cff6763ff9e1bd8bf9",
+    "observed_local_head": "3a1afd88ed835fab054a29cff6763ff9e1bd8bf9",
+    "observed_remote_head": "3a1afd88ed835fab054a29cff6763ff9e1bd8bf9",
+    "concurrent_changes": false,
+    "publication_requires_final_lease_check": true,
+    "prepublication_fetch_verified": true,
+    "verified_utc": "2026-11-30T20:25:22.717545+00:00",
+    "expected_ref_lease": "3a1afd88ed835fab054a29cff6763ff9e1bd8bf9"
+  },
+  "source_review": {
+    "74": [
+      {
+        "reviewed_lines": [
+          1,
+          1887
+        ],
+        "status": "source_review_complete",
+        "observations": [
+          "Serialization key uses debug quoting for panel key and database-preferred session ID; 50ms debounce; restoring blocks serialization.",
+          "Restoration provider setup, KVP/JSON errors, cleanup and post-cleanup rescan; modal-safe focus and finish-restoration fallback shell.",
+          "Task matching includes dock and center, entity-id sort/pop, remaining-only wait list, same-ID deferred replacement cancellation.",
+          "Pending count increment/notify, cancellation defer, exactly-once saturating decrement; successful completion serializes.",
+          "Split clone/empty/move distinctions, cwd/zoom inheritance, drag guards, tab controls/action order.",
+          "Creation reveal focus has modal guards; replace-terminal reveal branches differ and must follow source.",
+          "TerminalProvider strong panel capture and weak terminal result; nested Option/Result cancellation semantics.",
+          "Panel settings, counts, empty/restoring placeholders, pane movement/wrapping navigation, all UI action/listener callbacks and IntoElement derive."
+        ]
+      }
+    ],
+    "76": [
+      {
+        "reviewed_lines": [
+          1,
+          2979
+        ],
+        "status": "source_review_complete",
+        "observations": [
+          "Exact seeded RNG type and each distribution draw/order; conditional animation/rich draws; normalized NaN density and degenerate sample_range.",
+          "All 24 mutation kinds and absent-child fallbacks; DFS stable paths; reorder excludes same index; remove subtree/leaf and owner choice.",
+          "Localized recolor literal sample_from=count and zero-count RNG behavior, unique notification boundaries.",
+          "Snapshot clones state/render options, reconstructed config/RNG reset seed0; weak entities map avoids cycles.",
+          "Production work counters zero-sized/noop; nine explicit test helpers excluded only.",
+          "Keyed/entity caching, ID-generation OR shift, rem-scope applied all render phases, root wrappers and styling.",
+          "Uniform/list cache/version and initial/reset scroll behavior differ by branch; remove only clears scroll map.",
+          "Measured leaf known dimensions/available space; UTF8 first character highlights; callback bodies/retained captures; six alternating fill/stroke paths.",
+          "Twenty derived sites preserve copy/clone/default/debug/equality and action metadata."
+        ]
+      }
+    ],
+    "80": [
+      {
+        "reviewed_lines": [
+          1,
+          3116
+        ],
+        "status": "source_review_complete",
+        "observations": [
+          "DefaultState ordered SSH then WSL then sorted/deduplicated extra config hosts, saved SSH exclusions and nickname host alias.",
+          "None versus Some(empty) filter state; query trim; synchronous reload and cancelled stale background match tasks.",
+          "Picker match ordering, separator/header nonselection, first selectable reset, row rendering/actions and footer branch.",
+          "New-inner construction defers workspace reads; settings subscription replaces/cancels ssh watcher retaining fs.",
+          "ProjectPicker remote-home relative cwd, cancellation reopen, persisted path set and opening/new-window flow, saturating external positions with singleton buffer guard.",
+          "Saved-project create_new_window XOR secondary-confirm replacement matrix; failure prompts and detached capture ownership.",
+          "SSH parse/error/readonly/prompt lifecycle, WSL conditional code, retained client owners and settings semantics.",
+          "Devcontainer selection/edit/start flow, weak AppState upgrade after launch, detached executor lifetime and allow_dismissal/error focus.",
+          "Strong modal captures in nested remove-confirmation callbacks; clipboard/toast and navigation focus.",
+          "Merged SSH config watches retain user/global task owners, replace per-source BTreeSets and terminate on dead modal.",
+          "Nine derived trait sites require explicit clone/debug/equality/hash/order mapping review; transparent index identities distinct."
+        ]
+      }
+    ]
+  },
+  "cancellation_lock_order_review": {
+    "reviewer": "rank76_randomized_element_tree",
+    "scope": "Read-only refresh for final shared cancellation scheduler, runtime shutdown, owned captures and lock ordering",
+    "files_changed": false,
+    "new_tests_run": false,
+    "result": "No defect found under documented foreground executor model",
+    "source_sha256": {
+      "terminalpanel/cancellation.v": "98cc8d959cfcab17752eefb2743d2d0a1e57ce4dddd9d1f198ccadeace0b63f3",
+      "terminalpanel/runtime.v": "d0add6df4c9d4b74070d1338fde63abdc72e6d55d917ef0ed59dab9f26837858",
+      "terminalpanel/ownership.v": "a5d08999f7dae511eda269470e0dc1883f321c32b61fd49be7ccbaa2cb5e04cd",
+      "terminalpanel/types.v": "1d900af7738d60836103d54ec682e54520fc317c64850c1907551c721d4dd20a"
+    },
+    "findings": [
+      "Open-scheduler task destruction enqueues cancellation; poll_runtime snapshots and clears pending captures at turn start, so newly enqueued work runs on a later turn.",
+      "Each cancellation owns cloned Host and WeakPanel captures before task Host cleanup; drain clones captures before clearing originals, and the closed fallback borrows a still-live task Host.",
+      "Both normal drain and closed fallback release scheduler locks before callbacks. Panel mutation unlocks before notification; final panel destruction prevents weak target upgrade.",
+      "Runtime shutdown closes and drains schedulers before cancelling queued tasks, clearing detached owners and releasing scheduler owners. Later shutdown cancellation uses the closed fallback. Explicit cancellation disarms counted before saving.",
+      "There is no scheduler-to-task strong edge or strong panel target in pending cancellations, so the scheduler adds no strong cycle.",
+      "Separate closed read and insertion require the documented single foreground executor and do not claim arbitrary concurrent shutdown support."
+    ],
+    "prior_replacement_and_oneshot_review": {
+      "reviewer": "rank76_randomized_element_tree",
+      "scope": "Read-only terminalpanel task cancellation, lock ordering and delivered oneshot results, including inspection of existing generated C",
+      "files_changed": false,
+      "new_tests_run": false,
+      "result": "No defect found under foreground executor model",
+      "findings": [
+        "spawn_task retains a PanelState snapshot with cloned deferred_tasks until function exit; old map entry cannot cause final task destruction while panel lock is held. Generated C confirms entry drop, unlock, then snapshot cleanup.",
+        "serialize retains pending_serialization task through its panel snapshot until replacement unlocks.",
+        "save_task may destroy child tasks while holding parent task storage, but the examined ownership graph has no reverse panel-to-final-task destruction; final PanelCore Drop occurs with strong count zero so child weak upgrades fail.",
+        "DeliveryCore owns delivered result independently; SenderCore final cancellation only replaces pending outcome; delivery locks are released before subsequent task-state save."
+      ]
+    }
+  },
+  "dependency_semantics_provenance": [
+    {
+      "path": "crates/gpui/src/color.rs",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "blob_sha": "3bd893f99357051e1936f52e22c4c40d6dd24887",
+      "sha256": "4292aa1a2bbc56b653aaef0702726325f8efb93f16226320519e257c3ba8a839",
+      "bytes": 30454
+    },
+    {
+      "path": "crates/gpui/src/style.rs",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "blob_sha": "323c79e004fef41ffce959ac67eee2600ab50d39",
+      "sha256": "27753a378e4b3a30f535f796a592d1f2191c0f77580c99436ed1bfcd7b6a8da9",
+      "bytes": 54139
+    },
+    {
+      "path": "crates/gpui/src/gpui.rs",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "blob_sha": "abd966d750a38c1c7a2bd2fde9cb2267640eafe2",
+      "sha256": "05e066b0294e08febde9737ea32cb589f06c160df3e610432acecc093fed4060",
+      "bytes": 10188
+    },
+    {
+      "path": "crates/gpui_shared_string/Cargo.toml",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "blob_sha": "4d8787e5b8e5d6c3e02bb38eb11589f78aa37d91",
+      "sha256": "677a2e83c41ca465c7ddddade3a11283f30177097883613d993a7ed5db64b79b",
+      "bytes": 368
+    },
+    {
+      "path": "crates/gpui_shared_string/gpui_shared_string.rs",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "blob_sha": "442851e822d40426b7554f08582ff5e8792b3e7b",
+      "sha256": "6074fdfb10fd31305efcb5514ac29e12adb417090041dcdec88b89ec789ba339",
+      "bytes": 4945
+    },
+    {
+      "url": "https://docs.rs/smol_str/0.3.6/src/smol_str/lib.rs.html",
+      "source_lines": [
+        224,
+        228
+      ],
+      "finding": "SmolStr Debug delegates to str Debug; GPUI SharedString Debug delegates to SmolStr."
+    },
+    {
+      "path": "Cargo.toml",
+      "git_blob_sha": "5d572c7055493f72e486b48b00ec6aaa4c75cefb",
+      "sha256": "f43494b8e9cb0e28402b0b641b13913184274ff96845d42ef674a4d2b7f1a484",
+      "bytes": 46344,
+      "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/Cargo.toml"
+    },
+    {
+      "path": "Cargo.lock",
+      "git_blob_sha": "1028f786e2082630b00c0dbc0f3baccb7ef7ec16",
+      "sha256": "cc92f0f922f30b1f0754f6e66d605f0e4d41f8deb1634c2c5e05b4094894f059",
+      "bytes": 499991,
+      "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/Cargo.lock"
+    }
+  ],
+  "review_resolutions": [
+    {
+      "id": "R80-1",
+      "rank": 80,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "V trim_space is ASCII-only and V to_lower maps one rune to one rune; source uses Rust Unicode trim and full lowercase.",
+      "required_resolution": "Exact whitespace trimming and full/contextual Unicode lowercase behavior through verified code or typed owning standard-library leaf, with Unicode whitespace/expansion regressions.",
+      "root_code_review": "Reviewed exact Rust whitespace predicate and Unicode lowercase adapter use; tests cover non-ASCII trimming, dotted-I expansion and Greek final sigma.",
+      "final_evidence": "docs/remote_servers_validation.json"
+    },
+    {
+      "id": "R80-2",
+      "rank": 80,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "DevContainerCreationProgress Debug error payload interpolated without Rust string quoting/escaping.",
+      "required_resolution": "Preserve derived Debug string escapes through exact local helper or typed standard-library leaf and regression.",
+      "root_code_review": "Reviewed local progress variant composition with Rust string Debug leaf; regression checks quotes, backslash, newline and tab escaping.",
+      "final_evidence": "docs/remote_servers_validation.json"
+    },
+    {
+      "id": "R80-3",
+      "rank": 80,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Numeric context_id and callback functions require an actual host owner retained through native receiver/capture final-release callbacks. Task currently declares host before captures, so default drop ordering needs validation.",
+      "required_resolution": "Validate host ownership and prove context remains alive during native release, including task completion/cancellation/detachment and UI callback owners; explicit drop ordering or parent leases where needed.",
+      "root_code_review": "Reviewed Host ownership validation, explicit native-before-service cleanup, retained reply parents and focus result after modal/Host destruction; runtime final gate still pending duplicate-free fix.",
+      "final_evidence": "docs/remote_servers_validation.json"
+    },
+    {
+      "id": "R74-1",
+      "rank": 74,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Await-task uses WeakTask rather than independent oneshot result storage, losing a delivered result if deferred sender is replaced before caller polls.",
+      "required_resolution": "Own completion storage independently from the sender; test completion-then-same-ID replacement and cancellation-before-send.",
+      "root_code_review": "Reviewed channel.v independent DeliveryCore/ SenderCore storage and completion-then-replacement plus pre-delivery cancellation regressions in behavior_test.v.",
+      "final_evidence": "docs/terminal_panel_validation.json"
+    },
+    {
+      "id": "R74-2",
+      "rank": 74,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Shared poll_task restore-error branch swallows standalone Result errors and can retain restored=true when load wrapper should default to false after a fatal restore error.",
+      "required_resolution": "Distinguish standalone error propagation from load-wrapper log/default-false/finish behavior; exercise fatal error after partial restoration.",
+      "root_code_review": "Reviewed runtime.v restoration-wrapper error branch and standalone failure versus load default-false regression in behavior_test.v.",
+      "final_evidence": "docs/terminal_panel_validation.json"
+    },
+    {
+      "id": "R74-3",
+      "rank": 74,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Restoration debug log omits source Instant start/elapsed computation around deserialization.",
+      "required_resolution": "Preserve elapsed timing through local code plus exact external clock/format leaves as needed.",
+      "root_code_review": "Reviewed persistence.v monotonic timestamps and channel.v exact duration composition; restoration test asserts 1.234567ms elapsed log.",
+      "final_evidence": "docs/terminal_panel_validation.json"
+    },
+    {
+      "id": "R76-1",
+      "rank": 76,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Rendered plans and RNG/native state must retain callback contexts through final resource release independently of the originating tree; initial RenderPlan retained native values without host owner and host_create returned resources unchanged.",
+      "required_resolution": "Enforce context parent retention or explicit owner/drop ordering; test tree drop before plan/native release and exact context-alive acquisition/release counts.",
+      "agent_response": "seed_rng and host_create wrap native resources with resource and parent owner, releasing resource before parent. Context-alive release fixtures in progress.",
+      "root_code_review": "Reviewed retain_native wrapping resource followed by parent, seed/native factory routing, and plan/RNG after factory-drop regression with release context assertions.",
+      "final_evidence": "docs/randomized_element_tree_validation.json"
+    },
+    {
+      "id": "R76-2",
+      "rank": 76,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Derived Debug functions use V interpolation/type names and expose flat arena layout, and transitive aggregate equality bypasses logical equality for flattened enum variants.",
+      "required_resolution": "Construct source type/variant/recursive field structure with exact standard numeric/string debug leaves where required; cascade variant-aware equality; regressions for inactive fields and arena-order-independent semantics.",
+      "root_code_review": "Reviewed local recursive Debug composition and variant-aware equality cascade through measured/rich/style/node/snapshot; tests include inactive fields and arena-order independence.",
+      "final_evidence": "docs/randomized_element_tree_validation.json"
+    },
+    {
+      "id": "R74-4",
+      "rank": 74,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Panel render discards fields from search-action wrapper; tab menu handles represented only by string paths, and zoom action tooltip metadata absent.",
+      "required_resolution": "Preserve complete wrapper and its bindings/owners, retain actual context-menu handles, and preserve action-aware tooltip behavior; regressions for retained wrapper/action/menu owners.",
+      "root_code_review": "Reviewed render.v wrapper clone/extension, native menu captures and tooltip bindings; test checks preserved wrapper fields, child ordering, bindings and menu IDs.",
+      "final_evidence": "docs/terminal_panel_validation.json"
+    },
+    {
+      "id": "R76-3",
+      "rank": 76,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Pinned GPUI Hsla equality uses f32::total_cmp, unlike raw V floating equality: signed zeros differ and identical NaN payloads compare equal.",
+      "required_resolution": "Use exact bit-equivalent Hsla equality and cascade into all derived aggregates and alternate_element_color; test signed-zero and NaN payload semantics.",
+      "evidence": "Pinned crates/gpui/src/color.rs374-380, blob3bd893f99357051e1936f52e22c4c40d6dd24887",
+      "root_code_review": "Verified pinned GPUI Hsla total_cmp source; reviewed bit-equivalent color_equal and cascaded aggregates; regression covers signed zero and NaN payload identity.",
+      "final_evidence": "docs/randomized_element_tree_validation.json"
+    },
+    {
+      "id": "R74-5",
+      "rank": 74,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Returned focus/pane/menu native leases may outlive both panel and host; TaskCore destruction ordering does not protect standalone native results.",
+      "required_resolution": "Retain required release callback/service context in every factory-created native owner or an owning return wrapper; regressions for native result outliving panel and host.",
+      "root_code_review": "Reviewed new_hosted_native Arc parent retention and native-before-parent release; exported focus/menu lifetime regression drops panel and Host before consuming result.",
+      "final_evidence": "docs/terminal_panel_validation.json"
+    },
+    {
+      "id": "R80-4",
+      "rank": 80,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Guarded duplicate string free in create-project Windows home fallback: generated C for an inline string branch cleaned enclosing home/workspace locals twice.",
+      "required_resolution": "Preserve the local path-style decision in an ordinary helper with its own cleanup scope; fresh normal and ASan executions must have no duplicate-free diagnostic.",
+      "root_code_review": "Agent traced the generated C read-only, introduced path_style_name without compiler changes, and reported a clean normal rerun; final ASan/source freeze pending.",
+      "final_evidence": "docs/remote_servers_validation.json"
+    },
+    {
+      "id": "R80-5",
+      "rank": 80,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Conditional moves of constructor AppState/config parameters omitted cleanup on unchosen branches in the pinned compiler, retaining the AppState and its service context.",
+      "required_resolution": "Pass independent owned clones into the immediate-start branch and leave original consuming parameters under the constructor cleanup scope; multiple-config and missing-context regressions must balance final releases.",
+      "root_code_review": "Reviewed documented source-level clone lowering and constructor source; expanded final-candidate behavior/ASan report210/210 native owners. Final frozen artifact verification remains pending.",
+      "final_evidence": "docs/remote_servers_validation.json"
+    },
+    {
+      "id": "R74-6",
+      "rank": 74,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Source cancellation guard spawns a detached decrement, so a cancelled pending terminal must retain its count until a later foreground executor turn.",
+      "required_resolution": "Own the cancellation capture independently through a shared scheduler, drain outside its lock on the next turn, preserve exactly-once decrement and release all native callback contexts during shutdown.",
+      "root_code_review": "Compared pinned Rust spawn_pending_terminal lines1031-1043 with cancellation.v, Runtime polling and TaskCore Drop. Queued WeakPanel and Host captures are owned; callbacks run after the queue lock is released. Final gate and refreshed independent lock-order review pending.",
+      "final_evidence": "docs/terminal_panel_validation.json"
+    },
+    {
+      "id": "R74-7",
+      "rank": 74,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Per-pane render callback captures assistant-enabled at installation; terminal view construction must preserve dock-pane capture and workspace project/modal read ordering.",
+      "required_resolution": "Carry installed assistant boolean into callback rendering; capture dock pane before constructing the view, use current workspace project, and recheck modal state after construction.",
+      "root_code_review": "Reviewed apply_tab_bar_buttons Request.flag and render_tab_bar_buttons_with_assistant, plus finish_dock_creation/finish_center_creation snapshots before and after create_terminal_view. Corresponding final source-order regressions and full gates pending.",
+      "final_evidence": "docs/terminal_panel_validation.json"
+    }
+  ],
+  "native_lifetime_verification": {
+    "terminalpanel": [
+      "Panel state and task continuations hold actual Arc owners; weak panel/workspace references expire independently. Native results retain their release service through new_hosted_native, including exported focus and menu handles that outlive their panel and Host.",
+      "Independent owned oneshot delivery storage survives sender replacement after delivery, while final sender cancellation reports an undelivered result. Dropped pending-terminal tasks enqueue owned WeakPanel/Host cancellation captures for the next foreground executor turn; completion and cancellation guards decrement exactly once.",
+      "Task receivers, child tasks, captured native values and outcome owners are released before the callback context. Behavior fixtures assert exact acquisition/final-release balance and context liveness at release."
+    ],
+    "randomizedelementtree": [
+      "RNG state and created GPUI native resources retain their parent service owners, release the native resource before the parent, and remain valid after the factory or originating tree is dropped.",
+      "Rendered plans retain required native values and entity captures. Weak entity registries avoid strong reference cycles; removed subtrees, list and scroll caches, and independent snapshots have explicit ownership behavior.",
+      "Behavior and positive ownership fixtures count native acquisitions and final releases, assert release callbacks still have live context, and exercise a returned render plan and RNG after their originating factory is gone."
+    ],
+    "remoteservers": [
+      "Modal-owned filter, connection and watcher tasks are cancelled by dropping their retained receivers; detached project/container work owns the callback context independently from its weak modal/workspace targets.",
+      "Native reply handles carry Host parent leases, including returned focus handles that outlive the modal and Host. Task and UI element destructors release their receivers, captures and native children before callback service owners.",
+      "Watcher tasks retain both the stream and its background watcher. Confirmation callbacks and escaped UI actions retain the documented strong targets, and behavior fixtures verify acquisition/final-release balance with live callback context at every release."
+    ]
+  },
+  "limits": [
+    "Validation compiles every production body in the three selected modules and a combined example. It does not establish a native build of the entire Zed editor or rerun every earlier module suite.",
+    "Missing sibling, native and external operations are documented typed adapters. Real terminal processes, workspace and persistence services, GPUI windows/rendering, SSH/WSL/dev-container connections, filesystem watchers and remote project services were not exercised by the deterministic fixtures.",
+    "Source-local branching, ordering, selection, mutations, rendering decisions, error/cancellation handling and resumable task logic remain in V. Integration hosts must supply the documented leaves, retain their callback contexts and drive pending work to completion or cancellation.",
+    "Seeded RNG call order and distribution contracts are preserved, but the native rand 0.9.4 adapter is not linked by this translation. Fixture draw streams validate local control flow and consumption order; they do not establish end-to-end equality with Rust StdRng output.",
+    "The randomized tree uses an owned arena and retained snapshots. Its logical hierarchy, mutation and rendering behavior are translated, but snapshot copying and representation costs differ from the original benchmark and must not be interpreted as equivalent performance measurements.",
+    "Rust floating-point and string Debug, full Unicode lowercase, and other dependency semantics use exact typed leaf contracts where V behavior differs. Tests exercise the local composition and selected edge cases through deterministic adapters.",
+    "AddressSanitizer runs use -gc none with detect_leaks=0 and reject guarded duplicate-free diagnostics as well as ASan failures. They check invalid accesses and frees in focused suites, not whole-program allocation leaks or data races.",
+    "Native resource lifetimes are verified separately through Arc/Weak controls and exact acquisition/final-release assertions. The unchanged pinned ownership compiler retains documented GC boundaries for some standard-library and value-container allocations.",
+    "Measured compiler cleanup limitations are addressed through documented V source-level lowerings. No compiler modifications, edited generated C, unsafe lifetime bypasses or suppressed diagnostics are used.",
+    "Inline Rust test modules and nine explicitly cfg(test) helper functions in rank 76 are outside the production translation scope. Exact source inventories, comment ledgers and focused V regressions document this boundary."
+  ],
+  "callback_accounting": "Callback context liveness is asserted during native final release. These suites do not report a separate callback acquisition total."
+}

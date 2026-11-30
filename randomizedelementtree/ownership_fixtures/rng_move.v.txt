@@ -1,0 +1,8 @@
+module main
+import randomizedelementtree as r
+fn consume(value r.OwnedRng) { _ = value.state.id }
+fn misuse(value r.OwnedRng) {
+ consume(value)
+ _ = value.state.id // expected ownership error
+}
+fn main() {}
