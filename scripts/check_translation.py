@@ -482,5 +482,11 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('editprediction','edit_prediction','edit_prediction.rs',66,3640,minimum_macros=39),
         check('terminalview','terminal_view_translation_map.json','terminal_view_source_inventory.json',expected_production_count=107),
         check_ranked_comments_and_macros('terminalview','terminal_view','terminal_view.rs',84,2302,minimum_macros=19),
+        check('utilpaths','util_paths_translation_map.json','util_paths_source_inventory.json',expected_production_count=74),
+        check_ranked_comments_and_macros('utilpaths','util_paths','paths.rs',294,1604,minimum_macros=25),
+        check('vimcommand','vim_command_translation_map.json','vim_command_source_inventory.json',expected_production_count=43),
+        check_ranked_comments_and_macros('vimcommand','vim_command','command.rs',46,2620,minimum_macros=33),
+        check('waylandclient','wayland_client_translation_map.json','wayland_client_source_inventory.json',expected_production_count=101),
+        check_ranked_comments_and_macros('waylandclient','wayland_client','client.rs',86,3199,minimum_macros=47),
     ]
     sys.exit(0 if all(results) else 1)

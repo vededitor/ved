@@ -1,0 +1,8 @@
+module main
+import vimcommand
+fn released(_ u64) {}
+fn main() {
+ owner := vimcommand.new_lease(9,released)
+ vimcommand.consume_lease(owner)
+ println(owner.id) // expected ownership error
+}

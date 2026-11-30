@@ -1,0 +1,31 @@
+module main
+import vimcommand
+__global releases = 0
+fn released(_ u64) { releases++ }
+fn completed_lease() vimcommand.WeakLease {
+ owner := vimcommand.new_lease(1,released)
+ other := owner.clone()
+ assert vimcommand.lease_count(&owner)==2
+ weak := vimcommand.downgrade_lease(&owner)
+ vimcommand.consume_lease(other)
+ assert vimcommand.lease_count(&owner)==1
+ return weak
+}
+fn inspect(value &vimcommand.Action) int {return value.nodes.len}
+fn main() {
+ weak := completed_lease()
+ assert releases==1
+ upgraded := vimcommand.upgrade_lease(&weak)
+ assert upgraded.values.len==0
+ command := vimcommand.command_new('w'.to_owned(),'rite'.to_owned(),vimcommand.action(.save))
+ retained := command.clone()
+ changed := vimcommand.command_bang(command,vimcommand.action(.save))
+ assert retained.prefix=='w'
+ assert changed.bang_actions.len==1
+ vimcommand.consume_command(changed)
+ vimcommand.consume_command(retained)
+ value := vimcommand.node_action(vimcommand.ActionNode{kind:.normal,text:'A!'.to_owned()})
+ assert inspect(&value)==1
+ vimcommand.consume_action(value)
+ println('vimcommand ownership positive control passed')
+}

@@ -1,0 +1,8 @@
+module main
+import vimcommand
+fn main() {
+ command := vimcommand.command_new('w'.to_owned(),'rite'.to_owned(),vimcommand.action(.save))
+ changed := vimcommand.command_bang(command,vimcommand.action(.save))
+ println(command.prefix) // expected ownership error
+ vimcommand.consume_command(changed)
+}

@@ -1,0 +1,90 @@
+{
+  "module": "utilpaths",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "cases": [
+    {
+      "case": "moved_unique_hasher",
+      "passed": true,
+      "expected_file": "build/utilpaths/ownership/moved_unique_hasher.v",
+      "expected_line": 11,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1
+    },
+    {
+      "case": "hasher_borrow_prevents_move",
+      "passed": true,
+      "expected_file": "build/utilpaths/ownership/hasher_borrow_prevents_move.v",
+      "expected_line": 11,
+      "expected_diagnostic": "borrowed",
+      "exit_code": 1
+    },
+    {
+      "case": "moved_path",
+      "passed": true,
+      "expected_file": "build/utilpaths/ownership/moved_path.v",
+      "expected_line": 11,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1
+    },
+    {
+      "case": "path_borrow_prevents_move",
+      "passed": true,
+      "expected_file": "build/utilpaths/ownership/path_borrow_prevents_move.v",
+      "expected_line": 11,
+      "expected_diagnostic": "borrowed",
+      "exit_code": 1
+    },
+    {
+      "case": "moved_remote_path",
+      "passed": true,
+      "expected_file": "build/utilpaths/ownership/moved_remote_path.v",
+      "expected_line": 11,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1
+    },
+    {
+      "case": "moved_shared_path",
+      "passed": true,
+      "expected_file": "build/utilpaths/ownership/moved_shared_path.v",
+      "expected_line": 11,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1
+    },
+    {
+      "case": "shared_borrow_prevents_move",
+      "passed": true,
+      "expected_file": "build/utilpaths/ownership/shared_borrow_prevents_move.v",
+      "expected_line": 11,
+      "expected_diagnostic": "borrowed",
+      "exit_code": 1
+    },
+    {
+      "case": "moved_position",
+      "passed": true,
+      "expected_file": "build/utilpaths/ownership/moved_position.v",
+      "expected_line": 11,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1
+    },
+    {
+      "case": "moved_matcher",
+      "passed": true,
+      "expected_file": "build/utilpaths/ownership/moved_matcher.v",
+      "expected_line": 11,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1
+    },
+    {
+      "case": "borrow_clone_move_weak_lifetime_and_exact_native_release_positive",
+      "passed": true,
+      "compile_exit_code": 0,
+      "run_exit_code": 0
+    }
+  ],
+  "all_passed": true
+}

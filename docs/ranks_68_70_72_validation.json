@@ -1,0 +1,805 @@
+{
+  "source_repository": "https://github.com/zed-industries/zed",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "target_repository": "https://github.com/vlang/zed.v",
+  "base_commit": "4ac5f155504aede71dbd10bc5a77c99994cec797",
+  "validated_utc": "2026-11-30T19:13:53.050694+00:00",
+  "compiler_record": "docs/ranks_68_70_72_toolchain.json",
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "compiler_source_patches": [],
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "full_module_flags": [
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "totals": {
+    "production_function_bodies": 208,
+    "interface_declarations": 10,
+    "production_function_entries": 218,
+    "production_comments": 426,
+    "production_macro_invocations": 105,
+    "behavior_test_functions": 83,
+    "rejected_ownership_misuse_fixtures": 21,
+    "positive_ownership_controls": 3,
+    "mapped_native_symbols_verified": 345,
+    "closure_mappings": 255,
+    "derive_sites": 8,
+    "native_acquisitions": 657,
+    "native_final_releases": 657,
+    "callback_acquisitions": 7,
+    "callback_final_releases": 7
+  },
+  "modules": [
+    {
+      "rank": 68,
+      "module": "utilpaths",
+      "rust_source": "crates/util/src/paths.rs",
+      "rust_sha256": "f7ba910428c32de4eb4c16d05ccfc353e4d8d6d0e520578eaa6aabe7d343b779",
+      "rust_blob_sha": "5382f051797747c7d57dd47f953af4160c45f69a",
+      "production_line_range": [
+        1,
+        1604
+      ],
+      "production_function_bodies": 68,
+      "interface_declarations": 6,
+      "production_function_entries": 74,
+      "production_comments": 294,
+      "production_macro_invocations": 25,
+      "closure_mappings": 44,
+      "derive_sites": 8,
+      "native_lifetime_counts": {
+        "native_acquisitions": 26,
+        "native_final_releases": 26
+      },
+      "excluded_test_helpers": 0,
+      "license": "Apache-2.0",
+      "license_evidence_blob_sha": "571f21a4d86be2574e2e97123bfb8355ac81009a",
+      "source_inventory": "docs/util_paths_source_inventory.json",
+      "translation_map": "docs/util_paths_translation_map.json",
+      "adapter_guide": "docs/util_paths_adapters.md",
+      "module_validation_record": "docs/util_paths_validation.json",
+      "compiler_limitations": "docs/util_paths_compiler_limitations.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libutilpaths.so",
+        "sha256": "4f43ace974a7be68e28ba25c4622c3297638c997894a1b203ee4bf942306cad3",
+        "mapped_v_symbols": 116,
+        "missing_mapped_symbols": [],
+        "symbol_scope": "All recursively mapped V symbols, including functions, declarations, macros, closures and derived traits",
+        "defined_module_symbols": 183
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 32,
+        "tests": [
+          "test_position_original_path_preservation",
+          "test_position_formats_and_regex_order",
+          "test_position_unicode_whitespace_overflow_and_original_fallback",
+          "test_position_separator_replacement_and_windows",
+          "test_position_canonicalization_existing_literal_and_missing_children",
+          "test_position_consuming_mapping_and_rendering",
+          "test_normalization_and_subtree_grants",
+          "test_windows_component_prefix_equality_and_lexical_boundaries",
+          "test_extensions_hidden_names_and_byte_encodings",
+          "test_suffix_is_byte_exact_and_requires_component_boundary",
+          "test_home_cache_compact_platforms_and_shell_errors",
+          "test_shared_sanitized_paths_preserve_owners_and_windows_rewrite",
+          "test_remote_path_consumes_proto_and_keeps_style",
+          "test_numeric_overflow_leading_zeros_and_natural_tiebreaks",
+          "test_sort_modes_mixed_extension_transitivity_and_unicode",
+          "test_standard_path_sort_keeps_extension_case_sensitivity",
+          "test_glob_local_selection_separator_fallback_and_owned_clones",
+          "test_glob_lenient_failures_release_all_native_handles",
+          "test_strict_glob_failure_does_not_leak_prior_compilations",
+          "test_relative_path_normalization_and_source_filtering",
+          "test_wsl_network_drive_and_verbatim_paths",
+          "test_url_posix_decoding_hosts_and_drive_suffix",
+          "test_url_windows_drive_unc_and_non_file_scheme",
+          "test_decoded_url_paths_strip_only_absolute_drive_path",
+          "test_lossy_maximal_invalid_subsequences_and_os_debug",
+          "test_position_serde_shape_nullable_fields_and_strict_errors",
+          "test_drive_relative_current_component_and_mixed_case_boundary",
+          "test_url_try_reserve_failure_propagates_before_decoding",
+          "test_derived_path_equality_uses_components_not_raw_spelling",
+          "test_derived_order_and_hash_delegate_with_component_values_and_source_field_order",
+          "test_derived_debug_clone_enum_defaults_and_os_string_equality",
+          "test_final_native_acquisition_release_totals"
+        ],
+        "runner": "scripts/test_util_paths.sh",
+        "binary": "build/utilpaths/behavior",
+        "binary_sha256": "01c0adad3906068a853468c9406ce7b38140287ee5dd01b14ad0ab8fa1a0fbf1",
+        "exit_code": 0,
+        "output": "utilpaths native lifetimes: 26 acquisitions, 26 final releases, every ID released exactly once\nRUN test_position_original_path_preservation\nRUN test_position_formats_and_regex_order\nRUN test_position_unicode_whitespace_overflow_and_original_fallback\nRUN test_position_separator_replacement_and_windows\nRUN test_position_canonicalization_existing_literal_and_missing_children\nRUN test_position_consuming_mapping_and_rendering\nRUN test_normalization_and_subtree_grants\nRUN test_windows_component_prefix_equality_and_lexical_boundaries\nRUN test_extensions_hidden_names_and_byte_encodings\nRUN test_suffix_is_byte_exact_and_requires_component_boundary\nRUN test_home_cache_compact_platforms_and_shell_errors\nRUN test_shared_sanitized_paths_preserve_owners_and_windows_rewrite\nRUN test_remote_path_consumes_proto_and_keeps_style\nRUN test_numeric_overflow_leading_zeros_and_natural_tiebreaks\nRUN test_sort_modes_mixed_extension_transitivity_and_unicode\nRUN test_standard_path_sort_keeps_extension_case_sensitivity\nRUN test_glob_local_selection_separator_fallback_and_owned_clones\nRUN test_glob_lenient_failures_release_all_native_handles\nRUN test_strict_glob_failure_does_not_leak_prior_compilations\nRUN test_relative_path_normalization_and_source_filtering\nRUN test_wsl_network_drive_and_verbatim_paths\nRUN test_url_posix_decoding_hosts_and_drive_suffix\nRUN test_url_windows_drive_unc_and_non_file_scheme\nRUN test_decoded_url_paths_strip_only_absolute_drive_path\nRUN test_lossy_maximal_invalid_subsequences_and_os_debug\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_68_70_72/utilpaths_behavior_run.log",
+        "log_sha256": "276a6703b6ca44821b92e3f2c7c78d019289370e75f94629d278726806922990"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "moved_unique_hasher",
+          "hasher_borrow_prevents_move",
+          "moved_path",
+          "path_borrow_prevents_move",
+          "moved_remote_path",
+          "moved_shared_path",
+          "shared_borrow_prevents_move",
+          "moved_position",
+          "moved_matcher"
+        ],
+        "positive_controls": [
+          "borrow_clone_move_weak_lifetime_and_exact_native_release_positive"
+        ],
+        "record": "docs/util_paths_ownership_validation.json"
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "leak_detection": false,
+        "binary": "build/sanitizers/utilpaths_util_paths_test",
+        "binary_sha256": "c2f076653473b35adc9591812e5a2706434e65e71c7a1df03d11eaaf39f3b892",
+        "exit_code": 0,
+        "output": "utilpaths native lifetimes: 26 acquisitions, 26 final releases, every ID released exactly once\nRUN test_position_original_path_preservation\nRUN test_position_formats_and_regex_order\nRUN test_position_unicode_whitespace_overflow_and_original_fallback\nRUN test_position_separator_replacement_and_windows\nRUN test_position_canonicalization_existing_literal_and_missing_children\nRUN test_position_consuming_mapping_and_rendering\nRUN test_normalization_and_subtree_grants\nRUN test_windows_component_prefix_equality_and_lexical_boundaries\nRUN test_extensions_hidden_names_and_byte_encodings\nRUN test_suffix_is_byte_exact_and_requires_component_boundary\nRUN test_home_cache_compact_platforms_and_shell_errors\nRUN test_shared_sanitized_paths_preserve_owners_and_windows_rewrite\nRUN test_remote_path_consumes_proto_and_keeps_style\nRUN test_numeric_overflow_leading_zeros_and_natural_tiebreaks\nRUN test_sort_modes_mixed_extension_transitivity_and_unicode\nRUN test_standard_path_sort_keeps_extension_case_sensitivity\nRUN test_glob_local_selection_separator_fallback_and_owned_clones\nRUN test_glob_lenient_failures_release_all_native_handles\nRUN test_strict_glob_failure_does_not_leak_prior_compilations\nRUN test_relative_path_normalization_and_source_filtering\nRUN test_wsl_network_drive_and_verbatim_paths\nRUN test_url_posix_decoding_hosts_and_drive_suffix\nRUN test_url_windows_drive_unc_and_non_file_scheme\nRUN test_decoded_url_paths_strip_only_absolute_drive_path\nRUN test_lossy_maximal_invalid_subsequences_and_os_debug\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_68_70_72/utilpaths_asan_run.log",
+        "log_sha256": "276a6703b6ca44821b92e3f2c7c78d019289370e75f94629d278726806922990"
+      },
+      "v_source_sha256": {
+        "utilpaths/matcher.v": "da5382bece342d9ba4ee6cbc48c6558c9a18d51290457fcf9c76e58c4d18dce2",
+        "utilpaths/path_ops.v": "7f1b6ba2c123311d8fb8d50c926bd80446d604fd0615b33560556e4f21cf8995",
+        "utilpaths/position.v": "fc1d66ea1d3b07ac8404a1b1e6609b9dfb2d6106d9a47f087e0054eb17ac4d68",
+        "utilpaths/serialization.v": "ba0b3fd15859a92604a009e1c43fbe0a872f11ab752d20db2e5ae6560d7b5476",
+        "utilpaths/sorting.v": "3999ef91f94a0a28d16ce92349f3b477600ae7ef002f0a10d284cb15e23922fc",
+        "utilpaths/source_comments.v": "cb1cc079af5628156fa64e5d3220486a67bd26fa5df15ef9839d366efa7d60e5",
+        "utilpaths/traits.v": "f627946ee9ddbc33ea3853ffaf9447cadd91461fde1ee72dfeabb43914bf5124",
+        "utilpaths/types.v": "991cdda46260704c2772ede3df7c1fa7f64ceb285f993496ca4e81c8b59fcade",
+        "utilpaths/urls.v": "fdae3690b5c853e95d7d3e08614aa9c8ef33b9d989c7521bacdeb50d03debdbb",
+        "utilpaths/util_paths_test.v": "a38e70f51ebc75f7e87b2db8c9afc1ea5dc147bca7aa52ae3b37838fe0d3c989"
+      }
+    },
+    {
+      "rank": 70,
+      "module": "vimcommand",
+      "rust_source": "crates/vim/src/command.rs",
+      "rust_sha256": "13ec6dffb72a9f707c44edaedcde268d8e6a173a7c1b159f099c3f3c6f020f50",
+      "rust_blob_sha": "fcee0fe35fd9ca8de1ce364a2b74520c2afece84",
+      "production_line_range": [
+        1,
+        2620
+      ],
+      "production_function_bodies": 43,
+      "interface_declarations": 0,
+      "production_function_entries": 43,
+      "production_comments": 46,
+      "production_macro_invocations": 33,
+      "closure_mappings": 171,
+      "derive_sites": 0,
+      "native_lifetime_counts": {
+        "native_acquisitions": 176,
+        "native_final_releases": 176
+      },
+      "excluded_test_helpers": 0,
+      "license": "GPL-3.0-or-later",
+      "license_evidence_blob_sha": "601c7c5149e937e7c435db100764cb161a53d6a3",
+      "source_inventory": "docs/vim_command_source_inventory.json",
+      "translation_map": "docs/vim_command_translation_map.json",
+      "adapter_guide": "docs/vim_command_adapters.md",
+      "module_validation_record": "docs/vim_command_validation.json",
+      "compiler_limitations": "docs/vim_command_compiler_limitations.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libvimcommand.so",
+        "sha256": "1acbf27f56a6bffb840d71c949e4e37dfbeef2daaf52447793a99ec0f9763e17",
+        "mapped_v_symbols": 96,
+        "missing_mapped_symbols": [],
+        "symbol_scope": "All recursively mapped V symbols, including functions, declarations, macros, closures and derived traits",
+        "defined_module_symbols": 146
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 29,
+        "tests": [
+          "test_range_parser_saturation_unicode_and_consumed_invalid_quote",
+          "test_range_resolution_optional_nonlinear_mapping_marks_and_order",
+          "test_options_aliases_literal_spaces_and_duplicate_suggestions",
+          "test_command_registry_queries_arguments_ranges_and_bangs",
+          "test_positions_are_utf8_byte_offsets",
+          "test_interception_special_precedence_and_matching_parse",
+          "test_completion_pending_fuzzy_positions_and_context_lifetime",
+          "test_options_and_marks_apply_atomically_on_validation_failure",
+          "test_with_range_deferred_restore_and_count_dispatch",
+          "test_save_partial_guards_and_deferred_worktree_write",
+          "test_save_prompt_cancellation_and_editor_lifetime",
+          "test_read_above_first_eof_and_load_error_edit_flow",
+          "test_normal_override_priority_and_deferred_mode_cleanup",
+          "test_global_matching_chunk_join_synthetic_newline_and_invalid_anchors",
+          "test_shell_preparation_escaping_and_previous_command",
+          "test_shell_filter_output_order_newline_and_exact_resources",
+          "test_shell_cancel_keeps_detached_stdin_and_prevents_stale_edit",
+          "test_shell_factory_and_spawn_failure_highlight_difference",
+          "test_terminal_payload_and_detached_host_lifetime",
+          "test_motion_and_object_prompt_end_row_difference",
+          "test_utf8_lossy_matches_invalid_prefix_groups",
+          "test_missing_dependencies_report_explicit_errors",
+          "test_normal_native_edits_and_normal_before_cursor_are_applied_before_history",
+          "test_with_range_restores_saved_anchor_after_prefix_edit",
+          "test_detached_partial_write_keeps_host_and_weak_worktree_semantics",
+          "test_read_continuation_does_not_keep_editor_alive",
+          "test_global_empty_synthetic_line_and_all_invalid_matches",
+          "test_shell_read_eof_and_output_failure_cancel",
+          "test_final_native_release_balance"
+        ],
+        "runner": "scripts/test_vim_command.sh",
+        "binary": "build/vim_command/behavior_test",
+        "binary_sha256": "79414cee6267f21fc05332202a287f81632d2a576eefaac312e555805eadacd0",
+        "exit_code": 0,
+        "output": "native balance: acquired=0; released=0\nnative balance: acquired=0; released=0\nnative balance: acquired=6; released=6\nnative balance: acquired=0; released=0\nnative balance: acquired=0; released=0\nnative balance: acquired=0; released=0\nnative balance: acquired=2; released=2\nnative balance: acquired=4; released=4\nnative balance: acquired=7; released=7\nnative balance: acquired=6; released=6\nnative balance: acquired=7; released=7\nnative balance: acquired=8; released=8\nnative balance: acquired=8; released=8\nnative balance: acquired=7; released=7\nnative balance: acquired=8; released=8\nnative balance: acquired=12; released=12\nnative balance: acquired=12; released=12\nnative balance: acquired=13; released=13\nnative balance: acquired=11; released=11\nnative balance: acquired=7; released=7\nnative balance: acquired=8; released=8\nnative balance: acquired=0; released=0\nnative balance: acquired=0; released=0\nnative balance: acquired=7; released=7\nnative balance: acquired=6; released=6\nnative balance: acquired=6; released=6\nnative balance: acquired=7; released=7\nnative balance: acquired=8; released=8\nnative balance: acquired=16; released=16\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_68_70_72/vimcommand_behavior_run.log",
+        "log_sha256": "09e4c3ccd276043e8d020b6290d0bcc82d4b34ec44d56a3d3ec7f3e9f8ef8331"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "action_move",
+          "command_builder_move",
+          "live_borrow",
+          "reassign_borrow",
+          "lease_move",
+          "task_move"
+        ],
+        "positive_controls": [
+          "vimcommand/ownership_fixtures/positive.v.txt"
+        ],
+        "record": "docs/vim_command_ownership_validation.json"
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "leak_detection": false,
+        "binary": "build/sanitizers/vimcommand_behavior_test",
+        "binary_sha256": "9589b2a74c8fcb0ab69d43f43c03f82642da10f8141c99ac09cd6e1aaff593b3",
+        "exit_code": 0,
+        "output": "native balance: acquired=0; released=0\nnative balance: acquired=0; released=0\nnative balance: acquired=6; released=6\nnative balance: acquired=0; released=0\nnative balance: acquired=0; released=0\nnative balance: acquired=0; released=0\nnative balance: acquired=2; released=2\nnative balance: acquired=4; released=4\nnative balance: acquired=7; released=7\nnative balance: acquired=6; released=6\nnative balance: acquired=7; released=7\nnative balance: acquired=8; released=8\nnative balance: acquired=8; released=8\nnative balance: acquired=7; released=7\nnative balance: acquired=8; released=8\nnative balance: acquired=12; released=12\nnative balance: acquired=12; released=12\nnative balance: acquired=13; released=13\nnative balance: acquired=11; released=11\nnative balance: acquired=7; released=7\nnative balance: acquired=8; released=8\nnative balance: acquired=0; released=0\nnative balance: acquired=0; released=0\nnative balance: acquired=7; released=7\nnative balance: acquired=6; released=6\nnative balance: acquired=6; released=6\nnative balance: acquired=7; released=7\nnative balance: acquired=8; released=8\nnative balance: acquired=16; released=16\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_68_70_72/vimcommand_asan_run.log",
+        "log_sha256": "09e4c3ccd276043e8d020b6290d0bcc82d4b34ec44d56a3d3ec7f3e9f8ef8331"
+      },
+      "v_source_sha256": {
+        "vimcommand/actions.v": "5ba518aa0108d37a83f7416b1d287f7e900a28084430603d508d1f6dfb37bb0a",
+        "vimcommand/behavior_test.v": "914f320a156e56a3d7b3464ca809066561e2d76573e7d4afef5e76df6653f252",
+        "vimcommand/completion.v": "be986ccd48b44daf7ac0a1e27e41a3e9a6f3f06621a2fa22f3dd8798ca5adbfc",
+        "vimcommand/editor.v": "e0659bedff57522a622c2132e370a9d4a67da034c27002f9b38d76d093fab5f4",
+        "vimcommand/matching.v": "d2d97bd6fdcc8b27ddca250af3042a851d23e130d58eb29a92694c6667b2733b",
+        "vimcommand/options.v": "dee2d032d93c9e3dcef3b169cd5c92e747c6892917d140464a6160046a7306c1",
+        "vimcommand/parser.v": "39c1e559e62e409e0795700a51ec5a15db2d59630130ca57e073a916582fb3db",
+        "vimcommand/registry.v": "107c651b70d8caa12c9e8cbf2e9650ceea7c386188cd4a4065d81f25bb7e6c3f",
+        "vimcommand/runtime.v": "0af7c79841ddf20425b1c96bab22ec016f821a6d34af2ad79973d8357c5241f4",
+        "vimcommand/shell.v": "656055e26cc5d23899b9660136a998d59bd51bb0dbd9cfc94faa80cb98129a7d",
+        "vimcommand/source_comments.v": "0cb05a039a767b1074778b44fbbea278ba8cc0bd1398252439ae45f1cc26c5fd",
+        "vimcommand/types.v": "e2259e066379f5c77de79ada6d6883341935d15ab9d806f14f13eee924e35467"
+      }
+    },
+    {
+      "rank": 72,
+      "module": "waylandclient",
+      "rust_source": "crates/gpui_linux/src/linux/wayland/client.rs",
+      "rust_sha256": "d8df15084f330fee40e90fc6d0eb02e5adb32126431a8d2dcd7da6d423f92e9f",
+      "rust_blob_sha": "5fd2bd7334b1dd0dc45e9550534036ad8ea3692c",
+      "production_line_range": [
+        1,
+        3199
+      ],
+      "production_function_bodies": 97,
+      "interface_declarations": 4,
+      "production_function_entries": 101,
+      "production_comments": 86,
+      "production_macro_invocations": 47,
+      "closure_mappings": 40,
+      "derive_sites": 0,
+      "native_lifetime_counts": {
+        "native_acquisitions": 455,
+        "native_final_releases": 455,
+        "callback_acquisitions": 7,
+        "callback_final_releases": 7
+      },
+      "excluded_test_helpers": 0,
+      "license": "Apache-2.0",
+      "license_evidence_blob_sha": "a91818acd0e2a83c17775a7606db663dfb1feee1",
+      "source_inventory": "docs/wayland_client_source_inventory.json",
+      "translation_map": "docs/wayland_client_translation_map.json",
+      "adapter_guide": "docs/wayland_client_adapters.md",
+      "module_validation_record": "docs/wayland_client_validation.json",
+      "compiler_limitations": "docs/wayland_client_compiler_limitations.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libwaylandclient.so",
+        "sha256": "6c8126d57babb5f6e260dfebe3b0c42bd8f23cde217249b7a638fbd8ff03593e",
+        "mapped_v_symbols": 133,
+        "missing_mapped_symbols": [],
+        "symbol_scope": "All recursively mapped V symbols, including functions, declarations, macros, closures and derived traits",
+        "defined_module_symbols": 174
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 22,
+        "tests": [
+          "test_versions_socket_paths_and_environment_consumption",
+          "test_attachment_required_versions_optional_globals_and_rollback",
+          "test_output_partial_updates_notifications_and_callback_reentry",
+          "test_display_callback_preserves_replacement_but_layout_restores_original",
+          "test_ime_cursor_cache_done_and_single_byte_commit",
+          "test_keyboard_repeat_capture_cancellation_and_compose_sequences",
+          "test_pointer_press_serial_hover_cursor_and_scroll_precedence",
+          "test_activation_surface_liveness_selection_zero_and_primary_mime_order",
+          "test_drag_generation_stale_completion_and_native_lifetime",
+          "test_pending_drag_outlives_client_and_releases_offer_on_dead_weak",
+          "test_uri_filter_crlf_and_external_drag_source_capture",
+          "test_clipboard_offer_eviction_and_primary_selection_uses_current_offer",
+          "test_identifier_future_retains_surface_after_client_drop",
+          "test_seat_capabilities_replacement_and_frame_retry_weak_capture",
+          "test_ime_uncommitted_rectangle_empty_preedit_and_unfocused_done",
+          "test_keyboard_composed_modifiers_zero_repeat_and_keymap_errors",
+          "test_pointer_first_mouse_shift_zero_continuous_and_blocked_cursor",
+          "test_popup_parent_grab_target_startup_and_gpu_hint_failure",
+          "test_drag_empty_utf8_read_failure_and_wrapping_generation",
+          "test_registry_dynamic_binding_gpu_feedback_and_protocol_dispatch",
+          "test_activation_token_completion_dispatch_and_always_destroy",
+          "test_ime_rectangle_rust_saturating_float_cast_boundaries"
+        ],
+        "runner": "scripts/test_wayland_client.sh",
+        "binary": "build/wayland_client/behavior_test",
+        "binary_sha256": "3ac2cc07814d68dc0c14ee236e632fa7941b97120b943d868800dc1f4ded8605",
+        "exit_code": 0,
+        "output": "test_versions_socket_paths_and_environment_consumption\nnative acquisitions=1 final_releases=1; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_attachment_required_versions_optional_globals_and_rollback\nnative acquisitions=22 final_releases=22; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\nnative acquisitions=19 final_releases=19; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_output_partial_updates_notifications_and_callback_reentry\nnative acquisitions=19 final_releases=19; callback_acquisitions=1 callback_final_releases=1 registrations_remaining=0\ntest_display_callback_preserves_replacement_but_layout_restores_original\nnative acquisitions=21 final_releases=21; callback_acquisitions=6 callback_final_releases=6 registrations_remaining=0\ntest_ime_cursor_cache_done_and_single_byte_commit\nnative acquisitions=18 final_releases=18; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_keyboard_repeat_capture_cancellation_and_compose_sequences\nnative acquisitions=21 final_releases=21; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_pointer_press_serial_hover_cursor_and_scroll_precedence\nnative acquisitions=18 final_releases=18; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_activation_surface_liveness_selection_zero_and_primary_mime_order\nnative acquisitions=22 final_releases=22; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_drag_generation_stale_completion_and_native_lifetime\nnative acquisitions=24 final_releases=24; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_pending_drag_outlives_client_and_releases_offer_on_dead_weak\nnative acquisitions=21 final_releases=21; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_uri_filter_crlf_and_external_drag_source_capture\nnative acquisitions=20 final_releases=20; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_clipboard_offer_eviction_and_primary_selection_uses_current_offer\nnative acquisitions=20 final_releases=20; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_identifier_future_retains_surface_after_client_drop\nnative acquisitions=18 final_releases=18; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_seat_capabilities_replacement_and_frame_retry_weak_capture\nnative acquisitions=27 final_releases=27; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_ime_uncommitted_rectangle_empty_preedit_and_unfocused_done\nnative acquisitions=18 final_releases=18; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_keyboard_composed_modifiers_zero_repeat_and_keymap_errors\nnative acquisitions=19 final_releases=19; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_pointer_first_mouse_shift_zero_continuous_and_blocked_cursor\nnative acquisitions=18 final_releases=18; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_popup_parent_grab_target_startup_and_gpu_hint_failure\nnative acquisitions=26 final_releases=26; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_drag_empty_utf8_read_failure_and_wrapping_generation\nnative acquisitions=27 final_releases=27; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_registry_dynamic_binding_gpu_feedback_and_protocol_dispatch\nnative acquisitions=33 final_releases=33; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_activation_token_completion_dispatch_and_always_destroy\nnative acquisitions=23 final_releases=23; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_ime_rectangle_rust_saturating_float_cast_boundaries\nnative acquisitions=0 final_releases=0; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_68_70_72/waylandclient_behavior_run.log",
+        "log_sha256": "fa35f2d4b93c5277c4b90b38827bc490d4d7038882affe6b7c34b681d8286a26"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "native_use_after_move",
+          "direct_borrow_prevents_move",
+          "client_use_after_move",
+          "connection_is_linear",
+          "weak_capture_use_after_move",
+          "consumed_timer_capture"
+        ],
+        "positive_controls": [
+          "borrow_clone_positive"
+        ],
+        "record": "docs/wayland_client_ownership_validation.json"
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "leak_detection": false,
+        "binary": "build/sanitizers/waylandclient_behavior_test",
+        "binary_sha256": "5621e646c1c6d6cd5166feeaaefb139019d39dae0b376d88d00299eac76f9544",
+        "exit_code": 0,
+        "output": "test_versions_socket_paths_and_environment_consumption\nnative acquisitions=1 final_releases=1; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_attachment_required_versions_optional_globals_and_rollback\nnative acquisitions=22 final_releases=22; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\nnative acquisitions=19 final_releases=19; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_output_partial_updates_notifications_and_callback_reentry\nnative acquisitions=19 final_releases=19; callback_acquisitions=1 callback_final_releases=1 registrations_remaining=0\ntest_display_callback_preserves_replacement_but_layout_restores_original\nnative acquisitions=21 final_releases=21; callback_acquisitions=6 callback_final_releases=6 registrations_remaining=0\ntest_ime_cursor_cache_done_and_single_byte_commit\nnative acquisitions=18 final_releases=18; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_keyboard_repeat_capture_cancellation_and_compose_sequences\nnative acquisitions=21 final_releases=21; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_pointer_press_serial_hover_cursor_and_scroll_precedence\nnative acquisitions=18 final_releases=18; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_activation_surface_liveness_selection_zero_and_primary_mime_order\nnative acquisitions=22 final_releases=22; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_drag_generation_stale_completion_and_native_lifetime\nnative acquisitions=24 final_releases=24; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_pending_drag_outlives_client_and_releases_offer_on_dead_weak\nnative acquisitions=21 final_releases=21; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_uri_filter_crlf_and_external_drag_source_capture\nnative acquisitions=20 final_releases=20; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_clipboard_offer_eviction_and_primary_selection_uses_current_offer\nnative acquisitions=20 final_releases=20; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_identifier_future_retains_surface_after_client_drop\nnative acquisitions=18 final_releases=18; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_seat_capabilities_replacement_and_frame_retry_weak_capture\nnative acquisitions=27 final_releases=27; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_ime_uncommitted_rectangle_empty_preedit_and_unfocused_done\nnative acquisitions=18 final_releases=18; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_keyboard_composed_modifiers_zero_repeat_and_keymap_errors\nnative acquisitions=19 final_releases=19; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_pointer_first_mouse_shift_zero_continuous_and_blocked_cursor\nnative acquisitions=18 final_releases=18; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_popup_parent_grab_target_startup_and_gpu_hint_failure\nnative acquisitions=26 final_releases=26; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_drag_empty_utf8_read_failure_and_wrapping_generation\nnative acquisitions=27 final_releases=27; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_registry_dynamic_binding_gpu_feedback_and_protocol_dispatch\nnative acquisitions=33 final_releases=33; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_activation_token_completion_dispatch_and_always_destroy\nnative acquisitions=23 final_releases=23; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\ntest_ime_rectangle_rust_saturating_float_cast_boundaries\nnative acquisitions=0 final_releases=0; callback_acquisitions=0 callback_final_releases=0 registrations_remaining=0\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_68_70_72/waylandclient_asan_run.log",
+        "log_sha256": "fa35f2d4b93c5277c4b90b38827bc490d4d7038882affe6b7c34b681d8286a26"
+      },
+      "v_source_sha256": {
+        "waylandclient/activation.v": "e563a85bb2b1640a032ec648760d8ba4750ed2cd59288e5efb33c0e2f61af923",
+        "waylandclient/algorithms.v": "1d5f89699ea3028febfe40b6e1b3ce3018cfd8454af7bd5d9244d6db7a8d7889",
+        "waylandclient/behavior_test.v": "7216641455fbd6a4966120d6356c6bba925620f426c6b637ec1c0bf5f351d36f",
+        "waylandclient/clipboard.v": "7b77025fefe91bb0a2e87f810f57a7fefa5bbc30f8b6a7683323bf4c036bb215",
+        "waylandclient/connection.v": "1069c4dc8b265a94b80fae8f63c64ea9ff4ec50ed38b25eafd606139569dd8f5",
+        "waylandclient/dispatch.v": "8c2fea79f59b63b63bbb299498b049f959d41a57f91339a3562de155f1ee47f0",
+        "waylandclient/example.v": "b5030e207d354297cc349a57c941ce2d5fad30b4aa061200879d19d20c5f3323",
+        "waylandclient/keyboard.v": "879cb7acc0dcfd3d28cab8142c10fb6f483cde5af5901204e3cd8a5d0e029ba4",
+        "waylandclient/ownership.v": "a1328bcd047ee3a4c6e615a443e164344eccdb3eb0b8ff6d660f10fd34ef29cd",
+        "waylandclient/pointer.v": "b3f09b8711bb896c4d928a68808ff1d058979146ac37371a9c8eaa329a6546cb",
+        "waylandclient/source_comments.v": "48f86d557e80cb3ecefc9544dc5a2c545041371e6e7199755feed294873d7d5f",
+        "waylandclient/state.v": "d69f81e6687e291252c26f63010e1969984b87bf04efde48225a3e7e69108d17",
+        "waylandclient/types.v": "7cd087b96e8b13baae1b9de079f5603791c43ad3f0ca7c263807e01c31fda8c9"
+      }
+    }
+  ],
+  "repository_source_coverage": {
+    "source_files": 56,
+    "modules": 55,
+    "command": "python3 scripts/check_translation.py",
+    "exit_code": 0,
+    "output": "acpthread: 431 production function mappings present; 4 test helpers excluded.\nconversation: 140 production function mappings present; 3 test helpers excluded.\nworkspace: 393 production function mappings and 30 interface declarations present; 5 test helpers excluded.\nlspstore: 383 production function mappings present; 8 test helpers excluded.\nlspstore: all 421 production-prefix comments preserved.\ngitpanel: 329 production function mappings present; 4 test helpers excluded.\ngitpanel: all 280 production-prefix comments preserved.\nthread_view: 315 production function mappings present; 7 test helpers excluded.\nthread_view: all 376 source-prefix comments preserved.\nagentpanel: 238 production function mappings present; 14 test helpers excluded.\nagentpanel: all 233 source-prefix comments preserved.\neditorelement: 168 production function mappings present; 0 test helpers excluded.\neditorelement: all 262 production-prefix comments preserved.\nsettingspage: 124 production function mappings present; 0 test helpers excluded.\nsettingspage: all 24 production-prefix comments and concatenation macro preserved.\ngitstore: 386 production function mappings present; 6 test helpers excluded.\ngitstore: all 304 production comments preserved, including the production suffix.\noutlinepanel: 143 production function mappings present; 0 test helpers excluded.\noutlinepanel: all 31 production comments and the 18-action macro preserved.\neditorcore: 491 production function mappings and 26 interface declarations present; 6 test helpers excluded.\neditorcore: all 349 source comments preserved.\ngpuiwindow: 432 production function mappings and 1 interface declarations present; 15 test helpers excluded.\ngpuiwindow: all 1,124 production-prefix comments preserved.\nnativeagent: 143 production function mappings and 2 interface declarations present; 1 test helpers excluded.\nnativeagent: all 342 production comments preserved, including the production suffix.\nacpv1: 93 production function mappings present; 1 test helpers excluded.\nacpv1: all 55 comments preserved, including the production suffix.\ndevcontainer: 80 production function mappings present; 0 test helpers excluded.\ndevcontainer: all 158 production comments preserved; inline tests excluded.\nzedapp: 58 production function mappings and 1 interface declarations present; 0 test helpers excluded.\nzedapp: all 89 production comments and 17 action declarations preserved.\nworkspacepane: 165 production function mappings present; 0 test helpers excluded.\nworkspacepane: all 148 source comments, test exclusions and 23 macro mappings preserved.\nacpv2: 84 production function mappings present; 0 test helpers excluded.\nacpv2: all 30 source comments, test exclusions and 0 macro mappings preserved.\ngitgraph: 151 production function mappings present; 7 test helpers excluded.\ngitgraph: all 109 source comments, test exclusions and 7 macro mappings preserved.\nagentthread: 271 production function mappings and 20 interface declarations present; 18 test helpers excluded.\nagentthread: all 569 source comments preserved; inline tests excluded.\nmarkdownview: 210 production function mappings present; 3 test helpers excluded.\nmarkdownview: all 176 source comments preserved; inline tests excluded.\nprojectsearch: 127 production function mappings present; 2 test helpers excluded.\nprojectsearch: all 63 source comments preserved; inline tests excluded.\nprojectpanel: 198 production function mappings present; 0 test helpers excluded.\nprojectpanel: all 249 source comments, test exclusions and 1 macro mappings preserved.\nsidebar: 204 production function mappings present; 2 test helpers excluded.\nsidebar: all 260 source comments, test exclusions and 2 macro mappings preserved.\nmultibuffer: 413 production function mappings and 8 interface declarations present; 11 test helpers excluded.\nmultibuffer: all 187 source comments, test exclusions and 5 macro mappings preserved.\nworktree: 304 production function mappings present; 14 test helpers excluded.\nworktree: all 450 source comments, test exclusions and 0 macro mappings preserved.\nsettingsui: 137 production function mappings and 7 interface declarations present; 0 test helpers excluded.\nsettingsui: all 189 source comments, test exclusions and 2 macro mappings preserved.\nworkspacepersistence: 92 production function mappings present; 1 test helpers excluded.\nworkspacepersistence: all 97 source comments, test exclusions and 120 macro mappings preserved.\nbedrock: 101 production function mappings present; 0 test helpers excluded.\nbedrock: all 190 source comments, test exclusions and 0 macro mappings preserved.\nzetaprompt: 104 production function mappings present; 0 test helpers excluded.\nzetaprompt: all 284 source comments, test exclusions and 0 macro mappings preserved.\nblockmap: 97 production function mappings present; 1 test helpers excluded.\nblockmap: all 83 source comments, test exclusions and 1 macro mappings preserved.\nlanguagebuffer: 251 production function mappings and 12 interface declarations present; 17 test helpers excluded.\nlanguagebuffer: all 535 source comments, test exclusions and 0 macro mappings preserved.\nlspcommand: 319 production function mappings and 9 interface declarations present; 0 test helpers excluded.\nlspcommand: all 40 source comments, test exclusions and 0 macro mappings preserved.\neditorsplit: 79 production function mappings present; 8 test helpers excluded.\neditorsplit: all 40 source comments, test exclusions and 0 macro mappings preserved.\nbuffersearch: 71 production function mappings present; 0 test helpers excluded.\nbuffersearch: all 24 source comments, test exclusions and 3 macro mappings preserved.\ndisplaymap: 146 production function mappings and 1 interface declarations present; 4 test helpers excluded.\ndisplaymap: all 159 source comments, test exclusions and 10 macro mappings preserved.\nvimmotion: 72 production function mappings present; 0 test helpers excluded.\nvimmotion: all 149 source comments, test exclusions and 8 macro mappings preserved.\nmarkdownpreview: 97 production function mappings present; 0 test helpers excluded.\nmarkdownpreview: all 38 source comments, test exclusions and 17 macro mappings preserved.\nopenaicompletion: 37 production function mappings present; 0 test helpers excluded.\nopenaicompletion: all 29 source comments, test exclusions and 0 macro mappings preserved.\nhoverpopover: 43 production function mappings present; 0 test helpers excluded.\nhoverpopover: all 35 source comments, test exclusions and 13 macro mappings preserved.\nvimhelix: 50 production function mappings present; 0 test helpers excluded.\nvimhelix: all 117 source comments, test exclusions and 4 macro mappings preserved.\nkeymapeditor: 146 production function mappings present; 0 test helpers excluded.\nkeymapeditor: all 57 source comments, test exclusions and 61 macro mappings preserved.\nmacoswindow: 206 production function mappings present; 1 test helpers excluded.\nmacoswindow: all 289 source comments, test exclusions and 428 macro mappings preserved.\nmigrator: 4 production function mappings present; 0 test helpers excluded.\nmigrator: all 19 source comments, test exclusions and 31 macro mappings preserved.\nthreadmetadatastore: 78 production function mappings present; 3 test helpers excluded.\nthreadmetadatastore: all 144 source comments, test exclusions and 20 macro mappings preserved.\ncollabpanel: 118 production function mappings present; 1 test helpers excluded.\ncollabpanel: all 27 source comments, test exclusions and 37 macro mappings preserved.\nbufferdiff: 86 production function mappings and 3 interface declarations present; 11 test helpers excluded.\nbufferdiff: all 105 source comments, test exclusions and 23 macro mappings preserved.\ncontextmenu: 93 production function mappings present; 0 test helpers excluded.\ncontextmenu: all 67 source comments, test exclusions and 14 macro mappings preserved.\ngpuilist: 75 production function mappings present; 0 test helpers excluded.\ngpuilist: all 184 source comments, test exclusions and 7 macro mappings preserved.\nzedfs: 85 production function mappings and 42 interface declarations present; 125 test helpers excluded.\nzedfs: all 212 source comments, test exclusions and 43 macro mappings preserved.\neditprediction: 100 production function mappings present; 1 test helpers excluded.\neditprediction: all 66 source comments, test exclusions and 39 macro mappings preserved.\nterminalview: 107 production function mappings present; 0 test helpers excluded.\nterminalview: all 84 source comments, test exclusions and 19 macro mappings preserved.\nutilpaths: 68 production function mappings and 6 interface declarations present; 0 test helpers excluded.\nutilpaths: all 294 source comments, test exclusions and 25 macro mappings preserved.\nvimcommand: 43 production function mappings present; 0 test helpers excluded.\nvimcommand: all 46 source comments, test exclusions and 33 macro mappings preserved.\nwaylandclient: 97 production function mappings and 4 interface declarations present; 0 test helpers excluded.\nwaylandclient: all 86 source comments, test exclusions and 47 macro mappings preserved.\n"
+  },
+  "exact_source_audit": {
+    "command": "python3 scripts/audit_ranks_68_70_72.py ../upstream",
+    "exit_code": 0,
+    "output": "rank 68: all 44 closure ledger sites agree with pinned source\nrank 68: all 8 derived-trait sites have explicit mappings\nutilpaths: 68 production function mappings and 6 interface declarations present; 0 test helpers excluded.\nutilpaths: all 294 source comments, test exclusions and 25 macro mappings preserved.\nrank 68: exact pinned source, 68 bodies, 6 interface declarations, comments and macros agree\nrank 70: all 171 closure ledger sites agree with pinned source\nvimcommand: 43 production function mappings present; 0 test helpers excluded.\nvimcommand: all 46 source comments, test exclusions and 33 macro mappings preserved.\nrank 70: exact pinned source, 43 bodies, 0 interface declarations, comments and macros agree\nrank 72: all 40 closure ledger sites agree with pinned source\nwaylandclient: 97 production function mappings and 4 interface declarations present; 0 test helpers excluded.\nwaylandclient: all 86 source comments, test exclusions and 47 macro mappings preserved.\nrank 72: exact pinned source, 97 bodies, 4 interface declarations, comments and macros agree\nrank 70: all 79 ordered command patterns and static/dynamic constructors agree\n"
+  },
+  "format_verification": {
+    "command": "v fmt -verify utilpaths vimcommand waylandclient examples/utilpaths examples/vimcommand examples/waylandclient examples/ranks_68_70_72",
+    "exit_code": 0,
+    "output": "",
+    "file_count": 39
+  },
+  "script_syntax": {
+    "shell": {
+      "command": "bash -n for each new/changed shell script",
+      "exit_code": 0,
+      "files": [
+        "scripts/build_ranks_68_70_72.sh",
+        "scripts/check_util_paths_ownership.sh",
+        "scripts/check_vim_command_ownership.sh",
+        "scripts/check_wayland_client_ownership.sh",
+        "scripts/sanitize_ranks_68_70_72.sh",
+        "scripts/test_util_paths.sh",
+        "scripts/test_vim_command.sh",
+        "scripts/test_wayland_client.sh"
+      ],
+      "output": ""
+    },
+    "python": {
+      "command": "ast.parse for all new/changed Python scripts",
+      "exit_code": 0,
+      "file_count": 5,
+      "output": ""
+    }
+  },
+  "complete_build_and_combined_example": {
+    "command": "V_COMPILER=/path/to/v_ownership bash scripts/build_ranks_68_70_72.sh",
+    "exit_code": 0,
+    "stdout": "utilpaths: /project/b.rs; src/main.rs:22:5; ownership enabled\nvimcommand: 79 commands; parsed range true; ownership enabled\nWayland client: seat v9, output v4, frame retry 16667 us; native services use typed owned adapters\n",
+    "binary_sha256": "23cc52acdc5c9aee5e2260ffd36ac3fead7641904f9fda3fe4bf44c993535aa8",
+    "changed_during_build": [],
+    "dependencies": [
+      "V standard library, including sync.arc, encoding.utf8, json2 and synchronization primitives",
+      "Existing translated vimmotion module for the pinned Rust Unicode alphanumeric predicate used by Vim global-command delimiters"
+    ],
+    "translated_dependencies": [
+      "vimmotion"
+    ],
+    "dependency_v_source_sha256": {
+      "vimmotion/action_registry.v": "28928950760538688ce104d2156ee5c73e25b03acfc44492d5be4e4e57e73db2",
+      "vimmotion/actions.v": "bc130cc2b51cbd0b15430b84b3b07ade7d1486e77d8aead361198fbab005e428",
+      "vimmotion/behavior_test.v": "078509fb3b2fef66fa0ce59e55f5c8b114f1d3abb94465de176c7fe5cb6add56",
+      "vimmotion/brackets.v": "09bfd674ea5fce94b8813a1ec39ca9de7eee6facb337bfc5100f347c6afc4579",
+      "vimmotion/example.v": "5c9a4af3faa14f86639af78859a30b88088d7eb217a6cbfd58002a8c11e48172",
+      "vimmotion/lines.v": "234aaff3917f624282e5b153142d08804e7cc38bec68dd97990cb30a7da1e3fa",
+      "vimmotion/motion.v": "1df7b4b3ccec4fae8c965c2297de134c935cb2dc1a5a78a77d3d68e2b1c226fe",
+      "vimmotion/sentences.v": "3b8830de6d3abf2ad027ed51c675024a08801db1030170bec0b58af7ae9597cf",
+      "vimmotion/snapshot.v": "09516f8dbbc71a39337dcd907150332465af0ab44a467cbba77984c1f750bec7",
+      "vimmotion/source_comments.v": "752e49b7d8377418380c884fd6bbdb34562e180c699993bcccc63a7245ff2c2f",
+      "vimmotion/syntax.v": "fcf8e04fc53cca14bdfd3721bf3603a07daa403633fe6a929fa9d826ab71d0a9",
+      "vimmotion/types.v": "44992d5e0d682e3c3457c1dc2c6297243d2c529c4db12cd8e44d4c2c2ae75c19",
+      "vimmotion/unicode.v": "cd796989ddafbe2b16d2d30a5ac43e647a7f9afa16e5e44012ad9555d8521917",
+      "vimmotion/words.v": "f671d57daabf4a7ceb7539ae9f8f408c58f0df5486dada3a9ffade73ddeb893d"
+    },
+    "combined_example_sha256": "6aa96c704624c5cece538ae8d1362ae7c1a186515c03313a57db3bf2bf9c1aeb"
+  },
+  "sanitizer_reproduction": {
+    "command": "V_COMPILER=/path/to/v_ownership bash scripts/sanitize_ranks_68_70_72.sh",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-g",
+      "-cflags",
+      "-fsanitize=address -fno-omit-frame-pointer -fno-pie",
+      "-ldflags",
+      "-fsanitize=address -no-pie"
+    ],
+    "runtime_options": "detect_leaks=0:halt_on_error=1",
+    "all_three_suites_passed": true,
+    "scope": "Invalid memory accesses and frees in the focused regression suites; native final release is checked with Arc counts, callbacks and acquisition-versus-release assertions. Leak detection is disabled. Non-builtin standard-library allocations and some value-only temporary arrays are not deterministically freed by this pinned ownership compiler and rely on the normal GC policy outside the sanitizer runs. This is not a whole-program allocation leak audit."
+  },
+  "remote_reconciliation": {
+    "initial_base": "4ac5f155504aede71dbd10bc5a77c99994cec797",
+    "observed_local_head": "4ac5f155504aede71dbd10bc5a77c99994cec797",
+    "observed_remote_head": "4ac5f155504aede71dbd10bc5a77c99994cec797",
+    "concurrent_changes": false,
+    "publication_requires_final_lease_check": true,
+    "prepublication_fetch_verified": true,
+    "verified_utc": "2026-11-30T19:13:52.918067+00:00",
+    "expected_ref_lease": "4ac5f155504aede71dbd10bc5a77c99994cec797"
+  },
+  "source_review": {
+    "68": [
+      {
+        "lines": "102-172",
+        "requirement": "Hidden filename returns name without first dot even if containing extension; extension fallback stem; multiple_extensions requires >=2 segments after initial filename. Shell quote failure differs from invalid UTF8."
+      },
+      {
+        "lines": "188-237,405-490",
+        "requirement": "strip_path_suffix compares encoded bytes and exact separator boundary, removes one trailing separator; normalize_path permissively pops above base, normalize_lexically errors and preserves root/initial dot semantics. Subtree comparisons component-wise."
+      },
+      {
+        "lines": "259-278",
+        "requirement": "SanitizedPath Arc conversion retains same allocation when unchanged, Windows verbatim UNC first converts \\\\?\\UNC\\ then dunce simplification; independent copy only when needed."
+      },
+      {
+        "lines": "537-723",
+        "requirement": "PathWithPosition regex alternatives ordering and anchors exact; regex success uses Unicode-trimmed input, fallback uses original input including whitespace; u32 overflow produces none, optional column may survive row overflow; regex fallback rsplitn(3) discards nonnumeric trailing column only after valid row."
+      },
+      {
+        "lines": "750-797",
+        "requirement": "First canonicalize literal argument before parsing position; current_dir only on failure; walk parents for existing prefix, reverse children; errors maintain context."
+      },
+      {
+        "lines": "824-930",
+        "requirement": "Strict and lenient glob building differ; sources contain only relative-convertible glob strings although all compiled globs participate; PathMatcher eq sources only; relative is_match also adds trailing separator, std-path variant does not."
+      },
+      {
+        "lines": "943-1100",
+        "requirement": "Numeric segments: equal lengths lexical, unequal lengths u128 parse if both fit, overflow falls back lexical (not arbitrary precision natural order); leading zeros equal value tie on length; natural lowercases ASCII only and reverse full-string tie. compare_lowercase separate Unicode branch."
+      },
+      {
+        "lines": "1209-1377",
+        "requirement": "Sort modes leaf file flags per component; extension sorting includes dirs for transitivity; mixed mode matching file stem vs directory puts directory first; global tie only non-directory-first distinct paths. compare_paths final extension is raw OS string, different from relative comparison folding."
+      },
+      {
+        "lines": "1390-1603",
+        "requirement": "WSL only Windows and case-sensitive wsl.localhost/wsl$ UNC; URL path uses runtime PathStyle; allow missing/localhost host regardless scheme but other Windows host only file scheme; strict UTF8 decoding; percent encoded drive allowed only specific form; decoded URL slash removed only absolute Windows path."
+      },
+      {
+        "lines": "std::path components helper",
+        "requirement": "Root followup: preserve drive-relative initial CurDir after Disk prefix (C:. and C:.\\foo); parsed prefix equality alreadybeingfixed. Include malformedUTF8/WTF8 lossy andDebug exact escape regressions."
+      },
+      {
+        "lines": "241,519,1379 (derive semantics)",
+        "requirement": "Final derive audit: SanitizedPath derives Eq/PartialEq/Hash/Ord/PartialOrd; PathWithPosition derives Eq/PartialEq/Hash. Existing path_equal is available, but no wrapper-level equality/order/hash semantics were found. Implicit V struct equality may compare Arc identity or raw path bytes, unlike Rust component equality. Expose explicit value-equality helpers and ordering/hash contracts (std::path leaf may be typed adapter), preserve row/column distinctions; test separately allocated equivalent sanitized paths and normalized-equivalent path positions. Document use of explicit helpers instead of implicit struct equality and map attribute-derived behavior separately."
+      }
+    ],
+    "72": [
+      {
+        "lines": "170-240",
+        "requirement": "IME changed rect suppression vs after-done uncommitted set; startup activation env removed even empty/error; inherited FD env removed before parse and fcntl validation; owned stream only on success."
+      },
+      {
+        "lines": "271-321,972-1241",
+        "requirement": "Exact optional global version ranges and required errors, seat5..9/output2..4 bounds, attach ordering/registration rollback; initial roundtrip error logged not fatal. Graphical env clears activation token."
+      },
+      {
+        "lines": "432-512",
+        "requirement": "Drag generation wrapping increment; leave/drop invalidate even missing window/offer; stale URI read destroys offer; drop finish before destroy then submit."
+      },
+      {
+        "lines": "586-659,767-824",
+        "requirement": "No state borrow across reentrant GPUI callbacks. display callback get_or_insert preserves replacement; layout callback overwrites after callback (different source policy). Frame retries use weak client and16667us delay, release snapshot before window ticks. Drop window selectively clears focus by identity."
+      },
+      {
+        "lines": "673-765,828-914",
+        "requirement": "External drag validates window/data-manager/device/nonemptyURIlist; uses mousePressserial. Enable IME takes input/releases borrow around area; update ignores pre_edit. Cursor hide remembers owner and restore consumes it. Connection Drop unregisters event sources before clearing windows and native releases; not cloneable."
+      },
+      {
+        "lines": "1310-1413",
+        "requirement": "Popup parent by handle, grab max press serial only nonzero; compositor GPU consumed before constructor even if constructor fails; startup token only toplevel. Cursor change suppressed when blocked, hidden cursor preserves new style without clobber."
+      },
+      {
+        "lines": "1423-1546",
+        "requirement": "URI/reveal activation tokens capture owned pending request, no-token fallback env; clipboard stores item before serial validation while only focused/native-enabled; screen capture is original explicit unavailable result; window identifier future owns surface."
+      },
+      {
+        "lines": "1554-1611",
+        "requirement": "DMABUF native endian exactly8 bytes; detect separate connection globals4..4, roundtrip failure returns nohint; destroy successful probes then derivehint."
+      },
+      {
+        "lines": "1614-1817",
+        "requirement": "Registry seat releases pointer/keyboard/seat before replacing; no global-seat removal handling. Output state persists between Done events; modes only Current, partial update reuse; GlobalRemove notification only formerly complete; native release version gated. Frame callback timestamps receipt not compositor clock."
+      },
+      {
+        "lines": "1932-2030",
+        "requirement": "Activation token destroyed for every delivered event, captures typed pending URI/path/window. Seat capability handling only recreates PRESENT bits, does not clear absent bits (do not invent behavior). Keyboard replacement resets IME only if old input existed."
+      },
+      {
+        "lines": "2034-2279",
+        "requirement": "KeyPress serial updated before focus guard; keycode+8, modifier keys excluded from dispatch; compose cancelled inserts previous preedit, sets newdeadkey and feeds again. Repeat timer always scheduled even rate0 but then drops; interval based on captured rate, timestamp+interval; callback weak state/current ID/current key/focus checks; Leave invalidates ID and clears preedit/compose when window present."
+      },
+      {
+        "lines": "2283-2358",
+        "requirement": "IME CommitString one BYTE dispatched as KeyDown; larger strings InsertText. Preedit Some(empty) differs from absent. Done compares previous serial then updates serial even unfocused; commits rectangle only when serial equal, otherwise set without cache/commit. With no preedit send DeleteText."
+      },
+      {
+        "lines": "2382-2730",
+        "requirement": "Pointer Enter synthesizes MouseMove after hovered; press serial only before button decoding; first_mouse consumes keyboard enter_token; motion clears token only same focused window. Click interval strict<, location helper; axis wheel ignores continuous; shift remaps any axis horizontal; continuous scale3, discrete SCROLL_LINES, value120/120; Frame takes both but continuous wins even zero; no reset invented for axis modifiers."
+      },
+      {
+        "lines": "2749-3007",
+        "requirement": "Pinch absolute delta difference then reset1 onEnd. Drag offer cap2 eviction destroys oldest. Enter captures native offer/window and weak client; pipe read timeout/UTF8error logs and returns; empty decoded file list destroys; deadclient/stalegeneration destroys; Leave/Drop invalidates generation even pending read."
+      },
+      {
+        "lines": "3015-3197",
+        "requirement": "MIME file list accept usesDataDevice serial; externalDrag send uses saved bytes; finished/cancelled destroys storedsource then dispatchesEnded outside borrow; primary Selection present usescurrentprimaryoffer irrespectiveID; explicitly no-op gesturemanager/dialog anddelegate_noop protocols preserved."
+      },
+      {
+        "lines": "135-138",
+        "requirement": "Rust f32 as i32 truncates toward zero and saturates out-of-range values; NaN becomes0. Current ime_cursor_rectangle_from direct int(f32) uses native C conversion and differs for NaN/infinity/overflow. Add exact small conversion helper and tests for finite fractions, NaN and upper/lower bounds."
+      }
+    ],
+    "70": [
+      {
+        "lines": "97-192",
+        "requirement": "Option suggestions preserve16-entry order and aliases incl duplicate canonical outputs; prior options must all parse; literal single-space split yields invalid empty intermediate option. possible_commands does not lowercase."
+      },
+      {
+        "lines": "287-575",
+        "requirement": "Save range: singleton only, preserve encoding/BOM/line ending; whole-buffer unnamed delegates save; unnamed partial requiresoverwrite then setsconflict; relativepath beforeexistingprompt; firstworktree; deferredweakworktree/editor plus ownedtext/project. Explicit save-as absolutepath rejected; prompt cancel/error returns withoutwrite. Split/Edit relativepath and direction logic local."
+      },
+      {
+        "lines": "575-810",
+        "requirement": "DeleteMarks rejects leading/trailingdash and quote/backtick; length-byte<3 special then overlapping Unicode tuple windows, valid digit/lower/upperranges and setdedup, Unicode whitespace filtering. Read0 inserts atstart; EOFprefixnewline before async read; loaderror still executes edit of prefix/empty; textnonempty/nonEOF getsnewline; anchors preserved acrossawait. Norm mode/selection and full keystroke parsing each char."
+      },
+      {
+        "lines": "810-976",
+        "requirement": "Norm completion waits then mode reset including normal_beforeInsert/Replace; collapses selection iff range/override and modifies transaction undo first/redo last. Count takescount+forcedmotion; Goto maintainscolumnclipped; yank lastline maxpoint; WithRange selects reverse range, dispatches then DEFER restores previous anchors orstart."
+      },
+      {
+        "lines": "1065-1135",
+        "requirement": "Filename completion: weakworkspace absentempty; firstworktree/home/empty prefix; relativeparseerrorreadyempty; trailing primaryseparator usespath elseparent; listfailureempty; directoryentryrelativeparsefailuredefaults empty; append native sep to dirs."
+      },
+      {
+        "lines": "1137-1427",
+        "requirement": "Parsed query skips equal command suffix prefix until firstmismatch; bangtrim, ASCII space gate, Unicode trimstart/filename trim. Numeric u32 saturates; cast to i32 wraps THEN saturating multiply/add in offset, offset fallback line arithmetic differs activebuffer. rangesinclusive/sorted; marklocal lastanchor; position clippedmax."
+      },
+      {
+        "lines": "1430-1821",
+        "requirement": "Full ordered commandtable incldynamicactionnames,bangoptions,argument/rangecallbacks and defaultsortwholebuffer; readonlycommandsstaticcache allowed explicitowner, no mutableunsafe global. wrapcount onlyline/nooffset/noend; select vsact restoreflag distinct."
+      },
+      {
+        "lines": "1823-2047",
+        "requirement": "Interceptor stripsallleadingcolons; trailing-space measured before trim; global query rewritebefore dispatch; setreturns immediately falseexclusive; substitute prefix charwalk; shells onlycontainsbang; namedlookup firstmatch; filenamefuzzyasync limit100 caseSensitivefalse smartCase true; retaininitial result and reparse completion withbytesoffset; exclusive true forcompletion path even zeroresults; generate_positions UTF8byteindices."
+      },
+      {
+        "lines": "2060-2271",
+        "requirement": "Global delimiter rejectsUnicode alnum/quote/bar/apostrophe/exclamation; supports invertv andg!, flips parensescape; danglingescape discarded; no closingdelimiter stillreturns emptyrest. NestedOnMatchingLines regexinvalid stopsflattening notoutererror; lastpatternsearchbar; chunkedlinesappend syntheticnewline so finalemptyline retained; anchor_after plus validityfilter afterawait; normoverride fastpath; nonnorm transactionend deferred afterdispatch."
+      },
+      {
+        "lines": "2284-2618",
+        "requirement": "Cancel removes task and clears highlights onlyifpresent. Shell expansion %/! nonstandard precedingbackslash removesexactlyone thenliteral; replacementtext notrescanned; lastcommandset. Motionstoprecordingbeforeworkspace; motionendrow decrementwhen>start andendcolumn!=0 unlikeobject. Shell bare!terminal exactspawnfields; read/filteredhighlight beforeprocess; processfactory error leaves sourcehighlight, spawn/outputfailure cancels; stdinwriterdetachedcapturessnapshot/range; outputsstdoutTHENstderr lossy separately, prefix/suffixnewlines, statusdoesnotgateedit. running task replaced cancels prior; canceled output must notedit aftertaskdrop."
+      },
+      {
+        "lines": "1321-1374,2218-2220",
+        "requirement": "Root followup: optional nonlinear activebuffer point/anchor mapping plus invalid anchor filtering afterglobalawait; typed sibling hook acceptable, localsuccess/fallback/filter preserved."
+      },
+      {
+        "lines": "clip_point sibling contract / :read, global, shell endpoints",
+        "requirement": "CONFIRMED pinned rope.rs blob9bd217f907a668e9f0d3b88930d3d6a5465f13a3 and multi_buffer.rs blob00653888e45ce45a3513884a52ff8afac0543310: point beyond max returns max_point(), not last_row with originalcolumn. Current editor.v clip_point(row=maxrow+1,column=0) returns lastrowcolumn0, breaking EOFnoNewline range. Return max_point for outofboundsrow; existing readEOF regression should catch."
+      },
+      {
+        "lines": "810-844; NativeReply synchronization",
+        "requirement": "finish_normal currently applies reply.mode only, ignoring reply.editor_text and has_selections before collapsing newest and updating undo/redo. Keystroke replies and NormalBefore dispatch must synchronize editor results before source postawait logic. dispatch_native whole-text replace currently collapses all old anchors even for small edits; consider exact edit-list adapter or native anchor resolver for restoring selection/read/shell anchors. Add regressions where keystrokes change text/cursor and WithRange dispatch edits only a prefix while saved selection survives."
+      }
+    ],
+    "review_complete": {
+      "production_files": [
+        68,
+        70,
+        72
+      ],
+      "source_revision": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "scope": "All three production prefixes read independently by root; listed branches and ownership contracts pending review against completed ports."
+    }
+  },
+  "review_resolutions": [
+    {
+      "id": "R68-1",
+      "module": "utilpaths",
+      "source": "Rust std::path PrefixComponent parsed equality; https://doc.rust-lang.org/src/std/path.rs.html",
+      "finding": "Initial raw prefix equality misses drive-letter case folding and alternate prefix separators; agent notified.",
+      "status": "resolved_reviewed_and_frozen",
+      "implementation": "Parsed Windows PrefixKind equality and drive-relative leading CurDir now present; dedicated regressions cover both.",
+      "validation_record": "docs/util_paths_validation.json"
+    },
+    {
+      "id": "R70-1",
+      "module": "vimcommand",
+      "finding": "Host/Resolver callback contexts initially copied IDs only; ensure real context/executor owners survive escaped work separately from weak entities.",
+      "status": "resolved_reviewed_and_frozen",
+      "validation_record": "docs/vim_command_validation.json",
+      "implementation": "Native Host and Resolver contexts have retained owners. Continuations retain Host separately from weak Vim/editor/worktree targets. Final detached-work and native balance regressions pass."
+    },
+    {
+      "id": "R72-1",
+      "module": "waylandclient",
+      "finding": "URL pipeline double-decodes V urllib path and does not preserve Rust URL file semantics; use exact leaf or fully matching implementation.",
+      "status": "resolved_reviewed_and_frozen",
+      "implementation": "Exact URL path conversion delegated only at typed Rust URL crate boundary; local file-list policy retained; regression checks a%2520b remains a%20b.",
+      "validation_record": "docs/wayland_client_validation.json"
+    },
+    {
+      "id": "R72-2",
+      "module": "waylandclient",
+      "finding": "Activation tracker must retain actual surface owner and check native is_alive; Some(0) selection serial valid.",
+      "status": "resolved_reviewed_and_frozen",
+      "implementation": "SerialTracker retains actual surface Native owners; activation_context checks native_alive. Regressions cover Some(0), dead surface fallback and MIME order.",
+      "validation_record": "docs/wayland_client_validation.json"
+    },
+    {
+      "id": "R68-2",
+      "module": "utilpaths",
+      "finding": "Check exact Rust invalidUTF8/WTF8 lossy decoding and OsStr Debug escape semantics; initial generic byte formatter approximates them.",
+      "status": "resolved_reviewed_and_frozen",
+      "implementation": "Explicit maximal-invalid-subsequence decoding, WTF-8 surrogate handling and Unicode Debug printable leaf now present; dedicated regression covers invalid/truncated UTF-8 and control escapes.",
+      "validation_record": "docs/util_paths_validation.json"
+    },
+    {
+      "id": "R70-2",
+      "module": "vimcommand",
+      "finding": "Global matching must filter invalidated anchors after await; Position::Line needs optional/nonlinear active-buffer point-to-anchor rather than only fixedoffset.",
+      "status": "resolved_reviewed_and_frozen",
+      "implementation": "ActiveRowResult callback supports optional/nonlinear mapping with context owners; post-await resolve_anchor filters invalid matches before selections.",
+      "validation_record": "docs/vim_command_validation.json"
+    },
+    {
+      "id": "R70-3",
+      "module": "vimcommand",
+      "finding": "Confirmed out-of-bounds row clip must return max_point, current lastrow/originalcolumn changes EOF read/global/shell behavior.",
+      "status": "resolved_reviewed_and_frozen",
+      "implementation": "clip_point now returns max_point when requested row exceeds max_row.",
+      "validation_record": "docs/vim_command_validation.json"
+    },
+    {
+      "id": "R70-4",
+      "module": "vimcommand",
+      "finding": "Keystroke and NormalBefore native replies must synchronize editor text/selection before normal-mode postawait cleanup; native edits must preserve saved anchors through exact edit operations or native resolution.",
+      "status": "resolved_reviewed_and_frozen",
+      "implementation": "apply_native_reply consumes exact TextEdit ranges, updates selections and mode; finish_normal applies both keystroke and NormalBefore results before collapse/history.",
+      "validation_record": "docs/vim_command_validation.json"
+    },
+    {
+      "id": "R68-3",
+      "module": "utilpaths",
+      "finding": "SanitizedPath derived value equality/ordering/hash and PathWithPosition derived equality/hash need explicit V semantics; implicit raw/Arc aggregate equality differs from Rust Path component equality.",
+      "status": "resolved_reviewed_and_frozen",
+      "validation_record": "docs/util_paths_validation.json",
+      "implementation": "All8 source derives mapped; explicit component-based value equality, standard path ordering/hash leaves with a unique mutable hasher, strict Serde, deep clones and Rust Debug/default helpers. Final regressions and native release checks pass."
+    },
+    {
+      "id": "R72-3",
+      "module": "waylandclient",
+      "finding": "IME bounds conversion must retain Rust saturating f32-to-i32 casts, including NaN-to-zero, rather than unchecked C casts.",
+      "status": "resolved_reviewed_and_frozen",
+      "reference": "https://doc.rust-lang.org/reference/expressions/operator-expr.html#numeric-cast",
+      "validation_record": "docs/wayland_client_validation.json",
+      "implementation": "All four rectangle fields use rust_f32_to_i32; regression covers fractions, NaN, signed zero, infinities and representable bounds."
+    }
+  ],
+  "native_lifetime_verification": {
+    "utilpaths": [
+      "Native glob service, compiled pattern and combined set handles use actual Arc owners and exact acquisition/final-release assertions across success and strict/lenient failure paths.",
+      "Shared sanitized path clones retain allocation identity when unchanged; direct borrowing, consuming moves, weak expiry and one final native release are exercised by the positive ownership control."
+    ],
+    "vimcommand": [
+      "Escaped continuations retain the native Host/executor context separately from weak Vim, editor and worktree targets. Detached terminal and stdin work can finish after their originating editor entity disappears.",
+      "Cancellation releases the running shell control owner, prevents stale output edits and preserves the independently detached stdin writer. Native reply edits retain anchor semantics across deferred selection restoration.",
+      "Behavior fixtures account for every acquired native lease and its final release; exact-span misuse fixtures reject the intended move/borrow errors."
+    ],
+    "waylandclient": [
+      "Client shared state and native protocol/window handles use actual Arc owners; dispatch callbacks and timers retain weak client references and are tested after client destruction.",
+      "Detached drag reads retain native offers, windows, read receivers and host service owners. Stale generations and dead-client completion preserve destroy/finish/event ordering.",
+      "Activation retains the actual input surface and checks native liveness, including serial zero. Portal identifier work retains its surface after client release. Exact acquisition/release assertions cover attachment rollback and protocol replacement."
+    ]
+  },
+  "limits": [
+    "Validation compiles every production body of the three selected modules, their required translated dependency and a combined example. It does not establish a native build of the entire Zed editor or rerun every earlier module suite.",
+    "Missing sibling or external operations use documented typed adapters: filesystem/home/glob and Unicode services; native editor/project/workspace/action/regex/process services; and Wayland, XKB, clipboard, portal, pipe and event-loop services. Their real OS integrations were not exercised by deterministic fixtures.",
+    "Source-local branching, ordering, parsing, filtering, mutation, error/cancellation and resumable task logic remain in V. Host executors must retain the documented owners and drive pending tasks or timers until completion or cancellation.",
+    "AddressSanitizer uses -gc none and detect_leaks=0 and rejects guarded duplicate-free diagnostics as well as ASan failures. This checks invalid accesses/frees in focused suites, not whole-program allocation leaks or data races.",
+    "Native resource lifetimes are verified separately through Arc/Weak and exact acquisition/final-release controls. The pinned compiler retains documented GC boundaries for some standard-library/value-container allocations.",
+    "Measured compiler cleanup limitations are addressed through documented source-level ownership lowerings. The compiler is unchanged; safe retained snapshots, copyable cache wrappers and zero-or-one owner containers replace unsupported forms.",
+    "The upstream trailing inline test modules are excluded from production translation. Exact source inventories, comment ledgers and focused V regressions document this scope."
+  ],
+  "position_parser_differential": {
+    "record": "docs/util_paths_differential_validation.json",
+    "cases": 2118,
+    "all_passed": true,
+    "source_sha256": "f7ba910428c32de4eb4c16d05ccfc353e4d8d6d0e520578eaa6aabe7d343b779",
+    "regex": "(?xs)\n    ([^\\(]+)\\:(?:\n        \\((\\d+)[,:](\\d+)\\) # filename:(row,column), filename:(row:column)\n        |\n        \\((\\d+)\\)()     # filename:(row)\n    )\n    |\n    ([^\\(]+)(?:\n        \\((\\d+)[,:](\\d+)\\) # filename(row,column), filename(row:column)\n        |\n        \\((\\d+)\\)()     # filename(row)\n    )\n    \\:*$\n    |\n    (.+?)(?:\n        \\:+(\\d+)\\:(\\d+)\\:*$  # filename:row:column\n        |\n        \\:+(\\d+)\\:*()$       # filename:row\n        |\n        \\:+()()$\n    )",
+    "oracle": "Python re applied to exact source regex plus source fallback control flow; Unix filename semantics; generated Unicode-Nd subset Arabic-Indic.",
+    "fixture_sha256": "76c74f98214a58cdf873f62f9fdcd058cc67c916276f78f1a069b63728edcd71",
+    "failures": []
+  }
+}

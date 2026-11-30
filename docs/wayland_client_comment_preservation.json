@@ -1,0 +1,693 @@
+{
+  "source": "crates/gpui_linux/src/linux/wayland/client.rs",
+  "comments": [
+    {
+      "source_line": 118,
+      "text": "/// Used to convert evdev scancode to xkb scancode",
+      "marker": "client.rs:L118:C001",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 198,
+      "text": "/// Pacing for retry ticks: a fixed 60Hz interval. Retries only occur for throttled or",
+      "marker": "client.rs:L198:C002",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 199,
+      "text": "/// failed-present frames, so matching the output's actual refresh rate wouldn't be observable.",
+      "marker": "client.rs:L199:C003",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 206,
+      "text": "// Per the xdg-activation spec, so that programs we launch don't inherit the token.",
+      "marker": "client.rs:L206:C004",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 207,
+      "text": "// SAFETY: `LinuxPlatform::new` calls this before it starts any threads.",
+      "marker": "client.rs:L207:C005",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 212,
+      "text": "/// Takes the Wayland connection that `WAYLAND_SOCKET` hands to this process, as libwayland does.",
+      "marker": "client.rs:L212:C006",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 216,
+      "text": "// Removed so that programs we launch don't inherit it, as libwayland does.",
+      "marker": "client.rs:L216:C007",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 217,
+      "text": "// SAFETY: `LinuxPlatform::new` calls this before it starts any threads.",
+      "marker": "client.rs:L217:C008",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 227,
+      "text": "// SAFETY: the process that started us passes this descriptor for us to own. It is inherited",
+      "marker": "client.rs:L227:C009",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 228,
+      "text": "// across exec, so mark it close-on-exec to keep it from programs we launch.",
+      "marker": "client.rs:L228:C010",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 302,
+      "text": "// Accept any xdg_wm_base version up to 6, which added the `suspended`",
+      "marker": "client.rs:L302:C011",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 303,
+      "text": "// toplevel state; older compositors bind at their own version.",
+      "marker": "client.rs:L303:C012",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 365,
+      "text": "// TODO: Multi seat support",
+      "marker": "client.rs:L365:C013",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 378,
+      "text": "// Surface to Window mapping",
+      "marker": "client.rs:L378:C014",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 380,
+      "text": "// Output to scale mapping",
+      "marker": "client.rs:L380:C015",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 382,
+      "text": "// Kept after each `done`, since outputs only resend the properties that",
+      "marker": "client.rs:L382:C016",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 383,
+      "text": "// changed before the next one.",
+      "marker": "client.rs:L383:C017",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 386,
+      "text": "// Registry global names of the outputs, for `global_remove`.",
+      "marker": "client.rs:L386:C018",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 416,
+      "text": "/// The environment this connection was made in, without its activation token.",
+      "marker": "client.rs:L416:C019",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 418,
+      "text": "/// Long-lived sources this client registered on the loop, removed when it drops.",
+      "marker": "client.rs:L418:C020",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 554,
+      "text": "/// URI to open in the web browser.",
+      "marker": "client.rs:L554:C021",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 556,
+      "text": "/// Path to open in the file explorer.",
+      "marker": "client.rs:L556:C022",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 558,
+      "text": "/// A window from ourselves to raise.",
+      "marker": "client.rs:L558:C023",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 574,
+      "text": "/// This struct is required to conform to Rust's orphan rules, so we can dispatch on the state but hand the",
+      "marker": "client.rs:L574:C024",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 575,
+      "text": "/// window to GPUI.",
+      "marker": "client.rs:L575:C025",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 586,
+      "text": "/// Reports that the outputs may have changed. The client state and",
+      "marker": "client.rs:L586:C026",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 587,
+      "text": "/// `LinuxCommon` must not be borrowed, since GPUI reads the displays while",
+      "marker": "client.rs:L587:C027",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 588,
+      "text": "/// handling it.",
+      "marker": "client.rs:L588:C028",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 602,
+      "text": "/// Returns the client, or `None` if it was dropped, for example by a switch to headless mode.",
+      "marker": "client.rs:L602:C029",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 607,
+      "text": "/// The only output, when exactly one is connected.",
+      "marker": "client.rs:L607:C030",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 623,
+      "text": "// Release the client borrow before ticking: the tick re-enters GPUI, which can",
+      "marker": "client.rs:L623:C031",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 624,
+      "text": "// borrow the client again (e.g. IME updates).",
+      "marker": "client.rs:L624:C032",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 636,
+      "text": "/// Queue a retry tick for `surface_id` one refresh interval from now. An immediate",
+      "marker": "client.rs:L636:C033",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 637,
+      "text": "/// retry would spin against the frame-rate throttle that deferred the draw in the",
+      "marker": "client.rs:L637:C034",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 638,
+      "text": "/// first place.",
+      "marker": "client.rs:L638:C035",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 833,
+      "text": "// No surface to apply the hidden cursor to.",
+      "marker": "client.rs:L833:C036",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 837,
+      "text": "// Seat lost its pointer capability; nothing to hide.",
+      "marker": "client.rs:L837:C037",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 881,
+      "text": "/// A connection to the Wayland compositor.",
+      "marker": "client.rs:L881:C038",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 882,
+      "text": "///",
+      "marker": "client.rs:L882:C039",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 883,
+      "text": "/// Not `Clone`: dropping it tears down the connection and its event-loop sources.",
+      "marker": "client.rs:L883:C040",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 919,
+      "text": "/// Returns the path of the socket that `WAYLAND_DISPLAY` names, as libwayland resolves it.",
+      "marker": "client.rs:L919:C041",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 941,
+      "text": "// We rely on the wl_pointer.frame event",
+      "marker": "client.rs:L941:C042",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 972,
+      "text": "/// Connects to the Wayland compositor `environment` names, or through `inherited_socket` when",
+      "marker": "client.rs:L972:C043",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 973,
+      "text": "/// given, and registers its event sources on `handle`.",
+      "marker": "client.rs:L973:C044",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 974,
+      "text": "///",
+      "marker": "client.rs:L974:C045",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 975,
+      "text": "/// Dropping the connection removes its sources, leaving the loop and `common` usable without",
+      "marker": "client.rs:L975:C046",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 976,
+      "text": "/// Wayland.",
+      "marker": "client.rs:L976:C047",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1146,
+      "text": "// From here on, `Drop` removes whatever was registered if a later step fails.",
+      "marker": "client.rs:L1146:C048",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1224,
+      "text": "// Receive the outputs' descriptions now, so displays are known before",
+      "marker": "client.rs:L1224:C049",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1225,
+      "text": "// the app's first windows open.",
+      "marker": "client.rs:L1225:C050",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1297,
+      "text": "// TODO: Get screen capture working on wayland. Be sure to try window resizing as that may",
+      "marker": "client.rs:L1297:C051",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1298,
+      "text": "// be tricky.",
+      "marker": "client.rs:L1298:C052",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1299,
+      "text": "//",
+      "marker": "client.rs:L1299:C053",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1300,
+      "text": "// start_scap_default_target_source()",
+      "marker": "client.rs:L1300:C054",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1317,
+      "text": "// Popups name their parent explicitly. Other kinds are parented to the focused window.",
+      "marker": "client.rs:L1317:C055",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1326,
+      "text": "// A popup grab must reference a press event or the compositor declines it and",
+      "marker": "client.rs:L1326:C056",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1327,
+      "text": "// immediately dismisses the popup, so use the most recent press serial, or no",
+      "marker": "client.rs:L1327:C057",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1328,
+      "text": "// grab before any press.",
+      "marker": "client.rs:L1328:C058",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1391,
+      "text": "// Don't clobber the invisible cursor; restore reads back from `cursor_style`.",
+      "marker": "client.rs:L1391:C059",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1400,
+      "text": "// cursor-shape-v1 isn't supported, set the cursor using a surface.",
+      "marker": "client.rs:L1400:C060",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1720,
+      "text": "// The callback's timestamp uses a clock the protocol leaves unspecified,",
+      "marker": "client.rs:L1720:C061",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1721,
+      "text": "// so frame timing measures from receipt, as the other platforms do.",
+      "marker": "client.rs:L1721:C062",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1793,
+      "text": "// Compositors before wl_output v4 may also list modes the",
+      "marker": "client.rs:L1793:C063",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1794,
+      "text": "// output isn't using.",
+      "marker": "client.rs:L1794:C064",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1858,
+      "text": "// The close logic will be handled in drop_window()",
+      "marker": "client.rs:L1858:C065",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1883,
+      "text": "// Close logic will be handled in drop_window()",
+      "marker": "client.rs:L1883:C066",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1908,
+      "text": "// The close logic will be handled in drop_window()",
+      "marker": "client.rs:L1908:C067",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2097,
+      "text": "// Prevent keyboard events from repeating after opening e.g. a file chooser and closing it quickly",
+      "marker": "client.rs:L2097:C068",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2253,
+      "text": "// If the new scheduled time is in the past the event will repeat as soon as possible",
+      "marker": "client.rs:L2253:C069",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2310,
+      "text": "// IBus Intercepts keys like `a`, `b`, but those keys are needed for vim mode.",
+      "marker": "client.rs:L2310:C070",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2311,
+      "text": "// We should only send ASCII characters to Zed, otherwise a user could remap a letter like `か` or `相`.",
+      "marker": "client.rs:L2311:C071",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2362,
+      "text": "// These values are coming from <linux/input-event-codes.h>.",
+      "marker": "client.rs:L2362:C072",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2427,
+      "text": "// No Motion follows Enter unless the pointer keeps moving, so synthesize",
+      "marker": "client.rs:L2427:C073",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2428,
+      "text": "// a MouseMove to establish hover at the entry position.",
+      "marker": "client.rs:L2428:C074",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2475,
+      "text": "// cursor-shape-v1 isn't supported, set the cursor using a surface.",
+      "marker": "client.rs:L2475:C075",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2512,
+      "text": "// Record presses only. Requests referencing this serial (popup grabs,",
+      "marker": "client.rs:L2512:C076",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2513,
+      "text": "// interactive moves) are declined when given a release serial.",
+      "marker": "client.rs:L2513:C077",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2535,
+      "text": "// text_input_v3 don't have something like a reset function",
+      "marker": "client.rs:L2535:C078",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2602,
+      "text": "// Axis Events",
+      "marker": "client.rs:L2602:C079",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2742,
+      "text": "// The gesture manager doesn't generate events",
+      "marker": "client.rs:L2742:C080",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2874,
+      "text": "// Clipboard",
+      "marker": "client.rs:L2874:C081",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2878,
+      "text": "// At most we store a clipboard offer and a drag and drop offer.",
+      "marker": "client.rs:L2878:C082",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2895,
+      "text": "// Drag and drop",
+      "marker": "client.rs:L2895:C083",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2954,
+      "text": "// Prevent dropping text from other programs.",
+      "marker": "client.rs:L2954:C084",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3027,
+      "text": "// Drag and drop",
+      "marker": "client.rs:L3027:C085",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3034,
+      "text": "// Clipboard",
+      "marker": "client.rs:L3034:C086",
+      "v_files": [
+        "waylandclient/source_comments.v"
+      ]
+    }
+  ]
+}

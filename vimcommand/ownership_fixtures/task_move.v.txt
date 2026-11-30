@@ -1,0 +1,7 @@
+module main
+import vimcommand
+fn main() {
+ task := vimcommand.InterceptTask{}
+ vimcommand.consume_intercept_task(task)
+ println(task.phase) // expected ownership error
+}

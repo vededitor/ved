@@ -1,0 +1,7 @@
+module main
+import vimcommand
+fn escaped() &vimcommand.Action {
+ value := vimcommand.node_action(vimcommand.ActionNode{kind:.read,text:'owned'.to_owned()})
+ return &value // Accepted by this pinned compiler; production APIs return retained owners.
+}
+fn main() { println(escaped().nodes.len) }

@@ -1,0 +1,1255 @@
+{
+  "file": "crates/gpui_linux/src/linux/wayland/client.rs",
+  "production_last_line": 3199,
+  "functions": [
+    {
+      "rust_owner": "impl From<Bounds<Pixels>> for ImeCursorRectangle",
+      "rust_name": "from",
+      "source_line": 133,
+      "end_line": 140,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "trait ImeCursorRectangleSink",
+      "rust_name": "set_ime_cursor_rectangle",
+      "source_line": 144,
+      "end_line": 144,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "trait ImeCursorRectangleSink",
+      "rust_name": "commit_ime_state",
+      "source_line": 145,
+      "end_line": 145,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl ImeCursorRectangleSink for zwp_text_input_v3::ZwpTextInputV3",
+      "rust_name": "set_ime_cursor_rectangle",
+      "source_line": 149,
+      "end_line": 151,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ImeCursorRectangleSink for zwp_text_input_v3::ZwpTextInputV3",
+      "rust_name": "commit_ime_state",
+      "source_line": 153,
+      "end_line": 155,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "set_ime_cursor_rectangle",
+      "source_line": 158,
+      "end_line": 168,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_ime_cursor_rectangle",
+      "source_line": 170,
+      "end_line": 183,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "set_ime_cursor_rectangle_after_done",
+      "source_line": 185,
+      "end_line": 196,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "take_startup_activation_token_from_environment",
+      "source_line": 202,
+      "end_line": 210,
+      "test_only": false,
+      "body_comments": [
+        "// Per the xdg-activation spec, so that programs we launch don't inherit the token.",
+        "// SAFETY: `LinuxPlatform::new` calls this before it starts any threads."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "take_wayland_socket_from_environment",
+      "source_line": 212,
+      "end_line": 240,
+      "test_only": false,
+      "body_comments": [
+        "// Removed so that programs we launch don't inherit it, as libwayland does.",
+        "// SAFETY: `LinuxPlatform::new` calls this before it starts any threads.",
+        "// SAFETY: the process that started us passes this descriptor for us to own. It is inherited",
+        "// across exec, so mark it close-on-exec to keep it from programs we launch."
+      ]
+    },
+    {
+      "rust_owner": "impl Globals",
+      "rust_name": "new",
+      "source_line": 271,
+      "end_line": 321,
+      "test_only": false,
+      "body_comments": [
+        "// Accept any xdg_wm_base version up to 6, which added the `suspended`",
+        "// toplevel state; older compositors bind at their own version."
+      ]
+    },
+    {
+      "rust_owner": "impl InProgressOutput",
+      "rust_name": "complete",
+      "source_line": 335,
+      "end_line": 348,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<DataOffer, Window> DragState<DataOffer, Window>",
+      "rust_name": "begin_uri_read",
+      "source_line": 432,
+      "end_line": 435,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<DataOffer, Window> DragState<DataOffer, Window>",
+      "rust_name": "invalidate_uri_read",
+      "source_line": 437,
+      "end_line": 439,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<DataOffer, Window> DragState<DataOffer, Window>",
+      "rust_name": "is_uri_read_current",
+      "source_line": 441,
+      "end_line": 443,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "trait FileDragDataOffer",
+      "rust_name": "finish",
+      "source_line": 447,
+      "end_line": 447,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "trait FileDragDataOffer",
+      "rust_name": "destroy",
+      "source_line": 448,
+      "end_line": 448,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl FileDragDataOffer for wl_data_offer::WlDataOffer",
+      "rust_name": "finish",
+      "source_line": 452,
+      "end_line": 454,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FileDragDataOffer for wl_data_offer::WlDataOffer",
+      "rust_name": "destroy",
+      "source_line": 456,
+      "end_line": 458,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<DataOffer, Window> DragState<DataOffer, Window>\nwhere\n    DataOffer: FileDragDataOffer + Clone,\n    Window: Clone,",
+      "rust_name": "handle_leave",
+      "source_line": 466,
+      "end_line": 474,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<DataOffer, Window> DragState<DataOffer, Window>\nwhere\n    DataOffer: FileDragDataOffer + Clone,\n    Window: Clone,",
+      "rust_name": "handle_drop",
+      "source_line": 476,
+      "end_line": 490,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<DataOffer, Window> DragState<DataOffer, Window>\nwhere\n    DataOffer: FileDragDataOffer + Clone,\n    Window: Clone,",
+      "rust_name": "complete_uri_read",
+      "source_line": 492,
+      "end_line": 512,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "file_uri_list",
+      "source_line": 527,
+      "end_line": 537,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandClientState",
+      "rust_name": "consume_startup_activation_token",
+      "source_line": 563,
+      "end_line": 571,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandClientStatePtr",
+      "rust_name": "get_client",
+      "source_line": 580,
+      "end_line": 584,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandClientStatePtr",
+      "rust_name": "report_displays_changed",
+      "source_line": 586,
+      "end_line": 600,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandClientStatePtr",
+      "rust_name": "try_get_client",
+      "source_line": 602,
+      "end_line": 605,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandClientStatePtr",
+      "rust_name": "sole_output",
+      "source_line": 607,
+      "end_line": 617,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandClientStatePtr",
+      "rust_name": "dispatch_scheduled_frames",
+      "source_line": 619,
+      "end_line": 634,
+      "test_only": false,
+      "body_comments": [
+        "// Release the client borrow before ticking: the tick re-enters GPUI, which can",
+        "// borrow the client again (e.g. IME updates)."
+      ]
+    },
+    {
+      "rust_owner": "impl WaylandClientStatePtr",
+      "rust_name": "schedule_frame_retry",
+      "source_line": 636,
+      "end_line": 659,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandClientStatePtr",
+      "rust_name": "get_serial",
+      "source_line": 661,
+      "end_line": 663,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandClientStatePtr",
+      "rust_name": "activation_context",
+      "source_line": 665,
+      "end_line": 671,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandClientStatePtr",
+      "rust_name": "start_external_drag",
+      "source_line": 673,
+      "end_line": 711,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandClientStatePtr",
+      "rust_name": "enable_ime",
+      "source_line": 713,
+      "end_line": 737,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandClientStatePtr",
+      "rust_name": "disable_ime",
+      "source_line": 739,
+      "end_line": 748,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandClientStatePtr",
+      "rust_name": "ime_enabled",
+      "source_line": 750,
+      "end_line": 753,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandClientStatePtr",
+      "rust_name": "update_ime_position",
+      "source_line": 755,
+      "end_line": 765,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandClientStatePtr",
+      "rust_name": "handle_keyboard_layout_change",
+      "source_line": 767,
+      "end_line": 803,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandClientStatePtr",
+      "rust_name": "drop_window",
+      "source_line": 805,
+      "end_line": 824,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandClientState",
+      "rust_name": "hide_cursor_until_mouse_moves",
+      "source_line": 828,
+      "end_line": 843,
+      "test_only": false,
+      "body_comments": [
+        "// No surface to apply the hidden cursor to.",
+        "// Seat lost its pointer capability; nothing to hide."
+      ]
+    },
+    {
+      "rust_owner": "impl WaylandClientState",
+      "rust_name": "restore_cursor_after_hide",
+      "source_line": 845,
+      "end_line": 878,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Drop for WaylandConnection",
+      "rust_name": "drop",
+      "source_line": 887,
+      "end_line": 914,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "wayland_socket_path",
+      "source_line": 919,
+      "end_line": 938,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "wl_seat_version",
+      "source_line": 940,
+      "end_line": 954,
+      "test_only": false,
+      "body_comments": [
+        "// We rely on the wl_pointer.frame event"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "wl_output_version",
+      "source_line": 956,
+      "end_line": 969,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "attach",
+      "source_line": 972,
+      "end_line": 1241,
+      "test_only": false,
+      "body_comments": [
+        "// From here on, `Drop` removes whatever was registered if a later step fails.",
+        "// Receive the outputs' descriptions now, so displays are known before",
+        "// the app's first windows open."
+      ]
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "register_source",
+      "source_line": 1243,
+      "end_line": 1251,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "has_windows",
+      "source_line": 1253,
+      "end_line": 1255,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "graphical_environment",
+      "source_line": 1257,
+      "end_line": 1259,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "keyboard_layout",
+      "source_line": 1263,
+      "end_line": 1265,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "displays",
+      "source_line": 1267,
+      "end_line": 1281,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "primary_display",
+      "source_line": 1283,
+      "end_line": 1285,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "is_screen_capture_supported",
+      "source_line": 1288,
+      "end_line": 1290,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "screen_capture_sources",
+      "source_line": 1293,
+      "end_line": 1308,
+      "test_only": false,
+      "body_comments": [
+        "// TODO: Get screen capture working on wayland. Be sure to try window resizing as that may",
+        "// be tricky.",
+        "//",
+        "// start_scap_default_target_source()"
+      ]
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "open_window",
+      "source_line": 1310,
+      "end_line": 1373,
+      "test_only": false,
+      "body_comments": [
+        "// Popups name their parent explicitly. Other kinds are parented to the focused window.",
+        "// A popup grab must reference a press event or the compositor declines it and",
+        "// immediately dismisses the popup, so use the most recent press serial, or no",
+        "// grab before any press."
+      ]
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "set_cursor_style",
+      "source_line": 1375,
+      "end_line": 1413,
+      "test_only": false,
+      "body_comments": [
+        "// Don't clobber the invisible cursor; restore reads back from `cursor_style`.",
+        "// cursor-shape-v1 isn't supported, set the cursor using a surface."
+      ]
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "hide_cursor_until_mouse_moves",
+      "source_line": 1415,
+      "end_line": 1417,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "is_cursor_visible",
+      "source_line": 1419,
+      "end_line": 1421,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "open_uri",
+      "source_line": 1423,
+      "end_line": 1438,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "reveal_path",
+      "source_line": 1440,
+      "end_line": 1455,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "write_to_primary",
+      "source_line": 1457,
+      "end_line": 1480,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "write_to_clipboard",
+      "source_line": 1482,
+      "end_line": 1506,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "read_from_primary",
+      "source_line": 1508,
+      "end_line": 1510,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "read_from_clipboard",
+      "source_line": 1512,
+      "end_line": 1514,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "active_window",
+      "source_line": 1516,
+      "end_line": 1522,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "window_stack",
+      "source_line": 1524,
+      "end_line": 1526,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "compositor_name",
+      "source_line": 1528,
+      "end_line": 1530,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "window_identifier",
+      "source_line": 1532,
+      "end_line": 1546,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WaylandConnection",
+      "rust_name": "inner",
+      "source_line": 1535,
+      "end_line": 1541,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Dispatch<wl_registry::WlRegistry, GlobalListContents> for DmabufProbeState",
+      "rust_name": "event",
+      "source_line": 1554,
+      "end_line": 1562,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Dispatch<zwp_linux_dmabuf_v1::ZwpLinuxDmabufV1, ()> for DmabufProbeState",
+      "rust_name": "event",
+      "source_line": 1566,
+      "end_line": 1574,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Dispatch<zwp_linux_dmabuf_feedback_v1::ZwpLinuxDmabufFeedbackV1, ()> for DmabufProbeState",
+      "rust_name": "event",
+      "source_line": 1578,
+      "end_line": 1591,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "detect_compositor_gpu",
+      "source_line": 1594,
+      "end_line": 1611,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Dispatch<wl_registry::WlRegistry, GlobalListContents> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 1614,
+      "end_line": 1678,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Dispatch<WlCallback, ObjectId> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 1705,
+      "end_line": 1725,
+      "test_only": false,
+      "body_comments": [
+        "// The callback's timestamp uses a clock the protocol leaves unspecified,",
+        "// so frame timing measures from receipt, as the other platforms do."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_window",
+      "source_line": 1728,
+      "end_line": 1733,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Dispatch<wl_surface::WlSurface, ()> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 1736,
+      "end_line": 1755,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Dispatch<wl_output::WlOutput, ()> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 1759,
+      "end_line": 1817,
+      "test_only": false,
+      "body_comments": [
+        "// Compositors before wl_output v4 may also list modes the",
+        "// output isn't using."
+      ]
+    },
+    {
+      "rust_owner": "impl Dispatch<xdg_surface::XdgSurface, ObjectId> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 1821,
+      "end_line": 1836,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Dispatch<xdg_toplevel::XdgToplevel, ObjectId> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 1840,
+      "end_line": 1861,
+      "test_only": false,
+      "body_comments": [
+        "// The close logic will be handled in drop_window()"
+      ]
+    },
+    {
+      "rust_owner": "impl Dispatch<zwlr_layer_surface_v1::ZwlrLayerSurfaceV1, ObjectId> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 1865,
+      "end_line": 1886,
+      "test_only": false,
+      "body_comments": [
+        "// Close logic will be handled in drop_window()"
+      ]
+    },
+    {
+      "rust_owner": "impl Dispatch<xdg_popup::XdgPopup, ObjectId> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 1890,
+      "end_line": 1911,
+      "test_only": false,
+      "body_comments": [
+        "// The close logic will be handled in drop_window()"
+      ]
+    },
+    {
+      "rust_owner": "impl Dispatch<xdg_wm_base::XdgWmBase, ()> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 1915,
+      "end_line": 1926,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Dispatch<xdg_activation_token_v1::XdgActivationTokenV1, PendingActivation>\n    for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 1932,
+      "end_line": 1965,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Dispatch<wl_seat::WlSeat, ()> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 1969,
+      "end_line": 2030,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Dispatch<wl_keyboard::WlKeyboard, ()> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 2034,
+      "end_line": 2279,
+      "test_only": false,
+      "body_comments": [
+        "// Prevent keyboard events from repeating after opening e.g. a file chooser and closing it quickly",
+        "// If the new scheduled time is in the past the event will repeat as soon as possible"
+      ]
+    },
+    {
+      "rust_owner": "impl Dispatch<zwp_text_input_v3::ZwpTextInputV3, ()> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 2283,
+      "end_line": 2358,
+      "test_only": false,
+      "body_comments": [
+        "// IBus Intercepts keys like `a`, `b`, but those keys are needed for vim mode.",
+        "// We should only send ASCII characters to Zed, otherwise a user could remap a letter like `か` or `相`."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "linux_button_to_gpui",
+      "source_line": 2361,
+      "end_line": 2379,
+      "test_only": false,
+      "body_comments": [
+        "// These values are coming from <linux/input-event-codes.h>."
+      ]
+    },
+    {
+      "rust_owner": "impl Dispatch<wl_pointer::WlPointer, ()> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 2382,
+      "end_line": 2730,
+      "test_only": false,
+      "body_comments": [
+        "// No Motion follows Enter unless the pointer keeps moving, so synthesize",
+        "// a MouseMove to establish hover at the entry position.",
+        "// cursor-shape-v1 isn't supported, set the cursor using a surface.",
+        "// Record presses only. Requests referencing this serial (popup grabs,",
+        "// interactive moves) are declined when given a release serial.",
+        "// text_input_v3 don't have something like a reset function",
+        "// Axis Events"
+      ]
+    },
+    {
+      "rust_owner": "impl Dispatch<zwp_pointer_gestures_v1::ZwpPointerGesturesV1, ()> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 2734,
+      "end_line": 2743,
+      "test_only": false,
+      "body_comments": [
+        "// The gesture manager doesn't generate events"
+      ]
+    },
+    {
+      "rust_owner": "impl Dispatch<zwp_pointer_gesture_pinch_v1::ZwpPointerGesturePinchV1, ()>\n    for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 2749,
+      "end_line": 2815,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Dispatch<wp_fractional_scale_v1::WpFractionalScaleV1, ObjectId> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 2819,
+      "end_line": 2836,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Dispatch<zxdg_toplevel_decoration_v1::ZxdgToplevelDecorationV1, ObjectId>\n    for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 2842,
+      "end_line": 2858,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Dispatch<wl_data_device::WlDataDevice, ()> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 2862,
+      "end_line": 3007,
+      "test_only": false,
+      "body_comments": [
+        "// Clipboard",
+        "// At most we store a clipboard offer and a drag and drop offer.",
+        "// Drag and drop",
+        "// Prevent dropping text from other programs."
+      ]
+    },
+    {
+      "rust_owner": "impl Dispatch<wl_data_offer::WlDataOffer, ()> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 3015,
+      "end_line": 3043,
+      "test_only": false,
+      "body_comments": [
+        "// Drag and drop",
+        "// Clipboard"
+      ]
+    },
+    {
+      "rust_owner": "impl Dispatch<wl_data_source::WlDataSource, DataSourceKind> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 3047,
+      "end_line": 3087,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Dispatch<zwp_primary_selection_device_v1::ZwpPrimarySelectionDeviceV1, ()>\n    for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 3093,
+      "end_line": 3121,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Dispatch<zwp_primary_selection_offer_v1::ZwpPrimarySelectionOfferV1, ()>\n    for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 3131,
+      "end_line": 3147,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Dispatch<zwp_primary_selection_source_v1::ZwpPrimarySelectionSourceV1, ()>\n    for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 3153,
+      "end_line": 3173,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Dispatch<XdgWmDialogV1, ()> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 3177,
+      "end_line": 3185,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Dispatch<XdgDialogV1, ()> for WaylandClientStatePtr",
+      "rust_name": "event",
+      "source_line": 3189,
+      "end_line": 3197,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Used to convert evdev scancode to xkb scancode",
+      "line": 118
+    },
+    {
+      "text": "/// Pacing for retry ticks: a fixed 60Hz interval. Retries only occur for throttled or",
+      "line": 198
+    },
+    {
+      "text": "/// failed-present frames, so matching the output's actual refresh rate wouldn't be observable.",
+      "line": 199
+    },
+    {
+      "text": "// Per the xdg-activation spec, so that programs we launch don't inherit the token.",
+      "line": 206
+    },
+    {
+      "text": "// SAFETY: `LinuxPlatform::new` calls this before it starts any threads.",
+      "line": 207
+    },
+    {
+      "text": "/// Takes the Wayland connection that `WAYLAND_SOCKET` hands to this process, as libwayland does.",
+      "line": 212
+    },
+    {
+      "text": "// Removed so that programs we launch don't inherit it, as libwayland does.",
+      "line": 216
+    },
+    {
+      "text": "// SAFETY: `LinuxPlatform::new` calls this before it starts any threads.",
+      "line": 217
+    },
+    {
+      "text": "// SAFETY: the process that started us passes this descriptor for us to own. It is inherited",
+      "line": 227
+    },
+    {
+      "text": "// across exec, so mark it close-on-exec to keep it from programs we launch.",
+      "line": 228
+    },
+    {
+      "text": "// Accept any xdg_wm_base version up to 6, which added the `suspended`",
+      "line": 302
+    },
+    {
+      "text": "// toplevel state; older compositors bind at their own version.",
+      "line": 303
+    },
+    {
+      "text": "// TODO: Multi seat support",
+      "line": 365
+    },
+    {
+      "text": "// Surface to Window mapping",
+      "line": 378
+    },
+    {
+      "text": "// Output to scale mapping",
+      "line": 380
+    },
+    {
+      "text": "// Kept after each `done`, since outputs only resend the properties that",
+      "line": 382
+    },
+    {
+      "text": "// changed before the next one.",
+      "line": 383
+    },
+    {
+      "text": "// Registry global names of the outputs, for `global_remove`.",
+      "line": 386
+    },
+    {
+      "text": "/// The environment this connection was made in, without its activation token.",
+      "line": 416
+    },
+    {
+      "text": "/// Long-lived sources this client registered on the loop, removed when it drops.",
+      "line": 418
+    },
+    {
+      "text": "/// URI to open in the web browser.",
+      "line": 554
+    },
+    {
+      "text": "/// Path to open in the file explorer.",
+      "line": 556
+    },
+    {
+      "text": "/// A window from ourselves to raise.",
+      "line": 558
+    },
+    {
+      "text": "/// This struct is required to conform to Rust's orphan rules, so we can dispatch on the state but hand the",
+      "line": 574
+    },
+    {
+      "text": "/// window to GPUI.",
+      "line": 575
+    },
+    {
+      "text": "/// Reports that the outputs may have changed. The client state and",
+      "line": 586
+    },
+    {
+      "text": "/// `LinuxCommon` must not be borrowed, since GPUI reads the displays while",
+      "line": 587
+    },
+    {
+      "text": "/// handling it.",
+      "line": 588
+    },
+    {
+      "text": "/// Returns the client, or `None` if it was dropped, for example by a switch to headless mode.",
+      "line": 602
+    },
+    {
+      "text": "/// The only output, when exactly one is connected.",
+      "line": 607
+    },
+    {
+      "text": "// Release the client borrow before ticking: the tick re-enters GPUI, which can",
+      "line": 623
+    },
+    {
+      "text": "// borrow the client again (e.g. IME updates).",
+      "line": 624
+    },
+    {
+      "text": "/// Queue a retry tick for `surface_id` one refresh interval from now. An immediate",
+      "line": 636
+    },
+    {
+      "text": "/// retry would spin against the frame-rate throttle that deferred the draw in the",
+      "line": 637
+    },
+    {
+      "text": "/// first place.",
+      "line": 638
+    },
+    {
+      "text": "// No surface to apply the hidden cursor to.",
+      "line": 833
+    },
+    {
+      "text": "// Seat lost its pointer capability; nothing to hide.",
+      "line": 837
+    },
+    {
+      "text": "/// A connection to the Wayland compositor.",
+      "line": 881
+    },
+    {
+      "text": "///",
+      "line": 882
+    },
+    {
+      "text": "/// Not `Clone`: dropping it tears down the connection and its event-loop sources.",
+      "line": 883
+    },
+    {
+      "text": "/// Returns the path of the socket that `WAYLAND_DISPLAY` names, as libwayland resolves it.",
+      "line": 919
+    },
+    {
+      "text": "// We rely on the wl_pointer.frame event",
+      "line": 941
+    },
+    {
+      "text": "/// Connects to the Wayland compositor `environment` names, or through `inherited_socket` when",
+      "line": 972
+    },
+    {
+      "text": "/// given, and registers its event sources on `handle`.",
+      "line": 973
+    },
+    {
+      "text": "///",
+      "line": 974
+    },
+    {
+      "text": "/// Dropping the connection removes its sources, leaving the loop and `common` usable without",
+      "line": 975
+    },
+    {
+      "text": "/// Wayland.",
+      "line": 976
+    },
+    {
+      "text": "// From here on, `Drop` removes whatever was registered if a later step fails.",
+      "line": 1146
+    },
+    {
+      "text": "// Receive the outputs' descriptions now, so displays are known before",
+      "line": 1224
+    },
+    {
+      "text": "// the app's first windows open.",
+      "line": 1225
+    },
+    {
+      "text": "// TODO: Get screen capture working on wayland. Be sure to try window resizing as that may",
+      "line": 1297
+    },
+    {
+      "text": "// be tricky.",
+      "line": 1298
+    },
+    {
+      "text": "//",
+      "line": 1299
+    },
+    {
+      "text": "// start_scap_default_target_source()",
+      "line": 1300
+    },
+    {
+      "text": "// Popups name their parent explicitly. Other kinds are parented to the focused window.",
+      "line": 1317
+    },
+    {
+      "text": "// A popup grab must reference a press event or the compositor declines it and",
+      "line": 1326
+    },
+    {
+      "text": "// immediately dismisses the popup, so use the most recent press serial, or no",
+      "line": 1327
+    },
+    {
+      "text": "// grab before any press.",
+      "line": 1328
+    },
+    {
+      "text": "// Don't clobber the invisible cursor; restore reads back from `cursor_style`.",
+      "line": 1391
+    },
+    {
+      "text": "// cursor-shape-v1 isn't supported, set the cursor using a surface.",
+      "line": 1400
+    },
+    {
+      "text": "// The callback's timestamp uses a clock the protocol leaves unspecified,",
+      "line": 1720
+    },
+    {
+      "text": "// so frame timing measures from receipt, as the other platforms do.",
+      "line": 1721
+    },
+    {
+      "text": "// Compositors before wl_output v4 may also list modes the",
+      "line": 1793
+    },
+    {
+      "text": "// output isn't using.",
+      "line": 1794
+    },
+    {
+      "text": "// The close logic will be handled in drop_window()",
+      "line": 1858
+    },
+    {
+      "text": "// Close logic will be handled in drop_window()",
+      "line": 1883
+    },
+    {
+      "text": "// The close logic will be handled in drop_window()",
+      "line": 1908
+    },
+    {
+      "text": "// Prevent keyboard events from repeating after opening e.g. a file chooser and closing it quickly",
+      "line": 2097
+    },
+    {
+      "text": "// If the new scheduled time is in the past the event will repeat as soon as possible",
+      "line": 2253
+    },
+    {
+      "text": "// IBus Intercepts keys like `a`, `b`, but those keys are needed for vim mode.",
+      "line": 2310
+    },
+    {
+      "text": "// We should only send ASCII characters to Zed, otherwise a user could remap a letter like `か` or `相`.",
+      "line": 2311
+    },
+    {
+      "text": "// These values are coming from <linux/input-event-codes.h>.",
+      "line": 2362
+    },
+    {
+      "text": "// No Motion follows Enter unless the pointer keeps moving, so synthesize",
+      "line": 2427
+    },
+    {
+      "text": "// a MouseMove to establish hover at the entry position.",
+      "line": 2428
+    },
+    {
+      "text": "// cursor-shape-v1 isn't supported, set the cursor using a surface.",
+      "line": 2475
+    },
+    {
+      "text": "// Record presses only. Requests referencing this serial (popup grabs,",
+      "line": 2512
+    },
+    {
+      "text": "// interactive moves) are declined when given a release serial.",
+      "line": 2513
+    },
+    {
+      "text": "// text_input_v3 don't have something like a reset function",
+      "line": 2535
+    },
+    {
+      "text": "// Axis Events",
+      "line": 2602
+    },
+    {
+      "text": "// The gesture manager doesn't generate events",
+      "line": 2742
+    },
+    {
+      "text": "// Clipboard",
+      "line": 2874
+    },
+    {
+      "text": "// At most we store a clipboard offer and a drag and drop offer.",
+      "line": 2878
+    },
+    {
+      "text": "// Drag and drop",
+      "line": 2895
+    },
+    {
+      "text": "// Prevent dropping text from other programs.",
+      "line": 2954
+    },
+    {
+      "text": "// Drag and drop",
+      "line": 3027
+    },
+    {
+      "text": "// Clipboard",
+      "line": 3034
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 3199
+    }
+  ],
+  "production_lines": 3199,
+  "production_bytes": 122370,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 3200,
+      "end_line": 3454
+    }
+  ]
+}

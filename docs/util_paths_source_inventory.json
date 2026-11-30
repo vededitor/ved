@@ -1,0 +1,1864 @@
+{
+  "file": "crates/util/src/paths.rs",
+  "production_last_line": 3716,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "home_dir",
+      "source_line": 27,
+      "end_line": 42,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait PathExt",
+      "rust_name": "compact",
+      "source_line": 45,
+      "end_line": 53,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait PathExt",
+      "rust_name": "extension_or_hidden_file_name",
+      "source_line": 55,
+      "end_line": 56,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait PathExt",
+      "rust_name": "try_from_bytes",
+      "source_line": 58,
+      "end_line": 63,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait PathExt",
+      "rust_name": "local_to_wsl",
+      "source_line": 65,
+      "end_line": 67,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait PathExt",
+      "rust_name": "multiple_extensions",
+      "source_line": 69,
+      "end_line": 73,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait PathExt",
+      "rust_name": "try_shell_safe",
+      "source_line": 77,
+      "end_line": 77,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl<T: AsRef<Path>> PathExt for T",
+      "rust_name": "compact",
+      "source_line": 81,
+      "end_line": 100,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T: AsRef<Path>> PathExt for T",
+      "rust_name": "extension_or_hidden_file_name",
+      "source_line": 102,
+      "end_line": 112,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T: AsRef<Path>> PathExt for T",
+      "rust_name": "local_to_wsl",
+      "source_line": 114,
+      "end_line": 141,
+      "test_only": false,
+      "body_comments": [
+        "// quite sketchy to convert this back to path at the end, but a lot of functions only accept paths",
+        "// todo: ideally rework them..?"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: AsRef<Path>> PathExt for T",
+      "rust_name": "multiple_extensions",
+      "source_line": 143,
+      "end_line": 158,
+      "test_only": false,
+      "body_comments": [
+        "// Skip the part with the file name extension"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: AsRef<Path>> PathExt for T",
+      "rust_name": "try_shell_safe",
+      "source_line": 161,
+      "end_line": 172,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "component_matches_ignore_ascii_case",
+      "source_line": 175,
+      "end_line": 186,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "strip_path_suffix",
+      "source_line": 188,
+      "end_line": 207,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "normalize_path",
+      "source_line": 209,
+      "end_line": 237,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SanitizedPath",
+      "rust_name": "new",
+      "source_line": 246,
+      "end_line": 252,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SanitizedPath",
+      "rust_name": "unchecked_new",
+      "source_line": 254,
+      "end_line": 257,
+      "test_only": false,
+      "body_comments": [
+        "// safe because `Path` and `SanitizedPath` have the same repr and Drop impl"
+      ]
+    },
+    {
+      "rust_owner": "impl SanitizedPath",
+      "rust_name": "from_arc",
+      "source_line": 259,
+      "end_line": 278,
+      "test_only": false,
+      "body_comments": [
+        "// safe because `Path` and `SanitizedPath` have the same repr and Drop impl",
+        "// safe because `Path` and `SanitizedPath` have the same repr and Drop impl"
+      ]
+    },
+    {
+      "rust_owner": "impl SanitizedPath",
+      "rust_name": "new_arc",
+      "source_line": 280,
+      "end_line": 282,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SanitizedPath",
+      "rust_name": "cast_arc",
+      "source_line": 284,
+      "end_line": 287,
+      "test_only": false,
+      "body_comments": [
+        "// safe because `Path` and `SanitizedPath` have the same repr and Drop impl"
+      ]
+    },
+    {
+      "rust_owner": "impl SanitizedPath",
+      "rust_name": "cast_arc_ref",
+      "source_line": 289,
+      "end_line": 292,
+      "test_only": false,
+      "body_comments": [
+        "// safe because `Path` and `SanitizedPath` have the same repr and Drop impl"
+      ]
+    },
+    {
+      "rust_owner": "impl SanitizedPath",
+      "rust_name": "starts_with",
+      "source_line": 294,
+      "end_line": 296,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SanitizedPath",
+      "rust_name": "as_path",
+      "source_line": 298,
+      "end_line": 300,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SanitizedPath",
+      "rust_name": "file_name",
+      "source_line": 302,
+      "end_line": 304,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SanitizedPath",
+      "rust_name": "extension",
+      "source_line": 306,
+      "end_line": 308,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SanitizedPath",
+      "rust_name": "join",
+      "source_line": 310,
+      "end_line": 312,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SanitizedPath",
+      "rust_name": "parent",
+      "source_line": 314,
+      "end_line": 316,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SanitizedPath",
+      "rust_name": "strip_prefix",
+      "source_line": 318,
+      "end_line": 320,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SanitizedPath",
+      "rust_name": "to_str",
+      "source_line": 322,
+      "end_line": 324,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SanitizedPath",
+      "rust_name": "to_path_buf",
+      "source_line": 326,
+      "end_line": 328,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for SanitizedPath",
+      "rust_name": "fmt",
+      "source_line": 332,
+      "end_line": 334,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Display for SanitizedPath",
+      "rust_name": "fmt",
+      "source_line": 338,
+      "end_line": 340,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<&SanitizedPath> for Arc<SanitizedPath>",
+      "rust_name": "from",
+      "source_line": 344,
+      "end_line": 348,
+      "test_only": false,
+      "body_comments": [
+        "// safe because `Path` and `SanitizedPath` have the same repr and Drop impl"
+      ]
+    },
+    {
+      "rust_owner": "impl From<&SanitizedPath> for PathBuf",
+      "rust_name": "from",
+      "source_line": 352,
+      "end_line": 354,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AsRef<Path> for SanitizedPath",
+      "rust_name": "as_ref",
+      "source_line": 358,
+      "end_line": 360,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemotePathBuf",
+      "rust_name": "new",
+      "source_line": 370,
+      "end_line": 372,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemotePathBuf",
+      "rust_name": "from_str",
+      "source_line": 374,
+      "end_line": 376,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemotePathBuf",
+      "rust_name": "path_style",
+      "source_line": 378,
+      "end_line": 380,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RemotePathBuf",
+      "rust_name": "to_proto",
+      "source_line": 382,
+      "end_line": 384,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Display for RemotePathBuf",
+      "rust_name": "fmt",
+      "source_line": 388,
+      "end_line": 390,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::fmt::Display for NormalizeError",
+      "rust_name": "fmt",
+      "source_line": 400,
+      "end_line": 402,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "normalize_lexically",
+      "source_line": 405,
+      "end_line": 467,
+      "test_only": false,
+      "body_comments": [
+        "// Find the root, if any, and add it to the lexical path.",
+        "// Here we treat the Windows path \"C:\\\" as a single \"root\" even though",
+        "// `components` splits it into two: (Prefix, RootDir).",
+        "// It's an error if ParentDir causes us to go above the \"root\"."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "insert_subtree",
+      "source_line": 469,
+      "end_line": 483,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "path_within_subtree",
+      "source_line": 485,
+      "end_line": 490,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PathWithPosition",
+      "rust_name": "from_path",
+      "source_line": 528,
+      "end_line": 535,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PathWithPosition",
+      "rust_name": "parse_str",
+      "source_line": 537,
+      "end_line": 723,
+      "test_only": false,
+      "body_comments": [
+        "// Let's avoid repeated init cost on this. It is subject to thread contention, but",
+        "// so far this code isn't called from multiple hot paths. Getting contention here",
+        "// in the future seems unlikely.",
+        "// `Path::with_file_name` inserts the host's separator, which can",
+        "// corrupt Unix paths when the editor runs on Windows.",
+        "// The `ROW_COL_CAPTURE_REGEX` deals with separated digits only,",
+        "// but in reality there could be `foo/bar.py:22:in` inputs which we want to match too.",
+        "// The regex mentioned is not very extendable with \"digit or random string\" checks, so do this here instead."
+      ]
+    },
+    {
+      "rust_owner": "impl PathWithPosition",
+      "rust_name": "map_path",
+      "source_line": 725,
+      "end_line": 734,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PathWithPosition",
+      "rust_name": "to_string",
+      "source_line": 736,
+      "end_line": 747,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_path_with_position",
+      "source_line": 750,
+      "end_line": 797,
+      "test_only": false,
+      "body_comments": [
+        "// canonicalize handles './', and '/'.",
+        "// The comparison to `curdir` is just a shortcut",
+        "// since we know it is canonical. The other one",
+        "// is if `argument_str` is a string that starts",
+        "// with a name (e.g. \"foo/bar\")."
+      ]
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for PathMatcher",
+      "rust_name": "fmt",
+      "source_line": 807,
+      "end_line": 812,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PartialEq for PathMatcher",
+      "rust_name": "eq",
+      "source_line": 816,
+      "end_line": 818,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PathMatcher",
+      "rust_name": "new",
+      "source_line": 824,
+      "end_line": 837,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PathMatcher",
+      "rust_name": "new_lenient",
+      "source_line": 839,
+      "end_line": 871,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PathMatcher",
+      "rust_name": "from_globs",
+      "source_line": 873,
+      "end_line": 897,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PathMatcher",
+      "rust_name": "sources",
+      "source_line": 899,
+      "end_line": 901,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PathMatcher",
+      "rust_name": "is_match",
+      "source_line": 903,
+      "end_line": 920,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PathMatcher",
+      "rust_name": "is_match_std_path",
+      "source_line": 922,
+      "end_line": 930,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Default for PathMatcher",
+      "rust_name": "default",
+      "source_line": 934,
+      "end_line": 940,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compare_numeric_segments",
+      "source_line": 943,
+      "end_line": 1030,
+      "test_only": false,
+      "body_comments": [
+        "// Collect all consecutive digits into strings",
+        "// First compare lengths (handle leading zeros)",
+        "// Same length, compare digit by digit",
+        "// Different lengths but same value means leading zeros",
+        "// Try parsing as numbers first",
+        "// Same value, longer one is greater (leading zeros)",
+        "// If parsing fails (overflow), compare as strings"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "natural_sort",
+      "source_line": 1032,
+      "end_line": 1089,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "natural_sort_no_tiebreak",
+      "source_line": 1091,
+      "end_line": 1100,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compare_lowercase",
+      "source_line": 1102,
+      "end_line": 1110,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "stem_and_extension",
+      "source_line": 1112,
+      "end_line": 1134,
+      "test_only": false,
+      "body_comments": [
+        "// Case 1: No dot was found. The entire name is the stem.",
+        "// Case 2: A dot was found.",
+        "// This is the crucial check for dotfiles like \".bashrc\".",
+        "// If `before` is empty, the dot was the first character.",
+        "// In that case, we revert to the \"whole name is the stem\" logic.",
+        "// Otherwise, we have a standard stem and extension."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "case_group_key",
+      "source_line": 1171,
+      "end_line": 1193,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compare_strings",
+      "source_line": 1195,
+      "end_line": 1200,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compare_strings_no_tiebreak",
+      "source_line": 1202,
+      "end_line": 1207,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compare_rel_paths_by",
+      "source_line": 1209,
+      "end_line": 1318,
+      "test_only": false,
+      "body_comments": [
+        "// Directories have no extension and must take part in this comparison too,",
+        "// otherwise mixed mode would produce an inconsistent (non-transitive) ordering."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "compare_paths",
+      "source_line": 1320,
+      "end_line": 1377,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WslPath",
+      "rust_name": "from_path",
+      "source_line": 1390,
+      "end_line": 1438,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait UrlExt",
+      "rust_name": "to_file_path_ext",
+      "source_line": 1442,
+      "end_line": 1445,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl UrlExt for url::Url",
+      "rust_name": "to_file_path_ext",
+      "source_line": 1449,
+      "end_line": 1585,
+      "test_only": false,
+      "body_comments": [
+        "// remove scheme: - has possible \\\\ for hostname",
+        "// remove scheme://",
+        "// A windows drive letter must end with a slash.",
+        "// Currently non-unicode windows paths cannot be represented",
+        "// ensure our estimated capacity was good"
+      ]
+    },
+    {
+      "rust_owner": "impl UrlExt for url::Url",
+      "rust_name": "file_url_segments_to_pathbuf_posix",
+      "source_line": 1478,
+      "end_line": 1512,
+      "test_only": false,
+      "body_comments": [
+        "// A windows drive letter must end with a slash."
+      ]
+    },
+    {
+      "rust_owner": "impl UrlExt for url::Url",
+      "rust_name": "file_url_segments_to_pathbuf_windows",
+      "source_line": 1514,
+      "end_line": 1583,
+      "test_only": false,
+      "body_comments": [
+        "// Currently non-unicode windows paths cannot be represented",
+        "// ensure our estimated capacity was good"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "url_path_to_path",
+      "source_line": 1588,
+      "end_line": 1603,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Returns the path to the user's home directory.",
+      "line": 22
+    },
+    {
+      "text": "///",
+      "line": 23
+    },
+    {
+      "text": "/// This crate's own tests see a fixed fake path. Every other build, including",
+      "line": 24
+    },
+    {
+      "text": "/// builds with `test-support`, sees the real home directory.",
+      "line": 25
+    },
+    {
+      "text": "/// Compacts a given file path by replacing the user's home directory",
+      "line": 45
+    },
+    {
+      "text": "/// prefix with a tilde (`~`).",
+      "line": 46
+    },
+    {
+      "text": "///",
+      "line": 47
+    },
+    {
+      "text": "/// # Returns",
+      "line": 48
+    },
+    {
+      "text": "///",
+      "line": 49
+    },
+    {
+      "text": "/// * A `PathBuf` containing the compacted file path. If the input path",
+      "line": 50
+    },
+    {
+      "text": "///   does not have the user's home directory prefix, or if we are not on",
+      "line": 51
+    },
+    {
+      "text": "///   Linux or macOS, the original path is returned unchanged.",
+      "line": 52
+    },
+    {
+      "text": "/// Returns a file's extension or, if the file is hidden, its name without the leading dot",
+      "line": 55
+    },
+    {
+      "text": "/// Converts a local path to one that can be used inside of WSL.",
+      "line": 65
+    },
+    {
+      "text": "/// Returns `None` if the path cannot be converted into a WSL one (network share).",
+      "line": 66
+    },
+    {
+      "text": "/// Returns a file's \"full\" joined collection of extensions, in the case where a file does not",
+      "line": 69
+    },
+    {
+      "text": "/// just have a singular extension but instead has multiple (e.g File.tar.gz, Component.stories.tsx)",
+      "line": 70
+    },
+    {
+      "text": "///",
+      "line": 71
+    },
+    {
+      "text": "/// Will provide back the extensions joined together such as tar.gz or stories.tsx",
+      "line": 72
+    },
+    {
+      "text": "/// Try to make a shell-safe representation of the path.",
+      "line": 75
+    },
+    {
+      "text": "// quite sketchy to convert this back to path at the end, but a lot of functions only accept paths",
+      "line": 115
+    },
+    {
+      "text": "// todo: ideally rework them..?",
+      "line": 116
+    },
+    {
+      "text": "// Skip the part with the file name extension",
+      "line": 149
+    },
+    {
+      "text": "/// Case-insensitive ASCII comparison of a path component to a literal",
+      "line": 175
+    },
+    {
+      "text": "/// folder name. macOS and Windows use case-insensitive filesystems by",
+      "line": 176
+    },
+    {
+      "text": "/// default, so a path like `.ZED/settings.json` resolves to the same",
+      "line": 177
+    },
+    {
+      "text": "/// inode as the lowercase form. A case-sensitive `==` check would miss",
+      "line": 178
+    },
+    {
+      "text": "/// those and let a malicious settings author bypass classifiers with",
+      "line": 179
+    },
+    {
+      "text": "/// unusual casing. Callers should restrict `name` to ASCII; for ASCII",
+      "line": 180
+    },
+    {
+      "text": "/// inputs `eq_ignore_ascii_case` is safe and stable across platforms.",
+      "line": 181
+    },
+    {
+      "text": "/// Normalizes a path by resolving `.` and `..` components without",
+      "line": 209
+    },
+    {
+      "text": "/// requiring the path to exist on disk (unlike `canonicalize`).",
+      "line": 210
+    },
+    {
+      "text": "/// In memory, this is identical to `Path`. On non-Windows conversions to this type are no-ops. On",
+      "line": 239
+    },
+    {
+      "text": "/// windows, these conversions sanitize UNC paths by removing the `\\\\\\\\?\\\\` prefix.",
+      "line": 240
+    },
+    {
+      "text": "// safe because `Path` and `SanitizedPath` have the same repr and Drop impl",
+      "line": 255
+    },
+    {
+      "text": "// safe because `Path` and `SanitizedPath` have the same repr and Drop impl",
+      "line": 260
+    },
+    {
+      "text": "// safe because `Path` and `SanitizedPath` have the same repr and Drop impl",
+      "line": 272
+    },
+    {
+      "text": "// safe because `Path` and `SanitizedPath` have the same repr and Drop impl",
+      "line": 285
+    },
+    {
+      "text": "// safe because `Path` and `SanitizedPath` have the same repr and Drop impl",
+      "line": 290
+    },
+    {
+      "text": "// safe because `Path` and `SanitizedPath` have the same repr and Drop impl",
+      "line": 346
+    },
+    {
+      "text": "/// Copied from stdlib where it's unstable.",
+      "line": 405
+    },
+    {
+      "text": "///",
+      "line": 406
+    },
+    {
+      "text": "/// Normalize a path, including `..` without traversing the filesystem.",
+      "line": 407
+    },
+    {
+      "text": "///",
+      "line": 408
+    },
+    {
+      "text": "/// Returns an error if normalization would leave leading `..` components.",
+      "line": 409
+    },
+    {
+      "text": "///",
+      "line": 410
+    },
+    {
+      "text": "/// <div class=\"warning\">",
+      "line": 411
+    },
+    {
+      "text": "///",
+      "line": 412
+    },
+    {
+      "text": "/// This function always resolves `..` to the \"lexical\" parent.",
+      "line": 413
+    },
+    {
+      "text": "/// That is \"a/b/../c\" will always resolve to `a/c` which can change the meaning of the path.",
+      "line": 414
+    },
+    {
+      "text": "/// In particular, `a/c` and `a/b/../c` are distinct on many systems because `b` may be a symbolic link, so its parent isn't `a`.",
+      "line": 415
+    },
+    {
+      "text": "///",
+      "line": 416
+    },
+    {
+      "text": "/// </div>",
+      "line": 417
+    },
+    {
+      "text": "///",
+      "line": 418
+    },
+    {
+      "text": "/// [`path::absolute`](absolute) is an alternative that preserves `..`.",
+      "line": 419
+    },
+    {
+      "text": "/// Or [`Path::canonicalize`] can be used to resolve any `..` by querying the filesystem.",
+      "line": 420
+    },
+    {
+      "text": "// Find the root, if any, and add it to the lexical path.",
+      "line": 427
+    },
+    {
+      "text": "// Here we treat the Windows path \"C:\\\" as a single \"root\" even though",
+      "line": 428
+    },
+    {
+      "text": "// `components` splits it into two: (Prefix, RootDir).",
+      "line": 429
+    },
+    {
+      "text": "// It's an error if ParentDir causes us to go above the \"root\".",
+      "line": 456
+    },
+    {
+      "text": "/// Insert `path` into a set of \"subtree\" grants, keeping the set minimal.",
+      "line": 469
+    },
+    {
+      "text": "///",
+      "line": 470
+    },
+    {
+      "text": "/// A subtree grant covers a path and all of its descendants. Insertion is a",
+      "line": 471
+    },
+    {
+      "text": "/// no-op when `path` is already covered by an existing (equal-or-broader)",
+      "line": 472
+    },
+    {
+      "text": "/// entry; otherwise `path` is added and any now-subsumed descendant entries",
+      "line": 473
+    },
+    {
+      "text": "/// are pruned. Containment is purely lexical (component-wise `starts_with`),",
+      "line": 474
+    },
+    {
+      "text": "/// so callers should normalize paths (e.g. via [`normalize_lexically`]) before",
+      "line": 475
+    },
+    {
+      "text": "/// inserting, otherwise `..` components can defeat the containment checks.",
+      "line": 476
+    },
+    {
+      "text": "/// Whether `path` sits under (or exactly equals) any of the given subtree",
+      "line": 485
+    },
+    {
+      "text": "/// grants. As with [`insert_subtree`], containment is purely lexical, so",
+      "line": 486
+    },
+    {
+      "text": "/// callers should pass normalized paths.",
+      "line": 487
+    },
+    {
+      "text": "/// A delimiter to use in `path_query:row_number:column_number` strings parsing.",
+      "line": 492
+    },
+    {
+      "text": "/// A representation of a path-like string with optional row and column numbers.",
+      "line": 517
+    },
+    {
+      "text": "/// Matching values example: `te`, `test.rs:22`, `te:22:5`, `test.c(22)`, `test.c(22,5)`etc.",
+      "line": 518
+    },
+    {
+      "text": "// Absent if row is absent.",
+      "line": 523
+    },
+    {
+      "text": "/// Returns a PathWithPosition from a path.",
+      "line": 528
+    },
+    {
+      "text": "/// Parses a string that possibly has `:row:column` or `(row, column)` suffix.",
+      "line": 537
+    },
+    {
+      "text": "/// Parenthesis format is used by [MSBuild](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-diagnostic-format-for-tasks) compatible tools",
+      "line": 538
+    },
+    {
+      "text": "/// Ignores trailing `:`s, so `test.rs:22:` is parsed as `test.rs:22`.",
+      "line": 539
+    },
+    {
+      "text": "/// If the suffix parsing fails, the whole string is parsed as a path.",
+      "line": 540
+    },
+    {
+      "text": "///",
+      "line": 541
+    },
+    {
+      "text": "/// Be mindful that `test_file:10:1:` is a valid posix filename.",
+      "line": 542
+    },
+    {
+      "text": "/// `PathWithPosition` class assumes that the ending position-like suffix is **not** part of the filename.",
+      "line": 543
+    },
+    {
+      "text": "///",
+      "line": 544
+    },
+    {
+      "text": "/// # Examples",
+      "line": 545
+    },
+    {
+      "text": "///",
+      "line": 546
+    },
+    {
+      "text": "/// ```",
+      "line": 547
+    },
+    {
+      "text": "/// # use util::paths::PathWithPosition;",
+      "line": 548
+    },
+    {
+      "text": "/// # use std::path::PathBuf;",
+      "line": 549
+    },
+    {
+      "text": "/// assert_eq!(PathWithPosition::parse_str(\"test_file\"), PathWithPosition {",
+      "line": 550
+    },
+    {
+      "text": "///     path: PathBuf::from(\"test_file\"),",
+      "line": 551
+    },
+    {
+      "text": "///     row: None,",
+      "line": 552
+    },
+    {
+      "text": "///     column: None,",
+      "line": 553
+    },
+    {
+      "text": "/// });",
+      "line": 554
+    },
+    {
+      "text": "/// assert_eq!(PathWithPosition::parse_str(\"test_file:10\"), PathWithPosition {",
+      "line": 555
+    },
+    {
+      "text": "///     path: PathBuf::from(\"test_file\"),",
+      "line": 556
+    },
+    {
+      "text": "///     row: Some(10),",
+      "line": 557
+    },
+    {
+      "text": "///     column: None,",
+      "line": 558
+    },
+    {
+      "text": "/// });",
+      "line": 559
+    },
+    {
+      "text": "/// assert_eq!(PathWithPosition::parse_str(\"test_file.rs\"), PathWithPosition {",
+      "line": 560
+    },
+    {
+      "text": "///     path: PathBuf::from(\"test_file.rs\"),",
+      "line": 561
+    },
+    {
+      "text": "///     row: None,",
+      "line": 562
+    },
+    {
+      "text": "///     column: None,",
+      "line": 563
+    },
+    {
+      "text": "/// });",
+      "line": 564
+    },
+    {
+      "text": "/// assert_eq!(PathWithPosition::parse_str(\"test_file.rs:1\"), PathWithPosition {",
+      "line": 565
+    },
+    {
+      "text": "///     path: PathBuf::from(\"test_file.rs\"),",
+      "line": 566
+    },
+    {
+      "text": "///     row: Some(1),",
+      "line": 567
+    },
+    {
+      "text": "///     column: None,",
+      "line": 568
+    },
+    {
+      "text": "/// });",
+      "line": 569
+    },
+    {
+      "text": "/// assert_eq!(PathWithPosition::parse_str(\"test_file.rs:1:2\"), PathWithPosition {",
+      "line": 570
+    },
+    {
+      "text": "///     path: PathBuf::from(\"test_file.rs\"),",
+      "line": 571
+    },
+    {
+      "text": "///     row: Some(1),",
+      "line": 572
+    },
+    {
+      "text": "///     column: Some(2),",
+      "line": 573
+    },
+    {
+      "text": "/// });",
+      "line": 574
+    },
+    {
+      "text": "/// ```",
+      "line": 575
+    },
+    {
+      "text": "///",
+      "line": 576
+    },
+    {
+      "text": "/// # Expected parsing results when encounter ill-formatted inputs.",
+      "line": 577
+    },
+    {
+      "text": "/// ```",
+      "line": 578
+    },
+    {
+      "text": "/// # use util::paths::PathWithPosition;",
+      "line": 579
+    },
+    {
+      "text": "/// # use std::path::PathBuf;",
+      "line": 580
+    },
+    {
+      "text": "/// assert_eq!(PathWithPosition::parse_str(\"test_file.rs:a\"), PathWithPosition {",
+      "line": 581
+    },
+    {
+      "text": "///     path: PathBuf::from(\"test_file.rs:a\"),",
+      "line": 582
+    },
+    {
+      "text": "///     row: None,",
+      "line": 583
+    },
+    {
+      "text": "///     column: None,",
+      "line": 584
+    },
+    {
+      "text": "/// });",
+      "line": 585
+    },
+    {
+      "text": "/// assert_eq!(PathWithPosition::parse_str(\"test_file.rs:a:b\"), PathWithPosition {",
+      "line": 586
+    },
+    {
+      "text": "///     path: PathBuf::from(\"test_file.rs:a:b\"),",
+      "line": 587
+    },
+    {
+      "text": "///     row: None,",
+      "line": 588
+    },
+    {
+      "text": "///     column: None,",
+      "line": 589
+    },
+    {
+      "text": "/// });",
+      "line": 590
+    },
+    {
+      "text": "/// assert_eq!(PathWithPosition::parse_str(\"test_file.rs\"), PathWithPosition {",
+      "line": 591
+    },
+    {
+      "text": "///     path: PathBuf::from(\"test_file.rs\"),",
+      "line": 592
+    },
+    {
+      "text": "///     row: None,",
+      "line": 593
+    },
+    {
+      "text": "///     column: None,",
+      "line": 594
+    },
+    {
+      "text": "/// });",
+      "line": 595
+    },
+    {
+      "text": "/// assert_eq!(PathWithPosition::parse_str(\"test_file.rs::1\"), PathWithPosition {",
+      "line": 596
+    },
+    {
+      "text": "///     path: PathBuf::from(\"test_file.rs\"),",
+      "line": 597
+    },
+    {
+      "text": "///     row: Some(1),",
+      "line": 598
+    },
+    {
+      "text": "///     column: None,",
+      "line": 599
+    },
+    {
+      "text": "/// });",
+      "line": 600
+    },
+    {
+      "text": "/// assert_eq!(PathWithPosition::parse_str(\"test_file.rs:1::\"), PathWithPosition {",
+      "line": 601
+    },
+    {
+      "text": "///     path: PathBuf::from(\"test_file.rs\"),",
+      "line": 602
+    },
+    {
+      "text": "///     row: Some(1),",
+      "line": 603
+    },
+    {
+      "text": "///     column: None,",
+      "line": 604
+    },
+    {
+      "text": "/// });",
+      "line": 605
+    },
+    {
+      "text": "/// assert_eq!(PathWithPosition::parse_str(\"test_file.rs::1:2\"), PathWithPosition {",
+      "line": 606
+    },
+    {
+      "text": "///     path: PathBuf::from(\"test_file.rs\"),",
+      "line": 607
+    },
+    {
+      "text": "///     row: Some(1),",
+      "line": 608
+    },
+    {
+      "text": "///     column: Some(2),",
+      "line": 609
+    },
+    {
+      "text": "/// });",
+      "line": 610
+    },
+    {
+      "text": "/// assert_eq!(PathWithPosition::parse_str(\"test_file.rs:1::2\"), PathWithPosition {",
+      "line": 611
+    },
+    {
+      "text": "///     path: PathBuf::from(\"test_file.rs:1\"),",
+      "line": 612
+    },
+    {
+      "text": "///     row: Some(2),",
+      "line": 613
+    },
+    {
+      "text": "///     column: None,",
+      "line": 614
+    },
+    {
+      "text": "/// });",
+      "line": 615
+    },
+    {
+      "text": "/// assert_eq!(PathWithPosition::parse_str(\"test_file.rs:1:2:3\"), PathWithPosition {",
+      "line": 616
+    },
+    {
+      "text": "///     path: PathBuf::from(\"test_file.rs:1\"),",
+      "line": 617
+    },
+    {
+      "text": "///     row: Some(2),",
+      "line": 618
+    },
+    {
+      "text": "///     column: Some(3),",
+      "line": 619
+    },
+    {
+      "text": "/// });",
+      "line": 620
+    },
+    {
+      "text": "/// ```",
+      "line": 621
+    },
+    {
+      "text": "// Let's avoid repeated init cost on this. It is subject to thread contention, but",
+      "line": 641
+    },
+    {
+      "text": "// so far this code isn't called from multiple hot paths. Getting contention here",
+      "line": 642
+    },
+    {
+      "text": "// in the future seems unlikely.",
+      "line": 643
+    },
+    {
+      "text": "// `Path::with_file_name` inserts the host's separator, which can",
+      "line": 646
+    },
+    {
+      "text": "// corrupt Unix paths when the editor runs on Windows.",
+      "line": 647
+    },
+    {
+      "text": "// The `ROW_COL_CAPTURE_REGEX` deals with separated digits only,",
+      "line": 676
+    },
+    {
+      "text": "// but in reality there could be `foo/bar.py:22:in` inputs which we want to match too.",
+      "line": 677
+    },
+    {
+      "text": "// The regex mentioned is not very extendable with \"digit or random string\" checks, so do this here instead.",
+      "line": 678
+    },
+    {
+      "text": "/// Parses a path containing a position (e.g. `path:line:column`)",
+      "line": 750
+    },
+    {
+      "text": "/// and returns its canonicalized string representation.",
+      "line": 751
+    },
+    {
+      "text": "///",
+      "line": 752
+    },
+    {
+      "text": "/// If a part of path doesn't exist, it will canonicalize the",
+      "line": 753
+    },
+    {
+      "text": "/// existing part and append the non-existing part.",
+      "line": 754
+    },
+    {
+      "text": "///",
+      "line": 755
+    },
+    {
+      "text": "/// This method must return an absolute path, as many zed",
+      "line": 756
+    },
+    {
+      "text": "/// crates assume absolute paths.",
+      "line": 757
+    },
+    {
+      "text": "// canonicalize handles './', and '/'.",
+      "line": 768
+    },
+    {
+      "text": "// The comparison to `curdir` is just a shortcut",
+      "line": 773
+    },
+    {
+      "text": "// since we know it is canonical. The other one",
+      "line": 774
+    },
+    {
+      "text": "// is if `argument_str` is a string that starts",
+      "line": 775
+    },
+    {
+      "text": "// with a name (e.g. \"foo/bar\").",
+      "line": 776
+    },
+    {
+      "text": "/*trailing separator*/",
+      "line": 801
+    },
+    {
+      "text": "/// Skips invalid globs, reporting each error to `on_error`.",
+      "line": 839
+    },
+    {
+      "text": "/// If the combined set cannot be built, reports the error and matches nothing.",
+      "line": 840
+    },
+    {
+      "text": "/// Compares two sequences of consecutive digits for natural sorting.",
+      "line": 943
+    },
+    {
+      "text": "///",
+      "line": 944
+    },
+    {
+      "text": "/// This function is a core component of natural sorting that handles numeric comparison",
+      "line": 945
+    },
+    {
+      "text": "/// in a way that feels natural to humans. It extracts and compares consecutive digit",
+      "line": 946
+    },
+    {
+      "text": "/// sequences from two iterators, handling various cases like leading zeros and very large numbers.",
+      "line": 947
+    },
+    {
+      "text": "///",
+      "line": 948
+    },
+    {
+      "text": "/// # Behavior",
+      "line": 949
+    },
+    {
+      "text": "///",
+      "line": 950
+    },
+    {
+      "text": "/// The function implements the following comparison rules:",
+      "line": 951
+    },
+    {
+      "text": "/// 1. Different numeric values: Compares by actual numeric value (e.g., \"2\" < \"10\")",
+      "line": 952
+    },
+    {
+      "text": "/// 2. Leading zeros: When values are equal, longer sequence wins (e.g., \"002\" > \"2\")",
+      "line": 953
+    },
+    {
+      "text": "/// 3. Large numbers: Falls back to string comparison for numbers that would overflow u128",
+      "line": 954
+    },
+    {
+      "text": "///",
+      "line": 955
+    },
+    {
+      "text": "/// # Examples",
+      "line": 956
+    },
+    {
+      "text": "///",
+      "line": 957
+    },
+    {
+      "text": "/// ```text",
+      "line": 958
+    },
+    {
+      "text": "/// \"1\" vs \"2\"      -> Less       (different values)",
+      "line": 959
+    },
+    {
+      "text": "/// \"2\" vs \"10\"     -> Less       (numeric comparison)",
+      "line": 960
+    },
+    {
+      "text": "/// \"002\" vs \"2\"    -> Greater    (leading zeros)",
+      "line": 961
+    },
+    {
+      "text": "/// \"10\" vs \"010\"   -> Less       (leading zeros)",
+      "line": 962
+    },
+    {
+      "text": "/// \"999...\" vs \"1000...\" -> Less (large number comparison)",
+      "line": 963
+    },
+    {
+      "text": "/// ```",
+      "line": 964
+    },
+    {
+      "text": "///",
+      "line": 965
+    },
+    {
+      "text": "/// # Implementation Details",
+      "line": 966
+    },
+    {
+      "text": "///",
+      "line": 967
+    },
+    {
+      "text": "/// 1. Extracts consecutive digits into strings",
+      "line": 968
+    },
+    {
+      "text": "/// 2. Compares sequence lengths for leading zero handling",
+      "line": 969
+    },
+    {
+      "text": "/// 3. For equal lengths, compares digit by digit",
+      "line": 970
+    },
+    {
+      "text": "/// 4. For different lengths:",
+      "line": 971
+    },
+    {
+      "text": "///    - Attempts numeric comparison first (for numbers up to 2^128 - 1)",
+      "line": 972
+    },
+    {
+      "text": "///    - Falls back to string comparison if numbers would overflow",
+      "line": 973
+    },
+    {
+      "text": "///",
+      "line": 974
+    },
+    {
+      "text": "/// The function advances both iterators past their respective numeric sequences,",
+      "line": 975
+    },
+    {
+      "text": "/// regardless of the comparison result.",
+      "line": 976
+    },
+    {
+      "text": "// Collect all consecutive digits into strings",
+      "line": 984
+    },
+    {
+      "text": "// First compare lengths (handle leading zeros)",
+      "line": 1006
+    },
+    {
+      "text": "// Same length, compare digit by digit",
+      "line": 1009
+    },
+    {
+      "text": "// Different lengths but same value means leading zeros",
+      "line": 1016
+    },
+    {
+      "text": "// Try parsing as numbers first",
+      "line": 1018
+    },
+    {
+      "text": "// Same value, longer one is greater (leading zeros)",
+      "line": 1021
+    },
+    {
+      "text": "// If parsing fails (overflow), compare as strings",
+      "line": 1025
+    },
+    {
+      "text": "/// Performs natural sorting comparison between two strings.",
+      "line": 1032
+    },
+    {
+      "text": "///",
+      "line": 1033
+    },
+    {
+      "text": "/// Natural sorting is an ordering that handles numeric sequences in a way that matches human expectations.",
+      "line": 1034
+    },
+    {
+      "text": "/// For example, \"file2\" comes before \"file10\" (unlike standard lexicographic sorting).",
+      "line": 1035
+    },
+    {
+      "text": "///",
+      "line": 1036
+    },
+    {
+      "text": "/// # Characteristics",
+      "line": 1037
+    },
+    {
+      "text": "///",
+      "line": 1038
+    },
+    {
+      "text": "/// * Case-sensitive with lowercase priority: When comparing same letters, lowercase comes before uppercase",
+      "line": 1039
+    },
+    {
+      "text": "/// * Numbers are compared by numeric value, not character by character",
+      "line": 1040
+    },
+    {
+      "text": "/// * Leading zeros affect ordering when numeric values are equal",
+      "line": 1041
+    },
+    {
+      "text": "/// * Can handle numbers larger than u128::MAX (falls back to string comparison)",
+      "line": 1042
+    },
+    {
+      "text": "/// * When strings are equal case-insensitively, lowercase is prioritized (lowercase < uppercase)",
+      "line": 1043
+    },
+    {
+      "text": "///",
+      "line": 1044
+    },
+    {
+      "text": "/// # Algorithm",
+      "line": 1045
+    },
+    {
+      "text": "///",
+      "line": 1046
+    },
+    {
+      "text": "/// The function works by:",
+      "line": 1047
+    },
+    {
+      "text": "/// 1. Processing strings character by character in a case-insensitive manner",
+      "line": 1048
+    },
+    {
+      "text": "/// 2. When encountering digits, treating consecutive digits as a single number",
+      "line": 1049
+    },
+    {
+      "text": "/// 3. Comparing numbers by their numeric value rather than lexicographically",
+      "line": 1050
+    },
+    {
+      "text": "/// 4. For non-numeric characters, using case-insensitive comparison",
+      "line": 1051
+    },
+    {
+      "text": "/// 5. If everything is equal case-insensitively, using case-sensitive comparison as final tie-breaker",
+      "line": 1052
+    },
+    {
+      "text": "/// Case-insensitive natural sort without applying the final lowercase/uppercase tie-breaker.",
+      "line": 1091
+    },
+    {
+      "text": "/// This is useful when comparing individual path components where we want to keep walking",
+      "line": 1092
+    },
+    {
+      "text": "/// deeper components before deciding on casing.",
+      "line": 1093
+    },
+    {
+      "text": "// Case 1: No dot was found. The entire name is the stem.",
+      "line": 1118
+    },
+    {
+      "text": "// Case 2: A dot was found.",
+      "line": 1121
+    },
+    {
+      "text": "// This is the crucial check for dotfiles like \".bashrc\".",
+      "line": 1123
+    },
+    {
+      "text": "// If `before` is empty, the dot was the first character.",
+      "line": 1124
+    },
+    {
+      "text": "// In that case, we revert to the \"whole name is the stem\" logic.",
+      "line": 1125
+    },
+    {
+      "text": "// Otherwise, we have a standard stem and extension.",
+      "line": 1129
+    },
+    {
+      "text": "/// Controls the lexicographic sorting of file and folder names.",
+      "line": 1136
+    },
+    {
+      "text": "/// Case-insensitive natural sort with lowercase preferred in ties.",
+      "line": 1139
+    },
+    {
+      "text": "/// Numbers in file names are compared by value (e.g., `file2` before `file10`).",
+      "line": 1140
+    },
+    {
+      "text": "/// Uppercase names are grouped before lowercase names, with case-insensitive",
+      "line": 1143
+    },
+    {
+      "text": "/// natural sort within each group. Dot-prefixed names sort before both groups.",
+      "line": 1144
+    },
+    {
+      "text": "/// Lowercase names are grouped before uppercase names, with case-insensitive",
+      "line": 1146
+    },
+    {
+      "text": "/// natural sort within each group. Dot-prefixed names sort before both groups.",
+      "line": 1147
+    },
+    {
+      "text": "/// Pure Unicode codepoint comparison. No case folding, no natural number sorting.",
+      "line": 1149
+    },
+    {
+      "text": "/// Uppercase ASCII sorts before lowercase. Accented characters sort after ASCII.",
+      "line": 1150
+    },
+    {
+      "text": "/// Files are grouped by their last extension (case-insensitive) in ascending order,",
+      "line": 1152
+    },
+    {
+      "text": "/// with extensionless files, including dotfiles such as `.gitignore`, first.",
+      "line": 1153
+    },
+    {
+      "text": "/// Dotfiles with a further suffix, such as `.config.json`, keep that extension.",
+      "line": 1154
+    },
+    {
+      "text": "/// Within a group, names use the same natural sort as `Default`.",
+      "line": 1155
+    },
+    {
+      "text": "/// Controls how files and directories are ordered relative to each other.",
+      "line": 1159
+    },
+    {
+      "text": "/// Directories are listed before files at each level.",
+      "line": 1162
+    },
+    {
+      "text": "/// Files and directories are interleaved alphabetically.",
+      "line": 1165
+    },
+    {
+      "text": "/// Files are listed before directories at each level.",
+      "line": 1167
+    },
+    {
+      "text": "// Directories have no extension and must take part in this comparison too,",
+      "line": 1244
+    },
+    {
+      "text": "// otherwise mixed mode would produce an inconsistent (non-transitive) ordering.",
+      "line": 1245
+    },
+    {
+      "text": "// the reason this is an OsString and not any of the path types is that it needs to",
+      "line": 1383
+    },
+    {
+      "text": "// represent a unix path (with '/' separators) on windows. `from_path` does this by",
+      "line": 1384
+    },
+    {
+      "text": "// manually constructing it from the path components of a given windows path.",
+      "line": 1385
+    },
+    {
+      "text": "/// A version of `url::Url::to_file_path` that does platform handling based on the provided `PathStyle` instead of the host platform.",
+      "line": 1442
+    },
+    {
+      "text": "///",
+      "line": 1443
+    },
+    {
+      "text": "/// Prefer using this over `url::Url::to_file_path` when you need to handle paths in a cross-platform way as is the case for remoting interactions.",
+      "line": 1444
+    },
+    {
+      "text": "// Copied from `url::Url::to_file_path`, but the `cfg` handling is replaced with runtime branching on `PathStyle`",
+      "line": 1449
+    },
+    {
+      "text": "// remove scheme: - has possible \\\\ for hostname",
+      "line": 1462
+    },
+    {
+      "text": "// remove scheme://",
+      "line": 1465
+    },
+    {
+      "text": "// A windows drive letter must end with a slash.",
+      "line": 1497
+    },
+    {
+      "text": "// Currently non-unicode windows paths cannot be represented",
+      "line": 1562
+    },
+    {
+      "text": "// ensure our estimated capacity was good",
+      "line": 1568
+    },
+    {
+      "text": "/// Converts the already-decoded path of a URL into a path on a host with `path_style`.",
+      "line": 1588
+    },
+    {
+      "text": "///",
+      "line": 1589
+    },
+    {
+      "text": "/// URL paths keep a `/` before a Windows drive letter (`/C:/x`), which Windows cannot open.",
+      "line": 1590
+    },
+    {
+      "text": "/// The `/` is only dropped when what follows is an absolute drive path, so `/a:12` stays the",
+      "line": 1591
+    },
+    {
+      "text": "/// rooted file `/a` at line 12.",
+      "line": 1592
+    },
+    {
+      "text": "/// Unlike [`UrlExt::to_file_path_ext`], this takes a decoded path, not a whole URL, so it also",
+      "line": 1593
+    },
+    {
+      "text": "/// serves URLs whose authority is not a file host, such as `ssh://`.",
+      "line": 1594
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1604
+    }
+  ],
+  "production_lines": 1604,
+  "production_bytes": 57420,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1605,
+      "end_line": 3716
+    }
+  ]
+}

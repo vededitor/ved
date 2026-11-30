@@ -1,0 +1,564 @@
+{
+  "rank": 72,
+  "module": "waylandclient",
+  "status": "passed",
+  "validated_at_utc": "2026-11-30T19:03:15.537217+00:00",
+  "source": {
+    "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "path": "crates/gpui_linux/src/linux/wayland/client.rs",
+    "sha256": "d8df15084f330fee40e90fc6d0eb02e5adb32126431a8d2dcd7da6d423f92e9f",
+    "license": "Apache-2.0",
+    "production_bodies": 97,
+    "production_declarations": 4,
+    "production_comments": 86,
+    "production_macros": 47,
+    "production_closures": 40
+  },
+  "compiler": {
+    "commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+    "binary": "../v/v_ownership",
+    "sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+    "ownership_document_sha256": "a4529731125578331ba9428c4a22691b96b7f1a70f6bd4c8292948a717bbf1fd",
+    "formatter": "../v/v",
+    "formatter_sha256": "1870bab64cb36f32af6f21e87193dca9287953103c3a45d5f5c90dc7777bb950"
+  },
+  "commands": {
+    "complete_native_behavior_example_ownership": "V_COMPILER=../v/v_ownership V_FORMATTER=../v/v TMPDIR=/home/agent/.codex/skills/remote-skills/.tmp-zed-v-toolchain-2a6752597684/tmp bash scripts/test_wayland_client.sh",
+    "asan": "V_COMPILER=../v/v_ownership TMPDIR=/home/agent/.codex/skills/remote-skills/.tmp-zed-v-toolchain-2a6752597684/tmp bash scripts/sanitize_ranks_68_70_72.sh waylandclient",
+    "source_records": "python3 scripts/record_wayland_client_translation.py ../upstream/crates/gpui_linux/src/linux/wayland/client.rs"
+  },
+  "native_build": {
+    "passed": true,
+    "complete": true,
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "mapped_symbols_checked": 133,
+    "all_mapped_symbols": [
+      "Connection.drop",
+      "activation_context",
+      "activation_token_done",
+      "activation_token_event",
+      "active_window",
+      "append_file_uri",
+      "apply_cursor_style",
+      "attach",
+      "attach_stream",
+      "begin_drag_read",
+      "begin_uri_read",
+      "callback_event",
+      "clone_client",
+      "cloned_windows",
+      "complete_uri_read",
+      "compose_key",
+      "compositor_name",
+      "consume_startup_activation_token",
+      "data_device_child_opcode",
+      "data_device_event",
+      "data_offer_event",
+      "data_source_event",
+      "decoration_event",
+      "detect_compositor_gpu",
+      "dialog_event",
+      "disable_ime",
+      "dispatch_connection_pending",
+      "dispatch_scheduled_frames",
+      "dispatch_window_event",
+      "displays",
+      "dmabuf_event",
+      "dmabuf_feedback_event",
+      "dmabuf_registry_event",
+      "drag_handle_drop",
+      "drag_handle_leave",
+      "drop_connection",
+      "drop_window",
+      "enable_ime",
+      "file_drag_destroy",
+      "file_drag_finish",
+      "file_uri_list",
+      "fire_timer",
+      "focused_surface",
+      "fractional_scale_event",
+      "gesture_manager_event",
+      "get_client",
+      "get_serial",
+      "get_window",
+      "globals_new",
+      "graphical_environment",
+      "handle_keyboard_layout_change",
+      "has_windows",
+      "hide_cursor_until_mouse_moves",
+      "identifier_inner",
+      "ignored_protocol_event",
+      "ime_cursor_rectangle_from",
+      "ime_enabled",
+      "ime_sink_commit",
+      "ime_sink_set_rectangle",
+      "in_progress_output_complete",
+      "invalidate_uri_read",
+      "invoke_common_callback",
+      "is_cursor_visible",
+      "is_screen_capture_supported",
+      "is_uri_read_current",
+      "keyboard_event",
+      "keyboard_key",
+      "keyboard_layout",
+      "keyboard_modifiers",
+      "layer_surface_event",
+      "linux_button_to_gpui",
+      "new_client",
+      "open_uri",
+      "open_window",
+      "output_event",
+      "parse_fd",
+      "parse_file_list",
+      "pinch_event",
+      "pointer_axis",
+      "pointer_button",
+      "pointer_button_composition",
+      "pointer_enter",
+      "pointer_event",
+      "pointer_leave",
+      "pointer_motion",
+      "poll_drag_read",
+      "popup_event",
+      "portal_event",
+      "primary_device_child_opcode",
+      "primary_device_event",
+      "primary_display",
+      "primary_offer_event",
+      "primary_source_event",
+      "read_from_clipboard",
+      "read_from_primary",
+      "register_source",
+      "registry_event",
+      "report_displays_changed",
+      "request_activation",
+      "restore_cursor_after_hide",
+      "reveal_path",
+      "rust_f32_to_i32",
+      "schedule_frame_retry",
+      "screen_capture_sources",
+      "seat_event",
+      "set_cursor_style",
+      "set_ime_cursor_rectangle",
+      "set_ime_cursor_rectangle_after_done",
+      "snapshot_outputs",
+      "sole_output",
+      "start_external_drag",
+      "start_pipe_read",
+      "state_hide_cursor_until_mouse_moves",
+      "surface_event",
+      "take_startup_activation_token_from_environment",
+      "take_wayland_socket_from_environment",
+      "text_input_event",
+      "toplevel_event",
+      "try_get_client",
+      "update_ime_cursor_rectangle",
+      "update_ime_position",
+      "update_serial",
+      "wayland_socket_path",
+      "window_identifier",
+      "window_stack",
+      "wl_output_version",
+      "wl_seat_version",
+      "wm_base_event",
+      "wm_dialog_event",
+      "write_selection",
+      "write_to_clipboard",
+      "write_to_primary",
+      "xdg_surface_event"
+    ]
+  },
+  "behavior": {
+    "passed": true,
+    "test_groups": 22,
+    "native_lifetime_batches": 23,
+    "native_acquisitions": 455,
+    "native_final_releases": 455,
+    "callback_acquisitions": 7,
+    "callback_final_releases": 7,
+    "per_test": [
+      {
+        "test": "test_versions_socket_paths_and_environment_consumption",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 1,
+            "native_final_releases": 1,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_attachment_required_versions_optional_globals_and_rollback",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 22,
+            "native_final_releases": 22,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          },
+          {
+            "native_acquisitions": 19,
+            "native_final_releases": 19,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_output_partial_updates_notifications_and_callback_reentry",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 19,
+            "native_final_releases": 19,
+            "callback_acquisitions": 1,
+            "callback_final_releases": 1,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_display_callback_preserves_replacement_but_layout_restores_original",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 21,
+            "native_final_releases": 21,
+            "callback_acquisitions": 6,
+            "callback_final_releases": 6,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_ime_cursor_cache_done_and_single_byte_commit",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 18,
+            "native_final_releases": 18,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_keyboard_repeat_capture_cancellation_and_compose_sequences",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 21,
+            "native_final_releases": 21,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_pointer_press_serial_hover_cursor_and_scroll_precedence",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 18,
+            "native_final_releases": 18,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_activation_surface_liveness_selection_zero_and_primary_mime_order",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 22,
+            "native_final_releases": 22,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_drag_generation_stale_completion_and_native_lifetime",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 24,
+            "native_final_releases": 24,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_pending_drag_outlives_client_and_releases_offer_on_dead_weak",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 21,
+            "native_final_releases": 21,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_uri_filter_crlf_and_external_drag_source_capture",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 20,
+            "native_final_releases": 20,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_clipboard_offer_eviction_and_primary_selection_uses_current_offer",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 20,
+            "native_final_releases": 20,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_identifier_future_retains_surface_after_client_drop",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 18,
+            "native_final_releases": 18,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_seat_capabilities_replacement_and_frame_retry_weak_capture",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 27,
+            "native_final_releases": 27,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_ime_uncommitted_rectangle_empty_preedit_and_unfocused_done",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 18,
+            "native_final_releases": 18,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_keyboard_composed_modifiers_zero_repeat_and_keymap_errors",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 19,
+            "native_final_releases": 19,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_pointer_first_mouse_shift_zero_continuous_and_blocked_cursor",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 18,
+            "native_final_releases": 18,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_popup_parent_grab_target_startup_and_gpu_hint_failure",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 26,
+            "native_final_releases": 26,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_drag_empty_utf8_read_failure_and_wrapping_generation",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 27,
+            "native_final_releases": 27,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_registry_dynamic_binding_gpu_feedback_and_protocol_dispatch",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 33,
+            "native_final_releases": 33,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_activation_token_completion_dispatch_and_always_destroy",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 23,
+            "native_final_releases": 23,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      },
+      {
+        "test": "test_ime_rectangle_rust_saturating_float_cast_boundaries",
+        "native_lifetime_batches": [
+          {
+            "native_acquisitions": 0,
+            "native_final_releases": 0,
+            "callback_acquisitions": 0,
+            "callback_final_releases": 0,
+            "registrations_remaining": 0
+          }
+        ]
+      }
+    ]
+  },
+  "asan": {
+    "passed": true,
+    "same_test_groups_and_release_counts_as_normal": true,
+    "compiler": "gcc",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-g",
+      "-fsanitize=address",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-no-pie"
+    ],
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "reject_guarded_duplicate_free_diagnostics": true,
+    "scope": "Invalid accesses/frees; exact native lifetime assertions separately cover every acquisition, including pending and failure paths. No full heap allocation leak audit."
+  },
+  "ownership": {
+    "negative_checks": 6,
+    "positive_checks": 1,
+    "passed": true,
+    "record": "docs/wayland_client_ownership_validation.json",
+    "fixture_directory": "build/wayland_client/ownership"
+  },
+  "source_audit": {
+    "passed": true,
+    "record": "build/wayland_client/source_audit.log",
+    "format_verify_passed": true
+  },
+  "binaries": {
+    "build/wayland_client/libwaylandclient.so": {
+      "sha256": "6c8126d57babb5f6e260dfebe3b0c42bd8f23cde217249b7a638fbd8ff03593e",
+      "bytes": 2349440
+    },
+    "build/wayland_client/behavior_test": {
+      "sha256": "3ac2cc07814d68dc0c14ee236e632fa7941b97120b943d868800dc1f4ded8605",
+      "bytes": 3504077
+    },
+    "build/wayland_client/example": {
+      "sha256": "887445ed6ea658fbdf5bcbee3c6cd3a07b77c709d2f2640fce905fea1ba47293",
+      "bytes": 859467
+    },
+    "build/wayland_client/ownership/borrow_clone_positive": {
+      "sha256": "59ae4f118665a261842228db7f0c42b1e5fbe744e92bc301b529d85c89484294",
+      "bytes": 924011
+    },
+    "build/sanitizers/waylandclient_behavior_test": {
+      "sha256": "5621e646c1c6d6cd5166feeaaefb139019d39dae0b376d88d00299eac76f9544",
+      "bytes": 5698920
+    }
+  },
+  "logs": {
+    "build/wayland_client/full_gate.log": {
+      "sha256": "c8ec9069e4a71605025e5e7c37f98dc5f0074c28b47f4f4e2941b6779bb5c6c8",
+      "bytes": 4566
+    },
+    "build/wayland_client/behavior_run.log": {
+      "sha256": "fa35f2d4b93c5277c4b90b38827bc490d4d7038882affe6b7c34b681d8286a26",
+      "bytes": 4074
+    },
+    "build/wayland_client/asan_build_run.log": {
+      "sha256": "a331161c53ffc11d073a08fe97f799c40626ffa4a7853dcd9810ae7f4d2b332f",
+      "bytes": 4127
+    },
+    "build/sanitizers/waylandclient_behavior_test.log": {
+      "sha256": "fa35f2d4b93c5277c4b90b38827bc490d4d7038882affe6b7c34b681d8286a26",
+      "bytes": 4074
+    },
+    "build/wayland_client/native_symbols.log": {
+      "sha256": "9b5bb0b2d3829ac0dddc5bbef697dd211e0471e62ec794c6f7939a35d572c271",
+      "bytes": 135683
+    },
+    "build/wayland_client/source_audit.log": {
+      "sha256": "78965fb2962dda7ce62bebb6f51958753c83b25c9096a6ee69e186b84b838718",
+      "bytes": 198
+    }
+  },
+  "v_sources": {
+    "examples/waylandclient/main.v": "ec970c017d5fe207a4d919c7a7138360d9fef977b027c8c65d462ad3adf776e5",
+    "waylandclient/activation.v": "e563a85bb2b1640a032ec648760d8ba4750ed2cd59288e5efb33c0e2f61af923",
+    "waylandclient/algorithms.v": "1d5f89699ea3028febfe40b6e1b3ce3018cfd8454af7bd5d9244d6db7a8d7889",
+    "waylandclient/behavior_test.v": "7216641455fbd6a4966120d6356c6bba925620f426c6b637ec1c0bf5f351d36f",
+    "waylandclient/clipboard.v": "7b77025fefe91bb0a2e87f810f57a7fefa5bbc30f8b6a7683323bf4c036bb215",
+    "waylandclient/connection.v": "1069c4dc8b265a94b80fae8f63c64ea9ff4ec50ed38b25eafd606139569dd8f5",
+    "waylandclient/dispatch.v": "8c2fea79f59b63b63bbb299498b049f959d41a57f91339a3562de155f1ee47f0",
+    "waylandclient/example.v": "b5030e207d354297cc349a57c941ce2d5fad30b4aa061200879d19d20c5f3323",
+    "waylandclient/keyboard.v": "879cb7acc0dcfd3d28cab8142c10fb6f483cde5af5901204e3cd8a5d0e029ba4",
+    "waylandclient/ownership.v": "a1328bcd047ee3a4c6e615a443e164344eccdb3eb0b8ff6d660f10fd34ef29cd",
+    "waylandclient/pointer.v": "b3f09b8711bb896c4d928a68808ff1d058979146ac37371a9c8eaa329a6546cb",
+    "waylandclient/source_comments.v": "48f86d557e80cb3ecefc9544dc5a2c545041371e6e7199755feed294873d7d5f",
+    "waylandclient/state.v": "d69f81e6687e291252c26f63010e1969984b87bf04efde48225a3e7e69108d17",
+    "waylandclient/types.v": "7cd087b96e8b13baae1b9de079f5603791c43ad3f0ca7c263807e01c31fda8c9"
+  },
+  "limitations": [
+    "Native Wayland, GPUI window/common/cursor/clipboard, XKB, portal, URL and executor implementations are explicit typed adapters. This validation does not open a real compositor connection.",
+    "V Arc/shared snapshots add reference-counting and allocation overhead relative to source UI-thread Rc/RefCell.",
+    "ASan leak detection is disabled for documented V standard-library allocation policy; native resource release is exact independently."
+  ]
+}

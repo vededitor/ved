@@ -1,0 +1,78 @@
+{
+  "compiler_source_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/home/agent/.codex/skills/remote-skills/.tmp-zed-workspace-2a6752597684/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "vimcommand/ownership_fixtures/action_move.v.txt",
+      "diagnostic_file": "build/vim_command/ownership/action_move.v",
+      "line": 6,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "15c697b80e2cb59588d77f69c7d75e7837936cbc119c4c71331587b51fc89155"
+    },
+    {
+      "fixture": "vimcommand/ownership_fixtures/command_builder_move.v.txt",
+      "diagnostic_file": "build/vim_command/ownership/command_builder_move.v",
+      "line": 6,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "ee6be36d4eb66d862e237cc16bde8c6c754457a222eb342d88081cd865547b04"
+    },
+    {
+      "fixture": "vimcommand/ownership_fixtures/live_borrow.v.txt",
+      "diagnostic_file": "build/vim_command/ownership/live_borrow.v",
+      "line": 6,
+      "expected": "cannot move .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "8cf6294fe7211f4e595dbc505dfc157e49eeb7717871b1a2c46b4f337a7779ce"
+    },
+    {
+      "fixture": "vimcommand/ownership_fixtures/reassign_borrow.v.txt",
+      "diagnostic_file": "build/vim_command/ownership/reassign_borrow.v",
+      "line": 6,
+      "expected": "cannot assign .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "a3f4c884c1ab2bd4f103e270edb1b02dbb2ebbac36e956fa2f95b4252b02e2fd"
+    },
+    {
+      "fixture": "vimcommand/ownership_fixtures/lease_move.v.txt",
+      "diagnostic_file": "build/vim_command/ownership/lease_move.v",
+      "line": 7,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "4bd7176849d90efa54f13b52ab36cea108eb39460957323fde82deeb9cf889af"
+    },
+    {
+      "fixture": "vimcommand/ownership_fixtures/task_move.v.txt",
+      "diagnostic_file": "build/vim_command/ownership/task_move.v",
+      "line": 6,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "13e4d3a9621d945442aaf97f352c27b243a6f7152cd3ed8df476ba5a1594fd64"
+    }
+  ],
+  "positive_control": {
+    "fixture": "vimcommand/ownership_fixtures/positive.v.txt",
+    "binary": "build/vim_command/ownership/positive",
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "vimcommand ownership positive control passed",
+    "binary_sha256": "f593010dea0e8fb0b86472473318c3cec929d63bef8fe3c345f2bab727587cf0"
+  },
+  "scope": "Real ownership-mode rejection at the intended file and line, plus successful cloning/borrowing/builders/Arc-Weak release."
+}

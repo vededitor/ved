@@ -1,0 +1,4847 @@
+{
+  "source": "crates/vim/src/command.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "vimcommand",
+  "functions": [
+    {
+      "rust_owner": "impl VimOption",
+      "rust_name": "possible_commands",
+      "source_line": 97,
+      "end_line": 124,
+      "status": "translated",
+      "v_symbols": [
+        "option_possible_commands"
+      ],
+      "v_files": [
+        "vimcommand/options.v"
+      ]
+    },
+    {
+      "rust_owner": "impl VimOption",
+      "rust_name": "possibilities",
+      "source_line": 126,
+      "end_line": 148,
+      "status": "translated",
+      "v_symbols": [
+        "option_possibilities"
+      ],
+      "v_files": [
+        "vimcommand/options.v"
+      ]
+    },
+    {
+      "rust_owner": "impl VimOption",
+      "rust_name": "from",
+      "source_line": 150,
+      "end_line": 177,
+      "status": "translated",
+      "v_symbols": [
+        "option_from"
+      ],
+      "v_files": [
+        "vimcommand/options.v"
+      ]
+    },
+    {
+      "rust_owner": "impl VimOption",
+      "rust_name": "to_string",
+      "source_line": 179,
+      "end_line": 192,
+      "status": "translated",
+      "v_symbols": [
+        "option_to_string"
+      ],
+      "v_files": [
+        "vimcommand/options.v"
+      ]
+    },
+    {
+      "rust_owner": "impl PartialEq for WrappedAction",
+      "rust_name": "eq",
+      "source_line": 269,
+      "end_line": 271,
+      "status": "translated",
+      "v_symbols": [
+        "wrapped_action_eq"
+      ],
+      "v_files": [
+        "vimcommand/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Clone for WrappedAction",
+      "rust_name": "clone",
+      "source_line": 275,
+      "end_line": 277,
+      "status": "translated",
+      "v_symbols": [
+        "wrapped_action_clone"
+      ],
+      "v_files": [
+        "vimcommand/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Deref for WrappedAction",
+      "rust_name": "deref",
+      "source_line": 282,
+      "end_line": 284,
+      "status": "translated",
+      "v_symbols": [
+        "wrapped_action_deref"
+      ],
+      "v_files": [
+        "vimcommand/types.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "register",
+      "source_line": 287,
+      "end_line": 976,
+      "status": "translated",
+      "v_symbols": [
+        "register",
+        "action_descriptors",
+        "dispatch_action",
+        "run_options",
+        "run_save",
+        "run_save_range",
+        "finish_save",
+        "save_active",
+        "run_split",
+        "run_edit",
+        "run_delete_marks",
+        "parse_delete_marks",
+        "delete_one_mark",
+        "run_read",
+        "finish_read",
+        "run_normal",
+        "finish_normal",
+        "run_goto",
+        "run_yank",
+        "run_with_range",
+        "finish_deferred",
+        "palette",
+        "prompt",
+        "switch_normal",
+        "apply_native_reply",
+        "dispatch_native"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/editor.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "err",
+      "source_line": 576,
+      "end_line": 584,
+      "status": "translated",
+      "v_symbols": [
+        "invalid_marks"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl VimCommand",
+      "rust_name": "new",
+      "source_line": 1008,
+      "end_line": 1015,
+      "status": "translated",
+      "v_symbols": [
+        "command_new"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "impl VimCommand",
+      "rust_name": "str",
+      "source_line": 1017,
+      "end_line": 1025,
+      "status": "translated",
+      "v_symbols": [
+        "command_str"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "impl VimCommand",
+      "rust_name": "bang",
+      "source_line": 1027,
+      "end_line": 1030,
+      "status": "translated",
+      "v_symbols": [
+        "command_bang"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "impl VimCommand",
+      "rust_name": "args",
+      "source_line": 1032,
+      "end_line": 1039,
+      "status": "translated",
+      "v_symbols": [
+        "command_args"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "impl VimCommand",
+      "rust_name": "filename",
+      "source_line": 1041,
+      "end_line": 1050,
+      "status": "translated",
+      "v_symbols": [
+        "command_filename"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "impl VimCommand",
+      "rust_name": "range",
+      "source_line": 1052,
+      "end_line": 1058,
+      "status": "translated",
+      "v_symbols": [
+        "command_range"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "impl VimCommand",
+      "rust_name": "default_range",
+      "source_line": 1060,
+      "end_line": 1063,
+      "status": "translated",
+      "v_symbols": [
+        "command_default_range"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "impl VimCommand",
+      "rust_name": "generate_filename_completions",
+      "source_line": 1065,
+      "end_line": 1135,
+      "status": "translated",
+      "v_symbols": [
+        "generate_filename_completions",
+        "join_path",
+        "relative_path",
+        "poll_interceptor",
+        "pending_from_reply",
+        "pending_poll"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/completion.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "rust_owner": "impl VimCommand",
+      "rust_name": "get_parsed_query",
+      "source_line": 1137,
+      "end_line": 1156,
+      "status": "translated",
+      "v_symbols": [
+        "get_parsed_query"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "impl VimCommand",
+      "rust_name": "parse",
+      "source_line": 1158,
+      "end_line": 1195,
+      "status": "translated",
+      "v_symbols": [
+        "parse_command",
+        "apply_arguments",
+        "apply_range"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "impl VimCommand",
+      "rust_name": "parse_range",
+      "source_line": 1197,
+      "end_line": 1249,
+      "status": "translated",
+      "v_symbols": [
+        "parse_range"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "impl VimCommand",
+      "rust_name": "parse_position",
+      "source_line": 1251,
+      "end_line": 1285,
+      "status": "translated",
+      "v_symbols": [
+        "parse_position"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "impl VimCommand",
+      "rust_name": "parse_offset",
+      "source_line": 1287,
+      "end_line": 1299,
+      "status": "translated",
+      "v_symbols": [
+        "parse_offset",
+        "saturating_i32_add"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "impl VimCommand",
+      "rust_name": "parse_u32",
+      "source_line": 1301,
+      "end_line": 1309,
+      "status": "translated",
+      "v_symbols": [
+        "parse_u32",
+        "saturating_u32_add"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Position",
+      "rust_name": "buffer_row",
+      "source_line": 1321,
+      "end_line": 1374,
+      "status": "translated",
+      "v_symbols": [
+        "position_buffer_row",
+        "add_signed",
+        "anchor_point",
+        "max_row"
+      ],
+      "v_files": [
+        "vimcommand/editor.v",
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "impl CommandRange",
+      "rust_name": "head",
+      "source_line": 1384,
+      "end_line": 1386,
+      "status": "translated",
+      "v_symbols": [
+        "range_head"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "impl CommandRange",
+      "rust_name": "buffer_range",
+      "source_line": 1388,
+      "end_line": 1407,
+      "status": "translated",
+      "v_symbols": [
+        "command_buffer_range"
+      ],
+      "v_files": [
+        "vimcommand/editor.v"
+      ]
+    },
+    {
+      "rust_owner": "impl CommandRange",
+      "rust_name": "as_count",
+      "source_line": 1409,
+      "end_line": 1419,
+      "status": "translated",
+      "v_symbols": [
+        "range_as_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "impl CommandRange",
+      "rust_name": "buffer",
+      "source_line": 1421,
+      "end_line": 1427,
+      "status": "translated",
+      "v_symbols": [
+        "buffer_range_all"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "generate_commands",
+      "source_line": 1430,
+      "end_line": 1776,
+      "status": "translated",
+      "v_symbols": [
+        "generate_commands",
+        "apply_arguments",
+        "apply_range",
+        "act_on_range",
+        "select_range",
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v",
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "commands",
+      "source_line": 1784,
+      "end_line": 1789,
+      "status": "translated",
+      "v_symbols": [
+        "commands"
+      ],
+      "v_files": [
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "act_on_range",
+      "source_line": 1791,
+      "end_line": 1800,
+      "status": "translated",
+      "v_symbols": [
+        "act_on_range"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "select_range",
+      "source_line": 1802,
+      "end_line": 1811,
+      "status": "translated",
+      "v_symbols": [
+        "select_range"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "wrap_count",
+      "source_line": 1813,
+      "end_line": 1821,
+      "status": "translated",
+      "v_symbols": [
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "command_interceptor",
+      "source_line": 1823,
+      "end_line": 2025,
+      "status": "translated",
+      "v_symbols": [
+        "command_interceptor",
+        "set_interceptor",
+        "immediate_intercept",
+        "ready_intercept",
+        "poll_interceptor",
+        "generate_filename_completions"
+      ],
+      "v_files": [
+        "vimcommand/completion.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "generate_positions",
+      "source_line": 2027,
+      "end_line": 2047,
+      "status": "translated",
+      "v_symbols": [
+        "generate_positions"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OnMatchingLines",
+      "rust_name": "parse",
+      "source_line": 2060,
+      "end_line": 2120,
+      "status": "translated",
+      "v_symbols": [
+        "parse_matching_lines",
+        "unicode_space"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OnMatchingLines",
+      "rust_name": "run",
+      "source_line": 2122,
+      "end_line": 2271,
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "cancel_running_command",
+      "source_line": 2284,
+      "end_line": 2292,
+      "status": "translated",
+      "v_symbols": [
+        "cancel_running_command"
+      ],
+      "v_files": [
+        "vimcommand/editor.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "prepare_shell_command",
+      "source_line": 2294,
+      "end_line": 2336,
+      "status": "translated",
+      "v_symbols": [
+        "prepare_shell_command"
+      ],
+      "v_files": [
+        "vimcommand/editor.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "shell_command_motion",
+      "source_line": 2338,
+      "end_line": 2380,
+      "status": "translated",
+      "v_symbols": [
+        "shell_command_motion"
+      ],
+      "v_files": [
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "shell_command_object",
+      "source_line": 2382,
+      "end_line": 2419,
+      "status": "translated",
+      "v_symbols": [
+        "shell_command_object"
+      ],
+      "v_files": [
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ShellExec",
+      "rust_name": "parse",
+      "source_line": 2423,
+      "end_line": 2439,
+      "status": "translated",
+      "v_symbols": [
+        "parse_shell"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ShellExec",
+      "rust_name": "run",
+      "source_line": 2441,
+      "end_line": 2618,
+      "status": "translated",
+      "v_symbols": [
+        "run_shell",
+        "finish_shell_prepare",
+        "finish_shell_output",
+        "finish_terminal_status",
+        "finish_stdin_write",
+        "utf8_lossy",
+        "poll_runtime",
+        "poll_one",
+        "task_cancelled",
+        "pending_poll",
+        "pending_from_reply"
+      ],
+      "v_files": [
+        "vimcommand/runtime.v",
+        "vimcommand/shell.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 105,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "option_possible_commands"
+      ],
+      "v_files": [
+        "vimcommand/options.v"
+      ]
+    },
+    {
+      "source_line": 115,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "option_possible_commands"
+      ],
+      "v_files": [
+        "vimcommand/options.v"
+      ]
+    },
+    {
+      "source_line": 120,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "option_possible_commands"
+      ],
+      "v_files": [
+        "vimcommand/options.v"
+      ]
+    },
+    {
+      "source_line": 226,
+      "rust_name": "actions!",
+      "status": "translated",
+      "v_symbols": [
+        "action_descriptors",
+        "register"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 436,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 496,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 513,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 579,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "run_delete_marks",
+        "parse_delete_marks",
+        "invalid_marks",
+        "delete_one_mark"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 610,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "run_delete_marks",
+        "parse_delete_marks",
+        "invalid_marks",
+        "delete_one_mark"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 612,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "run_delete_marks",
+        "parse_delete_marks",
+        "invalid_marks",
+        "delete_one_mark"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 614,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "run_delete_marks",
+        "parse_delete_marks",
+        "invalid_marks",
+        "delete_one_mark"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 803,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 820,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 855,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "dispatch_action",
+        "palette"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/editor.v"
+      ]
+    },
+    {
+      "source_line": 904,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "run_yank"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 1289,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "parse_offset",
+        "saturating_i32_add"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "source_line": 1291,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "parse_offset",
+        "saturating_i32_add"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "source_line": 1303,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "parse_u32",
+        "saturating_u32_add"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "source_line": 1350,
+      "rust_name": "anyhow::bail!",
+      "status": "translated",
+      "v_symbols": [
+        "position_buffer_row",
+        "add_signed",
+        "anchor_point",
+        "max_row"
+      ],
+      "v_files": [
+        "vimcommand/editor.v",
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "source_line": 1353,
+      "rust_name": "anyhow::bail!",
+      "status": "translated",
+      "v_symbols": [
+        "position_buffer_row",
+        "add_signed",
+        "anchor_point",
+        "max_row"
+      ],
+      "v_files": [
+        "vimcommand/editor.v",
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "source_line": 1431,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "generate_commands",
+        "apply_arguments",
+        "apply_range",
+        "act_on_range",
+        "select_range",
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v",
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "source_line": 1918,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "command_interceptor",
+        "set_interceptor",
+        "immediate_intercept",
+        "ready_intercept",
+        "poll_interceptor",
+        "generate_filename_completions"
+      ],
+      "v_files": [
+        "vimcommand/completion.v"
+      ]
+    },
+    {
+      "source_line": 1938,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "command_interceptor",
+        "set_interceptor",
+        "immediate_intercept",
+        "ready_intercept",
+        "poll_interceptor",
+        "generate_filename_completions"
+      ],
+      "v_files": [
+        "vimcommand/completion.v"
+      ]
+    },
+    {
+      "source_line": 1941,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "command_interceptor",
+        "set_interceptor",
+        "immediate_intercept",
+        "ready_intercept",
+        "poll_interceptor",
+        "generate_filename_completions"
+      ],
+      "v_files": [
+        "vimcommand/completion.v"
+      ]
+    },
+    {
+      "source_line": 2001,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "command_interceptor",
+        "set_interceptor",
+        "immediate_intercept",
+        "ready_intercept",
+        "poll_interceptor",
+        "generate_filename_completions"
+      ],
+      "v_files": [
+        "vimcommand/completion.v"
+      ]
+    },
+    {
+      "source_line": 2145,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2261,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2372,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "shell_command_motion"
+      ],
+      "v_files": [
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2411,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "shell_command_object"
+      ],
+      "v_files": [
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2481,
+      "rust_name": "log::debug!",
+      "status": "translated",
+      "v_symbols": [
+        "run_shell",
+        "finish_shell_prepare",
+        "finish_shell_output",
+        "finish_terminal_status",
+        "finish_stdin_write",
+        "utf8_lossy",
+        "poll_runtime",
+        "poll_one",
+        "task_cancelled",
+        "pending_poll",
+        "pending_from_reply"
+      ],
+      "v_files": [
+        "vimcommand/runtime.v",
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2483,
+      "rust_name": "log::debug!",
+      "status": "translated",
+      "v_symbols": [
+        "run_shell",
+        "finish_shell_prepare",
+        "finish_shell_output",
+        "finish_terminal_status",
+        "finish_stdin_write",
+        "utf8_lossy",
+        "poll_runtime",
+        "poll_one",
+        "task_cancelled",
+        "pending_poll",
+        "pending_from_reply"
+      ],
+      "v_files": [
+        "vimcommand/runtime.v",
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2486,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "run_shell",
+        "finish_shell_prepare",
+        "finish_shell_output",
+        "finish_terminal_status",
+        "finish_stdin_write",
+        "utf8_lossy",
+        "poll_runtime",
+        "poll_one",
+        "task_cancelled",
+        "pending_poll",
+        "pending_from_reply"
+      ],
+      "v_files": [
+        "vimcommand/runtime.v",
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2487,
+      "rust_name": "log::debug!",
+      "status": "translated",
+      "v_symbols": [
+        "run_shell",
+        "finish_shell_prepare",
+        "finish_shell_output",
+        "finish_terminal_status",
+        "finish_stdin_write",
+        "utf8_lossy",
+        "poll_runtime",
+        "poll_one",
+        "task_cancelled",
+        "pending_poll",
+        "pending_from_reply"
+      ],
+      "v_files": [
+        "vimcommand/runtime.v",
+        "vimcommand/shell.v"
+      ]
+    }
+  ],
+  "action_callbacks": [
+    {
+      "source_line": 288,
+      "action": "VimSet",
+      "status": "translated",
+      "v_symbols": [
+        "run_options"
+      ]
+    },
+    {
+      "source_line": 322,
+      "action": "VisualCommand",
+      "status": "translated",
+      "v_symbols": [
+        "palette"
+      ]
+    },
+    {
+      "source_line": 331,
+      "action": "ShellCommand",
+      "status": "translated",
+      "v_symbols": [
+        "palette"
+      ]
+    },
+    {
+      "source_line": 340,
+      "action": "ArgumentRequired",
+      "status": "translated",
+      "v_symbols": [
+        "prompt"
+      ]
+    },
+    {
+      "source_line": 350,
+      "action": "VimSave",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ]
+    },
+    {
+      "source_line": 544,
+      "action": "VimSplit",
+      "status": "translated",
+      "v_symbols": [
+        "run_split"
+      ]
+    },
+    {
+      "source_line": 575,
+      "action": "DeleteMarks",
+      "status": "translated",
+      "v_symbols": [
+        "run_delete_marks",
+        "parse_delete_marks",
+        "invalid_marks",
+        "delete_one_mark"
+      ]
+    },
+    {
+      "source_line": 641,
+      "action": "VimEdit",
+      "status": "translated",
+      "v_symbols": [
+        "run_edit"
+      ]
+    },
+    {
+      "source_line": 669,
+      "action": "VimRead",
+      "status": "translated",
+      "v_symbols": [
+        "run_read",
+        "finish_read"
+      ]
+    },
+    {
+      "source_line": 768,
+      "action": "VimNorm",
+      "status": "translated",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ]
+    },
+    {
+      "source_line": 848,
+      "action": "CountCommand",
+      "status": "translated",
+      "v_symbols": [
+        "dispatch_action",
+        "palette"
+      ]
+    },
+    {
+      "source_line": 864,
+      "action": "GoToLine",
+      "status": "translated",
+      "v_symbols": [
+        "run_goto"
+      ]
+    },
+    {
+      "source_line": 891,
+      "action": "YankCommand",
+      "status": "translated",
+      "v_symbols": [
+        "run_yank"
+      ]
+    },
+    {
+      "source_line": 912,
+      "action": "WithCount",
+      "status": "translated",
+      "v_symbols": [
+        "dispatch_action",
+        "dispatch_native"
+      ]
+    },
+    {
+      "source_line": 918,
+      "action": "WithRange",
+      "status": "translated",
+      "v_symbols": [
+        "run_with_range",
+        "finish_deferred"
+      ]
+    },
+    {
+      "source_line": 969,
+      "action": "OnMatchingLines",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines"
+      ]
+    },
+    {
+      "source_line": 973,
+      "action": "ShellExec",
+      "status": "translated",
+      "v_symbols": [
+        "run_shell"
+      ]
+    }
+  ],
+  "closures": [
+    {
+      "source_line": 110,
+      "signature": "|possible|",
+      "status": "translated",
+      "v_symbols": [
+        "option_possible_commands"
+      ],
+      "v_files": [
+        "vimcommand/options.v"
+      ]
+    },
+    {
+      "source_line": 117,
+      "signature": "|opt|",
+      "status": "translated",
+      "v_symbols": [
+        "option_possible_commands"
+      ],
+      "v_files": [
+        "vimcommand/options.v"
+      ]
+    },
+    {
+      "source_line": 146,
+      "signature": "move |(prefix, option)|",
+      "status": "translated",
+      "v_symbols": [
+        "option_possibilities"
+      ],
+      "v_files": [
+        "vimcommand/options.v"
+      ]
+    },
+    {
+      "source_line": 147,
+      "signature": "|(_, option)|",
+      "status": "translated",
+      "v_symbols": [
+        "option_possibilities"
+      ],
+      "v_files": [
+        "vimcommand/options.v"
+      ]
+    },
+    {
+      "source_line": 288,
+      "signature": "|vim, action: &VimSet, _, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_options"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 290,
+      "signature": "|_, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_options"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 307,
+      "signature": "|store, _|",
+      "status": "translated",
+      "v_symbols": [
+        "run_options"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 315,
+      "signature": "|store, _|",
+      "status": "translated",
+      "v_symbols": [
+        "run_options"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 322,
+      "signature": "|vim, _: &VisualCommand, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "palette"
+      ],
+      "v_files": [
+        "vimcommand/editor.v"
+      ]
+    },
+    {
+      "source_line": 326,
+      "signature": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "palette"
+      ],
+      "v_files": [
+        "vimcommand/editor.v"
+      ]
+    },
+    {
+      "source_line": 331,
+      "signature": "|vim, _: &ShellCommand, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "palette"
+      ],
+      "v_files": [
+        "vimcommand/editor.v"
+      ]
+    },
+    {
+      "source_line": 335,
+      "signature": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "palette"
+      ],
+      "v_files": [
+        "vimcommand/editor.v"
+      ]
+    },
+    {
+      "source_line": 340,
+      "signature": "|_, _: &ArgumentRequired, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "prompt"
+      ],
+      "v_files": [
+        "vimcommand/editor.v"
+      ]
+    },
+    {
+      "source_line": 350,
+      "signature": "|vim, action: &VimSave, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 352,
+      "signature": "|vim, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 356,
+      "signature": "|multi, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 357,
+      "signature": "|buffer, _|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 376,
+      "signature": "|buffer|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 395,
+      "signature": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 402,
+      "signature": "|_, _, _|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 417,
+      "signature": "|multi, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 419,
+      "signature": "|buffer, _|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 424,
+      "signature": "|project, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 427,
+      "signature": "|worktree, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 433,
+      "signature": "||",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 445,
+      "signature": "async move |this, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 452,
+      "signature": "|worktree, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 458,
+      "signature": "|_, _, _|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 469,
+      "signature": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 476,
+      "signature": "|_, _, _|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 481,
+      "signature": "|_, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 490,
+      "signature": "|path|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 503,
+      "signature": "|_, _, _|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 524,
+      "signature": "async move |editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 529,
+      "signature": "|editor, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 532,
+      "signature": "|_, _, _|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 539,
+      "signature": "|_, _, _|",
+      "status": "translated",
+      "v_symbols": [
+        "run_save",
+        "run_save_range",
+        "save_active",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 544,
+      "signature": "|vim, action: &VimSplit, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_split"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 549,
+      "signature": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_split"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 575,
+      "signature": "|vim, action: &DeleteMarks, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_delete_marks",
+        "parse_delete_marks",
+        "invalid_marks",
+        "delete_one_mark"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 585,
+      "signature": "|vim, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_delete_marks",
+        "parse_delete_marks",
+        "invalid_marks",
+        "delete_one_mark"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 597,
+      "signature": "|(a, b, c)|",
+      "status": "translated",
+      "v_symbols": [
+        "run_delete_marks",
+        "parse_delete_marks",
+        "invalid_marks",
+        "delete_one_mark"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 617,
+      "signature": "|mut set, chars|",
+      "status": "translated",
+      "v_symbols": [
+        "run_delete_marks",
+        "parse_delete_marks",
+        "invalid_marks",
+        "delete_one_mark"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 621,
+      "signature": "|set|",
+      "status": "translated",
+      "v_symbols": [
+        "run_delete_marks",
+        "parse_delete_marks",
+        "invalid_marks",
+        "delete_one_mark"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 629,
+      "signature": "|c|",
+      "status": "translated",
+      "v_symbols": [
+        "run_delete_marks",
+        "parse_delete_marks",
+        "invalid_marks",
+        "delete_one_mark"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 641,
+      "signature": "|vim, action: &VimEdit, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_edit"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 642,
+      "signature": "|vim, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_edit"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 661,
+      "signature": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_edit"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 669,
+      "signature": "|vim, action: &VimRead, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_read",
+        "finish_read"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 670,
+      "signature": "|vim, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_read",
+        "finish_read"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 710,
+      "signature": "|buffer|",
+      "status": "translated",
+      "v_symbols": [
+        "run_read",
+        "finish_read"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 715,
+      "signature": "|project, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_read",
+        "finish_read"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 726,
+      "signature": "|worktree, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_read",
+        "finish_read"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 733,
+      "signature": "async move |editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_read",
+        "finish_read"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 746,
+      "signature": "|editor, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_read",
+        "finish_read"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 747,
+      "signature": "|editor, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_read",
+        "finish_read"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 750,
+      "signature": "|s|",
+      "status": "translated",
+      "v_symbols": [
+        "run_read",
+        "finish_read"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 768,
+      "signature": "|vim, action: &VimNorm, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 772,
+      "signature": "|c|",
+      "status": "translated",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 776,
+      "signature": "|_, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 777,
+      "signature": "|s|",
+      "status": "translated",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 778,
+      "signature": "|map|",
+      "status": "translated",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 781,
+      "signature": "|row|",
+      "status": "translated",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 787,
+      "signature": "|vim, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 793,
+      "signature": "|s|",
+      "status": "translated",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 796,
+      "signature": "|line|",
+      "status": "translated",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 811,
+      "signature": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 817,
+      "signature": "async move |vim, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 819,
+      "signature": "|vim, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 826,
+      "signature": "|_, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 827,
+      "signature": "|s|",
+      "status": "translated",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 832,
+      "signature": "|multi, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 835,
+      "signature": "|old|",
+      "status": "translated",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 848,
+      "signature": "|vim, _: &CountCommand, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "dispatch_action",
+        "palette"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/editor.v"
+      ]
+    },
+    {
+      "source_line": 859,
+      "signature": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "dispatch_action",
+        "palette"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/editor.v"
+      ]
+    },
+    {
+      "source_line": 864,
+      "signature": "|vim, action: &GoToLine, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_goto"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 866,
+      "signature": "|vim, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_goto"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 875,
+      "signature": "|s|",
+      "status": "translated",
+      "v_symbols": [
+        "run_goto"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 885,
+      "signature": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_goto"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 891,
+      "signature": "|vim, action: &YankCommand, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_yank"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 892,
+      "signature": "|vim, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_yank"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 912,
+      "signature": "|_, action: &WithCount, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "dispatch_action",
+        "dispatch_native"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 918,
+      "signature": "|vim, action: &WithRange, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_with_range",
+        "finish_deferred"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 919,
+      "signature": "|vim, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_with_range",
+        "finish_deferred"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 929,
+      "signature": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_with_range",
+        "finish_deferred"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 938,
+      "signature": "|_, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_with_range",
+        "finish_deferred"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 939,
+      "signature": "||",
+      "status": "translated",
+      "v_symbols": [
+        "run_with_range",
+        "finish_deferred"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 946,
+      "signature": "|s|",
+      "status": "translated",
+      "v_symbols": [
+        "run_with_range",
+        "finish_deferred"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 954,
+      "signature": "move |vim, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_with_range",
+        "finish_deferred"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 955,
+      "signature": "|_, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_with_range",
+        "finish_deferred"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 956,
+      "signature": "|s|",
+      "status": "translated",
+      "v_symbols": [
+        "run_with_range",
+        "finish_deferred"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 969,
+      "signature": "|vim, action: &OnMatchingLines, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines"
+      ],
+      "v_files": [
+        "vimcommand/matching.v"
+      ]
+    },
+    {
+      "source_line": 973,
+      "signature": "|vim, action: &ShellExec, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_shell"
+      ],
+      "v_files": [
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 1079,
+      "signature": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_filename_completions",
+        "join_path",
+        "relative_path",
+        "poll_interceptor",
+        "pending_from_reply",
+        "pending_poll"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/completion.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 1084,
+      "signature": "|worktree|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_filename_completions",
+        "join_path",
+        "relative_path",
+        "poll_interceptor",
+        "pending_from_reply",
+        "pending_poll"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/completion.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 1087,
+      "signature": "||",
+      "status": "translated",
+      "v_symbols": [
+        "generate_filename_completions",
+        "join_path",
+        "relative_path",
+        "poll_interceptor",
+        "pending_from_reply",
+        "pending_poll"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/completion.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 1101,
+      "signature": "|rel_path|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_filename_completions",
+        "join_path",
+        "relative_path",
+        "poll_interceptor",
+        "pending_from_reply",
+        "pending_poll"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/completion.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 1105,
+      "signature": "|project, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_filename_completions",
+        "join_path",
+        "relative_path",
+        "poll_interceptor",
+        "pending_from_reply",
+        "pending_poll"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/completion.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 1120,
+      "signature": "|dir|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_filename_completions",
+        "join_path",
+        "relative_path",
+        "poll_interceptor",
+        "pending_from_reply",
+        "pending_poll"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/completion.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 1122,
+      "signature": "|cow|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_filename_completions",
+        "join_path",
+        "relative_path",
+        "poll_interceptor",
+        "pending_from_reply",
+        "pending_poll"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/completion.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 1142,
+      "signature": "|e|",
+      "status": "translated",
+      "v_symbols": [
+        "get_parsed_query"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "source_line": 1142,
+      "signature": "|(s, q)|",
+      "status": "translated",
+      "v_symbols": [
+        "get_parsed_query"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "source_line": 1143,
+      "signature": "|e|",
+      "status": "translated",
+      "v_symbols": [
+        "get_parsed_query"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "source_line": 1191,
+      "signature": "|f|",
+      "status": "translated",
+      "v_symbols": [
+        "parse_command",
+        "apply_arguments",
+        "apply_range"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "source_line": 1245,
+      "signature": "|start|",
+      "status": "translated",
+      "v_symbols": [
+        "parse_range"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "source_line": 1331,
+      "signature": "|buffer|",
+      "status": "translated",
+      "v_symbols": [
+        "position_buffer_row",
+        "add_signed",
+        "anchor_point",
+        "max_row"
+      ],
+      "v_files": [
+        "vimcommand/editor.v",
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "source_line": 1445,
+      "signature": "|action, filename|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_commands",
+        "apply_arguments",
+        "apply_range",
+        "act_on_range",
+        "select_range",
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v",
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "source_line": 1451,
+      "signature": "|action|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_commands",
+        "apply_arguments",
+        "apply_range",
+        "act_on_range",
+        "select_range",
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v",
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "source_line": 1458,
+      "signature": "|action, range|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_commands",
+        "apply_arguments",
+        "apply_range",
+        "act_on_range",
+        "select_range",
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v",
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "source_line": 1465,
+      "signature": "|_, filename|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_commands",
+        "apply_arguments",
+        "apply_range",
+        "act_on_range",
+        "select_range",
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v",
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "source_line": 1473,
+      "signature": "|_, filename|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_commands",
+        "apply_arguments",
+        "apply_range",
+        "act_on_range",
+        "select_range",
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v",
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "source_line": 1482,
+      "signature": "|action, range|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_commands",
+        "apply_arguments",
+        "apply_range",
+        "act_on_range",
+        "select_range",
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v",
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "source_line": 1488,
+      "signature": "|_, filename|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_commands",
+        "apply_arguments",
+        "apply_range",
+        "act_on_range",
+        "select_range",
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v",
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "source_line": 1499,
+      "signature": "|_, filename|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_commands",
+        "apply_arguments",
+        "apply_range",
+        "act_on_range",
+        "select_range",
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v",
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "source_line": 1510,
+      "signature": "|_action, filename|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_commands",
+        "apply_arguments",
+        "apply_range",
+        "act_on_range",
+        "select_range",
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v",
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "source_line": 1512,
+      "signature": "|_action, filename|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_commands",
+        "apply_arguments",
+        "apply_range",
+        "act_on_range",
+        "select_range",
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v",
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "source_line": 1628,
+      "signature": "|_, args|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_commands",
+        "apply_arguments",
+        "apply_range",
+        "act_on_range",
+        "select_range",
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v",
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "source_line": 1638,
+      "signature": "|action, range|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_commands",
+        "apply_arguments",
+        "apply_range",
+        "act_on_range",
+        "select_range",
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v",
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "source_line": 1717,
+      "signature": "|_action, args|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_commands",
+        "apply_arguments",
+        "apply_range",
+        "act_on_range",
+        "select_range",
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v",
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "source_line": 1718,
+      "signature": "|length|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_commands",
+        "apply_arguments",
+        "apply_range",
+        "act_on_range",
+        "select_range",
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v",
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "source_line": 1735,
+      "signature": "|_, range|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_commands",
+        "apply_arguments",
+        "apply_range",
+        "act_on_range",
+        "select_range",
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v",
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "source_line": 1748,
+      "signature": "|_, args|",
+      "status": "translated",
+      "v_symbols": [
+        "generate_commands",
+        "apply_arguments",
+        "apply_range",
+        "act_on_range",
+        "select_range",
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v",
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "source_line": 1787,
+      "signature": "||",
+      "status": "translated",
+      "v_symbols": [
+        "commands"
+      ],
+      "v_files": [
+        "vimcommand/registry.v"
+      ]
+    },
+    {
+      "source_line": 1814,
+      "signature": "|count|",
+      "status": "translated",
+      "v_symbols": [
+        "wrap_count"
+      ],
+      "v_files": [
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "source_line": 1838,
+      "signature": "||",
+      "status": "translated",
+      "v_symbols": [
+        "command_interceptor",
+        "set_interceptor",
+        "immediate_intercept",
+        "ready_intercept",
+        "poll_interceptor",
+        "generate_filename_completions"
+      ],
+      "v_files": [
+        "vimcommand/completion.v"
+      ]
+    },
+    {
+      "source_line": 1879,
+      "signature": "|char|",
+      "status": "translated",
+      "v_symbols": [
+        "command_interceptor",
+        "set_interceptor",
+        "immediate_intercept",
+        "ready_intercept",
+        "poll_interceptor",
+        "generate_filename_completions"
+      ],
+      "v_files": [
+        "vimcommand/completion.v"
+      ]
+    },
+    {
+      "source_line": 1898,
+      "signature": "|command|",
+      "status": "translated",
+      "v_symbols": [
+        "command_interceptor",
+        "set_interceptor",
+        "immediate_intercept",
+        "ready_intercept",
+        "poll_interceptor",
+        "generate_filename_completions"
+      ],
+      "v_files": [
+        "vimcommand/completion.v"
+      ]
+    },
+    {
+      "source_line": 1928,
+      "signature": "|(idx, command)|",
+      "status": "translated",
+      "v_symbols": [
+        "command_interceptor",
+        "set_interceptor",
+        "immediate_intercept",
+        "ready_intercept",
+        "poll_interceptor",
+        "generate_filename_completions"
+      ],
+      "v_files": [
+        "vimcommand/completion.v"
+      ]
+    },
+    {
+      "source_line": 1971,
+      "signature": "async move |cx|",
+      "status": "translated",
+      "v_symbols": [
+        "command_interceptor",
+        "set_interceptor",
+        "immediate_intercept",
+        "ready_intercept",
+        "poll_interceptor",
+        "generate_filename_completions"
+      ],
+      "v_files": [
+        "vimcommand/completion.v"
+      ]
+    },
+    {
+      "source_line": 1999,
+      "signature": "|&pos|",
+      "status": "translated",
+      "v_symbols": [
+        "command_interceptor",
+        "set_interceptor",
+        "immediate_intercept",
+        "ready_intercept",
+        "poll_interceptor",
+        "generate_filename_completions"
+      ],
+      "v_files": [
+        "vimcommand/completion.v"
+      ]
+    },
+    {
+      "source_line": 2004,
+      "signature": "|cx|",
+      "status": "translated",
+      "v_symbols": [
+        "command_interceptor",
+        "set_interceptor",
+        "immediate_intercept",
+        "ready_intercept",
+        "poll_interceptor",
+        "generate_filename_completions"
+      ],
+      "v_files": [
+        "vimcommand/completion.v"
+      ]
+    },
+    {
+      "source_line": 2077,
+      "signature": "|char|",
+      "status": "translated",
+      "v_symbols": [
+        "parse_matching_lines",
+        "unicode_space"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "source_line": 2091,
+      "signature": "|c|",
+      "status": "translated",
+      "v_symbols": [
+        "parse_matching_lines",
+        "unicode_space"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "source_line": 2112,
+      "signature": "'(' ||",
+      "status": "translated",
+      "v_symbols": [
+        "parse_matching_lines",
+        "unicode_space"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/parser.v"
+      ]
+    },
+    {
+      "source_line": 2123,
+      "signature": "|vim, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2133,
+      "signature": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2150,
+      "signature": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2170,
+      "signature": "|pane, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2173,
+      "signature": "|search_bar, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2188,
+      "signature": "|_, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2194,
+      "signature": "async move |editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2204,
+      "signature": "|(regex, should_match)|",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2222,
+      "signature": "|editor, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2226,
+      "signature": "|anchor|",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2227,
+      "signature": "|anchor|",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2236,
+      "signature": "|point|",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2242,
+      "signature": "|s|",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2243,
+      "signature": "|map|",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2246,
+      "signature": "|point|",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2252,
+      "signature": "move |editor, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2260,
+      "signature": "|s|",
+      "status": "translated",
+      "v_symbols": [
+        "run_matching_lines",
+        "compile_regex",
+        "matching_line_offsets",
+        "finish_global_match",
+        "finish_deferred",
+        "target_alive"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2286,
+      "signature": "|_, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "cancel_running_command"
+      ],
+      "v_files": [
+        "vimcommand/editor.v"
+      ]
+    },
+    {
+      "source_line": 2287,
+      "signature": "|editor, _window, _cx|",
+      "status": "translated",
+      "v_symbols": [
+        "cancel_running_command"
+      ],
+      "v_files": [
+        "vimcommand/editor.v"
+      ]
+    },
+    {
+      "source_line": 2317,
+      "signature": "|_, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "prepare_shell_command"
+      ],
+      "v_files": [
+        "vimcommand/editor.v"
+      ]
+    },
+    {
+      "source_line": 2350,
+      "signature": "|_, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "shell_command_motion"
+      ],
+      "v_files": [
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2360,
+      "signature": "|s|",
+      "status": "translated",
+      "v_symbols": [
+        "shell_command_motion"
+      ],
+      "v_files": [
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2376,
+      "signature": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "shell_command_motion"
+      ],
+      "v_files": [
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2393,
+      "signature": "|_, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "shell_command_object"
+      ],
+      "v_files": [
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2402,
+      "signature": "|s|",
+      "status": "translated",
+      "v_symbols": [
+        "shell_command_object"
+      ],
+      "v_files": [
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2415,
+      "signature": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "shell_command_object"
+      ],
+      "v_files": [
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2450,
+      "signature": "|workspace, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_shell",
+        "finish_shell_prepare",
+        "finish_shell_output",
+        "finish_terminal_status",
+        "finish_stdin_write",
+        "utf8_lossy",
+        "poll_runtime",
+        "poll_one",
+        "task_cancelled",
+        "pending_poll",
+        "pending_from_reply"
+      ],
+      "v_files": [
+        "vimcommand/runtime.v",
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2498,
+      "signature": "|vim, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_shell",
+        "finish_shell_prepare",
+        "finish_shell_output",
+        "finish_terminal_status",
+        "finish_stdin_write",
+        "utf8_lossy",
+        "poll_runtime",
+        "poll_one",
+        "task_cancelled",
+        "pending_poll",
+        "pending_from_reply"
+      ],
+      "v_files": [
+        "vimcommand/runtime.v",
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2525,
+      "signature": "|cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_shell",
+        "finish_shell_prepare",
+        "finish_shell_output",
+        "finish_terminal_status",
+        "finish_stdin_write",
+        "utf8_lossy",
+        "poll_runtime",
+        "poll_one",
+        "task_cancelled",
+        "pending_poll",
+        "pending_from_reply"
+      ],
+      "v_files": [
+        "vimcommand/runtime.v",
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2537,
+      "signature": "|project, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_shell",
+        "finish_shell_prepare",
+        "finish_shell_output",
+        "finish_terminal_status",
+        "finish_stdin_write",
+        "utf8_lossy",
+        "poll_runtime",
+        "poll_one",
+        "task_cancelled",
+        "pending_poll",
+        "pending_from_reply"
+      ],
+      "v_files": [
+        "vimcommand/runtime.v",
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2541,
+      "signature": "async move |vim, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_shell",
+        "finish_shell_prepare",
+        "finish_shell_output",
+        "finish_terminal_status",
+        "finish_stdin_write",
+        "utf8_lossy",
+        "poll_runtime",
+        "poll_one",
+        "task_cancelled",
+        "pending_poll",
+        "pending_from_reply"
+      ],
+      "v_files": [
+        "vimcommand/runtime.v",
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2555,
+      "signature": "|vim, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_shell",
+        "finish_shell_prepare",
+        "finish_shell_output",
+        "finish_terminal_status",
+        "finish_stdin_write",
+        "utf8_lossy",
+        "poll_runtime",
+        "poll_one",
+        "task_cancelled",
+        "pending_poll",
+        "pending_from_reply"
+      ],
+      "v_files": [
+        "vimcommand/runtime.v",
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2580,
+      "signature": "|vim, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_shell",
+        "finish_shell_prepare",
+        "finish_shell_output",
+        "finish_terminal_status",
+        "finish_stdin_write",
+        "utf8_lossy",
+        "poll_runtime",
+        "poll_one",
+        "task_cancelled",
+        "pending_poll",
+        "pending_from_reply"
+      ],
+      "v_files": [
+        "vimcommand/runtime.v",
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2596,
+      "signature": "|vim, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_shell",
+        "finish_shell_prepare",
+        "finish_shell_output",
+        "finish_terminal_status",
+        "finish_stdin_write",
+        "utf8_lossy",
+        "poll_runtime",
+        "poll_one",
+        "task_cancelled",
+        "pending_poll",
+        "pending_from_reply"
+      ],
+      "v_files": [
+        "vimcommand/runtime.v",
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2597,
+      "signature": "|_, editor, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_shell",
+        "finish_shell_prepare",
+        "finish_shell_output",
+        "finish_terminal_status",
+        "finish_stdin_write",
+        "utf8_lossy",
+        "poll_runtime",
+        "poll_one",
+        "task_cancelled",
+        "pending_poll",
+        "pending_from_reply"
+      ],
+      "v_files": [
+        "vimcommand/runtime.v",
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2598,
+      "signature": "|editor, window, cx|",
+      "status": "translated",
+      "v_symbols": [
+        "run_shell",
+        "finish_shell_prepare",
+        "finish_shell_output",
+        "finish_terminal_status",
+        "finish_stdin_write",
+        "utf8_lossy",
+        "poll_runtime",
+        "poll_one",
+        "task_cancelled",
+        "pending_poll",
+        "pending_from_reply"
+      ],
+      "v_files": [
+        "vimcommand/runtime.v",
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2601,
+      "signature": "|s|",
+      "status": "translated",
+      "v_symbols": [
+        "run_shell",
+        "finish_shell_prepare",
+        "finish_shell_output",
+        "finish_terminal_status",
+        "finish_stdin_write",
+        "utf8_lossy",
+        "poll_runtime",
+        "poll_one",
+        "task_cancelled",
+        "pending_poll",
+        "pending_from_reply"
+      ],
+      "v_files": [
+        "vimcommand/runtime.v",
+        "vimcommand/shell.v"
+      ]
+    }
+  ],
+  "async_blocks": [
+    {
+      "source_line": 1116,
+      "kind": "async_block",
+      "status": "translated",
+      "captures": [
+        "directory receiver",
+        "relative parent path"
+      ],
+      "ownership": "InterceptTask owns the native directory receiver and parent path while the Host executor remains live; workspace is only upgraded for starting listing.",
+      "v_symbols": [
+        "generate_filename_completions",
+        "poll_interceptor"
+      ],
+      "v_files": [
+        "vimcommand/completion.v"
+      ]
+    },
+    {
+      "source_line": 2196,
+      "kind": "async_block",
+      "status": "translated",
+      "captures": [
+        "snapshot",
+        "point range",
+        "row",
+        "compiled regexes"
+      ],
+      "ownership": "Owned snapshot and regex owners feed the chunk accumulator and synthetic newline; matching anchors retain snapshot revision for later resolution.",
+      "v_symbols": [
+        "matching_line_offsets",
+        "finish_global_match"
+      ],
+      "v_files": [
+        "vimcommand/matching.v"
+      ]
+    },
+    {
+      "source_line": 2477,
+      "kind": "async_block",
+      "status": "translated",
+      "captures": [
+        "terminal status receiver"
+      ],
+      "ownership": "The terminal status continuation owns its native receiver and Host executor independently of the originating Vim/workspace lifetime.",
+      "v_symbols": [
+        "run_shell",
+        "finish_terminal_status"
+      ],
+      "v_files": [
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2566,
+      "kind": "async_block",
+      "status": "translated",
+      "captures": [
+        "stdin",
+        "snapshot",
+        "point range"
+      ],
+      "ownership": "Detached stdin continuation independently owns stdin, text snapshot and Host executor through write and flush, even after the outer command is cancelled.",
+      "v_symbols": [
+        "finish_shell_prepare",
+        "finish_stdin_write"
+      ],
+      "v_files": [
+        "vimcommand/shell.v"
+      ]
+    }
+  ],
+  "move_capture_ownership": [
+    {
+      "source_line": 146,
+      "kind": "closure",
+      "status": "translated",
+      "captures": [
+        "query borrow"
+      ],
+      "ownership": "Synchronous iterator predicate borrows the query while collecting owned option values.",
+      "v_symbols": [
+        "option_possibilities"
+      ],
+      "v_files": [
+        "vimcommand/options.v"
+      ]
+    },
+    {
+      "source_line": 445,
+      "kind": "async_closure",
+      "status": "translated",
+      "captures": [
+        "prompt receiver",
+        "filename",
+        "text snapshot",
+        "path style",
+        "line ending",
+        "encoding",
+        "BOM flag",
+        "weak worktree"
+      ],
+      "ownership": "Continuation owns copied text and metadata, the optional native receiver, and the Host executor; worktree upgrade is weak and prompt cancellation skips the write.",
+      "v_symbols": [
+        "run_save_range",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 524,
+      "kind": "async_closure",
+      "status": "translated",
+      "captures": [
+        "prompt receiver",
+        "project",
+        "project path",
+        "weak editor"
+      ],
+      "ownership": "Continuation owns project/worktree leases and path, but only a Weak editor; a cancelled/error prompt or dead editor cannot start save-as.",
+      "v_symbols": [
+        "run_save",
+        "finish_save"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 733,
+      "kind": "async_closure",
+      "status": "translated",
+      "captures": [
+        "load receiver",
+        "text prefix",
+        "edit anchors",
+        "EOF flag",
+        "weak editor"
+      ],
+      "ownership": "Continuation owns text and the pending receiver; its Weak editor does not prolong editor lifetime. A load failure logs and continues the source edit flow.",
+      "v_symbols": [
+        "run_read",
+        "finish_read"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 817,
+      "kind": "async_closure",
+      "status": "translated",
+      "captures": [
+        "keystroke receiver",
+        "range/override flags",
+        "weak Vim"
+      ],
+      "ownership": "The keystroke receiver and Host executor are retained until completion; Vim is weak and editor updates precede mode and history postprocessing.",
+      "v_symbols": [
+        "run_normal",
+        "finish_normal"
+      ],
+      "v_files": [
+        "vimcommand/actions.v"
+      ]
+    },
+    {
+      "source_line": 954,
+      "kind": "deferred_closure",
+      "status": "translated",
+      "captures": [
+        "saved selection anchors",
+        "range",
+        "weak Vim"
+      ],
+      "ownership": "Deferred owning continuation runs on a later executor turn after dispatch and restores saved anchors or the range start.",
+      "v_symbols": [
+        "run_with_range",
+        "finish_deferred"
+      ],
+      "v_files": [
+        "vimcommand/actions.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 1116,
+      "kind": "async_block",
+      "status": "translated",
+      "captures": [
+        "directory receiver",
+        "relative parent path"
+      ],
+      "ownership": "InterceptTask owns the native directory receiver and parent path while the Host executor remains live; workspace is only upgraded for starting listing.",
+      "v_symbols": [
+        "generate_filename_completions",
+        "poll_interceptor"
+      ],
+      "v_files": [
+        "vimcommand/completion.v"
+      ]
+    },
+    {
+      "source_line": 1971,
+      "kind": "async_closure",
+      "status": "translated",
+      "captures": [
+        "filename receiver",
+        "initial results",
+        "parsed query",
+        "display text",
+        "highlight positions",
+        "command index",
+        "App executor"
+      ],
+      "ownership": "InterceptTask retains independent owned results, query, registry and Host executor through directory and fuzzy phases, then reparses each result in source order.",
+      "v_symbols": [
+        "command_interceptor",
+        "poll_interceptor"
+      ],
+      "v_files": [
+        "vimcommand/completion.v"
+      ]
+    },
+    {
+      "source_line": 2194,
+      "kind": "async_closure",
+      "status": "translated",
+      "captures": [
+        "snapshot",
+        "regexes",
+        "inner action",
+        "range",
+        "weak editor"
+      ],
+      "ownership": "Continuation owns snapshot, regex leases and action across the background phase; editor remains weak and returned anchors are validity-filtered before dispatch.",
+      "v_symbols": [
+        "run_matching_lines",
+        "finish_global_match"
+      ],
+      "v_files": [
+        "vimcommand/matching.v"
+      ]
+    },
+    {
+      "source_line": 2196,
+      "kind": "async_block",
+      "status": "translated",
+      "captures": [
+        "snapshot",
+        "point range",
+        "row",
+        "compiled regexes"
+      ],
+      "ownership": "Owned snapshot and regex owners feed the chunk accumulator and synthetic newline; matching anchors retain snapshot revision for later resolution.",
+      "v_symbols": [
+        "matching_line_offsets",
+        "finish_global_match"
+      ],
+      "v_files": [
+        "vimcommand/matching.v"
+      ]
+    },
+    {
+      "source_line": 2252,
+      "kind": "deferred_closure",
+      "status": "translated",
+      "captures": [
+        "weak editor"
+      ],
+      "ownership": "A later executor turn collapses to the newest selection and closes the transaction after dispatch.",
+      "v_symbols": [
+        "finish_global_match",
+        "finish_deferred"
+      ],
+      "v_files": [
+        "vimcommand/matching.v",
+        "vimcommand/runtime.v"
+      ]
+    },
+    {
+      "source_line": 2477,
+      "kind": "async_block",
+      "status": "translated",
+      "captures": [
+        "terminal status receiver"
+      ],
+      "ownership": "The terminal status continuation owns its native receiver and Host executor independently of the originating Vim/workspace lifetime.",
+      "v_symbols": [
+        "run_shell",
+        "finish_terminal_status"
+      ],
+      "v_files": [
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2541,
+      "kind": "async_closure",
+      "status": "translated",
+      "captures": [
+        "process factory receiver",
+        "snapshot",
+        "edit anchors",
+        "read/EOF flags",
+        "weak Vim"
+      ],
+      "ownership": "Vim retains cancellation control; output continuations retain only Weak control and Weak Vim, plus owning native receiver/process captures. Cancelled control prevents stale edits.",
+      "v_symbols": [
+        "run_shell",
+        "finish_shell_prepare",
+        "finish_shell_output"
+      ],
+      "v_files": [
+        "vimcommand/shell.v"
+      ]
+    },
+    {
+      "source_line": 2566,
+      "kind": "async_block",
+      "status": "translated",
+      "captures": [
+        "stdin",
+        "snapshot",
+        "point range"
+      ],
+      "ownership": "Detached stdin continuation independently owns stdin, text snapshot and Host executor through write and flush, even after the outer command is cancelled.",
+      "v_symbols": [
+        "finish_shell_prepare",
+        "finish_stdin_write"
+      ],
+      "v_files": [
+        "vimcommand/shell.v"
+      ]
+    }
+  ],
+  "command_registry": [
+    {
+      "source_line": 1432,
+      "kind": "new",
+      "prefix": "w",
+      "suffix": "rite",
+      "v_order": 0,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1463,
+      "kind": "new",
+      "prefix": "e",
+      "suffix": "dit",
+      "v_order": 1,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1466,
+      "kind": "new",
+      "prefix": "r",
+      "suffix": "ead",
+      "v_order": 2,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1487,
+      "kind": "new",
+      "prefix": "sp",
+      "suffix": "lit",
+      "v_order": 3,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1498,
+      "kind": "new",
+      "prefix": "vs",
+      "suffix": "plit",
+      "v_order": 4,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1509,
+      "kind": "new",
+      "prefix": "tabe",
+      "suffix": "dit",
+      "v_order": 5,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1511,
+      "kind": "new",
+      "prefix": "tabnew",
+      "suffix": "",
+      "v_order": 6,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1513,
+      "kind": "new",
+      "prefix": "q",
+      "suffix": "uit",
+      "v_order": 7,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1524,
+      "kind": "new",
+      "prefix": "wq",
+      "suffix": "",
+      "v_order": 8,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1535,
+      "kind": "new",
+      "prefix": "x",
+      "suffix": "it",
+      "v_order": 9,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1546,
+      "kind": "new",
+      "prefix": "exi",
+      "suffix": "t",
+      "v_order": 10,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1557,
+      "kind": "new",
+      "prefix": "up",
+      "suffix": "date",
+      "v_order": 11,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1563,
+      "kind": "new",
+      "prefix": "wa",
+      "suffix": "ll",
+      "v_order": 12,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1572,
+      "kind": "new",
+      "prefix": "qa",
+      "suffix": "ll",
+      "v_order": 13,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1581,
+      "kind": "new",
+      "prefix": "quita",
+      "suffix": "ll",
+      "v_order": 14,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1590,
+      "kind": "new",
+      "prefix": "xa",
+      "suffix": "ll",
+      "v_order": 15,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1599,
+      "kind": "new",
+      "prefix": "wqa",
+      "suffix": "ll",
+      "v_order": 16,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1608,
+      "kind": "new",
+      "prefix": "cq",
+      "suffix": "uit",
+      "v_order": 17,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1609,
+      "kind": "new",
+      "prefix": "bd",
+      "suffix": "elete",
+      "v_order": 18,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1620,
+      "kind": "new",
+      "prefix": "norm",
+      "suffix": "al",
+      "v_order": 19,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1643,
+      "kind": "new",
+      "prefix": "bn",
+      "suffix": "ext",
+      "v_order": 20,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1644,
+      "kind": "new",
+      "prefix": "bN",
+      "suffix": "ext",
+      "v_order": 21,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1645,
+      "kind": "new",
+      "prefix": "bp",
+      "suffix": "revious",
+      "v_order": 22,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1649,
+      "kind": "new",
+      "prefix": "bf",
+      "suffix": "irst",
+      "v_order": 23,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1650,
+      "kind": "new",
+      "prefix": "br",
+      "suffix": "ewind",
+      "v_order": 24,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1651,
+      "kind": "new",
+      "prefix": "bl",
+      "suffix": "ast",
+      "v_order": 25,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1652,
+      "kind": "str",
+      "prefix": "buffers",
+      "suffix": "",
+      "v_order": 26,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1653,
+      "kind": "str",
+      "prefix": "ls",
+      "suffix": "",
+      "v_order": 27,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1654,
+      "kind": "new",
+      "prefix": "new",
+      "suffix": "",
+      "v_order": 28,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1655,
+      "kind": "new",
+      "prefix": "vne",
+      "suffix": "w",
+      "v_order": 29,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1656,
+      "kind": "new",
+      "prefix": "tabn",
+      "suffix": "ext",
+      "v_order": 30,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1657,
+      "kind": "new",
+      "prefix": "tabp",
+      "suffix": "revious",
+      "v_order": 31,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1661,
+      "kind": "new",
+      "prefix": "tabN",
+      "suffix": "ext",
+      "v_order": 32,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1662,
+      "kind": "new",
+      "prefix": "tabc",
+      "suffix": "lose",
+      "v_order": 33,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1669,
+      "kind": "new",
+      "prefix": "tabo",
+      "suffix": "nly",
+      "v_order": 34,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1680,
+      "kind": "new",
+      "prefix": "on",
+      "suffix": "ly",
+      "v_order": 35,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1689,
+      "kind": "str",
+      "prefix": "cl",
+      "suffix": "ist",
+      "v_order": 36,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1690,
+      "kind": "new",
+      "prefix": "cc",
+      "suffix": "",
+      "v_order": 37,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1691,
+      "kind": "new",
+      "prefix": "ll",
+      "suffix": "",
+      "v_order": 38,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1692,
+      "kind": "new",
+      "prefix": "cn",
+      "suffix": "ext",
+      "v_order": 39,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1694,
+      "kind": "new",
+      "prefix": "cp",
+      "suffix": "revious",
+      "v_order": 40,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1699,
+      "kind": "new",
+      "prefix": "cN",
+      "suffix": "ext",
+      "v_order": 41,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1704,
+      "kind": "new",
+      "prefix": "lp",
+      "suffix": "revious",
+      "v_order": 42,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1709,
+      "kind": "new",
+      "prefix": "lN",
+      "suffix": "ext",
+      "v_order": 43,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1714,
+      "kind": "new",
+      "prefix": "j",
+      "suffix": "oin",
+      "v_order": 44,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1715,
+      "kind": "new",
+      "prefix": "reflow",
+      "suffix": "",
+      "v_order": 45,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1724,
+      "kind": "new",
+      "prefix": "fo",
+      "suffix": "ld",
+      "v_order": 46,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1725,
+      "kind": "new",
+      "prefix": "foldo",
+      "suffix": "pen",
+      "v_order": 47,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1728,
+      "kind": "new",
+      "prefix": "foldc",
+      "suffix": "lose",
+      "v_order": 48,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1731,
+      "kind": "new",
+      "prefix": "dif",
+      "suffix": "fupdate",
+      "v_order": 49,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1733,
+      "kind": "str",
+      "prefix": "rev",
+      "suffix": "ert",
+      "v_order": 50,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1734,
+      "kind": "new",
+      "prefix": "d",
+      "suffix": "elete",
+      "v_order": 51,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1735,
+      "kind": "new",
+      "prefix": "y",
+      "suffix": "ank",
+      "v_order": 52,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1743,
+      "kind": "new",
+      "prefix": "reg",
+      "suffix": "isters",
+      "v_order": 53,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1744,
+      "kind": "new",
+      "prefix": "di",
+      "suffix": "splay",
+      "v_order": 54,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1745,
+      "kind": "new",
+      "prefix": "marks",
+      "suffix": "",
+      "v_order": 55,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1746,
+      "kind": "new",
+      "prefix": "delm",
+      "suffix": "arks",
+      "v_order": 56,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1749,
+      "kind": "new",
+      "prefix": "sor",
+      "suffix": "t",
+      "v_order": 57,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1752,
+      "kind": "new",
+      "prefix": "sort i",
+      "suffix": "",
+      "v_order": 58,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1755,
+      "kind": "str",
+      "prefix": "E",
+      "suffix": "xplore",
+      "v_order": 59,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1756,
+      "kind": "str",
+      "prefix": "H",
+      "suffix": "explore",
+      "v_order": 60,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1757,
+      "kind": "str",
+      "prefix": "L",
+      "suffix": "explore",
+      "v_order": 61,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1758,
+      "kind": "str",
+      "prefix": "S",
+      "suffix": "explore",
+      "v_order": 62,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1759,
+      "kind": "str",
+      "prefix": "Ve",
+      "suffix": "xplore",
+      "v_order": 63,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1760,
+      "kind": "str",
+      "prefix": "te",
+      "suffix": "rm",
+      "v_order": 64,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1761,
+      "kind": "str",
+      "prefix": "T",
+      "suffix": "erm",
+      "v_order": 65,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1762,
+      "kind": "str",
+      "prefix": "C",
+      "suffix": "ollab",
+      "v_order": 66,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1763,
+      "kind": "str",
+      "prefix": "A",
+      "suffix": "I",
+      "v_order": 67,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1764,
+      "kind": "str",
+      "prefix": "G",
+      "suffix": "it",
+      "v_order": 68,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1765,
+      "kind": "str",
+      "prefix": "D",
+      "suffix": "ebug",
+      "v_order": 69,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1766,
+      "kind": "new",
+      "prefix": "noh",
+      "suffix": "lsearch",
+      "v_order": 70,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1767,
+      "kind": "new",
+      "prefix": "$",
+      "suffix": "",
+      "v_order": 71,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1768,
+      "kind": "new",
+      "prefix": "%",
+      "suffix": "",
+      "v_order": 72,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1769,
+      "kind": "new",
+      "prefix": "0",
+      "suffix": "",
+      "v_order": 73,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1770,
+      "kind": "new",
+      "prefix": "ex",
+      "suffix": "",
+      "v_order": 74,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1771,
+      "kind": "new",
+      "prefix": "cpp",
+      "suffix": "link",
+      "v_order": 75,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1772,
+      "kind": "str",
+      "prefix": "opt",
+      "suffix": "ions",
+      "v_order": 76,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1773,
+      "kind": "str",
+      "prefix": "map",
+      "suffix": "",
+      "v_order": 77,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    },
+    {
+      "source_line": 1774,
+      "kind": "new",
+      "prefix": "h",
+      "suffix": "elp",
+      "v_order": 78,
+      "v_symbols": [
+        "generate_commands"
+      ]
+    }
+  ],
+  "ownership_adaptations": {
+    "private_builders": "Consuming Command values; independent outgoing clones avoid partial-transfer cleanup defects.",
+    "actions": "Owned flattened wrapper chains; exhaustive local payloads and delegated dynamic App action construction.",
+    "borrows": "Readers borrow whole owners; source mutations use exclusive mut parameters.",
+    "tasks": "Runtime and InterceptTask own every continuation capture and an Arc-retained Host executor. Entity targets remain Weak leases. Pending native task receivers are owning values.",
+    "cancellation": "Vim owns shell task control; replacing/clearing it releases control, and pending output continuation checks its weak control before editing. Detached stdin owns its snapshot and handle separately.",
+    "optional_owners": "Zero-or-one owner arrays and explicit owned aggregate wrappers.",
+    "compiled_regexes": "Arc native resources owned until global-match continuation finishes; no unowned numeric handles.",
+    "native_dependency_policy": "Unimplemented sibling/native services return explicit errors. Successful native replies must obey documented ownership, pending and metadata contracts."
+  }
+}

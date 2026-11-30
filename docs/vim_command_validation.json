@@ -1,0 +1,537 @@
+{
+  "rank": 70,
+  "module": "vimcommand",
+  "status": "passed",
+  "validated_at_utc": "2026-11-30T19:08:56.467050+00:00",
+  "source": {
+    "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "path": "crates/vim/src/command.rs",
+    "sha256": "13ec6dffb72a9f707c44edaedcde268d8e6a173a7c1b159f099c3f3c6f020f50",
+    "license": "GPL-3.0-or-later",
+    "production_lines": [
+      1,
+      2620
+    ],
+    "production_bodies": 43,
+    "production_comments": 46,
+    "production_macros": 33,
+    "action_callbacks": 17,
+    "closure_expressions": 171,
+    "async_blocks_without_parameters": 4,
+    "explicit_move_capture_ownership_records": 14,
+    "ordered_commands": 79,
+    "excluded_inline_tests": [
+      2621,
+      3790
+    ]
+  },
+  "compiler": {
+    "commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+    "binary": "../v/v_ownership",
+    "sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+    "ownership_document_sha256": "a4529731125578331ba9428c4a22691b96b7f1a70f6bd4c8292948a717bbf1fd",
+    "formatter": "../v/v",
+    "formatter_sha256": "1870bab64cb36f32af6f21e87193dca9287953103c3a45d5f5c90dc7777bb950"
+  },
+  "commands": {
+    "source_audit": "python3 scripts/record_vim_command_translation.py ../upstream/crates/vim/src/command.rs",
+    "native": "TMPDIR=/home/agent/.codex/skills/remote-skills/.tmp-zed-v-toolchain-2a6752597684/tmp ../v/v_ownership -ownership -enable-globals -nocache -no-parallel -path \"$PWD|@vlib|@vmodules\" -no-skip-unused -shared -o build/vim_command/libvimcommand.so vimcommand",
+    "check": "../v/v_ownership -ownership -enable-globals -nocache -no-parallel -path \"$PWD|@vlib|@vmodules\" -check -shared vimcommand",
+    "behavior": "V_COMPILER=../v/v_ownership TMPDIR=/home/agent/.codex/skills/remote-skills/.tmp-zed-v-toolchain-2a6752597684/tmp bash scripts/test_vim_command.sh",
+    "ownership": "V_COMPILER=../v/v_ownership TMPDIR=/home/agent/.codex/skills/remote-skills/.tmp-zed-v-toolchain-2a6752597684/tmp bash scripts/check_vim_command_ownership.sh",
+    "asan": "V_COMPILER=../v/v_ownership TMPDIR=/home/agent/.codex/skills/remote-skills/.tmp-zed-v-toolchain-2a6752597684/tmp bash scripts/sanitize_ranks_68_70_72.sh vimcommand",
+    "format": "../v/v fmt -verify vimcommand examples/vimcommand"
+  },
+  "native_build": {
+    "passed": true,
+    "complete": true,
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-path",
+      "$PWD|@vlib|@vmodules",
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "mapped_symbols_checked": 96,
+    "all_mapped_symbols": [
+      "act_on_range",
+      "action_descriptors",
+      "add_signed",
+      "anchor_point",
+      "apply_arguments",
+      "apply_native_reply",
+      "apply_range",
+      "buffer_range_all",
+      "cancel_running_command",
+      "command_args",
+      "command_bang",
+      "command_buffer_range",
+      "command_default_range",
+      "command_filename",
+      "command_interceptor",
+      "command_new",
+      "command_range",
+      "command_str",
+      "commands",
+      "compile_regex",
+      "delete_one_mark",
+      "dispatch_action",
+      "dispatch_native",
+      "finish_deferred",
+      "finish_global_match",
+      "finish_normal",
+      "finish_read",
+      "finish_save",
+      "finish_shell_output",
+      "finish_shell_prepare",
+      "finish_stdin_write",
+      "finish_terminal_status",
+      "generate_commands",
+      "generate_filename_completions",
+      "generate_positions",
+      "get_parsed_query",
+      "immediate_intercept",
+      "invalid_marks",
+      "join_path",
+      "matching_line_offsets",
+      "max_row",
+      "option_from",
+      "option_possibilities",
+      "option_possible_commands",
+      "option_to_string",
+      "palette",
+      "parse_command",
+      "parse_delete_marks",
+      "parse_matching_lines",
+      "parse_offset",
+      "parse_position",
+      "parse_range",
+      "parse_shell",
+      "parse_u32",
+      "pending_from_reply",
+      "pending_poll",
+      "poll_interceptor",
+      "poll_one",
+      "poll_runtime",
+      "position_buffer_row",
+      "prepare_shell_command",
+      "prompt",
+      "range_as_count",
+      "range_head",
+      "ready_intercept",
+      "register",
+      "relative_path",
+      "run_delete_marks",
+      "run_edit",
+      "run_goto",
+      "run_matching_lines",
+      "run_normal",
+      "run_options",
+      "run_read",
+      "run_save",
+      "run_save_range",
+      "run_shell",
+      "run_split",
+      "run_with_range",
+      "run_yank",
+      "saturating_i32_add",
+      "saturating_u32_add",
+      "save_active",
+      "select_range",
+      "set_interceptor",
+      "shell_command_motion",
+      "shell_command_object",
+      "switch_normal",
+      "target_alive",
+      "task_cancelled",
+      "unicode_space",
+      "utf8_lossy",
+      "wrap_count",
+      "wrapped_action_clone",
+      "wrapped_action_deref",
+      "wrapped_action_eq"
+    ],
+    "defined_module_symbols": 146,
+    "missing_symbols": []
+  },
+  "behavior": {
+    "passed": true,
+    "test_groups": 29,
+    "tests": [
+      "test_range_parser_saturation_unicode_and_consumed_invalid_quote",
+      "test_range_resolution_optional_nonlinear_mapping_marks_and_order",
+      "test_options_aliases_literal_spaces_and_duplicate_suggestions",
+      "test_command_registry_queries_arguments_ranges_and_bangs",
+      "test_positions_are_utf8_byte_offsets",
+      "test_interception_special_precedence_and_matching_parse",
+      "test_completion_pending_fuzzy_positions_and_context_lifetime",
+      "test_options_and_marks_apply_atomically_on_validation_failure",
+      "test_with_range_deferred_restore_and_count_dispatch",
+      "test_save_partial_guards_and_deferred_worktree_write",
+      "test_save_prompt_cancellation_and_editor_lifetime",
+      "test_read_above_first_eof_and_load_error_edit_flow",
+      "test_normal_override_priority_and_deferred_mode_cleanup",
+      "test_global_matching_chunk_join_synthetic_newline_and_invalid_anchors",
+      "test_shell_preparation_escaping_and_previous_command",
+      "test_shell_filter_output_order_newline_and_exact_resources",
+      "test_shell_cancel_keeps_detached_stdin_and_prevents_stale_edit",
+      "test_shell_factory_and_spawn_failure_highlight_difference",
+      "test_terminal_payload_and_detached_host_lifetime",
+      "test_motion_and_object_prompt_end_row_difference",
+      "test_utf8_lossy_matches_invalid_prefix_groups",
+      "test_missing_dependencies_report_explicit_errors",
+      "test_normal_native_edits_and_normal_before_cursor_are_applied_before_history",
+      "test_with_range_restores_saved_anchor_after_prefix_edit",
+      "test_detached_partial_write_keeps_host_and_weak_worktree_semantics",
+      "test_read_continuation_does_not_keep_editor_alive",
+      "test_global_empty_synthetic_line_and_all_invalid_matches",
+      "test_shell_read_eof_and_output_failure_cancel",
+      "test_final_native_release_balance"
+    ],
+    "native_lifetime_batches": 29,
+    "native_acquisitions": 176,
+    "native_final_releases": 176,
+    "all_native_ids_checked": true,
+    "native_id_capacity": 1024,
+    "batch_balances": [
+      {
+        "acquired": 0,
+        "released": 0
+      },
+      {
+        "acquired": 0,
+        "released": 0
+      },
+      {
+        "acquired": 6,
+        "released": 6
+      },
+      {
+        "acquired": 0,
+        "released": 0
+      },
+      {
+        "acquired": 0,
+        "released": 0
+      },
+      {
+        "acquired": 0,
+        "released": 0
+      },
+      {
+        "acquired": 2,
+        "released": 2
+      },
+      {
+        "acquired": 4,
+        "released": 4
+      },
+      {
+        "acquired": 7,
+        "released": 7
+      },
+      {
+        "acquired": 6,
+        "released": 6
+      },
+      {
+        "acquired": 7,
+        "released": 7
+      },
+      {
+        "acquired": 8,
+        "released": 8
+      },
+      {
+        "acquired": 8,
+        "released": 8
+      },
+      {
+        "acquired": 7,
+        "released": 7
+      },
+      {
+        "acquired": 8,
+        "released": 8
+      },
+      {
+        "acquired": 12,
+        "released": 12
+      },
+      {
+        "acquired": 12,
+        "released": 12
+      },
+      {
+        "acquired": 13,
+        "released": 13
+      },
+      {
+        "acquired": 11,
+        "released": 11
+      },
+      {
+        "acquired": 7,
+        "released": 7
+      },
+      {
+        "acquired": 8,
+        "released": 8
+      },
+      {
+        "acquired": 0,
+        "released": 0
+      },
+      {
+        "acquired": 0,
+        "released": 0
+      },
+      {
+        "acquired": 7,
+        "released": 7
+      },
+      {
+        "acquired": 6,
+        "released": 6
+      },
+      {
+        "acquired": 6,
+        "released": 6
+      },
+      {
+        "acquired": 7,
+        "released": 7
+      },
+      {
+        "acquired": 8,
+        "released": 8
+      },
+      {
+        "acquired": 16,
+        "released": 16
+      }
+    ],
+    "capture_lifetime_checks": [
+      {
+        "case": "drop originating Vim during partial worktree write",
+        "vim_final_releases_before_completion": 1,
+        "editor_final_releases_before_completion": 1,
+        "host_final_releases_before_completion": 0,
+        "host_final_releases_after_completion": 1,
+        "surviving_worktree_owner_retained": true
+      },
+      {
+        "case": "drop originating Vim/editor while read is pending",
+        "editor_final_releases_before_completion": 1,
+        "host_final_releases_before_completion": 0,
+        "host_final_releases_after_completion": 1,
+        "stale_editor_edit_prevented": true
+      },
+      {
+        "case": "drop completion context and workspace while completion is pending",
+        "host_final_releases_before_completion": 0,
+        "host_final_releases_after_task_drop": 1,
+        "directory_and_fuzzy_receiver_lifetimes_checked": true
+      },
+      {
+        "case": "cancel running shell while detached stdin is pending",
+        "stale_output_edit_prevented": true,
+        "stdin_and_snapshot_retained_through_write_and_flush": true,
+        "all_native_final_releases_exact": true
+      }
+    ]
+  },
+  "asan": {
+    "passed": true,
+    "behavior_output_matches_normal": true,
+    "native_acquisitions": 176,
+    "native_final_releases": 176,
+    "compiler": "gcc",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-path",
+      "$PWD|@vlib|@vmodules",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-g",
+      "-fsanitize=address",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-no-pie"
+    ],
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "reject_guarded_duplicate_free_diagnostics": true,
+    "scope": "Invalid accesses/frees; exact native owner counts checked separately. No full allocation leak audit."
+  },
+  "ownership": {
+    "passed": true,
+    "negative_checks": 6,
+    "exact_file_and_line_verified": true,
+    "positive_compiled_and_executed": true,
+    "record": "docs/vim_command_ownership_validation.json",
+    "known_accepted_borrow_escape_reproducer": "vimcommand/ownership_repros/borrow_escape_accepted.v.txt"
+  },
+  "source_audit": {
+    "passed": true,
+    "all_four_inventory_opt_ins": true,
+    "ordered_registry_matches_pinned_source": true,
+    "all_explicit_move_captures_documented": true,
+    "format_verify_passed": true,
+    "check_mode_passed": true,
+    "whole_production_source_reviewed": true
+  },
+  "binaries": {
+    "build/vim_command/libvimcommand.so": {
+      "sha256": "1acbf27f56a6bffb840d71c949e4e37dfbeef2daaf52447793a99ec0f9763e17",
+      "bytes": 1753128
+    },
+    "build/vim_command/behavior_test": {
+      "sha256": "79414cee6267f21fc05332202a287f81632d2a576eefaac312e555805eadacd0",
+      "bytes": 2345727
+    },
+    "build/sanitizers/vimcommand_behavior_test": {
+      "sha256": "9589b2a74c8fcb0ab69d43f43c03f82642da10f8141c99ac09cd6e1aaff593b3",
+      "bytes": 3884600
+    },
+    "build/vim_command/example": {
+      "sha256": "2a01f7d97dd5eaa172645dbfa273f6efa80627d129c00a3a7e6fc8c4d2d5874c",
+      "bytes": 708819
+    },
+    "build/vim_command/ownership/positive": {
+      "sha256": "f593010dea0e8fb0b86472473318c3cec929d63bef8fe3c345f2bab727587cf0",
+      "bytes": 756914
+    }
+  },
+  "logs": {
+    "build/vim_command/native.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/vim_command/check.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/vim_command/fmt_verify.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/vim_command/audit.log": {
+      "sha256": "24910b16876b9c7d65f0a3f81d741038fad3ec92b50ac24fa82f872315a6ad4c",
+      "bytes": 324
+    },
+    "build/vim_command/native_symbols.log": {
+      "sha256": "58c5f757add6592da5bb1f3dbf0d2af5f7edd2d8f42147a10d59cbb6da0aa33d",
+      "bytes": 126958
+    },
+    "build/vim_command/behavior_build_run.log": {
+      "sha256": "c9094ff951c2fbfa50128c9b4cc052ff36c6cf89ae9f4b5ac656921ee6523a24",
+      "bytes": 1174
+    },
+    "build/vim_command/behavior.log": {
+      "sha256": "09e4c3ccd276043e8d020b6290d0bcc82d4b34ec44d56a3d3ec7f3e9f8ef8331",
+      "bytes": 1141
+    },
+    "build/vim_command/sanitizer_build_run.log": {
+      "sha256": "c84f123da0b5783b13d2bbd7fdbbd0b5a32959d308b255d220a5df404f84bc03",
+      "bytes": 1191
+    },
+    "build/sanitizers/vimcommand_behavior_test.log": {
+      "sha256": "09e4c3ccd276043e8d020b6290d0bcc82d4b34ec44d56a3d3ec7f3e9f8ef8331",
+      "bytes": 1141
+    },
+    "build/vim_command/example_build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/vim_command/example.log": {
+      "sha256": "5fd86e2e6d5ff6254b235da7297df572a1e905c7f19e5116e001a6e51ebb442a",
+      "bytes": 62
+    },
+    "build/vim_command/ownership/positive_build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build/vim_command/ownership/positive.log": {
+      "sha256": "5655116f2afd6d954793b59b5cca17b7f24867969142ea6088b06bd43a314073",
+      "bytes": 45
+    },
+    "build/vim_command/ownership/action_move.log": {
+      "sha256": "15c697b80e2cb59588d77f69c7d75e7837936cbc119c4c71331587b51fc89155",
+      "bytes": 504
+    },
+    "build/vim_command/ownership/command_builder_move.log": {
+      "sha256": "ee6be36d4eb66d862e237cc16bde8c6c754457a222eb342d88081cd865547b04",
+      "bytes": 599
+    },
+    "build/vim_command/ownership/live_borrow.log": {
+      "sha256": "8cf6294fe7211f4e595dbc505dfc157e49eeb7717871b1a2c46b4f337a7779ce",
+      "bytes": 810
+    },
+    "build/vim_command/ownership/reassign_borrow.log": {
+      "sha256": "a3f4c884c1ab2bd4f103e270edb1b02dbb2ebbac36e956fa2f95b4252b02e2fd",
+      "bytes": 441
+    },
+    "build/vim_command/ownership/lease_move.log": {
+      "sha256": "4bd7176849d90efa54f13b52ab36cea108eb39460957323fde82deeb9cf889af",
+      "bytes": 437
+    },
+    "build/vim_command/ownership/task_move.log": {
+      "sha256": "13e4d3a9621d945442aaf97f352c27b243a6f7152cd3ed8df476ba5a1594fd64",
+      "bytes": 456
+    }
+  },
+  "v_sources": {
+    "examples/vimcommand/main.v": "fd204eb3c382d6fcb2878662abd809f8463d9d5f6ef7a8a15dcf055a0e62ac58",
+    "vimcommand/actions.v": "5ba518aa0108d37a83f7416b1d287f7e900a28084430603d508d1f6dfb37bb0a",
+    "vimcommand/behavior_test.v": "914f320a156e56a3d7b3464ca809066561e2d76573e7d4afef5e76df6653f252",
+    "vimcommand/completion.v": "be986ccd48b44daf7ac0a1e27e41a3e9a6f3f06621a2fa22f3dd8798ca5adbfc",
+    "vimcommand/editor.v": "e0659bedff57522a622c2132e370a9d4a67da034c27002f9b38d76d093fab5f4",
+    "vimcommand/matching.v": "d2d97bd6fdcc8b27ddca250af3042a851d23e130d58eb29a92694c6667b2733b",
+    "vimcommand/options.v": "dee2d032d93c9e3dcef3b169cd5c92e747c6892917d140464a6160046a7306c1",
+    "vimcommand/parser.v": "39c1e559e62e409e0795700a51ec5a15db2d59630130ca57e073a916582fb3db",
+    "vimcommand/registry.v": "107c651b70d8caa12c9e8cbf2e9650ceea7c386188cd4a4065d81f25bb7e6c3f",
+    "vimcommand/runtime.v": "0af7c79841ddf20425b1c96bab22ec016f821a6d34af2ad79973d8357c5241f4",
+    "vimcommand/shell.v": "656055e26cc5d23899b9660136a998d59bd51bb0dbd9cfc94faa80cb98129a7d",
+    "vimcommand/source_comments.v": "0cb05a039a767b1074778b44fbbea278ba8cc0bd1398252439ae45f1cc26c5fd",
+    "vimcommand/types.v": "e2259e066379f5c77de79ada6d6883341935d15ab9d806f14f13eee924e35467"
+  },
+  "ownership_fixture_sources": {
+    "vimcommand/ownership_fixtures/action_move.v.txt": "c92836f31bc570d1f9f68ba049944135d422f5902e44dfb049ad3bad6870eb0b",
+    "vimcommand/ownership_fixtures/command_builder_move.v.txt": "ecde6e1569cdde2988c0804550ff34e19228746d41ccbf3e577d072ad61d8482",
+    "vimcommand/ownership_fixtures/lease_move.v.txt": "1e09ffbf0ac96c4522e7c88568a37c79d2cd2a67135ad362aec681b106a7f0ed",
+    "vimcommand/ownership_fixtures/live_borrow.v.txt": "9e782e36ae4bacf42b8694aab51d4fb31f6dcaf55de85db00e62f248dfd85c2d",
+    "vimcommand/ownership_fixtures/positive.v.txt": "56cf575bd2e4e2e198d9e1d2f4cd40378a5e33e196419edf931e1bdca9e4a3d6",
+    "vimcommand/ownership_fixtures/reassign_borrow.v.txt": "d7039d7b5b02461419aef7b5f6ccbad0022dcb56f651b15e5759c76133e26b4c",
+    "vimcommand/ownership_fixtures/task_move.v.txt": "9db46f914958757960f1f48fb3890ed3007b4da2206738b21b03177be27dec35"
+  },
+  "dependency_sources": {
+    "vimmotion/action_registry.v": "28928950760538688ce104d2156ee5c73e25b03acfc44492d5be4e4e57e73db2",
+    "vimmotion/actions.v": "bc130cc2b51cbd0b15430b84b3b07ade7d1486e77d8aead361198fbab005e428",
+    "vimmotion/brackets.v": "09bfd674ea5fce94b8813a1ec39ca9de7eee6facb337bfc5100f347c6afc4579",
+    "vimmotion/example.v": "5c9a4af3faa14f86639af78859a30b88088d7eb217a6cbfd58002a8c11e48172",
+    "vimmotion/lines.v": "234aaff3917f624282e5b153142d08804e7cc38bec68dd97990cb30a7da1e3fa",
+    "vimmotion/motion.v": "1df7b4b3ccec4fae8c965c2297de134c935cb2dc1a5a78a77d3d68e2b1c226fe",
+    "vimmotion/sentences.v": "3b8830de6d3abf2ad027ed51c675024a08801db1030170bec0b58af7ae9597cf",
+    "vimmotion/snapshot.v": "09516f8dbbc71a39337dcd907150332465af0ab44a467cbba77984c1f750bec7",
+    "vimmotion/source_comments.v": "752e49b7d8377418380c884fd6bbdb34562e180c699993bcccc63a7245ff2c2f",
+    "vimmotion/syntax.v": "fcf8e04fc53cca14bdfd3721bf3603a07daa403633fe6a929fa9d826ab71d0a9",
+    "vimmotion/types.v": "44992d5e0d682e3c3457c1dc2c6297243d2c529c4db12cd8e44d4c2c2ae75c19",
+    "vimmotion/unicode.v": "cd796989ddafbe2b16d2d30a5ac43e647a7f9afa16e5e44012ad9555d8521917",
+    "vimmotion/words.v": "f671d57daabf4a7ceb7539ae9f8f408c58f0df5486dada3a9ffade73ddeb893d"
+  },
+  "limitations": [
+    "GPUI, project/worktree, regex, fuzzy matching, action construction, replacement parsing, terminal/process and editor leaf integrations remain typed adapters that return explicit missing-dependency errors by default.",
+    "Editor snapshots and anchors use owned UTF8 strings and linear edit scans rather than Rope/CRDT storage; scheduling is represented by retained continuation state and per-turn polling.",
+    "Native dispatch adapters must synchronize exact edit lists/selections/mode and implement the documented sibling detached logging/prompt wrappers.",
+    "The pinned compiler accepts some returned borrowed references; production getters return owned copies. The accepted reproducer is not counted as a negative proof.",
+    "ASan leak detection is disabled for documented V standard-library allocation policy; 176 native acquisitions/final releases are independently asserted."
+  ]
+}

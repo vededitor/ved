@@ -1,0 +1,9 @@
+{
+  "cases": 2118,
+  "all_passed": true,
+  "source_sha256": "f7ba910428c32de4eb4c16d05ccfc353e4d8d6d0e520578eaa6aabe7d343b779",
+  "regex": "(?xs)\n    ([^\\(]+)\\:(?:\n        \\((\\d+)[,:](\\d+)\\) # filename:(row,column), filename:(row:column)\n        |\n        \\((\\d+)\\)()     # filename:(row)\n    )\n    |\n    ([^\\(]+)(?:\n        \\((\\d+)[,:](\\d+)\\) # filename(row,column), filename(row:column)\n        |\n        \\((\\d+)\\)()     # filename(row)\n    )\n    \\:*$\n    |\n    (.+?)(?:\n        \\:+(\\d+)\\:(\\d+)\\:*$  # filename:row:column\n        |\n        \\:+(\\d+)\\:*()$       # filename:row\n        |\n        \\:+()()$\n    )",
+  "oracle": "Python re applied to exact source regex plus source fallback control flow; Unix filename semantics; generated Unicode-Nd subset Arabic-Indic.",
+  "fixture_sha256": "76c74f98214a58cdf873f62f9fdcd058cc67c916276f78f1a069b63728edcd71",
+  "failures": []
+}

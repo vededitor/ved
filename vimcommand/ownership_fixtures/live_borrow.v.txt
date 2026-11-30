@@ -1,0 +1,8 @@
+module main
+import vimcommand
+fn main() {
+ value := vimcommand.node_action(vimcommand.ActionNode{kind:.read,text:'owned'.to_owned()})
+ borrowed := &value
+ vimcommand.consume_action(value) // expected ownership error
+ println(borrowed.nodes.len)
+}
