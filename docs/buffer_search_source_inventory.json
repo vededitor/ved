@@ -1,0 +1,707 @@
+{
+  "file": "crates/search/src/buffer_search.rs",
+  "production_last_line": 4919,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "init",
+      "source_line": 62,
+      "end_line": 65,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Render for BufferSearchBar",
+      "rust_name": "render",
+      "source_line": 102,
+      "end_line": 525,
+      "test_only": false,
+      "body_comments": [
+        "// No matches found"
+      ]
+    },
+    {
+      "rust_owner": "impl Focusable for BufferSearchBar",
+      "rust_name": "focus_handle",
+      "source_line": 529,
+      "end_line": 531,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolbarItemView for BufferSearchBar",
+      "rust_name": "contribute_context",
+      "source_line": 535,
+      "end_line": 539,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ToolbarItemView for BufferSearchBar",
+      "rust_name": "set_active_pane_item",
+      "source_line": 541,
+      "end_line": 644,
+      "test_only": false,
+      "body_comments": [
+        "// no need to read pasteboard since focus came from toolbar"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "query_editor_focused",
+      "source_line": 648,
+      "end_line": 650,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "register",
+      "source_line": 652,
+      "end_line": 782,
+      "test_only": false,
+      "body_comments": [
+        "// register deploy buffer search for both search bar states, since we want to focus into the search bar",
+        "// when the deploy action is triggered in the buffer."
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "new",
+      "source_line": 784,
+      "end_line": 868,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "is_dismissed",
+      "source_line": 870,
+      "end_line": 872,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "dismiss",
+      "source_line": 874,
+      "end_line": 912,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "deploy",
+      "source_line": 914,
+      "end_line": 963,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "toggle",
+      "source_line": 965,
+      "end_line": 971,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "show",
+      "source_line": 973,
+      "end_line": 1003,
+      "test_only": false,
+      "body_comments": [
+        "// Only update configuration options when search bar is dismissed,",
+        "// so we don't miss updates even after calling show twice",
+        "// This isn't a normal setting; it's only applicable to vim search."
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "deployed_toolbar_location",
+      "source_line": 1005,
+      "end_line": 1011,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "uses_hidden_splittable_editor",
+      "source_line": 1013,
+      "end_line": 1019,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "supported_options",
+      "source_line": 1021,
+      "end_line": 1026,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "needs_expand_collapse_option",
+      "source_line": 1028,
+      "end_line": 1036,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "toggle_fold_all",
+      "source_line": 1038,
+      "end_line": 1040,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "toggle_soft_wrap",
+      "source_line": 1042,
+      "end_line": 1072,
+      "test_only": false,
+      "body_comments": [
+        "// A split diff editor picks which side to toggle and keeps both sides",
+        "// in sync, while its `act_as_type(Editor)` only exposes the RHS",
+        "// editor, so relay to the split editor itself when it is split."
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "toggle_fold_all_in_item",
+      "source_line": 1074,
+      "end_line": 1088,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "search_suggested",
+      "source_line": 1090,
+      "end_line": 1128,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "activate_current_match",
+      "source_line": 1130,
+      "end_line": 1139,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "select_query",
+      "source_line": 1141,
+      "end_line": 1145,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "query",
+      "source_line": 1147,
+      "end_line": 1149,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "replacement",
+      "source_line": 1151,
+      "end_line": 1153,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "query_suggestion",
+      "source_line": 1155,
+      "end_line": 1167,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "set_replacement",
+      "source_line": 1169,
+      "end_line": 1188,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "focus_replace",
+      "source_line": 1190,
+      "end_line": 1193,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "search",
+      "source_line": 1195,
+      "end_line": 1220,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "update_find_pasteboard",
+      "source_line": 1223,
+      "end_line": 1228,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "use_selection_for_find",
+      "source_line": 1230,
+      "end_line": 1246,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "focus_editor",
+      "source_line": 1248,
+      "end_line": 1253,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "toggle_search_option",
+      "source_line": 1255,
+      "end_line": 1267,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "has_search_option",
+      "source_line": 1269,
+      "end_line": 1271,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "set_search_within_selection",
+      "source_line": 1273,
+      "end_line": 1284,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "set_search_options",
+      "source_line": 1286,
+      "end_line": 1291,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "clear_search_within_ranges",
+      "source_line": 1293,
+      "end_line": 1301,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "select_next_match",
+      "source_line": 1303,
+      "end_line": 1310,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "select_prev_match",
+      "source_line": 1312,
+      "end_line": 1319,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "select_all_matches",
+      "source_line": 1321,
+      "end_line": 1337,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "select_match",
+      "source_line": 1339,
+      "end_line": 1384,
+      "test_only": false,
+      "body_comments": [
+        "// If 'wrapscan' is disabled, searches do not wrap around the end of the file."
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "select_first_match",
+      "source_line": 1386,
+      "end_line": 1398,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "select_last_match",
+      "source_line": 1400,
+      "end_line": 1413,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "on_query_editor_event",
+      "source_line": 1415,
+      "end_line": 1444,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "on_replacement_editor_event",
+      "source_line": 1446,
+      "end_line": 1457,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "on_active_searchable_item_event",
+      "source_line": 1459,
+      "end_line": 1471,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "toggle_case_sensitive",
+      "source_line": 1473,
+      "end_line": 1480,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "toggle_whole_word",
+      "source_line": 1482,
+      "end_line": 1489,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "toggle_selection",
+      "source_line": 1491,
+      "end_line": 1506,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "toggle_regex",
+      "source_line": 1508,
+      "end_line": 1510,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "clear_active_searchable_item_matches",
+      "source_line": 1512,
+      "end_line": 1519,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "has_active_match",
+      "source_line": 1521,
+      "end_line": 1523,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "clear_matches",
+      "source_line": 1525,
+      "end_line": 1541,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "update_matches",
+      "source_line": 1543,
+      "end_line": 1663,
+      "test_only": false,
+      "body_comments": [
+        "// Value doesn't matter, we only construct empty matchers with it"
+      ]
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "reverse_direction_if_backwards",
+      "source_line": 1665,
+      "end_line": 1671,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "update_match_index",
+      "source_line": 1673,
+      "end_line": 1700,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "tab",
+      "source_line": 1702,
+      "end_line": 1704,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "backtab",
+      "source_line": 1706,
+      "end_line": 1708,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "cycle_field",
+      "source_line": 1709,
+      "end_line": 1730,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "next_history_query",
+      "source_line": 1732,
+      "end_line": 1752,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "previous_history_query",
+      "source_line": 1754,
+      "end_line": 1783,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "focus",
+      "source_line": 1785,
+      "end_line": 1788,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "toggle_replace",
+      "source_line": 1790,
+      "end_line": 1801,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "replace_next",
+      "source_line": 1803,
+      "end_line": 1826,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "replace_all",
+      "source_line": 1828,
+      "end_line": 1843,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "match_exists",
+      "source_line": 1845,
+      "end_line": 1848,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "should_use_smartcase_search",
+      "source_line": 1850,
+      "end_line": 1852,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "is_contains_uppercase",
+      "source_line": 1854,
+      "end_line": 1856,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "smartcase",
+      "source_line": 1858,
+      "end_line": 1868,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "adjust_query_regex_language",
+      "source_line": 1870,
+      "end_line": 1891,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BufferSearchBar",
+      "rust_name": "sync_select_search_options",
+      "source_line": 1893,
+      "end_line": 1912,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "// No matches found",
+      "line": 204
+    },
+    {
+      "text": "// no need to read pasteboard since focus came from toolbar",
+      "line": 593
+    },
+    {
+      "text": "// register deploy buffer search for both search bar states, since we want to focus into the search bar",
+      "line": 750
+    },
+    {
+      "text": "// when the deploy action is triggered in the buffer.",
+      "line": 751
+    },
+    {
+      "text": "// Only update configuration options when search bar is dismissed,",
+      "line": 983
+    },
+    {
+      "text": "// so we don't miss updates even after calling show twice",
+      "line": 984
+    },
+    {
+      "text": "// This isn't a normal setting; it's only applicable to vim search.",
+      "line": 990
+    },
+    {
+      "text": "// We provide an expand/collapse button if we are in a multibuffer",
+      "line": 1028
+    },
+    {
+      "text": "// and not doing a project search.",
+      "line": 1029
+    },
+    {
+      "text": "// The query editor is an editor itself and would otherwise swallow this",
+      "line": 1042
+    },
+    {
+      "text": "// action without any visible effect, so relay it to the searched editor",
+      "line": 1043
+    },
+    {
+      "text": "// while keeping the focus in the search bar.",
+      "line": 1044
+    },
+    {
+      "text": "// A split diff editor picks which side to toggle and keeps both sides",
+      "line": 1054
+    },
+    {
+      "text": "// in sync, while its `act_as_type(Editor)` only exposes the RHS",
+      "line": 1055
+    },
+    {
+      "text": "// editor, so relay to the split editor itself when it is split.",
+      "line": 1056
+    },
+    {
+      "text": "// If 'wrapscan' is disabled, searches do not wrap around the end of the file.",
+      "line": 1369
+    },
+    {
+      "text": "// Value doesn't matter, we only construct empty matchers with it",
+      "line": 1568
+    },
+    {
+      "text": "/// Updates the searchable item's search options to match the",
+      "line": 1893
+    },
+    {
+      "text": "/// search bar's current settings. This ensures that",
+      "line": 1894
+    },
+    {
+      "text": "/// editor's `select_next`/ `select_previous` operations respect the buffer",
+      "line": 1895
+    },
+    {
+      "text": "/// search bar's search options.",
+      "line": 1896
+    },
+    {
+      "text": "///",
+      "line": 1897
+    },
+    {
+      "text": "/// Clears them when the search bar is dismissed so that",
+      "line": 1898
+    },
+    {
+      "text": "/// only the editor's settings are respected.",
+      "line": 1899
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1914
+    }
+  ],
+  "production_lines": 1914,
+  "production_bytes": 73440,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1915,
+      "end_line": 4919
+    }
+  ]
+}

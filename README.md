@@ -1,6 +1,6 @@
 # Zed source files in V
 
-Ownership-checked V translations of the production code in **thirty-five Zed Rust source files: ranks 1–28, 30, 32, 34, 36, 38, 40 and 42 by on-disk byte size**. The thirty-five source files are split into thirty-four modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, and `editorsplit`. The sixth file, `ThreadView`, extends the existing `conversation` module.
+Ownership-checked V translations of the production code in **thirty-eight Zed Rust source files: ranks 1–28, 30, 32, 34, 36, 38, 40, 42, 44, 46 and 48 by on-disk byte size**. The thirty-eight source files are split into thirty-seven modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, and `openaicompletion`. The sixth file, `ThreadView`, extends the existing `conversation` module.
 
 [top50.txt](top50.txt) records the ranked Rust sources, including byte sizes, line counts, and the pinned source revision. The list has been extended to **100 entries** while retaining its original filename. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed --limit 100 > top50.txt`.
 
@@ -80,12 +80,45 @@ Rank 40 is [`crates/project/src/lsp_command.rs` at the pinned revision](https://
 
 Rank 42 is [`crates/editor/src/split.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/split.rs): **205,899 bytes and 6,631 lines**. The `editorsplit` module covers **79 production function bodies** through line **2,350**, excludes eight test-only helpers, and preserves all **40 prefix comments**, including comments within those excluded helpers. It translates patch/range projection, excerpt synchronization, split lifecycle, width/focus decisions, search routing, Item forwarding and toolbar/render descriptions. It reuses the existing `multibuffer` and `blockmap` types with native Editor, diff and GPUI adapters. See [provenance](docs/editor_split_upstream.json), [function map](docs/editor_split_translation_map.json), and [adapter guide](docs/editor_split_adapters.md).
 
-Run `python3 scripts/check_translation.py` to verify all thirty-five complete function inventories against the V declarations and check the indexed comment ledgers, including all **736 comments** from ranks 26, 28 and 30 and **696 comments** from ranks 23, 25 and 27. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. Test-only interface declarations do not contribute to production counts. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
+Rank 44 is [`crates/search/src/buffer_search.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/search/src/buffer_search.rs): **189,164 bytes and 4,919 lines**. The `buffersearch` module translates **71 production function bodies and 24 comments** through line **1,914**. Its scope includes search-bar lifecycle, settings and smart case, search and replacement continuations, match navigation, selection search, history, split-editor routing and toolbar rendering. Native searchable items, query compilation, editors and GPUI use typed adapters. See [provenance](docs/buffer_search_upstream.json), [function map](docs/buffer_search_translation_map.json), and [adapter guide](docs/buffer_search_adapters.md).
+
+Rank 46 is [`crates/vim/src/motion.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/vim/src/motion.rs): **186,828 bytes and 5,689 lines**. The `vimmotion` module translates **72 production function bodies and 149 comments** through line **3,398**. Its scope includes motion dispatch and selection expansion, word and subword movement, character searches, sentences, paragraphs, brackets, document and screen movement, text objects, operators and action registration. Text positions retain UTF-8 byte coordinates; native display projection, syntax and editor operations have explicit contracts. See [provenance](docs/vim_motion_upstream.json), [function map](docs/vim_motion_translation_map.json), and [adapter guide](docs/vim_motion_adapters.md).
+
+Rank 48 is [`crates/open_ai/src/completion.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/open_ai/src/completion.rs): **181,931 bytes and 4,995 lines**. The `openaicompletion` module translates **37 production function bodies and 29 comments** through line **1,547**. It covers Chat Completions and Responses request conversion, reasoning and compaction metadata, function/custom tool streams, refusals, provider-error classification and token usage. Owned streams and messages move in V; shared text and JSON use `sync.arc`, with direct owner borrows and explicit independent copies. See [provenance](docs/open_ai_completion_upstream.json), [function map](docs/open_ai_completion_translation_map.json), and [adapter guide](docs/open_ai_completion_adapters.md).
+
+Run `python3 scripts/check_translation.py` to verify all thirty-eight complete function inventories against the V declarations and check the indexed comment ledgers, including all **736 comments** from ranks 26, 28 and 30 and **696 comments** from ranks 23, 25 and 27. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. Test-only interface declarations do not contribute to production counts. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
 
 
 ## Build
 
-Use V with ownership support. The compiler revision is pinned in [docs/toolchain.json](docs/toolchain.json).
+### Ranks 44, 46 and 48
+
+The latest three modules use unmodified V commit
+[`bcc7f9b`](https://github.com/vlang/v/commit/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4)
+and its current [`-ownership` rules](https://github.com/vlang/v/blob/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4/doc/ownership.md).
+Borrowed lifetimes use the current `'a` spelling. The ownership compiler can be
+built from that V checkout with
+`./v -no-parallel -nocache -gc none -cc tcc -d ownership -o v_ownership vlib/v/v.v`.
+Compile the complete modules and run their combined production example with:
+
+```sh
+V_COMPILER=/absolute/path/to/v_ownership ./scripts/build_ranks_44_46_48.sh
+python3 scripts/check_translation.py
+python3 scripts/audit_ranks_44_46_48.py /path/to/pinned/zed
+```
+
+The [batch validation record](docs/ranks_44_46_48_validation.json) records the
+compiler/source hashes, module and combined builds, regression results and
+ownership rejection checks. Each module also has a `test_*` runner and an
+ownership-check script. Native adapters are explicitly described in the three
+adapter guides above. The [compiler behavior and translation guide](docs/ranks_44_46_48_ownership.md)
+records the tested ownership representations, including explicit receiver
+functions where current V method metadata does not preserve cleanup.
+
+### Earlier modules
+
+The existing full-repository build uses the older compiler revision in
+[docs/toolchain.json](docs/toolchain.json). Its validation history follows.
 
 Named lifetimes in this checkout use the `^a` spelling supported by that pinned
 compiler. Upstream V changed this spelling to `'a` in
@@ -95,7 +128,7 @@ Use the recorded compiler and its
 for these sources; the ranks 38/40/42 batch does not migrate the existing modules
 to the newer parser syntax.
 
-Bedrock, Zeta Prompt and BlockMap each passed native compilation, shared-library compilation and their regression and ownership checks. The previous 31-module native build hit this workspace's memory limit: the validated preallocated compiler exited **137** at **5,039,364 KiB** peak RSS. That result belongs to ranks 32, 34 and 36. The current repository has 34 modules; the new batch has a separate focused build and does not claim a successful full-repository native build.
+Bedrock, Zeta Prompt and BlockMap each passed native compilation, shared-library compilation and their regression and ownership checks. The previous 31-module native build hit this workspace's memory limit: the validated preallocated compiler exited **137** at **5,039,364 KiB** peak RSS. That result belongs to ranks 32, 34 and 36. The ranks 38/40/42 batch brought the repository to 34 modules. Ranks 44/46/48 bring it to 37; each batch has a separate focused build. The new batch does not claim a successful full-repository native build.
 
 ```sh
 ./scripts/build.sh
@@ -105,7 +138,7 @@ V_COMPILER=/absolute/path/to/v_ownership_serial ./scripts/build.sh
 ./build/zed_acp_thread
 ```
 
-The script checks all thirty-four whole modules and builds a shared library for each module, including `liblanguagebuffer.so`, `liblspcommand.so`, and `libeditorsplit.so`, then attempts a combined example with **`-ownership -enable-globals`**. The executable and ownership-sensitive constructors reject compilation without ownership checking. Globals retain atomic identity/version counters, the process-wide quit guard, and the native terminal final-release queue. The example uses production operations only; the earlier project-search self-test invocation has been replaced with glob splitting and Unicode smart-case output.
+The legacy script checks the earlier thirty-four whole modules and builds a shared library for each module, including `liblanguagebuffer.so`, `liblspcommand.so`, and `libeditorsplit.so`, then attempts a combined example with **`-ownership -enable-globals`**. The executable and ownership-sensitive constructors reject compilation without ownership checking. Globals retain atomic identity/version counters, the process-wide quit guard, and the native terminal final-release queue. The example uses production operations only; the earlier project-search self-test invocation has been replaced with glob splitting and Unicode smart-case output.
 
 The imported modules use `-nocache`, and the larger module builds use `-no-parallel`, as recorded in the build script. The current compiler bootstrap below applies the [build-stability patch](scripts/toolchain/v-947109a-build-stability.patch) and [borrowed-field ownership patch](scripts/toolchain/v-947109a-borrowed-fields.patch). The first preserves map metadata and joins generic-instance checks before transformation; the second retains loans and return provenance through aggregate fields. All ownership and generic-instance checks remain enabled. Historical patches in the toolchain record belong to the earlier compiler pin and must not be applied to this revision.
 
@@ -608,7 +641,7 @@ See [validation results](docs/validation.md) for current editor build/regression
 
 ## Attribution
 
-Except for the GPUI window port described below, these translations derive from Zed, copyright its contributors, under **GPL-3.0-or-later**, as specified by `crates/acp_thread/Cargo.toml`, `crates/agent_ui/Cargo.toml`, `crates/workspace/Cargo.toml`, `crates/worktree/Cargo.toml`, `crates/project/Cargo.toml`, `crates/git_ui/Cargo.toml`, `crates/editor/Cargo.toml`, `crates/settings_ui/Cargo.toml`, `crates/outline_panel/Cargo.toml`, `crates/agent/Cargo.toml`, `crates/agent_servers/Cargo.toml`, `crates/zed/Cargo.toml`, `crates/markdown/Cargo.toml`, and `crates/search/Cargo.toml`. This modified V derivative is not an upstream Zed release. See [LICENSE](LICENSE).
+Except for the GPUI window port described below, these translations derive from Zed, copyright its contributors, under **GPL-3.0-or-later**, as specified by `crates/acp_thread/Cargo.toml`, `crates/agent_ui/Cargo.toml`, `crates/workspace/Cargo.toml`, `crates/worktree/Cargo.toml`, `crates/project/Cargo.toml`, `crates/git_ui/Cargo.toml`, `crates/editor/Cargo.toml`, `crates/settings_ui/Cargo.toml`, `crates/outline_panel/Cargo.toml`, `crates/agent/Cargo.toml`, `crates/agent_servers/Cargo.toml`, `crates/zed/Cargo.toml`, `crates/markdown/Cargo.toml`, `crates/search/Cargo.toml`, `crates/vim/Cargo.toml`, and `crates/open_ai/Cargo.toml`. This modified V derivative is not an upstream Zed release. See [LICENSE](LICENSE).
 
 The dev-container source has no crate-specific license override and follows the upstream README’s GPL-3.0-or-later default. The adapted shlex helper retains its MIT notice, and generated Unicode tables retain Rust/Unicode attribution in their source and provenance record.
 

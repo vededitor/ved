@@ -1,0 +1,99 @@
+{
+  "module": "openaicompletion",
+  "mode": "-ownership",
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-check"
+  ],
+  "positive": {
+    "fixture": "arc_borrow_clone_positive.v",
+    "compiled": true,
+    "executed": true,
+    "assertions": [
+      "borrowed read remains valid",
+      "clone retains allocation",
+      "consumed clone releases exactly one owner"
+    ]
+  },
+  "additional_positive": "scripts/test_openaicompletion.sh and examples/openaicompletion",
+  "borrow_api": "Direct &SharedText; nested raw Arc getters are intentionally not exposed because current V does not reject move-while-borrow-live through those methods.",
+  "negative_compile_checks": [
+    {
+      "case": "request_move",
+      "exit_code": 1,
+      "expected_diagnostic": "moved value",
+      "expected_line": 8,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "request_move.v",
+          "line": 8,
+          "column": 40,
+          "message": "use of moved value: `request`; move occurs because `request` has type `openaicompletion.LanguageModelRequest`, which does not implement `Copy`; value moved into function `openaicompletion.into_open_ai_response`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "mapper_move",
+      "exit_code": 1,
+      "expected_diagnostic": "moved value",
+      "expected_line": 6,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "mapper_move.v",
+          "line": 6,
+          "column": 32,
+          "message": "use of moved value: `mapper`; move occurs because `mapper` has type `openaicompletion.OpenAiResponseEventMapper`, which does not implement `Copy`; value moved into function `openaicompletion.map_stream`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "raw_arc_getter_removed",
+      "exit_code": 1,
+      "expected_diagnostic": "unknown method",
+      "expected_line": 5,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "raw_arc_getter_removed.v",
+          "line": 5,
+          "column": 16,
+          "message": "unknown method or field: `SharedText.get`."
+        },
+        {
+          "file": "raw_arc_getter_removed.v",
+          "line": 5,
+          "column": 2,
+          "message": "`println` can not print void expressions"
+        }
+      ]
+    },
+    {
+      "case": "arc_move_while_borrowed",
+      "exit_code": 1,
+      "expected_diagnostic": "because it is borrowed",
+      "expected_line": 7,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "arc_move_while_borrowed.v",
+          "line": 7,
+          "column": 10,
+          "message": "cannot move `owner.owner.inner.value` because `owner` is borrowed by `borrowed`"
+        },
+        {
+          "file": "arc_move_while_borrowed.v",
+          "line": 7,
+          "column": 10,
+          "message": "cannot move `owner` because it is borrowed by `borrowed`"
+        }
+      ]
+    }
+  ]
+}

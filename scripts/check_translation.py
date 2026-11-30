@@ -446,5 +446,11 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('lspcommand','lsp_command','lsp_command.rs',40,6376),
         check('editorsplit','editor_split_translation_map.json','editor_split_source_inventory.json',expected_production_count=79),
         check_ranked_comments_and_macros('editorsplit','editor_split','split.rs',40,2350),
+        check('buffersearch','buffer_search_translation_map.json','buffer_search_source_inventory.json',expected_production_count=71),
+        check_ranked_comments_and_macros('buffersearch','buffer_search','buffer_search.rs',24,1914),
+        check('vimmotion','vim_motion_translation_map.json','vim_motion_source_inventory.json',expected_production_count=72),
+        check_ranked_comments_and_macros('vimmotion','vim_motion','motion.rs',149,3398,minimum_macros=8),
+        check('openaicompletion','open_ai_completion_translation_map.json','open_ai_completion_source_inventory.json',expected_production_count=37),
+        check_ranked_comments_and_macros('openaicompletion','open_ai_completion','completion.rs',29,1547),
     ]
     sys.exit(0 if all(results) else 1)

@@ -1,0 +1,26 @@
+module main
+import buffersearch
+__global released = 0
+fn release(_ buffersearch.NativeKind, _ u64) { released++ }
+struct Holder implements Owned {
+mut:
+ owner ?buffersearch.NativeHandle
+}
+fn (h &Holder) read() ?buffersearch.NativeHandle {
+ if v := h.owner { return v.clone() }
+ return none
+}
+fn inspect(h &Holder) {
+ if v := h.read() { println('inspect count ${v.strong_count()}') }
+}
+fn run() {
+ mut owner := buffersearch.new_native_handle(1, .editor, release)
+ mut h := Holder{owner: owner.clone()}
+ println('before ${owner.strong_count()}')
+ inspect(&h)
+ println('after ${owner.strong_count()}')
+ h.owner = none
+ println('clear ${owner.strong_count()}')
+ owner.drop()
+}
+fn main() { run(); println('released ${released}') }

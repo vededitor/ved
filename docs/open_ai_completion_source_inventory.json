@@ -1,0 +1,459 @@
+{
+  "file": "crates/open_ai/src/completion.rs",
+  "production_last_line": 4995,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "service_tier_for",
+      "source_line": 34,
+      "end_line": 42,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "temperature_for_model",
+      "source_line": 44,
+      "end_line": 57,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "into_open_ai",
+      "source_line": 65,
+      "end_line": 264,
+      "test_only": false,
+      "body_comments": [
+        "// Including whitespace-only user messages can cause error with OpenAI compatible APIs",
+        "// See https://github.com/zed-industries/zed/issues/40097"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "into_open_ai_response",
+      "source_line": 266,
+      "end_line": 439,
+      "test_only": false,
+      "body_comments": [
+        "// Collect the initial prompt separately so a compaction window cannot",
+        "// discard it. Later instructions must retain their position.",
+        "// Match Codex: the current system prompt precedes even a replayed",
+        "// compaction window, which is passed through unchanged."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "append_message_to_response_items",
+      "source_line": 441,
+      "end_line": 597,
+      "test_only": false,
+      "body_comments": [
+        "// The canonical replacement window already encodes all",
+        "// context retained at the compaction point, so everything",
+        "// accumulated before it -- earlier input items, earlier parts",
+        "// of this same message, and replay bookkeeping -- is",
+        "// superseded and must not be resent. When a transcript",
+        "// contains multiple compactions, each later window supersedes",
+        "// the previous one, so the last compaction wins. State owned",
+        "// by another backend yields `None`, in which case we fall",
+        "// back to replaying the full transcript."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "custom_tool_format_into_open_ai",
+      "source_line": 605,
+      "end_line": 624,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "append_reasoning_details_to_response_items",
+      "source_line": 626,
+      "end_line": 642,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "push_replayed_reasoning_item",
+      "source_line": 644,
+      "end_line": 659,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "push_response_text_part",
+      "source_line": 661,
+      "end_line": 678,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "push_response_image_part",
+      "source_line": 680,
+      "end_line": 694,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "flush_response_parts",
+      "source_line": 696,
+      "end_line": 722,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "add_message_content_part",
+      "source_line": 724,
+      "end_line": 762,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "new",
+      "source_line": 791,
+      "end_line": 802,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "map_stream",
+      "source_line": 804,
+      "end_line": 815,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "map_event",
+      "source_line": 817,
+      "end_line": 1110,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "begin_reasoning_summary_part",
+      "source_line": 1112,
+      "end_line": 1131,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "handle_completion",
+      "source_line": 1133,
+      "end_line": 1169,
+      "test_only": false,
+      "body_comments": [
+        "// A compaction item that was added but never done means the server",
+        "// already pruned its context, but we never received the canonical",
+        "// replacement window. Continuing as if the turn succeeded would",
+        "// leave the conversation unable to continue coherently."
+      ]
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "emit_tool_calls_from_output",
+      "source_line": 1171,
+      "end_line": 1223,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "emit_custom_tool_call",
+      "source_line": 1225,
+      "end_line": 1252,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "finish_pending_custom_tool_call",
+      "source_line": 1254,
+      "end_line": 1278,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "capture_reasoning_items_from_output",
+      "source_line": 1280,
+      "end_line": 1291,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "capture_message_phase",
+      "source_line": 1293,
+      "end_line": 1308,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "capture_reasoning_item",
+      "source_line": 1310,
+      "end_line": 1332,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "emit_response_message_metadata",
+      "source_line": 1334,
+      "end_line": 1346,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "response_message_metadata_from_details",
+      "source_line": 1357,
+      "end_line": 1361,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "response_message_phase_from_details",
+      "source_line": 1363,
+      "end_line": 1370,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "normalize_response_message_phase",
+      "source_line": 1372,
+      "end_line": 1378,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "response_failure_message",
+      "source_line": 1380,
+      "end_line": 1390,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "completion_error_from_response_error",
+      "source_line": 1392,
+      "end_line": 1410,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "response_error_category",
+      "source_line": 1412,
+      "end_line": 1425,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "response_error_category_from_discriminator",
+      "source_line": 1427,
+      "end_line": 1460,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "response_error_message",
+      "source_line": 1462,
+      "end_line": 1472,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "refusal_stop_reason",
+      "source_line": 1474,
+      "end_line": 1480,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "response_output_contains_refusal",
+      "source_line": 1482,
+      "end_line": 1490,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "response_content_is_refusal",
+      "source_line": 1492,
+      "end_line": 1502,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "token_usage_from_response_usage",
+      "source_line": 1504,
+      "end_line": 1516,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "response_reasoning_input_item_from_output",
+      "source_line": 1518,
+      "end_line": 1546,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Translates the request's `Speed` into the corresponding OpenAI service tier.",
+      "line": 34
+    },
+    {
+      "text": "/// `Standard` leaves the field unset so that the project's default tier applies.",
+      "line": 35
+    },
+    {
+      "text": "/// Omitting effort enables reasoning on Sol/Luna/Terra, which then reject temperature.",
+      "line": 44
+    },
+    {
+      "text": "// Including whitespace-only user messages can cause error with OpenAI compatible APIs",
+      "line": 102
+    },
+    {
+      "text": "// See https://github.com/zed-industries/zed/issues/40097",
+      "line": 103
+    },
+    {
+      "text": "/// `compaction_state_owner` identifies the backend this request will be sent",
+      "line": 266
+    },
+    {
+      "text": "/// to for the purpose of replaying provider-native compaction state. Multiple",
+      "line": 267
+    },
+    {
+      "text": "/// backends share this conversion, but their encrypted compaction items are",
+      "line": 268
+    },
+    {
+      "text": "/// not interchangeable, so only state owned by this id is replayed; state",
+      "line": 269
+    },
+    {
+      "text": "/// owned by any other backend falls back to replaying the full transcript.",
+      "line": 270
+    },
+    {
+      "text": "// Collect the initial prompt separately so a compaction window cannot",
+      "line": 310
+    },
+    {
+      "text": "// discard it. Later instructions must retain their position.",
+      "line": 311
+    },
+    {
+      "text": "// Match Codex: the current system prompt precedes even a replayed",
+      "line": 398
+    },
+    {
+      "text": "// compaction window, which is passed through unchanged.",
+      "line": 399
+    },
+    {
+      "text": "// The canonical replacement window already encodes all",
+      "line": 479
+    },
+    {
+      "text": "// context retained at the compaction point, so everything",
+      "line": 480
+    },
+    {
+      "text": "// accumulated before it -- earlier input items, earlier parts",
+      "line": 481
+    },
+    {
+      "text": "// of this same message, and replay bookkeeping -- is",
+      "line": 482
+    },
+    {
+      "text": "// superseded and must not be resent. When a transcript",
+      "line": 483
+    },
+    {
+      "text": "// contains multiple compactions, each later window supersedes",
+      "line": 484
+    },
+    {
+      "text": "// the previous one, so the last compaction wins. State owned",
+      "line": 485
+    },
+    {
+      "text": "// by another backend yields `None`, in which case we fall",
+      "line": 486
+    },
+    {
+      "text": "// back to replaying the full transcript.",
+      "line": 487
+    },
+    {
+      "text": "/// The backend whose infrastructure produced this stream; stamped on any",
+      "line": 765
+    },
+    {
+      "text": "/// compaction state it emits so replay is limited to the same backend.",
+      "line": 766
+    },
+    {
+      "text": "// A compaction item that was added but never done means the server",
+      "line": 1138
+    },
+    {
+      "text": "// already pruned its context, but we never received the canonical",
+      "line": 1139
+    },
+    {
+      "text": "// replacement window. Continuing as if the turn succeeded would",
+      "line": 1140
+    },
+    {
+      "text": "// leave the conversation unable to continue coherently.",
+      "line": 1141
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1547
+    }
+  ],
+  "production_lines": 1547,
+  "production_bytes": 61831,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1548,
+      "end_line": 4995
+    }
+  ]
+}

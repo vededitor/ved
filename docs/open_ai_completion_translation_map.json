@@ -1,0 +1,528 @@
+{
+  "source": "crates/open_ai/src/completion.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "openaicompletion",
+  "production_function_bodies": 37,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "service_tier_for",
+      "source_line": 34,
+      "end_line": 42,
+      "status": "translated",
+      "v_symbols": [
+        "service_tier_for"
+      ],
+      "v_files": [
+        "openaicompletion/chat.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "temperature_for_model",
+      "source_line": 44,
+      "end_line": 57,
+      "status": "translated",
+      "v_symbols": [
+        "temperature_for_model"
+      ],
+      "v_files": [
+        "openaicompletion/chat.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "into_open_ai",
+      "source_line": 65,
+      "end_line": 264,
+      "status": "translated",
+      "v_symbols": [
+        "into_open_ai",
+        "convert_chat_request"
+      ],
+      "v_files": [
+        "openaicompletion/chat.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "into_open_ai_response",
+      "source_line": 266,
+      "end_line": 439,
+      "status": "translated",
+      "v_symbols": [
+        "into_open_ai_response",
+        "convert_response_request"
+      ],
+      "v_files": [
+        "openaicompletion/responses.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "append_message_to_response_items",
+      "source_line": 441,
+      "end_line": 597,
+      "status": "translated",
+      "v_symbols": [
+        "append_message_to_response_items"
+      ],
+      "v_files": [
+        "openaicompletion/responses.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "custom_tool_format_into_open_ai",
+      "source_line": 605,
+      "end_line": 624,
+      "status": "translated",
+      "v_symbols": [
+        "custom_tool_format_into_open_ai"
+      ],
+      "v_files": [
+        "openaicompletion/responses.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "append_reasoning_details_to_response_items",
+      "source_line": 626,
+      "end_line": 642,
+      "status": "translated",
+      "v_symbols": [
+        "append_reasoning_details_to_response_items"
+      ],
+      "v_files": [
+        "openaicompletion/responses.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "push_replayed_reasoning_item",
+      "source_line": 644,
+      "end_line": 659,
+      "status": "translated",
+      "v_symbols": [
+        "push_replayed_reasoning_item"
+      ],
+      "v_files": [
+        "openaicompletion/responses.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "push_response_text_part",
+      "source_line": 661,
+      "end_line": 678,
+      "status": "translated",
+      "v_symbols": [
+        "push_response_text_part"
+      ],
+      "v_files": [
+        "openaicompletion/responses.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "push_response_image_part",
+      "source_line": 680,
+      "end_line": 694,
+      "status": "translated",
+      "v_symbols": [
+        "push_response_image_part"
+      ],
+      "v_files": [
+        "openaicompletion/responses.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "flush_response_parts",
+      "source_line": 696,
+      "end_line": 722,
+      "status": "translated",
+      "v_symbols": [
+        "flush_response_parts"
+      ],
+      "v_files": [
+        "openaicompletion/responses.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "add_message_content_part",
+      "source_line": 724,
+      "end_line": 762,
+      "status": "translated",
+      "v_symbols": [
+        "add_message_content_part"
+      ],
+      "v_files": [
+        "openaicompletion/chat.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "new",
+      "source_line": 791,
+      "end_line": 802,
+      "status": "translated",
+      "v_symbols": [
+        "new_open_ai_response_event_mapper"
+      ],
+      "v_files": [
+        "openaicompletion/mapper.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "map_stream",
+      "source_line": 804,
+      "end_line": 815,
+      "status": "translated",
+      "v_symbols": [
+        "map_stream"
+      ],
+      "v_files": [
+        "openaicompletion/stream.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "map_event",
+      "source_line": 817,
+      "end_line": 1110,
+      "status": "translated",
+      "v_symbols": [
+        "map_event",
+        "map_event_borrowed",
+        "map_response_completed",
+        "map_response_custom_tool_call_input_delta",
+        "map_response_custom_tool_call_input_done",
+        "map_response_error",
+        "map_response_failed",
+        "map_response_function_call_arguments_delta",
+        "map_response_function_call_arguments_done",
+        "map_response_incomplete",
+        "map_response_output_item_added",
+        "map_response_output_item_done",
+        "map_response_output_text_delta",
+        "map_response_output_text_done",
+        "map_response_reasoning_delta",
+        "map_response_reasoning_summary_part_added",
+        "map_response_reasoning_summary_text_delta",
+        "map_response_refusal_delta",
+        "register_response_custom_tool_call",
+        "register_response_function_call"
+      ],
+      "v_files": [
+        "openaicompletion/mapper.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "begin_reasoning_summary_part",
+      "source_line": 1112,
+      "end_line": 1131,
+      "status": "translated",
+      "v_symbols": [
+        "begin_reasoning_summary_part"
+      ],
+      "v_files": [
+        "openaicompletion/mapper.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "handle_completion",
+      "source_line": 1133,
+      "end_line": 1169,
+      "status": "translated",
+      "v_symbols": [
+        "handle_completion",
+        "handle_completion_borrowed"
+      ],
+      "v_files": [
+        "openaicompletion/mapper.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "emit_tool_calls_from_output",
+      "source_line": 1171,
+      "end_line": 1223,
+      "status": "translated",
+      "v_symbols": [
+        "emit_tool_calls_from_output",
+        "emit_function_call_from_output"
+      ],
+      "v_files": [
+        "openaicompletion/mapper.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "emit_custom_tool_call",
+      "source_line": 1225,
+      "end_line": 1252,
+      "status": "translated",
+      "v_symbols": [
+        "emit_custom_tool_call"
+      ],
+      "v_files": [
+        "openaicompletion/mapper.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "finish_pending_custom_tool_call",
+      "source_line": 1254,
+      "end_line": 1278,
+      "status": "translated",
+      "v_symbols": [
+        "finish_pending_custom_tool_call"
+      ],
+      "v_files": [
+        "openaicompletion/mapper.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "capture_reasoning_items_from_output",
+      "source_line": 1280,
+      "end_line": 1291,
+      "status": "translated",
+      "v_symbols": [
+        "capture_reasoning_items_from_output"
+      ],
+      "v_files": [
+        "openaicompletion/metadata.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "capture_message_phase",
+      "source_line": 1293,
+      "end_line": 1308,
+      "status": "translated",
+      "v_symbols": [
+        "capture_message_phase"
+      ],
+      "v_files": [
+        "openaicompletion/metadata.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "capture_reasoning_item",
+      "source_line": 1310,
+      "end_line": 1332,
+      "status": "translated",
+      "v_symbols": [
+        "capture_reasoning_item"
+      ],
+      "v_files": [
+        "openaicompletion/metadata.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenAiResponseEventMapper",
+      "rust_name": "emit_response_message_metadata",
+      "source_line": 1334,
+      "end_line": 1346,
+      "status": "translated",
+      "v_symbols": [
+        "emit_response_message_metadata"
+      ],
+      "v_files": [
+        "openaicompletion/metadata.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "response_message_metadata_from_details",
+      "source_line": 1357,
+      "end_line": 1361,
+      "status": "translated",
+      "v_symbols": [
+        "response_message_metadata_from_details"
+      ],
+      "v_files": [
+        "openaicompletion/metadata.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "response_message_phase_from_details",
+      "source_line": 1363,
+      "end_line": 1370,
+      "status": "translated",
+      "v_symbols": [
+        "response_message_phase_from_details"
+      ],
+      "v_files": [
+        "openaicompletion/metadata.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "normalize_response_message_phase",
+      "source_line": 1372,
+      "end_line": 1378,
+      "status": "translated",
+      "v_symbols": [
+        "normalize_response_message_phase"
+      ],
+      "v_files": [
+        "openaicompletion/metadata.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "response_failure_message",
+      "source_line": 1380,
+      "end_line": 1390,
+      "status": "translated",
+      "v_symbols": [
+        "response_failure_message"
+      ],
+      "v_files": [
+        "openaicompletion/errors.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "completion_error_from_response_error",
+      "source_line": 1392,
+      "end_line": 1410,
+      "status": "translated",
+      "v_symbols": [
+        "completion_error_from_response_error"
+      ],
+      "v_files": [
+        "openaicompletion/errors.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "response_error_category",
+      "source_line": 1412,
+      "end_line": 1425,
+      "status": "translated",
+      "v_symbols": [
+        "response_error_category"
+      ],
+      "v_files": [
+        "openaicompletion/errors.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "response_error_category_from_discriminator",
+      "source_line": 1427,
+      "end_line": 1460,
+      "status": "translated",
+      "v_symbols": [
+        "response_error_category_from_discriminator"
+      ],
+      "v_files": [
+        "openaicompletion/errors.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "response_error_message",
+      "source_line": 1462,
+      "end_line": 1472,
+      "status": "translated",
+      "v_symbols": [
+        "response_error_message"
+      ],
+      "v_files": [
+        "openaicompletion/errors.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "refusal_stop_reason",
+      "source_line": 1474,
+      "end_line": 1480,
+      "status": "translated",
+      "v_symbols": [
+        "refusal_stop_reason"
+      ],
+      "v_files": [
+        "openaicompletion/errors.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "response_output_contains_refusal",
+      "source_line": 1482,
+      "end_line": 1490,
+      "status": "translated",
+      "v_symbols": [
+        "response_output_contains_refusal"
+      ],
+      "v_files": [
+        "openaicompletion/errors.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "response_content_is_refusal",
+      "source_line": 1492,
+      "end_line": 1502,
+      "status": "translated",
+      "v_symbols": [
+        "response_content_is_refusal"
+      ],
+      "v_files": [
+        "openaicompletion/errors.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "token_usage_from_response_usage",
+      "source_line": 1504,
+      "end_line": 1516,
+      "status": "translated",
+      "v_symbols": [
+        "token_usage_from_response_usage"
+      ],
+      "v_files": [
+        "openaicompletion/errors.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "response_reasoning_input_item_from_output",
+      "source_line": 1518,
+      "end_line": 1546,
+      "status": "translated",
+      "v_symbols": [
+        "response_reasoning_input_item_from_output"
+      ],
+      "v_files": [
+        "openaicompletion/metadata.v"
+      ]
+    }
+  ],
+  "ownership_adaptations": {
+    "String/Vec/HashMap": "Owning V strings/arrays/maps; request conversions and stream construction consume their inputs.",
+    "Arc<str>/Arc<Value>": "SharedText/SharedJson use sync.arc.Arc; clone retains allocation identity.",
+    "&T/&mut T": "Reference receivers borrow read-only inputs; mut borrows update mapper/replay state.",
+    "borrowed_Arc_access": "Direct &SharedText/&SharedJson borrows with copied accessors. Nested raw get() methods are not exposed because the pinned compiler accepts moving an owner while a method-returned inner borrow is live.",
+    "Option<Arc<Value>>": "Zero-or-one owning []SharedJson fields; both public request converters reject cardinality above one. Other optional owning fields acquire independent ownership through owned_optional before destructuring; borrowed Content snapshots transfer through explicit array.pop().",
+    "module_methods": "Owned-output APIs are ordinary free functions with explicit borrowed/mut receiver parameters, so the pinned compiler preserves return ownership metadata and local cleanup. Only native source traits, scalar count, Arc.clone and Drop remain methods. Custom stream drop cancels, pops and destroys state, then replaces its empty state array.",
+    "guarded_owned_locals": "Event dispatch uses separate branch functions and early absence returns so owned call snapshots have function scope; acquired optional accessor payloads transfer directly to prevent duplicate cleanup of promoted guard locals.",
+    "BoxStream/flat_map(move)": "MappedResponseStream owns mapper, native source and output queue; poll preserves pending/errors; drop cancels the source.",
+    "serde_json/serde": "Validated canonical JsonValue and explicit serialization preserve omitted/null/empty distinctions and provider windows."
+  },
+  "sibling_placeholders": [
+    "CompletionAdapters.fix_streamed_json for incomplete JSON prefixes",
+    "WireAdapters.decode_event for the native responses.rs SSE decoder",
+    "ResponseEventSource for the native asynchronous stream"
+  ]
+}

@@ -1,0 +1,1197 @@
+{
+  "source": "crates/vim/src/motion.rs",
+  "comments": [
+    {
+      "source_line": 163,
+      "text": "// we don't have a good way to run a search synchronously, so",
+      "marker": "motion.rs:L163:C001",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 164,
+      "text": "// we handle search motions by running the search async and then",
+      "marker": "motion.rs:L164:C002",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 165,
+      "text": "// calling back into motion with this",
+      "marker": "motion.rs:L165:C003",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 183,
+      "text": "/// Moves to the start of the next word.",
+      "marker": "motion.rs:L183:C004",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 192,
+      "text": "/// Moves to the end of the next word.",
+      "marker": "motion.rs:L192:C005",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 201,
+      "text": "/// Moves to the start of the previous word.",
+      "marker": "motion.rs:L201:C006",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 210,
+      "text": "/// Moves to the end of the previous word.",
+      "marker": "motion.rs:L210:C007",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 219,
+      "text": "/// Moves to the start of the next subword.",
+      "marker": "motion.rs:L219:C008",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 228,
+      "text": "/// Moves to the end of the next subword.",
+      "marker": "motion.rs:L228:C009",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 237,
+      "text": "/// Moves to the start of the previous subword.",
+      "marker": "motion.rs:L237:C010",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 246,
+      "text": "/// Moves to the end of the previous subword.",
+      "marker": "motion.rs:L246:C011",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 255,
+      "text": "/// Moves cursor up by the specified number of lines.",
+      "marker": "motion.rs:L255:C012",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 264,
+      "text": "/// Moves cursor down by the specified number of lines.",
+      "marker": "motion.rs:L264:C013",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 273,
+      "text": "/// Moves to the first non-whitespace character on the current line.",
+      "marker": "motion.rs:L273:C014",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 282,
+      "text": "/// Moves to the matching bracket or delimiter.",
+      "marker": "motion.rs:L282:C015",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 288,
+      "text": "/// Whether to include quote characters (`'`, `\"`, `` ` ``) when searching",
+      "marker": "motion.rs:L288:C016",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 289,
+      "text": "/// for matching pairs. When `false`, only brackets and parentheses are",
+      "marker": "motion.rs:L289:C017",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 290,
+      "text": "/// matched, which aligns with Neovim's default `%` behavior.",
+      "marker": "motion.rs:L290:C018",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 294,
+      "text": "/// Moves to the end of the current line.",
+      "marker": "motion.rs:L294:C019",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 303,
+      "text": "/// Moves to the start of the current line.",
+      "marker": "motion.rs:L303:C020",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 312,
+      "text": "/// Moves to the middle of the current line.",
+      "marker": "motion.rs:L312:C021",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 321,
+      "text": "/// Finds the next unmatched bracket or delimiter.",
+      "marker": "motion.rs:L321:C022",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 330,
+      "text": "/// Finds the previous unmatched bracket or delimiter.",
+      "marker": "motion.rs:L330:C023",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 342,
+      "text": "/// Moves cursor left one character.",
+      "marker": "motion.rs:L342:C024",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 344,
+      "text": "/// Moves cursor left one character, wrapping to previous line.",
+      "marker": "motion.rs:L344:C025",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 347,
+      "text": "/// Moves cursor right one character.",
+      "marker": "motion.rs:L347:C026",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 349,
+      "text": "/// Moves cursor right one character, wrapping to next line.",
+      "marker": "motion.rs:L349:C027",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 352,
+      "text": "/// Selects the current line.",
+      "marker": "motion.rs:L352:C028",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 354,
+      "text": "/// Moves to the start of the next sentence.",
+      "marker": "motion.rs:L354:C029",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 356,
+      "text": "/// Moves to the start of the previous sentence.",
+      "marker": "motion.rs:L356:C030",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 358,
+      "text": "/// Moves to the start of the paragraph.",
+      "marker": "motion.rs:L358:C031",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 360,
+      "text": "/// Moves to the end of the paragraph.",
+      "marker": "motion.rs:L360:C032",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 362,
+      "text": "/// Moves to the start of the document.",
+      "marker": "motion.rs:L362:C033",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 364,
+      "text": "/// Moves to the end of the document.",
+      "marker": "motion.rs:L364:C034",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 366,
+      "text": "/// Goes to a percentage position in the file.",
+      "marker": "motion.rs:L366:C035",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 368,
+      "text": "/// Moves to the start of the next line.",
+      "marker": "motion.rs:L368:C036",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 370,
+      "text": "/// Moves to the start of the previous line.",
+      "marker": "motion.rs:L370:C037",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 372,
+      "text": "/// Moves to the start of a line downward.",
+      "marker": "motion.rs:L372:C038",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 374,
+      "text": "/// Moves to the end of a line downward.",
+      "marker": "motion.rs:L374:C039",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 376,
+      "text": "/// Goes to a specific column number.",
+      "marker": "motion.rs:L376:C040",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 378,
+      "text": "/// Repeats the last character find.",
+      "marker": "motion.rs:L378:C041",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 380,
+      "text": "/// Repeats the last character find in reverse.",
+      "marker": "motion.rs:L380:C042",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 382,
+      "text": "/// Moves to the top of the window.",
+      "marker": "motion.rs:L382:C043",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 384,
+      "text": "/// Moves to the middle of the window.",
+      "marker": "motion.rs:L384:C044",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 386,
+      "text": "/// Moves to the bottom of the window.",
+      "marker": "motion.rs:L386:C045",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 388,
+      "text": "/// Moves to the start of the next section.",
+      "marker": "motion.rs:L388:C046",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 390,
+      "text": "/// Moves to the end of the next section.",
+      "marker": "motion.rs:L390:C047",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 392,
+      "text": "/// Moves to the start of the previous section.",
+      "marker": "motion.rs:L392:C048",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 394,
+      "text": "/// Moves to the end of the previous section.",
+      "marker": "motion.rs:L394:C049",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 396,
+      "text": "/// Moves to the start of the next method.",
+      "marker": "motion.rs:L396:C050",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 398,
+      "text": "/// Moves to the end of the next method.",
+      "marker": "motion.rs:L398:C051",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 400,
+      "text": "/// Moves to the start of the previous method.",
+      "marker": "motion.rs:L400:C052",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 402,
+      "text": "/// Moves to the end of the previous method.",
+      "marker": "motion.rs:L402:C053",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 404,
+      "text": "/// Moves to the next comment.",
+      "marker": "motion.rs:L404:C054",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 406,
+      "text": "/// Moves to the previous comment.",
+      "marker": "motion.rs:L406:C055",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 408,
+      "text": "/// Moves to the previous line with lesser indentation.",
+      "marker": "motion.rs:L408:C056",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 410,
+      "text": "/// Moves to the previous line with greater indentation.",
+      "marker": "motion.rs:L410:C057",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 412,
+      "text": "/// Moves to the previous line with the same indentation.",
+      "marker": "motion.rs:L412:C058",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 414,
+      "text": "/// Moves to the next line with lesser indentation.",
+      "marker": "motion.rs:L414:C059",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 416,
+      "text": "/// Moves to the next line with greater indentation.",
+      "marker": "motion.rs:L416:C060",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 418,
+      "text": "/// Moves to the next line with the same indentation.",
+      "marker": "motion.rs:L418:C061",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 758,
+      "text": "// Motion handling is specified here:",
+      "marker": "motion.rs:L758:C062",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 759,
+      "text": "// https://github.com/vim/vim/blob/master/runtime/doc/motion.txt",
+      "marker": "motion.rs:L759:C063",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1067,
+      "text": "// t f",
+      "marker": "motion.rs:L1067:C064",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1077,
+      "text": "// T F",
+      "marker": "motion.rs:L1077:C065",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1103,
+      "text": "// ; -- repeat the last find done with t, f, T, F",
+      "marker": "motion.rs:L1103:C066",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1173,
+      "text": "// , -- repeat the last find done with t, f, T, F, s, S, in opposite direction",
+      "marker": "motion.rs:L1173:C067",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1254,
+      "text": "// There will be only one selection, as",
+      "marker": "motion.rs:L1254:C068",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1255,
+      "text": "// Search::SelectNextMatch selects a single match.",
+      "marker": "motion.rs:L1255:C069",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1334,
+      "text": "// Get the range value after self is applied to the specified selection.",
+      "marker": "motion.rs:L1334:C070",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1396,
+      "text": "// Another special case: When using the \"w\" motion in combination with an",
+      "marker": "motion.rs:L1396:C071",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1397,
+      "text": "// operator and the last word moved over is at the end of a line, the end of",
+      "marker": "motion.rs:L1397:C072",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1398,
+      "text": "// that word becomes the end of the operated text, not the first word in the",
+      "marker": "motion.rs:L1398:C073",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1399,
+      "text": "// next line.",
+      "marker": "motion.rs:L1399:C074",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1407,
+      "text": "// a bit of a hack, we need `cw` on a blank line to not delete the newline,",
+      "marker": "motion.rs:L1407:C075",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1408,
+      "text": "// but dw on a blank line should. The `Linewise` returned from this method",
+      "marker": "motion.rs:L1408:C076",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1409,
+      "text": "// causes the `d` operator to include the trailing newline.",
+      "marker": "motion.rs:L1409:C077",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1428,
+      "text": "// https://github.com/neovim/neovim/blob/ee143aaf65a0e662c42c636aa4a959682858b3e7/src/nvim/ops.c#L6178-L6203",
+      "marker": "motion.rs:L1428:C078",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1430,
+      "text": "// If the motion is exclusive and the end of the motion is in column 1, the",
+      "marker": "motion.rs:L1430:C079",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1431,
+      "text": "// end of the motion is moved to the end of the previous line and the motion",
+      "marker": "motion.rs:L1431:C080",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1432,
+      "text": "// becomes inclusive. Example: \"}\" moves to the first line after a paragraph,",
+      "marker": "motion.rs:L1432:C081",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1433,
+      "text": "// but \"d}\" will not include that line.",
+      "marker": "motion.rs:L1433:C082",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1434,
+      "text": "//",
+      "marker": "motion.rs:L1434:C083",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1435,
+      "text": "// If the motion is exclusive, the end of the motion is in column 1 and the",
+      "marker": "motion.rs:L1435:C084",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1436,
+      "text": "// start of the motion was at or before the first non-blank in the line, the",
+      "marker": "motion.rs:L1436:C085",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1437,
+      "text": "// motion becomes linewise.  Example: If a paragraph begins with some blanks",
+      "marker": "motion.rs:L1437:C086",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1438,
+      "text": "// and you do \"d}\" while standing on the first non-blank, all the lines of",
+      "marker": "motion.rs:L1438:C087",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1439,
+      "text": "// the paragraph are deleted, including the blanks.",
+      "marker": "motion.rs:L1439:C088",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1449,
+      "text": "// Special case: When using the \"}\" motion, it's possible",
+      "marker": "motion.rs:L1449:C089",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1450,
+      "text": "// that there's no blank lines after the paragraph the",
+      "marker": "motion.rs:L1450:C090",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1451,
+      "text": "// cursor is currently on.",
+      "marker": "motion.rs:L1451:C091",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1452,
+      "text": "// In this situation the `end_point.column` value will be",
+      "marker": "motion.rs:L1452:C092",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1453,
+      "text": "// greater than 0, so the selection doesn't actually end on",
+      "marker": "motion.rs:L1453:C093",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1454,
+      "text": "// the first character of a blank line. In that case, we'll",
+      "marker": "motion.rs:L1454:C094",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1455,
+      "text": "// want to move one column to the right, to actually include",
+      "marker": "motion.rs:L1455:C095",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1456,
+      "text": "// all characters of the last non-blank line.",
+      "marker": "motion.rs:L1456:C096",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1471,
+      "text": "// Expands a selection using self for an operator",
+      "marker": "motion.rs:L1471:C097",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1608,
+      "text": "// When navigating vertically in vim mode with inlay hints present,",
+      "marker": "motion.rs:L1608:C098",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1609,
+      "text": "// we need to handle the case where clipping moves us to a different row.",
+      "marker": "motion.rs:L1609:C099",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1610,
+      "text": "// This can happen when moving down (Bias::Right) and hitting an inlay hint.",
+      "marker": "motion.rs:L1610:C100",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1611,
+      "text": "// Re-clip with opposite bias to stay on the intended line.",
+      "marker": "motion.rs:L1611:C101",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1612,
+      "text": "//",
+      "marker": "motion.rs:L1612:C102",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1613,
+      "text": "// See: https://github.com/zed-industries/zed/issues/29134",
+      "marker": "motion.rs:L1613:C103",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1699,
+      "text": "// Prevents skipping repeated empty lines",
+      "marker": "motion.rs:L1699:C104",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1825,
+      "text": "// This works even though find_preceding_boundary is called for every character in the line containing",
+      "marker": "motion.rs:L1825:C105",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1826,
+      "text": "// cursor because the newline is checked only once.",
+      "marker": "motion.rs:L1826:C106",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1889,
+      "text": "/// Checks if there's a subword boundary start between `left` and `right` characters.",
+      "marker": "motion.rs:L1889:C107",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1890,
+      "text": "/// This detects transitions like `_b` (separator to non-separator) or `aB` (lowercase to uppercase).",
+      "marker": "motion.rs:L1890:C108",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1896,
+      "text": "/// Checks if there's a subword boundary end between `left` and `right` characters.",
+      "marker": "motion.rs:L1896:C109",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1897,
+      "text": "/// This detects transitions like `a_` (non-separator to separator) or `aB` (lowercase to uppercase).",
+      "marker": "motion.rs:L1897:C110",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1927,
+      "text": "// Prevents skipping repeated empty lines",
+      "marker": "motion.rs:L1927:C111",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1952,
+      "text": "// This works even though find_preceding_boundary is called for every character in the line containing",
+      "marker": "motion.rs:L1952:C112",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1953,
+      "text": "// cursor because the newline is checked only once.",
+      "marker": "motion.rs:L1953:C113",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1970,
+      "text": "// Prevents skipping repeated empty lines",
+      "marker": "motion.rs:L1970:C114",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2065,
+      "text": "// NOTE: depending on clip_at_line_end we may already be one char back from the end.",
+      "marker": "motion.rs:L2065:C115",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2238,
+      "text": "/// Returns a position of the start of the current paragraph for vim motions,",
+      "marker": "motion.rs:L2238:C116",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2239,
+      "text": "/// where a paragraph is defined as a run of non-empty lines. Lines containing",
+      "marker": "motion.rs:L2239:C117",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2240,
+      "text": "/// only whitespace are not considered empty and do not act as paragraph",
+      "marker": "motion.rs:L2240:C118",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2241,
+      "text": "/// boundaries.",
+      "marker": "motion.rs:L2241:C119",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2269,
+      "text": "/// Returns a position of the end of the current paragraph for vim motions,",
+      "marker": "motion.rs:L2269:C120",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2270,
+      "text": "/// where a paragraph is defined as a run of non-empty lines. Lines containing",
+      "marker": "motion.rs:L2270:C121",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2271,
+      "text": "/// only whitespace are not considered empty and do not act as paragraph",
+      "marker": "motion.rs:L2271:C122",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2272,
+      "text": "/// boundaries.",
+      "marker": "motion.rs:L2272:C123",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2310,
+      "text": "// given the offset after a ., !, or ? find the start of the next sentence.",
+      "marker": "motion.rs:L2310:C124",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2311,
+      "text": "// if this is not a sentence boundary, returns None.",
+      "marker": "motion.rs:L2311:C125",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2508,
+      "text": "// Skip leading whitespace",
+      "marker": "motion.rs:L2508:C126",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2513,
+      "text": "// Check what directive starts the next line",
+      "marker": "motion.rs:L2513:C127",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2547,
+      "text": "// Skip leading whitespace",
+      "marker": "motion.rs:L2547:C128",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2552,
+      "text": "// Check what directive starts this line",
+      "marker": "motion.rs:L2552:C129",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2561,
+      "text": "// empty line",
+      "marker": "motion.rs:L2561:C130",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2607,
+      "text": "// https://github.com/vim/vim/blob/1d87e11a1ef201b26ed87585fba70182ad0c468a/runtime/doc/motion.txt#L1200",
+      "marker": "motion.rs:L2607:C131",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2613,
+      "text": "// Ensure the range is contained by the current line.",
+      "marker": "motion.rs:L2613:C132",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2617,
+      "text": "// Only widen to EOF when the cursor is actually at EOF.",
+      "marker": "motion.rs:L2617:C133",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2618,
+      "text": "// This avoids expanding a blank current line into start..EOF.",
+      "marker": "motion.rs:L2618:C134",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2643,
+      "text": "// The filter receives buffer-local ranges, not multibuffer offsets.",
+      "marker": "motion.rs:L2643:C135",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2662,
+      "text": "// Attempt to find the smallest enclosing bracket range that also contains",
+      "marker": "motion.rs:L2662:C136",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2663,
+      "text": "// the offset, which only happens if the cursor is currently in a bracket.",
+      "marker": "motion.rs:L2663:C137",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2768,
+      "text": "// Go to {count} percentage in the file, on the first",
+      "marker": "motion.rs:L2768:C138",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2769,
+      "text": "// non-blank in the line linewise.  To compute the new",
+      "marker": "motion.rs:L2769:C139",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2770,
+      "text": "// line number this formula is used:",
+      "marker": "motion.rs:L2770:C140",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2771,
+      "text": "// ({count} * number-of-lines + 99) / 100",
+      "marker": "motion.rs:L2771:C141",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2772,
+      "text": "//",
+      "marker": "motion.rs:L2772:C142",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2773,
+      "text": "// https://neovim.io/doc/user/motion.html#N%25",
+      "marker": "motion.rs:L2773:C143",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2791,
+      "text": "// https://github.com/vim/vim/blob/1d87e11a1ef201b26ed87585fba70182ad0c468a/runtime/doc/motion.txt#L1245",
+      "marker": "motion.rs:L2791:C144",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2832,
+      "text": "// https://github.com/vim/vim/blob/1d87e11a1ef201b26ed87585fba70182ad0c468a/runtime/doc/motion.txt#L1239",
+      "marker": "motion.rs:L2832:C145",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2944,
+      "text": "/// Returns true if one char is equal to the other or its uppercase variant (if smartcase is true).",
+      "marker": "motion.rs:L2944:C146",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3275,
+      "text": "// we set a max start depth here because we want a section to only be \"top level\"",
+      "marker": "motion.rs:L3275:C147",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3276,
+      "text": "// similar to vim's default of '{' in the first column.",
+      "marker": "motion.rs:L3276:C148",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3277,
+      "text": "// (and without it, ]] at the start of editor.rs is -very- slow)",
+      "marker": "motion.rs:L3277:C149",
+      "v_files": [
+        "vimmotion/source_comments.v"
+      ]
+    }
+  ]
+}

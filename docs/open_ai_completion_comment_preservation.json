@@ -1,0 +1,180 @@
+{
+  "source": "crates/open_ai/src/completion.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 34,
+      "text": "/// Translates the request's `Speed` into the corresponding OpenAI service tier.",
+      "marker": "completion.rs:L34:C001",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 35,
+      "text": "/// `Standard` leaves the field unset so that the project's default tier applies.",
+      "marker": "completion.rs:L35:C002",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 44,
+      "text": "/// Omitting effort enables reasoning on Sol/Luna/Terra, which then reject temperature.",
+      "marker": "completion.rs:L44:C003",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 102,
+      "text": "// Including whitespace-only user messages can cause error with OpenAI compatible APIs",
+      "marker": "completion.rs:L102:C004",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 103,
+      "text": "// See https://github.com/zed-industries/zed/issues/40097",
+      "marker": "completion.rs:L103:C005",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 266,
+      "text": "/// `compaction_state_owner` identifies the backend this request will be sent",
+      "marker": "completion.rs:L266:C006",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 267,
+      "text": "/// to for the purpose of replaying provider-native compaction state. Multiple",
+      "marker": "completion.rs:L267:C007",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 268,
+      "text": "/// backends share this conversion, but their encrypted compaction items are",
+      "marker": "completion.rs:L268:C008",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 269,
+      "text": "/// not interchangeable, so only state owned by this id is replayed; state",
+      "marker": "completion.rs:L269:C009",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 270,
+      "text": "/// owned by any other backend falls back to replaying the full transcript.",
+      "marker": "completion.rs:L270:C010",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 310,
+      "text": "// Collect the initial prompt separately so a compaction window cannot",
+      "marker": "completion.rs:L310:C011",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 311,
+      "text": "// discard it. Later instructions must retain their position.",
+      "marker": "completion.rs:L311:C012",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 398,
+      "text": "// Match Codex: the current system prompt precedes even a replayed",
+      "marker": "completion.rs:L398:C013",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 399,
+      "text": "// compaction window, which is passed through unchanged.",
+      "marker": "completion.rs:L399:C014",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 479,
+      "text": "// The canonical replacement window already encodes all",
+      "marker": "completion.rs:L479:C015",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 480,
+      "text": "// context retained at the compaction point, so everything",
+      "marker": "completion.rs:L480:C016",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 481,
+      "text": "// accumulated before it -- earlier input items, earlier parts",
+      "marker": "completion.rs:L481:C017",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 482,
+      "text": "// of this same message, and replay bookkeeping -- is",
+      "marker": "completion.rs:L482:C018",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 483,
+      "text": "// superseded and must not be resent. When a transcript",
+      "marker": "completion.rs:L483:C019",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 484,
+      "text": "// contains multiple compactions, each later window supersedes",
+      "marker": "completion.rs:L484:C020",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 485,
+      "text": "// the previous one, so the last compaction wins. State owned",
+      "marker": "completion.rs:L485:C021",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 486,
+      "text": "// by another backend yields `None`, in which case we fall",
+      "marker": "completion.rs:L486:C022",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 487,
+      "text": "// back to replaying the full transcript.",
+      "marker": "completion.rs:L487:C023",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 765,
+      "text": "/// The backend whose infrastructure produced this stream; stamped on any",
+      "marker": "completion.rs:L765:C024",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 766,
+      "text": "/// compaction state it emits so replay is limited to the same backend.",
+      "marker": "completion.rs:L766:C025",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 1138,
+      "text": "// A compaction item that was added but never done means the server",
+      "marker": "completion.rs:L1138:C026",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 1139,
+      "text": "// already pruned its context, but we never received the canonical",
+      "marker": "completion.rs:L1139:C027",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 1140,
+      "text": "// replacement window. Continuing as if the turn succeeded would",
+      "marker": "completion.rs:L1140:C028",
+      "v_file": "openaicompletion/source_comments.v"
+    },
+    {
+      "source_line": 1141,
+      "text": "// leave the conversation unable to continue coherently.",
+      "marker": "completion.rs:L1141:C029",
+      "v_file": "openaicompletion/source_comments.v"
+    }
+  ]
+}

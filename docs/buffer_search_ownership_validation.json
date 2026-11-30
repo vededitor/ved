@@ -1,0 +1,79 @@
+{
+  "module": "buffersearch",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-check"
+  ],
+  "cases": [
+    {
+      "case": "moved_bar",
+      "passed": true,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "expected_line": 7,
+      "diagnostics": [
+        {
+          "file": "moved_bar.v",
+          "line": 7,
+          "message": "use of moved value: `bar`; move occurs because `bar` has type `buffersearch.BufferSearchBar`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "file": "moved_bar.v",
+          "line": 7,
+          "message": "use of moved value: `bar`; move occurs because `bar` has type `buffersearch.BufferSearchBar`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "moved_native_owner",
+      "passed": true,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "expected_line": 7,
+      "diagnostics": [
+        {
+          "file": "moved_native_owner.v",
+          "line": 7,
+          "message": "use of moved value: `owner`; move occurs because `owner` has type `buffersearch.NativeHandle`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "moved_search_receiver",
+      "passed": true,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "expected_line": 9,
+      "diagnostics": [
+        {
+          "file": "moved_search_receiver.v",
+          "line": 9,
+          "message": "use of moved value: `receiver`; move occurs because `receiver` has type `buffersearch.SearchReceiver`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "move_while_bar_borrowed",
+      "passed": true,
+      "exit_code": 1,
+      "expected_diagnostic": "borrowed",
+      "expected_line": 7,
+      "diagnostics": [
+        {
+          "file": "move_while_bar_borrowed.v",
+          "line": 7,
+          "message": "cannot move `bar` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "borrow_and_clone_positive_control",
+      "passed": true,
+      "exit_code": 0
+    }
+  ],
+  "all_passed": true
+}

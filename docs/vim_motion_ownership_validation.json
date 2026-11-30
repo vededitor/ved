@@ -1,0 +1,96 @@
+{
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-check"
+  ],
+  "cases": [
+    {
+      "case": "moved_motion",
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "expected_line": 7,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "moved_motion.v",
+          "line": 7,
+          "message": "use of moved value: `value`; move occurs because `value` has type `vimmotion.Motion`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "moved_snapshot",
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "expected_line": 7,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "moved_snapshot.v",
+          "line": 7,
+          "message": "use of moved value: `value.text`; move occurs because `value.text` has type `string`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "move_borrowed_snapshot",
+      "exit_code": 1,
+      "expected_diagnostic": "borrowed",
+      "expected_line": 7,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "move_borrowed_snapshot.v",
+          "line": 7,
+          "message": "cannot move `value.text` because it is borrowed by `view`"
+        },
+        {
+          "file": "move_borrowed_snapshot.v",
+          "line": 7,
+          "message": "cannot move `value` because `value.text` is borrowed by `view`"
+        }
+      ]
+    },
+    {
+      "case": "motion_consumed_by_vim_api",
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "expected_line": 8,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "motion_consumed_by_vim_api.v",
+          "line": 8,
+          "message": "use of moved value: `value`; move occurs because `value` has type `vimmotion.Motion`, which does not implement `Copy`; value moved into function `vimmotion.Vim.motion`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "search_motion_consumed_by_vim_api",
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "expected_line": 7,
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "search_motion_consumed_by_vim_api.v",
+          "line": 7,
+          "message": "use of moved value: `value`; move occurs because `value` has type `vimmotion.Motion`, which does not implement `Copy`; value moved into function `vimmotion.Vim.search_motion`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "scoped_borrows_and_independent_clone",
+      "exit_code": 0,
+      "expected_diagnostic": "",
+      "expected_line": 0,
+      "passed": true,
+      "diagnostics": []
+    }
+  ]
+}

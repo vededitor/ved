@@ -1,0 +1,1271 @@
+{
+  "file": "crates/vim/src/motion.rs",
+  "production_last_line": 3398,
+  "functions": [
+    {
+      "rust_owner": "impl MotionKind",
+      "rust_name": "for_mode",
+      "source_line": 33,
+      "end_line": 38,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MotionKind",
+      "rust_name": "linewise",
+      "source_line": 40,
+      "end_line": 42,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "register",
+      "source_line": 423,
+      "end_line": 690,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "search_motion",
+      "source_line": 693,
+      "end_line": 718,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "motion",
+      "source_line": 720,
+      "end_line": 755,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Motion",
+      "rust_name": "default_kind",
+      "source_line": 761,
+      "end_line": 828,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Motion",
+      "rust_name": "skip_exclusive_special_case",
+      "source_line": 830,
+      "end_line": 832,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Motion",
+      "rust_name": "push_to_jump_list",
+      "source_line": 834,
+      "end_line": 899,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Motion",
+      "rust_name": "infallible",
+      "source_line": 901,
+      "end_line": 963,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Motion",
+      "rust_name": "move_point",
+      "source_line": 965,
+      "end_line": 1332,
+      "test_only": false,
+      "body_comments": [
+        "// t f",
+        "// T F",
+        "// ; -- repeat the last find done with t, f, T, F",
+        "// , -- repeat the last find done with t, f, T, F, s, S, in opposite direction",
+        "// There will be only one selection, as",
+        "// Search::SelectNextMatch selects a single match."
+      ]
+    },
+    {
+      "rust_owner": "impl Motion",
+      "rust_name": "range",
+      "source_line": 1334,
+      "end_line": 1469,
+      "test_only": false,
+      "body_comments": [
+        "// Another special case: When using the \"w\" motion in combination with an",
+        "// operator and the last word moved over is at the end of a line, the end of",
+        "// that word becomes the end of the operated text, not the first word in the",
+        "// next line.",
+        "// a bit of a hack, we need `cw` on a blank line to not delete the newline,",
+        "// but dw on a blank line should. The `Linewise` returned from this method",
+        "// causes the `d` operator to include the trailing newline.",
+        "// https://github.com/neovim/neovim/blob/ee143aaf65a0e662c42c636aa4a959682858b3e7/src/nvim/ops.c#L6178-L6203",
+        "// If the motion is exclusive and the end of the motion is in column 1, the",
+        "// end of the motion is moved to the end of the previous line and the motion",
+        "// becomes inclusive. Example: \"}\" moves to the first line after a paragraph,",
+        "// but \"d}\" will not include that line.",
+        "//",
+        "// If the motion is exclusive, the end of the motion is in column 1 and the",
+        "// start of the motion was at or before the first non-blank in the line, the",
+        "// motion becomes linewise.  Example: If a paragraph begins with some blanks",
+        "// and you do \"d}\" while standing on the first non-blank, all the lines of",
+        "// the paragraph are deleted, including the blanks.",
+        "// Special case: When using the \"}\" motion, it's possible",
+        "// that there's no blank lines after the paragraph the",
+        "// cursor is currently on.",
+        "// In this situation the `end_point.column` value will be",
+        "// greater than 0, so the selection doesn't actually end on",
+        "// the first character of a blank line. In that case, we'll",
+        "// want to move one column to the right, to actually include",
+        "// all characters of the last non-blank line."
+      ]
+    },
+    {
+      "rust_owner": "impl Motion",
+      "rust_name": "expand_selection",
+      "source_line": 1471,
+      "end_line": 1485,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "left",
+      "source_line": 1488,
+      "end_line": 1496,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "wrapping_left",
+      "source_line": 1498,
+      "end_line": 1510,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "wrapping_right",
+      "source_line": 1512,
+      "end_line": 1520,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "wrapping_right_single",
+      "source_line": 1522,
+      "end_line": 1535,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "up_down_buffer_rows",
+      "source_line": 1537,
+      "end_line": 1619,
+      "test_only": false,
+      "body_comments": [
+        "// When navigating vertically in vim mode with inlay hints present,",
+        "// we need to handle the case where clipping moves us to a different row.",
+        "// This can happen when moving down (Bias::Right) and hitting an inlay hint.",
+        "// Re-clip with opposite bias to stay on the intended line.",
+        "//",
+        "// See: https://github.com/zed-industries/zed/issues/29134"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "down_display",
+      "source_line": 1621,
+      "end_line": 1633,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "up_display",
+      "source_line": 1635,
+      "end_line": 1647,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "right",
+      "source_line": 1649,
+      "end_line": 1658,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "next_char",
+      "source_line": 1660,
+      "end_line": 1677,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "next_word_start",
+      "source_line": 1679,
+      "end_line": 1710,
+      "test_only": false,
+      "body_comments": [
+        "// Prevents skipping repeated empty lines"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "next_end_impl",
+      "source_line": 1712,
+      "end_line": 1754,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "next_word_end",
+      "source_line": 1756,
+      "end_line": 1781,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "next_subword_end",
+      "source_line": 1783,
+      "end_line": 1812,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "previous_word_start",
+      "source_line": 1814,
+      "end_line": 1844,
+      "test_only": false,
+      "body_comments": [
+        "// This works even though find_preceding_boundary is called for every character in the line containing",
+        "// cursor because the newline is checked only once."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "previous_word_end",
+      "source_line": 1846,
+      "end_line": 1887,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_subword_start",
+      "source_line": 1889,
+      "end_line": 1894,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_subword_end",
+      "source_line": 1896,
+      "end_line": 1901,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "next_subword_start",
+      "source_line": 1903,
+      "end_line": 1938,
+      "test_only": false,
+      "body_comments": [
+        "// Prevents skipping repeated empty lines"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "previous_subword_start",
+      "source_line": 1940,
+      "end_line": 1983,
+      "test_only": false,
+      "body_comments": [
+        "// This works even though find_preceding_boundary is called for every character in the line containing",
+        "// cursor because the newline is checked only once.",
+        "// Prevents skipping repeated empty lines"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "previous_subword_end",
+      "source_line": 1985,
+      "end_line": 2033,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "first_non_whitespace",
+      "source_line": 2035,
+      "end_line": 2055,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "last_non_whitespace",
+      "source_line": 2057,
+      "end_line": 2083,
+      "test_only": false,
+      "body_comments": [
+        "// NOTE: depending on clip_at_line_end we may already be one char back from the end."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "start_of_line",
+      "source_line": 2085,
+      "end_line": 2095,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "middle_of_line",
+      "source_line": 2097,
+      "end_line": 2125,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "end_of_line",
+      "source_line": 2127,
+      "end_line": 2144,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sentence_backwards",
+      "source_line": 2146,
+      "end_line": 2190,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sentence_forwards",
+      "source_line": 2192,
+      "end_line": 2236,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "start_of_paragraph",
+      "source_line": 2238,
+      "end_line": 2267,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "end_of_paragraph",
+      "source_line": 2269,
+      "end_line": 2298,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "next_non_blank",
+      "source_line": 2300,
+      "end_line": 2308,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "start_of_next_sentence",
+      "source_line": 2310,
+      "end_line": 2336,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "go_to_line",
+      "source_line": 2338,
+      "end_line": 2355,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "start_of_document",
+      "source_line": 2357,
+      "end_line": 2377,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "end_of_document",
+      "source_line": 2379,
+      "end_line": 2398,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "matching_tag",
+      "source_line": 2400,
+      "end_line": 2423,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_bracket_pair",
+      "source_line": 2427,
+      "end_line": 2437,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_matching_bracket_text_based",
+      "source_line": 2439,
+      "end_line": 2482,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_matching_c_preprocessor_directive",
+      "source_line": 2484,
+      "end_line": 2575,
+      "test_only": false,
+      "body_comments": [
+        "// Skip leading whitespace",
+        "// Check what directive starts the next line",
+        "// Skip leading whitespace",
+        "// Check what directive starts this line",
+        "// empty line"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "comment_delimiter_pair",
+      "source_line": 2577,
+      "end_line": 2600,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "matching",
+      "source_line": 2602,
+      "end_line": 2766,
+      "test_only": false,
+      "body_comments": [
+        "// https://github.com/vim/vim/blob/1d87e11a1ef201b26ed87585fba70182ad0c468a/runtime/doc/motion.txt#L1200",
+        "// Ensure the range is contained by the current line.",
+        "// Only widen to EOF when the cursor is actually at EOF.",
+        "// This avoids expanding a blank current line into start..EOF.",
+        "// The filter receives buffer-local ranges, not multibuffer offsets.",
+        "// Attempt to find the smallest enclosing bracket range that also contains",
+        "// the offset, which only happens if the cursor is currently in a bracket."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "go_to_percentage",
+      "source_line": 2768,
+      "end_line": 2782,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "unmatched_forward",
+      "source_line": 2784,
+      "end_line": 2823,
+      "test_only": false,
+      "body_comments": [
+        "// https://github.com/vim/vim/blob/1d87e11a1ef201b26ed87585fba70182ad0c468a/runtime/doc/motion.txt#L1245"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "unmatched_backward",
+      "source_line": 2825,
+      "end_line": 2868,
+      "test_only": false,
+      "body_comments": [
+        "// https://github.com/vim/vim/blob/1d87e11a1ef201b26ed87585fba70182ad0c468a/runtime/doc/motion.txt#L1239"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_forward",
+      "source_line": 2870,
+      "end_line": 2908,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_backward",
+      "source_line": 2910,
+      "end_line": 2942,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_character_match",
+      "source_line": 2944,
+      "end_line": 2955,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sneak",
+      "source_line": 2957,
+      "end_line": 2991,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sneak_backward",
+      "source_line": 2993,
+      "end_line": 3027,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "next_line_start",
+      "source_line": 3029,
+      "end_line": 3032,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "previous_line_start",
+      "source_line": 3034,
+      "end_line": 3037,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "go_to_column",
+      "source_line": 3039,
+      "end_line": 3042,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "next_line_end",
+      "source_line": 3044,
+      "end_line": 3053,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "window_top",
+      "source_line": 3055,
+      "end_line": 3088,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "window_middle",
+      "source_line": 3090,
+      "end_line": 3112,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "window_bottom",
+      "source_line": 3114,
+      "end_line": 3145,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "method_motion",
+      "source_line": 3147,
+      "end_line": 3198,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "comment_motion",
+      "source_line": 3200,
+      "end_line": 3255,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "section_motion",
+      "source_line": 3257,
+      "end_line": 3336,
+      "test_only": false,
+      "body_comments": [
+        "// we set a max start depth here because we want a section to only be \"top level\"",
+        "// similar to vim's default of '{' in the first column.",
+        "// (and without it, ]] at the start of editor.rs is -very- slow)"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "matches_indent_type",
+      "source_line": 3338,
+      "end_line": 3355,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "indent_motion",
+      "source_line": 3357,
+      "end_line": 3397,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "// we don't have a good way to run a search synchronously, so",
+      "line": 163
+    },
+    {
+      "text": "// we handle search motions by running the search async and then",
+      "line": 164
+    },
+    {
+      "text": "// calling back into motion with this",
+      "line": 165
+    },
+    {
+      "text": "/// Moves to the start of the next word.",
+      "line": 183
+    },
+    {
+      "text": "/// Moves to the end of the next word.",
+      "line": 192
+    },
+    {
+      "text": "/// Moves to the start of the previous word.",
+      "line": 201
+    },
+    {
+      "text": "/// Moves to the end of the previous word.",
+      "line": 210
+    },
+    {
+      "text": "/// Moves to the start of the next subword.",
+      "line": 219
+    },
+    {
+      "text": "/// Moves to the end of the next subword.",
+      "line": 228
+    },
+    {
+      "text": "/// Moves to the start of the previous subword.",
+      "line": 237
+    },
+    {
+      "text": "/// Moves to the end of the previous subword.",
+      "line": 246
+    },
+    {
+      "text": "/// Moves cursor up by the specified number of lines.",
+      "line": 255
+    },
+    {
+      "text": "/// Moves cursor down by the specified number of lines.",
+      "line": 264
+    },
+    {
+      "text": "/// Moves to the first non-whitespace character on the current line.",
+      "line": 273
+    },
+    {
+      "text": "/// Moves to the matching bracket or delimiter.",
+      "line": 282
+    },
+    {
+      "text": "/// Whether to include quote characters (`'`, `\"`, `` ` ``) when searching",
+      "line": 288
+    },
+    {
+      "text": "/// for matching pairs. When `false`, only brackets and parentheses are",
+      "line": 289
+    },
+    {
+      "text": "/// matched, which aligns with Neovim's default `%` behavior.",
+      "line": 290
+    },
+    {
+      "text": "/// Moves to the end of the current line.",
+      "line": 294
+    },
+    {
+      "text": "/// Moves to the start of the current line.",
+      "line": 303
+    },
+    {
+      "text": "/// Moves to the middle of the current line.",
+      "line": 312
+    },
+    {
+      "text": "/// Finds the next unmatched bracket or delimiter.",
+      "line": 321
+    },
+    {
+      "text": "/// Finds the previous unmatched bracket or delimiter.",
+      "line": 330
+    },
+    {
+      "text": "/// Moves cursor left one character.",
+      "line": 342
+    },
+    {
+      "text": "/// Moves cursor left one character, wrapping to previous line.",
+      "line": 344
+    },
+    {
+      "text": "/// Moves cursor right one character.",
+      "line": 347
+    },
+    {
+      "text": "/// Moves cursor right one character, wrapping to next line.",
+      "line": 349
+    },
+    {
+      "text": "/// Selects the current line.",
+      "line": 352
+    },
+    {
+      "text": "/// Moves to the start of the next sentence.",
+      "line": 354
+    },
+    {
+      "text": "/// Moves to the start of the previous sentence.",
+      "line": 356
+    },
+    {
+      "text": "/// Moves to the start of the paragraph.",
+      "line": 358
+    },
+    {
+      "text": "/// Moves to the end of the paragraph.",
+      "line": 360
+    },
+    {
+      "text": "/// Moves to the start of the document.",
+      "line": 362
+    },
+    {
+      "text": "/// Moves to the end of the document.",
+      "line": 364
+    },
+    {
+      "text": "/// Goes to a percentage position in the file.",
+      "line": 366
+    },
+    {
+      "text": "/// Moves to the start of the next line.",
+      "line": 368
+    },
+    {
+      "text": "/// Moves to the start of the previous line.",
+      "line": 370
+    },
+    {
+      "text": "/// Moves to the start of a line downward.",
+      "line": 372
+    },
+    {
+      "text": "/// Moves to the end of a line downward.",
+      "line": 374
+    },
+    {
+      "text": "/// Goes to a specific column number.",
+      "line": 376
+    },
+    {
+      "text": "/// Repeats the last character find.",
+      "line": 378
+    },
+    {
+      "text": "/// Repeats the last character find in reverse.",
+      "line": 380
+    },
+    {
+      "text": "/// Moves to the top of the window.",
+      "line": 382
+    },
+    {
+      "text": "/// Moves to the middle of the window.",
+      "line": 384
+    },
+    {
+      "text": "/// Moves to the bottom of the window.",
+      "line": 386
+    },
+    {
+      "text": "/// Moves to the start of the next section.",
+      "line": 388
+    },
+    {
+      "text": "/// Moves to the end of the next section.",
+      "line": 390
+    },
+    {
+      "text": "/// Moves to the start of the previous section.",
+      "line": 392
+    },
+    {
+      "text": "/// Moves to the end of the previous section.",
+      "line": 394
+    },
+    {
+      "text": "/// Moves to the start of the next method.",
+      "line": 396
+    },
+    {
+      "text": "/// Moves to the end of the next method.",
+      "line": 398
+    },
+    {
+      "text": "/// Moves to the start of the previous method.",
+      "line": 400
+    },
+    {
+      "text": "/// Moves to the end of the previous method.",
+      "line": 402
+    },
+    {
+      "text": "/// Moves to the next comment.",
+      "line": 404
+    },
+    {
+      "text": "/// Moves to the previous comment.",
+      "line": 406
+    },
+    {
+      "text": "/// Moves to the previous line with lesser indentation.",
+      "line": 408
+    },
+    {
+      "text": "/// Moves to the previous line with greater indentation.",
+      "line": 410
+    },
+    {
+      "text": "/// Moves to the previous line with the same indentation.",
+      "line": 412
+    },
+    {
+      "text": "/// Moves to the next line with lesser indentation.",
+      "line": 414
+    },
+    {
+      "text": "/// Moves to the next line with greater indentation.",
+      "line": 416
+    },
+    {
+      "text": "/// Moves to the next line with the same indentation.",
+      "line": 418
+    },
+    {
+      "text": "// Motion handling is specified here:",
+      "line": 758
+    },
+    {
+      "text": "// https://github.com/vim/vim/blob/master/runtime/doc/motion.txt",
+      "line": 759
+    },
+    {
+      "text": "// t f",
+      "line": 1067
+    },
+    {
+      "text": "// T F",
+      "line": 1077
+    },
+    {
+      "text": "// ; -- repeat the last find done with t, f, T, F",
+      "line": 1103
+    },
+    {
+      "text": "// , -- repeat the last find done with t, f, T, F, s, S, in opposite direction",
+      "line": 1173
+    },
+    {
+      "text": "// There will be only one selection, as",
+      "line": 1254
+    },
+    {
+      "text": "// Search::SelectNextMatch selects a single match.",
+      "line": 1255
+    },
+    {
+      "text": "// Get the range value after self is applied to the specified selection.",
+      "line": 1334
+    },
+    {
+      "text": "// Another special case: When using the \"w\" motion in combination with an",
+      "line": 1396
+    },
+    {
+      "text": "// operator and the last word moved over is at the end of a line, the end of",
+      "line": 1397
+    },
+    {
+      "text": "// that word becomes the end of the operated text, not the first word in the",
+      "line": 1398
+    },
+    {
+      "text": "// next line.",
+      "line": 1399
+    },
+    {
+      "text": "// a bit of a hack, we need `cw` on a blank line to not delete the newline,",
+      "line": 1407
+    },
+    {
+      "text": "// but dw on a blank line should. The `Linewise` returned from this method",
+      "line": 1408
+    },
+    {
+      "text": "// causes the `d` operator to include the trailing newline.",
+      "line": 1409
+    },
+    {
+      "text": "// https://github.com/neovim/neovim/blob/ee143aaf65a0e662c42c636aa4a959682858b3e7/src/nvim/ops.c#L6178-L6203",
+      "line": 1428
+    },
+    {
+      "text": "// If the motion is exclusive and the end of the motion is in column 1, the",
+      "line": 1430
+    },
+    {
+      "text": "// end of the motion is moved to the end of the previous line and the motion",
+      "line": 1431
+    },
+    {
+      "text": "// becomes inclusive. Example: \"}\" moves to the first line after a paragraph,",
+      "line": 1432
+    },
+    {
+      "text": "// but \"d}\" will not include that line.",
+      "line": 1433
+    },
+    {
+      "text": "//",
+      "line": 1434
+    },
+    {
+      "text": "// If the motion is exclusive, the end of the motion is in column 1 and the",
+      "line": 1435
+    },
+    {
+      "text": "// start of the motion was at or before the first non-blank in the line, the",
+      "line": 1436
+    },
+    {
+      "text": "// motion becomes linewise.  Example: If a paragraph begins with some blanks",
+      "line": 1437
+    },
+    {
+      "text": "// and you do \"d}\" while standing on the first non-blank, all the lines of",
+      "line": 1438
+    },
+    {
+      "text": "// the paragraph are deleted, including the blanks.",
+      "line": 1439
+    },
+    {
+      "text": "// Special case: When using the \"}\" motion, it's possible",
+      "line": 1449
+    },
+    {
+      "text": "// that there's no blank lines after the paragraph the",
+      "line": 1450
+    },
+    {
+      "text": "// cursor is currently on.",
+      "line": 1451
+    },
+    {
+      "text": "// In this situation the `end_point.column` value will be",
+      "line": 1452
+    },
+    {
+      "text": "// greater than 0, so the selection doesn't actually end on",
+      "line": 1453
+    },
+    {
+      "text": "// the first character of a blank line. In that case, we'll",
+      "line": 1454
+    },
+    {
+      "text": "// want to move one column to the right, to actually include",
+      "line": 1455
+    },
+    {
+      "text": "// all characters of the last non-blank line.",
+      "line": 1456
+    },
+    {
+      "text": "// Expands a selection using self for an operator",
+      "line": 1471
+    },
+    {
+      "text": "// When navigating vertically in vim mode with inlay hints present,",
+      "line": 1608
+    },
+    {
+      "text": "// we need to handle the case where clipping moves us to a different row.",
+      "line": 1609
+    },
+    {
+      "text": "// This can happen when moving down (Bias::Right) and hitting an inlay hint.",
+      "line": 1610
+    },
+    {
+      "text": "// Re-clip with opposite bias to stay on the intended line.",
+      "line": 1611
+    },
+    {
+      "text": "//",
+      "line": 1612
+    },
+    {
+      "text": "// See: https://github.com/zed-industries/zed/issues/29134",
+      "line": 1613
+    },
+    {
+      "text": "// Prevents skipping repeated empty lines",
+      "line": 1699
+    },
+    {
+      "text": "// This works even though find_preceding_boundary is called for every character in the line containing",
+      "line": 1825
+    },
+    {
+      "text": "// cursor because the newline is checked only once.",
+      "line": 1826
+    },
+    {
+      "text": "/// Checks if there's a subword boundary start between `left` and `right` characters.",
+      "line": 1889
+    },
+    {
+      "text": "/// This detects transitions like `_b` (separator to non-separator) or `aB` (lowercase to uppercase).",
+      "line": 1890
+    },
+    {
+      "text": "/// Checks if there's a subword boundary end between `left` and `right` characters.",
+      "line": 1896
+    },
+    {
+      "text": "/// This detects transitions like `a_` (non-separator to separator) or `aB` (lowercase to uppercase).",
+      "line": 1897
+    },
+    {
+      "text": "// Prevents skipping repeated empty lines",
+      "line": 1927
+    },
+    {
+      "text": "// This works even though find_preceding_boundary is called for every character in the line containing",
+      "line": 1952
+    },
+    {
+      "text": "// cursor because the newline is checked only once.",
+      "line": 1953
+    },
+    {
+      "text": "// Prevents skipping repeated empty lines",
+      "line": 1970
+    },
+    {
+      "text": "// NOTE: depending on clip_at_line_end we may already be one char back from the end.",
+      "line": 2065
+    },
+    {
+      "text": "/// Returns a position of the start of the current paragraph for vim motions,",
+      "line": 2238
+    },
+    {
+      "text": "/// where a paragraph is defined as a run of non-empty lines. Lines containing",
+      "line": 2239
+    },
+    {
+      "text": "/// only whitespace are not considered empty and do not act as paragraph",
+      "line": 2240
+    },
+    {
+      "text": "/// boundaries.",
+      "line": 2241
+    },
+    {
+      "text": "/// Returns a position of the end of the current paragraph for vim motions,",
+      "line": 2269
+    },
+    {
+      "text": "/// where a paragraph is defined as a run of non-empty lines. Lines containing",
+      "line": 2270
+    },
+    {
+      "text": "/// only whitespace are not considered empty and do not act as paragraph",
+      "line": 2271
+    },
+    {
+      "text": "/// boundaries.",
+      "line": 2272
+    },
+    {
+      "text": "// given the offset after a ., !, or ? find the start of the next sentence.",
+      "line": 2310
+    },
+    {
+      "text": "// if this is not a sentence boundary, returns None.",
+      "line": 2311
+    },
+    {
+      "text": "// Skip leading whitespace",
+      "line": 2508
+    },
+    {
+      "text": "// Check what directive starts the next line",
+      "line": 2513
+    },
+    {
+      "text": "// Skip leading whitespace",
+      "line": 2547
+    },
+    {
+      "text": "// Check what directive starts this line",
+      "line": 2552
+    },
+    {
+      "text": "// empty line",
+      "line": 2561
+    },
+    {
+      "text": "// https://github.com/vim/vim/blob/1d87e11a1ef201b26ed87585fba70182ad0c468a/runtime/doc/motion.txt#L1200",
+      "line": 2607
+    },
+    {
+      "text": "// Ensure the range is contained by the current line.",
+      "line": 2613
+    },
+    {
+      "text": "// Only widen to EOF when the cursor is actually at EOF.",
+      "line": 2617
+    },
+    {
+      "text": "// This avoids expanding a blank current line into start..EOF.",
+      "line": 2618
+    },
+    {
+      "text": "// The filter receives buffer-local ranges, not multibuffer offsets.",
+      "line": 2643
+    },
+    {
+      "text": "// Attempt to find the smallest enclosing bracket range that also contains",
+      "line": 2662
+    },
+    {
+      "text": "// the offset, which only happens if the cursor is currently in a bracket.",
+      "line": 2663
+    },
+    {
+      "text": "// Go to {count} percentage in the file, on the first",
+      "line": 2768
+    },
+    {
+      "text": "// non-blank in the line linewise.  To compute the new",
+      "line": 2769
+    },
+    {
+      "text": "// line number this formula is used:",
+      "line": 2770
+    },
+    {
+      "text": "// ({count} * number-of-lines + 99) / 100",
+      "line": 2771
+    },
+    {
+      "text": "//",
+      "line": 2772
+    },
+    {
+      "text": "// https://neovim.io/doc/user/motion.html#N%25",
+      "line": 2773
+    },
+    {
+      "text": "// https://github.com/vim/vim/blob/1d87e11a1ef201b26ed87585fba70182ad0c468a/runtime/doc/motion.txt#L1245",
+      "line": 2791
+    },
+    {
+      "text": "// https://github.com/vim/vim/blob/1d87e11a1ef201b26ed87585fba70182ad0c468a/runtime/doc/motion.txt#L1239",
+      "line": 2832
+    },
+    {
+      "text": "/// Returns true if one char is equal to the other or its uppercase variant (if smartcase is true).",
+      "line": 2944
+    },
+    {
+      "text": "// we set a max start depth here because we want a section to only be \"top level\"",
+      "line": 3275
+    },
+    {
+      "text": "// similar to vim's default of '{' in the first column.",
+      "line": 3276
+    },
+    {
+      "text": "// (and without it, ]] at the start of editor.rs is -very- slow)",
+      "line": 3277
+    }
+  ],
+  "classifies_nested_test_cfg": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 3398
+    }
+  ],
+  "production_lines": 3398,
+  "production_bytes": 114931,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 3399,
+      "end_line": 5689
+    }
+  ]
+}

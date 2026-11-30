@@ -1,0 +1,16 @@
+module dropcheck
+import sync.arc
+
+pub struct Holder implements Owned, IClone {
+ owner arc.Arc[string]
+}
+pub fn new_holder() Holder { return Holder{owner:arc.new('resource')} }
+pub fn (h &Holder) count() u64 { return h.owner.strong_count() }
+pub fn (h &Holder) method_copy_count() u64 {
+ copy := h.owner.clone()
+ return copy.strong_count()
+}
+pub fn free_copy_count(h &Holder) u64 {
+ copy := h.owner.clone()
+ return copy.strong_count()
+}

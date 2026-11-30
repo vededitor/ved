@@ -1,0 +1,249 @@
+{
+  "source_repository": "https://github.com/zed-industries/zed",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "target_repository": "https://github.com/vlang/zed.v",
+  "base_commit": "b5d65254b0d58e10c09b61f8b12098eff148dd88",
+  "compiler_record": "docs/ranks_44_46_48_toolchain.json",
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "compiler_source_patches": [],
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "totals": {
+    "production_functions": 180,
+    "production_comments": 202,
+    "behavior_test_functions": 31,
+    "rejected_misuse_fixtures": 13,
+    "positive_ownership_controls": 3
+  },
+  "modules": [
+    {
+      "rank": 44,
+      "module": "buffersearch",
+      "rust_source": "crates/search/src/buffer_search.rs",
+      "rust_sha256": "cd79da82b70b9c0d8635d03a4855e1d104e4498bee38fad3aac40ca06441bf6a",
+      "production_line_range": [
+        1,
+        1914
+      ],
+      "production_functions": 71,
+      "production_comments": 24,
+      "source_inventory": "docs/buffer_search_source_inventory.json",
+      "translation_map": "docs/buffer_search_translation_map.json",
+      "adapter_guide": "docs/buffer_search_adapters.md",
+      "full_module_native_build": {
+        "passed": true,
+        "output": "build/libbuffersearch.so",
+        "output_sha256": "af65d89b3b482df2c83a5369ad50db6209a40cdc773b44df9619f07c6dcb970f"
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 9,
+        "runner": "scripts/test_buffersearch.sh"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "moved_bar",
+          "moved_native_owner",
+          "moved_search_receiver",
+          "move_while_bar_borrowed"
+        ],
+        "positive_controls": [
+          "borrow_and_clone_positive_control"
+        ],
+        "record": "docs/buffer_search_ownership_validation.json"
+      },
+      "address_sanitizer": {
+        "compile_exit_code": 0,
+        "runtime_exit_code": 0,
+        "runtime_output": "",
+        "duplicate_free_diagnostics": false
+      },
+      "v_source_sha256": {
+        "buffersearch/actions.v": "d13e2db8b0750b909c5118f4eec68332d9be3a5030bbbae9dc00e4c5be7deda8",
+        "buffersearch/adapters.v": "4b562d242ccdb7d4be33c95f4e9ff6da6034aa2097248beb138334ba6f708247",
+        "buffersearch/buffer_search_test.v": "ce7d4ecfa399324846b60ddf43f78b7a64fd9b9717a8dbc3030deead362da921",
+        "buffersearch/core.v": "5ccce4d927b133e4eb11445428d2e5253e858421a39f50415b7eaf7ed3f9546c",
+        "buffersearch/events.v": "0616ef0d3f88191dae96875c0f18eb547f2e60460a1af21ed5507cd7b3bb758e",
+        "buffersearch/matches.v": "4fe632b89cc19c3742d059d0b0feff65d0fd6d672ed82d9d3e7cdbe812c13813",
+        "buffersearch/ownership.v": "a1df564c95083a749ef966990ed62b8e52a080d4dd6621c59be29b366f97e828",
+        "buffersearch/render.v": "5b2e197485d4185d98b626a29bcce438198e48dad6293e483889a6c97384e539",
+        "buffersearch/smoke.v": "2a417efd51d6894bf8ce762dc6dc0853b5f2760dd924821245156e5f654540f4",
+        "buffersearch/source_comments.v": "1c84f88693dcc86813221c610b26667a8056280e677437bc18d4fe550a6ad12f",
+        "buffersearch/types.v": "80f78e05e41895331772accb8f00287ff8e59f7f47e89eead2a90813e68ae3e5",
+        "buffersearch/unicode_uppercase.v": "a517f3a9aeac7281edc42a5ab05f2be17de493957767d23a58c5f66e70ad4170"
+      }
+    },
+    {
+      "rank": 46,
+      "module": "vimmotion",
+      "rust_source": "crates/vim/src/motion.rs",
+      "rust_sha256": "0e9e9d9f739fdc5652d69b7e418b46d79cd91e42edda2a5b1c4edba1b5020356",
+      "production_line_range": [
+        1,
+        3398
+      ],
+      "production_functions": 72,
+      "production_comments": 149,
+      "source_inventory": "docs/vim_motion_source_inventory.json",
+      "translation_map": "docs/vim_motion_translation_map.json",
+      "adapter_guide": "docs/vim_motion_adapters.md",
+      "full_module_native_build": {
+        "passed": true,
+        "output": "build/libvimmotion.so",
+        "output_sha256": "79b2e8f9f302eb37952e6e66931cde7e808c5ad46fbe16c7d310195a945a06c0"
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 8,
+        "runner": "scripts/test_vimmotion.sh"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "moved_motion",
+          "moved_snapshot",
+          "move_borrowed_snapshot",
+          "motion_consumed_by_vim_api",
+          "search_motion_consumed_by_vim_api"
+        ],
+        "positive_controls": [
+          "scoped_borrows_and_independent_clone"
+        ],
+        "record": "docs/vim_motion_ownership_validation.json"
+      },
+      "address_sanitizer": {
+        "compile_exit_code": 0,
+        "runtime_exit_code": 0,
+        "runtime_output": "",
+        "duplicate_free_diagnostics": false
+      },
+      "v_source_sha256": {
+        "vimmotion/action_registry.v": "28928950760538688ce104d2156ee5c73e25b03acfc44492d5be4e4e57e73db2",
+        "vimmotion/actions.v": "bc130cc2b51cbd0b15430b84b3b07ade7d1486e77d8aead361198fbab005e428",
+        "vimmotion/behavior_test.v": "078509fb3b2fef66fa0ce59e55f5c8b114f1d3abb94465de176c7fe5cb6add56",
+        "vimmotion/brackets.v": "09bfd674ea5fce94b8813a1ec39ca9de7eee6facb337bfc5100f347c6afc4579",
+        "vimmotion/example.v": "5c9a4af3faa14f86639af78859a30b88088d7eb217a6cbfd58002a8c11e48172",
+        "vimmotion/lines.v": "234aaff3917f624282e5b153142d08804e7cc38bec68dd97990cb30a7da1e3fa",
+        "vimmotion/motion.v": "1df7b4b3ccec4fae8c965c2297de134c935cb2dc1a5a78a77d3d68e2b1c226fe",
+        "vimmotion/sentences.v": "3b8830de6d3abf2ad027ed51c675024a08801db1030170bec0b58af7ae9597cf",
+        "vimmotion/snapshot.v": "09516f8dbbc71a39337dcd907150332465af0ab44a467cbba77984c1f750bec7",
+        "vimmotion/source_comments.v": "752e49b7d8377418380c884fd6bbdb34562e180c699993bcccc63a7245ff2c2f",
+        "vimmotion/syntax.v": "fcf8e04fc53cca14bdfd3721bf3603a07daa403633fe6a929fa9d826ab71d0a9",
+        "vimmotion/types.v": "44992d5e0d682e3c3457c1dc2c6297243d2c529c4db12cd8e44d4c2c2ae75c19",
+        "vimmotion/unicode.v": "cd796989ddafbe2b16d2d30a5ac43e647a7f9afa16e5e44012ad9555d8521917",
+        "vimmotion/words.v": "f671d57daabf4a7ceb7539ae9f8f408c58f0df5486dada3a9ffade73ddeb893d"
+      }
+    },
+    {
+      "rank": 48,
+      "module": "openaicompletion",
+      "rust_source": "crates/open_ai/src/completion.rs",
+      "rust_sha256": "76f52e5d049a3cd8835501dbbcf999060119bcb6ac8462b1b73571d77c0e0c4a",
+      "production_line_range": [
+        1,
+        1547
+      ],
+      "production_functions": 37,
+      "production_comments": 29,
+      "source_inventory": "docs/open_ai_completion_source_inventory.json",
+      "translation_map": "docs/open_ai_completion_translation_map.json",
+      "adapter_guide": "docs/open_ai_completion_adapters.md",
+      "full_module_native_build": {
+        "passed": true,
+        "output": "build/libopenaicompletion.so",
+        "output_sha256": "966e1c770f93c10882130d7de09c62ed38c63b1291b43edfa12e2de00c4d560b"
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 14,
+        "runner": "scripts/test_openaicompletion.sh"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "request_move",
+          "mapper_move",
+          "raw_arc_getter_removed",
+          "arc_move_while_borrowed"
+        ],
+        "positive_controls": [
+          "arc_borrow_clone_positive.v"
+        ],
+        "record": "docs/open_ai_completion_ownership_validation.json"
+      },
+      "address_sanitizer": {
+        "compile_exit_code": 0,
+        "runtime_exit_code": 0,
+        "runtime_output": "",
+        "duplicate_free_diagnostics": false
+      },
+      "v_source_sha256": {
+        "openaicompletion/behavior_test.v": "246f01d8a84ff72fdb8740057300e72ec2c1bdb649b0ba0eccf0fe1479cfa81a",
+        "openaicompletion/chat.v": "7ec9ba6f004ccf8b1a0b6776ed9c2d75691d96fc1591c0b638d6f3bff164e1e0",
+        "openaicompletion/errors.v": "8bd626ecd0e1b3bd4db8bcafcc3ccbcc58705cbb99784db1311648844e48909a",
+        "openaicompletion/json_value.v": "d72139d6fd1ff13eb2bc3f34553917a7e451d87588bf33b122411770b4524440",
+        "openaicompletion/mapper.v": "805dee0dbeb7d35891d5605db03cf1b92cf931e72e6b1f893f9a5efac4e37866",
+        "openaicompletion/metadata.v": "4fd57061913f091f2db9e2d5889d7664391343a3eaa46805cea94a94347116ed",
+        "openaicompletion/ownership.v": "e355aee54323d6ca1112f3a90500294e5fdb08bf9a418f8028d850cabae3b676",
+        "openaicompletion/responses.v": "2326aeef4d239cac6e6b3a40c0d9dd53b9fcf3b7ce4b892257a1df17dd224fa2",
+        "openaicompletion/source_comments.v": "85a746adcc1c4ccd03a7a1b9055d7ea37945c50ad22e577601ab7a8c9da03c69",
+        "openaicompletion/stream.v": "a781abfc61d633c62504c0ddc080e9ed01631c49b344e7e09dac81f2bbc2902a",
+        "openaicompletion/support.v": "580a440ac0606940b9841deb0a3d1308df696f5cba499efda1348d82cb5a7dc3",
+        "openaicompletion/types.v": "4bea55536b713743c9de02574c0e9f3471487eabcf7f255214b6c9d593a4f6b1",
+        "openaicompletion/wire.v": "ef9bb4cfee9218750184e4e8c6d5af6125e4ca712df5907e71028e2dff93ef26"
+      }
+    }
+  ],
+  "repository_source_coverage": {
+    "command": "python3 scripts/check_translation.py",
+    "exit_code": 0,
+    "source_files": 38,
+    "output_sha256": "5803b690d12fbfb89b7bcc9424c2779c76dd27d7d49b3aa66bc1a765fdd8bfca"
+  },
+  "exact_source_audit": {
+    "command": "python3 scripts/audit_ranks_44_46_48.py /path/to/pinned/zed",
+    "exit_code": 0,
+    "output": "buffersearch: 71 production function mappings present; 0 test helpers excluded.\nbuffersearch: all 24 source comments, test exclusions and 3 macro mappings preserved.\nrank 44: exact pinned source, functions, comments and V declarations agree\nvimmotion: 72 production function mappings present; 0 test helpers excluded.\nvimmotion: all 149 source comments, test exclusions and 8 macro mappings preserved.\nrank 46: exact pinned source, functions, comments and V declarations agree\nopenaicompletion: 37 production function mappings present; 0 test helpers excluded.\nopenaicompletion: all 29 source comments, test exclusions and 0 macro mappings preserved.\nrank 48: exact pinned source, functions, comments and V declarations agree\n"
+  },
+  "combined_build_and_example": {
+    "command": "V_COMPILER=/path/to/v_ownership bash scripts/build_ranks_44_46_48.sh",
+    "exit_code": 0,
+    "stdout": "buffersearch: 19 registered actions; owned editors, focus cycling and Unicode smartcase\nvimmotion: Unicode subword at 5; paragraph boundary at row 1\nOpenAI completion: 1 input item, 10 uncached input tokens, 2 cached tokens, 3 output tokens\n",
+    "binary_sha256": "02405e62c465e568df30b1de7f549a6aed07aea667b55821561d4782127268e7"
+  },
+  "sanitizer_reproduction": {
+    "command": "V_COMPILER=/path/to/v_ownership bash scripts/sanitize_ranks_44_46_48.sh",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-g",
+      "-cflags",
+      "-fsanitize=address -fno-omit-frame-pointer -fno-pie",
+      "-ldflags",
+      "-fsanitize=address -no-pie"
+    ],
+    "runtime_options": "detect_leaks=0:halt_on_error=1",
+    "all_three_suites_passed": true,
+    "leak_detection": false
+  },
+  "limits": [
+    "The production source scope follows top50.txt; inline upstream Rust tests are excluded.",
+    "The 13 rejected-misuse fixtures comprise 12 move/borrow violations and one unavailable raw-Arc-getter API check.",
+    "Native editor/GPUI, display/syntax, transport/SSE and incomplete-JSON-repair services require the documented typed adapters.",
+    "Current compiler cleanup limitations are addressed by source lowering documented in docs/ranks_44_46_48_ownership.md; these results do not prove general compiler soundness.",
+    "Earlier modules retain their legacy compiler and lifetime syntax; this batch does not revalidate the full legacy application on the new compiler.",
+    "AddressSanitizer checks invalid accesses and frees; exact native release has separate Arc/callback regressions. This is not a standard-library allocation leak audit."
+  ]
+}

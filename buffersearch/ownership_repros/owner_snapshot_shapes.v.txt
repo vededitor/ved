@@ -1,0 +1,51 @@
+module main
+import buffersearch
+
+fn release(_ buffersearch.NativeKind, id u64) { println('released ${id}') }
+struct OptionHolder implements Owned { mut: item ?buffersearch.SearchableItem }
+struct ArrayHolder implements Owned { mut: item []buffersearch.SearchableItem }
+fn (h &OptionHolder) option_snapshot() ?buffersearch.SearchableItem {
+ if item := h.item { return item.clone() }
+ return none
+}
+fn (h &OptionHolder) array_snapshot() []buffersearch.SearchableItem {
+ if item := h.item { return [item.clone()] }
+ return []buffersearch.SearchableItem{}
+}
+fn (h &ArrayHolder) snapshot() []buffersearch.SearchableItem { return h.item.clone() }
+fn inspect_option(h &OptionHolder) {
+ if item := h.option_snapshot() { println('opt inspect ${item.handle.strong_count()}') }
+}
+fn inspect_array(h &OptionHolder) {
+ items := h.array_snapshot()
+ if items.len > 0 { item := &items[0]; println('optarr inspect ${item.handle.strong_count()}') }
+}
+fn inspect_owned_array(h &ArrayHolder) {
+ items := h.snapshot()
+ if items.len > 0 { item := &items[0]; println('array inspect ${item.handle.strong_count()}') }
+}
+fn main() {
+ owner := buffersearch.new_native_handle(1, .editor, release)
+ mut h := OptionHolder{item:buffersearch.SearchableItem{handle:owner.clone()}}
+ println('opt before ${owner.strong_count()}')
+ inspect_option(&h)
+ println('opt after ${owner.strong_count()}')
+ h.item = none
+ println('opt clear ${owner.strong_count()}')
+
+ second := buffersearch.new_native_handle(2, .editor, release)
+ mut b := OptionHolder{item:buffersearch.SearchableItem{handle:second.clone()}}
+ println('optarr before ${second.strong_count()}')
+ inspect_array(&b)
+ println('optarr after ${second.strong_count()}')
+ b.item = none
+ println('optarr clear ${second.strong_count()}')
+
+ third := buffersearch.new_native_handle(3, .editor, release)
+ mut a := ArrayHolder{item:[buffersearch.SearchableItem{handle:third.clone()}]}
+ println('array before ${third.strong_count()}')
+ inspect_owned_array(&a)
+ println('array after ${third.strong_count()}')
+ a.item.clear()
+ println('array clear ${third.strong_count()}')
+}

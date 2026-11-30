@@ -1,0 +1,10 @@
+module main
+import dropcheck
+fn main() {
+ holder := dropcheck.new_holder()
+ println('before ${holder.count()}')
+ println('method inside ${holder.method_copy_count()}')
+ println('method after ${holder.count()}')
+ println('free inside ${dropcheck.free_copy_count(&holder)}')
+ println('free after ${holder.count()}')
+}
