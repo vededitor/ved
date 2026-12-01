@@ -1,0 +1,109 @@
+{
+  "compiler_source_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/home/agent/.codex/skills/remote-skills/.tmp-zed-workspace-2a6752597684/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "columns": [
+        10
+      ],
+      "fixture": "semantictokens/ownership_fixtures/native_move.v.txt",
+      "diagnostic_file": "build/semantic_tokens/ownership/native_move.v",
+      "line": 7,
+      "column": 10,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "7abf56c52f768bc8c3b2ce1095782d8f98111607740df17bbd9f53691eab710f",
+      "log_sha256": "90c13e594bdf1ae1b703525f8c89f3a71b70f637c5de4b00f0e9ae17132118fc"
+    },
+    {
+      "columns": [
+        10
+      ],
+      "fixture": "semantictokens/ownership_fixtures/state_move.v.txt",
+      "diagnostic_file": "build/semantic_tokens/ownership/state_move.v",
+      "line": 6,
+      "column": 10,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "0efe0790f376c8f7c73d7514bc6dfd509128e10d153633044f6a6e8a22be0236",
+      "log_sha256": "0d1db08ce681da283ff4d12d29be31e1979d9a969f0ea638b07181e0f1ce83ca"
+    },
+    {
+      "columns": [
+        10
+      ],
+      "fixture": "semantictokens/ownership_fixtures/editor_move.v.txt",
+      "diagnostic_file": "build/semantic_tokens/ownership/editor_move.v",
+      "line": 10,
+      "column": 10,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "4f3be9f0e6e368d92c5cfb29bd111a6fd7190265c99571e02ff4d071e743e3dd",
+      "log_sha256": "6e98cfe8052fb196ff717ab20d33619a87d41e0bb13f724789ec18ddb029e056"
+    },
+    {
+      "columns": [
+        10
+      ],
+      "fixture": "semantictokens/ownership_fixtures/tokens_move.v.txt",
+      "diagnostic_file": "build/semantic_tokens/ownership/tokens_move.v",
+      "line": 6,
+      "column": 10,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "149f54e3b4ef736b3301acf7d9af12fa8e936b7f68ab4516e4a4695c477dc09f",
+      "log_sha256": "fdc47d7cd90b9506e4994223e23990beec4579f01e1118d24822af626ed407f1"
+    },
+    {
+      "columns": [
+        32
+      ],
+      "fixture": "semantictokens/ownership_fixtures/live_borrow.v.txt",
+      "diagnostic_file": "build/semantic_tokens/ownership/live_borrow.v",
+      "line": 7,
+      "column": 32,
+      "expected": "cannot move .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "89952b9267aa2ef61ad26a54a8cb3d773c0f86ca043eac47970d1e96f18a2175",
+      "log_sha256": "5a1260e56bed5b594e303ab5176ae2036e7cd535c577c2c542f0d44abdfa4690"
+    },
+    {
+      "columns": [
+        85
+      ],
+      "fixture": "semantictokens/ownership_fixtures/reassign_borrow.v.txt",
+      "diagnostic_file": "build/semantic_tokens/ownership/reassign_borrow.v",
+      "line": 7,
+      "column": 85,
+      "expected": "cannot assign .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "dc86efc5939965b263b7cfea0479269151da81356ce492cd0e5c55bfb3a790d1",
+      "log_sha256": "584328253ded1a6ea0b1ae755983a0655a81facb79a434bbb811521465ff01fd"
+    }
+  ],
+  "positive_control": {
+    "fixture": "semantictokens/ownership_fixtures/positive.v.txt",
+    "binary": "build/semantic_tokens/ownership/positive",
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "semantictokens ownership positive: clones, borrows, original weak identity and escaped native callback context passed; 2 acquisitions / 2 final releases",
+    "binary_sha256": "8ad7619cc2d081521ec0a6ebd38db0ff9fd5a15ad36813af0efe53303a5ef01c",
+    "source_sha256": "66e9c8aafcd569a35e479e4e356eab9590eaa741df5c55fd961d8f7c7ca886de"
+  },
+  "scope": "Actual ownership-mode move/borrow rejection at intended file, line and every reported column, with no unrelated errors. Positive clone/borrow/Arc-Weak/original-identity/escaped callback-context control."
+}

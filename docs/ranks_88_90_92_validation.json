@@ -1,0 +1,2021 @@
+{
+  "source_repository": "https://github.com/zed-industries/zed",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "target_repository": "https://github.com/vlang/zed.v",
+  "base_commit": "d53a966644166f30b414ae7b8c79bf9e0b538314",
+  "validated_utc": "2026-12-01T05:21:40.136332+00:00",
+  "compiler_record": "docs/ranks_88_90_92_toolchain.json",
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "compiler_source_patches": [],
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "full_module_flags": [
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "totals": {
+    "production_function_bodies": 274,
+    "interface_declarations": 4,
+    "production_function_entries": 278,
+    "production_comments": 193,
+    "production_macro_invocations": 91,
+    "behavior_test_functions": 3,
+    "rejected_ownership_misuse_fixtures": 20,
+    "positive_ownership_controls": 3,
+    "mapped_native_symbols_verified": 617,
+    "closure_mappings": 387,
+    "closure_ledger_sites": 389,
+    "excluded_test_closures": 2,
+    "derive_sites": 24,
+    "async_blocks": 13,
+    "native_acquisitions": 445,
+    "native_final_releases": 445
+  },
+  "modules": [
+    {
+      "rank": 88,
+      "module": "debuggersession",
+      "rust_source": "crates/project/src/debugger/session.rs",
+      "rust_sha256": "76d51daf00e8baad8642584c976e4fa0abb391640e308a6f5d22a856fe8af1bd",
+      "rust_blob_sha": "8862ce863a6a399a1be48ba37a640cd0b8791afe",
+      "production_sections": [
+        {
+          "start_line": 1,
+          "end_line": 3381
+        }
+      ],
+      "production_function_bodies": 144,
+      "interface_declarations": 3,
+      "production_function_entries": 147,
+      "production_comments": 44,
+      "production_macro_invocations": 63,
+      "closure_mappings": 163,
+      "closure_ledger_sites": 163,
+      "excluded_test_closures": 0,
+      "derive_sites": 16,
+      "async_blocks": 12,
+      "native_lifetime_counts": {
+        "native_acquisitions": 126,
+        "native_final_releases": 126
+      },
+      "excluded_test_helpers": 0,
+      "license": "GPL-3.0-or-later",
+      "license_evidence_blob_sha": "eb7e0ba9c446d124d11d61084ed033b19fa702b1",
+      "source_inventory": "docs/debugger_session_source_inventory.json",
+      "translation_map": "docs/debugger_session_translation_map.json",
+      "adapter_guide": "docs/debugger_session_adapters.md",
+      "module_validation_record": "docs/debugger_session_validation.json",
+      "module_freeze_record": "docs/debugger_session_freeze.json",
+      "module_freeze_record_sha256": "2fd67d3e57f9fbfee62bc2392df0fceed153ef6ba543b6e290212f917338ef6f",
+      "compiler_limitations": "docs/debugger_session_compiler_limitations.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libdebuggersession.so",
+        "sha256": "ec7de77c28de39c15eca8c5a3ceac4229ab5992bd0db09c07b02cbee42b20ed5",
+        "mapped_v_symbols": 276,
+        "missing_mapped_symbols": [],
+        "interface_signatures_verified": [],
+        "all_mapped_symbols_and_signatures": 276,
+        "symbol_scope": "All recursively mapped concrete V functions, macro/closure/derive lowerings and concrete interface forwarding methods. Mapped bodyless V interface signatures are verified separately; they have no standalone native function symbol. Source interface entries are also checked by the exact source audit.",
+        "defined_module_symbols": 361
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 1,
+        "tests": [
+          "test_debugger_session_behaviors"
+        ],
+        "runner": "scripts/test_debugger_session.sh",
+        "binary": "build/debugger_session/behavior_test",
+        "binary_sha256": "72131caf369499be91e43ae4d2f64b744f1a00d615ad06dc2f3df668ddd16537",
+        "exit_code": 0,
+        "output": "debuggersession case 1: all native owners released\ndebuggersession case 2: all native owners released\ndebuggersession case 3: all native owners released\ndebuggersession case 4: all native owners released\ndebuggersession case 5: all native owners released\ndebuggersession case 6: all native owners released\ndebuggersession case 7: all native owners released\ndebuggersession case 8: all native owners released\ndebuggersession case 9: all native owners released\ndebuggersession case 10: all native owners released\ndebuggersession case 11: all native owners released\ndebuggersession case 12: all native owners released\ndebuggersession case 13: all native owners released\ndebuggersession case 14: all native owners released\ndebuggersession: 14 behavior cases; native acquisitions 126; native final releases 126\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_88_90_92/debuggersession_behavior_run.log",
+        "log_sha256": "b40693d2d212a146945862a6d0b501366a30233df53dc0782d5c358464dfe7ed"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "native_move",
+          "command_move",
+          "session_move",
+          "task_move",
+          "live_borrow",
+          "reassign_borrow"
+        ],
+        "positive_controls": [
+          "debuggersession/ownership_fixtures/positive.v.txt"
+        ],
+        "record": "docs/debugger_session_ownership_validation.json",
+        "runner": "scripts/check_debugger_session_ownership.sh",
+        "runner_sha256": "a0c21b86a9574d4f8087cdcfb2c13df3a592a59e48e189c7cdc48be3abcdb732",
+        "fixture_sha256": {
+          "debuggersession/ownership_fixtures/command_move.v.txt": "4df40bcf230cf2a6514757d93100bad67f55223ba5aaee1eb9bc4e80915a2db2",
+          "debuggersession/ownership_fixtures/live_borrow.v.txt": "9bcd59446e2167b13d69aa19db7fbd08e300b0bbc759b26cbe5686d16f852564",
+          "debuggersession/ownership_fixtures/native_move.v.txt": "d1aed15148264f5afd36de3a84d898123f13fbaabbbfbf7a411860524e95f89a",
+          "debuggersession/ownership_fixtures/positive.v.txt": "2d110528c0012d74215e92408c1cfc367099f333c41bd1e92653964ade2e282c",
+          "debuggersession/ownership_fixtures/reassign_borrow.v.txt": "af53e4230d685228d567644f0fffa14c35d252a67dc65c5f3e4c6545f3cdc400",
+          "debuggersession/ownership_fixtures/session_move.v.txt": "2d90ea38e84080f2d8c4c494c1b66b8a304a5f298876924978e4015213dd9e5d",
+          "debuggersession/ownership_fixtures/task_move.v.txt": "4dc04c73c7a97aaa1992536a64d0685fb451291fc7873cbfe879aa37e4b453b8"
+        }
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "leak_detection": false,
+        "binary": "build/sanitizers/debuggersession_behavior_test",
+        "binary_sha256": "047a4de925278c5e6cdc49e5a9b4d776f9cb04216e3052712ed85e1dec5525bb",
+        "exit_code": 0,
+        "output": "debuggersession case 1: all native owners released\ndebuggersession case 2: all native owners released\ndebuggersession case 3: all native owners released\ndebuggersession case 4: all native owners released\ndebuggersession case 5: all native owners released\ndebuggersession case 6: all native owners released\ndebuggersession case 7: all native owners released\ndebuggersession case 8: all native owners released\ndebuggersession case 9: all native owners released\ndebuggersession case 10: all native owners released\ndebuggersession case 11: all native owners released\ndebuggersession case 12: all native owners released\ndebuggersession case 13: all native owners released\ndebuggersession case 14: all native owners released\ndebuggersession: 14 behavior cases; native acquisitions 126; native final releases 126\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_88_90_92/debuggersession_asan_run.log",
+        "log_sha256": "b40693d2d212a146945862a6d0b501366a30233df53dc0782d5c358464dfe7ed"
+      },
+      "positive_control_independent_execution": {
+        "binary": "build/debugger_session/ownership/positive",
+        "binary_sha256": "2c265529afc66da6879d6097cdf5d66fc98d462ff3a792e7524b8fc7382365bc",
+        "exit_code": 0,
+        "output": "debuggersession ownership positive: clone/borrow, original weak identity, escaped callback context and task result ownership; 4 acquisitions / 4 final releases\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_88_90_92/debuggersession_positive_run.log",
+        "log_sha256": "bcea3c755e98a0415a17af9313a5dd858a9695b6ed1f287a01d3630e106fbd35"
+      },
+      "v_source_sha256": {
+        "debuggersession/behavior_test.v": "1dd7d710f13981b1660b7d96d508c43845a748d7345315134c7c0e468ae7f710",
+        "debuggersession/breakpoints.v": "d071328d8c9cbffa59d70697216194ce5cba86821f339867ed916c9322596487",
+        "debuggersession/companion.v": "69f4489d32f5f306c60cfd9c1c2a730c93bdd6c4a5b743abdd89ded752423602",
+        "debuggersession/control.v": "d26a1bf8c1076d31a2f74c107d0535eb8fc9126c7acbc6950782d2b1e2833c02",
+        "debuggersession/data.v": "0f37ebc5abcbef9929dc633f627ea50de99de6166f4e2487c0feed2b3dcdfccd",
+        "debuggersession/derives.v": "d87f7a63ff75ddbba0b8c6845eb55a63bb926676782472c3eb31d559c2159ccb",
+        "debuggersession/events.v": "586ad68c4d70d400d495acdb06d553426729fea269f200a72cf5bea8582123f1",
+        "debuggersession/ownership.v": "125a9283257fcf4ed02369b5dd0173349f4e43aadba2dfb7c1e2cf96fdf5a297",
+        "debuggersession/serialization.v": "50006054cf546e13797c950fdad5d1d67bfdbedc23d938b4ddf669c36306a7a6",
+        "debuggersession/source_comments.v": "0e542a07c502c759124143445e2b849d25a6cad0bbf7c3b409289a807a2349fb",
+        "debuggersession/startup.v": "c834f2e25c469dac0461f78d78d0c320ca2b7161dfdf10bafb6415641405d019",
+        "debuggersession/state.v": "e27e42ea4fa39382e5efd20b4efc012b6b676b7d42b0353b73bbd159d23db99b",
+        "debuggersession/tasks.v": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+        "debuggersession/types.v": "3a2a922441c3097122651ca20b2d05a35fc773378a858c15c40ef03a626132ca"
+      }
+    },
+    {
+      "rank": 90,
+      "module": "editorgit",
+      "rust_source": "crates/editor/src/git.rs",
+      "rust_sha256": "89635c7591437138076012b4d4dba579686fec7f128a076c90ddfc74c20f85c7",
+      "rust_blob_sha": "e15d981553e0f44c1bfb899d8694502ee55eb6f7",
+      "production_sections": [
+        {
+          "start_line": 1,
+          "end_line": 3255
+        }
+      ],
+      "production_function_bodies": 117,
+      "interface_declarations": 1,
+      "production_function_entries": 118,
+      "production_comments": 146,
+      "production_macro_invocations": 20,
+      "closure_mappings": 181,
+      "closure_ledger_sites": 183,
+      "excluded_test_closures": 2,
+      "derive_sites": 8,
+      "async_blocks": 0,
+      "native_lifetime_counts": {
+        "native_acquisitions": 162,
+        "native_final_releases": 162
+      },
+      "excluded_test_helpers": 2,
+      "license": "GPL-3.0-or-later",
+      "license_evidence_blob_sha": "4aeb91daea2fa983ff38c281d55885e783920ff9",
+      "source_inventory": "docs/editor_git_source_inventory.json",
+      "translation_map": "docs/editor_git_translation_map.json",
+      "adapter_guide": "docs/editor_git_adapters.md",
+      "module_validation_record": "docs/editor_git_validation.json",
+      "module_freeze_record": "docs/editor_git_freeze.json",
+      "module_freeze_record_sha256": "a9a284e1bd5ebe7d5054fc447ae3b5798f301aec3e7097cefd533811aec81457",
+      "compiler_limitations": "docs/editor_git_compiler_limitations.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libeditorgit.so",
+        "sha256": "6548448cbc5ab6edc3135c464e98e38682c3d90649a4b33ef7e895de96106a8c",
+        "mapped_v_symbols": 255,
+        "missing_mapped_symbols": [],
+        "interface_signatures_verified": [
+          "DiffHunkRenderer.render_hunk_controls"
+        ],
+        "all_mapped_symbols_and_signatures": 256,
+        "symbol_scope": "All recursively mapped concrete V functions, macro/closure/derive lowerings and concrete interface forwarding methods. Mapped bodyless V interface signatures are verified separately; they have no standalone native function symbol. Source interface entries are also checked by the exact source audit.",
+        "defined_module_symbols": 255
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 1,
+        "tests": [
+          "test_editor_git_behavior"
+        ],
+        "runner": "scripts/test_editor_git.sh",
+        "binary": "build/editor_git/behavior_test",
+        "binary_sha256": "5aa94de1d30a21330df78e1100373159283d79d60ef28c3d6d360f55cf9d91b5",
+        "exit_code": 0,
+        "output": "editorgit behavior: 12 groups, 13 lifetime checkpoints; native acquisitions=162; final releases=162\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_88_90_92/editorgit_behavior_run.log",
+        "log_sha256": "dae3c2d4a186c6cb183c92382992574f08b2f2aeb3039fd56bc346399f7d7e51"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "native_move",
+          "weak_move",
+          "editor_move",
+          "callback_move",
+          "task_move",
+          "comments_move",
+          "live_borrow",
+          "reassign_borrow"
+        ],
+        "positive_controls": [
+          "editorgit/ownership_fixtures/positive.v.txt"
+        ],
+        "record": "docs/editor_git_ownership_validation.json",
+        "runner": "scripts/check_editor_git_ownership.sh",
+        "runner_sha256": "9c2f4dc2606015034a2f5a81f34e4adff4f9a92dd664e1a0fc93e4f94aeffc44",
+        "fixture_sha256": {
+          "editorgit/ownership_fixtures/callback_move.v.txt": "36a5adeeaa1d01c6566077c11e132f84a36fd7a185f4c7ebfcae9767788ef9ff",
+          "editorgit/ownership_fixtures/comments_move.v.txt": "8300f407b019d9877f07a293fcd65cda29c27793da5b51f46d39c495aa733b7d",
+          "editorgit/ownership_fixtures/editor_move.v.txt": "b82618761d8ae48b83fdd4044ec6e5cc1b6c9eb7d36f5b32781c92a53502925d",
+          "editorgit/ownership_fixtures/live_borrow.v.txt": "abdf18072df73b4f17082e059c7c0abdf9057bcb3f654c5c624d1cf8f8ff4727",
+          "editorgit/ownership_fixtures/native_move.v.txt": "34e3b15a9a5b166a0b999a12e96bd73606d31d03615e393ba26f556a47e389b9",
+          "editorgit/ownership_fixtures/positive.v.txt": "fdc8d3e67bc4d805479c5233b750effb9d74edab3da4c422472e3876426ab3ed",
+          "editorgit/ownership_fixtures/reassign_borrow.v.txt": "5149fe9d0836c0938c9be4a85598841b1d358dc6163f88ce77f527433ad9b818",
+          "editorgit/ownership_fixtures/task_move.v.txt": "dff8b20ea85b67c9861a1f48626de0def023198270461efcf5e3b5b9bd31ae77",
+          "editorgit/ownership_fixtures/weak_move.v.txt": "a6e3f260df960a3b8319d00aacbbcf50386b8d6b5365aead967d8066bbac6ae7"
+        }
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "leak_detection": false,
+        "binary": "build/sanitizers/editorgit_behavior_test",
+        "binary_sha256": "60d44d04dc2c5fbbaeb243d5c49db29f4d22f96fcb667907d751d8440b8fef5e",
+        "exit_code": 0,
+        "output": "editorgit behavior: 12 groups, 13 lifetime checkpoints; native acquisitions=162; final releases=162\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_88_90_92/editorgit_asan_run.log",
+        "log_sha256": "dae3c2d4a186c6cb183c92382992574f08b2f2aeb3039fd56bc346399f7d7e51"
+      },
+      "positive_control_independent_execution": {
+        "binary": "build/editor_git/ownership/positive",
+        "binary_sha256": "046b330022dcba2a9490534011cceb1113f956985b184375d457b7c58aeee877",
+        "exit_code": 0,
+        "output": "ownership positive: native acquired=2 released=2; clone, borrow, consumption, parent lifetime and weak expiry passed\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_88_90_92/editorgit_positive_run.log",
+        "log_sha256": "575700433b91d5287b17c4cdb98dbc987f384bc063beec0b498fd5d90c0632fb"
+      },
+      "v_source_sha256": {
+        "editorgit/behavior_test.v": "a94bbf958e17e47d58613fc246a5320fbdf0c38cee4c1086eb9fb9d093f2158c",
+        "editorgit/blame.v": "6c2499f1ea35b0381cbf1b7625efed31017e49b317708774572cfec30afbae0d",
+        "editorgit/derived.v": "ba41ca19bccbdd26c7dfb6c560055af0b466c842a5b01c900bb5c7af6d5288b4",
+        "editorgit/hunks.v": "355a6bd96c17c6da48d76af0dfa98318adef4a594f66f341802d54f26ac6518e",
+        "editorgit/ownership.v": "f97feab283676f6ec3fe0d65841a8ab4fc035831074bb0ad5af53966ae519ce5",
+        "editorgit/pretty_debug.v": "25bfa0232d83aecccefba3a0586e1b3eb22969fedbc1bf692d2a394a5f146c14",
+        "editorgit/render.v": "32b697b29988d41bc767c16c5b1a52fd320a22907f4dae1162b3d580112d44ce",
+        "editorgit/reviews.v": "c7f1d75f1f156b283300906a07512d34d96d50c745934601a56eb7a5d52b9cc9",
+        "editorgit/source_comments.v": "224a0b87a238f0f2ee4dd2be187616f64e9b82a2f073ef27befbafe8bf819ec6",
+        "editorgit/tasks.v": "c6db591be4177f1c74a35769c4833ecc098144b4c460cce80d91af886dd7e6b0",
+        "editorgit/types.v": "5671ce67d54436d5a281b2e502e5f21be8414b2b859aa03e6501befc82325cc4"
+      }
+    },
+    {
+      "rank": 92,
+      "module": "semantictokens",
+      "rust_source": "crates/editor/src/semantic_tokens.rs",
+      "rust_sha256": "994bd60433d9dfcda697641cf8deb751c8a6d439ac909da75adca64040ee0f5a",
+      "rust_blob_sha": "34f955760da5f3fcc54ecc405da1b9cd85b32b36",
+      "production_sections": [
+        {
+          "start_line": 1,
+          "end_line": 507
+        }
+      ],
+      "production_function_bodies": 13,
+      "interface_declarations": 0,
+      "production_function_entries": 13,
+      "production_comments": 3,
+      "production_macro_invocations": 8,
+      "closure_mappings": 43,
+      "closure_ledger_sites": 43,
+      "excluded_test_closures": 0,
+      "derive_sites": 0,
+      "async_blocks": 1,
+      "native_lifetime_counts": {
+        "native_acquisitions": 157,
+        "native_final_releases": 157
+      },
+      "excluded_test_helpers": 1,
+      "license": "GPL-3.0-or-later",
+      "license_evidence_blob_sha": "4aeb91daea2fa983ff38c281d55885e783920ff9",
+      "source_inventory": "docs/semantic_tokens_source_inventory.json",
+      "translation_map": "docs/semantic_tokens_translation_map.json",
+      "adapter_guide": "docs/semantic_tokens_adapters.md",
+      "module_validation_record": "docs/semantic_tokens_validation.json",
+      "module_freeze_record": "docs/semantic_tokens_freeze.json",
+      "module_freeze_record_sha256": "b4ef0f1f6764321ca8cc30ee8aba9a1cf7591b0ee85f78b7a660a898536d6b54",
+      "compiler_limitations": "docs/semantic_tokens_compiler_limitations.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libsemantictokens.so",
+        "sha256": "88a33d27b077bec6d9ee47ac20b3ecf7c76fec0a07138bf3f7432a8fd12260ee",
+        "mapped_v_symbols": 86,
+        "missing_mapped_symbols": [],
+        "interface_signatures_verified": [],
+        "all_mapped_symbols_and_signatures": 86,
+        "symbol_scope": "All recursively mapped concrete V functions, macro/closure/derive lowerings and concrete interface forwarding methods. Mapped bodyless V interface signatures are verified separately; they have no standalone native function symbol. Source interface entries are also checked by the exact source audit.",
+        "defined_module_symbols": 93
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 1,
+        "tests": [
+          "test_semantic_tokens"
+        ],
+        "runner": "scripts/test_semantic_tokens.sh",
+        "binary": "build/semantic_tokens/behavior",
+        "binary_sha256": "abacc224d5b5db4d94e4aa5ba8ee6f37ebd058f6b8e67036ccb898e069548450",
+        "exit_code": 0,
+        "output": "semantictokens: 12 cases; 157 native acquisitions / 157 final releases\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_88_90_92/semantictokens_behavior_run.log",
+        "log_sha256": "61a15529a521b173e6484a7bc7c17ae2e4de8c08147bcf398abcc4a0f4949ec4"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "native_move",
+          "state_move",
+          "editor_move",
+          "tokens_move",
+          "live_borrow",
+          "reassign_borrow"
+        ],
+        "positive_controls": [
+          "semantictokens/ownership_fixtures/positive.v.txt"
+        ],
+        "record": "docs/semantic_tokens_ownership_validation.json",
+        "runner": "scripts/check_semantic_tokens_ownership.sh",
+        "runner_sha256": "76735df008a8fa1ce9f57a81e49e05c9eb6832c52280ca34874850e59a5f6879",
+        "fixture_sha256": {
+          "semantictokens/ownership_fixtures/editor_move.v.txt": "4f3be9f0e6e368d92c5cfb29bd111a6fd7190265c99571e02ff4d071e743e3dd",
+          "semantictokens/ownership_fixtures/live_borrow.v.txt": "89952b9267aa2ef61ad26a54a8cb3d773c0f86ca043eac47970d1e96f18a2175",
+          "semantictokens/ownership_fixtures/native_move.v.txt": "7abf56c52f768bc8c3b2ce1095782d8f98111607740df17bbd9f53691eab710f",
+          "semantictokens/ownership_fixtures/positive.v.txt": "66e9c8aafcd569a35e479e4e356eab9590eaa741df5c55fd961d8f7c7ca886de",
+          "semantictokens/ownership_fixtures/reassign_borrow.v.txt": "dc86efc5939965b263b7cfea0479269151da81356ce492cd0e5c55bfb3a790d1",
+          "semantictokens/ownership_fixtures/state_move.v.txt": "0efe0790f376c8f7c73d7514bc6dfd509128e10d153633044f6a6e8a22be0236",
+          "semantictokens/ownership_fixtures/tokens_move.v.txt": "149f54e3b4ef736b3301acf7d9af12fa8e936b7f68ab4516e4a4695c477dc09f"
+        }
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "leak_detection": false,
+        "binary": "build/sanitizers/semantictokens_behavior_test",
+        "binary_sha256": "cf4232420cbc0377bd40c914a7255e2f5d5013a3feca1dde22b9182566ee1bae",
+        "exit_code": 0,
+        "output": "semantictokens: 12 cases; 157 native acquisitions / 157 final releases\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_88_90_92/semantictokens_asan_run.log",
+        "log_sha256": "61a15529a521b173e6484a7bc7c17ae2e4de8c08147bcf398abcc4a0f4949ec4"
+      },
+      "positive_control_independent_execution": {
+        "binary": "build/semantic_tokens/ownership/positive",
+        "binary_sha256": "8ad7619cc2d081521ec0a6ebd38db0ff9fd5a15ad36813af0efe53303a5ef01c",
+        "exit_code": 0,
+        "output": "semantictokens ownership positive: clones, borrows, original weak identity and escaped native callback context passed; 2 acquisitions / 2 final releases\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_88_90_92/semantictokens_positive_run.log",
+        "log_sha256": "00f5edd97724e59b423cd0e44194cb042358eb62b8d823b875b64619f82eb26e"
+      },
+      "v_source_sha256": {
+        "semantictokens/behavior_test.v": "82372c7b405e334e20424b8c4c8b8c986eb87d9bb03ecb741f50c2bec3748987",
+        "semantictokens/ownership.v": "3c3a3b373c20eba6d144da2a16369f2cdf91d664f4109665fb07ae54b5747806",
+        "semantictokens/refresh.v": "cf80e7c3239f20958d7f11987f864e73942ec1ffac91af8cd3c1772813f0f4e2",
+        "semantictokens/source_comments.v": "5dd36ce1b2029636a77d1ad18f03796a8621cadc86088720cf11b3fab46a1372",
+        "semantictokens/state.v": "35a47d40a0406c8110064311a6813a86f200b8dc097c29fa172fb38549496b9b",
+        "semantictokens/style.v": "dd7010913088555ea320d5222726bee514fa8ac8fbf0a61c709b0f2c5ae26cf1",
+        "semantictokens/types.v": "c8ef120400cf24bb682d91997627b41bec8ce0d59166bd396eb84f2d4c9491f1"
+      }
+    }
+  ],
+  "repository_source_coverage": {
+    "source_files": 68,
+    "modules": 67,
+    "command": "python3 scripts/check_translation.py",
+    "exit_code": 0,
+    "output": "acpthread: 431 production function mappings present; 4 test helpers excluded.\nconversation: 140 production function mappings present; 3 test helpers excluded.\nworkspace: 393 production function mappings and 30 interface declarations present; 5 test helpers excluded.\nlspstore: 383 production function mappings present; 8 test helpers excluded.\nlspstore: all 421 production-prefix comments preserved.\ngitpanel: 329 production function mappings present; 4 test helpers excluded.\ngitpanel: all 280 production-prefix comments preserved.\nthread_view: 315 production function mappings present; 7 test helpers excluded.\nthread_view: all 376 source-prefix comments preserved.\nagentpanel: 238 production function mappings present; 14 test helpers excluded.\nagentpanel: all 233 source-prefix comments preserved.\neditorelement: 168 production function mappings present; 0 test helpers excluded.\neditorelement: all 262 production-prefix comments preserved.\nsettingspage: 124 production function mappings present; 0 test helpers excluded.\nsettingspage: all 24 production-prefix comments and concatenation macro preserved.\ngitstore: 386 production function mappings present; 6 test helpers excluded.\ngitstore: all 304 production comments preserved, including the production suffix.\noutlinepanel: 143 production function mappings present; 0 test helpers excluded.\noutlinepanel: all 31 production comments and the 18-action macro preserved.\neditorcore: 491 production function mappings and 26 interface declarations present; 6 test helpers excluded.\neditorcore: all 349 source comments preserved.\ngpuiwindow: 432 production function mappings and 1 interface declarations present; 15 test helpers excluded.\ngpuiwindow: all 1,124 production-prefix comments preserved.\nnativeagent: 143 production function mappings and 2 interface declarations present; 1 test helpers excluded.\nnativeagent: all 342 production comments preserved, including the production suffix.\nacpv1: 93 production function mappings present; 1 test helpers excluded.\nacpv1: all 55 comments preserved, including the production suffix.\ndevcontainer: 80 production function mappings present; 0 test helpers excluded.\ndevcontainer: all 158 production comments preserved; inline tests excluded.\nzedapp: 58 production function mappings and 1 interface declarations present; 0 test helpers excluded.\nzedapp: all 89 production comments and 17 action declarations preserved.\nworkspacepane: 165 production function mappings present; 0 test helpers excluded.\nworkspacepane: all 148 source comments, test exclusions and 23 macro mappings preserved.\nacpv2: 84 production function mappings present; 0 test helpers excluded.\nacpv2: all 30 source comments, test exclusions and 0 macro mappings preserved.\ngitgraph: 151 production function mappings present; 7 test helpers excluded.\ngitgraph: all 109 source comments, test exclusions and 7 macro mappings preserved.\nagentthread: 271 production function mappings and 20 interface declarations present; 18 test helpers excluded.\nagentthread: all 569 source comments preserved; inline tests excluded.\nmarkdownview: 210 production function mappings present; 3 test helpers excluded.\nmarkdownview: all 176 source comments preserved; inline tests excluded.\nprojectsearch: 127 production function mappings present; 2 test helpers excluded.\nprojectsearch: all 63 source comments preserved; inline tests excluded.\nprojectpanel: 198 production function mappings present; 0 test helpers excluded.\nprojectpanel: all 249 source comments, test exclusions and 1 macro mappings preserved.\nsidebar: 204 production function mappings present; 2 test helpers excluded.\nsidebar: all 260 source comments, test exclusions and 2 macro mappings preserved.\nmultibuffer: 413 production function mappings and 8 interface declarations present; 11 test helpers excluded.\nmultibuffer: all 187 source comments, test exclusions and 5 macro mappings preserved.\nworktree: 304 production function mappings present; 14 test helpers excluded.\nworktree: all 450 source comments, test exclusions and 0 macro mappings preserved.\nsettingsui: 137 production function mappings and 7 interface declarations present; 0 test helpers excluded.\nsettingsui: all 189 source comments, test exclusions and 2 macro mappings preserved.\nworkspacepersistence: 92 production function mappings present; 1 test helpers excluded.\nworkspacepersistence: all 97 source comments, test exclusions and 120 macro mappings preserved.\nbedrock: 101 production function mappings present; 0 test helpers excluded.\nbedrock: all 190 source comments, test exclusions and 0 macro mappings preserved.\nzetaprompt: 104 production function mappings present; 0 test helpers excluded.\nzetaprompt: all 284 source comments, test exclusions and 0 macro mappings preserved.\nblockmap: 97 production function mappings present; 1 test helpers excluded.\nblockmap: all 83 source comments, test exclusions and 1 macro mappings preserved.\nlanguagebuffer: 251 production function mappings and 12 interface declarations present; 17 test helpers excluded.\nlanguagebuffer: all 535 source comments, test exclusions and 0 macro mappings preserved.\nlspcommand: 319 production function mappings and 9 interface declarations present; 0 test helpers excluded.\nlspcommand: all 40 source comments, test exclusions and 0 macro mappings preserved.\neditorsplit: 79 production function mappings present; 8 test helpers excluded.\neditorsplit: all 40 source comments, test exclusions and 0 macro mappings preserved.\nbuffersearch: 71 production function mappings present; 0 test helpers excluded.\nbuffersearch: all 24 source comments, test exclusions and 3 macro mappings preserved.\ndisplaymap: 146 production function mappings and 1 interface declarations present; 4 test helpers excluded.\ndisplaymap: all 159 source comments, test exclusions and 10 macro mappings preserved.\nvimmotion: 72 production function mappings present; 0 test helpers excluded.\nvimmotion: all 149 source comments, test exclusions and 8 macro mappings preserved.\nmarkdownpreview: 97 production function mappings present; 0 test helpers excluded.\nmarkdownpreview: all 38 source comments, test exclusions and 17 macro mappings preserved.\nopenaicompletion: 37 production function mappings present; 0 test helpers excluded.\nopenaicompletion: all 29 source comments, test exclusions and 0 macro mappings preserved.\nhoverpopover: 43 production function mappings present; 0 test helpers excluded.\nhoverpopover: all 35 source comments, test exclusions and 13 macro mappings preserved.\nvimhelix: 50 production function mappings present; 0 test helpers excluded.\nvimhelix: all 117 source comments, test exclusions and 4 macro mappings preserved.\nkeymapeditor: 146 production function mappings present; 0 test helpers excluded.\nkeymapeditor: all 57 source comments, test exclusions and 61 macro mappings preserved.\nmacoswindow: 206 production function mappings present; 1 test helpers excluded.\nmacoswindow: all 289 source comments, test exclusions and 428 macro mappings preserved.\nmigrator: 4 production function mappings present; 0 test helpers excluded.\nmigrator: all 19 source comments, test exclusions and 31 macro mappings preserved.\nthreadmetadatastore: 78 production function mappings present; 3 test helpers excluded.\nthreadmetadatastore: all 144 source comments, test exclusions and 20 macro mappings preserved.\ncollabpanel: 118 production function mappings present; 1 test helpers excluded.\ncollabpanel: all 27 source comments, test exclusions and 37 macro mappings preserved.\nbufferdiff: 86 production function mappings and 3 interface declarations present; 11 test helpers excluded.\nbufferdiff: all 105 source comments, test exclusions and 23 macro mappings preserved.\ncontextmenu: 93 production function mappings present; 0 test helpers excluded.\ncontextmenu: all 67 source comments, test exclusions and 14 macro mappings preserved.\ngpuilist: 75 production function mappings present; 0 test helpers excluded.\ngpuilist: all 184 source comments, test exclusions and 7 macro mappings preserved.\ngpuiapp: 266 production function mappings present; 3 test helpers excluded.\ngpuiapp: all 585 source comments, test exclusions and 43 macro mappings preserved.\ncollabrpc: 134 production function mappings and 2 interface declarations present; 2 test helpers excluded.\ncollabrpc: all 112 source comments, test exclusions and 80 macro mappings preserved.\ngpuiplatform: 261 production function mappings and 136 interface declarations present; 4 test helpers excluded.\ngpuiplatform: all 897 source comments, test exclusions and 21 macro mappings preserved.\nzedfs: 85 production function mappings and 42 interface declarations present; 125 test helpers excluded.\nzedfs: all 212 source comments, test exclusions and 43 macro mappings preserved.\neditprediction: 100 production function mappings present; 1 test helpers excluded.\neditprediction: all 66 source comments, test exclusions and 39 macro mappings preserved.\nterminalview: 107 production function mappings present; 0 test helpers excluded.\nterminalview: all 84 source comments, test exclusions and 19 macro mappings preserved.\nutilpaths: 68 production function mappings and 6 interface declarations present; 0 test helpers excluded.\nutilpaths: all 294 source comments, test exclusions and 25 macro mappings preserved.\nvimcommand: 43 production function mappings present; 0 test helpers excluded.\nvimcommand: all 46 source comments, test exclusions and 33 macro mappings preserved.\nwaylandclient: 97 production function mappings and 4 interface declarations present; 0 test helpers excluded.\nwaylandclient: all 86 source comments, test exclusions and 47 macro mappings preserved.\nterminalpanel: 63 production function mappings present; 0 test helpers excluded.\nterminalpanel: all 18 source comments, test exclusions and 10 macro mappings preserved.\nrandomizedelementtree: 113 production function mappings present; 9 test helpers excluded.\nrandomizedelementtree: all 206 source comments, test exclusions and 7 macro mappings preserved.\nremoteservers: 92 production function mappings present; 0 test helpers excluded.\nremoteservers: all 38 source comments, test exclusions and 32 macro mappings preserved.\nx11client: 79 production function mappings present; 0 test helpers excluded.\nx11client: all 92 source comments, test exclusions and 47 macro mappings preserved.\neditfiletool: 7 production function mappings present; 1 test helpers excluded.\neditfiletool: all 35 source comments, test exclusions and 6 macro mappings preserved.\nterminalelement: 59 production function mappings and 2 interface declarations present; 0 test helpers excluded.\nterminalelement: all 163 source comments, test exclusions and 8 macro mappings preserved.\ndebuggersession: 144 production function mappings and 3 interface declarations present; 0 test helpers excluded.\ndebuggersession: all 44 source comments, test exclusions and 63 macro mappings preserved.\neditorgit: 117 production function mappings and 1 interface declarations present; 2 test helpers excluded.\neditorgit: all 146 source comments, test exclusions and 20 macro mappings preserved.\nsemantictokens: 13 production function mappings present; 1 test helpers excluded.\nsemantictokens: all 3 source comments, test exclusions and 8 macro mappings preserved.\n"
+  },
+  "exact_source_audit": {
+    "command": "python3 scripts/audit_ranks_88_90_92.py ../upstream",
+    "exit_code": 0,
+    "output": "rank 88: all 163 closure ledger sites agree with pinned source (163 production, 0 test-only)\nrank 88: all 16 derive and 12 async-block sites mapped\ndebuggersession: 144 production function mappings and 3 interface declarations present; 0 test helpers excluded.\ndebuggersession: all 44 source comments, test exclusions and 63 macro mappings preserved.\nrank 88: exact pinned source, 144 bodies, 3 interface declarations, comments and macros agree\nrank 90: all 183 closure ledger sites agree with pinned source (181 production, 2 test-only)\nrank 90: all 8 derive and 0 async-block sites mapped\neditorgit: 117 production function mappings and 1 interface declarations present; 2 test helpers excluded.\neditorgit: all 146 source comments, test exclusions and 20 macro mappings preserved.\nrank 90: exact pinned source, 117 bodies, 1 interface declarations, comments and macros agree\nrank 92: all 43 closure ledger sites agree with pinned source (43 production, 0 test-only)\nrank 92: all 0 derive and 1 async-block sites mapped\nsemantictokens: 13 production function mappings present; 1 test helpers excluded.\nsemantictokens: all 3 source comments, test exclusions and 8 macro mappings preserved.\nrank 92: exact pinned source, 13 bodies, 0 interface declarations, comments and macros agree\n"
+  },
+  "format_verification": {
+    "command": "v fmt -verify debuggersession editorgit semantictokens examples/debuggersession examples/editorgit examples/semantictokens examples/ranks_88_90_92",
+    "exit_code": 0,
+    "output": "",
+    "file_count": 36
+  },
+  "script_syntax": {
+    "shell": {
+      "command": "bash -n for each new/changed shell script",
+      "exit_code": 0,
+      "files": [
+        "scripts/build_ranks_88_90_92.sh",
+        "scripts/check_debugger_session_ownership.sh",
+        "scripts/check_editor_git_ownership.sh",
+        "scripts/check_semantic_tokens_ownership.sh",
+        "scripts/sanitize_ranks_88_90_92.sh",
+        "scripts/test_debugger_session.sh",
+        "scripts/test_editor_git.sh",
+        "scripts/test_semantic_tokens.sh"
+      ],
+      "output": ""
+    },
+    "python": {
+      "command": "ast.parse for all new/changed Python scripts",
+      "exit_code": 0,
+      "file_count": 5,
+      "output": ""
+    }
+  },
+  "complete_build_and_combined_example": {
+    "command": "V_COMPILER=/path/to/v_ownership bash scripts/build_ranks_88_90_92.sh",
+    "exit_code": 0,
+    "stdout": "debugger session: debug_thread 1 Running; other threads Stopped\nEditor Git: ownership-checked hunk selection/staging/restoration, review overlays, blame and resumable tasks; native GPUI/project services are typed adapters.\nSemantic tokens: owned refresh continuations, vector-clock caching, server precedence and rule-based highlights\n",
+    "binary_sha256": "12e631af5b5ca63962f7295697bce415283aa94abfc5cebffc5a4c5597a71007",
+    "changed_during_build": [],
+    "dependencies": [
+      {
+        "module": "debuggersession",
+        "native_and_sibling_contracts": [
+          "GPUI entity/executor, channel, task and DAP client leaves",
+          "project/debug store, buffer, worktree and remote-process services",
+          "HTTP, TCP, node/npm, filesystem, semver and exact protocol serialization primitives"
+        ]
+      },
+      {
+        "module": "editorgit",
+        "native_and_sibling_contracts": [
+          "editor/multibuffer/display-map and buffer-diff primitives",
+          "project/git-store/save/blame/repository and workspace services",
+          "GPUI native render, layout, focus, action dispatch and retained callbacks",
+          "exact dependency anchor/status Debug and hash collection iteration primitives"
+        ]
+      },
+      {
+        "module": "semantictokens",
+        "native_and_sibling_contracts": [
+          "GPUI editor/project entity and executor/timer leaves",
+          "LSP semantic-token provider, language settings and adapter names",
+          "multibuffer anchor conversion and syntax-theme lookup",
+          "exact sibling HighlightStyle interner equality/hash and hash-map iteration primitives"
+        ]
+      }
+    ],
+    "translated_dependencies": [],
+    "dependency_v_source_sha256": {},
+    "combined_example_sha256": "1e5e8ceff8b11731f7ce21df73484d972578361f87af08c447b08fda4866d655"
+  },
+  "sanitizer_reproduction": {
+    "command": "V_COMPILER=/path/to/v_ownership bash scripts/sanitize_ranks_88_90_92.sh",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-g",
+      "-cflags",
+      "-fsanitize=address -fno-omit-frame-pointer -fno-pie",
+      "-ldflags",
+      "-fsanitize=address -no-pie"
+    ],
+    "runtime_options": "detect_leaks=0:halt_on_error=1",
+    "all_three_suites_passed": true,
+    "scope": "Invalid memory accesses and frees in the focused regression suites; native final release is checked with Arc counts, callbacks and acquisition-versus-release assertions. Leak detection is disabled. Non-builtin standard-library allocations and some value-only temporary arrays are not deterministically freed by this pinned ownership compiler and rely on the normal GC policy outside the sanitizer runs. This is not a whole-program allocation leak audit."
+  },
+  "remote_reconciliation": {
+    "initial_base": "7a64b3f420e0a46250caa002dfcd46f695371490",
+    "observed_remote_head": "d53a966644166f30b414ae7b8c79bf9e0b538314",
+    "base_commit": "d53a966644166f30b414ae7b8c79bf9e0b538314",
+    "base_tree": "da1449dd9a001ef5f4a8cca3cc77fe337338b833",
+    "concurrent_changes": true,
+    "preserved_concurrent_commit": "d53a966644166f30b414ae7b8c79bf9e0b538314",
+    "preserved_concurrent_batch": [
+      57,
+      59,
+      61
+    ],
+    "preserved_remote_changed_files": 149,
+    "reconciliation": "fast-forward; retained local version change and remote description, then updated batch scope",
+    "verified_utc": "2026-12-01T04:12:59.572091+00:00",
+    "expected_ref_lease": "d53a966644166f30b414ae7b8c79bf9e0b538314",
+    "publication_requires_final_lease_check": true
+  },
+  "agent_freeze_verification": {
+    "semantictokens": {
+      "record": "docs/semantic_tokens_freeze.json",
+      "record_sha256": "b4ef0f1f6764321ca8cc30ee8aba9a1cf7591b0ee85f78b7a660a898536d6b54",
+      "source_fixture_script_files": 18,
+      "all_advertised_hashes_verified": 24,
+      "source_matches_independent_build": true,
+      "all_three_binaries_match_independent_runtime_replay": true
+    },
+    "editorgit": {
+      "record": "docs/editor_git_freeze.json",
+      "record_sha256": "a9a284e1bd5ebe7d5054fc447ae3b5798f301aec3e7097cefd533811aec81457",
+      "source_fixture_script_files": 24,
+      "all_advertised_hashes_verified": 30,
+      "source_matches_independent_build": true,
+      "all_three_binaries_match_independent_runtime_replay": true
+    },
+    "debuggersession": {
+      "record": "docs/debugger_session_freeze.json",
+      "record_sha256": "2fd67d3e57f9fbfee62bc2392df0fceed153ef6ba543b6e290212f917338ef6f",
+      "source_fixture_script_files": 25,
+      "all_advertised_hashes_verified": 40,
+      "source_matches_independent_build": true,
+      "all_three_binaries_match_independent_runtime_replay": true
+    }
+  },
+  "source_review": {
+    "reviewer": "root",
+    "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "status": "All pinned Rust production sections and V implementations reviewed; every recorded correction resolved against frozen source, independent native builds and runtime evidence.",
+    "scope": "Independent review of all production algorithms, ownership/captures, asynchronous continuations, derived behavior and dependency boundaries. Inline tests and explicitly test-only helpers excluded.",
+    "ports": [
+      {
+        "rank": 88,
+        "module": "debuggersession",
+        "read_sections": [
+          {
+            "start_line": 1,
+            "end_line": 3381
+          }
+        ],
+        "notes": [
+          "All3381 lines are production, including nested install_latest_version. Interface CacheableCommand has3 declarations; dyn_eq requires equal concrete type and command equality; RequestSlot hashes command then concrete TypeId.",
+          "RunningMode::new clones a message sender into its callback, prefers a live parent adapter child connection and otherwise starts a new client. Running state retains strong client, weak worktree and executor/message owners.",
+          "Source-breakpoint requests filter enabled entries, append only a matching temporary breakpoint, zip returned entries with raw enabled breakpoints and ignore replies without IDs. Bulk source requests preserve per-path errors, concurrent join_all and weak store updates.",
+          "Launch starts before configuration. Configuration reads adapter defaults/store before waiting for initialized; then source breakpoints, notification, exception filters and optional configuration-done. Exception filter insertion preserves existing state but selection uses defaults. try_join cancels the other branch on failure; is_started is set before propagating failure.",
+          "ThreadStates preserves IndexMap order and optional global default. Global stop/exit/continue clears overrides; any_stopped_thread checks global state even when known threads have explicit overrides.",
+          "Boot replaces old message pump tasks, Initialized sends once, request/event routing breaks on dead weak session and ignores other messages. A stored Booting task is detached before replacement by Running. Console output uses a detached channel consumer and does not add notifications.",
+          "Malformed RunInTerminal uses StartDebugging command in its error response. Successful terminal response uses shell_process_id and an owned sender/receiver. request_initialize retries only when the SSH reconnect helper returns a task; successful capabilities emit the event.",
+          "Output is a5000-item deque with monotonic token and checked subtraction. History keeps10 snapshots and moves active state only after an earlier stop. Historic selection intentionally validates the previous selected index, not the requested index.",
+          "Stopped pushes history before marking stopped, removes temporary breakpoint, resets selected request caches and active thread/variable state, emits Stopped then InvalidateInlineValue then notifies. Omitted allThreadsContinued defaults true. Telemetry output is ignored. Module events mutate locally without notification/invalidation.",
+          "fetch requires CACHEABLE, allows Threads while no thread stopped, and rejects selected history/terminated state. It stores completed shared tasks as cache entries. Unsupported request callbacks run in a spawned turn. Invalidation drops cached owners but must preserve independently retained task/callback ownership.",
+          "Memory writes clear memory/read/variables caches even on request failure. Page reads recurse only after successful response; an error records unknown size and drops the builder without recursion. Decimal write reference and uppercase hex read reference differ.",
+          "create_data_breakpoint toggles presence; toggle_data_breakpoint intentionally sends exception breakpoints. BTreeMap iteration stays ordered. Quit uses support_terminate_debuggee, shutdown uses supports_terminate_request. Restart coalesces pending calls and clears its task after the awaited result.",
+          "Step operations immediately mark Stepping, then a failed response restores Stopped; success removes active position. Continue immediately marks one thread Running and result applies optional all-thread continuation. Source Some(false)/None capability distinctions remain.",
+          "Stack-frame fetch requires stopped state, a Threads request-map entry and a known thread. Fake JavaScript label frames remain in per-thread frames but are excluded from the global frame index. Scopes prefetch non-expensive variables and emit Variables; returned reads use the selected history snapshot.",
+          "Watch refresh clones the map before starting tasks. Debugpy str unescaping is Unicode-character based, handles six known escapes, preserves unknown escapes and drops final backslash. Hover fallback is Hover then Variables context; cached hover children are returned without a request.",
+          "Evaluate pushes the input before request creation, then clears memory/read/variables state regardless of result, emits Variables, pushes success or error output and notifies. Set-variable clears those caches and refreshes watches only after success. Location fetch has no extra notification.",
+          "Companion launch keeps all process/stdin/stdout/stderr owners and callback contexts. Shared network skips port forwarding; parsed URL contributes only an explicit non-default port. Ten failed TCP attempts each sleep100ms, including the final failure. Background process/status/stderr tasks are committed to Session only after successful HTTP launch.",
+          "Cached companion install selection accepts any child with UTF-8 parseable semver, with last-wins max ties. Any unequal latest version triggers detached install while returning installed path immediately. Missing install awaits tempdir/npm/version/rename; temporary ownership survives each await. Spawn releases bound listener before child creation and pipes all three standard streams."
+        ]
+      },
+      {
+        "rank": 90,
+        "module": "editorgit",
+        "read_sections": [
+          {
+            "start_line": 1,
+            "end_line": 3255
+          }
+        ],
+        "notes": [
+          "DiffHunkRenderer has one declaration and one default body; the hidden renderer inherits the default staged predicate while the hidden-unstaged renderer overrides it to false. Eight derive sites require payload-complete cloning, equality and dependency-aware Debug.",
+          "DiffReviewDragState returns a sorted inclusive row range. diff_hunks_in_ranges extends the endpoint by one row only below max row and filters the last excerpt only when all relevant anchors resolve.",
+          "resolve_diff_hunks groups consecutive buffer IDs, not all matching IDs globally. Main-buffer lookup first uses the multibuffer then project fallback. Nonmain hunks find the first exact base-byte-range match; empty target range is Deleted even when base is also empty. Empty resolved groups are omitted.",
+          "Renderer None-to-Some cancels load_diff_task; Some-to-None collapses all hunks and replaces the shared loader when project exists. The production suffix captures a strong editor and multibuffer, creates all eligible diff tasks before join_all, checks renderer only after the join and flattens failed replies.",
+          "Status addons use first matching override before project lookup. Navigation unfolds a zero-length destination and selects with centered scrolling. Next finds strictly greater start row, wrapped next requires strictly smaller end row; previous delegates diff_hunk_before and wraps through Point::MAX.",
+          "Overlay creation sorts display rows, resolves Bias::Left multibuffer points, creates start-after/end-before range and an after-last-line block anchor. Existing matching overlay only focuses its prompt. Otherwise empty-comment overlays are dismissed before creating the prompt. Newline subscription captures weak parent; block renderer retains strong prompt/key and weak editor.",
+          "Overlay insertion failure logs and drops new prompt/subscription captures. Successful insertion stores the subscription and user avatar, focuses prompt and notifies. Submit finds the focused overlay, Unicode-trims input, appends only nonempty text, clears prompt, resizes/replaces renderer and notifies.",
+          "Comment IDs increment monotonically. Hunk identity is path plus snapshot-resolved anchor point, not raw anchor equality. Storage and comment order are retained. Add/remove/update emit total-count event then notify; set-editing only notifies. Cleanup checks anchor validity only, removes empty entries and emits only if total count changes.",
+          "Expanded toggle selects focused overlay or first fallback. Inline editing marks comment before locating overlay, creates editor only for vacant ID, selects all text and stores subscription. Confirm trims, replaces text only when nonempty, removes editor/subscription and clears editing. Cancel removes both and clears editing. Delete height refresh falls back to first overlay when comment key absent.",
+          "Restore ignores only the exact zero-base plus Min-to-Max whole-file sentinel. It collects rope slices for all buffer groups before editing. Restoration requires read-write and restore support, unstages first where supported, then runs buffer edits and reselection in one transaction.",
+          "Toggle resolves groups before forwarding to an optional weak action target. Toggle chooses stage whenever unstaging is unsupported, then unstage whenever staging unsupported, else any secondary hunk. Explicit stage/unstage checks corresponding support. Missing target logs rather than falling back locally.",
+          "Save-before-stage collects unique dirty buffers whose files currently exist. It calls project.save_buffers even with an empty set, or returns ready success without a project. Await continuation recomputes snapshot/hunks. Stage-and-next schedules this continuation then navigates immediately for all-empty selections; any nonempty selection suppresses navigation.",
+          "Apply-all merges every branch buffer with empty ranges before optional formatted save. Apply-selected gathers per-buffer offset ranges within a transaction then merges and optionally saves; read-only returns before either path.",
+          "Inline blame disabling cancels its delay task. start_inline_blame schedules the configured timer or directly shows; rendering requires inline location, visibility, focus-or-popover, nonempty cursor line and generated entries. start_blame preserves static blame and refuses singleton buffers with no file or historic file.",
+          "Blame hover installs an observation only when it just started and entries are not generated. Showing an existing popover only cancels hide. New show always runs in a spawned turn, including ignore_timeout=true; missing blame exits after clearing the show slot. Hide always cancels pending show and either removes immediately or replaces a100ms hide task.",
+          "Blame details create owned Markdown/scroll/popover state; keyboard_grace follows ignore_timeout. Cursor lookups use first blame row and current repository. Open-commit intentionally returns None after dispatch; revision targets use optional highlighted SHA and genuine sibling revision logic.",
+          "Permalink selection uses first underlying excerpt when reversed, otherwise last; selected points map through diff base when available. Missing selection/project returns ready errors. Detached copy/open tasks retain workspace and publish clipboard/URL success or log plus distinct toast errors.",
+          "Overlay rendering preserves line-range order and discontinuities, suppresses label only for one single-line range, and joins labels with spaced ellipsis. Header pluralization and icon direction match expanded state. Row edit mode follows inline-editor presence, not stored is_editing; display rows intentionally have no edit/delete buttons.",
+          "Display hunks skip folded buffers and deleted zero-row hunks when all expanded. Folded state depends on nonzero mapped start column; unfolded end increments for nonempty source rows or nonzero end column. hunks_for_ranges includes deleted hunks adjacent to either endpoint and deduplicates by buffer ID plus exact anchor range across queries.",
+          "Full hunk-control render tree includes borders, backgrounds, alpha, tooltips, icons and callbacks. Capability/settings visibility and created-file restore disabling match source. Callbacks retain strong editor and focus owners; stage/unstage use zero-length start anchor, restore maps start point, next maps end and previous start, then both expand selected hunks.",
+          "Two cfg(test) helpers at lines2883-2915 are excluded. Production EditorSnapshot, render_diff_hunk_controls and the final Editor update_uncommitted_diff_for_buffer implementation after that block remain in scope."
+        ]
+      },
+      {
+        "rank": 92,
+        "module": "semantictokens",
+        "read_sections": [
+          {
+            "start_line": 1,
+            "end_line": 507
+          }
+        ],
+        "notes": [
+          "Disabled refresh invalidates fetched versions, clears highlights with source Arc COW behavior, replaces the update task with ready and notifies. server_refreshed drains fetched versions before a missing provider/project early return.",
+          "Visible buffers must be LSP relevant; the explicit buffer ID bypasses that filter. Both then require registration and language settings enabled. Hidden-but-enabled existing highlights are retained; disabled/missing buffers are invalidated before the new task.",
+          "Task replacement cancels prior timer/query captures. After50ms capture current vector-clock versions, create all optional query tasks, then join_all concurrently in source order. Provider, buffers and services are strong captures; editor/project identities remain weak.",
+          "After joining, apply server-refresh invalidations even if results are empty; empty results return without final notify. None tokens clears highlights but keeps fetched version; error logs and keeps state. Some(empty server map) remains a valid update.",
+          "Cache version comparison/insertion precedes language lookup and weak project upgrade. Failed project upgrade returns from the whole completion update without final notify. One multibuffer snapshot is captured before processing all results.",
+          "Configured server precedence starts above the maximum present server ID; configured index is added and cast to u32. Unknown adapters keep raw server ID. Stable highlight sort compares anchor start then precedence, preserving ties.",
+          "Visible-anchor conversion is one flattened endpoint batch, then pair/zip with source tokens; either missing endpoint skips that token. Interner lifetime and Eq/Hash remain the genuine sibling primitive.",
+          "The final rule in the token rule vector clears the token only if it has no style and its modifier predicate matches; this is not a search for the last matching rule. Otherwise matching rules fold in source order: explicit field overrides first present named-theme field then previous highlight. Foreground changes precede inherited underline/strike colors. InheritForeground(false) creates an active1px decoration with no color; fade_out stays default None."
+        ]
+      }
+    ],
+    "implementation_review_progress": {
+      "debuggersession": "All production files,14 behavior scenarios, adapter/compiler guides and final helper diffs reviewed. All25 frozen source/fixture/script hashes and advertised documentation/binary hashes verified. Independent ordinary/ASan/positive execution and complete native rebuild passed. Five continuation corrections plus receiver-helper semantics independently re-reviewed against final freeze.",
+      "editorgit": "All production logic,12 behavior groups/13 lifetime checkpoints, adapter/compiler guides, compact/pretty derives and final addon-loop diff reviewed. All24 replacement frozen source/fixture/script hashes and advertised binary hashes verified. Independent ordinary/ASan/positive execution and complete native rebuild passed.",
+      "semantictokens": "All production algorithms,12 behavior scenarios, adapter/compiler guides and COW ownership correction reviewed. All18 frozen source/fixture/script hashes and advertised binary hashes verified. Independent ordinary/ASan/positive execution and complete native rebuild passed."
+    },
+    "shared_script_review": {
+      "reviewer": "rank90_editor_git",
+      "scope": [
+        "README.md",
+        "v.mod",
+        "scripts/build_ranks_88_90_92.sh",
+        "scripts/sanitize_ranks_88_90_92.sh",
+        "scripts/audit_ranks_88_90_92.py"
+      ],
+      "findings": [
+        "Published combined example needed an explicit guarded-runtime diagnostic check; root added output capture and diagnostic rejection before final build."
+      ],
+      "result": "All batch scope/counts and compiler flags agree; final combined build and shell syntax checks passed with the correction."
+    }
+  },
+  "independent_continuation_review": {
+    "reviewer": "rank92_semantic_tokens",
+    "review_mode": "read_only_source_review",
+    "recorded_at_utc": "2026-12-01T05:19:51.758551+00:00",
+    "source": {
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "path": "crates/project/src/debugger/session.rs",
+      "sha256": "76d51daf00e8baad8642584c976e4fa0abb391640e308a6f5d22a856fe8af1bd"
+    },
+    "scope": [
+      "debuggersession/tasks.v",
+      "debuggersession/data.v",
+      "debuggersession/control.v"
+    ],
+    "supporting_files": [
+      "debuggersession/ownership.v",
+      "debuggersession/types.v",
+      "debuggersession/breakpoints.v",
+      "debuggersession/startup.v"
+    ],
+    "source_ranges_reviewed": [
+      [
+        237,
+        419
+      ],
+      [
+        564,
+        598
+      ],
+      [
+        1030,
+        1060
+      ],
+      [
+        1136,
+        1269
+      ],
+      [
+        1387,
+        1418
+      ],
+      [
+        1662,
+        1978
+      ],
+      [
+        2108,
+        2489
+      ],
+      [
+        2491,
+        2752
+      ],
+      [
+        2878,
+        3036
+      ],
+      [
+        420,
+        545
+      ]
+    ],
+    "findings": [
+      {
+        "id": "optional_evaluation_frame",
+        "source_lines": [
+          2948,
+          2978
+        ],
+        "finding": "evaluate_variable_value originally forced Some(frame_id) via a u64 argument; Rust forwards Option<u64>.",
+        "status": "corrected_source_verified",
+        "evidence": [
+          {
+            "file": "debuggersession/data.v",
+            "symbol": "evaluate_variable_value",
+            "start_line": 490,
+            "end_line": 497,
+            "file_sha256": "0f37ebc5abcbef9929dc633f627ea50de99de6166f4e2487c0feed2b3dcdfccd",
+            "symbol_sha256": "7bb6997b0b8f1d71efad465e7d34115a37431312e00b4ea4c4c320f24f0c9d55"
+          }
+        ],
+        "required_targeted_control": "Absent frame ID remains absent in emitted Evaluate arguments."
+      },
+      {
+        "id": "breakpoint_foreground_continuation",
+        "source_lines": [
+          295,
+          315,
+          380,
+          404
+        ],
+        "finding": "The outer breakpoint-path continuation was classified background despite foreground cx.spawn; its DAP child is separately background.",
+        "status": "corrected_source_verified",
+        "evidence": [
+          {
+            "file": "debuggersession/tasks.v",
+            "symbol": "source_executor",
+            "start_line": 355,
+            "end_line": 362,
+            "file_sha256": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+            "symbol_sha256": "f94e4b2633ded2e3ffde7dded44440e5879e2dd8e156cd9f411c3f9f545bae58"
+          },
+          {
+            "file": "debuggersession/breakpoints.v",
+            "symbol": "breakpoint_path_task",
+            "start_line": 27,
+            "end_line": 30,
+            "file_sha256": "d071328d8c9cbffa59d70697216194ce5cba86821f339867ed916c9322596487",
+            "symbol_sha256": "982bdbda0cc9bb1cfe1c35ddd2195b5025e130853f0a0132cf398a4ce825d2c6"
+          },
+          {
+            "file": "debuggersession/tasks.v",
+            "symbol": "direct_request",
+            "start_line": 118,
+            "end_line": 120,
+            "file_sha256": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+            "symbol_sha256": "87f11d545f12435c8fa687ed50498d0b7f82c46cc9172739ca9f9f81e40a3e54"
+          }
+        ],
+        "required_targeted_control": "Breakpoint-path executor is foreground; direct DAP child is background."
+      },
+      {
+        "id": "fetch_shared_background_wrapper",
+        "source_lines": [
+          1662,
+          1712
+        ],
+        "finding": "fetch_state originally stored the foreground callback task directly, eliding the explicit background spawn/shared wrapper.",
+        "status": "corrected_source_verified",
+        "evidence": [
+          {
+            "file": "debuggersession/tasks.v",
+            "symbol": "fetch_state",
+            "start_line": 242,
+            "end_line": 260,
+            "file_sha256": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+            "symbol_sha256": "1545c06d9209e66889b8c0aa847cad0f847c55aea36178443e19458d467c32fa"
+          },
+          {
+            "file": "debuggersession/tasks.v",
+            "symbol": "source_executor",
+            "start_line": 355,
+            "end_line": 362,
+            "file_sha256": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+            "symbol_sha256": "f94e4b2633ded2e3ffde7dded44440e5879e2dd8e156cd9f411c3f9f545bae58"
+          },
+          {
+            "file": "debuggersession/tasks.v",
+            "symbol": "advance_task",
+            "start_line": 327,
+            "end_line": 353,
+            "file_sha256": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+            "symbol_sha256": "06bde466ceca1e8c15eb57c04a536cb49cdcdad591809fbbd6b1b5de766d359e"
+          },
+          {
+            "file": "debuggersession/tasks.v",
+            "symbol": "poll_request_task",
+            "start_line": 204,
+            "end_line": 232,
+            "file_sha256": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+            "symbol_sha256": "70d468c83d4c3ce8427c3afd1e1a8bb30b897e94612e05617e68ca58e0718341"
+          }
+        ],
+        "required_targeted_control": "Cached wrapper waits for foreground child, completes on background and releases child captures."
+      },
+      {
+        "id": "watcher_error_before_expired_session",
+        "source_lines": [
+          2647,
+          2674
+        ],
+        "finding": "Watcher handling upgraded WeakSession before propagating a failed DAP result, replacing the original error with session was released. Rust request.await? precedes this.update.",
+        "status": "corrected_source_verified",
+        "evidence": [
+          {
+            "file": "debuggersession/control.v",
+            "symbol": "poll_session_task",
+            "start_line": 299,
+            "end_line": 385,
+            "file_sha256": "d26a1bf8c1076d31a2f74c107d0535eb8fc9126c7acbc6950782d2b1e2833c02",
+            "symbol_sha256": "460811cfaa284464168fd08465476a1fff26ec287711631619bd31f0dc451ecc"
+          }
+        ],
+        "required_targeted_control": "A retained watcher whose DAP failure arrives after Session drop returns the original DAP error."
+      },
+      {
+        "id": "initialization_must_join_configuration",
+        "source_lines": [
+          530,
+          544
+        ],
+        "finding": "running_initialize_sequence originally gave initialization [launch,configuration] directly, while poll_initialization awaited only child0. Launch completion could prematurely mark started and cancel pending configuration; configuration failures were ignored.",
+        "status": "corrected_source_verified",
+        "evidence": [
+          {
+            "file": "debuggersession/startup.v",
+            "symbol": "running_initialize_sequence",
+            "start_line": 88,
+            "end_line": 112,
+            "file_sha256": "c834f2e25c469dac0461f78d78d0c320ca2b7161dfdf10bafb6415641405d019",
+            "symbol_sha256": "a05d863f750eb9501cff0365255fde064627c063a3d1769d6a26e1462e9c6ba1"
+          },
+          {
+            "file": "debuggersession/startup.v",
+            "symbol": "poll_initialization",
+            "start_line": 488,
+            "end_line": 497,
+            "file_sha256": "c834f2e25c469dac0461f78d78d0c320ca2b7161dfdf10bafb6415641405d019",
+            "symbol_sha256": "92fe3167d876e5495655acdab1c7d0671ce08a5dde1bd68efa7eec245af0572d"
+          },
+          {
+            "file": "debuggersession/startup.v",
+            "symbol": "poll_try_join",
+            "start_line": 499,
+            "end_line": 513,
+            "file_sha256": "c834f2e25c469dac0461f78d78d0c320ca2b7161dfdf10bafb6415641405d019",
+            "symbol_sha256": "67195ce0bd624919537ce38ad882948f8c6d4295ba887f3818227f78cacc6985"
+          },
+          {
+            "file": "debuggersession/tasks.v",
+            "symbol": "source_executor",
+            "start_line": 355,
+            "end_line": 362,
+            "file_sha256": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+            "symbol_sha256": "f94e4b2633ded2e3ffde7dded44440e5879e2dd8e156cd9f411c3f9f545bae58"
+          },
+          {
+            "file": "debuggersession/startup.v",
+            "symbol": "mark_started",
+            "start_line": 476,
+            "end_line": 486,
+            "file_sha256": "c834f2e25c469dac0461f78d78d0c320ca2b7161dfdf10bafb6415641405d019",
+            "symbol_sha256": "19cd68d6e4f054bb1b540f1da81d42b153afc352558f32607975d59666c15bf7"
+          }
+        ],
+        "required_targeted_control": "Initialization remains pending until launch and configuration join; a configuration failure propagates and cancels remaining work, while the foreground started-state update retains source order."
+      }
+    ],
+    "remaining_blockers": [],
+    "completed_task_capture_review": {
+      "finding": "No source-visible lifetime issue found in retaining TaskCore.host for later poll/log/executor callbacks. finish_task clears TaskState owner fields; pending TaskCore destruction clears state before Host owners.",
+      "evidence": [
+        {
+          "file": "debuggersession/tasks.v",
+          "symbol": "finish_task",
+          "start_line": 25,
+          "end_line": 62,
+          "file_sha256": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+          "symbol_sha256": "8208de1a210da792a9865b4f831a8b4d5a850a6cd29aba583746b9fbeca66509"
+        },
+        {
+          "file": "debuggersession/ownership.v",
+          "symbol": "drop_task_core",
+          "start_line": 177,
+          "end_line": 182,
+          "file_sha256": "125a9283257fcf4ed02369b5dd0173349f4e43aadba2dfb7c1e2cf96fdf5a297",
+          "symbol_sha256": "53be93432469ef4a107f702f17250269f7a9ce815289b098190231d9d0d0c91d"
+        },
+        {
+          "file": "debuggersession/ownership.v",
+          "symbol": "new_task",
+          "start_line": 234,
+          "end_line": 240,
+          "file_sha256": "125a9283257fcf4ed02369b5dd0173349f4e43aadba2dfb7c1e2cf96fdf5a297",
+          "symbol_sha256": "6a4ee4b7c55532f3f2c3a01375057e239db2b28682f1671a5fccb84f19ba4d5b"
+        },
+        {
+          "file": "debuggersession/ownership.v",
+          "symbol": "detach_task",
+          "start_line": 246,
+          "end_line": 249,
+          "file_sha256": "125a9283257fcf4ed02369b5dd0173349f4e43aadba2dfb7c1e2cf96fdf5a297",
+          "symbol_sha256": "d70e7977be958d5d5807522b767771fd218fdd6cbb8ae338896f121c080aa143"
+        },
+        {
+          "file": "debuggersession/ownership.v",
+          "symbol": "retain_reply",
+          "start_line": 74,
+          "end_line": 79,
+          "file_sha256": "125a9283257fcf4ed02369b5dd0173349f4e43aadba2dfb7c1e2cf96fdf5a297",
+          "symbol_sha256": "30ccf7d2bee6791752118c53384a99fb85389a5e134bcaf1b48c74d361734ed2"
+        }
+      ],
+      "host_requirements": [
+        "enqueue owns WeakTask, not strong Task",
+        "detached registry removes completed tasks",
+        "escaped native replies retain producer callback-context owners"
+      ]
+    },
+    "limits": [
+      "Source review only; no broad test suite added.",
+      "Corrected symbols are verified at the recorded file hashes; owner/root final runtime/ownership controls are the execution gate.",
+      "Startup was additionally inspected only for the initialization try_join path; companion/state implementations are outside the independent continuation-review scope."
+    ],
+    "production_revision_coordination": {
+      "confirmed_by": "rank88_debugger_session",
+      "confirmation": "Production edits and formatting have stopped; no source edits planned unless a final required gate exposes a concrete failure.",
+      "owner_input_manifest": "build/debugger_session/final_input_hashes.json",
+      "owner_input_manifest_sha256": "a195fe17e3564d1080a626dd932fe08b023bfa8f2932af8ad9feda184be52591",
+      "all_reviewed_files_match_owner_input_manifest": true,
+      "final_freeze_record": "docs/debugger_session_freeze.json",
+      "final_freeze_record_sha256": "2fd67d3e57f9fbfee62bc2392df0fceed153ef6ba543b6e290212f917338ef6f",
+      "final_freeze_status": "frozen",
+      "reviewed_files_match_final_freeze": true,
+      "all_v_source_hashes_in_final_freeze_match": 15,
+      "final_owner_confirmation": "Rank88 confirmed source/docs frozen, all final gates pass, and no further module/doc edits planned; this independent refresh verifies source hashes and semantics only."
+    },
+    "reviewed_file_sha256": {
+      "debuggersession/breakpoints.v": "d071328d8c9cbffa59d70697216194ce5cba86821f339867ed916c9322596487",
+      "debuggersession/control.v": "d26a1bf8c1076d31a2f74c107d0535eb8fc9126c7acbc6950782d2b1e2833c02",
+      "debuggersession/data.v": "0f37ebc5abcbef9929dc633f627ea50de99de6166f4e2487c0feed2b3dcdfccd",
+      "debuggersession/ownership.v": "125a9283257fcf4ed02369b5dd0173349f4e43aadba2dfb7c1e2cf96fdf5a297",
+      "debuggersession/startup.v": "c834f2e25c469dac0461f78d78d0c320ca2b7161dfdf10bafb6415641405d019",
+      "debuggersession/tasks.v": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+      "debuggersession/types.v": "3a2a922441c3097122651ca20b2d05a35fc773378a858c15c40ef03a626132ca"
+    },
+    "refresh_result": {
+      "existing_corrections_reverified": 5,
+      "new_helper_semantics": "preserved",
+      "remaining_blockers": 0,
+      "runtime_tests_run_by_this_refresh": false
+    },
+    "receiver_helper_review": {
+      "status": "source_verified_no_semantic_regression",
+      "source_await_context_lines": [
+        [
+          564,
+          577
+        ],
+        [
+          1714,
+          1747
+        ]
+      ],
+      "change": "The existing receiver-poll branch of await_request is extracted into ordinary poll_awaited_request; the request dispatch branch and caller state machines remain unchanged.",
+      "state_behavior": [
+        {
+          "state": "pending",
+          "observed_behavior": "Polls the existing receiver once, returns an owned clone with the pending state and payload unchanged, and keeps both the original receiver and saved owning Request. It does not submit a duplicate native request."
+        },
+        {
+          "state": "ready",
+          "observed_behavior": "Returns the ready Reply and its owned payload after clearing the saved receiver and Request."
+        },
+        {
+          "state": "failed",
+          "observed_behavior": "Preserves the failed Reply and its error after clearing the saved receiver and Request."
+        },
+        {
+          "state": "end",
+          "observed_behavior": "Preserves the end state for caller-specific stream handling and clears the saved receiver and Request."
+        },
+        {
+          "state": "Host.poll Result error",
+          "observed_behavior": "poll_receiver converts the error to Reply.failed with err.msg(); the helper applies the same nonpending cleanup and returns that error without replacing it."
+        }
+      ],
+      "initial_request_behavior": "await_request retains exactly one receiver-kind Native and a clone of the owning Request on the initial pending result; malformed pending results fail with the existing adapter-contract error.",
+      "returned_handle_ownership": "poll_receiver calls retain_reply before clearing the old receiver/Request. Returned native handles retain the producer Host owners in their original shared NativeCore, so their callback context remains alive independently of task captures.",
+      "cancellation": "finish_task clears receiver, saved Request and child ownership. Dropping the last strong pending Task owner clears TaskState before Host owners; Native final release invokes the receiver release adapter. A weak scheduler entry does not keep the task alive. Shared/retained strong Task owners intentionally delay cancellation until their final drop.",
+      "adapter_requirement": "The Native receiver release callback must cancel or release its native operation; returned Reply values must own their payloads. This is the existing typed native-adapter contract, unchanged by the extraction.",
+      "evidence": [
+        {
+          "file": "debuggersession/tasks.v",
+          "symbol": "poll_receiver",
+          "start_line": 82,
+          "end_line": 85,
+          "file_sha256": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+          "symbol_sha256": "9b4bf35977acad0d81b110aff3011b437d678527e5821e40d03ae6d3e6d874be"
+        },
+        {
+          "file": "debuggersession/tasks.v",
+          "symbol": "poll_awaited_request",
+          "start_line": 87,
+          "end_line": 94,
+          "file_sha256": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+          "symbol_sha256": "0979dd94e7208bc437b0873f18b389ac255ae1ef91a90cb5a1874d2f7a28f252"
+        },
+        {
+          "file": "debuggersession/tasks.v",
+          "symbol": "await_request",
+          "start_line": 96,
+          "end_line": 107,
+          "file_sha256": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+          "symbol_sha256": "460044accc1d32b423cb59e16b54e68e8138d5eb765606859d34b1e1d76c9b79"
+        },
+        {
+          "file": "debuggersession/tasks.v",
+          "symbol": "poll_command",
+          "start_line": 175,
+          "end_line": 202,
+          "file_sha256": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+          "symbol_sha256": "19e752f3352634449b0a5525e00dc0a584332a883b425834fa8d4b34c2455f81"
+        },
+        {
+          "file": "debuggersession/tasks.v",
+          "symbol": "finish_task",
+          "start_line": 25,
+          "end_line": 62,
+          "file_sha256": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+          "symbol_sha256": "8208de1a210da792a9865b4f831a8b4d5a850a6cd29aba583746b9fbeca66509"
+        },
+        {
+          "file": "debuggersession/ownership.v",
+          "symbol": "retain_reply",
+          "start_line": 74,
+          "end_line": 79,
+          "file_sha256": "125a9283257fcf4ed02369b5dd0173349f4e43aadba2dfb7c1e2cf96fdf5a297",
+          "symbol_sha256": "30ccf7d2bee6791752118c53384a99fb85389a5e134bcaf1b48c74d361734ed2"
+        },
+        {
+          "file": "debuggersession/ownership.v",
+          "symbol": "retain_handle",
+          "start_line": 66,
+          "end_line": 72,
+          "file_sha256": "125a9283257fcf4ed02369b5dd0173349f4e43aadba2dfb7c1e2cf96fdf5a297",
+          "symbol_sha256": "872e90af624ffdc7c2432e64285170daeda18050e314ac43a32021a4224f53b2"
+        },
+        {
+          "file": "debuggersession/ownership.v",
+          "symbol": "release_native",
+          "start_line": 25,
+          "end_line": 32,
+          "file_sha256": "125a9283257fcf4ed02369b5dd0173349f4e43aadba2dfb7c1e2cf96fdf5a297",
+          "symbol_sha256": "88ce37317c53b97fd1e1522dc77a0f8da8c0495172d74fc8076095257c61429e"
+        },
+        {
+          "file": "debuggersession/ownership.v",
+          "symbol": "drop_task_core",
+          "start_line": 177,
+          "end_line": 182,
+          "file_sha256": "125a9283257fcf4ed02369b5dd0173349f4e43aadba2dfb7c1e2cf96fdf5a297",
+          "symbol_sha256": "53be93432469ef4a107f702f17250269f7a9ce815289b098190231d9d0d0c91d"
+        },
+        {
+          "file": "debuggersession/ownership.v",
+          "symbol": "new_task",
+          "start_line": 234,
+          "end_line": 240,
+          "file_sha256": "125a9283257fcf4ed02369b5dd0173349f4e43aadba2dfb7c1e2cf96fdf5a297",
+          "symbol_sha256": "6a4ee4b7c55532f3f2c3a01375057e239db2b28682f1671a5fccb84f19ba4d5b"
+        }
+      ],
+      "type_contract_evidence": [
+        {
+          "file": "debuggersession/types.v",
+          "symbol": "ReplyState",
+          "start_line": 713,
+          "end_line": 718,
+          "file_sha256": "3a2a922441c3097122651ca20b2d05a35fc773378a858c15c40ef03a626132ca",
+          "symbol_sha256": "9bb490cf5ee5d346b2b8f82502146aa7f863ba3178641b21854708da118f3715"
+        },
+        {
+          "file": "debuggersession/types.v",
+          "symbol": "Request",
+          "start_line": 686,
+          "end_line": 711,
+          "file_sha256": "3a2a922441c3097122651ca20b2d05a35fc773378a858c15c40ef03a626132ca",
+          "symbol_sha256": "8228fd58de77ad288cfaad33597258b968ed082868d80838cdb3fef70c5f49e7"
+        },
+        {
+          "file": "debuggersession/types.v",
+          "symbol": "Reply",
+          "start_line": 720,
+          "end_line": 760,
+          "file_sha256": "3a2a922441c3097122651ca20b2d05a35fc773378a858c15c40ef03a626132ca",
+          "symbol_sha256": "450292be709b186e7d06c407f3f039573f5921630f4704da7b2cedd9123732db"
+        },
+        {
+          "file": "debuggersession/types.v",
+          "symbol": "Host",
+          "start_line": 787,
+          "end_line": 798,
+          "file_sha256": "3a2a922441c3097122651ca20b2d05a35fc773378a858c15c40ef03a626132ca",
+          "symbol_sha256": "37fdddc58cd39e0c97ce88a47132a291bd378cabc61afd5bddc7a796ac655d1d"
+        },
+        {
+          "file": "debuggersession/types.v",
+          "symbol": "TaskState",
+          "start_line": 989,
+          "end_line": 1035,
+          "file_sha256": "3a2a922441c3097122651ca20b2d05a35fc773378a858c15c40ef03a626132ca",
+          "symbol_sha256": "a0667ca533e9752343ae1f4edfd75bc5786225d526d32156b9e7369619f71cf1"
+        }
+      ],
+      "runtime_gate_ownership": "Owner/root final behavior, native-release and GCC ASan controls; no independent rerun claimed in this source-only refresh."
+    }
+  },
+  "dependency_semantics_provenance": [
+    {
+      "path": "crates/clock/src/clock.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "57612c5ff70ad7088dc4ff4bc348377b78184bae",
+      "sha256": "4850f551b03b28b3c4fad4cce94a52182dc626bbda4d5fa414d58be9d15e2839",
+      "bytes": 8891,
+      "verified_local_paths": [
+        "build/editor_git/dependencies/clock.rs",
+        "build/semantic_tokens/dependencies/crates/clock/src/clock.rs"
+      ],
+      "retrieved_by": [
+        "rank90",
+        "rank92"
+      ],
+      "verification": "Full-file Git blob and SHA256 independently rechecked by root"
+    },
+    {
+      "path": "crates/editor/src/display_map.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "53ca35f3ea44d43d1b89e88958747acb532eb1d8",
+      "sha256": "a9ad581e4cfa5e978b252472c939a10db818a9ae3fb8336e1624c67bd7574274",
+      "bytes": 187040,
+      "verified_local_paths": [
+        "build/semantic_tokens/dependencies/crates/editor/src/display_map.rs"
+      ],
+      "retrieved_by": [
+        "rank92"
+      ],
+      "verification": "Full-file Git blob and SHA256 independently rechecked by root"
+    },
+    {
+      "path": "crates/git/src/blame.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "a7872d51375149d54ce9c346e9d8b4931aa8bc7c",
+      "sha256": "c463f1f2cf8498d8646243bb9c57fc6939e28fb07686ad1267f9128cc06bff3e",
+      "bytes": 21872,
+      "verified_local_paths": [
+        "build/editor_git/dependencies/blame.rs"
+      ],
+      "retrieved_by": [
+        "rank90"
+      ],
+      "verification": "Full-file Git blob and SHA256 independently rechecked by root"
+    },
+    {
+      "path": "crates/gpui/src/color.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "3bd893f99357051e1936f52e22c4c40d6dd24887",
+      "sha256": "4292aa1a2bbc56b653aaef0702726325f8efb93f16226320519e257c3ba8a839",
+      "bytes": 30454,
+      "verified_local_paths": [
+        "build/semantic_tokens/dependencies/crates/gpui/src/color.rs"
+      ],
+      "retrieved_by": [
+        "rank92"
+      ],
+      "verification": "Full-file Git blob and SHA256 independently rechecked by root"
+    },
+    {
+      "path": "crates/gpui/src/style.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "323c79e004fef41ffce959ac67eee2600ab50d39",
+      "sha256": "27753a378e4b3a30f535f796a592d1f2191c0f77580c99436ed1bfcd7b6a8da9",
+      "bytes": 54139,
+      "verified_local_paths": [
+        "build/semantic_tokens/dependencies/crates/gpui/src/style.rs"
+      ],
+      "retrieved_by": [
+        "rank92"
+      ],
+      "verification": "Full-file Git blob and SHA256 independently rechecked by root"
+    },
+    {
+      "path": "crates/lsp/src/lsp.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "248c853f6208e913949f9cd01993124aab1e9074",
+      "sha256": "dbc580c225b5f31aa33a3571a65b6e041649f1bbd99f7638796e35c434168f3f",
+      "bytes": 103815,
+      "verified_local_paths": [
+        "build/semantic_tokens/dependencies/crates/lsp/src/lsp.rs"
+      ],
+      "retrieved_by": [
+        "rank92"
+      ],
+      "verification": "Full-file Git blob and SHA256 independently rechecked by root"
+    },
+    {
+      "path": "crates/multi_buffer/src/anchor.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "f0fae86dfbffa2fd928a9d3b6984f1eef9b8a413",
+      "sha256": "83c10117b134c21fe82660173aa56039e10c143e710ef59797960394e3f6dcbc",
+      "bytes": 19409,
+      "verified_local_paths": [
+        "build/editor_git/dependencies/multi_buffer_anchor.rs",
+        "build/semantic_tokens/dependencies/crates/multi_buffer/src/anchor.rs"
+      ],
+      "retrieved_by": [
+        "rank90",
+        "rank92"
+      ],
+      "verification": "Full-file Git blob and SHA256 independently rechecked by root"
+    },
+    {
+      "path": "crates/multi_buffer/src/multi_buffer.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "00653888e45ce45a3513884a52ff8afac0543310",
+      "sha256": "3d16e03b46f1534ed0c308d7797935f203a3ccb00aae272779eadd949f0e7a3f",
+      "bytes": 315775,
+      "verified_local_paths": [
+        "build/editor_git/dependencies/multi_buffer.rs",
+        "build/semantic_tokens/dependencies/crates/multi_buffer/src/multi_buffer.rs"
+      ],
+      "retrieved_by": [
+        "rank90",
+        "rank92"
+      ],
+      "verification": "Full-file Git blob and SHA256 independently rechecked by root"
+    },
+    {
+      "path": "crates/project/src/lsp_store/semantic_tokens.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "2bb3b00540b147c5a5b5a365d133992820903c18",
+      "sha256": "c87980914a4dcc254de6971d53be6d3164393c053d4338ac90013650ef7d90e4",
+      "bytes": 49166,
+      "verified_local_paths": [
+        "build/semantic_tokens/dependencies/crates/project/src/lsp_store/semantic_tokens.rs"
+      ],
+      "retrieved_by": [
+        "rank92"
+      ],
+      "verification": "Full-file Git blob and SHA256 independently rechecked by root"
+    },
+    {
+      "path": "crates/settings_content/src/project.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "dadad238ba1976175d4bfbcb657b3f6c9f347d23",
+      "sha256": "7338ef18c6fadeb526aa577f18df9ceffe529ad453cd748ff4f39032e21b63dc",
+      "bytes": 46677,
+      "verified_local_paths": [
+        "build/semantic_tokens/dependencies/crates/settings_content/src/project.rs"
+      ],
+      "retrieved_by": [
+        "rank92"
+      ],
+      "verification": "Full-file Git blob and SHA256 independently rechecked by root"
+    },
+    {
+      "path": "crates/text/src/anchor.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "3108959f5f01e5c843916dcb3836d52443c53282",
+      "sha256": "b06f8fd71c029beef6d586730c9cf8a5ec2b73f753b01dd700f896ff5a26d281",
+      "bytes": 8079,
+      "verified_local_paths": [
+        "build/editor_git/dependencies/text_anchor.rs",
+        "build/semantic_tokens/dependencies/crates/text/src/anchor.rs"
+      ],
+      "retrieved_by": [
+        "rank90",
+        "rank92"
+      ],
+      "verification": "Full-file Git blob and SHA256 independently rechecked by root"
+    }
+  ],
+  "review_resolutions": [
+    {
+      "id": "closure-test-exclusions",
+      "module": "editorgit",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "The lexical closure scan includes two sites inside the cfg(test) diff_review_line_range helper at source lines2892 and2896. Counting all183 as production would overstate production coverage.",
+      "resolution": "Keep183 closure ledger sites for rank90, mark these two excluded_test with no production symbols, and report181 production closures. Batch totals distinguish387 production closures from389 total ledger sites. Exact source audit now checks enclosure-based exclusions.",
+      "review_evidence": {
+        "location": "editor_git_translation_map.json",
+        "resolution": "The two closures at2892/2896 are excluded_test with empty V mappings; the exact source audit independently confirms181 production and2 excluded sites.",
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "single-hunk-operation",
+      "module": "editorgit",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "toggle_single_diff_hunk was routed through generic range toggling, but the pinned sibling primitive uses single-hunk state and excerpt-end filtering with its own events.",
+      "resolution_required": "Use a dedicated typed multibuffer operation and verify its dispatch.",
+      "review_evidence": {
+        "location": "editorgit/hunks.v:toggle_single_diff_hunk",
+        "resolution": "Dedicated toggle_single_hunk command dispatch is exercised by check_resolve_selection_and_restore.",
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "display-query-boundary-bias",
+      "module": "editorgit",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "display_diff_hunks_for_rows used Bias::Right for the query end, while DisplayPoint::to_point uses Bias::Left for both query endpoints.",
+      "resolution_required": "Use left bias for both query endpoints and retain right bias only for converting the actual hunk end to display coordinates.",
+      "review_evidence": {
+        "location": "editorgit/hunks.v:display_diff_hunks_for_rows",
+        "resolution": "Both query endpoint conversions use Left, while actual hunk end uses Right; check_hunk_boundaries_and_display checks the query bias.",
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "restore-selection-payload",
+      "module": "editorgit",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "The restore transaction reduced full selections to bare offset ranges, dropping direction and selection identity/goal metadata.",
+      "resolution_required": "Preserve complete selections or an owning exact selection payload when reselecting after edits.",
+      "review_evidence": {
+        "location": "editorgit/hunks.v:restore_resolved_diff_hunks",
+        "resolution": "Reselection carries the owning complete snapshot as selections_snapshot, with IDs/direction/goals required by the adapter contract; fixture verifies retained snapshot dispatch.",
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "navigation-snapshot",
+      "module": "editorgit",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "The navigation helper recaptured a snapshot rather than using the caller-provided snapshot associated with its input position.",
+      "resolution_required": "Use the captured snapshot consistently throughout navigation; preserve original anchor-resolution short circuit.",
+      "review_evidence": {
+        "location": "editorgit/hunks.v:go_to_hunk_before_or_after_position",
+        "resolution": "Navigation uses the supplied Snapshot throughout; excerpt resolution preserves the source end-first short circuit, tested with unresolved endpoint.",
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "completion-anchor-payload",
+      "module": "debuggersession",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "CompletionsQuery construction temporarily accepted a single numeric cursor instead of the complete timestamped language::Anchor used by the Rust source.",
+      "resolution_required": "Retain a complete typed anchor or owning opaque anchor payload; resolve its point against a retained buffer snapshot, read buffer text and preserve u32-to-u64 row/column widening.",
+      "agent_response": "Will use an actual retained anchor owner and separate snapshot, Anchor-to-PointUtf16 and text leaves.",
+      "review_evidence": {
+        "location": "debuggersession/state.v;debuggersession/behavior_test.v",
+        "resolution": "completions_query_from_buffer owns the complete native anchor and buffer, captures a snapshot, resolves PointUtf16, reads complete buffer text and widens source u32 row/column to u64. Case14 checks full-buffer query, resolved coordinates and absent frame.",
+        "reviewed_file_sha256": {
+          "debuggersession/state.v": "e27e42ea4fa39382e5efd20b4efc012b6b676b7d42b0353b73bbd159d23db99b",
+          "debuggersession/behavior_test.v": "1dd7d710f13981b1660b7d96d508c43845a748d7345315134c7c0e468ae7f710"
+        },
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "editor-save-dispatch",
+      "module": "editorgit",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Apply-all/selected diff hunks were routed to Project::save_buffers, conflating it with the source Editor::save and restricting selected-save scope to merged buffers.",
+      "resolution_required": "Use a distinct owning editor-save adapter with the editor/project and exact format/force_format/autosave options. Preserve Project::save_buffers for save-before-stage.",
+      "review_evidence": {
+        "location": "editorgit/tasks.v:save_editor",
+        "resolution": "Apply-all/selected use distinct Editor::save with editor/project owners and true,false,false options; stage uses Project::save_buffers. Both paths and their scope are asserted.",
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "permalink-newest-selection",
+      "module": "editorgit",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Permalink selection was inferred as the last all-selection entry, but source newest() can differ from document order.",
+      "resolution_required": "Expose and use an explicit newest Selection with range and direction, retaining all-selection ordering elsewhere.",
+      "review_evidence": {
+        "location": "editorgit/tasks.v:get_permalink_to_line",
+        "resolution": "Uses explicit newest_selection; reversed newest fixture differs from all-selections and verifies first excerpt/base rows.",
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "borrowed-closure-inventory",
+      "module": "semantictokens",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "The lexical scan omitted &mut |buffer| at Rust line85.",
+      "resolution": "Recognize borrowed and async closure expression prefixes; independently rescan all three source files. Rank92 has43 production closures, and the batch has387 production closures plus2 excluded test-only sites.",
+      "review_evidence": {
+        "location": "scripts/audit_ranks_88_90_92.py:audit_closure_ledger",
+        "resolution": "Borrowed closure at85 is recorded; independent source audit confirms43 production semantic-token closure sites.",
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "review-focus-query",
+      "module": "editorgit",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Prompt review actions require focus_handle.is_focused(), while blame initialization uses contains_focused().",
+      "resolution_required": "Expose distinct typed focus queries and preserve each source predicate.",
+      "review_evidence": {
+        "location": "editorgit/reviews.v:is_focused",
+        "resolution": "Review actions use exact is_focused; blame startup separately uses contains_focused. Both distinct contracts are retained.",
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "prompt-clear-operation",
+      "module": "editorgit",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Submitting a comment substituted set_text(empty) for the sibling Editor::clear operation.",
+      "resolution_required": "Use a dedicated owning clear-editor command with the source semantics.",
+      "review_evidence": {
+        "location": "editorgit/reviews.v:submit_diff_review_comment",
+        "resolution": "Dedicated clear_editor command preserves sibling clear behavior and is checked by the review fixture.",
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "comment-render-elements",
+      "module": "editorgit",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Display comment strings were modeled as Label::new instead of raw String elements, and editing buttons gained an extra shrink_0 attribute.",
+      "resolution_required": "Distinguish raw text nodes from UI labels and retain the exact source button-row attributes.",
+      "review_evidence": {
+        "location": "editorgit/render.v:render_comment_row",
+        "resolution": "Display comments use raw_text nodes; editing action row contains gap only. Render-tree fixture checks raw_text versus native editor branches.",
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "bulk-breakpoint-source-modified",
+      "module": "debuggersession",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Bulk source breakpoint requests passed source_modified=None instead of Some(false).",
+      "resolution_required": "Pass a present false value for bulk source requests; retain None only for the unset-path operation.",
+      "review_evidence": {
+        "location": "debuggersession/breakpoints.v;debuggersession/behavior_test.v",
+        "resolution": "Bulk set-breakpoint arguments use present false; unset remains absent. Case8 asserts every bulk request preserves Some(false), with delayed failures and per-path verification.",
+        "reviewed_file_sha256": {
+          "debuggersession/breakpoints.v": "d071328d8c9cbffa59d70697216194ce5cba86821f339867ed916c9322596487",
+          "debuggersession/behavior_test.v": "1dd7d710f13981b1660b7d96d508c43845a748d7345315134c7c0e468ae7f710"
+        },
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "completed-task-captures",
+      "module": "debuggersession",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "finish_task cleared several owners but retained other native-owning captures in running, parents, args, result and process/background fields.",
+      "resolution_required": "Release all non-result captures when a task completes, preserving Outcome and scalar bookkeeping; verify retained completed Task handles do not retain completed captures.",
+      "review_evidence": {
+        "location": "debuggersession/tasks.v;debuggersession/ownership.v;debuggersession/behavior_test.v",
+        "resolution": "finish_task clears all non-result owning TaskState fields, including args/result/running/parents/process/background owners. TaskCore retains its Host only until the task dies. Case4 retains a completed task while checking capture release; cancellation and escaped-result cases preserve callback context.",
+        "reviewed_file_sha256": {
+          "debuggersession/tasks.v": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+          "debuggersession/ownership.v": "125a9283257fcf4ed02369b5dd0173349f4e43aadba2dfb7c1e2cf96fdf5a297",
+          "debuggersession/behavior_test.v": "1dd7d710f13981b1660b7d96d508c43845a748d7345315134c7c0e468ae7f710"
+        },
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "breakpoint-error-map-order",
+      "module": "debuggersession",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Breakpoint error notification selected the first error in join input order instead of the collected HashMap iteration.",
+      "resolution_required": "Use the exact typed HashMap iteration primitive for the error-map logs and first notification path.",
+      "review_evidence": {
+        "location": "debuggersession/breakpoints.v;debuggersession/startup.v;debuggersession/behavior_test.v",
+        "resolution": "Local join collects every path result before calling the exact error-map iteration leaf; membership stays locally checked. Logging and first notification use that resulting order. Case8 deliberately reverses error iteration and verifies the selected first path.",
+        "reviewed_file_sha256": {
+          "debuggersession/breakpoints.v": "d071328d8c9cbffa59d70697216194ce5cba86821f339867ed916c9322596487",
+          "debuggersession/startup.v": "c834f2e25c469dac0461f78d78d0c320ca2b7161dfdf10bafb6415641405d019",
+          "debuggersession/behavior_test.v": "1dd7d710f13981b1660b7d96d508c43845a748d7345315134c7c0e468ae7f710"
+        },
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "cow-mut-receiver-lowering",
+      "module": "semantictokens",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Runtime testing found whole aggregate assignment through a mutable receiver generated an invalid Drop on the receiver pointer.",
+      "resolution_required": "Assign the owned core field directly in an ordinary helper, preserve the compiler unchanged and rerun COW ownership controls/ASan after the fix.",
+      "review_evidence": {
+        "location": "semantictokens/ownership.v:make_unique",
+        "resolution": "COW assigns the owned core field in an ordinary helper. Shared-clear/removal/old-snapshot cases pass in ordinary and GCC ASan execution.",
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "evaluate-task-return",
+      "module": "debuggersession",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "evaluate returned void and detached its request, while Rust returns Task<()> to its caller.",
+      "resolution_required": "Return an owned Task, preserving synchronous input insertion and caller await/cancellation.",
+      "agent_response": "Agent reports corrected; awaiting final source review and runtime evidence.",
+      "review_evidence": {
+        "location": "debuggersession/control.v;debuggersession/behavior_test.v",
+        "resolution": "evaluate returns its owned Task after synchronous input insertion. Case10 drops a pending returned Task to test caller cancellation, then completes a separate evaluation and checks output and notifications.",
+        "reviewed_file_sha256": {
+          "debuggersession/control.v": "d26a1bf8c1076d31a2f74c107d0535eb8fc9126c7acbc6950782d2b1e2833c02",
+          "debuggersession/behavior_test.v": "1dd7d710f13981b1660b7d96d508c43845a748d7345315134c7c0e468ae7f710"
+        },
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "memory-callback-executor",
+      "module": "debuggersession",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Callbacks for write_memory, evaluate and successful set_variable were using Running-only memory clearing.",
+      "resolution_required": "Use the context background executor independently of Running; retain Running guard only for invalidate_generic.",
+      "agent_response": "Agent reports corrected; awaiting final source review and runtime evidence.",
+      "review_evidence": {
+        "location": "debuggersession/tasks.v;debuggersession/data.v;debuggersession/control.v;debuggersession/behavior_test.v",
+        "resolution": "write/evaluate/successful-set-variable call clear_memory with a separately acquired context background executor. Only invalidate_generic uses clear_running_memory. Case10 checks memory clearing while Session is booting.",
+        "reviewed_file_sha256": {
+          "debuggersession/tasks.v": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+          "debuggersession/data.v": "0f37ebc5abcbef9929dc633f627ea50de99de6166f4e2487c0feed2b3dcdfccd",
+          "debuggersession/control.v": "d26a1bf8c1076d31a2f74c107d0535eb8fc9126c7acbc6950782d2b1e2833c02",
+          "debuggersession/behavior_test.v": "1dd7d710f13981b1660b7d96d508c43845a748d7345315134c7c0e468ae7f710"
+        },
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "request-outer-result-mapping",
+      "module": "debuggersession",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Completions returned the raw request task and lost the outer background Option-to-error conversion on weak-target expiry.",
+      "resolution_required": "Preserve the background wrapper, exact lost-target error, and analogous post-request continuations for data-access size and value/memory queries.",
+      "agent_response": "Agent reports corrected; awaiting final source review and runtime evidence.",
+      "review_evidence": {
+        "location": "debuggersession/tasks.v;debuggersession/data.v;debuggersession/behavior_test.v",
+        "resolution": "map_optional preserves the outer background task for completions, data size, memory reference and variable value. Expired completions map to exactly failed to fetch completions; other absent results remain absent. Case5 exercises expired targets and u64 maximum data size.",
+        "reviewed_file_sha256": {
+          "debuggersession/tasks.v": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+          "debuggersession/data.v": "0f37ebc5abcbef9929dc633f627ea50de99de6166f4e2487c0feed2b3dcdfccd",
+          "debuggersession/behavior_test.v": "1dd7d710f13981b1660b7d96d508c43845a748d7345315134c7c0e468ae7f710"
+        },
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "companion-synchronous-spawn",
+      "module": "debuggersession",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Companion and port-forward process creation used await_request despite synchronous source spawn calls.",
+      "resolution_required": "Use synchronous native leaves, preserving source cancellation boundaries.",
+      "review_evidence": {
+        "location": "debuggersession/companion.v;debuggersession/behavior_test.v",
+        "resolution": "Port-forward and companion child process spawn are synchronous native calls. Local state stores all pipe/process owners at the original boundary; listener drops before spawn. Case12 verifies listener release before child creation.",
+        "reviewed_file_sha256": {
+          "debuggersession/companion.v": "69f4489d32f5f306c60cfd9c1c2a730c93bdd6c4a5b743abdd89ded752423602",
+          "debuggersession/behavior_test.v": "1dd7d710f13981b1660b7d96d508c43845a748d7345315134c7c0e468ae7f710"
+        },
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "companion-executor-boundaries",
+      "module": "debuggersession",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Companion install scanning and launch error logging initially collapsed source foreground/background spawned continuations.",
+      "resolution_required": "Preserve background scan/install tasks and foreground launch completion/log continuation.",
+      "review_evidence": {
+        "location": "debuggersession/companion.v;debuggersession/tasks.v;debuggersession/behavior_test.v",
+        "resolution": "Background scan/install tasks remain separate from foreground selection/launch and the outer foreground log-result continuation. Existing unequal-version install is detached while the installed path returns. Case12 covers ties, lower latest version and temporary-directory cancellation; case13 covers TCP timers and HTTP/status flow.",
+        "reviewed_file_sha256": {
+          "debuggersession/companion.v": "69f4489d32f5f306c60cfd9c1c2a730c93bdd6c4a5b743abdd89ded752423602",
+          "debuggersession/tasks.v": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+          "debuggersession/behavior_test.v": "1dd7d710f13981b1660b7d96d508c43845a748d7345315134c7c0e468ae7f710"
+        },
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "companion-serde-map-order",
+      "module": "debuggersession",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "HashMap iteration and field order require explicit contracts in companion Serialize/Debug.",
+      "resolution_required": "Keep local field assembly in V and use exact collection iteration and numeric JSON primitives.",
+      "review_evidence": {
+        "location": "debuggersession/serialization.v;debuggersession/derives.v;debuggersession/behavior_test.v",
+        "resolution": "Source-local Serialize/Deserialize/Debug field assembly remains in V. Typed JSON primitives preserve full numeric widths and flattening, and exact map-order leaves supply iteration order. Case14 checks flattened fields, reverse map order, u64 maximum and derived field/hash order.",
+        "reviewed_file_sha256": {
+          "debuggersession/serialization.v": "50006054cf546e13797c950fdad5d1d67bfdbedc23d938b4ddf669c36306a7a6",
+          "debuggersession/derives.v": "d87f7a63ff75ddbba0b8c6845eb55a63bb926676782472c3eb31d559c2159ccb",
+          "debuggersession/behavior_test.v": "1dd7d710f13981b1660b7d96d508c43845a748d7345315134c7c0e468ae7f710"
+        },
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "evaluate-variable-frame-option",
+      "module": "debuggersession",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Independent reviewer found evaluate_variable_value always passed Some(frame_id) although source accepts Option<u64>.",
+      "resolution_required": "Pass OptU64 unchanged and exercise the absent-frame case.",
+      "review_evidence": {
+        "location": "debuggersession/data.v;debuggersession/behavior_test.v",
+        "resolution": "evaluate_variable_value accepts OptU64 and forwards it unchanged to Evaluate arguments. Case5 checks the absent-frame value. Independent continuation review confirmed the correction.",
+        "reviewed_file_sha256": {
+          "debuggersession/data.v": "0f37ebc5abcbef9929dc633f627ea50de99de6166f4e2487c0feed2b3dcdfccd",
+          "debuggersession/behavior_test.v": "1dd7d710f13981b1660b7d96d508c43845a748d7345315134c7c0e468ae7f710"
+        },
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "breakpoint-foreground-continuation",
+      "module": "debuggersession",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "The breakpoint-path continuation was marked background although Rust spawns it on the foreground executor.",
+      "resolution_required": "Keep its outer task foreground and only its direct DAP child background.",
+      "review_evidence": {
+        "location": "debuggersession/tasks.v;debuggersession/breakpoints.v;debuggersession/behavior_test.v",
+        "resolution": "source_executor leaves breakpoint_path on the foreground executor while direct DAP requests remain background. Case8 asserts the outer executor and foreground mark_verified callback. Independent continuation review confirmed the correction.",
+        "reviewed_file_sha256": {
+          "debuggersession/tasks.v": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+          "debuggersession/breakpoints.v": "d071328d8c9cbffa59d70697216194ce5cba86821f339867ed916c9322596487",
+          "debuggersession/behavior_test.v": "1dd7d710f13981b1660b7d96d508c43845a748d7345315134c7c0e468ae7f710"
+        },
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "fetch-shared-wrapper",
+      "module": "debuggersession",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "fetch_state stored the foreground request callback task directly, eliding the explicit background shared wrapper.",
+      "resolution_required": "Model the background completion wrapper and retain its source cancellation/completion behavior.",
+      "review_evidence": {
+        "location": "debuggersession/tasks.v;debuggersession/behavior_test.v",
+        "resolution": "fetch_state now caches an explicit background cache_wait task around the foreground request/callback task. It waits for child readiness then clears captures. Cache, deduplication, cancellation and completed-handle scenarios exercise this lifetime. Independent continuation review confirmed the correction.",
+        "reviewed_file_sha256": {
+          "debuggersession/tasks.v": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+          "debuggersession/behavior_test.v": "1dd7d710f13981b1660b7d96d508c43845a748d7345315134c7c0e468ae7f710"
+        },
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "debug-alternate-format",
+      "module": "editorgit",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Compact Debug helpers did not expose the derived alternate pretty format.",
+      "resolution_required": "Add pretty variants with nested indentation, trailing commas and dependency leaf pretty forwarding; exercise output and map all helpers.",
+      "review_evidence": {
+        "location": "editorgit/pretty_debug.v",
+        "resolution": "Four alternate Debug entry points preserve nested indentation, trailing commas and native leaf pretty flags; actual folded/key output is asserted.",
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "behavior-group-count",
+      "module": "editorgit",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Thirteen fixture resets counted twelve behavior groups plus the final cleanup checkpoint.",
+      "resolution_required": "Report twelve behavior groups and distinguish thirteen lifetime checkpoints if reported.",
+      "review_evidence": {
+        "location": "editorgit/behavior_test.v:test_editor_git_behavior",
+        "resolution": "Final evidence reports12 behavior groups and13 lifetime checkpoints separately; the replacement final native accounting includes162 resources, including all three enumerated addon owners.",
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "watcher-error-precedence",
+      "module": "debuggersession",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Watcher completion attempted weak Session upgrade before propagating failed DAP response, masking the request error when both fail.",
+      "resolution_required": "Return the original DAP error before target upgrade, preserving source await-question-mark ordering.",
+      "review_evidence": {
+        "location": "debuggersession/control.v;debuggersession/behavior_test.v",
+        "resolution": "poll_session_task returns a failed watcher DAP result before upgrading the weak Session. Case5 retains the watcher after Session drop and checks the original error. Independent continuation review confirmed the correction.",
+        "reviewed_file_sha256": {
+          "debuggersession/control.v": "d26a1bf8c1076d31a2f74c107d0535eb8fc9126c7acbc6950782d2b1e2833c02",
+          "debuggersession/behavior_test.v": "1dd7d710f13981b1660b7d96d508c43845a748d7345315134c7c0e468ae7f710"
+        },
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "debug-source-field-names",
+      "module": "editorgit",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Agent final source spot check found PhantomDiffReviewIndicator Debug labels followed V names rather than Rust start/end/is_active.",
+      "resolution_required": "Use exact source field labels in compact and pretty Debug; assert expected output and regenerate gates/freeze.",
+      "review_evidence": {
+        "location": "editorgit/derived.v;editorgit/pretty_debug.v",
+        "resolution": "PhantomDiffReviewIndicator uses exact source start/end/is_active labels in both compact and pretty formats, with string assertions.",
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "startup-launch-configuration-join",
+      "module": "debuggersession",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Independent reviewer found initialization awaited launch directly without constructing the existing try_join continuation, allowing pending configuration to be cancelled and configuration failures ignored.",
+      "resolution_required": "Construct background try_join of launch and configuration, await it in foreground initialization, mark started after the join, and test pending/error cancellation behavior.",
+      "review_evidence": {
+        "location": "debuggersession/startup.v;debuggersession/tasks.v;debuggersession/behavior_test.v",
+        "resolution": "Initialization owns a background try_join containing both launch and configuration. The foreground wrapper waits for it, sets started then propagates failure. Cases6/7 check success ordering/defaults and delayed launch failure cancelling configuration. Independent continuation review confirmed the correction.",
+        "reviewed_file_sha256": {
+          "debuggersession/startup.v": "c834f2e25c469dac0461f78d78d0c320ca2b7161dfdf10bafb6415641405d019",
+          "debuggersession/tasks.v": "086a17f9b807020f573e3b42a254db09d37d33bce2ab45d0c91b2f87179d5d32",
+          "debuggersession/behavior_test.v": "1dd7d710f13981b1660b7d96d508c43845a748d7345315134c7c0e468ae7f710"
+        },
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "owning-request-temporary-cleanup",
+      "module": "debuggersession",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Runtime startup ownership gate isolated the initialized sender and its service parent. Native allocation IDs and source inspection identified inline borrowed owning Request literals as a likely cleanup hazard; generated C for this specific failure was unavailable. Confirmation requires a rebuilt lifetime gate.",
+      "resolution_required": "Use named owned Request parameters in ordinary helpers at the seven affected call sites, preserve error behavior, and rerun exact native lifetime plus ASan gates.",
+      "review_evidence": {
+        "location": "debuggersession/ownership.v;debuggersession/startup.v;debuggersession/breakpoints.v;debuggersession/control.v;debuggersession/serialization.v;debuggersession/state.v",
+        "resolution": "Seven former borrowed owning Request literals now enter ordinary call_owned with a named owned parameter. This preserves original error handling and gives each request one cleanup scope. Rebuilt lifetime controls eliminated the initialized sender/service residual without changing array deletion. Final native/ASan replay is required below.",
+        "reviewed_file_sha256": {
+          "debuggersession/ownership.v": "125a9283257fcf4ed02369b5dd0173349f4e43aadba2dfb7c1e2cf96fdf5a297",
+          "debuggersession/startup.v": "c834f2e25c469dac0461f78d78d0c320ca2b7161dfdf10bafb6415641405d019",
+          "debuggersession/breakpoints.v": "d071328d8c9cbffa59d70697216194ce5cba86821f339867ed916c9322596487",
+          "debuggersession/control.v": "d26a1bf8c1076d31a2f74c107d0535eb8fc9126c7acbc6950782d2b1e2833c02",
+          "debuggersession/serialization.v": "50006054cf546e13797c950fdad5d1d67bfdbedc23d938b4ddf669c36306a7a6",
+          "debuggersession/state.v": "e27e42ea4fa39382e5efd20b4efc012b6b676b7d42b0353b73bbd159d23db99b"
+        },
+        "independent_frozen_runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "addon-status-short-circuit",
+      "module": "editorgit",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "The selected Rust body iterates addons with find_map, but the initial native boundary delegated that local iteration and short circuit.",
+      "resolution_required": "Enumerate owning addon handles in native order, query each override in V until the first present value, then retain project fallback. Test that later addons are not queried after a match.",
+      "root_review": "Read final status_for_buffer_id: V requests ordered owning addons, invokes each addon by native identity, returns the first present override, then performs optional project fallback. Existing resolution group verifies exact addon order, first-present short circuit, no later addon/project lookup after match, and fallback after three absent overrides. Reviewed final source diff and adapter contract; replacement freeze has 162/162 lifetimes.",
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "awaited-receiver-cleanup-scope",
+      "module": "debuggersession",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "A delayed failing breakpoint reply exercised two reachable generated cleanup blocks for a branch-local Reply in await_request, causing a guarded duplicate string free. The generated C was inspected read-only.",
+      "resolution": "Extracted poll_awaited_request as an ordinary V helper. It polls the same receiver, retains request and receiver while Pending, clears both after non-Pending completion, and returns an owning Reply clone with one cleanup scope. No compiler/generated-C changes or diagnostic suppression.",
+      "review_evidence": {
+        "location": "debuggersession/tasks.v:poll_awaited_request;await_request",
+        "resolution": "Root read the exact final diff and compared branch/poll/cleanup order; behavior case8 exercises a pending request followed by a nonempty failure. Final ordinary suite reported14 cases and126/126 native lifetimes with no duplicate-free diagnostics. Independent frozen runtime remains the final gate."
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    },
+    {
+      "id": "combined-example-runtime-guard",
+      "module": "batch",
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Independent shared-script review found the published combined-build command only checked the example process exit status, although guarded cleanup diagnostics may exit0.",
+      "resolution": "The published build script now captures and displays combined-example output, preserves a nonzero exit status, and rejects the same ownership/ASan diagnostic patterns as the sanitizer and independent root runner.",
+      "review_evidence": {
+        "location": "scripts/build_ranks_88_90_92.sh",
+        "resolution": "Root reviewed the narrow shell patch. Final shared build and shell syntax checks exercise the corrected script; no compiler or diagnostic suppression changes."
+      },
+      "final_gate_evidence": {
+        "complete_native_build": "build/integration_88_90_92/combined_build_result.json",
+        "exact_source_and_format_checks": "build/integration_88_90_92/final_checks.json",
+        "runtime": "build/integration_88_90_92/frozen_runtime_results.json"
+      }
+    }
+  ],
+  "native_lifetime_verification": {
+    "editorgit": {
+      "behavior_groups": 12,
+      "lifetime_checkpoints": 13,
+      "native_acquisitions": 162,
+      "native_final_releases": 162,
+      "positive_control_acquisitions": 2,
+      "positive_control_final_releases": 2,
+      "independent_runtime_replay": "build/integration_88_90_92/frozen_runtime_results.json"
+    },
+    "semantictokens": {
+      "behavior_cases": 12,
+      "native_acquisitions": 157,
+      "native_final_releases": 157,
+      "positive_control_acquisitions": 2,
+      "positive_control_final_releases": 2,
+      "independent_runtime_replay": "build/integration_88_90_92/frozen_runtime_results.json"
+    },
+    "debuggersession": {
+      "behavior_cases": 14,
+      "native_acquisitions": 126,
+      "native_final_releases": 126,
+      "positive_control_acquisitions": 4,
+      "positive_control_final_releases": 4,
+      "independent_runtime_replay": "build/integration_88_90_92/frozen_runtime_results.json"
+    }
+  },
+  "limits": [
+    "Validation covers full native builds of the three selected modules and their combined example. It does not establish a native build of the entire Zed editor or rerun every earlier module suite.",
+    "Missing sibling, native and external services are documented typed owning adapters. Focused fixtures do not exercise a live debugger process, npm install, HTTP/TCP service, Git repository, LSP server or GPUI renderer.",
+    "Source-local branching, collection algorithms, event order, review editing, style folding and resumable task logic remain in V. Integration hosts must provide the documented leaves and retain callback contexts until completion or cancellation.",
+    "AddressSanitizer uses -gc none and detect_leaks=0. It rejects invalid accesses/frees and guarded duplicate-free diagnostics in focused suites; it is not a whole-program allocation leak or data-race audit.",
+    "Native lifetimes are verified separately with original-identity Arc/Weak ownership and acquisition/final-release assertions, including callback-context liveness. The unchanged pinned ownership compiler retains documented GC boundaries for some standard-library/value-container allocations.",
+    "Compiler limitations are handled through documented V source-level lowerings. No compiler patches, generated-C edits, unsafe lifetime bypasses or suppressed diagnostics are used.",
+    "Inline Rust tests and three explicitly test-only helpers are excluded from production translation. Exact inventories and ledgers record that boundary."
+  ],
+  "callback_accounting": "Callback context liveness is asserted during native final release. These suites do not report a separate callback acquisition total."
+}

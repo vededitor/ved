@@ -1,0 +1,8 @@
+module main
+import debuggersession
+fn main() {
+    host := debuggersession.Host{static_context: true}
+    task := debuggersession.ready_task(&host, debuggersession.Outcome{ready: true})
+    debuggersession.consume_task(task)
+    println(debuggersession.task_count(&task)) // expected ownership error
+}

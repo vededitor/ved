@@ -1,0 +1,10 @@
+module main
+import editorgit
+fn release(_ u64) {}
+fn consume(value editorgit.EditorHandle) { println(editorgit.editor_strong_count(&value)) }
+fn main() {
+ native := editorgit.new_native(1,release)
+ value := editorgit.new_editor(editorgit.EditorInit{host:editorgit.Host{owner:native.clone()},entity:native.clone(),buffer:native.clone(),focus:native.clone()})
+ consume(value)
+ println(editorgit.editor_strong_count(&value)) // expected ownership error
+}

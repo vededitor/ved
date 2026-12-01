@@ -1,0 +1,997 @@
+{
+  "source": "crates/editor/src/semantic_tokens.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "semantictokens",
+  "functions": [
+    {
+      "rust_owner": "impl SemanticTokenState",
+      "rust_name": "new",
+      "source_line": 38,
+      "end_line": 48,
+      "status": "translated",
+      "v_symbols": [
+        "new_state"
+      ],
+      "v_files": [
+        "semantictokens/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl SemanticTokenState",
+      "rust_name": "enabled",
+      "source_line": 50,
+      "end_line": 52,
+      "status": "translated",
+      "v_symbols": [
+        "state_enabled"
+      ],
+      "v_files": [
+        "semantictokens/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl SemanticTokenState",
+      "rust_name": "toggle_enabled",
+      "source_line": 54,
+      "end_line": 56,
+      "status": "translated",
+      "v_symbols": [
+        "toggle_enabled"
+      ],
+      "v_files": [
+        "semantictokens/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl SemanticTokenState",
+      "rust_name": "take_update_task",
+      "source_line": 59,
+      "end_line": 61,
+      "status": "excluded_test",
+      "reason": "Explicit #[cfg(test)] take_update_task accessor; trailing inline Rust tests are separately excluded.",
+      "v_symbols": [],
+      "v_files": []
+    },
+    {
+      "rust_owner": "impl SemanticTokenState",
+      "rust_name": "invalidate_buffer",
+      "source_line": 63,
+      "end_line": 65,
+      "status": "translated",
+      "v_symbols": [
+        "invalidate_buffer"
+      ],
+      "v_files": [
+        "semantictokens/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl SemanticTokenState",
+      "rust_name": "update_rules",
+      "source_line": 67,
+      "end_line": 74,
+      "status": "translated",
+      "v_symbols": [
+        "update_rules",
+        "rules_equal",
+        "rgba_equal",
+        "rgba_option_equal",
+        "override_equal"
+      ],
+      "v_files": [
+        "semantictokens/state.v",
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "supports_semantic_tokens",
+      "source_line": 78,
+      "end_line": 91,
+      "status": "translated",
+      "v_symbols": [
+        "supports_semantic_tokens"
+      ],
+      "v_files": [
+        "semantictokens/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "semantic_highlights_enabled",
+      "source_line": 93,
+      "end_line": 95,
+      "status": "translated",
+      "v_symbols": [
+        "semantic_highlights_enabled"
+      ],
+      "v_files": [
+        "semantictokens/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "toggle_semantic_highlights",
+      "source_line": 97,
+      "end_line": 106,
+      "status": "translated",
+      "v_symbols": [
+        "toggle_semantic_highlights"
+      ],
+      "v_files": [
+        "semantictokens/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "invalidate_semantic_tokens",
+      "source_line": 108,
+      "end_line": 113,
+      "status": "translated",
+      "v_symbols": [
+        "invalidate_semantic_tokens",
+        "clear_fetched"
+      ],
+      "v_files": [
+        "semantictokens/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "refresh_semantic_tokens",
+      "source_line": 115,
+      "end_line": 342,
+      "status": "translated",
+      "v_symbols": [
+        "refresh_semantic_tokens",
+        "fetched_order",
+        "highlight_order",
+        "collection_order",
+        "collect_query_buffers",
+        "lookup_buffer",
+        "read_buffer_info",
+        "contains_buffer",
+        "notify_editor",
+        "poll_update",
+        "poll_task",
+        "begin_update",
+        "launch_queries",
+        "poll_queries",
+        "apply_results",
+        "apply_buffer_tokens",
+        "current_language",
+        "cached_version",
+        "cache_version",
+        "version_changed_since",
+        "clear_highlights",
+        "invalidate_highlights",
+        "insert_highlights",
+        "make_unique",
+        "copied_highlight_map",
+        "stable_sort_highlights",
+        "highlight_compare"
+      ],
+      "v_files": [
+        "semantictokens/ownership.v",
+        "semantictokens/refresh.v",
+        "semantictokens/state.v",
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "server_precedences",
+      "source_line": 345,
+      "end_line": 377,
+      "status": "translated",
+      "v_symbols": [
+        "server_precedences",
+        "precedence_for"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "buffer_into_editor_highlights",
+      "source_line": 379,
+      "end_line": 409,
+      "status": "translated",
+      "v_symbols": [
+        "buffer_into_editor_highlights"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "convert_token",
+      "source_line": 411,
+      "end_line": 506,
+      "status": "translated",
+      "v_symbols": [
+        "convert_token",
+        "no_style_defined",
+        "rule_matches",
+        "has_modifier",
+        "named_style",
+        "apply_rule",
+        "decoration_color",
+        "convert_color"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 257,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "apply_results"
+      ],
+      "v_files": [
+        "semantictokens/refresh.v"
+      ]
+    },
+    {
+      "source_line": 436,
+      "rust_name": "macro_rules!",
+      "status": "translated",
+      "v_symbols": [
+        "apply_rule"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 450,
+      "rust_name": "overwrite!",
+      "status": "translated",
+      "v_symbols": [
+        "apply_rule"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 456,
+      "rust_name": "overwrite!",
+      "status": "translated",
+      "v_symbols": [
+        "apply_rule"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 462,
+      "rust_name": "overwrite!",
+      "status": "translated",
+      "v_symbols": [
+        "apply_rule"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 471,
+      "rust_name": "overwrite!",
+      "status": "translated",
+      "v_symbols": [
+        "apply_rule"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 480,
+      "rust_name": "overwrite!",
+      "status": "translated",
+      "v_symbols": [
+        "apply_rule"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 492,
+      "rust_name": "overwrite!",
+      "status": "translated",
+      "v_symbols": [
+        "apply_rule"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    }
+  ],
+  "closures": [
+    {
+      "source_line": 84,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "supports_semantic_tokens"
+      ],
+      "v_files": [
+        "semantictokens/state.v"
+      ]
+    },
+    {
+      "source_line": 85,
+      "source_parameters": "|buffer|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "supports_semantic_tokens"
+      ],
+      "v_files": [
+        "semantictokens/state.v"
+      ]
+    },
+    {
+      "source_line": 123,
+      "source_parameters": "|display_map, _|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "refresh_semantic_tokens",
+        "clear_highlights"
+      ],
+      "v_files": [
+        "semantictokens/ownership.v",
+        "semantictokens/refresh.v"
+      ]
+    },
+    {
+      "source_line": 140,
+      "source_parameters": "|(buffer_id, _)|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "fetched_order",
+        "clear_fetched"
+      ],
+      "v_files": [
+        "semantictokens/refresh.v",
+        "semantictokens/state.v"
+      ]
+    },
+    {
+      "source_line": 147,
+      "source_parameters": "|p|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "downgrade_native",
+        "refresh_semantic_tokens"
+      ],
+      "v_files": [
+        "semantictokens/ownership.v",
+        "semantictokens/refresh.v"
+      ]
+    },
+    {
+      "source_line": 155,
+      "source_parameters": "|buffer|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "collect_query_buffers",
+        "lookup_buffer",
+        "read_buffer_info"
+      ],
+      "v_files": [
+        "semantictokens/refresh.v"
+      ]
+    },
+    {
+      "source_line": 156,
+      "source_parameters": "|buffer_id|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "collect_query_buffers",
+        "lookup_buffer",
+        "read_buffer_info"
+      ],
+      "v_files": [
+        "semantictokens/refresh.v"
+      ]
+    },
+    {
+      "source_line": 157,
+      "source_parameters": "|editor_buffer|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "collect_query_buffers",
+        "lookup_buffer",
+        "read_buffer_info"
+      ],
+      "v_files": [
+        "semantictokens/refresh.v"
+      ]
+    },
+    {
+      "source_line": 177,
+      "source_parameters": "|buffer_id|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "refresh_semantic_tokens",
+        "contains_buffer",
+        "lookup_buffer",
+        "read_buffer_info"
+      ],
+      "v_files": [
+        "semantictokens/refresh.v"
+      ]
+    },
+    {
+      "source_line": 178,
+      "source_parameters": "|buffer_id|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "refresh_semantic_tokens",
+        "contains_buffer",
+        "lookup_buffer",
+        "read_buffer_info"
+      ],
+      "v_files": [
+        "semantictokens/refresh.v"
+      ]
+    },
+    {
+      "source_line": 183,
+      "source_parameters": "|buffer|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "refresh_semantic_tokens",
+        "contains_buffer",
+        "lookup_buffer",
+        "read_buffer_info"
+      ],
+      "v_files": [
+        "semantictokens/refresh.v"
+      ]
+    },
+    {
+      "source_line": 194,
+      "source_parameters": "|display_map, _|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "invalidate_highlights"
+      ],
+      "v_files": [
+        "semantictokens/ownership.v"
+      ]
+    },
+    {
+      "source_line": 199,
+      "source_parameters": "|editor, cx|",
+      "status": "translated",
+      "ownership": "Spawn is captured into a unique RefreshTask: buffer owners, provider Arc, Host service Arc, invalidation IDs and original-identity Weak editor/project. First poll starts the 50ms timer. Replacement drops old timers/query receivers before capture/context parents.",
+      "async_move": true,
+      "v_symbols": [
+        "refresh_semantic_tokens",
+        "poll_update",
+        "poll_task",
+        "drop_task"
+      ],
+      "v_files": [
+        "semantictokens/ownership.v",
+        "semantictokens/refresh.v"
+      ]
+    },
+    {
+      "source_line": 204,
+      "source_parameters": "|editor, cx|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "begin_update",
+        "launch_queries",
+        "cached_version"
+      ],
+      "v_files": [
+        "semantictokens/refresh.v",
+        "semantictokens/state.v"
+      ]
+    },
+    {
+      "source_line": 207,
+      "source_parameters": "|(buffer_id, buffer)|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "begin_update",
+        "launch_queries",
+        "cached_version"
+      ],
+      "v_files": [
+        "semantictokens/refresh.v",
+        "semantictokens/state.v"
+      ]
+    },
+    {
+      "source_line": 213,
+      "source_parameters": "|known_version|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "version_changed_since"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 218,
+      "source_parameters": "|task|",
+      "status": "translated",
+      "ownership": "The query task, buffer ID and independently owned vector-clock snapshot move into Fetch. All tasks are created before polling; join completion preserves original query-map order regardless of readiness order.",
+      "async_move": false,
+      "v_symbols": [
+        "launch_queries",
+        "poll_queries"
+      ],
+      "v_files": [
+        "semantictokens/refresh.v"
+      ]
+    },
+    {
+      "source_line": 232,
+      "source_parameters": "|editor, cx|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "apply_results",
+        "invalidate_highlights",
+        "invalidate_buffer"
+      ],
+      "v_files": [
+        "semantictokens/ownership.v",
+        "semantictokens/refresh.v",
+        "semantictokens/state.v"
+      ]
+    },
+    {
+      "source_line": 233,
+      "source_parameters": "|display_map, _|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "apply_results",
+        "invalidate_highlights",
+        "invalidate_buffer"
+      ],
+      "v_files": [
+        "semantictokens/ownership.v",
+        "semantictokens/refresh.v",
+        "semantictokens/state.v"
+      ]
+    },
+    {
+      "source_line": 251,
+      "source_parameters": "|display_map, _|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "invalidate_highlights"
+      ],
+      "v_files": [
+        "semantictokens/ownership.v"
+      ]
+    },
+    {
+      "source_line": 286,
+      "source_parameters": "|buf|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "current_language"
+      ],
+      "v_files": [
+        "semantictokens/refresh.v"
+      ]
+    },
+    {
+      "source_line": 286,
+      "source_parameters": "|l|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "current_language"
+      ],
+      "v_files": [
+        "semantictokens/refresh.v"
+      ]
+    },
+    {
+      "source_line": 300,
+      "source_parameters": "|display_map, cx|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "apply_buffer_tokens",
+        "insert_highlights"
+      ],
+      "v_files": [
+        "semantictokens/ownership.v",
+        "semantictokens/refresh.v"
+      ]
+    },
+    {
+      "source_line": 301,
+      "source_parameters": "|lsp_store, cx|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "apply_buffer_tokens",
+        "insert_highlights"
+      ],
+      "v_files": [
+        "semantictokens/ownership.v",
+        "semantictokens/refresh.v"
+      ]
+    },
+    {
+      "source_line": 324,
+      "source_parameters": "|a, b|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "stable_sort_highlights",
+        "highlight_compare"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 328,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "stable_sort_highlights",
+        "highlight_compare"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 352,
+      "source_parameters": "|language_name|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "server_precedences"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 358,
+      "source_parameters": "|id|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "server_precedences"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 358,
+      "source_parameters": "|max|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "server_precedences"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 362,
+      "source_parameters": "|&server_id|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "server_precedences"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 365,
+      "source_parameters": "|adapter|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "server_precedences"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 368,
+      "source_parameters": "|ordered_adapter|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "server_precedences"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 391,
+      "source_parameters": "|token|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "buffer_into_editor_highlights"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 396,
+      "source_parameters": "|((multi_buffer_start, multi_buffer_end), token)|",
+      "status": "translated",
+      "ownership": "Source lifetime-generic iterator borrows tokens/stylizer/theme/snapshot/interner. Its only caller immediately extends a Vec; V performs the same ordered loop while those borrows remain live, returning owned Copy highlights.",
+      "async_move": false,
+      "v_symbols": [
+        "buffer_into_editor_highlights"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 418,
+      "source_parameters": "|rule: &&SemanticTokenRule|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "rule_matches"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 421,
+      "source_parameters": "|m|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "has_modifier"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 434,
+      "source_parameters": "|style|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "named_style"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 445,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "apply_rule"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 445,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "apply_rule"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 465,
+      "source_parameters": "|w|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "apply_rule"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 474,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "apply_rule"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 480,
+      "source_parameters": "|u|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "apply_rule",
+        "decoration_color"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    },
+    {
+      "source_line": 495,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "Synchronous borrowing closure translated as an ordinary function or a local loop; no native owner escapes without a retained Arc lease.",
+      "async_move": false,
+      "v_symbols": [
+        "apply_rule",
+        "decoration_color"
+      ],
+      "v_files": [
+        "semantictokens/style.v"
+      ]
+    }
+  ],
+  "derives": [],
+  "async_blocks": [
+    {
+      "source_line": 218,
+      "status": "translated",
+      "async_move": true,
+      "ownership": "Fetch owns the captured buffer ID, vector clock and native query receiver through readiness or cancellation.",
+      "v_symbols": [
+        "launch_queries",
+        "poll_queries",
+        "drop_task"
+      ],
+      "v_files": [
+        "semantictokens/ownership.v",
+        "semantictokens/refresh.v"
+      ]
+    }
+  ],
+  "native_ownership": {
+    "v_symbols": [
+      "new_native",
+      "clone_native",
+      "retain_native",
+      "native_count",
+      "downgrade_native",
+      "upgrade_native",
+      "release_native",
+      "call",
+      "one_handle",
+      "drop_editor",
+      "drop_task",
+      "consume_task",
+      "new_highlight_map",
+      "drop_map_core",
+      "drop_highlight_set",
+      "highlight_map_count",
+      "snapshot_highlights",
+      "editor_highlights",
+      "new_editor",
+      "Native.clone",
+      "Native.drop",
+      "NativeCore.drop",
+      "WeakNative.clone",
+      "WeakNative.drop",
+      "Editor.drop",
+      "RefreshTask.drop",
+      "HighlightMap.clone",
+      "HighlightMap.drop",
+      "MapCore.drop",
+      "HighlightSet.clone",
+      "HighlightSet.drop",
+      "HighlightSetCore.drop",
+      "missing_request",
+      "missing_color"
+    ],
+    "v_files": [
+      "semantictokens/ownership.v",
+      "semantictokens/state.v"
+    ]
+  },
+  "ownership_adaptations": {
+    "mode": "Actual unchanged V -ownership. Owning strings/arrays and explicit Owned aggregates, Arc/Weak native entities, custom Drop for tasks and Arc-backed COW maps.",
+    "contexts": "retain_native attaches service parents in original Arc control-block storage. Weak identity survives retention. Final native child callback runs before releasing service parent owners, outside parent-state locks.",
+    "options": "Zero-or-one owner arrays replace owning Options. Copy-only style/anchor options use present-plus-value wrappers, and rule equality ignores absent payloads.",
+    "async": "Foreground poll_update drives created/timer/launch/queries/apply/done. Genuine native timer/query leaves may remain pending; missing adapters report explicit errors.",
+    "iterator": "buffer_into_editor_highlights preserves tuple pairing, zip truncation, missing anchors, conversion order and interner effects. Source lifetime generics remain scoped borrows and the eager result is owned.",
+    "collections": "Local V filtering/deduplication/cache mutation is authoritative; a typed native standard-collection order primitive replays full insertion/removal/clear history and validates exact live key sets. Original server-token map iteration order is supplied directly by the owning query reply.",
+    "dependency_values": "Global.changed_since is locally translated vector-clock comparison. Rules retain exact active-payload equality; HighlightStyleInterner Eq/Hash, anchor cmp and Rgba->Hsla remain typed pinned-native leaves."
+  }
+}

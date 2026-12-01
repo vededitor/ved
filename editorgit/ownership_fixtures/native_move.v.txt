@@ -1,0 +1,11 @@
+module main
+
+import editorgit
+
+fn release(_ u64) {}
+fn consume(value editorgit.Native) { println(value.id) }
+fn main() {
+ owner := editorgit.new_native(1,release)
+ consume(owner)
+ println(owner.id) // expected ownership error
+}

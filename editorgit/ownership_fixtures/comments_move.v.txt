@@ -1,0 +1,8 @@
+module main
+import editorgit
+fn consume(value editorgit.Comments) { println(value.values.len) }
+fn main() {
+ value := editorgit.Comments{values:[editorgit.StoredReviewComment{comment:'review'}]}
+ consume(value)
+ println(value.values.len) // expected ownership error
+}

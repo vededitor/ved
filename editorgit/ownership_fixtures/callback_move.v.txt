@@ -1,0 +1,9 @@
+module main
+import editorgit
+fn release(_ u64) {}
+fn consume(value editorgit.Callback) { println(value.kind) }
+fn main() {
+ value := editorgit.Callback{kind:.dispatch_action, host:editorgit.Host{owner:editorgit.new_native(1,release)}}
+ consume(value)
+ println(value.kind) // expected ownership error
+}

@@ -506,5 +506,11 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('editfiletool','edit_file_tool','edit_file_tool.rs',35,285,minimum_macros=6),
         check('terminalelement','terminal_element_translation_map.json','terminal_element_source_inventory.json',expected_production_count=61),
         check_ranked_comments_and_macros('terminalelement','terminal_element','terminal_element.rs',163,2019,minimum_macros=8),
+        check('debuggersession','debugger_session_translation_map.json','debugger_session_source_inventory.json',expected_production_count=147),
+        check_ranked_comments_and_macros('debuggersession','debugger_session','session.rs',44,3381,minimum_macros=63),
+        check('editorgit','editor_git_translation_map.json','editor_git_source_inventory.json',expected_production_count=118),
+        check_ranked_comments_and_macros('editorgit','editor_git','git.rs',146,3255,minimum_macros=20),
+        check('semantictokens','semantic_tokens_translation_map.json','semantic_tokens_source_inventory.json',expected_production_count=13),
+        check_ranked_comments_and_macros('semantictokens','semantic_tokens','semantic_tokens.rs',3,507,minimum_macros=8),
     ]
     sys.exit(0 if all(results) else 1)

@@ -1,0 +1,7 @@
+module main
+import debuggersession
+fn misuse(session debuggersession.Session) {
+    debuggersession.consume_session(session)
+    println(debuggersession.session_count(&session)) // expected ownership error
+}
+fn main() {}

@@ -1,0 +1,51 @@
+module main
+
+import editorgit
+
+__global (
+ acquired int
+ released int
+ live map[u64]bool
+)
+
+fn release(id u64) {
+ assert id in live
+ if id==2 {assert 1 in live}
+ live.delete(id)
+ released++
+}
+
+fn native(id u64) editorgit.Native {
+ acquired++
+ live[id]=true
+ return editorgit.new_native(id,release)
+}
+
+fn make_child() editorgit.Native {
+ service:=native(1)
+ acquired++
+ live[2]=true
+ return editorgit.native_with_parent(2,release,&service)
+}
+
+fn consume(value editorgit.Native) {assert value.id==2}
+fn observe(value &editorgit.Native) u64 {return value.id}
+fn assert_upgrade(weak &editorgit.WeakNative) {
+ owners:=editorgit.upgrade_native(weak)
+ assert owners.values.len==1 && owners.values[0].id==2
+}
+fn run_control() {
+ mut owners:=editorgit.Natives{values:[make_child()]}
+ assert observe(&owners.values[0])==2
+ consume(owners.values[0].clone())
+ weak:=editorgit.downgrade_native(&owners.values[0])
+ assert_upgrade(&weak)
+ owners.values.clear()
+ expired:=editorgit.upgrade_native(&weak)
+ assert expired.values.len==0
+}
+fn main() {
+ run_control()
+ assert acquired==2 && released==2 && live.len==0
+ println('ownership positive: native acquired=${acquired} released=${released}; clone, borrow, consumption, parent lifetime and weak expiry passed')
+}

@@ -1,0 +1,5992 @@
+{
+  "source": "crates/project/src/debugger/session.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "debuggersession",
+  "functions": [
+    {
+      "rust_owner": "impl From<i64> for ThreadId",
+      "rust_name": "from",
+      "source_line": 78,
+      "end_line": 80,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "thread_id_from"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<dap::StackFrame> for StackFrame",
+      "rust_name": "from",
+      "source_line": 90,
+      "end_line": 95,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "stack_frame_from"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadStatus",
+      "rust_name": "label",
+      "source_line": 109,
+      "end_line": 117,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "thread_status_label"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<dap::Thread> for Thread",
+      "rust_name": "from",
+      "source_line": 129,
+      "end_line": 136,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "thread_from"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "client_source",
+      "source_line": 180,
+      "end_line": 193,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "client_source"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "rust_owner": "impl RunningMode",
+      "rust_name": "new",
+      "source_line": 196,
+      "end_line": 231,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "running_new",
+        "poll_running_new"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "rust_owner": "impl RunningMode",
+      "rust_name": "worktree",
+      "source_line": 233,
+      "end_line": 235,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "running_worktree"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "rust_owner": "impl RunningMode",
+      "rust_name": "unset_breakpoints_from_paths",
+      "source_line": 237,
+      "end_line": 260,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "running_unset_breakpoints_from_paths",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "rust_owner": "impl RunningMode",
+      "rust_name": "send_breakpoints_from_path",
+      "source_line": 262,
+      "end_line": 318,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "running_send_breakpoints_from_path",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "rust_owner": "impl RunningMode",
+      "rust_name": "send_exception_breakpoints",
+      "source_line": 320,
+      "end_line": 342,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "running_send_exception_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "rust_owner": "impl RunningMode",
+      "rust_name": "send_source_breakpoints",
+      "source_line": 344,
+      "end_line": 415,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "running_send_source_breakpoints",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "rust_owner": "impl RunningMode",
+      "rust_name": "initialize_sequence",
+      "source_line": 417,
+      "end_line": 546,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "running_initialize_sequence",
+        "poll_configuration",
+        "configure_exception_filters",
+        "report_breakpoint_errors",
+        "poll_try_join",
+        "poll_initialization",
+        "mark_started"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "rust_owner": "impl RunningMode",
+      "rust_name": "reconnect_for_ssh",
+      "source_line": 548,
+      "end_line": 562,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "running_reconnect_for_ssh",
+        "poll_startup"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "rust_owner": "impl RunningMode",
+      "rust_name": "request",
+      "source_line": 564,
+      "end_line": 578,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "direct_request",
+        "poll_command"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl SessionState",
+      "rust_name": "request_dap",
+      "source_line": 582,
+      "end_line": 593,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "state_request_dap",
+        "no_adapter_request_error"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl SessionState",
+      "rust_name": "has_ever_stopped",
+      "source_line": 595,
+      "end_line": 601,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "state_has_ever_stopped"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl SessionState",
+      "rust_name": "stopped",
+      "source_line": 603,
+      "end_line": 607,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "state_stopped"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "stop_all_threads",
+      "source_line": 617,
+      "end_line": 620,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "thread_states_stop_all"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "exit_all_threads",
+      "source_line": 622,
+      "end_line": 625,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "thread_states_exit_all"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "continue_all_threads",
+      "source_line": 627,
+      "end_line": 630,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "thread_states_continue_all"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "stop_thread",
+      "source_line": 632,
+      "end_line": 635,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "thread_states_process_stop"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "continue_thread",
+      "source_line": 637,
+      "end_line": 640,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "thread_states_process_continue"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "process_step",
+      "source_line": 642,
+      "end_line": 645,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "thread_states_process_step"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "thread_status",
+      "source_line": 647,
+      "end_line": 650,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "thread_states_status"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "thread_state",
+      "source_line": 652,
+      "end_line": 657,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "thread_states_state"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "exit_thread",
+      "source_line": 659,
+      "end_line": 662,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "thread_states_process_exit"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "any_stopped_thread",
+      "source_line": 664,
+      "end_line": 671,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "thread_states_any_stopped"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "trait CacheableCommand: Any + Send + Sync",
+      "rust_name": "dyn_eq",
+      "source_line": 723,
+      "end_line": 723,
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "Command.dyn_eq",
+        "cacheable_dyn_eq"
+      ],
+      "v_files": [
+        "debuggersession/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "trait CacheableCommand: Any + Send + Sync",
+      "rust_name": "dyn_hash",
+      "source_line": 724,
+      "end_line": 724,
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "Command.dyn_hash",
+        "cacheable_dyn_hash"
+      ],
+      "v_files": [
+        "debuggersession/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "trait CacheableCommand: Any + Send + Sync",
+      "rust_name": "as_any_arc",
+      "source_line": 725,
+      "end_line": 725,
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "Command.as_any_arc",
+        "cacheable_as_any_arc"
+      ],
+      "v_files": [
+        "debuggersession/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> CacheableCommand for T\nwhere\n    T: LocalDapCommand + PartialEq + Eq + Hash,",
+      "rust_name": "dyn_eq",
+      "source_line": 732,
+      "end_line": 734,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "cacheable_dyn_eq"
+      ],
+      "v_files": [
+        "debuggersession/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> CacheableCommand for T\nwhere\n    T: LocalDapCommand + PartialEq + Eq + Hash,",
+      "rust_name": "dyn_hash",
+      "source_line": 736,
+      "end_line": 738,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "cacheable_dyn_hash"
+      ],
+      "v_files": [
+        "debuggersession/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T> CacheableCommand for T\nwhere\n    T: LocalDapCommand + PartialEq + Eq + Hash,",
+      "rust_name": "as_any_arc",
+      "source_line": 740,
+      "end_line": 742,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "cacheable_as_any_arc"
+      ],
+      "v_files": [
+        "debuggersession/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T: LocalDapCommand + PartialEq + Eq + Hash> From<T> for RequestSlot",
+      "rust_name": "from",
+      "source_line": 748,
+      "end_line": 750,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "request_slot_from"
+      ],
+      "v_files": [
+        "debuggersession/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl PartialEq for RequestSlot",
+      "rust_name": "eq",
+      "source_line": 754,
+      "end_line": 756,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "request_slot_eq"
+      ],
+      "v_files": [
+        "debuggersession/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Hash for RequestSlot",
+      "rust_name": "hash",
+      "source_line": 762,
+      "end_line": 765,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "request_slot_hash"
+      ],
+      "v_files": [
+        "debuggersession/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl CompletionsQuery",
+      "rust_name": "new",
+      "source_line": 777,
+      "end_line": 789,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "completions_query_from_buffer"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "new",
+      "source_line": 829,
+      "end_line": 897,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "new_session",
+        "handle_breakpoint_store_event"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v",
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "task_context",
+      "source_line": 899,
+      "end_line": 901,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "task_context"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "worktree",
+      "source_line": 903,
+      "end_line": 908,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "worktree"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "boot",
+      "source_line": 910,
+      "end_line": 1002,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "boot",
+        "boot_state",
+        "poll_boot",
+        "poll_messages",
+        "running_new"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "session_id",
+      "source_line": 1004,
+      "end_line": 1006,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "session_id"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "child_session_ids",
+      "source_line": 1008,
+      "end_line": 1010,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "child_session_ids"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "add_child_session_id",
+      "source_line": 1012,
+      "end_line": 1014,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "add_child_session"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "remove_child_session_id",
+      "source_line": 1016,
+      "end_line": 1018,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "remove_child_session"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "parent_id",
+      "source_line": 1020,
+      "end_line": 1024,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "parent_session_id"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "parent_session",
+      "source_line": 1026,
+      "end_line": 1028,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "parent_session"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "on_app_quit",
+      "source_line": 1030,
+      "end_line": 1059,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "on_app_quit",
+        "termination_arguments",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "capabilities",
+      "source_line": 1061,
+      "end_line": 1063,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "capabilities"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "binary",
+      "source_line": 1065,
+      "end_line": 1070,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "binary"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "adapter",
+      "source_line": 1072,
+      "end_line": 1074,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "adapter"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "label",
+      "source_line": 1076,
+      "end_line": 1078,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "label"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "is_terminated",
+      "source_line": 1080,
+      "end_line": 1082,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "is_terminated"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "console_output",
+      "source_line": 1084,
+      "end_line": 1109,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "console_output",
+        "console_output_for",
+        "poll_messages"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "is_started",
+      "source_line": 1111,
+      "end_line": 1116,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "is_started"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "is_building",
+      "source_line": 1118,
+      "end_line": 1120,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "is_building"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "as_running_mut",
+      "source_line": 1122,
+      "end_line": 1127,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "update_running"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "as_running",
+      "source_line": 1129,
+      "end_line": 1134,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "as_running"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "handle_start_debugging_request",
+      "source_line": 1136,
+      "end_line": 1171,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "handle_start_debugging_request",
+        "poll_terminal_request"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "handle_run_in_terminal_request",
+      "source_line": 1173,
+      "end_line": 1268,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "handle_run_in_terminal_request",
+        "poll_terminal_request"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "request_initialize",
+      "source_line": 1270,
+      "end_line": 1314,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "request_initialize",
+        "request_initialize_state",
+        "poll_initialize"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "initialize_sequence",
+      "source_line": 1316,
+      "end_line": 1330,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "initialize_sequence",
+        "initialize_sequence_state"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "run_to_position",
+      "source_line": 1332,
+      "end_line": 1367,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "run_to_position",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "has_new_output",
+      "source_line": 1369,
+      "end_line": 1371,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "has_new_output"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "output",
+      "source_line": 1373,
+      "end_line": 1389,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "output"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "respond_to_client",
+      "source_line": 1391,
+      "end_line": 1416,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "respond_to_client",
+        "respond_to_client_state",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "session_state",
+      "source_line": 1418,
+      "end_line": 1422,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "session_state",
+        "selected_state"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "push_to_history",
+      "source_line": 1424,
+      "end_line": 1435,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "push_history",
+        "push_history_state"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "historic_snapshots",
+      "source_line": 1437,
+      "end_line": 1439,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "historic_snapshots"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "select_historic_snapshot",
+      "source_line": 1441,
+      "end_line": 1457,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "select_history",
+        "select_history_state"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "active_snapshot_index",
+      "source_line": 1459,
+      "end_line": 1461,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "active_snapshot_index"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "handle_stopped_event",
+      "source_line": 1463,
+      "end_line": 1517,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "handle_stopped_event",
+        "handle_stopped_event_state"
+      ],
+      "v_files": [
+        "debuggersession/events.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "handle_dap_event",
+      "source_line": 1519,
+      "end_line": 1659,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "handle_dap_event",
+        "handle_dap_event_state"
+      ],
+      "v_files": [
+        "debuggersession/events.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "fetch",
+      "source_line": 1661,
+      "end_line": 1712,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "fetch",
+        "fetch_state",
+        "advance_task"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "request_inner",
+      "source_line": 1714,
+      "end_line": 1748,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "request_inner",
+        "poll_request_task",
+        "request_result"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "request",
+      "source_line": 1750,
+      "end_line": 1762,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "request"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "invalidate_command_type",
+      "source_line": 1764,
+      "end_line": 1766,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "invalidate_command_type",
+        "invalidate_type_state"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "invalidate_generic",
+      "source_line": 1768,
+      "end_line": 1778,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "invalidate_generic",
+        "invalidate_generic_state",
+        "clear_running_memory"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "invalidate_state",
+      "source_line": 1780,
+      "end_line": 1786,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "invalidate_state",
+        "invalidate_key_state"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "push_output",
+      "source_line": 1788,
+      "end_line": 1794,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "push_output",
+        "push_output_state"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "any_stopped_thread",
+      "source_line": 1796,
+      "end_line": 1798,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "any_stopped"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "thread_status",
+      "source_line": 1800,
+      "end_line": 1802,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "thread_status"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "threads",
+      "source_line": 1804,
+      "end_line": 1835,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "threads",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "modules",
+      "source_line": 1837,
+      "end_line": 1853,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "modules",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "data_access_size",
+      "source_line": 1855,
+      "end_line": 1877,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "data_access_size",
+        "map_optional_task",
+        "poll_optional_map"
+      ],
+      "v_files": [
+        "debuggersession/data.v",
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "memory_reference_of_expr",
+      "source_line": 1879,
+      "end_line": 1902,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "memory_reference_of_expr",
+        "map_optional_task",
+        "poll_optional_map"
+      ],
+      "v_files": [
+        "debuggersession/data.v",
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "write_memory",
+      "source_line": 1904,
+      "end_line": 1923,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "write_memory",
+        "process_response",
+        "clear_memory"
+      ],
+      "v_files": [
+        "debuggersession/data.v",
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "read_memory",
+      "source_line": 1924,
+      "end_line": 1938,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "read_memory"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "read_single_page_memory",
+      "source_line": 1940,
+      "end_line": 1947,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "read_single_page_memory",
+        "read_single_page_memory_state"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "memory_read_fetch_page_recursive",
+      "source_line": 1948,
+      "end_line": 1984,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "memory_read_fetch_page_recursive_state",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "ignore_breakpoints",
+      "source_line": 1986,
+      "end_line": 1988,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "ignore_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "toggle_ignore_breakpoints",
+      "source_line": 1990,
+      "end_line": 1995,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "toggle_ignore_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "set_ignore_breakpoints",
+      "source_line": 1997,
+      "end_line": 2014,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "set_ignore_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "data_breakpoints",
+      "source_line": 2016,
+      "end_line": 2018,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "data_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "exception_breakpoints",
+      "source_line": 2020,
+      "end_line": 2024,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "exception_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "toggle_exception_breakpoint",
+      "source_line": 2026,
+      "end_line": 2031,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "toggle_exception_breakpoint"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "send_exception_breakpoints",
+      "source_line": 2033,
+      "end_line": 2051,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "send_exception_breakpoints",
+        "send_exception_breakpoints_state"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "toggle_data_breakpoint",
+      "source_line": 2053,
+      "end_line": 2058,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "toggle_data_breakpoint"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "send_data_breakpoints",
+      "source_line": 2060,
+      "end_line": 2070,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "send_data_breakpoints",
+        "send_data_breakpoints_state"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "create_data_breakpoint",
+      "source_line": 2072,
+      "end_line": 2090,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "create_data_breakpoint"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "loaded_sources",
+      "source_line": 2092,
+      "end_line": 2106,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "loaded_sources",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "fallback_to_manual_restart",
+      "source_line": 2108,
+      "end_line": 2118,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "empty_response",
+      "source_line": 2120,
+      "end_line": 2123,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "on_step_response",
+      "source_line": 2125,
+      "end_line": 2142,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "on_continue_response",
+      "source_line": 2144,
+      "end_line": 2174,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "clear_active_debug_line_response",
+      "source_line": 2176,
+      "end_line": 2184,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "clear_active_debug_line",
+      "source_line": 2186,
+      "end_line": 2190,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "clear_active_debug_line",
+        "clear_active_debug_line_state"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "pause_thread",
+      "source_line": 2192,
+      "end_line": 2201,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "pause_thread"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "restart_stack_frame",
+      "source_line": 2203,
+      "end_line": 2210,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "restart_stack_frame"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "restart",
+      "source_line": 2212,
+      "end_line": 2243,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "restart",
+        "poll_restart"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "shutdown",
+      "source_line": 2245,
+      "end_line": 2296,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "shutdown",
+        "shutdown_state",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "completions",
+      "source_line": 2298,
+      "end_line": 2312,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "completions",
+        "map_optional_task",
+        "poll_optional_map"
+      ],
+      "v_files": [
+        "debuggersession/data.v",
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "continue_program",
+      "source_line": 2314,
+      "end_line": 2316,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "continue_program"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "continue_thread",
+      "source_line": 2318,
+      "end_line": 2328,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "continue_thread"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "continue_execution",
+      "source_line": 2330,
+      "end_line": 2352,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "continue_execution",
+        "continue_execution_state"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "adapter_client",
+      "source_line": 2354,
+      "end_line": 2359,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "adapter_client"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "has_ever_stopped",
+      "source_line": 2361,
+      "end_line": 2363,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "has_ever_stopped"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "step_over",
+      "source_line": 2365,
+      "end_line": 2395,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "step_over",
+        "step_execution",
+        "step_execution_state"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "step_in",
+      "source_line": 2397,
+      "end_line": 2427,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "step_in",
+        "step_execution",
+        "step_execution_state"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "step_out",
+      "source_line": 2429,
+      "end_line": 2459,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "step_out",
+        "step_execution",
+        "step_execution_state"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "step_back",
+      "source_line": 2461,
+      "end_line": 2492,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "step_back",
+        "step_execution",
+        "step_execution_state"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "stack_frames",
+      "source_line": 2494,
+      "end_line": 2572,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "stack_frames",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "scopes",
+      "source_line": 2574,
+      "end_line": 2615,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "scopes",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "variables_by_stack_frame_id",
+      "source_line": 2617,
+      "end_line": 2639,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "variables_by_stack_frame_id"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "watchers",
+      "source_line": 2641,
+      "end_line": 2643,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "watchers"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "add_watcher",
+      "source_line": 2645,
+      "end_line": 2674,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "add_watcher",
+        "add_watcher_state",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "evaluate_hover_expression",
+      "source_line": 2676,
+      "end_line": 2712,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "evaluate_hover_expression",
+        "poll_hover"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "load_hover_children",
+      "source_line": 2714,
+      "end_line": 2753,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "load_hover_children",
+        "poll_hover"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "normalize_variables",
+      "source_line": 2755,
+      "end_line": 2785,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "normalize_variables"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "refresh_watchers",
+      "source_line": 2787,
+      "end_line": 2792,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "refresh_watchers",
+        "refresh_watchers_state"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "remove_watcher",
+      "source_line": 2794,
+      "end_line": 2796,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "remove_watcher"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "variables",
+      "source_line": 2798,
+      "end_line": 2835,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "variables",
+        "variables_state",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "data_breakpoint_info",
+      "source_line": 2837,
+      "end_line": 2846,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "data_breakpoint_info"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "set_variable_value",
+      "source_line": 2848,
+      "end_line": 2876,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "set_variable_value",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "evaluate",
+      "source_line": 2878,
+      "end_line": 2945,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "evaluate",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "evaluate_variable_value",
+      "source_line": 2947,
+      "end_line": 2977,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "evaluate_variable_value",
+        "map_optional_task",
+        "poll_optional_map"
+      ],
+      "v_files": [
+        "debuggersession/data.v",
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "location",
+      "source_line": 2979,
+      "end_line": 2995,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "location",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "is_attached",
+      "source_line": 2997,
+      "end_line": 3002,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "is_attached"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "disconnect_client",
+      "source_line": 3004,
+      "end_line": 3012,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "disconnect_client"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "terminate_threads",
+      "source_line": 3014,
+      "end_line": 3031,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "terminate_threads"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "thread_state",
+      "source_line": 3033,
+      "end_line": 3035,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "thread_state"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "quirks",
+      "source_line": 3037,
+      "end_line": 3039,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "quirks"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "launch_browser_for_remote_server",
+      "source_line": 3041,
+      "end_line": 3226,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "kill_browser",
+      "source_line": 3228,
+      "end_line": 3249,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "kill_browser",
+        "kill_browser_state",
+        "poll_kill_browser"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "spawn_companion",
+      "source_line": 3267,
+      "end_line": 3305,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "spawn_companion",
+        "poll_spawn_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_or_install_companion",
+      "source_line": 3307,
+      "end_line": 3381,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "get_or_install_companion",
+        "poll_get_companion",
+        "poll_scan_companion",
+        "select_installed_version",
+        "finish_companion_path"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "install_latest_version",
+      "source_line": 3310,
+      "end_line": 3325,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "install_latest_version",
+        "poll_install_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 92,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "stack_frame_from"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "source_line": 244,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "running_unset_breakpoints_from_paths",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 256,
+      "rust_name": "log::warn!",
+      "status": "translated",
+      "v_symbols": [
+        "running_unset_breakpoints_from_paths",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 290,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "running_send_breakpoints_from_path",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 316,
+      "rust_name": "log::warn!",
+      "status": "translated",
+      "v_symbols": [
+        "running_send_breakpoints_from_path",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 353,
+      "rust_name": "debug_assert_eq!",
+      "status": "translated",
+      "v_symbols": [
+        "running_send_source_breakpoints",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 357,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "running_send_source_breakpoints",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 476,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "running_initialize_sequence",
+        "poll_configuration",
+        "configure_exception_filters",
+        "report_breakpoint_errors",
+        "poll_try_join",
+        "poll_initialization",
+        "mark_started"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 484,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "running_initialize_sequence",
+        "poll_configuration",
+        "configure_exception_filters",
+        "report_breakpoint_errors",
+        "poll_try_join",
+        "poll_initialization",
+        "mark_started"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 487,
+      "rust_name": "unreachable!",
+      "status": "translated",
+      "v_symbols": [
+        "running_initialize_sequence",
+        "poll_configuration",
+        "configure_exception_filters",
+        "report_breakpoint_errors",
+        "poll_try_join",
+        "poll_initialization",
+        "mark_started"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 490,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "running_initialize_sequence",
+        "poll_configuration",
+        "configure_exception_filters",
+        "report_breakpoint_errors",
+        "poll_try_join",
+        "poll_initialization",
+        "mark_started"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 589,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "state_request_dap",
+        "no_adapter_request_error"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 920,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "boot",
+        "boot_state",
+        "poll_boot",
+        "poll_messages",
+        "running_new"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 971,
+      "rust_name": "debug_panic!",
+      "status": "translated",
+      "v_symbols": [
+        "boot",
+        "boot_state",
+        "poll_boot",
+        "poll_messages",
+        "running_new"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 991,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "boot",
+        "boot_state",
+        "poll_boot",
+        "poll_messages",
+        "running_new"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 1119,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "is_building"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "source_line": 1152,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "handle_start_debugging_request",
+        "poll_terminal_request"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 1209,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "handle_run_in_terminal_request",
+        "poll_terminal_request"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 1224,
+      "rust_name": "util::maybe!",
+      "status": "translated",
+      "v_symbols": [
+        "handle_run_in_terminal_request",
+        "poll_terminal_request"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 1226,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "handle_run_in_terminal_request",
+        "poll_terminal_request"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 1275,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "request_initialize",
+        "request_initialize_state",
+        "poll_initialize"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 1292,
+      "rust_name": "log::info!",
+      "status": "translated",
+      "v_symbols": [
+        "request_initialize",
+        "request_initialize_state",
+        "poll_initialize"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 1327,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "initialize_sequence",
+        "initialize_sequence_state"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 1340,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "run_to_position",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 1400,
+      "rust_name": "unreachable!",
+      "status": "translated",
+      "v_symbols": [
+        "respond_to_client",
+        "respond_to_client_state",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 1450,
+      "rust_name": "debug_panic!",
+      "status": "translated",
+      "v_symbols": [
+        "select_history",
+        "select_history_state"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "source_line": 1522,
+      "rust_name": "debug_assert!",
+      "status": "translated",
+      "v_symbols": [
+        "handle_dap_event",
+        "handle_dap_event_state"
+      ],
+      "v_files": [
+        "debuggersession/events.v"
+      ]
+    },
+    {
+      "source_line": 1562,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "handle_dap_event",
+        "handle_dap_event_state"
+      ],
+      "v_files": [
+        "debuggersession/events.v"
+      ]
+    },
+    {
+      "source_line": 1646,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "handle_dap_event",
+        "handle_dap_event_state"
+      ],
+      "v_files": [
+        "debuggersession/events.v"
+      ]
+    },
+    {
+      "source_line": 1652,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "handle_dap_event",
+        "handle_dap_event_state"
+      ],
+      "v_files": [
+        "debuggersession/events.v"
+      ]
+    },
+    {
+      "source_line": 1669,
+      "rust_name": "assert!",
+      "status": "translated",
+      "v_symbols": [
+        "fetch",
+        "fetch_state",
+        "advance_task"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1727,
+      "rust_name": "log::warn!",
+      "status": "translated",
+      "v_symbols": [
+        "request_inner",
+        "poll_request_task",
+        "request_result"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1864,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "data_access_size",
+        "map_optional_task",
+        "poll_optional_map"
+      ],
+      "v_files": [
+        "debuggersession/data.v",
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1941,
+      "rust_name": "maybe!",
+      "status": "translated",
+      "v_symbols": [
+        "read_single_page_memory",
+        "read_single_page_memory_state"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 1963,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "memory_read_fetch_page_recursive_state",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2012,
+      "rust_name": "unimplemented!",
+      "status": "translated",
+      "v_symbols": [
+        "set_ignore_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 2049,
+      "rust_name": "debug_assert!",
+      "status": "translated",
+      "v_symbols": [
+        "send_exception_breakpoints",
+        "send_exception_breakpoints_state"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 2532,
+      "rust_name": "debug_assert!",
+      "status": "translated",
+      "v_symbols": [
+        "stack_frames",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2533,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "stack_frames",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2565,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "stack_frames",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2601,
+      "rust_name": "debug_assert!",
+      "status": "translated",
+      "v_symbols": [
+        "scopes",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2602,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "scopes",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2695,
+      "rust_name": "log::debug!",
+      "status": "translated",
+      "v_symbols": [
+        "evaluate_hover_expression",
+        "poll_hover"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2888,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "evaluate",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2915,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "evaluate",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2929,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "evaluate",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 3047,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3064,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3073,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3074,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3109,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3133,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3151,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3160,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3170,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3186,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3191,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3204,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3230,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "kill_browser",
+        "kill_browser_state",
+        "poll_kill_browser"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3240,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "kill_browser",
+        "kill_browser_state",
+        "poll_kill_browser"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3278,
+      "rust_name": "log::info!",
+      "status": "translated",
+      "v_symbols": [
+        "spawn_companion",
+        "poll_spawn_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3295,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "spawn_companion",
+        "poll_spawn_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3296,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "spawn_companion",
+        "poll_spawn_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    }
+  ],
+  "closures": [
+    {
+      "source_line": 184,
+      "source_parameters": "|filename|",
+      "status": "translated",
+      "enclosing_function_line": 180,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "client_source"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 206,
+      "source_parameters": "|message|",
+      "status": "translated",
+      "enclosing_function_line": 196,
+      "ownership": "The owned message sender is retained by the typed native client callback; parent Session is consumed after obtaining the client Arc; worktree is Weak, and client/executor/sender/binary are retained in RunningMode.",
+      "v_symbols": [
+        "running_new",
+        "poll_running_new"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 212,
+      "source_parameters": "|session|",
+      "status": "translated",
+      "enclosing_function_line": 196,
+      "ownership": "The owned message sender is retained by the typed native client callback; parent Session is consumed after obtaining the client Arc; worktree is Weak, and client/executor/sender/binary are retained in RunningMode.",
+      "v_symbols": [
+        "running_new",
+        "poll_running_new"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 212,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "enclosing_function_line": 196,
+      "ownership": "The owned message sender is retained by the typed native client callback; parent Session is consumed after obtaining the client Arc; worktree is Weak, and client/executor/sender/binary are retained in RunningMode.",
+      "v_symbols": [
+        "running_new",
+        "poll_running_new"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 240,
+      "source_parameters": "|path|",
+      "status": "translated",
+      "enclosing_function_line": 237,
+      "ownership": "All direct request children are started before the background join_all collector; it retains every child until every result is ready and logs all errors without short-circuiting.",
+      "v_symbols": [
+        "running_unset_breakpoints_from_paths",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 253,
+      "source_parameters": "|res|",
+      "status": "translated",
+      "enclosing_function_line": 237,
+      "ownership": "All direct request children are started before the background join_all collector; it retains every child until every result is ready and logs all errors without short-circuiting.",
+      "v_symbols": [
+        "running_unset_breakpoints_from_paths",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 274,
+      "source_parameters": "|bp|",
+      "status": "translated",
+      "enclosing_function_line": 262,
+      "ownership": "The foreground path continuation owns its DAP child and raw-breakpoint vector and holds a weak breakpoint-store target; verified output is zipped in V, skipping absent IDs.",
+      "v_symbols": [
+        "running_send_breakpoints_from_path",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 275,
+      "source_parameters": "|breakpoint|",
+      "status": "translated",
+      "enclosing_function_line": 262,
+      "ownership": "The foreground path continuation owns its DAP child and raw-breakpoint vector and holds a weak breakpoint-store target; verified output is zipped in V, skipping absent IDs.",
+      "v_symbols": [
+        "running_send_breakpoints_from_path",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 276,
+      "source_parameters": "||",
+      "status": "translated",
+      "enclosing_function_line": 262,
+      "ownership": "The foreground path continuation owns its DAP child and raw-breakpoint vector and holds a weak breakpoint-store target; verified output is zipped in V, skipping absent IDs.",
+      "v_symbols": [
+        "running_send_breakpoints_from_path",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 285,
+      "source_parameters": "|bp|",
+      "status": "translated",
+      "enclosing_function_line": 262,
+      "ownership": "The foreground path continuation owns its DAP child and raw-breakpoint vector and holds a weak breakpoint-store target; verified output is zipped in V, skipping absent IDs.",
+      "v_symbols": [
+        "running_send_breakpoints_from_path",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 295,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "enclosing_function_line": 262,
+      "ownership": "The foreground path continuation owns its DAP child and raw-breakpoint vector and holds a weak breakpoint-store target; verified output is zipped in V, skipping absent IDs.",
+      "v_symbols": [
+        "running_send_breakpoints_from_path",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 301,
+      "source_parameters": "|(dap_bp, zed_bp)|",
+      "status": "translated",
+      "enclosing_function_line": 262,
+      "ownership": "The foreground path continuation owns its DAP child and raw-breakpoint vector and holds a weak breakpoint-store target; verified output is zipped in V, skipping absent IDs.",
+      "v_symbols": [
+        "running_send_breakpoints_from_path",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 311,
+      "source_parameters": "|this, _|",
+      "status": "translated",
+      "enclosing_function_line": 262,
+      "ownership": "The foreground path continuation owns its DAP child and raw-breakpoint vector and holds a weak breakpoint-store target; verified output is zipped in V, skipping absent IDs.",
+      "v_symbols": [
+        "running_send_breakpoints_from_path",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 329,
+      "source_parameters": "|filter|",
+      "status": "translated",
+      "enclosing_function_line": 320,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "running_send_exception_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 338,
+      "source_parameters": "|filter|",
+      "status": "translated",
+      "enclosing_function_line": 320,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "running_send_exception_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 352,
+      "source_parameters": "|this, _|",
+      "status": "translated",
+      "enclosing_function_line": 344,
+      "ownership": "Per-path foreground continuations capture each path/raw vector and weak store; the background join_all collector retains all children and builds the error map before native HashMap iteration selection.",
+      "v_symbols": [
+        "running_send_source_breakpoints",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 361,
+      "source_parameters": "|bp|",
+      "status": "translated",
+      "enclosing_function_line": 344,
+      "ownership": "Per-path foreground continuations capture each path/raw vector and weak store; the background join_all collector retains all children and builds the error map before native HashMap iteration selection.",
+      "v_symbols": [
+        "running_send_source_breakpoints",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 370,
+      "source_parameters": "|bp|",
+      "status": "translated",
+      "enclosing_function_line": 344,
+      "ownership": "Per-path foreground continuations capture each path/raw vector and weak store; the background join_all collector retains all children and builds the error map before native HashMap iteration selection.",
+      "v_symbols": [
+        "running_send_source_breakpoints",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 378,
+      "source_parameters": "|result|",
+      "status": "translated",
+      "enclosing_function_line": 344,
+      "ownership": "Per-path foreground continuations capture each path/raw vector and weak store; the background join_all collector retains all children and builds the error map before native HashMap iteration selection.",
+      "v_symbols": [
+        "running_send_source_breakpoints",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 378,
+      "source_parameters": "|e|",
+      "status": "translated",
+      "enclosing_function_line": 344,
+      "ownership": "Per-path foreground continuations capture each path/raw vector and weak store; the background join_all collector retains all children and builds the error map before native HashMap iteration selection.",
+      "v_symbols": [
+        "running_send_source_breakpoints",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 382,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "enclosing_function_line": 344,
+      "ownership": "Per-path foreground continuations capture each path/raw vector and weak store; the background join_all collector retains all children and builds the error map before native HashMap iteration selection.",
+      "v_symbols": [
+        "running_send_source_breakpoints",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 386,
+      "source_parameters": "|(dap_bp, zed_bp)|",
+      "status": "translated",
+      "enclosing_function_line": 344,
+      "ownership": "Per-path foreground continuations capture each path/raw vector and weak store; the background join_all collector retains all children and builds the error map before native HashMap iteration selection.",
+      "v_symbols": [
+        "running_send_source_breakpoints",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 397,
+      "source_parameters": "|this, _|",
+      "status": "translated",
+      "enclosing_function_line": 344,
+      "ownership": "Per-path foreground continuations capture each path/raw vector and weak store; the background join_all collector retains all children and builds the error map before native HashMap iteration selection.",
+      "v_symbols": [
+        "running_send_source_breakpoints",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 444,
+      "source_parameters": "|filters|",
+      "status": "translated",
+      "enclosing_function_line": 417,
+      "ownership": "Launch and foreground configuration are independent owned children of a background try_join frame; first error cancels the sibling. Configuration retains the client, initialized receiver, weak DAP store/worktree/session, defaults and filters. A separate foreground continuation sets is_started before propagating failure.",
+      "v_symbols": [
+        "running_initialize_sequence",
+        "poll_configuration",
+        "configure_exception_filters",
+        "report_breakpoint_errors",
+        "poll_try_join",
+        "poll_initialization",
+        "mark_started"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 456,
+      "source_parameters": "|session, cx|",
+      "status": "translated",
+      "enclosing_function_line": 417,
+      "ownership": "Launch and foreground configuration are independent owned children of a background try_join frame; first error cancels the sibling. Configuration retains the client, initialized receiver, weak DAP store/worktree/session, defaults and filters. A separate foreground continuation sets is_started before propagating failure.",
+      "v_symbols": [
+        "running_initialize_sequence",
+        "poll_configuration",
+        "configure_exception_filters",
+        "report_breakpoint_errors",
+        "poll_try_join",
+        "poll_initialization",
+        "mark_started"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 457,
+      "source_parameters": "|this, _|",
+      "status": "translated",
+      "enclosing_function_line": 417,
+      "ownership": "Launch and foreground configuration are independent owned children of a background try_join frame; first error cancels the sibling. Configuration retains the client, initialized receiver, weak DAP store/worktree/session, defaults and filters. A separate foreground continuation sets is_started before propagating failure.",
+      "v_symbols": [
+        "running_initialize_sequence",
+        "poll_configuration",
+        "configure_exception_filters",
+        "report_breakpoint_errors",
+        "poll_try_join",
+        "poll_initialization",
+        "mark_started"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 459,
+      "source_parameters": "|dap_store, _|",
+      "status": "translated",
+      "enclosing_function_line": 417,
+      "ownership": "Launch and foreground configuration are independent owned children of a background try_join frame; first error cancels the sibling. Configuration retains the client, initialized receiver, weak DAP store/worktree/session, defaults and filters. A separate foreground continuation sets is_started before propagating failure.",
+      "v_symbols": [
+        "running_initialize_sequence",
+        "poll_configuration",
+        "configure_exception_filters",
+        "report_breakpoint_errors",
+        "poll_try_join",
+        "poll_initialization",
+        "mark_started"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 467,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "enclosing_function_line": 417,
+      "ownership": "Launch and foreground configuration are independent owned children of a background try_join frame; first error cancels the sibling. Configuration retains the client, initialized receiver, weak DAP store/worktree/session, defaults and filters. A separate foreground continuation sets is_started before propagating failure.",
+      "v_symbols": [
+        "running_initialize_sequence",
+        "poll_configuration",
+        "configure_exception_filters",
+        "report_breakpoint_errors",
+        "poll_try_join",
+        "poll_initialization",
+        "mark_started"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 470,
+      "source_parameters": "|_, cx|",
+      "status": "translated",
+      "enclosing_function_line": 417,
+      "ownership": "Launch and foreground configuration are independent owned children of a background try_join frame; first error cancels the sibling. Configuration retains the client, initialized receiver, weak DAP store/worktree/session, defaults and filters. A separate foreground continuation sets is_started before propagating failure.",
+      "v_symbols": [
+        "running_initialize_sequence",
+        "poll_configuration",
+        "configure_exception_filters",
+        "report_breakpoint_errors",
+        "poll_try_join",
+        "poll_initialization",
+        "mark_started"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 498,
+      "source_parameters": "|this, _|",
+      "status": "translated",
+      "enclosing_function_line": 417,
+      "ownership": "Launch and foreground configuration are independent owned children of a background try_join frame; first error cancels the sibling. Configuration retains the client, initialized receiver, weak DAP store/worktree/session, defaults and filters. A separate foreground continuation sets is_started before propagating failure.",
+      "v_symbols": [
+        "running_initialize_sequence",
+        "poll_configuration",
+        "configure_exception_filters",
+        "report_breakpoint_errors",
+        "poll_try_join",
+        "poll_initialization",
+        "mark_started"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 499,
+      "source_parameters": "|filter|",
+      "status": "translated",
+      "enclosing_function_line": 417,
+      "ownership": "Launch and foreground configuration are independent owned children of a background try_join frame; first error cancels the sibling. Configuration retains the client, initialized receiver, weak DAP store/worktree/session, defaults and filters. A separate foreground continuation sets is_started before propagating failure.",
+      "v_symbols": [
+        "running_initialize_sequence",
+        "poll_configuration",
+        "configure_exception_filters",
+        "report_breakpoint_errors",
+        "poll_try_join",
+        "poll_initialization",
+        "mark_started"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 504,
+      "source_parameters": "|options|",
+      "status": "translated",
+      "enclosing_function_line": 417,
+      "ownership": "Launch and foreground configuration are independent owned children of a background try_join frame; first error cancels the sibling. Configuration retains the client, initialized receiver, weak DAP store/worktree/session, defaults and filters. A separate foreground continuation sets is_started before propagating failure.",
+      "v_symbols": [
+        "running_initialize_sequence",
+        "poll_configuration",
+        "configure_exception_filters",
+        "report_breakpoint_errors",
+        "poll_try_join",
+        "poll_initialization",
+        "mark_started"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 505,
+      "source_parameters": "||",
+      "status": "translated",
+      "enclosing_function_line": 417,
+      "ownership": "Launch and foreground configuration are independent owned children of a background try_join frame; first error cancels the sibling. Configuration retains the client, initialized receiver, weak DAP store/worktree/session, defaults and filters. A separate foreground continuation sets is_started before propagating failure.",
+      "v_symbols": [
+        "running_initialize_sequence",
+        "poll_configuration",
+        "configure_exception_filters",
+        "report_breakpoint_errors",
+        "poll_try_join",
+        "poll_initialization",
+        "mark_started"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 511,
+      "source_parameters": "||",
+      "status": "translated",
+      "enclosing_function_line": 417,
+      "ownership": "Launch and foreground configuration are independent owned children of a background try_join frame; first error cancels the sibling. Configuration retains the client, initialized receiver, weak DAP store/worktree/session, defaults and filters. A separate foreground continuation sets is_started before propagating failure.",
+      "v_symbols": [
+        "running_initialize_sequence",
+        "poll_configuration",
+        "configure_exception_filters",
+        "report_breakpoint_errors",
+        "poll_try_join",
+        "poll_initialization",
+        "mark_started"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 532,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 417,
+      "ownership": "Launch and foreground configuration are independent owned children of a background try_join frame; first error cancels the sibling. Configuration retains the client, initialized receiver, weak DAP store/worktree/session, defaults and filters. A separate foreground continuation sets is_started before propagating failure.",
+      "v_symbols": [
+        "running_initialize_sequence",
+        "poll_configuration",
+        "configure_exception_filters",
+        "report_breakpoint_errors",
+        "poll_try_join",
+        "poll_initialization",
+        "mark_started"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 535,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 417,
+      "ownership": "Launch and foreground configuration are independent owned children of a background try_join frame; first error cancels the sibling. Configuration retains the client, initialized receiver, weak DAP store/worktree/session, defaults and filters. A separate foreground continuation sets is_started before propagating failure.",
+      "v_symbols": [
+        "running_initialize_sequence",
+        "poll_configuration",
+        "configure_exception_filters",
+        "report_breakpoint_errors",
+        "poll_try_join",
+        "poll_initialization",
+        "mark_started"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 551,
+      "source_parameters": "|message|",
+      "status": "translated",
+      "enclosing_function_line": 548,
+      "ownership": "The reconnect future retains the original client and message-sender owner; its weak/session-independent transport callback forwards messages through the retained sender.",
+      "v_symbols": [
+        "running_reconnect_for_ssh",
+        "poll_startup"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 555,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "enclosing_function_line": 548,
+      "ownership": "The reconnect future retains the original client and message-sender owner; its weak/session-independent transport callback forwards messages through the retained sender.",
+      "v_symbols": [
+        "running_reconnect_for_ssh",
+        "poll_startup"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 666,
+      "source_parameters": "|state|",
+      "status": "translated",
+      "enclosing_function_line": 664,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "thread_states_any_stopped"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "source_line": 670,
+      "source_parameters": "|status|",
+      "status": "translated",
+      "enclosing_function_line": 664,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "thread_states_any_stopped"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "source_line": 842,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "enclosing_function_line": 829,
+      "ownership": "The detached breakpoint subscription owns its store service callback context and weak Session target; its local event switches and ignore/running guards are translated in handle_breakpoint_store_event.",
+      "v_symbols": [
+        "new_session",
+        "handle_breakpoint_store_event"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v",
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "source_line": 843,
+      "source_parameters": "|this, store, event, cx|",
+      "status": "translated",
+      "enclosing_function_line": 829,
+      "ownership": "The detached breakpoint subscription owns its store service callback context and weak Session target; its local event switches and ignore/running guards are translated in handle_breakpoint_store_event.",
+      "v_symbols": [
+        "new_session",
+        "handle_breakpoint_store_event"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v",
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "source_line": 846,
+      "source_parameters": "||",
+      "status": "translated",
+      "enclosing_function_line": 829,
+      "ownership": "The detached breakpoint subscription owns its store service callback context and weak Session target; its local event switches and ignore/running guards are translated in handle_breakpoint_store_event.",
+      "v_symbols": [
+        "new_session",
+        "handle_breakpoint_store_event"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v",
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "source_line": 856,
+      "source_parameters": "||",
+      "status": "translated",
+      "enclosing_function_line": 829,
+      "ownership": "The detached breakpoint subscription owns its store service callback context and weak Session target; its local event switches and ignore/running guards are translated in handle_breakpoint_store_event.",
+      "v_symbols": [
+        "new_session",
+        "handle_breakpoint_store_event"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v",
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "source_line": 920,
+      "source_parameters": "|this: WeakEntity<Session>, cx|",
+      "status": "translated",
+      "enclosing_function_line": 910,
+      "ownership": "The message loop owns message receiver and one-shot sender with weak Session. Boot retains binary, worktree, parent/child client construction, initialized receiver and weak DAP store; each startup child is owned through its await.",
+      "v_symbols": [
+        "boot",
+        "boot_state",
+        "poll_boot",
+        "poll_messages",
+        "running_new"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 929,
+      "source_parameters": "|session, cx|",
+      "status": "translated",
+      "enclosing_function_line": 910,
+      "ownership": "The message loop owns message receiver and one-shot sender with weak Session. Boot retains binary, worktree, parent/child client construction, initialized receiver and weak DAP store; each startup child is owned through its await.",
+      "v_symbols": [
+        "boot",
+        "boot_state",
+        "poll_boot",
+        "poll_messages",
+        "running_new"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 936,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 910,
+      "ownership": "The message loop owns message receiver and one-shot sender with weak Session. Boot retains binary, worktree, parent/child client construction, initialized receiver and weak DAP store; each startup child is owned through its await.",
+      "v_symbols": [
+        "boot",
+        "boot_state",
+        "poll_boot",
+        "poll_messages",
+        "running_new"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 954,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 910,
+      "ownership": "The message loop owns message receiver and one-shot sender with weak Session. Boot retains binary, worktree, parent/child client construction, initialized receiver and weak DAP store; each startup child is owned through its await.",
+      "v_symbols": [
+        "boot",
+        "boot_state",
+        "poll_boot",
+        "poll_messages",
+        "running_new"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 964,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 910,
+      "ownership": "The message loop owns message receiver and one-shot sender with weak Session. Boot retains binary, worktree, parent/child client construction, initialized receiver and weak DAP store; each startup child is owned through its await.",
+      "v_symbols": [
+        "boot",
+        "boot_state",
+        "poll_boot",
+        "poll_messages",
+        "running_new"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 978,
+      "source_parameters": "|session, cx|",
+      "status": "translated",
+      "enclosing_function_line": 910,
+      "ownership": "The message loop owns message receiver and one-shot sender with weak Session. Boot retains binary, worktree, parent/child client construction, initialized receiver and weak DAP store; each startup child is owned through its await.",
+      "v_symbols": [
+        "boot",
+        "boot_state",
+        "poll_boot",
+        "poll_messages",
+        "running_new"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 982,
+      "source_parameters": "|session, cx|",
+      "status": "translated",
+      "enclosing_function_line": 910,
+      "ownership": "The message loop owns message receiver and one-shot sender with weak Session. Boot retains binary, worktree, parent/child client construction, initialized receiver and weak DAP store; each startup child is owned through its await.",
+      "v_symbols": [
+        "boot",
+        "boot_state",
+        "poll_boot",
+        "poll_messages",
+        "running_new"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 988,
+      "source_parameters": "|session, cx|",
+      "status": "translated",
+      "enclosing_function_line": 910,
+      "ownership": "The message loop owns message receiver and one-shot sender with weak Session. Boot retains binary, worktree, parent/child client construction, initialized receiver and weak DAP store; each startup child is owned through its await.",
+      "v_symbols": [
+        "boot",
+        "boot_state",
+        "poll_boot",
+        "poll_messages",
+        "running_new"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 1023,
+      "source_parameters": "|session|",
+      "status": "translated",
+      "enclosing_function_line": 1020,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "parent_session_id"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "source_line": 1087,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1084,
+      "ownership": "The detached console loop owns its stream receiver and retains callback context, upgrades Session weakly per output, and deliberately emits no notify.",
+      "v_symbols": [
+        "console_output",
+        "console_output_for",
+        "poll_messages"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 1089,
+      "source_parameters": "|this, _|",
+      "status": "translated",
+      "enclosing_function_line": 1084,
+      "ownership": "The detached console loop owns its stream receiver and retains callback context, upgrades Session weakly per output, and deliberately emits no notify.",
+      "v_symbols": [
+        "console_output",
+        "console_output_for",
+        "poll_messages"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 1146,
+      "source_parameters": "|value|",
+      "status": "translated",
+      "enclosing_function_line": 1136,
+      "ownership": "Parsing/emission precedes spawning; the foreground continuation acquires the running response client on its later turn, while response I/O is background.",
+      "v_symbols": [
+        "handle_start_debugging_request",
+        "poll_terminal_request"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 1159,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1136,
+      "ownership": "Parsing/emission precedes spawning; the foreground continuation acquires the running response client on its later turn, while response I/O is background.",
+      "v_symbols": [
+        "handle_start_debugging_request",
+        "poll_terminal_request"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 1160,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1136,
+      "ownership": "Parsing/emission precedes spawning; the foreground continuation acquires the running response client on its later turn, while response I/O is background.",
+      "v_symbols": [
+        "handle_start_debugging_request",
+        "poll_terminal_request"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 1183,
+      "source_parameters": "|session, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1173,
+      "ownership": "Terminal receiver, sequence, parsed/error payload and weak Session remain in the foreground frame. Response body serialization and source StartDebugging error-command quirk are local.",
+      "v_symbols": [
+        "handle_run_in_terminal_request",
+        "poll_terminal_request"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 1198,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1173,
+      "ownership": "Terminal receiver, sequence, parsed/error payload and weak Session remain in the foreground frame. Response body serialization and source StartDebugging error-command quirk are local.",
+      "v_symbols": [
+        "handle_run_in_terminal_request",
+        "poll_terminal_request"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 1223,
+      "source_parameters": "|session, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1173,
+      "ownership": "Terminal receiver, sequence, parsed/error payload and weak Session remain in the foreground frame. Response body serialization and source StartDebugging error-command quirk are local.",
+      "v_symbols": [
+        "handle_run_in_terminal_request",
+        "poll_terminal_request"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 1225,
+      "source_parameters": "||",
+      "status": "translated",
+      "enclosing_function_line": 1173,
+      "ownership": "Terminal receiver, sequence, parsed/error payload and weak Session remain in the foreground frame. Response body serialization and source StartDebugging error-command quirk are local.",
+      "v_symbols": [
+        "handle_run_in_terminal_request",
+        "poll_terminal_request"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 1257,
+      "source_parameters": "|session, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1173,
+      "ownership": "Terminal receiver, sequence, parsed/error payload and weak Session remain in the foreground frame. Response body serialization and source StartDebugging error-command quirk are local.",
+      "v_symbols": [
+        "handle_run_in_terminal_request",
+        "poll_terminal_request"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 1281,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1270,
+      "ownership": "The initialize future retains its immutable Command and current response/reconnect child; retry awaits connection and weakly rereads the running client. Original failure survives failed target access.",
+      "v_symbols": [
+        "request_initialize",
+        "request_initialize_state",
+        "poll_initialize"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 1286,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1270,
+      "ownership": "The initialize future retains its immutable Command and current response/reconnect child; retry awaits connection and weakly rereads the running client. Original failure survives failed target access.",
+      "v_symbols": [
+        "request_initialize",
+        "request_initialize_state",
+        "poll_initialize"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 1288,
+      "source_parameters": "|running|",
+      "status": "translated",
+      "enclosing_function_line": 1270,
+      "ownership": "The initialize future retains its immutable Command and current response/reconnect child; retry awaits connection and weakly rereads the running client. Original failure survives failed target access.",
+      "v_symbols": [
+        "request_initialize",
+        "request_initialize_state",
+        "poll_initialize"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 1295,
+      "source_parameters": "|this, _|",
+      "status": "translated",
+      "enclosing_function_line": 1270,
+      "ownership": "The initialize future retains its immutable Command and current response/reconnect child; retry awaits connection and weakly rereads the running client. Original failure survives failed target access.",
+      "v_symbols": [
+        "request_initialize",
+        "request_initialize_state",
+        "poll_initialize"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 1297,
+      "source_parameters": "|running|",
+      "status": "translated",
+      "enclosing_function_line": 1270,
+      "ownership": "The initialize future retains its immutable Command and current response/reconnect child; retry awaits connection and weakly rereads the running client. Original failure survives failed target access.",
+      "v_symbols": [
+        "request_initialize",
+        "request_initialize_state",
+        "poll_initialize"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 1304,
+      "source_parameters": "|session, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1270,
+      "ownership": "The initialize future retains its immutable Command and current response/reconnect child; retry awaits connection and weakly rereads the running client. Original failure survives failed target access.",
+      "v_symbols": [
+        "request_initialize",
+        "request_initialize_state",
+        "poll_initialize"
+      ],
+      "v_files": [
+        "debuggersession/startup.v"
+      ]
+    },
+    {
+      "source_line": 1357,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1332,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "run_to_position",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 1359,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1332,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "run_to_position",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 1420,
+      "source_parameters": "|ix|",
+      "status": "translated",
+      "enclosing_function_line": 1418,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "session_state",
+        "selected_state"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "source_line": 1421,
+      "source_parameters": "||",
+      "status": "translated",
+      "enclosing_function_line": 1418,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "session_state",
+        "selected_state"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "source_line": 1448,
+      "source_parameters": "|ix|",
+      "status": "translated",
+      "enclosing_function_line": 1441,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "select_history",
+        "select_history_state"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "source_line": 1469,
+      "source_parameters": "|local|",
+      "status": "translated",
+      "enclosing_function_line": 1463,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "handle_stopped_event",
+        "handle_stopped_event_state"
+      ],
+      "v_files": [
+        "debuggersession/events.v"
+      ]
+    },
+    {
+      "source_line": 1513,
+      "source_parameters": "|_|",
+      "status": "translated",
+      "enclosing_function_line": 1463,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "handle_stopped_event",
+        "handle_stopped_event_state"
+      ],
+      "v_files": [
+        "debuggersession/events.v"
+      ]
+    },
+    {
+      "source_line": 1532,
+      "source_parameters": "|store, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1519,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "handle_dap_event",
+        "handle_dap_event_state"
+      ],
+      "v_files": [
+        "debuggersession/events.v"
+      ]
+    },
+    {
+      "source_line": 1572,
+      "source_parameters": "|category|",
+      "status": "translated",
+      "enclosing_function_line": 1519,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "handle_dap_event",
+        "handle_dap_event_state"
+      ],
+      "v_files": [
+        "debuggersession/events.v"
+      ]
+    },
+    {
+      "source_line": 1580,
+      "source_parameters": "|store, _|",
+      "status": "translated",
+      "enclosing_function_line": 1519,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "handle_dap_event",
+        "handle_dap_event_state"
+      ],
+      "v_files": [
+        "debuggersession/events.v"
+      ]
+    },
+    {
+      "source_line": 1593,
+      "source_parameters": "|other|",
+      "status": "translated",
+      "enclosing_function_line": 1519,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "handle_dap_event",
+        "handle_dap_event_state"
+      ],
+      "v_files": [
+        "debuggersession/events.v"
+      ]
+    },
+    {
+      "source_line": 1601,
+      "source_parameters": "|other|",
+      "status": "translated",
+      "enclosing_function_line": 1519,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "handle_dap_event",
+        "handle_dap_event_state"
+      ],
+      "v_files": [
+        "debuggersession/events.v"
+      ]
+    },
+    {
+      "source_line": 1620,
+      "source_parameters": "|filter|",
+      "status": "translated",
+      "enclosing_function_line": 1519,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "handle_dap_event",
+        "handle_dap_event_state"
+      ],
+      "v_files": [
+        "debuggersession/events.v"
+      ]
+    },
+    {
+      "source_line": 1626,
+      "source_parameters": "||",
+      "status": "translated",
+      "enclosing_function_line": 1519,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "handle_dap_event",
+        "handle_dap_event_state"
+      ],
+      "v_files": [
+        "debuggersession/events.v"
+      ]
+    },
+    {
+      "source_line": 1629,
+      "source_parameters": "|k, _|",
+      "status": "translated",
+      "enclosing_function_line": 1519,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "handle_dap_event",
+        "handle_dap_event_state"
+      ],
+      "v_files": [
+        "debuggersession/events.v"
+      ]
+    },
+    {
+      "source_line": 1695,
+      "source_parameters": "|this, result, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1661,
+      "ownership": "Cache keys retain concrete command identity and full equality. The foreground FnOnce callback owns its captures; a distinct background Shared wrapper awaits it. Completed entries persist; invalidation drops cache owners and cancels pending receiver/callback captures.",
+      "v_symbols": [
+        "fetch",
+        "fetch_state",
+        "advance_task"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1734,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1714,
+      "ownership": "Unsupported handling is queued on a later foreground turn. Supported DAP I/O is a separate background child, followed by weak-target foreground processing once. Missing targets yield None.",
+      "v_symbols": [
+        "request_inner",
+        "poll_request_task",
+        "request_result"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1735,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1714,
+      "ownership": "Unsupported handling is queued on a later foreground turn. Supported DAP I/O is a separate background child, followed by weak-target foreground processing once. Missing targets yield None.",
+      "v_symbols": [
+        "request_inner",
+        "poll_request_task",
+        "request_result"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1742,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1714,
+      "ownership": "Unsupported handling is queued on a later foreground turn. Supported DAP I/O is a separate background child, followed by weak-target foreground processing once. Missing targets yield None.",
+      "v_symbols": [
+        "request_inner",
+        "poll_request_task",
+        "request_result"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1744,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1714,
+      "ownership": "Unsupported handling is queued on a later foreground turn. Supported DAP I/O is a separate background child, followed by weak-target foreground processing once. Missing targets yield None.",
+      "v_symbols": [
+        "request_inner",
+        "poll_request_task",
+        "request_result"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1774,
+      "source_parameters": "|running|",
+      "status": "translated",
+      "enclosing_function_line": 1768,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "invalidate_generic",
+        "invalidate_generic_state",
+        "clear_running_memory"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1783,
+      "source_parameters": "|request_map|",
+      "status": "translated",
+      "enclosing_function_line": 1780,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "invalidate_state",
+        "invalidate_key_state"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1807,
+      "source_parameters": "|this, result, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1804,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "threads",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 1814,
+      "source_parameters": "|thread|",
+      "status": "translated",
+      "enclosing_function_line": 1804,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "threads",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 1828,
+      "source_parameters": "|thread|",
+      "status": "translated",
+      "enclosing_function_line": 1804,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "threads",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 1840,
+      "source_parameters": "|this, result, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1837,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "modules",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 1870,
+      "source_parameters": "|_, response, _|",
+      "status": "translated",
+      "enclosing_function_line": 1855,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "data_access_size",
+        "map_optional_task",
+        "poll_optional_map"
+      ],
+      "v_files": [
+        "debuggersession/data.v",
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1893,
+      "source_parameters": "|_, response, _|",
+      "status": "translated",
+      "enclosing_function_line": 1879,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "memory_reference_of_expr",
+        "map_optional_task",
+        "poll_optional_map"
+      ],
+      "v_files": [
+        "debuggersession/data.v",
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1900,
+      "source_parameters": "|reference|",
+      "status": "translated",
+      "enclosing_function_line": 1879,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "memory_reference_of_expr",
+        "map_optional_task",
+        "poll_optional_map"
+      ],
+      "v_files": [
+        "debuggersession/data.v",
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1913,
+      "source_parameters": "|this, response, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1904,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "write_memory",
+        "process_response",
+        "clear_memory"
+      ],
+      "v_files": [
+        "debuggersession/data.v",
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1967,
+      "source_parameters": "|this, memory, cx|",
+      "status": "translated",
+      "enclosing_function_line": 1948,
+      "ownership": "A single memory-page builder owner is captured by the cached request callback, retained across pending DAP work and transferred to the next conceptual page step on success. Failure calls unknown(size) without recursively rescheduling.",
+      "v_symbols": [
+        "memory_read_fetch_page_recursive_state",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2038,
+      "source_parameters": "|(filter, is_enabled)|",
+      "status": "translated",
+      "enclosing_function_line": 2033,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "send_exception_breakpoints",
+        "send_exception_breakpoints_state"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 2038,
+      "source_parameters": "||",
+      "status": "translated",
+      "enclosing_function_line": 2033,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "send_exception_breakpoints",
+        "send_exception_breakpoints_state"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 2065,
+      "source_parameters": "|state|",
+      "status": "translated",
+      "enclosing_function_line": 2060,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "send_data_breakpoints",
+        "send_data_breakpoints_state"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 2065,
+      "source_parameters": "||",
+      "status": "translated",
+      "enclosing_function_line": 2060,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "send_data_breakpoints",
+        "send_data_breakpoints_state"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 2095,
+      "source_parameters": "|this, result, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2092,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "loaded_sources",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2129,
+      "source_parameters": "|this, response, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2125,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2131,
+      "source_parameters": "|store, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2125,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2152,
+      "source_parameters": "|this, response, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2144,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2161,
+      "source_parameters": "|store, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2144,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2187,
+      "source_parameters": "|store, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2186,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "clear_active_debug_line",
+        "clear_active_debug_line_state"
+      ],
+      "v_files": [
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "source_line": 2220,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2212,
+      "ownership": "Restart begins on a later foreground turn, retains arguments and the request child, emits fallback only when required, and clears the Session-owned restart task after awaiting.",
+      "v_symbols": [
+        "restart",
+        "poll_restart"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2221,
+      "source_parameters": "|session, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2212,
+      "ownership": "Restart begins on a later foreground turn, retains arguments and the request child, emits fallback only when required, and clears the Session-owned restart task after awaiting.",
+      "v_symbols": [
+        "restart",
+        "poll_restart"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2235,
+      "source_parameters": "|_|",
+      "status": "translated",
+      "enclosing_function_line": 2212,
+      "ownership": "Restart begins on a later foreground turn, retains arguments and the request child, emits fallback only when required, and clears the Session-owned restart task after awaiting.",
+      "v_symbols": [
+        "restart",
+        "poll_restart"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2238,
+      "source_parameters": "|session, _cx|",
+      "status": "translated",
+      "enclosing_function_line": 2212,
+      "ownership": "Restart begins on a later foreground turn, retains arguments and the request child, emits fallback only when required, and clears the Session-owned restart task after awaiting.",
+      "v_symbols": [
+        "restart",
+        "poll_restart"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2288,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2245,
+      "ownership": "Shutdown mutates/announces termination synchronously, owns the terminate/disconnect child, and weakly kills the adapter after the child completes; boot cancellation drops the owned build task.",
+      "v_symbols": [
+        "shutdown",
+        "shutdown_state",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2290,
+      "source_parameters": "|this, _|",
+      "status": "translated",
+      "enclosing_function_line": 2245,
+      "ownership": "Shutdown mutates/announces termination synchronously, owns the terminate/disconnect child, and weakly kills the adapter after the child completes; boot cancellation drops the owned build task.",
+      "v_symbols": [
+        "shutdown",
+        "shutdown_state",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2303,
+      "source_parameters": "|_, result, _|",
+      "status": "translated",
+      "enclosing_function_line": 2298,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "completions",
+        "map_optional_task",
+        "poll_optional_map"
+      ],
+      "v_files": [
+        "debuggersession/data.v",
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 2308,
+      "source_parameters": "|response|",
+      "status": "translated",
+      "enclosing_function_line": 2298,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "completions",
+        "map_optional_task",
+        "poll_optional_map"
+      ],
+      "v_files": [
+        "debuggersession/data.v",
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 2383,
+      "source_parameters": "||",
+      "status": "translated",
+      "enclosing_function_line": 2365,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "step_over",
+        "step_execution",
+        "step_execution_state"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2415,
+      "source_parameters": "||",
+      "status": "translated",
+      "enclosing_function_line": 2397,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "step_in",
+        "step_execution",
+        "step_execution_state"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2447,
+      "source_parameters": "||",
+      "status": "translated",
+      "enclosing_function_line": 2429,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "step_out",
+        "step_execution",
+        "step_execution_state"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2479,
+      "source_parameters": "||",
+      "status": "translated",
+      "enclosing_function_line": 2461,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "step_back",
+        "step_execution",
+        "step_execution_state"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2513,
+      "source_parameters": "|this, stack_frames, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2494,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "stack_frames",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2518,
+      "source_parameters": "|thread|",
+      "status": "translated",
+      "enclosing_function_line": 2494,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "stack_frames",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2540,
+      "source_parameters": "|frame|",
+      "status": "translated",
+      "enclosing_function_line": 2494,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "stack_frames",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2549,
+      "source_parameters": "|frame|",
+      "status": "translated",
+      "enclosing_function_line": 2494,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "stack_frames",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2582,
+      "source_parameters": "|this, scopes, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2574,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "scopes",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2587,
+      "source_parameters": "|scope|",
+      "status": "translated",
+      "enclosing_function_line": 2574,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "scopes",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2595,
+      "source_parameters": "|stack_frame|",
+      "status": "translated",
+      "enclosing_function_line": 2574,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "scopes",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2613,
+      "source_parameters": "|frame|",
+      "status": "translated",
+      "enclosing_function_line": 2574,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "scopes",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2631,
+      "source_parameters": "|scope|",
+      "status": "translated",
+      "enclosing_function_line": 2617,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "variables_by_stack_frame_id"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2635,
+      "source_parameters": "|scope|",
+      "status": "translated",
+      "enclosing_function_line": 2617,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "variables_by_stack_frame_id"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2658,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2645,
+      "ownership": "The watcher frame owns expression and direct background request; it weakly updates once, returning a target-release error when required.",
+      "v_symbols": [
+        "add_watcher",
+        "add_watcher_state",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2661,
+      "source_parameters": "|session, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2645,
+      "ownership": "The watcher frame owns expression and direct background request; it weakly updates once, returning a target-release error when required.",
+      "v_symbols": [
+        "add_watcher",
+        "add_watcher_state",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2682,
+      "source_parameters": "|session, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2676,
+      "ownership": "Hover evaluation owns expression/frame and the current child; failure logs then constructs a Variables-context fallback using a fresh weak read.",
+      "v_symbols": [
+        "evaluate_hover_expression",
+        "poll_hover"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2683,
+      "source_parameters": "|session, _|",
+      "status": "translated",
+      "enclosing_function_line": 2676,
+      "ownership": "Hover evaluation owns expression/frame and the current child; failure logs then constructs a Variables-context fallback using a fresh weak read.",
+      "v_symbols": [
+        "evaluate_hover_expression",
+        "poll_hover"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2699,
+      "source_parameters": "|session, _|",
+      "status": "translated",
+      "enclosing_function_line": 2676,
+      "ownership": "Hover evaluation owns expression/frame and the current child; failure logs then constructs a Variables-context fallback using a fresh weak read.",
+      "v_symbols": [
+        "evaluate_hover_expression",
+        "poll_hover"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2728,
+      "source_parameters": "|session, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2714,
+      "ownership": "The cache hit clones immediately, including empty vectors. A miss owns the direct request and normalizes/caches/emits in a weak foreground update.",
+      "v_symbols": [
+        "load_hover_children",
+        "poll_hover"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2729,
+      "source_parameters": "|session, _|",
+      "status": "translated",
+      "enclosing_function_line": 2714,
+      "ownership": "The cache hit clones immediately, including empty vectors. A miss owns the direct request and normalizes/caches/emits in a weak foreground update.",
+      "v_symbols": [
+        "load_hover_children",
+        "poll_hover"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2741,
+      "source_parameters": "|session, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2714,
+      "ownership": "The cache hit clones immediately, including empty vectors. A miss owns the direct request and normalizes/caches/emits in a weak foreground update.",
+      "v_symbols": [
+        "load_hover_children",
+        "poll_hover"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2813,
+      "source_parameters": "|this, variables, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2798,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "variables",
+        "variables_state",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2845,
+      "source_parameters": "|_, response, _|",
+      "status": "translated",
+      "enclosing_function_line": 2837,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "data_breakpoint_info"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2863,
+      "source_parameters": "|this, response, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2848,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "set_variable_value",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 2904,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2878,
+      "ownership": "evaluate returns an owning cancellation-controlled Task. Input output is appended synchronously; the child DAP result then clears memory, invalidates variables and appends the response/error on a weak foreground turn.",
+      "v_symbols": [
+        "evaluate",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2906,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 2878,
+      "ownership": "evaluate returns an owning cancellation-controlled Task. Input output is appended synchronously; the child DAP result then clears memory, invalidates variables and appends the response/error on a weak foreground turn.",
+      "v_symbols": [
+        "evaluate",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 2970,
+      "source_parameters": "|_, response, _|",
+      "status": "translated",
+      "enclosing_function_line": 2947,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "evaluate_variable_value",
+        "map_optional_task",
+        "poll_optional_map"
+      ],
+      "v_files": [
+        "debuggersession/data.v",
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 2986,
+      "source_parameters": "|this, response, _|",
+      "status": "translated",
+      "enclosing_function_line": 2979,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "location",
+        "process_response"
+      ],
+      "v_files": [
+        "debuggersession/data.v"
+      ]
+    },
+    {
+      "source_line": 3022,
+      "source_parameters": "|ids|",
+      "status": "translated",
+      "enclosing_function_line": 3014,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "terminate_threads"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 3022,
+      "source_parameters": "|id|",
+      "status": "translated",
+      "enclosing_function_line": 3014,
+      "ownership": "Local borrowing/filtering/mapping/mutation is implemented by the enclosing mapped V helpers. Owned outputs are cloned independently; captured Session/Native/Command/Task values use the explicit Arc/Weak and TaskState fields rather than bare resource IDs.",
+      "v_symbols": [
+        "terminate_threads"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 3058,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "enclosing_function_line": 3041,
+      "ownership": "Distinct inner launch and outer foreground log futures retain remote/http/node/console owners. Port-forward/process/stderr/status children are owned locally until HTTP launch succeeds, then transferred to Session. Failure cancels local children. TCP attempts and 100ms timers remain distinct awaits.",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3060,
+      "source_parameters": "|client, _|",
+      "status": "translated",
+      "enclosing_function_line": 3041,
+      "ownership": "Distinct inner launch and outer foreground log futures retain remote/http/node/console owners. Port-forward/process/stderr/status children are owned locally until HTTP launch succeeds, then transferred to Session. Failure cancels local children. TCP attempts and 100ms timers remain distinct awaits.",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3084,
+      "source_parameters": "|client, _|",
+      "status": "translated",
+      "enclosing_function_line": 3041,
+      "ownership": "Distinct inner launch and outer foreground log futures retain remote/http/node/console owners. Port-forward/process/stderr/status children are owned locally until HTTP launch succeeds, then transferred to Session. Failure cancels local children. TCP attempts and 100ms timers remain distinct awaits.",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3098,
+      "source_parameters": "|this, _|",
+      "status": "translated",
+      "enclosing_function_line": 3041,
+      "ownership": "Distinct inner launch and outer foreground log futures retain remote/http/node/console owners. Port-forward/process/stderr/status children are owned locally until HTTP launch succeeds, then transferred to Session. Failure cancels local children. TCP attempts and 100ms timers remain distinct awaits.",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3101,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "enclosing_function_line": 3041,
+      "ownership": "Distinct inner launch and outer foreground log futures retain remote/http/node/console owners. Port-forward/process/stderr/status children are owned locally until HTTP launch succeeds, then transferred to Session. Failure cancels local children. TCP attempts and 100ms timers remain distinct awaits.",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3119,
+      "source_parameters": "|_|",
+      "status": "translated",
+      "enclosing_function_line": 3041,
+      "ownership": "Distinct inner launch and outer foreground log futures retain remote/http/node/console owners. Port-forward/process/stderr/status children are owned locally until HTTP launch succeeds, then transferred to Session. Failure cancels local children. TCP attempts and 100ms timers remain distinct awaits.",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3126,
+      "source_parameters": "|_|",
+      "status": "translated",
+      "enclosing_function_line": 3041,
+      "ownership": "Distinct inner launch and outer foreground log futures retain remote/http/node/console owners. Port-forward/process/stderr/status children are owned locally until HTTP launch succeeds, then transferred to Session. Failure cancels local children. TCP attempts and 100ms timers remain distinct awaits.",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3142,
+      "source_parameters": "|_|",
+      "status": "translated",
+      "enclosing_function_line": 3041,
+      "ownership": "Distinct inner launch and outer foreground log futures retain remote/http/node/console owners. Port-forward/process/stderr/status children are owned locally until HTTP launch succeeds, then transferred to Session. Failure cancels local children. TCP attempts and 100ms timers remain distinct awaits.",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3216,
+      "source_parameters": "|this, _|",
+      "status": "translated",
+      "enclosing_function_line": 3041,
+      "ownership": "Distinct inner launch and outer foreground log futures retain remote/http/node/console owners. Port-forward/process/stderr/status children are owned locally until HTTP launch succeeds, then transferred to Session. Failure cancels local children. TCP attempts and 100ms timers remain distinct awaits.",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3223,
+      "source_parameters": "|_, _|",
+      "status": "translated",
+      "enclosing_function_line": 3041,
+      "ownership": "Distinct inner launch and outer foreground log futures retain remote/http/node/console owners. Port-forward/process/stderr/status children are owned locally until HTTP launch succeeds, then transferred to Session. Failure cancels local children. TCP attempts and 100ms timers remain distinct awaits.",
+      "v_symbols": [
+        "launch_browser_for_remote_server",
+        "launch_browser_state",
+        "poll_launch_browser",
+        "create_process_watchers",
+        "poll_process_task",
+        "poll_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3237,
+      "source_parameters": "|_|",
+      "status": "translated",
+      "enclosing_function_line": 3228,
+      "ownership": "The detached foreground kill future retains its HTTP client and serialized request; transport failure propagates, while HTTP status remains ignored.",
+      "v_symbols": [
+        "kill_browser",
+        "kill_browser_state",
+        "poll_kill_browser"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3276,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "enclosing_function_line": 3267,
+      "ownership": "The foreground spawn future retains node runtime and paths through package selection and listener bind; listener owner is released before synchronous process spawn; three pipe flags are preserved.",
+      "v_symbols": [
+        "spawn_companion",
+        "poll_spawn_companion"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3346,
+      "source_parameters": "|child|",
+      "status": "translated",
+      "enclosing_function_line": 3307,
+      "ownership": "A background scan owns directory stream/node captures through enumeration and latest-version query. Foreground selection returns installed paths immediately and optionally detaches background installation; only missing installations are awaited.",
+      "v_symbols": [
+        "get_or_install_companion",
+        "poll_get_companion",
+        "poll_scan_companion",
+        "select_installed_version",
+        "finish_companion_path"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    },
+    {
+      "source_line": 3352,
+      "source_parameters": "|(_, version)|",
+      "status": "translated",
+      "enclosing_function_line": 3307,
+      "ownership": "A background scan owns directory stream/node captures through enumeration and latest-version query. Foreground selection returns installed paths immediately and optionally detaches background installation; only missing installations are awaited.",
+      "v_symbols": [
+        "get_or_install_companion",
+        "poll_get_companion",
+        "poll_scan_companion",
+        "select_installed_version",
+        "finish_companion_path"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    }
+  ],
+  "async_blocks": [
+    {
+      "source_line": 249,
+      "status": "translated",
+      "ownership": "All direct request children are started before the background join_all collector; it retains every child until every result is ready and logs all errors without short-circuiting.",
+      "v_symbols": [
+        "running_unset_breakpoints_from_paths",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 408,
+      "status": "translated",
+      "ownership": "Per-path foreground continuations capture each path/raw vector and weak store; the background join_all collector retains all children and builds the error map before native HashMap iteration selection.",
+      "v_symbols": [
+        "running_send_source_breakpoints",
+        "breakpoint_path_task",
+        "poll_breakpoints"
+      ],
+      "v_files": [
+        "debuggersession/breakpoints.v"
+      ]
+    },
+    {
+      "source_line": 573,
+      "status": "translated",
+      "ownership": "The background request owns the complete Command Arc, client Arc and eventual receiver, with conversion before/after the await. Cancellation drops the receiver/captures.",
+      "v_symbols": [
+        "direct_request",
+        "poll_command"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1040,
+      "status": "translated",
+      "ownership": "Separate owned Task frames preserve the request and post-request background continuation; await_child reads completion without executing children on a different executor.",
+      "v_symbols": [
+        "on_app_quit",
+        "termination_arguments",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 1224,
+      "status": "translated",
+      "ownership": "Terminal receiver, sequence, parsed/error payload and weak Session remain in the foreground frame. Response body serialization and source StartDebugging error-command quirk are local.",
+      "v_symbols": [
+        "handle_run_in_terminal_request",
+        "poll_terminal_request"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 1404,
+      "status": "translated",
+      "ownership": "Separate owned Task frames preserve the request and post-request background continuation; await_child reads completion without executing children on a different executor.",
+      "v_symbols": [
+        "respond_to_client",
+        "respond_to_client_state",
+        "poll_session_task"
+      ],
+      "v_files": [
+        "debuggersession/control.v"
+      ]
+    },
+    {
+      "source_line": 1703,
+      "status": "translated",
+      "ownership": "Cache keys retain concrete command identity and full equality. The foreground FnOnce callback owns its captures; a distinct background Shared wrapper awaits it. Completed entries persist; invalidation drops cache owners and cancels pending receiver/callback captures.",
+      "v_symbols": [
+        "fetch",
+        "fetch_state",
+        "advance_task"
+      ],
+      "v_files": [
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1873,
+      "status": "translated",
+      "ownership": "Separate owned Task frames preserve the request and post-request background continuation; await_child reads completion without executing children on a different executor.",
+      "v_symbols": [
+        "data_access_size",
+        "map_optional_task",
+        "poll_optional_map"
+      ],
+      "v_files": [
+        "debuggersession/data.v",
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1896,
+      "status": "translated",
+      "ownership": "Separate owned Task frames preserve the request and post-request background continuation; await_child reads completion without executing children on a different executor.",
+      "v_symbols": [
+        "memory_reference_of_expr",
+        "map_optional_task",
+        "poll_optional_map"
+      ],
+      "v_files": [
+        "debuggersession/data.v",
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 2305,
+      "status": "translated",
+      "ownership": "Separate owned Task frames preserve the request and post-request background continuation; await_child reads completion without executing children on a different executor.",
+      "v_symbols": [
+        "completions",
+        "map_optional_task",
+        "poll_optional_map"
+      ],
+      "v_files": [
+        "debuggersession/data.v",
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 2973,
+      "status": "translated",
+      "ownership": "Separate owned Task frames preserve the request and post-request background continuation; await_child reads completion without executing children on a different executor.",
+      "v_symbols": [
+        "evaluate_variable_value",
+        "map_optional_task",
+        "poll_optional_map"
+      ],
+      "v_files": [
+        "debuggersession/data.v",
+        "debuggersession/tasks.v"
+      ]
+    },
+    {
+      "source_line": 3332,
+      "status": "translated",
+      "ownership": "A background scan owns directory stream/node captures through enumeration and latest-version query. Foreground selection returns installed paths immediately and optionally detaches background installation; only missing installations are awaited.",
+      "v_symbols": [
+        "get_or_install_companion",
+        "poll_get_companion",
+        "poll_scan_companion",
+        "select_installed_version",
+        "finish_companion_path"
+      ],
+      "v_files": [
+        "debuggersession/companion.v"
+      ]
+    }
+  ],
+  "derives": [
+    {
+      "source_line": 73,
+      "rust_type": "ThreadId",
+      "traits": [
+        "Debug",
+        "Copy",
+        "Clone",
+        "Hash",
+        "PartialEq",
+        "PartialOrd",
+        "Ord",
+        "Eq"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "thread_id_from",
+        "thread_id_debug",
+        "thread_id_hash",
+        "thread_id_equal",
+        "thread_id_compare"
+      ],
+      "v_files": [
+        "debuggersession/derives.v",
+        "debuggersession/state.v"
+      ]
+    },
+    {
+      "source_line": 83,
+      "rust_type": "StackFrame",
+      "traits": [
+        "Clone",
+        "Debug"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "stack_frame_clone",
+        "stack_frame_debug"
+      ],
+      "v_files": [
+        "debuggersession/derives.v"
+      ]
+    },
+    {
+      "source_line": 98,
+      "rust_type": "ThreadStatus",
+      "traits": [
+        "Copy",
+        "Clone",
+        "Debug",
+        "Default",
+        "PartialEq",
+        "Eq"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "thread_status_default",
+        "thread_status_debug",
+        "thread_status_equal"
+      ],
+      "v_files": [
+        "debuggersession/derives.v"
+      ]
+    },
+    {
+      "source_line": 120,
+      "rust_type": "Thread",
+      "traits": [
+        "Debug",
+        "Clone"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "thread_clone",
+        "thread_debug"
+      ],
+      "v_files": [
+        "debuggersession/derives.v"
+      ]
+    },
+    {
+      "source_line": 139,
+      "rust_type": "Watcher",
+      "traits": [
+        "Debug",
+        "Clone",
+        "PartialEq"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "watcher_clone",
+        "watcher_debug",
+        "watcher_equal"
+      ],
+      "v_files": [
+        "debuggersession/derives.v"
+      ]
+    },
+    {
+      "source_line": 147,
+      "rust_type": "DataBreakpointState",
+      "traits": [
+        "Debug",
+        "Clone",
+        "PartialEq"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "data_breakpoint_state_clone",
+        "data_breakpoint_state_debug",
+        "data_breakpoint_state_equal"
+      ],
+      "v_files": [
+        "debuggersession/derives.v"
+      ]
+    },
+    {
+      "source_line": 162,
+      "rust_type": "RunningMode",
+      "traits": [
+        "Clone"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "running_mode_clone"
+      ],
+      "v_files": [
+        "debuggersession/derives.v"
+      ]
+    },
+    {
+      "source_line": 174,
+      "rust_type": "SessionQuirks",
+      "traits": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "PartialEq",
+        "Eq",
+        "Default"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "session_quirks_default",
+        "session_quirks_equal",
+        "session_quirks_debug"
+      ],
+      "v_files": [
+        "debuggersession/derives.v"
+      ]
+    },
+    {
+      "source_line": 610,
+      "rust_type": "ThreadStates",
+      "traits": [
+        "Default"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "thread_states_default"
+      ],
+      "v_files": [
+        "debuggersession/derives.v"
+      ]
+    },
+    {
+      "source_line": 675,
+      "rust_type": "SessionSnapshot",
+      "traits": [
+        "Default"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "session_snapshot_default"
+      ],
+      "v_files": [
+        "debuggersession/derives.v"
+      ]
+    },
+    {
+      "source_line": 688,
+      "rust_type": "OutputToken",
+      "traits": [
+        "Copy",
+        "Clone",
+        "Default",
+        "Debug",
+        "PartialEq",
+        "PartialOrd",
+        "Eq",
+        "Ord"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "output_token_default",
+        "output_token_debug",
+        "output_token_equal",
+        "output_token_compare"
+      ],
+      "v_files": [
+        "debuggersession/derives.v"
+      ]
+    },
+    {
+      "source_line": 768,
+      "rust_type": "CompletionsQuery",
+      "traits": [
+        "Debug",
+        "Clone",
+        "Hash",
+        "PartialEq",
+        "Eq"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "completions_query_clone",
+        "completions_query_debug",
+        "completions_query_hash",
+        "completions_query_equal"
+      ],
+      "v_files": [
+        "debuggersession/derives.v"
+      ]
+    },
+    {
+      "source_line": 792,
+      "rust_type": "SessionEvent",
+      "traits": [
+        "Debug"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "session_event_debug"
+      ],
+      "v_files": [
+        "debuggersession/derives.v"
+      ]
+    },
+    {
+      "source_line": 812,
+      "rust_type": "SessionStateEvent",
+      "traits": [
+        "Clone",
+        "Debug",
+        "PartialEq",
+        "Eq"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "state_event_clone",
+        "state_event_debug",
+        "state_event_equal"
+      ],
+      "v_files": [
+        "debuggersession/derives.v"
+      ]
+    },
+    {
+      "source_line": 3252,
+      "rust_type": "LaunchBrowserInCompanionParams",
+      "traits": [
+        "Serialize",
+        "Deserialize",
+        "Debug"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "serialize_launch_browser",
+        "parse_launch_browser",
+        "launch_browser_debug",
+        "json_map_value",
+        "ordered_string_keys"
+      ],
+      "v_files": [
+        "debuggersession/derives.v",
+        "debuggersession/serialization.v"
+      ]
+    },
+    {
+      "source_line": 3261,
+      "rust_type": "KillCompanionBrowserParams",
+      "traits": [
+        "Serialize",
+        "Deserialize",
+        "Debug"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "serialize_kill_browser",
+        "parse_kill_browser",
+        "kill_browser_debug"
+      ],
+      "v_files": [
+        "debuggersession/derives.v",
+        "debuggersession/serialization.v"
+      ]
+    }
+  ],
+  "native_ownership": {
+    "v_symbols": [
+      "new_native",
+      "clone_native",
+      "retain_native",
+      "retain_reply",
+      "call_owned",
+      "upgrade_native",
+      "downgrade_native",
+      "release_native",
+      "Session.clone",
+      "Task.clone",
+      "Command.clone",
+      "WeakSession.clone",
+      "WeakTask.clone",
+      "drop_session_core",
+      "drop_task_core",
+      "new_task",
+      "poll_task",
+      "finish_task",
+      "await_request",
+      "poll_awaited_request",
+      "poll_receiver",
+      "source_executor",
+      "task_executor"
+    ],
+    "v_files": [
+      "debuggersession/ownership.v",
+      "debuggersession/tasks.v"
+    ]
+  },
+  "serde_attributes": [
+    {
+      "source_line": 3253,
+      "behavior": "camelCase serverPort/params; flattened other map, exact unsigned u16; JSON Value decoding/encoding are typed standard-library leaves with ordered fields."
+    },
+    {
+      "source_line": 3257,
+      "behavior": "Flatten unknown entries into other; serialize declared serverPort and params before flattened map entries using native HashMap iteration order."
+    },
+    {
+      "source_line": 3262,
+      "behavior": "camelCase launchId with full u64; required field, ignored unknown object fields, and one-element struct sequence support."
+    }
+  ],
+  "ownership_adaptations": {
+    "mode": "Actual pinned V -ownership, recursively owned aggregates, original-identity sync.arc Arc/Weak and retained callback-context parents. No compiler edits or unsafe bypasses.",
+    "tasks": "Weak enqueue plus explicit foreground/background Task frames; detached registry owns tasks; child awaits read results only. Cancellation drops receivers and captures; completion clears non-result captures. Native returned owners retain callback context independently.",
+    "collections": "Ordered vectors plus maps preserve IndexMap order; sorted keys preserve BTreeMap order. Native exact leaves supply Rust HashMap error/JSON iteration and HashSet output order. Linear cache lookup preserves full Eq/type identity with O(n) lookup instead of hashing.",
+    "borrowed_getters": "Owned retained snapshots replace Rust borrowed Option/slice returns where the pinned compiler cannot safely enforce a returned lifetime. No unchecked view escapes locks.",
+    "external": "Missing GPUI/DAP/breakpoint/memory/remote/node/http/native standard-library leaves are explicit typed adapters. Source-local decisions and continuation logic remain V. Missing adapters fail."
+  }
+}

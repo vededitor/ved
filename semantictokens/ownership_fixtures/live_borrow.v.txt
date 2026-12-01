@@ -1,0 +1,9 @@
+module main
+import semantictokens
+fn release(_ semantictokens.NativeKind, _ u64) {}
+fn main() {
+	owner := semantictokens.new_native(1, .project, release)
+	borrow := &owner
+	semantictokens.consume_native(owner) // expected ownership error
+	println(borrow.id)
+}

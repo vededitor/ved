@@ -1,0 +1,73 @@
+module main
+import debuggersession
+struct Counts { mut: released [5]int order []u64 }
+__global counts Counts
+fn release(kind debuggersession.NativeKind, id u64) {
+    assert counts.released[id] == 0
+    if kind != .service {
+        parent := if id == 2 { 1 } else { 3 }
+        assert counts.released[parent] == 0
+    }
+    counts.released[id]++
+    counts.order << id
+}
+fn escaped_native() debuggersession.Native {
+    service := debuggersession.new_native(1, .service, release)
+    child := debuggersession.new_native(2, .client, release)
+    weak := debuggersession.downgrade_native(&child)
+    retained := debuggersession.retain_native(&child, &service)
+    debuggersession.consume_native(service)
+    debuggersession.consume_native(child)
+    assert counts.released[1] == 0
+    upgraded := debuggersession.upgrade_native(&weak)
+    assert upgraded.values.len == 1
+    assert debuggersession.native_count(&retained) == 2
+    return debuggersession.clone_native(&retained)
+}
+fn escaped_task() debuggersession.Task {
+    service := debuggersession.new_native(3, .service, release)
+    child := debuggersession.new_native(4, .client, release)
+    retained := debuggersession.retain_native(&child, &service)
+    host := debuggersession.Host{owners: [debuggersession.clone_native(&service)], context_id: 3}
+    result := debuggersession.Outcome{ready: true, reply: debuggersession.Reply{handles: [debuggersession.clone_native(&retained)]}}
+    return debuggersession.ready_task(&host, result)
+}
+fn borrowed(value &debuggersession.Native) u64 { return value.id }
+fn consume_command(value debuggersession.Command) { _ = debuggersession.command_kind(&value) }
+fn native_control() {
+    owner := escaped_native()
+    assert borrowed(&owner) == 2
+    weak := debuggersession.downgrade_native(&owner)
+    cloned := debuggersession.clone_native(&owner)
+    debuggersession.consume_native(owner)
+    assert counts.released[1] == 0 && counts.released[2] == 0
+    debuggersession.consume_native(cloned)
+    assert counts.released[1] == 1 && counts.released[2] == 1
+    expired := debuggersession.upgrade_native(&weak)
+    assert expired.values.len == 0
+}
+fn task_control() {
+    task := escaped_task()
+    weak := debuggersession.downgrade_task(&task)
+    cloned := task.clone()
+    assert debuggersession.task_count(&task) == 2
+    debuggersession.consume_task(task)
+    assert counts.released[3] == 0 && counts.released[4] == 0
+    outcome := debuggersession.task_outcome(&cloned)
+    assert outcome.ready && outcome.reply.handles.len == 1
+    debuggersession.consume_task(cloned)
+    expired := debuggersession.upgrade_task(&weak)
+    assert expired.values.len == 0
+    assert counts.released[3] == 0 && counts.released[4] == 0
+}
+fn main() {
+    native_control()
+    task_control()
+    command := debuggersession.new_command(.threads, debuggersession.Arguments{}, true)
+    copied := command.clone()
+    consume_command(command)
+    assert debuggersession.command_kind(&copied) == .threads
+    assert counts.order == [u64(2), 1, 4, 3]
+    for id in 1 .. 5 { assert counts.released[id] == 1 }
+    println('debuggersession ownership positive: clone/borrow, original weak identity, escaped callback context and task result ownership; 4 acquisitions / 4 final releases')
+}

@@ -1,0 +1,1416 @@
+{
+  "file": "crates/project/src/debugger/session.rs",
+  "production_last_line": 3381,
+  "functions": [
+    {
+      "rust_owner": "impl From<i64> for ThreadId",
+      "rust_name": "from",
+      "source_line": 78,
+      "end_line": 80,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<dap::StackFrame> for StackFrame",
+      "rust_name": "from",
+      "source_line": 90,
+      "end_line": 95,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadStatus",
+      "rust_name": "label",
+      "source_line": 109,
+      "end_line": 117,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<dap::Thread> for Thread",
+      "rust_name": "from",
+      "source_line": 129,
+      "end_line": 136,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "client_source",
+      "source_line": 180,
+      "end_line": 193,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RunningMode",
+      "rust_name": "new",
+      "source_line": 196,
+      "end_line": 231,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RunningMode",
+      "rust_name": "worktree",
+      "source_line": 233,
+      "end_line": 235,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RunningMode",
+      "rust_name": "unset_breakpoints_from_paths",
+      "source_line": 237,
+      "end_line": 260,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RunningMode",
+      "rust_name": "send_breakpoints_from_path",
+      "source_line": 262,
+      "end_line": 318,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RunningMode",
+      "rust_name": "send_exception_breakpoints",
+      "source_line": 320,
+      "end_line": 342,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RunningMode",
+      "rust_name": "send_source_breakpoints",
+      "source_line": 344,
+      "end_line": 415,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RunningMode",
+      "rust_name": "initialize_sequence",
+      "source_line": 417,
+      "end_line": 546,
+      "test_only": false,
+      "body_comments": [
+        "// Of relevance: https://github.com/microsoft/vscode/issues/4902#issuecomment-368583522",
+        "// From spec (on initialization sequence):",
+        "// client sends a setExceptionBreakpoints request if one or more exceptionBreakpointFilters have been defined (or if supportsConfigurationDoneRequest is not true)",
+        "//",
+        "// Thus we should send setExceptionBreakpoints even if `exceptionFilters` variable is empty (as long as there were some options in the first place)."
+      ]
+    },
+    {
+      "rust_owner": "impl RunningMode",
+      "rust_name": "reconnect_for_ssh",
+      "source_line": 548,
+      "end_line": 562,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RunningMode",
+      "rust_name": "request",
+      "source_line": 564,
+      "end_line": 578,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SessionState",
+      "rust_name": "request_dap",
+      "source_line": 582,
+      "end_line": 593,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SessionState",
+      "rust_name": "has_ever_stopped",
+      "source_line": 595,
+      "end_line": 601,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SessionState",
+      "rust_name": "stopped",
+      "source_line": 603,
+      "end_line": 607,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "stop_all_threads",
+      "source_line": 617,
+      "end_line": 620,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "exit_all_threads",
+      "source_line": 622,
+      "end_line": 625,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "continue_all_threads",
+      "source_line": 627,
+      "end_line": 630,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "stop_thread",
+      "source_line": 632,
+      "end_line": 635,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "continue_thread",
+      "source_line": 637,
+      "end_line": 640,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "process_step",
+      "source_line": 642,
+      "end_line": 645,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "thread_status",
+      "source_line": 647,
+      "end_line": 650,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "thread_state",
+      "source_line": 652,
+      "end_line": 657,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "exit_thread",
+      "source_line": 659,
+      "end_line": 662,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ThreadStates",
+      "rust_name": "any_stopped_thread",
+      "source_line": 664,
+      "end_line": 671,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "trait CacheableCommand: Any + Send + Sync",
+      "rust_name": "dyn_eq",
+      "source_line": 723,
+      "end_line": 723,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "trait CacheableCommand: Any + Send + Sync",
+      "rust_name": "dyn_hash",
+      "source_line": 724,
+      "end_line": 724,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "trait CacheableCommand: Any + Send + Sync",
+      "rust_name": "as_any_arc",
+      "source_line": 725,
+      "end_line": 725,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl<T> CacheableCommand for T\nwhere\n    T: LocalDapCommand + PartialEq + Eq + Hash,",
+      "rust_name": "dyn_eq",
+      "source_line": 732,
+      "end_line": 734,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T> CacheableCommand for T\nwhere\n    T: LocalDapCommand + PartialEq + Eq + Hash,",
+      "rust_name": "dyn_hash",
+      "source_line": 736,
+      "end_line": 738,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T> CacheableCommand for T\nwhere\n    T: LocalDapCommand + PartialEq + Eq + Hash,",
+      "rust_name": "as_any_arc",
+      "source_line": 740,
+      "end_line": 742,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<T: LocalDapCommand + PartialEq + Eq + Hash> From<T> for RequestSlot",
+      "rust_name": "from",
+      "source_line": 748,
+      "end_line": 750,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PartialEq for RequestSlot",
+      "rust_name": "eq",
+      "source_line": 754,
+      "end_line": 756,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Hash for RequestSlot",
+      "rust_name": "hash",
+      "source_line": 762,
+      "end_line": 765,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl CompletionsQuery",
+      "rust_name": "new",
+      "source_line": 777,
+      "end_line": 789,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "new",
+      "source_line": 829,
+      "end_line": 897,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "task_context",
+      "source_line": 899,
+      "end_line": 901,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "worktree",
+      "source_line": 903,
+      "end_line": 908,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "boot",
+      "source_line": 910,
+      "end_line": 1002,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "session_id",
+      "source_line": 1004,
+      "end_line": 1006,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "child_session_ids",
+      "source_line": 1008,
+      "end_line": 1010,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "add_child_session_id",
+      "source_line": 1012,
+      "end_line": 1014,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "remove_child_session_id",
+      "source_line": 1016,
+      "end_line": 1018,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "parent_id",
+      "source_line": 1020,
+      "end_line": 1024,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "parent_session",
+      "source_line": 1026,
+      "end_line": 1028,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "on_app_quit",
+      "source_line": 1030,
+      "end_line": 1059,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "capabilities",
+      "source_line": 1061,
+      "end_line": 1063,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "binary",
+      "source_line": 1065,
+      "end_line": 1070,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "adapter",
+      "source_line": 1072,
+      "end_line": 1074,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "label",
+      "source_line": 1076,
+      "end_line": 1078,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "is_terminated",
+      "source_line": 1080,
+      "end_line": 1082,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "console_output",
+      "source_line": 1084,
+      "end_line": 1109,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "is_started",
+      "source_line": 1111,
+      "end_line": 1116,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "is_building",
+      "source_line": 1118,
+      "end_line": 1120,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "as_running_mut",
+      "source_line": 1122,
+      "end_line": 1127,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "as_running",
+      "source_line": 1129,
+      "end_line": 1134,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "handle_start_debugging_request",
+      "source_line": 1136,
+      "end_line": 1171,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "handle_run_in_terminal_request",
+      "source_line": 1173,
+      "end_line": 1268,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "request_initialize",
+      "source_line": 1270,
+      "end_line": 1314,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "initialize_sequence",
+      "source_line": 1316,
+      "end_line": 1330,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "run_to_position",
+      "source_line": 1332,
+      "end_line": 1367,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "has_new_output",
+      "source_line": 1369,
+      "end_line": 1371,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "output",
+      "source_line": 1373,
+      "end_line": 1389,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "respond_to_client",
+      "source_line": 1391,
+      "end_line": 1416,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "session_state",
+      "source_line": 1418,
+      "end_line": 1422,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "push_to_history",
+      "source_line": 1424,
+      "end_line": 1435,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "historic_snapshots",
+      "source_line": 1437,
+      "end_line": 1439,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "select_historic_snapshot",
+      "source_line": 1441,
+      "end_line": 1457,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "active_snapshot_index",
+      "source_line": 1459,
+      "end_line": 1461,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "handle_stopped_event",
+      "source_line": 1463,
+      "end_line": 1517,
+      "test_only": false,
+      "body_comments": [
+        "// todo(debugger): Find a clean way to get around the clone",
+        "// Event if we stopped all threads we still need to insert the thread_id",
+        "// to our own data"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "handle_dap_event",
+      "source_line": 1519,
+      "end_line": 1659,
+      "test_only": false,
+      "body_comments": [
+        "// DAP defines an omitted `allThreadsContinued` as `true`.",
+        "// todo(debugger): We should be able to get away with only invalidating generic if all threads were continued",
+        "// todo(debugger): We should only send the invalidate command to downstream clients.",
+        "// self.invalidate_state(&ModulesCommand.into());",
+        "// The adapter might've enabled new exception breakpoints (or disabled existing ones).",
+        "// Remove the ones that no longer exist."
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "fetch",
+      "source_line": 1661,
+      "end_line": 1712,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "request_inner",
+      "source_line": 1714,
+      "end_line": 1748,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "request",
+      "source_line": 1750,
+      "end_line": 1762,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "invalidate_command_type",
+      "source_line": 1764,
+      "end_line": 1766,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "invalidate_generic",
+      "source_line": 1768,
+      "end_line": 1778,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "invalidate_state",
+      "source_line": 1780,
+      "end_line": 1786,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "push_output",
+      "source_line": 1788,
+      "end_line": 1794,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "any_stopped_thread",
+      "source_line": 1796,
+      "end_line": 1798,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "thread_status",
+      "source_line": 1800,
+      "end_line": 1802,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "threads",
+      "source_line": 1804,
+      "end_line": 1835,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "modules",
+      "source_line": 1837,
+      "end_line": 1853,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "data_access_size",
+      "source_line": 1855,
+      "end_line": 1877,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "memory_reference_of_expr",
+      "source_line": 1879,
+      "end_line": 1902,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "write_memory",
+      "source_line": 1904,
+      "end_line": 1923,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "read_memory",
+      "source_line": 1924,
+      "end_line": 1938,
+      "test_only": false,
+      "body_comments": [
+        "// This function is a bit more involved when it comes to fetching data.",
+        "// Since we attempt to read memory in pages, we need to account for some parts",
+        "// of memory being unreadable. Therefore, we start off by fetching a page per request.",
+        "// In case that fails, we try to re-fetch smaller regions until we have the full range."
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "read_single_page_memory",
+      "source_line": 1940,
+      "end_line": 1947,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "memory_read_fetch_page_recursive",
+      "source_line": 1948,
+      "end_line": 1984,
+      "test_only": false,
+      "body_comments": [
+        "// We're done fetching. Let's grab the page and insert it into our memory store.",
+        "// This is the recursive bit: if we're not yet done with",
+        "// the whole page, we'll kick off a new request with smaller range.",
+        "// Note that this function is recursive only conceptually;",
+        "// since it kicks off a new request with callback, we don't need to worry about stack overflow."
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "ignore_breakpoints",
+      "source_line": 1986,
+      "end_line": 1988,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "toggle_ignore_breakpoints",
+      "source_line": 1990,
+      "end_line": 1995,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "set_ignore_breakpoints",
+      "source_line": 1997,
+      "end_line": 2014,
+      "test_only": false,
+      "body_comments": [
+        "// todo(debugger): We need to propagate this change to downstream sessions and send a message to upstream sessions"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "data_breakpoints",
+      "source_line": 2016,
+      "end_line": 2018,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "exception_breakpoints",
+      "source_line": 2020,
+      "end_line": 2024,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "toggle_exception_breakpoint",
+      "source_line": 2026,
+      "end_line": 2031,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "send_exception_breakpoints",
+      "source_line": 2033,
+      "end_line": 2051,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "toggle_data_breakpoint",
+      "source_line": 2053,
+      "end_line": 2058,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "send_data_breakpoints",
+      "source_line": 2060,
+      "end_line": 2070,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "create_data_breakpoint",
+      "source_line": 2072,
+      "end_line": 2090,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "loaded_sources",
+      "source_line": 2092,
+      "end_line": 2106,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "fallback_to_manual_restart",
+      "source_line": 2108,
+      "end_line": 2118,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "empty_response",
+      "source_line": 2120,
+      "end_line": 2123,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "on_step_response",
+      "source_line": 2125,
+      "end_line": 2142,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "on_continue_response",
+      "source_line": 2144,
+      "end_line": 2174,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "clear_active_debug_line_response",
+      "source_line": 2176,
+      "end_line": 2184,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "clear_active_debug_line",
+      "source_line": 2186,
+      "end_line": 2190,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "pause_thread",
+      "source_line": 2192,
+      "end_line": 2201,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "restart_stack_frame",
+      "source_line": 2203,
+      "end_line": 2210,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "restart",
+      "source_line": 2212,
+      "end_line": 2243,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "shutdown",
+      "source_line": 2245,
+      "end_line": 2296,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "completions",
+      "source_line": 2298,
+      "end_line": 2312,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "continue_program",
+      "source_line": 2314,
+      "end_line": 2316,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "continue_thread",
+      "source_line": 2318,
+      "end_line": 2328,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "continue_execution",
+      "source_line": 2330,
+      "end_line": 2352,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "adapter_client",
+      "source_line": 2354,
+      "end_line": 2359,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "has_ever_stopped",
+      "source_line": 2361,
+      "end_line": 2363,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "step_over",
+      "source_line": 2365,
+      "end_line": 2395,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "step_in",
+      "source_line": 2397,
+      "end_line": 2427,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "step_out",
+      "source_line": 2429,
+      "end_line": 2459,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "step_back",
+      "source_line": 2461,
+      "end_line": 2492,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "stack_frames",
+      "source_line": 2494,
+      "end_line": 2572,
+      "test_only": false,
+      "body_comments": [
+        "// ^ todo(debugger): We need a better way to check that we're not querying stale data",
+        "// We could still be using an old thread id and have sent a new thread's request",
+        "// This isn't the biggest concern right now because it hasn't caused any issues outside of tests",
+        "// But it very well could cause a minor bug in the future that is hard to track down",
+        "// Workaround for JavaScript debug adapter sending out \"fake\" stack frames for delineating await points. This is fine,",
+        "// except that they always use an id of 0 for it, which collides with other (valid) stack frames."
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "scopes",
+      "source_line": 2574,
+      "end_line": 2615,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "variables_by_stack_frame_id",
+      "source_line": 2617,
+      "end_line": 2639,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "watchers",
+      "source_line": 2641,
+      "end_line": 2643,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "add_watcher",
+      "source_line": 2645,
+      "end_line": 2674,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "evaluate_hover_expression",
+      "source_line": 2676,
+      "end_line": 2712,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "load_hover_children",
+      "source_line": 2714,
+      "end_line": 2753,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "normalize_variables",
+      "source_line": 2755,
+      "end_line": 2785,
+      "test_only": false,
+      "body_comments": [
+        "// Debugpy returns Python repr() escaping for string variables."
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "refresh_watchers",
+      "source_line": 2787,
+      "end_line": 2792,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "remove_watcher",
+      "source_line": 2794,
+      "end_line": 2796,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "variables",
+      "source_line": 2798,
+      "end_line": 2835,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "data_breakpoint_info",
+      "source_line": 2837,
+      "end_line": 2846,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "set_variable_value",
+      "source_line": 2848,
+      "end_line": 2876,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "evaluate",
+      "source_line": 2878,
+      "end_line": 2945,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "evaluate_variable_value",
+      "source_line": 2947,
+      "end_line": 2977,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "location",
+      "source_line": 2979,
+      "end_line": 2995,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "is_attached",
+      "source_line": 2997,
+      "end_line": 3002,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "disconnect_client",
+      "source_line": 3004,
+      "end_line": 3012,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "terminate_threads",
+      "source_line": 3014,
+      "end_line": 3031,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "thread_state",
+      "source_line": 3033,
+      "end_line": 3035,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "quirks",
+      "source_line": 3037,
+      "end_line": 3039,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "launch_browser_for_remote_server",
+      "source_line": 3041,
+      "end_line": 3226,
+      "test_only": false,
+      "body_comments": [
+        "// TODO pass wslInfo as needed"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "kill_browser",
+      "source_line": 3228,
+      "end_line": 3249,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "spawn_companion",
+      "source_line": 3267,
+      "end_line": 3305,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_or_install_companion",
+      "source_line": 3307,
+      "end_line": 3381,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "install_latest_version",
+      "source_line": 3310,
+      "end_line": 3325,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Represents a session that is building/initializing",
+      "line": 155
+    },
+    {
+      "text": "/// even if a session doesn't have a pre build task this state",
+      "line": 156
+    },
+    {
+      "text": "/// is used to run all the async tasks that are required to start the session",
+      "line": 157
+    },
+    {
+      "text": "// Of relevance: https://github.com/microsoft/vscode/issues/4902#issuecomment-368583522",
+      "line": 426
+    },
+    {
+      "text": "// From spec (on initialization sequence):",
+      "line": 437
+    },
+    {
+      "text": "// client sends a setExceptionBreakpoints request if one or more exceptionBreakpointFilters have been defined (or if supportsConfigurationDoneRequest is not true)",
+      "line": 438
+    },
+    {
+      "text": "//",
+      "line": 439
+    },
+    {
+      "text": "// Thus we should send setExceptionBreakpoints even if `exceptionFilters` variable is empty (as long as there were some options in the first place).",
+      "line": 440
+    },
+    {
+      "text": "/// Did this debug session stop at least once?",
+      "line": 595
+    },
+    {
+      "text": "// TODO(debugger): Wrap dap types with reference counting so the UI doesn't have to clone them on refresh",
+      "line": 674
+    },
+    {
+      "text": "/// Represents a current state of a single debug adapter and provides ways to mutate it.",
+      "line": 690
+    },
+    {
+      "text": "// local session will send breakpoint updates to DAP for all new breakpoints",
+      "line": 825
+    },
+    {
+      "text": "// remote side will only send breakpoint updates when it is a breakpoint created by that peer",
+      "line": 826
+    },
+    {
+      "text": "// BreakpointStore notifies session on breakpoint changes",
+      "line": 827
+    },
+    {
+      "text": "// todo(debugger): Find a clean way to get around the clone",
+      "line": 1467
+    },
+    {
+      "text": "// Event if we stopped all threads we still need to insert the thread_id",
+      "line": 1489
+    },
+    {
+      "text": "// to our own data",
+      "line": 1490
+    },
+    {
+      "text": "// DAP defines an omitted `allThreadsContinued` as `true`.",
+      "line": 1529
+    },
+    {
+      "text": "// todo(debugger): We should be able to get away with only invalidating generic if all threads were continued",
+      "line": 1540
+    },
+    {
+      "text": "// todo(debugger): We should only send the invalidate command to downstream clients.",
+      "line": 1605
+    },
+    {
+      "text": "// self.invalidate_state(&ModulesCommand.into());",
+      "line": 1606
+    },
+    {
+      "text": "// The adapter might've enabled new exception breakpoints (or disabled existing ones).",
+      "line": 1614
+    },
+    {
+      "text": "// Remove the ones that no longer exist.",
+      "line": 1634
+    },
+    {
+      "text": "/// Ensure that there's a request in flight for the given command, and if not, send it. Use this to run requests that are idempotent.",
+      "line": 1661
+    },
+    {
+      "text": "// CodeLLDB returns the size of a pointed-to-memory, which we can use to make the experience of go-to-memory better.",
+      "line": 1855
+    },
+    {
+      "text": "// This function is a bit more involved when it comes to fetching data.",
+      "line": 1929
+    },
+    {
+      "text": "// Since we attempt to read memory in pages, we need to account for some parts",
+      "line": 1930
+    },
+    {
+      "text": "// of memory being unreadable. Therefore, we start off by fetching a page per request.",
+      "line": 1931
+    },
+    {
+      "text": "// In case that fails, we try to re-fetch smaller regions until we have the full range.",
+      "line": 1932
+    },
+    {
+      "text": "// We're done fetching. Let's grab the page and insert it into our memory store.",
+      "line": 1954
+    },
+    {
+      "text": "// This is the recursive bit: if we're not yet done with",
+      "line": 1973
+    },
+    {
+      "text": "// the whole page, we'll kick off a new request with smaller range.",
+      "line": 1974
+    },
+    {
+      "text": "// Note that this function is recursive only conceptually;",
+      "line": 1975
+    },
+    {
+      "text": "// since it kicks off a new request with callback, we don't need to worry about stack overflow.",
+      "line": 1976
+    },
+    {
+      "text": "// todo(debugger): We need to propagate this change to downstream sessions and send a message to upstream sessions",
+      "line": 2011
+    },
+    {
+      "text": "// ^ todo(debugger): We need a better way to check that we're not querying stale data",
+      "line": 2502
+    },
+    {
+      "text": "// We could still be using an old thread id and have sent a new thread's request",
+      "line": 2503
+    },
+    {
+      "text": "// This isn't the biggest concern right now because it hasn't caused any issues outside of tests",
+      "line": 2504
+    },
+    {
+      "text": "// But it very well could cause a minor bug in the future that is hard to track down",
+      "line": 2505
+    },
+    {
+      "text": "// Workaround for JavaScript debug adapter sending out \"fake\" stack frames for delineating await points. This is fine,",
+      "line": 2541
+    },
+    {
+      "text": "// except that they always use an id of 0 for it, which collides with other (valid) stack frames.",
+      "line": 2542
+    },
+    {
+      "text": "// Debugpy returns Python repr() escaping for string variables.",
+      "line": 2759
+    },
+    {
+      "text": "/// Evaluates an expression to obtain its full value for copying.",
+      "line": 2947
+    },
+    {
+      "text": "// TODO pass wslInfo as needed",
+      "line": 3168
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 3381
+    }
+  ],
+  "production_lines": 3381,
+  "production_bytes": 117273,
+  "excluded_inline_test_modules": []
+}

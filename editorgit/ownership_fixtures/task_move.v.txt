@@ -1,0 +1,9 @@
+module main
+import editorgit
+fn release(_ u64) {}
+fn consume(value editorgit.Task) { println(value.kind) }
+fn main() {
+ value := editorgit.Task{kind:.ready, host:editorgit.Host{owner:editorgit.new_native(1,release)}}
+ consume(value)
+ println(value.kind) // expected ownership error
+}

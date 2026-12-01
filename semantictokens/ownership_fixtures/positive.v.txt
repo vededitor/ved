@@ -1,0 +1,40 @@
+module main
+import semantictokens
+struct Counts { mut: releases [4]int order []u64 }
+__global counts Counts
+fn release(kind semantictokens.NativeKind, id u64) {
+	assert counts.releases[id] == 0
+	if kind != .service { assert counts.releases[1] == 0 }
+	counts.releases[id]++
+	counts.order << id
+}
+fn escaped() semantictokens.Native {
+	service := semantictokens.new_native(1, .service, release)
+	child := semantictokens.new_native(2, .buffer, release)
+	weak := semantictokens.downgrade_native(&child)
+	retained := semantictokens.retain_native(child, &service)
+	semantictokens.consume_native(service)
+	assert counts.releases[1] == 0
+	upgraded := semantictokens.upgrade_native(&weak)
+	assert upgraded.values.len == 1
+	assert semantictokens.native_count(&retained) == 2
+	return semantictokens.clone_native(&retained)
+}
+fn borrowed(owner &semantictokens.Native) u64 { return owner.id }
+fn run() {
+	owner := escaped()
+	assert borrowed(&owner) == 2
+	weak := semantictokens.downgrade_native(&owner)
+	cloned := semantictokens.clone_native(&owner)
+	semantictokens.consume_native(owner)
+	assert counts.releases[1] == 0 && counts.releases[2] == 0
+	semantictokens.consume_native(cloned)
+	assert counts.releases[1] == 1 && counts.releases[2] == 1
+	upgraded := semantictokens.upgrade_native(&weak)
+	assert upgraded.values.len == 0
+	assert counts.order == [u64(2), 1]
+}
+fn main() {
+	run()
+	println('semantictokens ownership positive: clones, borrows, original weak identity and escaped native callback context passed; 2 acquisitions / 2 final releases')
+}

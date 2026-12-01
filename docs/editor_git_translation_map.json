@@ -1,0 +1,5137 @@
+{
+  "source": "crates/editor/src/git.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "editorgit",
+  "functions": [
+    {
+      "rust_owner": "pub trait DiffHunkRenderer",
+      "rust_name": "render_hunk_controls",
+      "source_line": 26,
+      "end_line": 36,
+      "status": "translated",
+      "declaration_only": true,
+      "v_symbols": [
+        "DiffHunkRenderer.render_hunk_controls"
+      ],
+      "v_files": [
+        "editorgit/types.v"
+      ]
+    },
+    {
+      "rust_owner": "pub trait DiffHunkRenderer",
+      "rust_name": "render_hunk_as_staged",
+      "source_line": 38,
+      "end_line": 40,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "render_hunk_as_staged"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffHunkRenderer for DefaultDiffHunkRenderer",
+      "rust_name": "render_hunk_controls",
+      "source_line": 46,
+      "end_line": 67,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "default_render_hunk_controls",
+        "DefaultDiffHunkRenderer.render_hunk_controls",
+        "render_diff_hunk_controls"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffHunkRenderer for HiddenDiffHunkRenderer",
+      "rust_name": "render_hunk_controls",
+      "source_line": 73,
+      "end_line": 85,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "hidden_render_hunk_controls",
+        "HiddenDiffHunkRenderer.render_hunk_controls"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffHunkRenderer for HiddenUnstagedDiffHunkRenderer",
+      "rust_name": "render_hunk_controls",
+      "source_line": 91,
+      "end_line": 103,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "hidden_unstaged_render_hunk_controls",
+        "HiddenUnstagedDiffHunkRenderer.render_hunk_controls"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffHunkRenderer for HiddenUnstagedDiffHunkRenderer",
+      "rust_name": "render_hunk_as_staged",
+      "source_line": 105,
+      "end_line": 107,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "hidden_unstaged_render_hunk_as_staged"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DiffReviewDragState",
+      "rust_name": "row_range",
+      "source_line": 206,
+      "end_line": 214,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "drag_row_range"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl StoredReviewComment",
+      "rust_name": "new",
+      "source_line": 218,
+      "end_line": 225,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "stored_review_comment_new"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "diff_hunks_in_ranges",
+      "source_line": 229,
+      "end_line": 257,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "diff_hunks_in_ranges",
+        "hunk_query",
+        "anchor_point",
+        "query"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "resolve_diff_hunks",
+      "source_line": 259,
+      "end_line": 329,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "resolve_diff_hunks",
+        "clone_native",
+        "query"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "diff_hunk_renderer",
+      "source_line": 331,
+      "end_line": 335,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "diff_hunk_renderer"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "set_diff_hunk_renderer",
+      "source_line": 337,
+      "end_line": 366,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "set_diff_hunk_renderer",
+        "update_uncommitted_diff_for_buffer",
+        "spawn_task",
+        "poll_uncommitted"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/ownership.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "set_diff_hunk_action_target",
+      "source_line": 368,
+      "end_line": 370,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "set_diff_hunk_action_target"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "git_blame_inline_enabled",
+      "source_line": 372,
+      "end_line": 374,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "git_blame_inline_enabled"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "blame",
+      "source_line": 376,
+      "end_line": 378,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "blame"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "active_git_blame_entry",
+      "source_line": 380,
+      "end_line": 408,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "active_git_blame_entry"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "show_git_blame_gutter",
+      "source_line": 410,
+      "end_line": 412,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "show_git_blame_gutter"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "expand_selected_diff_hunks",
+      "source_line": 414,
+      "end_line": 423,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "expand_selected_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "toggle_git_blame",
+      "source_line": 425,
+      "end_line": 438,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "toggle_git_blame"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "toggle_git_blame_inline",
+      "source_line": 440,
+      "end_line": 447,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "toggle_git_blame_inline"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "hide_blame_popover",
+      "source_line": 449,
+      "end_line": 483,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "hide_blame_popover",
+        "prepare_timer",
+        "poll_task",
+        "complete_task"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "git_restore",
+      "source_line": 485,
+      "end_line": 496,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "git_restore"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "status_for_buffer_id",
+      "source_line": 498,
+      "end_line": 510,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "status_for_buffer_id"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "go_to_hunk_before_or_after_position",
+      "source_line": 512,
+      "end_line": 537,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "go_to_hunk_before_or_after_position"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "set_expand_all_diff_hunks",
+      "source_line": 539,
+      "end_line": 543,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "set_expand_all_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "expand_all_diff_hunks",
+      "source_line": 545,
+      "end_line": 554,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "expand_all_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "show_diff_review_overlay",
+      "source_line": 556,
+      "end_line": 692,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "show_diff_review_overlay",
+        "overlay_callback",
+        "subscribe",
+        "dispatch_callback",
+        "render_diff_review_overlay"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "submit_diff_review_comment",
+      "source_line": 694,
+      "end_line": 728,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "submit_diff_review_comment",
+        "rust_trim",
+        "rust_whitespace",
+        "is_focused",
+        "editor_text"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "diff_review_prompt_editor",
+      "source_line": 730,
+      "end_line": 736,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "diff_review_prompt_editor"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "set_diff_review_comments_expanded",
+      "source_line": 738,
+      "end_line": 745,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "set_diff_review_comments_expanded"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "total_review_comment_count",
+      "source_line": 747,
+      "end_line": 753,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "total_review_comment_count"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "add_review_comment",
+      "source_line": 755,
+      "end_line": 787,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "add_review_comment"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "blame_hover",
+      "source_line": 789,
+      "end_line": 815,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "blame_hover",
+        "dispatch_editor_callback",
+        "show_blame_hover_popover"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "show_blame_hover_popover",
+      "source_line": 817,
+      "end_line": 854,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "show_blame_hover_popover"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "restore_file",
+      "source_line": 856,
+      "end_line": 880,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "restore_file",
+        "query"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "restore_and_next",
+      "source_line": 882,
+      "end_line": 919,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "restore_and_next"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "restore_diff_hunks",
+      "source_line": 921,
+      "end_line": 961,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "restore_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "go_to_next_hunk",
+      "source_line": 963,
+      "end_line": 979,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "go_to_next_hunk"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "collapse_all_diff_hunks",
+      "source_line": 981,
+      "end_line": 990,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "collapse_all_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "toggle_all_diff_hunks",
+      "source_line": 992,
+      "end_line": 1003,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "toggle_all_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "toggle_selected_diff_hunks",
+      "source_line": 1005,
+      "end_line": 1018,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "toggle_selected_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "show_diff_review_button",
+      "source_line": 1020,
+      "end_line": 1022,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "show_diff_review_button"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "render_diff_review_button",
+      "source_line": 1024,
+      "end_line": 1055,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "render_diff_review_button",
+        "opacity",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "start_diff_review_drag",
+      "source_line": 1057,
+      "end_line": 1073,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "start_diff_review_drag"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "update_diff_review_drag",
+      "source_line": 1075,
+      "end_line": 1093,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "update_diff_review_drag"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "end_diff_review_drag",
+      "source_line": 1095,
+      "end_line": 1102,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "end_diff_review_drag"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "cancel_diff_review_drag",
+      "source_line": 1104,
+      "end_line": 1107,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "cancel_diff_review_drag"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "dismiss_all_diff_review_overlays",
+      "source_line": 1109,
+      "end_line": 1120,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "dismiss_all_diff_review_overlays"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "submit_diff_review_comment_action",
+      "source_line": 1122,
+      "end_line": 1130,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "submit_diff_review_comment_action"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "comments_for_hunk",
+      "source_line": 1132,
+      "end_line": 1146,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "comments_for_hunk"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "hunk_comment_count",
+      "source_line": 1148,
+      "end_line": 1162,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "hunk_comment_count"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "remove_review_comment",
+      "source_line": 1164,
+      "end_line": 1177,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "remove_review_comment"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "update_review_comment",
+      "source_line": 1179,
+      "end_line": 1198,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "update_review_comment"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "set_comment_editing",
+      "source_line": 1200,
+      "end_line": 1214,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "set_comment_editing"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "cleanup_orphaned_review_comments",
+      "source_line": 1216,
+      "end_line": 1247,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "cleanup_orphaned_review_comments"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "toggle_review_comments_expanded",
+      "source_line": 1249,
+      "end_line": 1278,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "toggle_review_comments_expanded"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "edit_review_comment",
+      "source_line": 1280,
+      "end_line": 1363,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "edit_review_comment",
+        "key_for_comment",
+        "text_for_comment",
+        "subscribe",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "confirm_edit_review_comment",
+      "source_line": 1365,
+      "end_line": 1417,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "confirm_edit_review_comment",
+        "remove_inline_editor",
+        "rust_trim"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "cancel_edit_review_comment",
+      "source_line": 1419,
+      "end_line": 1453,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "cancel_edit_review_comment",
+        "remove_inline_editor"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "confirm_edit_review_comment_action",
+      "source_line": 1455,
+      "end_line": 1463,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "confirm_edit_review_comment_action"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "cancel_edit_review_comment_action",
+      "source_line": 1465,
+      "end_line": 1473,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "cancel_edit_review_comment_action"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "delete_review_comment",
+      "source_line": 1475,
+      "end_line": 1508,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "delete_review_comment"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "copy_permalink_to_line",
+      "source_line": 1510,
+      "end_line": 1549,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "copy_permalink_to_line",
+        "get_permalink_to_line",
+        "detach",
+        "poll_task",
+        "finish_permalink",
+        "try_command"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "open_permalink_to_line",
+      "source_line": 1551,
+      "end_line": 1585,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "open_permalink_to_line",
+        "get_permalink_to_line",
+        "detach",
+        "poll_task",
+        "finish_permalink",
+        "try_command"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "toggle_staged_selected_diff_hunks",
+      "source_line": 1587,
+      "end_line": 1609,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "toggle_staged_selected_diff_hunks",
+        "save_buffers_for_ranges_if_needed",
+        "detach",
+        "poll_task"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "stage_and_next",
+      "source_line": 1611,
+      "end_line": 1618,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "stage_and_next"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "unstage_and_next",
+      "source_line": 1620,
+      "end_line": 1627,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "unstage_and_next"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "apply_toggle",
+      "source_line": 1629,
+      "end_line": 1648,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "apply_toggle",
+        "redirect_groups"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "toggle_resolved_diff_hunks",
+      "source_line": 1650,
+      "end_line": 1680,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "toggle_resolved_diff_hunks",
+        "group_operations",
+        "group_ranges",
+        "operate_group"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "apply_stage_or_unstage",
+      "source_line": 1682,
+      "end_line": 1702,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "apply_stage_or_unstage",
+        "redirect_groups"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "stage_or_unstage_resolved_diff_hunks",
+      "source_line": 1704,
+      "end_line": 1730,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "stage_or_unstage_resolved_diff_hunks",
+        "operate_group"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "apply_restore",
+      "source_line": 1732,
+      "end_line": 1751,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "apply_restore",
+        "redirect_groups"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "restore_resolved_diff_hunks",
+      "source_line": 1753,
+      "end_line": 1797,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "restore_resolved_diff_hunks",
+        "restore_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "clear_expanded_diff_hunks",
+      "source_line": 1799,
+      "end_line": 1811,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "clear_expanded_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "has_any_expanded_diff_hunks",
+      "source_line": 1813,
+      "end_line": 1821,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "has_any_expanded_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "toggle_single_diff_hunk",
+      "source_line": 1823,
+      "end_line": 1827,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "toggle_single_diff_hunk",
+        "command"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "apply_all_diff_hunks",
+      "source_line": 1829,
+      "end_line": 1859,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "apply_all_diff_hunks",
+        "save_editor",
+        "detach"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "apply_selected_diff_hunks",
+      "source_line": 1861,
+      "end_line": 1908,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "apply_selected_diff_hunks",
+        "save_editor",
+        "detach"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "open_git_blame_commit",
+      "source_line": 1910,
+      "end_line": 1917,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "open_git_blame_commit"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "toggle_git_blame_inline_internal",
+      "source_line": 1919,
+      "end_line": 1935,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "toggle_git_blame_inline_internal"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "start_git_blame_inline",
+      "source_line": 1937,
+      "end_line": 1954,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "start_git_blame_inline"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "render_git_blame_gutter",
+      "source_line": 1956,
+      "end_line": 1958,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "render_git_blame_gutter"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "render_git_blame_inline",
+      "source_line": 1960,
+      "end_line": 1967,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "render_git_blame_inline"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "start_inline_blame_timer",
+      "source_line": 1969,
+      "end_line": 1984,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "start_inline_blame_timer",
+        "prepare_timer",
+        "poll_task",
+        "complete_task"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "show_blame_popover",
+      "source_line": 1986,
+      "end_line": 2041,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "show_blame_popover",
+        "prepare_timer",
+        "finish_show_popover",
+        "poll_task",
+        "complete_task"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "go_to_prev_hunk",
+      "source_line": 2043,
+      "end_line": 2059,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "go_to_prev_hunk"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "calculate_overlay_height",
+      "source_line": 2061,
+      "end_line": 2082,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "calculate_overlay_height"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "stage_or_unstage_diff_hunks",
+      "source_line": 2084,
+      "end_line": 2101,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "stage_or_unstage_diff_hunks",
+        "save_buffers_for_ranges_if_needed",
+        "poll_task"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "toggle_diff_hunks_in_ranges",
+      "source_line": 2103,
+      "end_line": 2112,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "toggle_diff_hunks_in_ranges"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "set_blame",
+      "source_line": 2114,
+      "end_line": 2124,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "set_blame",
+        "subscribe",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/ownership.v",
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "start_git_blame",
+      "source_line": 2126,
+      "end_line": 2157,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "start_git_blame",
+        "subscribe",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/ownership.v",
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "restore_hunks_in_ranges",
+      "source_line": 2159,
+      "end_line": 2167,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "restore_hunks_in_ranges"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "save_buffers_for_ranges_if_needed",
+      "source_line": 2169,
+      "end_line": 2198,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "save_buffers_for_ranges_if_needed"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "do_stage_or_unstage_and_next",
+      "source_line": 2200,
+      "end_line": 2231,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "do_stage_or_unstage_and_next",
+        "stage_or_unstage_diff_hunks",
+        "equal_anchor"
+      ],
+      "v_files": [
+        "editorgit/derived.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "open_git_blame_commit_internal",
+      "source_line": 2233,
+      "end_line": 2243,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "open_git_blame_commit_internal"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "blame_entry_at_cursor",
+      "source_line": 2245,
+      "end_line": 2273,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "blame_entry_at_cursor"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "blame_revision_target",
+      "source_line": 2275,
+      "end_line": 2287,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "blame_revision_target"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "blame_previous_revision_target",
+      "source_line": 2289,
+      "end_line": 2297,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "blame_previous_revision_target"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "blame_revision",
+      "source_line": 2299,
+      "end_line": 2309,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "blame_revision"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "blame_previous_revision",
+      "source_line": 2311,
+      "end_line": 2322,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "blame_previous_revision"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "open_blame_revision",
+      "source_line": 2324,
+      "end_line": 2344,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "open_blame_revision"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "has_blame_entries",
+      "source_line": 2346,
+      "end_line": 2349,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "has_blame_entries"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "newest_selection_head_on_empty_line",
+      "source_line": 2351,
+      "end_line": 2358,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "newest_selection_head_on_empty_line"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "hunk_after_position",
+      "source_line": 2359,
+      "end_line": 2380,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "hunk_after_position"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "hunk_before_position",
+      "source_line": 2382,
+      "end_line": 2395,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "hunk_before_position"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "dismiss_overlays_without_comments",
+      "source_line": 2397,
+      "end_line": 2424,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "dismiss_overlays_without_comments"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "refresh_diff_review_overlay_height",
+      "source_line": 2426,
+      "end_line": 2476,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "refresh_diff_review_overlay_height",
+        "overlay_callback"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "hunk_keys_match",
+      "source_line": 2478,
+      "end_line": 2482,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "hunk_keys_match"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "render_diff_review_overlay",
+      "source_line": 2484,
+      "end_line": 2664,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "render_diff_review_overlay",
+        "build_review_overlay",
+        "avatar_node",
+        "input_node",
+        "action_button",
+        "action_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "format_line_ranges",
+      "source_line": 2490,
+      "end_line": 2511,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "format_line_ranges"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "render_comments_section",
+      "source_line": 2666,
+      "end_line": 2731,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "render_comments_section",
+        "action_callback",
+        "render_comment_row"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "render_comment_row",
+      "source_line": 2733,
+      "end_line": 2833,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "render_comment_row",
+        "avatar_node",
+        "input_node",
+        "action_button"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "get_permalink_to_line",
+      "source_line": 2835,
+      "end_line": 2878,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "get_permalink_to_line",
+        "failed_task",
+        "create"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "diff_review_line_range",
+      "source_line": 2883,
+      "end_line": 2899,
+      "status": "excluded_test",
+      "declaration_only": false,
+      "v_symbols": [],
+      "v_files": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "take_all_review_comments",
+      "source_line": 2901,
+      "end_line": 2915,
+      "status": "excluded_test",
+      "declaration_only": false,
+      "v_symbols": [],
+      "v_files": []
+    },
+    {
+      "rust_owner": "impl EditorSnapshot",
+      "rust_name": "display_diff_hunks_for_rows",
+      "source_line": 2919,
+      "end_line": 2973,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "display_diff_hunks_for_rows",
+        "is_created_file",
+        "point_to_display",
+        "display_to_point"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditorSnapshot",
+      "rust_name": "hunks_for_ranges",
+      "source_line": 2975,
+      "end_line": 3009,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "hunks_for_ranges"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "set_blame_renderer",
+      "source_line": 3012,
+      "end_line": 3014,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "set_blame_renderer"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "render_diff_hunk_controls",
+      "source_line": 3016,
+      "end_line": 3219,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "update_uncommitted_diff_for_buffer",
+      "source_line": 3222,
+      "end_line": 3254,
+      "status": "translated",
+      "declaration_only": false,
+      "v_symbols": [
+        "update_uncommitted_diff_for_buffer",
+        "poll_uncommitted",
+        "complete_task"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 552,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "expand_all_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 671,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "show_diff_review_overlay",
+        "overlay_callback",
+        "subscribe",
+        "dispatch_callback",
+        "render_diff_review_overlay"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 779,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "add_review_comment"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 988,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "collapse_all_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 1527,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "copy_permalink_to_line",
+        "get_permalink_to_line",
+        "detach",
+        "poll_task",
+        "finish_permalink",
+        "try_command"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1568,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "open_permalink_to_line",
+        "get_permalink_to_line",
+        "detach",
+        "poll_task",
+        "finish_permalink",
+        "try_command"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1801,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "clear_expanded_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 1817,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "has_any_expanded_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 2142,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "start_git_blame",
+        "subscribe",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/ownership.v",
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2500,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "format_line_ranges"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2502,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "format_line_ranges"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2708,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "render_comments_section",
+        "action_callback",
+        "render_comment_row"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2796,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "render_comment_row",
+        "avatar_node",
+        "input_node",
+        "action_button"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2813,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "render_comment_row",
+        "avatar_node",
+        "input_node",
+        "action_button"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2836,
+      "rust_name": "maybe!",
+      "status": "translated",
+      "v_symbols": [
+        "get_permalink_to_line",
+        "failed_task",
+        "create"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 2868,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "get_permalink_to_line",
+        "failed_task",
+        "create"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 2872,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "get_permalink_to_line",
+        "failed_task",
+        "create"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 3088,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3115,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3144,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    }
+  ],
+  "excluded_macros": [],
+  "closures": [
+    {
+      "source_line": 234,
+      "source_parameters": "|range|",
+      "status": "translated",
+      "ownership": "Borrowed immutable native snapshot and owned anchor-range wrapper. Each range preserves duplicate iterator results, end-excerpt-first short circuit and one-row peek.",
+      "v_symbols": [
+        "diff_hunks_in_ranges",
+        "hunk_query",
+        "anchor_point",
+        "query"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/ownership.v"
+      ]
+    },
+    {
+      "source_line": 243,
+      "source_parameters": "|hunk|",
+      "status": "translated",
+      "ownership": "Borrowed immutable native snapshot and owned anchor-range wrapper. Each range preserves duplicate iterator results, end-excerpt-first short circuit and one-row peek.",
+      "v_symbols": [
+        "diff_hunks_in_ranges",
+        "hunk_query",
+        "anchor_point",
+        "query"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/ownership.v"
+      ]
+    },
+    {
+      "source_line": 265,
+      "source_parameters": "|hunk|",
+      "status": "translated",
+      "ownership": "Consecutive buffer chunks retain diff/buffer Arc owners. Main-buffer fallback and first exact base-range match remain local, with Deleted winning the empty/empty case.",
+      "v_symbols": [
+        "resolve_diff_hunks",
+        "clone_native",
+        "query"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/ownership.v"
+      ]
+    },
+    {
+      "source_line": 274,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Consecutive buffer chunks retain diff/buffer Arc owners. Main-buffer fallback and first exact base-range match remain local, with Deleted winning the empty/empty case.",
+      "v_symbols": [
+        "resolve_diff_hunks",
+        "clone_native",
+        "query"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/ownership.v"
+      ]
+    },
+    {
+      "source_line": 277,
+      "source_parameters": "|project|",
+      "status": "translated",
+      "ownership": "Consecutive buffer chunks retain diff/buffer Arc owners. Main-buffer fallback and first exact base-range match remain local, with Deleted winning the empty/empty case.",
+      "v_symbols": [
+        "resolve_diff_hunks",
+        "clone_native",
+        "query"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/ownership.v"
+      ]
+    },
+    {
+      "source_line": 297,
+      "source_parameters": "|hunk|",
+      "status": "translated",
+      "ownership": "Consecutive buffer chunks retain diff/buffer Arc owners. Main-buffer fallback and first exact base-range match remain local, with Deleted winning the empty/empty case.",
+      "v_symbols": [
+        "resolve_diff_hunks",
+        "clone_native",
+        "query"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/ownership.v"
+      ]
+    },
+    {
+      "source_line": 334,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "diff_hunk_renderer"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 349,
+      "source_parameters": "|buffer, cx|",
+      "status": "translated",
+      "ownership": "Renderer absence/presence controls cancellation. Reload uses a real shared cancellation ticket and strong editor/buffer captures through join completion.",
+      "v_symbols": [
+        "set_diff_hunk_renderer",
+        "update_uncommitted_diff_for_buffer",
+        "spawn_task",
+        "poll_uncommitted"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/ownership.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 394,
+      "source_parameters": "|blame, cx|",
+      "status": "translated",
+      "ownership": "BlameEntry retains its complete sibling-owned payload, rather than reducing author/path/revision metadata to display text.",
+      "v_symbols": [
+        "active_git_blame_entry"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "source_line": 407,
+      "source_parameters": "|(_, entry)|",
+      "status": "translated",
+      "ownership": "BlameEntry retains its complete sibling-owned payload, rather than reducing author/path/revision metadata to display text.",
+      "v_symbols": [
+        "active_git_blame_entry"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "source_line": 419,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "expand_selected_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 422,
+      "source_parameters": "|buffer, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "expand_selected_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 465,
+      "source_parameters": "|editor, cx|",
+      "status": "translated",
+      "ownership": "Show cancellation always occurs first. Delayed hide is an owning resumable weak-editor task; immediate hide updates synchronously.",
+      "v_symbols": [
+        "hide_blame_popover",
+        "prepare_timer",
+        "poll_task",
+        "complete_task"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 471,
+      "source_parameters": "|editor, cx|",
+      "status": "translated",
+      "ownership": "Show cancellation always occurs first. Delayed hide is an owning resumable weak-editor task; immediate hide updates synchronously.",
+      "v_symbols": [
+        "hide_blame_popover",
+        "prepare_timer",
+        "poll_task",
+        "complete_task"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 493,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "git_restore"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 502,
+      "source_parameters": "|(_, addon)|",
+      "status": "translated",
+      "ownership": "An ordered owning addon enumeration retains each native addon. V queries one addon at a time and stops at the first present override; only complete absence reaches the distinct project fallback.",
+      "v_symbols": [
+        "status_for_buffer_id"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 523,
+      "source_parameters": "|hunk|",
+      "status": "translated",
+      "ownership": "The caller supplies the captured snapshot used for both hunk query and original point. Native unfold flags and center autoscroll stay distinct.",
+      "v_symbols": [
+        "go_to_hunk_before_or_after_position"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 533,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The caller supplies the captured snapshot used for both hunk query and original point. Native unfold flags and center autoscroll stay distinct.",
+      "v_symbols": [
+        "go_to_hunk_before_or_after_position"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 540,
+      "source_parameters": "|buffer, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "set_expand_all_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 551,
+      "source_parameters": "|buffer, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "expand_all_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 587,
+      "source_parameters": "|file: &Arc<dyn language::File>|",
+      "status": "translated",
+      "ownership": "Prompt and subscription are real native Arc leases. Block render callback owns prompt/path and a true WeakEditor; native editor owns block registrations.",
+      "v_symbols": [
+        "show_diff_review_overlay",
+        "overlay_callback",
+        "subscribe",
+        "dispatch_callback",
+        "render_diff_review_overlay"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 588,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Prompt and subscription are real native Arc leases. Block render callback owns prompt/path and a true WeakEditor; native editor owns block registrations.",
+      "v_symbols": [
+        "show_diff_review_overlay",
+        "overlay_callback",
+        "subscribe",
+        "dispatch_callback",
+        "render_diff_review_overlay"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 596,
+      "source_parameters": "|overlay|",
+      "status": "translated",
+      "ownership": "Prompt and subscription are real native Arc leases. Block render callback owns prompt/path and a true WeakEditor; native editor owns block registrations.",
+      "v_symbols": [
+        "show_diff_review_overlay",
+        "overlay_callback",
+        "subscribe",
+        "dispatch_callback",
+        "render_diff_review_overlay"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 609,
+      "source_parameters": "|project|",
+      "status": "translated",
+      "ownership": "Prompt and subscription are real native Arc leases. Block render callback owns prompt/path and a true WeakEditor; native editor owns block registrations.",
+      "v_symbols": [
+        "show_diff_review_overlay",
+        "overlay_callback",
+        "subscribe",
+        "dispatch_callback",
+        "render_diff_review_overlay"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 614,
+      "source_parameters": "|user|",
+      "status": "translated",
+      "ownership": "Prompt and subscription are real native Arc leases. Block render callback owns prompt/path and a true WeakEditor; native editor owns block registrations.",
+      "v_symbols": [
+        "show_diff_review_overlay",
+        "overlay_callback",
+        "subscribe",
+        "dispatch_callback",
+        "render_diff_review_overlay"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 626,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Prompt and subscription are real native Arc leases. Block render callback owns prompt/path and a true WeakEditor; native editor owns block registrations.",
+      "v_symbols": [
+        "show_diff_review_overlay",
+        "overlay_callback",
+        "subscribe",
+        "dispatch_callback",
+        "render_diff_review_overlay"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 634,
+      "source_parameters": "|prompt_editor, _cx|",
+      "status": "translated",
+      "ownership": "Prompt and subscription are real native Arc leases. Block render callback owns prompt/path and a true WeakEditor; native editor owns block registrations.",
+      "v_symbols": [
+        "show_diff_review_overlay",
+        "overlay_callback",
+        "subscribe",
+        "dispatch_callback",
+        "render_diff_review_overlay"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 637,
+      "source_parameters": "|_: &crate::actions::Newline, window, cx|",
+      "status": "translated",
+      "ownership": "Prompt and subscription are real native Arc leases. Block render callback owns prompt/path and a true WeakEditor; native editor owns block registrations.",
+      "v_symbols": [
+        "show_diff_review_overlay",
+        "overlay_callback",
+        "subscribe",
+        "dispatch_callback",
+        "render_diff_review_overlay"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 639,
+      "source_parameters": "|editor, cx|",
+      "status": "translated",
+      "ownership": "Prompt and subscription are real native Arc leases. Block render callback owns prompt/path and a true WeakEditor; native editor owns block registrations.",
+      "v_symbols": [
+        "show_diff_review_overlay",
+        "overlay_callback",
+        "subscribe",
+        "dispatch_callback",
+        "render_diff_review_overlay"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 658,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Prompt and subscription are real native Arc leases. Block render callback owns prompt/path and a true WeakEditor; native editor owns block registrations.",
+      "v_symbols": [
+        "show_diff_review_overlay",
+        "overlay_callback",
+        "subscribe",
+        "dispatch_callback",
+        "render_diff_review_overlay"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 701,
+      "source_parameters": "|overlay|",
+      "status": "translated",
+      "ownership": "Focused prompt uses is_focused. Rust Unicode whitespace is trimmed locally, then the distinct Editor::clear operation preserves selection/undo semantics.",
+      "v_symbols": [
+        "submit_diff_review_comment",
+        "rust_trim",
+        "rust_whitespace",
+        "is_focused",
+        "editor_text"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 719,
+      "source_parameters": "|editor, cx|",
+      "status": "translated",
+      "ownership": "Focused prompt uses is_focused. Rust Unicode whitespace is trimmed locally, then the distinct Editor::clear operation preserves selection/undo semantics.",
+      "v_symbols": [
+        "submit_diff_review_comment",
+        "rust_trim",
+        "rust_whitespace",
+        "is_focused",
+        "editor_text"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 735,
+      "source_parameters": "|overlay|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "diff_review_prompt_editor"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 751,
+      "source_parameters": "|(_, v)|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "total_review_comment_count"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 772,
+      "source_parameters": "|(k, _)|",
+      "status": "translated",
+      "ownership": "Stored comments independently own UTF-8 strings and complete anchors. Keys compare normalized path contents and resolved anchor points, not timestamp identity.",
+      "v_symbols": [
+        "add_review_comment"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 804,
+      "source_parameters": "|editor, blame, window, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "blame_hover",
+        "dispatch_editor_callback",
+        "show_blame_hover_popover"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 837,
+      "source_parameters": "|blame, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "show_blame_hover_popover"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "source_line": 876,
+      "source_parameters": "|buffer_id|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "restore_file",
+        "query"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/ownership.v"
+      ]
+    },
+    {
+      "source_line": 898,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "restore_and_next"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 931,
+      "source_parameters": "|hunk|",
+      "status": "translated",
+      "ownership": "Collects all buffer edits before mutating. Only exact base0..0 plus text AnchorMin..Max is skipped; all remaining base text/ranges remain owned through edits.",
+      "v_symbols": [
+        "restore_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 951,
+      "source_parameters": "|buffer, cx|",
+      "status": "translated",
+      "ownership": "Collects all buffer edits before mutating. Only exact base0..0 plus text AnchorMin..Max is skipped; all remaining base text/ranges remain owned through edits.",
+      "v_symbols": [
+        "restore_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 955,
+      "source_parameters": "|(range, text)|",
+      "status": "translated",
+      "ownership": "Collects all buffer edits before mutating. Only exact base0..0 plus text AnchorMin..Max is skipped; all remaining base text/ranges remain owned through edits.",
+      "v_symbols": [
+        "restore_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 987,
+      "source_parameters": "|buffer, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "collapse_all_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 1015,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "toggle_selected_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 1043,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "render_diff_review_button",
+        "opacity",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 1051,
+      "source_parameters": "|editor, _event: &gpui::MouseDownEvent, window, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "render_diff_review_button",
+        "opacity",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 1117,
+      "source_parameters": "|overlay|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "dismiss_all_diff_review_overlays"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1141,
+      "source_parameters": "|(k, _)|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "comments_for_hunk"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1144,
+      "source_parameters": "|(_, comments)|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "comments_for_hunk"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1157,
+      "source_parameters": "|(k, _)|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "hunk_comment_count"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1160,
+      "source_parameters": "|(_, v)|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "hunk_comment_count"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1167,
+      "source_parameters": "|c|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "remove_review_comment"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1187,
+      "source_parameters": "|c|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "update_review_comment"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1208,
+      "source_parameters": "|c|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "set_comment_editing"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1227,
+      "source_parameters": "|(hunk_key, _)|",
+      "status": "translated",
+      "ownership": "Stable filtering checks hunk and comment anchor validity only, faithfully preserving the implementation despite its stronger source documentation.",
+      "v_symbols": [
+        "cleanup_orphaned_review_comments"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1231,
+      "source_parameters": "|comment|",
+      "status": "translated",
+      "ownership": "Stable filtering checks hunk and comment anchor validity only, faithfully preserving the implementation despite its stronger source documentation.",
+      "v_symbols": [
+        "cleanup_orphaned_review_comments"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1238,
+      "source_parameters": "|(_, comments)|",
+      "status": "translated",
+      "ownership": "Stable filtering checks hunk and comment anchor validity only, faithfully preserving the implementation despite its stronger source documentation.",
+      "v_symbols": [
+        "cleanup_orphaned_review_comments"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1257,
+      "source_parameters": "|overlay|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "toggle_review_comments_expanded"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1267,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "toggle_review_comments_expanded"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1268,
+      "source_parameters": "|overlay|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "toggle_review_comments_expanded"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1297,
+      "source_parameters": "|(key, comments)|",
+      "status": "translated",
+      "ownership": "Inline editor creation, select-all, Newline registration, focus, and subscription retention are local; blank confirmation still removes editor/subscription and clears editing.",
+      "v_symbols": [
+        "edit_review_comment",
+        "key_for_comment",
+        "text_for_comment",
+        "subscribe",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1298,
+      "source_parameters": "|c|",
+      "status": "translated",
+      "ownership": "Inline editor creation, select-all, Newline registration, focus, and subscription retention are local; blank confirmation still removes editor/subscription and clears editing.",
+      "v_symbols": [
+        "edit_review_comment",
+        "key_for_comment",
+        "text_for_comment",
+        "subscribe",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1310,
+      "source_parameters": "|overlay|",
+      "status": "translated",
+      "ownership": "Inline editor creation, select-all, Newline registration, focus, and subscription retention are local; blank confirmation still removes editor/subscription and clears editing.",
+      "v_symbols": [
+        "edit_review_comment",
+        "key_for_comment",
+        "text_for_comment",
+        "subscribe",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1319,
+      "source_parameters": "|(_, comments)|",
+      "status": "translated",
+      "ownership": "Inline editor creation, select-all, Newline registration, focus, and subscription retention are local; blank confirmation still removes editor/subscription and clears editing.",
+      "v_symbols": [
+        "edit_review_comment",
+        "key_for_comment",
+        "text_for_comment",
+        "subscribe",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1320,
+      "source_parameters": "|c|",
+      "status": "translated",
+      "ownership": "Inline editor creation, select-all, Newline registration, focus, and subscription retention are local; blank confirmation still removes editor/subscription and clears editing.",
+      "v_symbols": [
+        "edit_review_comment",
+        "key_for_comment",
+        "text_for_comment",
+        "subscribe",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1321,
+      "source_parameters": "|c|",
+      "status": "translated",
+      "ownership": "Inline editor creation, select-all, Newline registration, focus, and subscription retention are local; blank confirmation still removes editor/subscription and clears editing.",
+      "v_symbols": [
+        "edit_review_comment",
+        "key_for_comment",
+        "text_for_comment",
+        "subscribe",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1326,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Inline editor creation, select-all, Newline registration, focus, and subscription retention are local; blank confirmation still removes editor/subscription and clears editing.",
+      "v_symbols": [
+        "edit_review_comment",
+        "key_for_comment",
+        "text_for_comment",
+        "subscribe",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1335,
+      "source_parameters": "|inline_editor, _cx|",
+      "status": "translated",
+      "ownership": "Inline editor creation, select-all, Newline registration, focus, and subscription retention are local; blank confirmation still removes editor/subscription and clears editing.",
+      "v_symbols": [
+        "edit_review_comment",
+        "key_for_comment",
+        "text_for_comment",
+        "subscribe",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1338,
+      "source_parameters": "|_: &crate::actions::Newline, window, cx|",
+      "status": "translated",
+      "ownership": "Inline editor creation, select-all, Newline registration, focus, and subscription retention are local; blank confirmation still removes editor/subscription and clears editing.",
+      "v_symbols": [
+        "edit_review_comment",
+        "key_for_comment",
+        "text_for_comment",
+        "subscribe",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1340,
+      "source_parameters": "|editor, cx|",
+      "status": "translated",
+      "ownership": "Inline editor creation, select-all, Newline registration, focus, and subscription retention are local; blank confirmation still removes editor/subscription and clears editing.",
+      "v_symbols": [
+        "edit_review_comment",
+        "key_for_comment",
+        "text_for_comment",
+        "subscribe",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/render.v",
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1378,
+      "source_parameters": "|(key, comments)|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "confirm_edit_review_comment",
+        "remove_inline_editor",
+        "rust_trim"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1379,
+      "source_parameters": "|c|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "confirm_edit_review_comment",
+        "remove_inline_editor",
+        "rust_trim"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1388,
+      "source_parameters": "|hunk_key|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "confirm_edit_review_comment",
+        "remove_inline_editor",
+        "rust_trim"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1391,
+      "source_parameters": "|overlay|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "confirm_edit_review_comment",
+        "remove_inline_editor",
+        "rust_trim"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1394,
+      "source_parameters": "|overlay|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "confirm_edit_review_comment",
+        "remove_inline_editor",
+        "rust_trim"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1395,
+      "source_parameters": "|editor|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "confirm_edit_review_comment",
+        "remove_inline_editor",
+        "rust_trim"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1408,
+      "source_parameters": "|overlay|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "confirm_edit_review_comment",
+        "remove_inline_editor",
+        "rust_trim"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1430,
+      "source_parameters": "|(key, comments)|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "cancel_edit_review_comment",
+        "remove_inline_editor"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1431,
+      "source_parameters": "|c|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "cancel_edit_review_comment",
+        "remove_inline_editor"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1444,
+      "source_parameters": "|overlay|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "cancel_edit_review_comment",
+        "remove_inline_editor"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1488,
+      "source_parameters": "|(key, comments)|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "delete_review_comment"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1489,
+      "source_parameters": "|c|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "delete_review_comment"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1500,
+      "source_parameters": "|o|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "delete_review_comment"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 1519,
+      "source_parameters": "|_, cx|",
+      "status": "translated",
+      "ownership": "Permalink task owns native receiver and optional workspace. Errors log before a type-specific toast; successful app-update failures are ignored.",
+      "v_symbols": [
+        "copy_permalink_to_line",
+        "get_permalink_to_line",
+        "detach",
+        "poll_task",
+        "finish_permalink",
+        "try_command"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1521,
+      "source_parameters": "|_, cx|",
+      "status": "translated",
+      "ownership": "Permalink task owns native receiver and optional workspace. Errors log before a type-specific toast; successful app-update failures are ignored.",
+      "v_symbols": [
+        "copy_permalink_to_line",
+        "get_permalink_to_line",
+        "detach",
+        "poll_task",
+        "finish_permalink",
+        "try_command"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1533,
+      "source_parameters": "|workspace, _, cx|",
+      "status": "translated",
+      "ownership": "Permalink task owns native receiver and optional workspace. Errors log before a type-specific toast; successful app-update failures are ignored.",
+      "v_symbols": [
+        "copy_permalink_to_line",
+        "get_permalink_to_line",
+        "detach",
+        "poll_task",
+        "finish_permalink",
+        "try_command"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1560,
+      "source_parameters": "|_, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "open_permalink_to_line",
+        "get_permalink_to_line",
+        "detach",
+        "poll_task",
+        "finish_permalink",
+        "try_command"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1562,
+      "source_parameters": "|_, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "open_permalink_to_line",
+        "get_permalink_to_line",
+        "detach",
+        "poll_task",
+        "finish_permalink",
+        "try_command"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1573,
+      "source_parameters": "|workspace, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "open_permalink_to_line",
+        "get_permalink_to_line",
+        "detach",
+        "poll_task",
+        "finish_permalink",
+        "try_command"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1597,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "Save receivers start synchronously; owning task retains ranges and weak editor, awaits save, then obtains a fresh snapshot before applying toggle.",
+      "v_symbols": [
+        "toggle_staged_selected_diff_hunks",
+        "save_buffers_for_ranges_if_needed",
+        "detach",
+        "poll_task"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1600,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "ownership": "Save receivers start synchronously; owning task retains ranges and weak editor, awaits save, then obtains a fresh snapshot before applying toggle.",
+      "v_symbols": [
+        "toggle_staged_selected_diff_hunks",
+        "save_buffers_for_ranges_if_needed",
+        "detach",
+        "poll_task"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1602,
+      "source_parameters": "|this, window, cx|",
+      "status": "translated",
+      "ownership": "Save receivers start synchronously; owning task retains ranges and weak editor, awaits save, then obtains a fresh snapshot before applying toggle.",
+      "v_symbols": [
+        "toggle_staged_selected_diff_hunks",
+        "save_buffers_for_ranges_if_needed",
+        "detach",
+        "poll_task"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1641,
+      "source_parameters": "|editor, cx|",
+      "status": "translated",
+      "ownership": "A present expired action target logs and returns; it never falls back to the source editor. Reentrant self-target mimics an entity-borrow error.",
+      "v_symbols": [
+        "apply_toggle",
+        "redirect_groups"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 1667,
+      "source_parameters": "|hunk|",
+      "status": "translated",
+      "ownership": "Toggle prioritizes stage when unstaging is unavailable, including the neither-capability case. Explicit stage/unstage has separate capability guards.",
+      "v_symbols": [
+        "toggle_resolved_diff_hunks",
+        "group_operations",
+        "group_ranges",
+        "operate_group"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 1672,
+      "source_parameters": "|hunk|",
+      "status": "translated",
+      "ownership": "Toggle prioritizes stage when unstaging is unavailable, including the neither-capability case. Explicit stage/unstage has separate capability guards.",
+      "v_symbols": [
+        "toggle_resolved_diff_hunks",
+        "group_operations",
+        "group_ranges",
+        "operate_group"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 1695,
+      "source_parameters": "|editor, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "apply_stage_or_unstage",
+        "redirect_groups"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 1722,
+      "source_parameters": "|hunk|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "stage_or_unstage_resolved_diff_hunks",
+        "operate_group"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 1744,
+      "source_parameters": "|editor, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "apply_restore",
+        "redirect_groups"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 1774,
+      "source_parameters": "|hunk|",
+      "status": "translated",
+      "ownership": "Unstaging occurs before the transaction. A retained native snapshot carries the complete source selection set including IDs, direction and goals for reselect.",
+      "v_symbols": [
+        "restore_resolved_diff_hunks",
+        "restore_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 1783,
+      "source_parameters": "|editor, window, cx|",
+      "status": "translated",
+      "ownership": "Unstaging occurs before the transaction. A retained native snapshot carries the complete source selection set including IDs, direction and goals for reselect.",
+      "v_symbols": [
+        "restore_resolved_diff_hunks",
+        "restore_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 1792,
+      "source_parameters": "|selections_state|",
+      "status": "translated",
+      "ownership": "Unstaging occurs before the transaction. A retained native snapshot carries the complete source selection set including IDs, direction and goals for reselect.",
+      "v_symbols": [
+        "restore_resolved_diff_hunks",
+        "restore_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 1800,
+      "source_parameters": "|buffer, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "clear_expanded_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 1824,
+      "source_parameters": "|buffer, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "toggle_single_diff_hunk",
+        "command"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/ownership.v"
+      ]
+    },
+    {
+      "source_line": 1841,
+      "source_parameters": "|branch_buffer, cx|",
+      "status": "translated",
+      "ownership": "Editor::save and Project::save_buffers are distinct typed leaves. Editor save owns editor/project and exact format/force-format/autosave options.",
+      "v_symbols": [
+        "apply_all_diff_hunks",
+        "save_editor",
+        "detach"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1875,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "apply_selected_diff_hunks",
+        "save_editor",
+        "detach"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1878,
+      "source_parameters": "|editor, _window, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "apply_selected_diff_hunks",
+        "save_editor",
+        "detach"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1889,
+      "source_parameters": "|buffer, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "apply_selected_diff_hunks",
+        "save_editor",
+        "detach"
+      ],
+      "v_files": [
+        "editorgit/hunks.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1974,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "ownership": "Timers are created on executor polling, not on task construction. Cancellation drops captures before the callback service; expired inline target is logged.",
+      "v_symbols": [
+        "start_inline_blame_timer",
+        "prepare_timer",
+        "poll_task",
+        "complete_task"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1977,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "ownership": "Timers are created on executor polling, not on task construction. Cancellation drops captures before the callback service; expired inline target is logged.",
+      "v_symbols": [
+        "start_inline_blame_timer",
+        "prepare_timer",
+        "poll_task",
+        "complete_task"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 1999,
+      "source_parameters": "|editor, cx|",
+      "status": "translated",
+      "ownership": "Even ignore_timeout schedules a task. Existing popover only cancels hide; it retains its entry, position and keyboard grace.",
+      "v_symbols": [
+        "show_blame_popover",
+        "prepare_timer",
+        "finish_show_popover",
+        "poll_task",
+        "complete_task"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 2006,
+      "source_parameters": "|editor, cx|",
+      "status": "translated",
+      "ownership": "Even ignore_timeout schedules a task. Existing popover only cancels hide; it retains its entry, position and keyboard grace.",
+      "v_symbols": [
+        "show_blame_popover",
+        "prepare_timer",
+        "finish_show_popover",
+        "poll_task",
+        "complete_task"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 2013,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Even ignore_timeout schedules a task. Existing popover only cancels hide; it retains its entry, position and keyboard grace.",
+      "v_symbols": [
+        "show_blame_popover",
+        "prepare_timer",
+        "finish_show_popover",
+        "poll_task",
+        "complete_task"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 2017,
+      "source_parameters": "|message|",
+      "status": "translated",
+      "ownership": "Even ignore_timeout schedules a task. Existing popover only cancels hide; it retains its entry, position and keyboard grace.",
+      "v_symbols": [
+        "show_blame_popover",
+        "prepare_timer",
+        "finish_show_popover",
+        "poll_task",
+        "complete_task"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 2092,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "stage_or_unstage_diff_hunks",
+        "save_buffers_for_ranges_if_needed",
+        "poll_task"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 2094,
+      "source_parameters": "|this, window, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "stage_or_unstage_diff_hunks",
+        "save_buffers_for_ranges_if_needed",
+        "poll_task"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 2108,
+      "source_parameters": "|buffer, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "toggle_diff_hunks_in_ranges"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 2120,
+      "source_parameters": "|_, _, _, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "set_blame",
+        "subscribe",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/ownership.v",
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2135,
+      "source_parameters": "|blame|",
+      "status": "translated",
+      "ownership": "Static blame is retained; singleton missing/historic files suppress creation. contains_focused is distinct from prompt is_focused.",
+      "v_symbols": [
+        "start_git_blame",
+        "subscribe",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/ownership.v",
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2141,
+      "source_parameters": "|file|",
+      "status": "translated",
+      "ownership": "Static blame is retained; singleton missing/historic files suppress creation. contains_focused is distinct from prompt is_focused.",
+      "v_symbols": [
+        "start_git_blame",
+        "subscribe",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/ownership.v",
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2152,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Static blame is retained; singleton missing/historic files suppress creation. contains_focused is distinct from prompt is_focused.",
+      "v_symbols": [
+        "start_git_blame",
+        "subscribe",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/ownership.v",
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2154,
+      "source_parameters": "|_, _, _, cx|",
+      "status": "translated",
+      "ownership": "Static blame is retained; singleton missing/historic files suppress creation. contains_focused is distinct from prompt is_focused.",
+      "v_symbols": [
+        "start_git_blame",
+        "subscribe",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/blame.v",
+        "editorgit/ownership.v",
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2178,
+      "source_parameters": "|range|",
+      "status": "translated",
+      "ownership": "Buffer-ID dedup, dirty/existing-file filtering, entity dedup and exact external HashSet iteration primitive precede Project::save_buffers.",
+      "v_symbols": [
+        "save_buffers_for_ranges_if_needed"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 2186,
+      "source_parameters": "|file|",
+      "status": "translated",
+      "ownership": "Buffer-ID dedup, dirty/existing-file filtering, entity dedup and exact external HashSet iteration primitive precede Project::save_buffers.",
+      "v_symbols": [
+        "save_buffers_for_ranges_if_needed"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 2194,
+      "source_parameters": "|project, cx|",
+      "status": "translated",
+      "ownership": "Buffer-ID dedup, dirty/existing-file filtering, entity dedup and exact external HashSet iteration primitive precede Project::save_buffers.",
+      "v_symbols": [
+        "save_buffers_for_ranges_if_needed"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 2208,
+      "source_parameters": "|range|",
+      "status": "translated",
+      "ownership": "Any nonempty disjoint selection suppresses navigation. Otherwise navigation happens immediately after scheduling, before save completion.",
+      "v_symbols": [
+        "do_stage_or_unstage_and_next",
+        "stage_or_unstage_diff_hunks",
+        "equal_anchor"
+      ],
+      "v_files": [
+        "editorgit/derived.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 2258,
+      "source_parameters": "|blame, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "blame_entry_at_cursor"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "source_line": 2284,
+      "source_parameters": "|blame|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "blame_revision_target"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "source_line": 2348,
+      "source_parameters": "|blame|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "has_blame_entries"
+      ],
+      "v_files": [
+        "editorgit/blame.v"
+      ]
+    },
+    {
+      "source_line": 2368,
+      "source_parameters": "|hunk|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "hunk_after_position"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 2371,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "hunk_after_position"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 2375,
+      "source_parameters": "|hunk|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "hunk_after_position"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 2391,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "hunk_before_position"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 2406,
+      "source_parameters": "|overlay|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "dismiss_overlays_without_comments"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 2412,
+      "source_parameters": "|overlay|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "dismiss_overlays_without_comments"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 2440,
+      "source_parameters": "|overlay|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "refresh_diff_review_overlay_height",
+        "overlay_callback"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 2464,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "refresh_diff_review_overlay_height",
+        "overlay_callback"
+      ],
+      "v_files": [
+        "editorgit/reviews.v"
+      ]
+    },
+    {
+      "source_line": 2496,
+      "source_parameters": "|(start, end)|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "format_line_ranges"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2519,
+      "source_parameters": "|editor|",
+      "status": "translated",
+      "ownership": "Render tree owns children, prompt and callbacks. Weak editor upgrade supplies a retained snapshot; dead target still renders the prompt with source defaults.",
+      "v_symbols": [
+        "render_diff_review_overlay",
+        "build_review_overlay",
+        "avatar_node",
+        "input_node",
+        "action_button",
+        "action_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2526,
+      "source_parameters": "|overlay|",
+      "status": "translated",
+      "ownership": "Render tree owns children, prompt and callbacks. Weak editor upgrade supplies a retained snapshot; dead target still renders the prompt with source defaults.",
+      "v_symbols": [
+        "render_diff_review_overlay",
+        "build_review_overlay",
+        "avatar_node",
+        "input_node",
+        "action_button",
+        "action_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2529,
+      "source_parameters": "|o|",
+      "status": "translated",
+      "ownership": "Render tree owns children, prompt and callbacks. Weak editor upgrade supplies a retained snapshot; dead target still renders the prompt with source defaults.",
+      "v_symbols": [
+        "render_diff_review_overlay",
+        "build_review_overlay",
+        "avatar_node",
+        "input_node",
+        "action_button",
+        "action_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2537,
+      "source_parameters": "|(buffer_snapshot, range, _)|",
+      "status": "translated",
+      "ownership": "Render tree owns children, prompt and callbacks. Weak editor upgrade supplies a retained snapshot; dead target still renders the prompt with source defaults.",
+      "v_symbols": [
+        "render_diff_review_overlay",
+        "build_review_overlay",
+        "avatar_node",
+        "input_node",
+        "action_button",
+        "action_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2572,
+      "source_parameters": "|el, ranges|",
+      "status": "translated",
+      "ownership": "Render tree owns children, prompt and callbacks. Weak editor upgrade supplies a retained snapshot; dead target still renders the prompt with source defaults.",
+      "v_symbols": [
+        "render_diff_review_overlay",
+        "build_review_overlay",
+        "avatar_node",
+        "input_node",
+        "action_button",
+        "action_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2632,
+      "source_parameters": "|_, window, cx|",
+      "status": "translated",
+      "ownership": "Render tree owns children, prompt and callbacks. Weak editor upgrade supplies a retained snapshot; dead target still renders the prompt with source defaults.",
+      "v_symbols": [
+        "render_diff_review_overlay",
+        "build_review_overlay",
+        "avatar_node",
+        "input_node",
+        "action_button",
+        "action_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2642,
+      "source_parameters": "|_, window, cx|",
+      "status": "translated",
+      "ownership": "Render tree owns children, prompt and callbacks. Weak editor upgrade supplies a retained snapshot; dead target still renders the prompt with source defaults.",
+      "v_symbols": [
+        "render_diff_review_overlay",
+        "build_review_overlay",
+        "avatar_node",
+        "input_node",
+        "action_button",
+        "action_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2652,
+      "source_parameters": "|el|",
+      "status": "translated",
+      "ownership": "Render tree owns children, prompt and callbacks. Weak editor upgrade supplies a retained snapshot; dead target still renders the prompt with source defaults.",
+      "v_symbols": [
+        "render_diff_review_overlay",
+        "build_review_overlay",
+        "avatar_node",
+        "input_node",
+        "action_button",
+        "action_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2691,
+      "source_parameters": "|style|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "render_comments_section",
+        "action_callback",
+        "render_comment_row"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2692,
+      "source_parameters": "|_, window: &mut Window, cx|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "render_comments_section",
+        "action_callback",
+        "render_comment_row"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2718,
+      "source_parameters": "|el|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "render_comments_section",
+        "action_callback",
+        "render_comment_row"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2719,
+      "source_parameters": "|comment|",
+      "status": "translated",
+      "ownership": "Local iterator/UI closure is translated inside the mapped ordinary functions; Copy values copy, owning results clone before consumed aggregates are cleaned, and asynchronous/native captures retain their service context.",
+      "v_symbols": [
+        "render_comments_section",
+        "action_callback",
+        "render_comment_row"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2802,
+      "source_parameters": "|_, window, cx|",
+      "status": "translated",
+      "ownership": "Inline-editor presence selects edit mode. Display uses raw string, not Label; its action row is the source Empty node.",
+      "v_symbols": [
+        "render_comment_row",
+        "avatar_node",
+        "input_node",
+        "action_button"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2819,
+      "source_parameters": "|_, window, cx|",
+      "status": "translated",
+      "ownership": "Inline-editor presence selects edit mode. Display uses raw string, not Label; its action row is the source Empty node.",
+      "v_symbols": [
+        "render_comment_row",
+        "avatar_node",
+        "input_node",
+        "action_button"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 2875,
+      "source_parameters": "|project, cx|",
+      "status": "translated",
+      "ownership": "Explicit newest selection determines direction independently of all-selection document order; first/last excerpt and both base-point conversions remain local.",
+      "v_symbols": [
+        "get_permalink_to_line",
+        "failed_task",
+        "create"
+      ],
+      "v_files": [
+        "editorgit/ownership.v",
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 2892,
+      "source_parameters": "|(_, p)|",
+      "status": "excluded_test",
+      "ownership": "Explicit cfg(test) helper; no production implementation.",
+      "v_symbols": [],
+      "v_files": []
+    },
+    {
+      "source_line": 2896,
+      "source_parameters": "|(_, p)|",
+      "status": "excluded_test",
+      "ownership": "Explicit cfg(test) helper; no production implementation.",
+      "v_symbols": [],
+      "v_files": []
+    },
+    {
+      "source_line": 2929,
+      "source_parameters": "|hunk|",
+      "status": "translated",
+      "ownership": "Both input display endpoints use BiasLeft. Folded/start-column, empty-hunk expansion and final display-row increment remain local.",
+      "v_symbols": [
+        "display_diff_hunks_for_rows",
+        "is_created_file",
+        "point_to_display",
+        "display_to_point"
+      ],
+      "v_files": [
+        "editorgit/hunks.v"
+      ]
+    },
+    {
+      "source_line": 3029,
+      "source_parameters": "|buffer_id|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3030,
+      "source_parameters": "|diff|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3036,
+      "source_parameters": "|operations|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3039,
+      "source_parameters": "|operations|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3042,
+      "source_parameters": "|operations|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3067,
+      "source_parameters": "|el|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3073,
+      "source_parameters": "|_window, cx|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3084,
+      "source_parameters": "|_event, window, cx|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3085,
+      "source_parameters": "|editor, cx|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3100,
+      "source_parameters": "|_window, cx|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3111,
+      "source_parameters": "|_event, window, cx|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3112,
+      "source_parameters": "|editor, cx|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3124,
+      "source_parameters": "|el|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3129,
+      "source_parameters": "|_window, cx|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3140,
+      "source_parameters": "|_event, window, cx|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3141,
+      "source_parameters": "|editor, cx|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3151,
+      "source_parameters": "|el|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3159,
+      "source_parameters": "|_window, cx|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3165,
+      "source_parameters": "|_event, window, cx|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3166,
+      "source_parameters": "|editor, cx|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3189,
+      "source_parameters": "|_window, cx|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3200,
+      "source_parameters": "|_event, window, cx|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3201,
+      "source_parameters": "|editor, cx|",
+      "status": "translated",
+      "ownership": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+      "v_symbols": [
+        "render_diff_hunk_controls",
+        "render_diff_hunk_controls_local",
+        "hunk_button",
+        "dispatch_editor_callback"
+      ],
+      "v_files": [
+        "editorgit/render.v"
+      ]
+    },
+    {
+      "source_line": 3229,
+      "source_parameters": "|project, cx|",
+      "status": "translated",
+      "ownership": "All eligible child tasks are constructed before join. Completion slots preserve original order across out-of-order readiness; failures flatten away. Captures release at completion even if a shared ticket survives.",
+      "v_symbols": [
+        "update_uncommitted_diff_for_buffer",
+        "poll_uncommitted",
+        "complete_task"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 3231,
+      "source_parameters": "|git_store, cx|",
+      "status": "translated",
+      "ownership": "All eligible child tasks are constructed before join. Completion slots preserve original order across out-of-order readiness; failures flatten away. Captures release at completion even if a shared ticket survives.",
+      "v_symbols": [
+        "update_uncommitted_diff_for_buffer",
+        "poll_uncommitted",
+        "complete_task"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 3242,
+      "source_parameters": "|_, cx|",
+      "status": "translated",
+      "ownership": "All eligible child tasks are constructed before join. Completion slots preserve original order across out-of-order readiness; failures flatten away. Captures release at completion even if a shared ticket survives.",
+      "v_symbols": [
+        "update_uncommitted_diff_for_buffer",
+        "poll_uncommitted",
+        "complete_task"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 3244,
+      "source_parameters": "|editor, _cx|",
+      "status": "translated",
+      "ownership": "All eligible child tasks are constructed before join. Completion slots preserve original order across out-of-order readiness; failures flatten away. Captures release at completion even if a shared ticket survives.",
+      "v_symbols": [
+        "update_uncommitted_diff_for_buffer",
+        "poll_uncommitted",
+        "complete_task"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    },
+    {
+      "source_line": 3248,
+      "source_parameters": "|buffer, cx|",
+      "status": "translated",
+      "ownership": "All eligible child tasks are constructed before join. Completion slots preserve original order across out-of-order readiness; failures flatten away. Captures release at completion even if a shared ticket survives.",
+      "v_symbols": [
+        "update_uncommitted_diff_for_buffer",
+        "poll_uncommitted",
+        "complete_task"
+      ],
+      "v_files": [
+        "editorgit/tasks.v"
+      ]
+    }
+  ],
+  "derives": [
+    {
+      "source_line": 11,
+      "rust_derive": "Clone",
+      "status": "translated",
+      "contract": "Clone retains native Arc identity and independently owns strings/arrays. Copy types preserve complete anchor payloads. Equality checks active enum/optional payloads only. Local compact/alternate-pretty Debug composes exact Rust type/field names, nested indentation and trailing commas in source order; standard/sibling Debug uses typed native leaves.",
+      "v_symbols": [
+        "clone_resolved_diff_hunk"
+      ],
+      "v_files": [
+        "editorgit/derived.v"
+      ]
+    },
+    {
+      "source_line": 18,
+      "rust_derive": "Clone",
+      "status": "translated",
+      "contract": "Clone retains native Arc identity and independently owns strings/arrays. Copy types preserve complete anchor payloads. Equality checks active enum/optional payloads only. Local compact/alternate-pretty Debug composes exact Rust type/field names, nested indentation and trailing commas in source order; standard/sibling Debug uses typed native leaves.",
+      "v_symbols": [
+        "clone_resolved_diff_hunks"
+      ],
+      "v_files": [
+        "editorgit/derived.v"
+      ]
+    },
+    {
+      "source_line": 110,
+      "rust_derive": "Debug, Clone, PartialEq, Eq",
+      "status": "translated",
+      "contract": "Clone retains native Arc identity and independently owns strings/arrays. Copy types preserve complete anchor payloads. Equality checks active enum/optional payloads only. Local compact/alternate-pretty Debug composes exact Rust type/field names, nested indentation and trailing commas in source order; standard/sibling Debug uses typed native leaves.",
+      "v_symbols": [
+        "clone_display_diff_hunk",
+        "equal_display_diff_hunk",
+        "debug_display_diff_hunk",
+        "debug_folded_hunk",
+        "debug_display_diff_hunk_options",
+        "debug_unfolded_hunk_pretty",
+        "debug_folded_hunk_pretty",
+        "pretty_debug_struct"
+      ],
+      "v_files": [
+        "editorgit/derived.v",
+        "editorgit/pretty_debug.v"
+      ]
+    },
+    {
+      "source_line": 125,
+      "rust_derive": "Clone",
+      "status": "translated",
+      "contract": "Clone retains native Arc identity and independently owns strings/arrays. Copy types preserve complete anchor payloads. Equality checks active enum/optional payloads only. Local compact/alternate-pretty Debug composes exact Rust type/field names, nested indentation and trailing commas in source order; standard/sibling Debug uses typed native leaves.",
+      "v_symbols": [
+        "clone_inline_blame_popover_state"
+      ],
+      "v_files": [
+        "editorgit/derived.v"
+      ]
+    },
+    {
+      "source_line": 142,
+      "rust_derive": "Clone, Copy, Debug, PartialEq, Eq",
+      "status": "translated",
+      "contract": "Clone retains native Arc identity and independently owns strings/arrays. Copy types preserve complete anchor payloads. Equality checks active enum/optional payloads only. Local compact/alternate-pretty Debug composes exact Rust type/field names, nested indentation and trailing commas in source order; standard/sibling Debug uses typed native leaves.",
+      "v_symbols": [
+        "clone_phantom_diff_review_indicator",
+        "equal_phantom_diff_review_indicator",
+        "debug_phantom_diff_review_indicator",
+        "debug_phantom_diff_review_indicator_options"
+      ],
+      "v_files": [
+        "editorgit/derived.v",
+        "editorgit/pretty_debug.v"
+      ]
+    },
+    {
+      "source_line": 153,
+      "rust_derive": "Clone, Debug",
+      "status": "translated",
+      "contract": "Clone retains native Arc identity and independently owns strings/arrays. Copy types preserve complete anchor payloads. Equality checks active enum/optional payloads only. Local compact/alternate-pretty Debug composes exact Rust type/field names, nested indentation and trailing commas in source order; standard/sibling Debug uses typed native leaves.",
+      "v_symbols": [
+        "clone_diff_review_drag_state",
+        "debug_diff_review_drag_state",
+        "debug_diff_review_drag_state_options"
+      ],
+      "v_files": [
+        "editorgit/derived.v",
+        "editorgit/pretty_debug.v"
+      ]
+    },
+    {
+      "source_line": 161,
+      "rust_derive": "Clone, Debug",
+      "status": "translated",
+      "contract": "Clone retains native Arc identity and independently owns strings/arrays. Copy types preserve complete anchor payloads. Equality checks active enum/optional payloads only. Local compact/alternate-pretty Debug composes exact Rust type/field names, nested indentation and trailing commas in source order; standard/sibling Debug uses typed native leaves.",
+      "v_symbols": [
+        "clone_diff_hunk_key",
+        "debug_diff_hunk_key",
+        "debug_diff_hunk_key_options"
+      ],
+      "v_files": [
+        "editorgit/derived.v",
+        "editorgit/pretty_debug.v"
+      ]
+    },
+    {
+      "source_line": 170,
+      "rust_derive": "Clone",
+      "status": "translated",
+      "contract": "Clone retains native Arc identity and independently owns strings/arrays. Copy types preserve complete anchor payloads. Equality checks active enum/optional payloads only. Local compact/alternate-pretty Debug composes exact Rust type/field names, nested indentation and trailing commas in source order; standard/sibling Debug uses typed native leaves.",
+      "v_symbols": [
+        "clone_stored_review_comment"
+      ],
+      "v_files": [
+        "editorgit/derived.v"
+      ]
+    }
+  ],
+  "async_blocks": [],
+  "ownership_adaptations": {
+    "26": "Real bodyless V interface declaration. Concrete renderer methods forward through ordinary owning helpers.",
+    "38": "Copy status predicate preserves the source trait default. Hidden renderer inherits this default; HiddenUnstaged overrides it.",
+    "229": "Borrowed immutable native snapshot and owned anchor-range wrapper. Each range preserves duplicate iterator results, end-excerpt-first short circuit and one-row peek.",
+    "259": "Consecutive buffer chunks retain diff/buffer Arc owners. Main-buffer fallback and first exact base-range match remain local, with Deleted winning the empty/empty case.",
+    "337": "Renderer absence/presence controls cancellation. Reload uses a real shared cancellation ticket and strong editor/buffer captures through join completion.",
+    "380": "BlameEntry retains its complete sibling-owned payload, rather than reducing author/path/revision metadata to display text.",
+    "449": "Show cancellation always occurs first. Delayed hide is an owning resumable weak-editor task; immediate hide updates synchronously.",
+    "498": "An ordered owning addon enumeration retains each native addon. V queries one addon at a time and stops at the first present override; only complete absence reaches the distinct project fallback.",
+    "512": "The caller supplies the captured snapshot used for both hunk query and original point. Native unfold flags and center autoscroll stay distinct.",
+    "556": "Prompt and subscription are real native Arc leases. Block render callback owns prompt/path and a true WeakEditor; native editor owns block registrations.",
+    "694": "Focused prompt uses is_focused. Rust Unicode whitespace is trimmed locally, then the distinct Editor::clear operation preserves selection/undo semantics.",
+    "755": "Stored comments independently own UTF-8 strings and complete anchors. Keys compare normalized path contents and resolved anchor points, not timestamp identity.",
+    "921": "Collects all buffer edits before mutating. Only exact base0..0 plus text AnchorMin..Max is skipped; all remaining base text/ranges remain owned through edits.",
+    "1216": "Stable filtering checks hunk and comment anchor validity only, faithfully preserving the implementation despite its stronger source documentation.",
+    "1280": "Inline editor creation, select-all, Newline registration, focus, and subscription retention are local; blank confirmation still removes editor/subscription and clears editing.",
+    "1510": "Permalink task owns native receiver and optional workspace. Errors log before a type-specific toast; successful app-update failures are ignored.",
+    "1587": "Save receivers start synchronously; owning task retains ranges and weak editor, awaits save, then obtains a fresh snapshot before applying toggle.",
+    "1629": "A present expired action target logs and returns; it never falls back to the source editor. Reentrant self-target mimics an entity-borrow error.",
+    "1650": "Toggle prioritizes stage when unstaging is unavailable, including the neither-capability case. Explicit stage/unstage has separate capability guards.",
+    "1753": "Unstaging occurs before the transaction. A retained native snapshot carries the complete source selection set including IDs, direction and goals for reselect.",
+    "1829": "Editor::save and Project::save_buffers are distinct typed leaves. Editor save owns editor/project and exact format/force-format/autosave options.",
+    "1969": "Timers are created on executor polling, not on task construction. Cancellation drops captures before the callback service; expired inline target is logged.",
+    "1986": "Even ignore_timeout schedules a task. Existing popover only cancels hide; it retains its entry, position and keyboard grace.",
+    "2126": "Static blame is retained; singleton missing/historic files suppress creation. contains_focused is distinct from prompt is_focused.",
+    "2169": "Buffer-ID dedup, dirty/existing-file filtering, entity dedup and exact external HashSet iteration primitive precede Project::save_buffers.",
+    "2200": "Any nonempty disjoint selection suppresses navigation. Otherwise navigation happens immediately after scheduling, before save completion.",
+    "2233": "Global renderer and repository/blame owners are retained; workspace is downgraded to a real native Weak. The source helper intentionally returns None after action.",
+    "2484": "Render tree owns children, prompt and callbacks. Weak editor upgrade supplies a retained snapshot; dead target still renders the prompt with source defaults.",
+    "2733": "Inline-editor presence selects edit mode. Display uses raw string, not Label; its action row is the source Empty node.",
+    "2835": "Explicit newest selection determines direction independently of all-selection document order; first/last excerpt and both base-point conversions remain local.",
+    "2919": "Both input display endpoints use BiasLeft. Folded/start-column, empty-hunk expansion and final display-row increment remain local.",
+    "3016": "UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.",
+    "3222": "All eligible child tasks are constructed before join. Completion slots preserve original order across out-of-order readiness; failures flatten away. Captures release at completion even if a shared ticket survives."
+  },
+  "support_symbols": {
+    "v_symbols": [
+      "Callback.drop",
+      "DefaultDiffHunkRenderer.render_hunk_controls",
+      "DiffHunkRenderer.render_hunk_controls",
+      "EditorCore.drop",
+      "EditorHandle.clone",
+      "EditorHandle.drop",
+      "HiddenDiffHunkRenderer.render_hunk_controls",
+      "HiddenUnstagedDiffHunkRenderer.render_hunk_controls",
+      "Native.clone",
+      "Native.drop",
+      "NativeCore.drop",
+      "Task.drop",
+      "WeakEditor.clone",
+      "WeakEditor.drop",
+      "WeakNative.clone",
+      "WeakNative.drop",
+      "action_button",
+      "action_callback",
+      "active_git_blame_entry",
+      "add_review_comment",
+      "all_range",
+      "anchor_display_point",
+      "anchor_point",
+      "anchor_valid",
+      "apply_all_diff_hunks",
+      "apply_restore",
+      "apply_selected_diff_hunks",
+      "apply_stage_or_unstage",
+      "apply_toggle",
+      "attr",
+      "avatar_node",
+      "blame",
+      "blame_entry_at_cursor",
+      "blame_hover",
+      "blame_previous_revision",
+      "blame_previous_revision_target",
+      "blame_revision",
+      "blame_revision_target",
+      "build_review_overlay",
+      "calculate_overlay_height",
+      "cancel_diff_review_drag",
+      "cancel_edit_review_comment",
+      "cancel_edit_review_comment_action",
+      "cleanup_orphaned_review_comments",
+      "clear_expanded_diff_hunks",
+      "clone_diff_hunk_key",
+      "clone_diff_review_drag_state",
+      "clone_display_diff_hunk",
+      "clone_editor",
+      "clone_inline_blame_popover_state",
+      "clone_native",
+      "clone_phantom_diff_review_indicator",
+      "clone_resolved_diff_hunk",
+      "clone_resolved_diff_hunks",
+      "clone_stored_review_comment",
+      "collapse_all_diff_hunks",
+      "color_attr",
+      "command",
+      "comments_for_hunk",
+      "complete_task",
+      "confirm_edit_review_comment",
+      "confirm_edit_review_comment_action",
+      "copy_permalink_to_line",
+      "create",
+      "debug_anchor",
+      "debug_anchor_options",
+      "debug_diff_hunk_key",
+      "debug_diff_hunk_key_options",
+      "debug_diff_review_drag_state",
+      "debug_diff_review_drag_state_options",
+      "debug_display_diff_hunk",
+      "debug_display_diff_hunk_options",
+      "debug_display_row",
+      "debug_folded_hunk",
+      "debug_folded_hunk_pretty",
+      "debug_multibuffer_offset_range",
+      "debug_phantom_diff_review_indicator",
+      "debug_phantom_diff_review_indicator_options",
+      "debug_status",
+      "debug_unfolded_hunk_pretty",
+      "default_render_hunk_controls",
+      "delete_review_comment",
+      "detach",
+      "diff_hunk_renderer",
+      "diff_hunks_in_ranges",
+      "diff_review_prompt_editor",
+      "dismiss_all_diff_review_overlays",
+      "dismiss_overlays_without_comments",
+      "dispatch_callback",
+      "dispatch_editor_callback",
+      "display_diff_hunks_for_rows",
+      "display_to_point",
+      "do_stage_or_unstage_and_next",
+      "downgrade_editor",
+      "downgrade_native",
+      "drag_row_range",
+      "edit_review_comment",
+      "editor_owner",
+      "editor_snapshot",
+      "editor_strong_count",
+      "editor_text",
+      "end_diff_review_drag",
+      "equal_anchor",
+      "equal_anchor_range",
+      "equal_display_diff_hunk",
+      "equal_phantom_diff_review_indicator",
+      "example_summary",
+      "expand_all_diff_hunks",
+      "expand_selected_diff_hunks",
+      "failed_task",
+      "finish_permalink",
+      "finish_show_popover",
+      "format_line_ranges",
+      "get_permalink_to_line",
+      "git_blame_inline_enabled",
+      "git_restore",
+      "go_to_hunk_before_or_after_position",
+      "go_to_next_hunk",
+      "go_to_prev_hunk",
+      "group_operations",
+      "group_ranges",
+      "has_any_expanded_diff_hunks",
+      "has_blame_entries",
+      "has_secondary_hunk",
+      "hidden_render_hunk_controls",
+      "hidden_unstaged_render_hunk_as_staged",
+      "hidden_unstaged_render_hunk_controls",
+      "hide_blame_popover",
+      "hunk_after_position",
+      "hunk_before_position",
+      "hunk_button",
+      "hunk_comment_count",
+      "hunk_keys_match",
+      "hunk_pending",
+      "hunk_query",
+      "hunks_for_ranges",
+      "input_node",
+      "is_created_file",
+      "is_focused",
+      "key_for_comment",
+      "line_len",
+      "log_error",
+      "make_anchor",
+      "materialize",
+      "missing_command",
+      "missing_create",
+      "missing_poll",
+      "missing_query",
+      "missing_release",
+      "missing_render",
+      "missing_spawn",
+      "missing_subscribe",
+      "native_strong_count",
+      "native_with_parent",
+      "new_editor",
+      "new_native",
+      "newest_selection_head_on_empty_line",
+      "notify",
+      "number_as_point",
+      "number_status",
+      "opacity",
+      "open_blame_revision",
+      "open_git_blame_commit",
+      "open_git_blame_commit_internal",
+      "open_permalink_to_line",
+      "operate_group",
+      "overlay_callback",
+      "point_to_display",
+      "poll_receivers",
+      "poll_task",
+      "poll_uncommitted",
+      "prepare_timer",
+      "pretty_debug_struct",
+      "query",
+      "receiver_poll",
+      "redirect_groups",
+      "refresh_diff_review_overlay_height",
+      "release_callback",
+      "release_editor",
+      "release_native",
+      "release_task",
+      "remove_inline_editor",
+      "remove_review_comment",
+      "render_comment_row",
+      "render_comments_section",
+      "render_diff_hunk_controls",
+      "render_diff_hunk_controls_local",
+      "render_diff_review_button",
+      "render_diff_review_overlay",
+      "render_git_blame_gutter",
+      "render_git_blame_inline",
+      "render_hunk_as_staged",
+      "render_with_renderer",
+      "renderer_hunk_as_staged",
+      "resolve_diff_hunks",
+      "restore_and_next",
+      "restore_diff_hunks",
+      "restore_file",
+      "restore_hunks_in_ranges",
+      "restore_resolved_diff_hunks",
+      "retain_parent",
+      "retain_reply",
+      "review_changed",
+      "rust_trim",
+      "rust_whitespace",
+      "save_buffers_for_ranges_if_needed",
+      "save_editor",
+      "set_blame",
+      "set_blame_renderer",
+      "set_comment_editing",
+      "set_diff_hunk_action_target",
+      "set_diff_hunk_renderer",
+      "set_diff_review_comments_expanded",
+      "set_expand_all_diff_hunks",
+      "show_blame_hover_popover",
+      "show_blame_popover",
+      "show_diff_review_button",
+      "show_diff_review_overlay",
+      "show_git_blame_gutter",
+      "spawn_task",
+      "stage_and_next",
+      "stage_or_unstage_diff_hunks",
+      "stage_or_unstage_resolved_diff_hunks",
+      "start_diff_review_drag",
+      "start_git_blame",
+      "start_git_blame_inline",
+      "start_inline_blame_timer",
+      "status_for_buffer_id",
+      "stored_review_comment_new",
+      "submit_diff_review_comment",
+      "submit_diff_review_comment_action",
+      "subscribe",
+      "text_anchor_is_max",
+      "text_anchor_is_min",
+      "text_attr",
+      "text_for_comment",
+      "toggle_all_diff_hunks",
+      "toggle_diff_hunks_in_ranges",
+      "toggle_git_blame",
+      "toggle_git_blame_inline",
+      "toggle_git_blame_inline_internal",
+      "toggle_resolved_diff_hunks",
+      "toggle_review_comments_expanded",
+      "toggle_selected_diff_hunks",
+      "toggle_single_diff_hunk",
+      "toggle_staged_selected_diff_hunks",
+      "total_review_comment_count",
+      "try_command",
+      "unstage_and_next",
+      "update_diff_review_drag",
+      "update_editor",
+      "update_review_comment",
+      "update_uncommitted_diff_for_buffer",
+      "upgrade_editor",
+      "upgrade_native",
+      "weak_editor"
+    ],
+    "v_files": [
+      "editorgit/blame.v",
+      "editorgit/derived.v",
+      "editorgit/hunks.v",
+      "editorgit/ownership.v",
+      "editorgit/pretty_debug.v",
+      "editorgit/render.v",
+      "editorgit/reviews.v",
+      "editorgit/tasks.v",
+      "editorgit/types.v"
+    ]
+  },
+  "macro_contracts": {
+    "vec!": "Owning V array/wrapper construction; no source-side effects omitted.",
+    "format!": "Local exact labels and error message templates.",
+    "matches!": "Historic-file discriminator guard.",
+    "maybe!": "Explicit early-error Task results preserving original diagnostics.",
+    "anyhow!": "Exact source error strings returned through resumable task result.",
+    "log::error!": "Exact source failure message via typed logger command."
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "module": "semantictokens",
+  "rank": 92,
+  "status": "passed_and_frozen",
+  "recorded_at_utc": "2026-12-01T04:44:43.478331+00:00",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "license": "GPL-3.0-or-later",
+  "compiler": {
+    "source_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+    "path": "../v/v_ownership",
+    "sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+    "ownership_document_sha256": "a4529731125578331ba9428c4a22691b96b7f1a70f6bd4c8292948a717bbf1fd",
+    "formatter_sha256": "1870bab64cb36f32af6f21e87193dca9287953103c3a45d5f5c90dc7777bb950"
+  },
+  "coverage": {
+    "production_bodies": 13,
+    "interface_declarations": 0,
+    "excluded_cfg_test_helpers": 1,
+    "production_comments": 3,
+    "production_macros": 8,
+    "closures": 43,
+    "derive_sites": 0,
+    "separate_async_blocks": 1,
+    "production_sections": [
+      {
+        "start_line": 1,
+        "end_line": 507
+      }
+    ],
+    "excluded_inline_test_module": {
+      "start_line": 508,
+      "end_line": 2942
+    }
+  },
+  "build": {
+    "ownership_flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel"
+    ],
+    "complete_native_flags": [
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "native_library": {
+      "path": "build/semantic_tokens/libsemantictokens.so",
+      "sha256": "88a33d27b077bec6d9ee47ac20b3ecf7c76fec0a07138bf3f7432a8fd12260ee",
+      "mapped_v_symbols": 86,
+      "missing_mapped_symbols": [],
+      "defined_module_symbols": 93
+    },
+    "example": {
+      "binary": "build/semantic_tokens/example",
+      "binary_sha256": "f48dc056b0e797b0f34e6c0b2a425d0ddc09faa7e9f397dafd63a7082e0d3ab5",
+      "exit_code": 0,
+      "output": "Semantic tokens: owned refresh continuations, vector-clock caching, server precedence and rule-based highlights\n",
+      "runtime_ownership_diagnostic": false,
+      "log": "build/semantic_tokens/example.log",
+      "log_sha256": "9d12179ebdf3a9c01552e2988c93f163424f0c5fa60eb3ba0ce08cb67f868535"
+    },
+    "formatter_verified": true
+  },
+  "behavior": {
+    "test_functions": 1,
+    "native_scenarios": 12,
+    "native_acquisitions": 157,
+    "native_final_releases": 157,
+    "duplicate_native_releases": 0,
+    "callback_context_liveness_verified": true,
+    "runtime": {
+      "binary": "build/semantic_tokens/behavior",
+      "binary_sha256": "abacc224d5b5db4d94e4aa5ba8ee6f37ebd058f6b8e67036ccb898e069548450",
+      "exit_code": 0,
+      "output": "semantictokens: 12 cases; 157 native acquisitions / 157 final releases\n",
+      "runtime_ownership_diagnostic": false,
+      "log": "build/semantic_tokens/behavior.log",
+      "log_sha256": "61a15529a521b173e6484a7bc7c17ae2e4de8c08147bcf398abcc4a0f4949ec4"
+    },
+    "coverage_notes": [
+      "vector-clock partial order and exact rules equality",
+      "source-order field overwrite, modifiers, disabling rule and active colorless decorations",
+      "50ms deferred version capture and query-map join order",
+      "explicit relevance bypass, settings filters and hidden enabled highlights",
+      "None/error/present-empty results and cache preservation",
+      "server drain before provider/project early return while old task remains live",
+      "empty join applies invalidation without final notify",
+      "cache insertion before weak project upgrade and failed editor updates",
+      "pending timer/query cancellation and task replacement",
+      "stable anchor/precedence sort, pair/zip truncation and native interner ordering",
+      "COW remove/shared-clear snapshots and stale in-flight result rejection",
+      "actual native final release, original weak identity and escaped callback context"
+    ]
+  },
+  "asan": {
+    "runtime": {
+      "binary": "build/sanitizers/semantictokens_behavior_test",
+      "binary_sha256": "cf4232420cbc0377bd40c914a7255e2f5d5013a3feca1dde22b9182566ee1bae",
+      "exit_code": 0,
+      "output": "semantictokens: 12 cases; 157 native acquisitions / 157 final releases\n",
+      "runtime_ownership_diagnostic": false,
+      "log": "build/sanitizers/semantictokens_behavior_test.log",
+      "log_sha256": "61a15529a521b173e6484a7bc7c17ae2e4de8c08147bcf398abcc4a0f4949ec4"
+    },
+    "c_compiler": "gcc",
+    "gc_mode": "none",
+    "cflags": [
+      "-fsanitize=address",
+      "-fno-omit-frame-pointer",
+      "-fno-pie"
+    ],
+    "ldflags": [
+      "-fsanitize=address",
+      "-no-pie"
+    ],
+    "asan_options": "detect_leaks=0:halt_on_error=1",
+    "guarded_double_free_diagnostic_gate": true,
+    "scope": "Invalid access/free checks and guarded duplicate-free rejection. Native final release is independently counted; no general heap leak claim."
+  },
+  "ownership": {
+    "negative_fixture_count": 6,
+    "negative_fixtures": [
+      {
+        "columns": [
+          10
+        ],
+        "fixture": "semantictokens/ownership_fixtures/native_move.v.txt",
+        "diagnostic_file": "build/semantic_tokens/ownership/native_move.v",
+        "line": 7,
+        "column": 10,
+        "expected": "use of moved value",
+        "exit_code": 1,
+        "verified": true,
+        "source_sha256": "7abf56c52f768bc8c3b2ce1095782d8f98111607740df17bbd9f53691eab710f",
+        "log_sha256": "90c13e594bdf1ae1b703525f8c89f3a71b70f637c5de4b00f0e9ae17132118fc"
+      },
+      {
+        "columns": [
+          10
+        ],
+        "fixture": "semantictokens/ownership_fixtures/state_move.v.txt",
+        "diagnostic_file": "build/semantic_tokens/ownership/state_move.v",
+        "line": 6,
+        "column": 10,
+        "expected": "use of moved value",
+        "exit_code": 1,
+        "verified": true,
+        "source_sha256": "0efe0790f376c8f7c73d7514bc6dfd509128e10d153633044f6a6e8a22be0236",
+        "log_sha256": "0d1db08ce681da283ff4d12d29be31e1979d9a969f0ea638b07181e0f1ce83ca"
+      },
+      {
+        "columns": [
+          10
+        ],
+        "fixture": "semantictokens/ownership_fixtures/editor_move.v.txt",
+        "diagnostic_file": "build/semantic_tokens/ownership/editor_move.v",
+        "line": 10,
+        "column": 10,
+        "expected": "use of moved value",
+        "exit_code": 1,
+        "verified": true,
+        "source_sha256": "4f3be9f0e6e368d92c5cfb29bd111a6fd7190265c99571e02ff4d071e743e3dd",
+        "log_sha256": "6e98cfe8052fb196ff717ab20d33619a87d41e0bb13f724789ec18ddb029e056"
+      },
+      {
+        "columns": [
+          10
+        ],
+        "fixture": "semantictokens/ownership_fixtures/tokens_move.v.txt",
+        "diagnostic_file": "build/semantic_tokens/ownership/tokens_move.v",
+        "line": 6,
+        "column": 10,
+        "expected": "use of moved value",
+        "exit_code": 1,
+        "verified": true,
+        "source_sha256": "149f54e3b4ef736b3301acf7d9af12fa8e936b7f68ab4516e4a4695c477dc09f",
+        "log_sha256": "fdc47d7cd90b9506e4994223e23990beec4579f01e1118d24822af626ed407f1"
+      },
+      {
+        "columns": [
+          32
+        ],
+        "fixture": "semantictokens/ownership_fixtures/live_borrow.v.txt",
+        "diagnostic_file": "build/semantic_tokens/ownership/live_borrow.v",
+        "line": 7,
+        "column": 32,
+        "expected": "cannot move .*borrowed",
+        "exit_code": 1,
+        "verified": true,
+        "source_sha256": "89952b9267aa2ef61ad26a54a8cb3d773c0f86ca043eac47970d1e96f18a2175",
+        "log_sha256": "5a1260e56bed5b594e303ab5176ae2036e7cd535c577c2c542f0d44abdfa4690"
+      },
+      {
+        "columns": [
+          85
+        ],
+        "fixture": "semantictokens/ownership_fixtures/reassign_borrow.v.txt",
+        "diagnostic_file": "build/semantic_tokens/ownership/reassign_borrow.v",
+        "line": 7,
+        "column": 85,
+        "expected": "cannot assign .*borrowed",
+        "exit_code": 1,
+        "verified": true,
+        "source_sha256": "dc86efc5939965b263b7cfea0479269151da81356ce492cd0e5c55bfb3a790d1",
+        "log_sha256": "584328253ded1a6ea0b1ae755983a0655a81facb79a434bbb811521465ff01fd"
+      }
+    ],
+    "positive": {
+      "binary": "build/semantic_tokens/ownership/positive",
+      "binary_sha256": "8ad7619cc2d081521ec0a6ebd38db0ff9fd5a15ad36813af0efe53303a5ef01c",
+      "exit_code": 0,
+      "output": "semantictokens ownership positive: clones, borrows, original weak identity and escaped native callback context passed; 2 acquisitions / 2 final releases\n",
+      "runtime_ownership_diagnostic": false,
+      "log": "build/semantic_tokens/ownership/positive.log",
+      "log_sha256": "00f5edd97724e59b423cd0e44194cb042358eb62b8d823b875b64619f82eb26e"
+    },
+    "positive_native_acquisitions": 2,
+    "positive_native_final_releases": 2
+  },
+  "source_sha256": {
+    "examples/semantictokens/main.v": "53f05b281de3b5da27d0cfae47ece6d6f30df892d0ec44a8912852e0f217ceca",
+    "scripts/check_semantic_tokens_ownership.sh": "76735df008a8fa1ce9f57a81e49e05c9eb6832c52280ca34874850e59a5f6879",
+    "scripts/record_semantic_tokens_translation.py": "85c7d916b59a41e317d86aa7ccfb74be5e0de3f9d0a19ce7896a11a78bd3eeb6",
+    "scripts/test_semantic_tokens.sh": "2c216185dfcc6a4ea7283e0b474cf2b51119a2d73137d6d8bda580ddea6b38fe",
+    "semantictokens/behavior_test.v": "82372c7b405e334e20424b8c4c8b8c986eb87d9bb03ecb741f50c2bec3748987",
+    "semantictokens/ownership.v": "3c3a3b373c20eba6d144da2a16369f2cdf91d664f4109665fb07ae54b5747806",
+    "semantictokens/ownership_fixtures/editor_move.v.txt": "4f3be9f0e6e368d92c5cfb29bd111a6fd7190265c99571e02ff4d071e743e3dd",
+    "semantictokens/ownership_fixtures/live_borrow.v.txt": "89952b9267aa2ef61ad26a54a8cb3d773c0f86ca043eac47970d1e96f18a2175",
+    "semantictokens/ownership_fixtures/native_move.v.txt": "7abf56c52f768bc8c3b2ce1095782d8f98111607740df17bbd9f53691eab710f",
+    "semantictokens/ownership_fixtures/positive.v.txt": "66e9c8aafcd569a35e479e4e356eab9590eaa741df5c55fd961d8f7c7ca886de",
+    "semantictokens/ownership_fixtures/reassign_borrow.v.txt": "dc86efc5939965b263b7cfea0479269151da81356ce492cd0e5c55bfb3a790d1",
+    "semantictokens/ownership_fixtures/state_move.v.txt": "0efe0790f376c8f7c73d7514bc6dfd509128e10d153633044f6a6e8a22be0236",
+    "semantictokens/ownership_fixtures/tokens_move.v.txt": "149f54e3b4ef736b3301acf7d9af12fa8e936b7f68ab4516e4a4695c477dc09f",
+    "semantictokens/refresh.v": "cf80e7c3239f20958d7f11987f864e73942ec1ffac91af8cd3c1772813f0f4e2",
+    "semantictokens/source_comments.v": "5dd36ce1b2029636a77d1ad18f03796a8621cadc86088720cf11b3fab46a1372",
+    "semantictokens/state.v": "35a47d40a0406c8110064311a6813a86f200b8dc097c29fa172fb38549496b9b",
+    "semantictokens/style.v": "dd7010913088555ea320d5222726bee514fa8ac8fbf0a61c709b0f2c5ae26cf1",
+    "semantictokens/types.v": "c8ef120400cf24bb682d91997627b41bec8ce0d59166bd396eb84f2d4c9491f1"
+  },
+  "log_sha256": {
+    "build/semantic_tokens/native_build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build/semantic_tokens/behavior.log": "61a15529a521b173e6484a7bc7c17ae2e4de8c08147bcf398abcc4a0f4949ec4",
+    "build/semantic_tokens/native_symbols.log": "5fec528273a9fc98399e838163e2f977f0c65907e56723947f094ad92c456e9f",
+    "build/semantic_tokens/example.log": "9d12179ebdf3a9c01552e2988c93f163424f0c5fa60eb3ba0ce08cb67f868535",
+    "build/sanitizers/semantictokens_behavior_test.log": "61a15529a521b173e6484a7bc7c17ae2e4de8c08147bcf398abcc4a0f4949ec4",
+    "build/semantic_tokens/ownership/positive.log": "00f5edd97724e59b423cd0e44194cb042358eb62b8d823b875b64619f82eb26e",
+    "build/semantic_tokens/format.log": "86e1a7b8ccf50330fe12870b090eeee8b5cf913a0f524d5f42651c5a69393794"
+  },
+  "adapter_guide": "docs/semantic_tokens_adapters.md",
+  "compiler_limitations": "docs/semantic_tokens_compiler_limitations.md",
+  "freeze_record": "docs/semantic_tokens_freeze.json",
+  "limits": [
+    "The complete selected module compiles; live GPUI/LSP/project/sibling services still require the documented typed owning adapters.",
+    "The host must preserve original native map iteration, exact interner Eq/Hash, snapshot anchor ordering and Rgba-to-Hsla conversion.",
+    "Entry arrays and mutation-history replay preserve behavior with documented linear lookup and history retention costs.",
+    "The tests use deterministic native leaves and do not exercise a live language server or complete editor."
+  ]
+}

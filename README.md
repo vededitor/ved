@@ -1,6 +1,6 @@
 # Zed source files in V
 
-Ownership-checked V translations of the production code in **sixty-five Zed Rust source files: ranks 1–28, 30, 32, 34, 36, 38, 40, 42, 44–62, 64, 66, 68, 70, 72, 74, 76, 80, 82, 84 and 86 by on-disk byte size**. The sixty-five source files are split into sixty-four modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, and `gpuiplatform`. The sixth file, `ThreadView`, extends the existing `conversation` module.
+Ownership-checked V translations of the production code in **sixty-eight Zed Rust source files: ranks 1–28, 30, 32, 34, 36, 38, 40, 42, 44–62, 64, 66, 68, 70, 72, 74, 76, 80, 82, 84, 86, 88, 90 and 92 by on-disk byte size**. The sixty-eight source files are split into sixty-seven modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, and `semantictokens`. The sixth file, `ThreadView`, extends the existing `conversation` module.
 
 [top50.txt](top50.txt) records the ranked Rust sources, including byte sizes, line counts, and the pinned source revision. The list has been extended to **100 entries** while retaining its original filename. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed --limit 100 > top50.txt`.
 
@@ -163,10 +163,54 @@ Rank 84 is [`crates/agent/src/tools/edit_file_tool.rs` at the pinned revision](h
 
 Rank 86 is [`crates/terminal_view/src/terminal_element.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/terminal_view/src/terminal_element.rs): **119,808 bytes and 3,127 lines**. The `terminalelement` module covers **59 production function bodies, two interface declarations and 163 comments** through line **2,019**. It includes cell and background batching, block/quadrant/sextant geometry, colors and contrast, viewport clipping and device-pixel alignment, terminal layout and painting, cursor and IME behavior, highlights and mouse/key handlers. Native text shaping, terminal models, theme and GPUI operations have typed owning adapters. See [provenance](docs/terminal_element_upstream.json), [function map](docs/terminal_element_translation_map.json), and [adapter guide](docs/terminal_element_adapters.md).
 
-Run `python3 scripts/check_translation.py` to verify all sixty-five complete function inventories against the V declarations and check the indexed comment ledgers, including all **736 comments** from ranks 26, 28 and 30 and **696 comments** from ranks 23, 25 and 27. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. The opt-in qualified-function inventory also covers native unsafe/ABI callbacks without changing earlier source inventories. Test-only interface declarations do not contribute to production counts. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
+Rank 88 is [`crates/project/src/debugger/session.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project/src/debugger/session.rs): **117,273 bytes and 3,381 lines**, all in production scope. The `debuggersession` module covers **144 production function bodies, three interface declarations and 44 comments**. It translates session boot and initialization, breakpoint configuration, request caching, event and thread state, snapshots and history, stack frames and variables, memory requests, restart/shutdown and remote browser/companion continuations. Native DAP, process, filesystem, networking and GPUI services have typed owning adapters. See [provenance](docs/debugger_session_upstream.json), [function map](docs/debugger_session_translation_map.json), and [adapter guide](docs/debugger_session_adapters.md).
+
+Rank 90 is [`crates/editor/src/git.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/git.rs): **116,366 bytes and 3,255 lines**. The `editorgit` module covers **117 production function bodies, one interface declaration and 146 comments**, excluding two explicitly test-only helpers and retaining the production suffix. It translates hunk selection/resolution, stage/unstage/restore decisions, diff-review comments and overlays, blame display and navigation, permalink actions and owning UI callbacks. Missing editor, Git, project and GPUI services have typed adapters. See [provenance](docs/editor_git_upstream.json), [function map](docs/editor_git_translation_map.json), and [adapter guide](docs/editor_git_adapters.md).
+
+Rank 92 is [`crates/editor/src/semantic_tokens.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/semantic_tokens.rs): **115,615 bytes and 2,942 lines**. The `semantictokens` module covers **13 production function bodies and three comments** through line **507**, excluding one test-only task accessor and the inline test module. It translates refresh scheduling/cancellation, buffer/version filtering, highlight invalidation, server precedence, visible-anchor conversion, style rules, interning and stable highlight ordering. Missing LSP, buffer, theme and GPUI operations have typed owning contracts. See [provenance](docs/semantic_tokens_upstream.json), [function map](docs/semantic_tokens_translation_map.json), and [adapter guide](docs/semantic_tokens_adapters.md).
+
+Run `python3 scripts/check_translation.py` to verify all sixty-eight complete function inventories against the V declarations and check the indexed comment ledgers, including all **736 comments** from ranks 26, 28 and 30 and **696 comments** from ranks 23, 25 and 27. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. The opt-in qualified-function inventory also covers native unsafe/ABI callbacks without changing earlier source inventories. Test-only interface declarations do not contribute to production counts. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
 
 
 ## Build
+
+### Ranks 88, 90 and 92
+
+These modules use the unmodified ownership compiler from V commit
+[`bcc7f9b`](https://github.com/vlang/v/commit/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4)
+and its pinned [`-ownership` rules](https://github.com/vlang/v/blob/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4/doc/ownership.md).
+Compile every production body, run the combined example, and audit the exact sources:
+
+```sh
+V_COMPILER=/absolute/path/to/v_ownership ./scripts/build_ranks_88_90_92.sh
+python3 scripts/check_translation.py
+python3 scripts/audit_ranks_88_90_92.py /path/to/pinned/zed
+```
+
+The exact-source audit covers **274 function bodies, four interface declarations,
+193 comments and 91 macro invocations**, plus **387 production closure sites,
+24 derive sites and 13 separate async blocks**. The closure ledger also records
+two excluded test-only sites. The lexical ledgers check source coverage; source
+review and focused regressions assess behavior. Three explicitly test-only helpers
+and rank 92's inline test module are excluded.
+
+```sh
+export V_COMPILER=/absolute/path/to/v_ownership
+./scripts/test_debugger_session.sh
+./scripts/test_editor_git.sh
+./scripts/test_semantic_tokens.sh
+./scripts/check_debugger_session_ownership.sh
+./scripts/check_editor_git_ownership.sh
+./scripts/check_semantic_tokens_ownership.sh
+./scripts/sanitize_ranks_88_90_92.sh
+```
+
+The [batch validation record](docs/ranks_88_90_92_validation.json) records compiled
+source and binary hashes, behavior and ownership gates, native symbol coverage
+and measured resource release. The [toolchain record](docs/ranks_88_90_92_toolchain.json)
+pins the compiler, ownership reference and sanitizer flags. Per-module adapter
+and compiler limitation guides explain native integration boundaries and
+supported ownership lowerings.
 
 ### Ranks 82, 84 and 86
 

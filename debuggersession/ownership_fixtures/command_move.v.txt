@@ -1,0 +1,8 @@
+module main
+import debuggersession
+fn consume(value debuggersession.Command) { _ = debuggersession.command_kind(&value) }
+fn main() {
+    command := debuggersession.new_command(.threads, debuggersession.Arguments{}, true)
+    consume(command)
+    println(debuggersession.command_kind(&command)) // expected ownership error
+}

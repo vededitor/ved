@@ -1,0 +1,11 @@
+module main
+import semantictokens
+fn release(_ semantictokens.NativeKind, _ u64) {}
+fn request(_ u64, _ &semantictokens.Request) !semantictokens.Reply { return semantictokens.Reply{} }
+fn main() {
+	host := semantictokens.Host{ owner: semantictokens.new_native(1, .service, release), request: request }
+	owner := semantictokens.new_native(2, .editor, release)
+	editor := semantictokens.new_editor(semantictokens.EditorConfig{ owner: owner }, host)
+	semantictokens.consume_editor(editor)
+	println(editor.lsp_data_enabled) // expected ownership error
+}

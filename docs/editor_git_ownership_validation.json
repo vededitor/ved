@@ -1,0 +1,108 @@
+{
+  "compiler_source_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "ownership_doc_sha256": "a4529731125578331ba9428c4a22691b96b7f1a70f6bd4c8292948a717bbf1fd",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/home/agent/.codex/skills/remote-skills/.tmp-zed-workspace-2a6752597684/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "editorgit/ownership_fixtures/native_move.v.txt",
+      "fixture_sha256": "34e3b15a9a5b166a0b999a12e96bd73606d31d03615e393ba26f556a47e389b9",
+      "diagnostic_file": "build/editor_git/ownership/native_move.v",
+      "line": 10,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "fd0ccf8270c9073b3a0a487aa3577ce4592c0494f319adeda8f17d69c93a9735"
+    },
+    {
+      "fixture": "editorgit/ownership_fixtures/weak_move.v.txt",
+      "fixture_sha256": "a6e3f260df960a3b8319d00aacbbcf50386b8d6b5365aead967d8066bbac6ae7",
+      "diagnostic_file": "build/editor_git/ownership/weak_move.v",
+      "line": 11,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "792a03fa925bab61a32edf7a856b7b04571c38d63c6a5ea4ce2d344b63f9d073"
+    },
+    {
+      "fixture": "editorgit/ownership_fixtures/editor_move.v.txt",
+      "fixture_sha256": "b82618761d8ae48b83fdd4044ec6e5cc1b6c9eb7d36f5b32781c92a53502925d",
+      "diagnostic_file": "build/editor_git/ownership/editor_move.v",
+      "line": 9,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "d32933724fcc290e164104d8f04b5d1b260336cf04d424871c39615d2b699692"
+    },
+    {
+      "fixture": "editorgit/ownership_fixtures/callback_move.v.txt",
+      "fixture_sha256": "36a5adeeaa1d01c6566077c11e132f84a36fd7a185f4c7ebfcae9767788ef9ff",
+      "diagnostic_file": "build/editor_git/ownership/callback_move.v",
+      "line": 8,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "138b6df920b847a11fc267f212848c6b3bacc004f3fe720b6e91c5e3df028507"
+    },
+    {
+      "fixture": "editorgit/ownership_fixtures/task_move.v.txt",
+      "fixture_sha256": "dff8b20ea85b67c9861a1f48626de0def023198270461efcf5e3b5b9bd31ae77",
+      "diagnostic_file": "build/editor_git/ownership/task_move.v",
+      "line": 8,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "d344b4d4e4a3f052ca64d2ddc988c1412cca91325e0b9fe7fe286db5b471662f"
+    },
+    {
+      "fixture": "editorgit/ownership_fixtures/comments_move.v.txt",
+      "fixture_sha256": "8300f407b019d9877f07a293fcd65cda29c27793da5b51f46d39c495aa733b7d",
+      "diagnostic_file": "build/editor_git/ownership/comments_move.v",
+      "line": 7,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "b32862590114831ecbd87dc19325c3cada9590eaf6e900c6512d2a006e5f2d2a"
+    },
+    {
+      "fixture": "editorgit/ownership_fixtures/live_borrow.v.txt",
+      "fixture_sha256": "abdf18072df73b4f17082e059c7c0abdf9057bcb3f654c5c624d1cf8f8ff4727",
+      "diagnostic_file": "build/editor_git/ownership/live_borrow.v",
+      "line": 10,
+      "expected": "cannot move .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "9fa8a9d9238a3797cda68af6340fe42bbb60029c4b943fa1dff7ccd2005e979b"
+    },
+    {
+      "fixture": "editorgit/ownership_fixtures/reassign_borrow.v.txt",
+      "fixture_sha256": "5149fe9d0836c0938c9be4a85598841b1d358dc6163f88ce77f527433ad9b818",
+      "diagnostic_file": "build/editor_git/ownership/reassign_borrow.v",
+      "line": 9,
+      "expected": "cannot assign .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "84eec195d45d5269303701accbd7001443cd227d0ed4be0b0d3898b1126f3504"
+    }
+  ],
+  "positive_control": {
+    "fixture": "editorgit/ownership_fixtures/positive.v.txt",
+    "fixture_sha256": "fdc8d3e67bc4d805479c5233b750effb9d74edab3da4c422472e3876426ab3ed",
+    "binary": "build/editor_git/ownership/positive",
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "ownership positive: native acquired=2 released=2; clone, borrow, consumption, parent lifetime and weak expiry passed",
+    "native_acquisitions": 2,
+    "native_final_releases": 2,
+    "binary_sha256": "046b330022dcba2a9490534011cceb1113f956985b184375d457b7c58aeee877"
+  },
+  "scope": "Exact intended file/line/reason for moved native, weak, editor, callback, task and review-comment aggregate; whole-owner live borrow and reassignment. Compiled/executed legal clones/borrows, child-before-service lifetime and failed weak upgrade."
+}

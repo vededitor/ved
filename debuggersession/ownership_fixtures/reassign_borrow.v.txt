@@ -1,0 +1,9 @@
+module main
+import debuggersession
+fn release(_ debuggersession.NativeKind, _ u64) {}
+fn main() {
+    mut owner := debuggersession.new_native(1, .client, release)
+    borrow := &owner
+    owner = debuggersession.new_native(2, .client, release) // expected ownership error
+    println(borrow.id)
+}

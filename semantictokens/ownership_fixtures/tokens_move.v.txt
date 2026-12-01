@@ -1,0 +1,7 @@
+module main
+import semantictokens
+fn main() {
+	tokens := semantictokens.Tokens{ present: true }
+	semantictokens.consume_tokens(tokens)
+	println(tokens.present) // expected ownership error
+}

@@ -1,0 +1,11 @@
+module main
+
+import editorgit
+
+fn release(_ u64) {}
+fn main() {
+ mut owner := editorgit.new_native(1,release)
+ borrowed := &owner
+ owner = editorgit.new_native(2,release) // expected ownership error
+ println(borrowed.id)
+}

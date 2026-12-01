@@ -1,0 +1,7 @@
+module main
+import semantictokens
+fn main() {
+	state := semantictokens.TokenState{ enabled: true }
+	semantictokens.consume_state(state)
+	println(state.enabled) // expected ownership error
+}

@@ -1,0 +1,12 @@
+module main
+
+import editorgit
+
+fn release(_ u64) {}
+fn consume(value editorgit.WeakNative) { println(value.id) }
+fn main() {
+ owner := editorgit.new_native(1,release)
+ weak := editorgit.downgrade_native(&owner)
+ consume(weak)
+ println(weak.id) // expected ownership error
+}
