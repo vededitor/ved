@@ -1,0 +1,73 @@
+name: Ownership ports 94, 96 and 98
+
+on:
+  push:
+    branches: [main, 'port/ranks-94-96-98-ownership']
+    paths:
+      - '.github/workflows/ownership-ranks-94-96-98.yml'
+      - 'openlistener/**'
+      - 'hyperlinks/**'
+      - 'contextserveroauth/**'
+      - 'examples/ranks_94_96_98/**'
+      - 'examples/openlistener/**'
+      - 'examples/hyperlinks/**'
+      - 'examples/contextserveroauth/**'
+      - 'scripts/**'
+      - 'v.mod'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ownership:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      V_REVISION: 79cad14ce7e4a03655a83452f41f3b1eb48254f6
+      V_COMPILER: ${{ github.workspace }}/.toolchain/v/v
+    steps:
+      - name: Check out the exact submitted commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth 1 origin "${GITHUB_SHA}"
+          git checkout --detach FETCH_HEAD
+      - name: Restore the pinned ownership compiler
+        id: v-cache
+        uses: actions/cache@v4
+        with:
+          path: .toolchain/v
+          key: v-ownership-${{ runner.os }}-${{ runner.arch }}-79cad14ce7e4a03655a83452f41f3b1eb48254f6-1
+      - name: Build the pinned V compiler
+        if: steps.v-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .toolchain/v
+          git -C .toolchain/v init
+          git -C .toolchain/v remote add origin https://github.com/vlang/v.git
+          git -C .toolchain/v fetch --depth 1 origin "${V_REVISION}"
+          git -C .toolchain/v checkout --detach FETCH_HEAD
+          make -C .toolchain/v -j2
+          .toolchain/v/v -d ownership -o .toolchain/v/v_ownership .toolchain/v/vlib/v/v.v
+      - name: Verify ownership mode
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C .toolchain/v rev-parse HEAD)" = "${V_REVISION}"
+          "${V_COMPILER}" -version
+          mkdir -p build
+          cat > build/ownership_probe.v <<'V'
+          fn main() {
+              $if !ownership ? { $compile_error('ownership mode is required') }
+              first := 'ownership enabled'.to_owned()
+              second := first.clone()
+              assert first == second
+              println(second)
+          }
+          V
+          "${V_COMPILER}" -ownership -nocache -no-parallel -o build/ownership_probe build/ownership_probe.v
+          ./build/ownership_probe
