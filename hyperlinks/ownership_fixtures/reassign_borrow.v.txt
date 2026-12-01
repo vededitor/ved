@@ -1,0 +1,8 @@
+module main
+import hyperlinks
+fn main() {
+	mut value := hyperlinks.from_parts('x.v'.to_owned(), false, hyperlinks.Range{})
+	borrow := &value
+	value = hyperlinks.from_parts('y.v'.to_owned(), false, hyperlinks.Range{}) // expected ownership error
+	println(borrow.text)
+}

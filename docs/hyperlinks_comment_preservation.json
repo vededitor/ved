@@ -1,0 +1,313 @@
+{
+  "source": "crates/terminal/src/alacritty/hyperlinks.rs",
+  "comments": [
+    {
+      "source_line": 173,
+      "text": "// Treat \"file://\" IRIs like file paths to ensure",
+      "marker": "hyperlinks.rs:L173:C001",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/core.v"
+      ],
+      "implementation_symbol": "normalize_hyperlink_match"
+    },
+    {
+      "source_line": 174,
+      "text": "// that line numbers at the end of the path are",
+      "marker": "hyperlinks.rs:L174:C002",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/core.v"
+      ],
+      "implementation_symbol": "normalize_hyperlink_match"
+    },
+    {
+      "source_line": 175,
+      "text": "// handled correctly.",
+      "marker": "hyperlinks.rs:L175:C003",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/core.v"
+      ],
+      "implementation_symbol": "normalize_hyperlink_match"
+    },
+    {
+      "source_line": 176,
+      "text": "// Use Url::to_file_path() to properly handle Windows drive letters",
+      "marker": "hyperlinks.rs:L176:C004",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/core.v"
+      ],
+      "implementation_symbol": "normalize_hyperlink_match"
+    },
+    {
+      "source_line": 177,
+      "text": "// (e.g., file:///C:/path -> C:\\path)",
+      "marker": "hyperlinks.rs:L177:C005",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/core.v"
+      ],
+      "implementation_symbol": "normalize_hyperlink_match"
+    },
+    {
+      "source_line": 196,
+      "text": "// Fallback: strip file:// prefix if URL parsing fails",
+      "marker": "hyperlinks.rs:L196:C006",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/core.v"
+      ],
+      "implementation_symbol": "normalize_hyperlink_match"
+    },
+    {
+      "source_line": 219,
+      "text": "// OSC 8 mandates that file:// URIs must be encoded as file://{host}{path}",
+      "marker": "hyperlinks.rs:L219:C007",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/path.v"
+      ],
+      "implementation_symbol": "try_osc8_url_to_path"
+    },
+    {
+      "source_line": 220,
+      "text": "// We need to skip the {host} part if it's set",
+      "marker": "hyperlinks.rs:L220:C008",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/path.v"
+      ],
+      "implementation_symbol": "try_osc8_url_to_path"
+    },
+    {
+      "source_line": 243,
+      "text": "// Count parentheses in the URL",
+      "marker": "hyperlinks.rs:L243:C009",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/core.v"
+      ],
+      "implementation_symbol": "sanitize_url_punctuation"
+    },
+    {
+      "source_line": 253,
+      "text": "// Remove trailing characters that shouldn't be at the end of URLs",
+      "marker": "hyperlinks.rs:L253:C010",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/core.v"
+      ],
+      "implementation_symbol": "sanitize_url_punctuation"
+    },
+    {
+      "source_line": 256,
+      "text": "// These may be part of a URL but not at the end. It's not that the spec",
+      "marker": "hyperlinks.rs:L256:C011",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/core.v"
+      ],
+      "implementation_symbol": "sanitize_url_punctuation"
+    },
+    {
+      "source_line": 257,
+      "text": "// doesn't allow them, but they are frequently used in plain text as delimiters",
+      "marker": "hyperlinks.rs:L257:C012",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/core.v"
+      ],
+      "implementation_symbol": "sanitize_url_punctuation"
+    },
+    {
+      "source_line": 258,
+      "text": "// where they're not meant to be part of the URL.",
+      "marker": "hyperlinks.rs:L258:C013",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/core.v"
+      ],
+      "implementation_symbol": "sanitize_url_punctuation"
+    },
+    {
+      "source_line": 286,
+      "text": "/// Returns the byte offset just past the first unbalanced `(` in `s`, or `None`",
+      "marker": "hyperlinks.rs:L286:C014",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/path.v"
+      ],
+      "implementation_symbol": "first_unbalanced_open_paren"
+    },
+    {
+      "source_line": 287,
+      "text": "/// if all parentheses are balanced. Used to strip prefixes like `Update(` from",
+      "marker": "hyperlinks.rs:L287:C015",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/path.v"
+      ],
+      "implementation_symbol": "first_unbalanced_open_paren"
+    },
+    {
+      "source_line": 288,
+      "text": "/// path matches while preserving balanced parens in filenames like `file(copy).txt`.",
+      "marker": "hyperlinks.rs:L288:C016",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/path.v"
+      ],
+      "implementation_symbol": "first_unbalanced_open_paren"
+    },
+    {
+      "source_line": 334,
+      "text": "// This used to be: `let line = term.bounds_to_string(line_start, line_end)`, however, that",
+      "marker": "hyperlinks.rs:L334:C017",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/path.v"
+      ],
+      "implementation_symbol": "read_grid_line"
+    },
+    {
+      "source_line": 335,
+      "text": "// api compresses tab characters into a single space, whereas we require a cell accurate",
+      "marker": "hyperlinks.rs:L335:C018",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/path.v"
+      ],
+      "implementation_symbol": "read_grid_line"
+    },
+    {
+      "source_line": 336,
+      "text": "// string representation of the line. The below algorithm does this, but seems a bit odd.",
+      "marker": "hyperlinks.rs:L336:C019",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/path.v"
+      ],
+      "implementation_symbol": "read_grid_line"
+    },
+    {
+      "source_line": 337,
+      "text": "// Maybe there is a clean api for doing this, but I couldn't find it.",
+      "marker": "hyperlinks.rs:L337:C020",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/path.v"
+      ],
+      "implementation_symbol": "read_grid_line"
+    },
+    {
+      "source_line": 383,
+      "text": "// There does not appear to be an alacritty api that is",
+      "marker": "hyperlinks.rs:L383:C021",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/path.v"
+      ],
+      "implementation_symbol": "advance_point_by_str"
+    },
+    {
+      "source_line": 384,
+      "text": "// \"move to start of current wide char\", so we have to do it ourselves.",
+      "marker": "hyperlinks.rs:L384:C022",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/path.v"
+      ],
+      "implementation_symbol": "advance_point_by_str"
+    },
+    {
+      "source_line": 447,
+      "text": "// Strip prefix up to the first unbalanced `(` in the matched path.",
+      "marker": "hyperlinks.rs:L447:C023",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/path.v"
+      ],
+      "implementation_symbol": "match_one_regex"
+    },
+    {
+      "source_line": 448,
+      "text": "// This handles delimiter parens like `Update(.claude/SKILL.md)` while",
+      "marker": "hyperlinks.rs:L448:C024",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/path.v"
+      ],
+      "implementation_symbol": "match_one_regex"
+    },
+    {
+      "source_line": 449,
+      "text": "// preserving balanced parens in filenames like `file(copy).txt`.",
+      "marker": "hyperlinks.rs:L449:C025",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/path.v"
+      ],
+      "implementation_symbol": "match_one_regex"
+    },
+    {
+      "source_line": 450,
+      "text": "// Analogous to `sanitize_url_punctuation` which strips unbalanced",
+      "marker": "hyperlinks.rs:L450:C026",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/path.v"
+      ],
+      "implementation_symbol": "match_one_regex"
+    },
+    {
+      "source_line": 451,
+      "text": "// trailing `)` from URLs.",
+      "marker": "hyperlinks.rs:L451:C027",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/path.v"
+      ],
+      "implementation_symbol": "match_one_regex"
+    },
+    {
+      "source_line": 458,
+      "text": "// No match, just skip.",
+      "marker": "hyperlinks.rs:L458:C028",
+      "v_file": "hyperlinks/source_comments.v",
+      "v_files": [
+        "hyperlinks/source_comments.v",
+        "hyperlinks/path.v"
+      ],
+      "implementation_symbol": "match_one_regex"
+    }
+  ]
+}

@@ -1,0 +1,562 @@
+{
+  "source": "crates/zed/src/zed/open_listener.rs",
+  "comments": [
+    {
+      "source_line": 64,
+      "text": "/// Full `SKILL.md` contents embedded in a `zed://skill` share link.",
+      "marker": "open_listener.rs:L64:C001",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 74,
+      "text": "/// `None` opens settings without navigating to a specific path.",
+      "marker": "open_listener.rs:L74:C002",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "parse"
+      ]
+    },
+    {
+      "source_line": 231,
+      "text": "// Format: \"\" or \"?prompt=<text>\".",
+      "marker": "open_listener.rs:L231:C003",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "OpenRequest.parse_agent_url",
+        "first_query_parameter"
+      ]
+    },
+    {
+      "source_line": 244,
+      "text": "// Format: zed://skill?data=<base64url of SKILL.md contents>",
+      "marker": "open_listener.rs:L244:C004",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "OpenRequest.parse_skill_install_url"
+      ]
+    },
+    {
+      "source_line": 251,
+      "text": "// Format: /?repo=<url> or ?repo=<url>",
+      "marker": "open_listener.rs:L251:C005",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "OpenRequest.parse_git_clone_url"
+      ]
+    },
+    {
+      "source_line": 271,
+      "text": "// Format: <sha>?repo=<path>",
+      "marker": "open_listener.rs:L271:C006",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "OpenRequest.parse_git_commit_url"
+      ]
+    },
+    {
+      "source_line": 308,
+      "text": "// Refuse earlier local paths; earlier ssh paths are left to the connection check below.",
+      "marker": "open_listener.rs:L308:C007",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "OpenRequest.parse_ssh_file_path",
+        "same_remote"
+      ]
+    },
+    {
+      "source_line": 336,
+      "text": "// SCP/git style urls use ':' to separate from Authority and Path.",
+      "marker": "open_listener.rs:L336:C008",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "parse_ssh_url",
+        "percent_encode",
+        "encode_userinfo",
+        "encode_user_and_password"
+      ]
+    },
+    {
+      "source_line": 337,
+      "text": "// They are unsupported by Url::parse, but can be normalized into a Url.",
+      "marker": "open_listener.rs:L337:C009",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "parse_ssh_url",
+        "percent_encode",
+        "encode_userinfo",
+        "encode_user_and_password"
+      ]
+    },
+    {
+      "source_line": 338,
+      "text": "//   SCPUrl(\"ssh://user@host:~/relpath\") => Url(\"ssh://user@host/~/relpath\")",
+      "marker": "open_listener.rs:L338:C010",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "parse_ssh_url",
+        "percent_encode",
+        "encode_userinfo",
+        "encode_user_and_password"
+      ]
+    },
+    {
+      "source_line": 339,
+      "text": "//   SCPUrl(\"ssh://user@host:/abs/path\") => Url(\"ssh://user@host/abs/path\")",
+      "marker": "open_listener.rs:L339:C011",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "parse_ssh_url",
+        "percent_encode",
+        "encode_userinfo",
+        "encode_user_and_password"
+      ]
+    },
+    {
+      "source_line": 340,
+      "text": "//   SCPUrl(\"ssh://[2600::]:~/foo\") => Url(\"ssh://[2600::]/~/foo\")",
+      "marker": "open_listener.rs:L340:C012",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "parse_ssh_url",
+        "percent_encode",
+        "encode_userinfo",
+        "encode_user_and_password"
+      ]
+    },
+    {
+      "source_line": 422,
+      "text": "// remove the socket if the process listening on it has died",
+      "marker": "open_listener.rs:L422:C013",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "listen_for_cli_connections",
+        "datagram_worker"
+      ]
+    },
+    {
+      "source_line": 693,
+      "text": "// We handle this case in a situation-specific way in",
+      "marker": "open_listener.rs:L693:C014",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "handle_cli_request"
+      ]
+    },
+    {
+      "source_line": 694,
+      "text": "// resolve_open_behavior",
+      "marker": "open_listener.rs:L694:C015",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "handle_cli_request"
+      ]
+    },
+    {
+      "source_line": 698,
+      "text": "// Deliberately does not activate the app: activation redraws",
+      "marker": "open_listener.rs:L698:C016",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "handle_cli_request"
+      ]
+    },
+    {
+      "source_line": 699,
+      "text": "// windows and would disturb the state being inspected.",
+      "marker": "open_listener.rs:L699:C017",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "handle_cli_request"
+      ]
+    },
+    {
+      "source_line": 717,
+      "text": "/// Resolves the CLI open behavior when no explicit open behavior flag was given.",
+      "marker": "open_listener.rs:L717:C018",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "resolve_open_behavior",
+        "paths_in_existing_workspace"
+      ]
+    },
+    {
+      "source_line": 718,
+      "text": "/// May prompt the user interactively on first run.",
+      "marker": "open_listener.rs:L718:C019",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "resolve_open_behavior",
+        "paths_in_existing_workspace"
+      ]
+    },
+    {
+      "source_line": 719,
+      "text": "///",
+      "marker": "open_listener.rs:L719:C020",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "resolve_open_behavior",
+        "paths_in_existing_workspace"
+      ]
+    },
+    {
+      "source_line": 720,
+      "text": "/// Returns `Some(behavior)` to override the default, or `None` if no override",
+      "marker": "open_listener.rs:L720:C021",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "resolve_open_behavior",
+        "paths_in_existing_workspace"
+      ]
+    },
+    {
+      "source_line": 721,
+      "text": "/// is needed (e.g. no existing windows, paths already in a workspace, or the",
+      "marker": "open_listener.rs:L721:C022",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "resolve_open_behavior",
+        "paths_in_existing_workspace"
+      ]
+    },
+    {
+      "source_line": 722,
+      "text": "/// user has already configured `cli_default_open_behavior` in settings).",
+      "marker": "open_listener.rs:L722:C023",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "resolve_open_behavior",
+        "paths_in_existing_workspace"
+      ]
+    },
+    {
+      "source_line": 831,
+      "text": "// If reuse flag is passed, open a new workspace in an existing window.",
+      "marker": "open_listener.rs:L831:C024",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "open_options_for_behavior"
+      ]
+    },
+    {
+      "source_line": 893,
+      "text": "// If we have no paths to open, show the welcome screen if this is the first launch",
+      "marker": "open_listener.rs:L893:C025",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "open_workspaces",
+        "open_remote_group",
+        "remote_worker"
+      ]
+    },
+    {
+      "source_line": 898,
+      "text": "// If not the first launch, show an empty window with empty editor",
+      "marker": "open_listener.rs:L898:C026",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "open_workspaces",
+        "open_remote_group",
+        "remote_worker"
+      ]
+    },
+    {
+      "source_line": 913,
+      "text": "// If there are paths to open, open a workspace for each grouping of paths",
+      "marker": "open_listener.rs:L913:C027",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "open_workspaces",
+        "open_remote_group",
+        "remote_worker"
+      ]
+    },
+    {
+      "source_line": 991,
+      "text": "// When only diff paths are provided (no regular paths), add the CLI's",
+      "marker": "open_listener.rs:L991:C028",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ]
+    },
+    {
+      "source_line": 992,
+      "text": "// working directory so the workspace opens with the right context.",
+      "marker": "open_listener.rs:L992:C029",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ]
+    },
+    {
+      "source_line": 993,
+      "text": "// Note: must use the CLI process's cwd (forwarded via `cli_cwd`), not",
+      "marker": "open_listener.rs:L993:C030",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ]
+    },
+    {
+      "source_line": 994,
+      "text": "// `std::env::current_dir()`, since the Zed app process's cwd is typically",
+      "marker": "open_listener.rs:L994:C031",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ]
+    },
+    {
+      "source_line": 995,
+      "text": "// `/` on macOS bundles or the launch dir of an already-running instance.",
+      "marker": "open_listener.rs:L995:C032",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ]
+    },
+    {
+      "source_line": 1000,
+      "text": "// Avoid adding cwd as a root to the focused window with `--add`.",
+      "marker": "open_listener.rs:L1000:C033",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ]
+    },
+    {
+      "source_line": 1001,
+      "text": "// Without a focused local window, retain cwd for workspace matching.",
+      "marker": "open_listener.rs:L1001:C034",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ]
+    },
+    {
+      "source_line": 1047,
+      "text": "// If --wait flag is used with no paths, or a directory, then wait until",
+      "marker": "open_listener.rs:L1047:C035",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ]
+    },
+    {
+      "source_line": 1048,
+      "text": "// the entire workspace is closed.",
+      "marker": "open_listener.rs:L1048:C036",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ]
+    },
+    {
+      "source_line": 1110,
+      "text": "// Repeatedly check if CLI is still open to avoid wasting resources",
+      "marker": "open_listener.rs:L1110:C037",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ]
+    },
+    {
+      "source_line": 1111,
+      "text": "// waiting for files or workspaces to close.",
+      "marker": "open_listener.rs:L1111:C038",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ]
+    },
+    {
+      "source_line": 1137,
+      "text": "// If the unparsed path string actually points to an existing file or directory, use it",
+      "marker": "open_listener.rs:L1137:C039",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "derive_paths_with_position"
+      ]
+    },
+    {
+      "source_line": 1138,
+      "text": "// instead of parsing out the line/col number. This matters for paths whose final",
+      "marker": "open_listener.rs:L1138:C040",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "derive_paths_with_position"
+      ]
+    },
+    {
+      "source_line": 1139,
+      "text": "// component looks like a position suffix, e.g. a folder named `Test (3)` would",
+      "marker": "open_listener.rs:L1139:C041",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "derive_paths_with_position"
+      ]
+    },
+    {
+      "source_line": 1140,
+      "text": "// otherwise be parsed as `Test ` at row 3.",
+      "marker": "open_listener.rs:L1140:C042",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "derive_paths_with_position"
+      ]
+    },
+    {
+      "source_line": 1141,
+      "text": "// Colon : is not valid in NTFS file names, so skip this logic if colon on windows.",
+      "marker": "open_listener.rs:L1141:C043",
+      "v_file": "openlistener/source_comments.v",
+      "v_files": [
+        "openlistener/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "derive_paths_with_position"
+      ]
+    }
+  ]
+}

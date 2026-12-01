@@ -1,0 +1,50 @@
+{
+  "compiler_source_commit": "79cad14ce7e4a03655a83452f41f3b1eb48254f6",
+  "compiler_source": "https://github.com/vlang/v/tree/79cad14ce7e4a03655a83452f41f3b1eb48254f6",
+  "ownership_check": {
+    "passed": true,
+    "command": "v_ownership -ownership -gc none -cc gcc -enable-globals -nocache -no-parallel -path \"$PWD|@vlib|@vmodules\" -shared -check hyperlinks"
+  },
+  "behavior": {
+    "passed": true,
+    "command": "bash scripts/test_hyperlinks.sh",
+    "compiler_flags": [
+      "-ownership",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel"
+    ],
+    "exit_code": 0,
+    "binary_sha256": "6668c8e1490130ecefbb117d93980fb23142102671c3281dbba0a227453178c1",
+    "log_sha256": "66c545a04807929f8bacd9913fd15779018d8d55099eed0684df52f32e0b1f22",
+    "output": "check_pure_helpers()\ncheck_url_hover_before_sanitation()\ncheck_osc8_range_and_identity()\ncheck_wide_character_and_first_tab()\ncheck_named_captures_and_delimiter()\ncheck_first_matching_regex_blocks_fallback()\ncheck_timeout(1_000_000, true)\ncheck_timeout(1_000_001, false)\ncheck_submillisecond_disables_paths()\ncheck_normalization()\ncheck_escaped_host_lifetime()\nhyperlinks: URL/OSC8, Unicode cells, captures, priority, timeout and native lifetime regressions passed",
+    "cases": 11,
+    "runtime_diagnostics": []
+  },
+  "ownership_fixtures": "docs/hyperlinks_ownership_validation.json",
+  "source_audit": {
+    "passed": true,
+    "production_functions": 11,
+    "comments": 28,
+    "macro_invocations": 9,
+    "closures": 21,
+    "derive_attributes": 1,
+    "derived_traits": 4
+  },
+  "native_integration": "Dependency-contract regression adapter; actual Alacritty/regex/URL native host is not connected.",
+  "source_hashes": {
+    "hyperlinks/behavior_test.v": "717f0e830621c04a1b9433621133b52639a201399be1d0bdf1fb6f045bfdcb7b",
+    "hyperlinks/core.v": "5722cc83190aa709c213391b5200ff4df545e07f2b26630561b5eb146cc56da9",
+    "hyperlinks/native.v": "12e93a82d43c73b347b920e4948f3b9afb80bd387f07768026cdda2e4a98787e",
+    "hyperlinks/path.v": "ca4bcf6d31a44fb41d03582cb9234c2adfb0ce374256b79548b9e2f50cb9082c",
+    "hyperlinks/regex.v": "c90d13ee17ca622418183bf472a59f184f8205f02178b8ab62c1d76260c27a3b",
+    "hyperlinks/source_comments.v": "427732c137ffa9fb993f7c4b359b12edb39ff5b4b131f31e0dff9b89b4548917",
+    "hyperlinks/types.v": "b5983c3d8f364d82d92b3537cbd493e39cc8a9f44042fa6928cc1ddf6889da7c"
+  }
+}

@@ -1,0 +1,8 @@
+module main
+import contextserveroauth as oauth
+fn main() {
+	host := oauth.new_host(1, oauth.NativeApi{})
+	future := oauth.start_callback_server(&host) or { panic(err) }
+	oauth.consume_callback(future)
+	println(future.redirect_uri.len) // expected ownership error: moved
+}

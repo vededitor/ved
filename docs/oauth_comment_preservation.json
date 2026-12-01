@@ -1,0 +1,2822 @@
+{
+  "source": "crates/context_server/src/oauth.rs",
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! OAuth 2.0 authentication for MCP servers using the Authorization Code +",
+      "marker": "oauth.rs:L1:C001",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 2,
+      "text": "//! PKCE flow, per the MCP spec's OAuth profile.",
+      "marker": "oauth.rs:L2:C002",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 3,
+      "text": "//!",
+      "marker": "oauth.rs:L3:C003",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 4,
+      "text": "//! The flow is split into two phases:",
+      "marker": "oauth.rs:L4:C004",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 5,
+      "text": "//!",
+      "marker": "oauth.rs:L5:C005",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 6,
+      "text": "//! 1. **Discovery** ([`discover`]) fetches Protected Resource Metadata and",
+      "marker": "oauth.rs:L6:C006",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 7,
+      "text": "//!    Authorization Server Metadata. This can happen early (e.g. on a 401",
+      "marker": "oauth.rs:L7:C007",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 8,
+      "text": "//!    during server startup) because it doesn't need the redirect URI yet.",
+      "marker": "oauth.rs:L8:C008",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 9,
+      "text": "//!",
+      "marker": "oauth.rs:L9:C009",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 10,
+      "text": "//! 2. **Client registration** ([`resolve_client_registration`]) is separate",
+      "marker": "oauth.rs:L10:C010",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 11,
+      "text": "//!    because DCR requires the actual loopback redirect URI, which includes an",
+      "marker": "oauth.rs:L11:C011",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 12,
+      "text": "//!    ephemeral port that only exists once the callback server has started.",
+      "marker": "oauth.rs:L12:C012",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 13,
+      "text": "//!",
+      "marker": "oauth.rs:L13:C013",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 14,
+      "text": "//! After authentication, the full state is captured in [`OAuthSession`] which",
+      "marker": "oauth.rs:L14:C014",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 15,
+      "text": "//! is persisted to the keychain. On next startup, the stored session feeds",
+      "marker": "oauth.rs:L15:C015",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 16,
+      "text": "//! directly into [`McpOAuthTokenProvider`], giving a refresh-capable provider",
+      "marker": "oauth.rs:L16:C016",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 17,
+      "text": "//! without requiring another browser flow.",
+      "marker": "oauth.rs:L17:C017",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 36,
+      "text": "/// The CIMD URL where Zed's OAuth client metadata document is hosted.",
+      "marker": "oauth.rs:L36:C018",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 39,
+      "text": "/// Validate that a URL is safe to use as an OAuth endpoint.",
+      "marker": "oauth.rs:L39:C019",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "require_https_or_loopback",
+        "ipv6_loopback"
+      ]
+    },
+    {
+      "source_line": 40,
+      "text": "///",
+      "marker": "oauth.rs:L40:C020",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "require_https_or_loopback",
+        "ipv6_loopback"
+      ]
+    },
+    {
+      "source_line": 41,
+      "text": "/// OAuth endpoints carry sensitive material (authorization codes, PKCE",
+      "marker": "oauth.rs:L41:C021",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "require_https_or_loopback",
+        "ipv6_loopback"
+      ]
+    },
+    {
+      "source_line": 42,
+      "text": "/// verifiers, tokens) and must use TLS. Plain HTTP is only permitted for",
+      "marker": "oauth.rs:L42:C022",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "require_https_or_loopback",
+        "ipv6_loopback"
+      ]
+    },
+    {
+      "source_line": 43,
+      "text": "/// loopback addresses, per RFC 8252 Section 8.3.",
+      "marker": "oauth.rs:L43:C023",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "require_https_or_loopback",
+        "ipv6_loopback"
+      ]
+    },
+    {
+      "source_line": 65,
+      "text": "/// Validate that a URL is safe to use as an OAuth endpoint, including SSRF",
+      "marker": "oauth.rs:L65:C024",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ]
+    },
+    {
+      "source_line": 66,
+      "text": "/// protections against private/reserved IP ranges.",
+      "marker": "oauth.rs:L66:C025",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ]
+    },
+    {
+      "source_line": 67,
+      "text": "///",
+      "marker": "oauth.rs:L67:C026",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ]
+    },
+    {
+      "source_line": 68,
+      "text": "/// This wraps [`require_https_or_loopback`] and adds IP-range checks to prevent",
+      "marker": "oauth.rs:L68:C027",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ]
+    },
+    {
+      "source_line": 69,
+      "text": "/// an attacker-controlled MCP server from directing Zed to fetch internal",
+      "marker": "oauth.rs:L69:C028",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ]
+    },
+    {
+      "source_line": 70,
+      "text": "/// network resources via metadata URLs.",
+      "marker": "oauth.rs:L70:C029",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ]
+    },
+    {
+      "source_line": 71,
+      "text": "///",
+      "marker": "oauth.rs:L71:C030",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ]
+    },
+    {
+      "source_line": 72,
+      "text": "/// **Known limitation:** Domain-name URLs that resolve to private IPs are *not*",
+      "marker": "oauth.rs:L72:C031",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ]
+    },
+    {
+      "source_line": 73,
+      "text": "/// blocked here — full mitigation requires resolver-level validation (e.g. a",
+      "marker": "oauth.rs:L73:C032",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ]
+    },
+    {
+      "source_line": 74,
+      "text": "/// custom `Resolve` implementation). This function only blocks IP-literal URLs.",
+      "marker": "oauth.rs:L74:C033",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ]
+    },
+    {
+      "source_line": 81,
+      "text": "// Loopback is already allowed by require_https_or_loopback.",
+      "marker": "oauth.rs:L81:C034",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ]
+    },
+    {
+      "source_line": 91,
+      "text": "// Check for IPv4-mapped IPv6 addresses (::ffff:a.b.c.d) which",
+      "marker": "oauth.rs:L91:C035",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ]
+    },
+    {
+      "source_line": 92,
+      "text": "// could bypass the IPv4 checks above.",
+      "marker": "oauth.rs:L92:C036",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ]
+    },
+    {
+      "source_line": 112,
+      "text": "// IPv6 Unique Local Addresses (fc00::/7). is_unique_local() is",
+      "marker": "oauth.rs:L112:C037",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ]
+    },
+    {
+      "source_line": 113,
+      "text": "// nightly-only, so check the prefix manually.",
+      "marker": "oauth.rs:L113:C038",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ]
+    },
+    {
+      "source_line": 122,
+      "text": "// Domain-based SSRF prevention requires resolver-level checks.",
+      "marker": "oauth.rs:L122:C039",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ]
+    },
+    {
+      "source_line": 123,
+      "text": "// See known limitation in the doc comment above.",
+      "marker": "oauth.rs:L123:C040",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ]
+    },
+    {
+      "source_line": 131,
+      "text": "/// Parsed from the MCP server's WWW-Authenticate header or well-known endpoint",
+      "marker": "oauth.rs:L131:C041",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 132,
+      "text": "/// per RFC 9728 (OAuth 2.0 Protected Resource Metadata).",
+      "marker": "oauth.rs:L132:C042",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 140,
+      "text": "/// Parsed from the authorization server's .well-known endpoint",
+      "marker": "oauth.rs:L140:C043",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 141,
+      "text": "/// per RFC 8414 (OAuth 2.0 Authorization Server Metadata).",
+      "marker": "oauth.rs:L141:C044",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 154,
+      "text": "/// The result of client registration — either CIMD or DCR.",
+      "marker": "oauth.rs:L154:C045",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 158,
+      "text": "/// Only present for DCR-minted registrations.",
+      "marker": "oauth.rs:L158:C046",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 174,
+      "text": "/// Access and refresh tokens obtained from the token endpoint.",
+      "marker": "oauth.rs:L174:C047",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 195,
+      "text": "/// Everything discovered before the browser flow starts. Client registration is",
+      "marker": "oauth.rs:L195:C048",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 196,
+      "text": "/// resolved separately, once the real redirect URI is known.",
+      "marker": "oauth.rs:L196:C049",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 204,
+      "text": "/// The persisted OAuth session for a context server.",
+      "marker": "oauth.rs:L204:C050",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 205,
+      "text": "///",
+      "marker": "oauth.rs:L205:C051",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 206,
+      "text": "/// Stored in the keychain so startup can restore a refresh-capable provider",
+      "marker": "oauth.rs:L206:C052",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 207,
+      "text": "/// without another browser flow. Deliberately excludes the full discovery",
+      "marker": "oauth.rs:L207:C053",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 208,
+      "text": "/// metadata to keep the serialized size well within keychain item limits.",
+      "marker": "oauth.rs:L208:C054",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 228,
+      "text": "/// Error codes defined by RFC 6750 Section 3.1 for Bearer token authentication.",
+      "marker": "oauth.rs:L228:C055",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 231,
+      "text": "/// The request is missing a required parameter, includes an unsupported",
+      "marker": "oauth.rs:L231:C056",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 232,
+      "text": "/// parameter or parameter value, or is otherwise malformed.",
+      "marker": "oauth.rs:L232:C057",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 234,
+      "text": "/// The access token provided is expired, revoked, malformed, or invalid.",
+      "marker": "oauth.rs:L234:C058",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 236,
+      "text": "/// The request requires higher privileges than provided by the access token.",
+      "marker": "oauth.rs:L236:C059",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 238,
+      "text": "/// An unrecognized error code (extension or future spec addition).",
+      "marker": "oauth.rs:L238:C060",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 253,
+      "text": "/// Fields extracted from a `WWW-Authenticate: Bearer` header.",
+      "marker": "oauth.rs:L253:C061",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 254,
+      "text": "///",
+      "marker": "oauth.rs:L254:C062",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 255,
+      "text": "/// Per RFC 9728 Section 5.1, MCP servers include `resource_metadata` to point",
+      "marker": "oauth.rs:L255:C063",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 256,
+      "text": "/// at the Protected Resource Metadata document. The optional `scope` parameter",
+      "marker": "oauth.rs:L256:C064",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 257,
+      "text": "/// (RFC 6750 Section 3) indicates scopes required for the request.",
+      "marker": "oauth.rs:L257:C065",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 262,
+      "text": "/// The parsed `error` parameter per RFC 6750 Section 3.1.",
+      "marker": "oauth.rs:L262:C066",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 267,
+      "text": "/// Parse a `WWW-Authenticate` header value.",
+      "marker": "oauth.rs:L267:C067",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "parse_www_authenticate",
+        "split_whitespace"
+      ]
+    },
+    {
+      "source_line": 268,
+      "text": "///",
+      "marker": "oauth.rs:L268:C068",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "parse_www_authenticate",
+        "split_whitespace"
+      ]
+    },
+    {
+      "source_line": 269,
+      "text": "/// Expects the `Bearer` scheme followed by comma-separated `key=\"value\"` pairs.",
+      "marker": "oauth.rs:L269:C069",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "parse_www_authenticate",
+        "split_whitespace"
+      ]
+    },
+    {
+      "source_line": 270,
+      "text": "/// Per RFC 6750 and RFC 9728, the relevant parameters are:",
+      "marker": "oauth.rs:L270:C070",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "parse_www_authenticate",
+        "split_whitespace"
+      ]
+    },
+    {
+      "source_line": 271,
+      "text": "/// - `resource_metadata` — URL of the Protected Resource Metadata document",
+      "marker": "oauth.rs:L271:C071",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "parse_www_authenticate",
+        "split_whitespace"
+      ]
+    },
+    {
+      "source_line": 272,
+      "text": "/// - `scope` — space-separated list of required scopes",
+      "marker": "oauth.rs:L272:C072",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "parse_www_authenticate",
+        "split_whitespace"
+      ]
+    },
+    {
+      "source_line": 273,
+      "text": "/// - `error` — error code (e.g. \"insufficient_scope\")",
+      "marker": "oauth.rs:L273:C073",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "parse_www_authenticate",
+        "split_whitespace"
+      ]
+    },
+    {
+      "source_line": 274,
+      "text": "/// - `error_description` — human-readable error description",
+      "marker": "oauth.rs:L274:C074",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "parse_www_authenticate",
+        "split_whitespace"
+      ]
+    },
+    {
+      "source_line": 316,
+      "text": "/// Parse comma-separated `key=\"value\"` or `key=token` parameters from an",
+      "marker": "oauth.rs:L316:C075",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v",
+        "contextserveroauth/unicode.v"
+      ],
+      "implementation_symbols": [
+        "parse_auth_params",
+        "rust_whitespace",
+        "trim_unicode",
+        "unicode_lowercase",
+        "unicode_sigma_is_final",
+        "unicode_case_mapping",
+        "unicode_in_ranges"
+      ]
+    },
+    {
+      "source_line": 317,
+      "text": "/// auth-param list (RFC 7235 Section 2.1).",
+      "marker": "oauth.rs:L317:C076",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v",
+        "contextserveroauth/unicode.v"
+      ],
+      "implementation_symbols": [
+        "parse_auth_params",
+        "rust_whitespace",
+        "trim_unicode",
+        "unicode_lowercase",
+        "unicode_sigma_is_final",
+        "unicode_case_mapping",
+        "unicode_in_ranges"
+      ]
+    },
+    {
+      "source_line": 323,
+      "text": "// Skip leading whitespace and commas.",
+      "marker": "oauth.rs:L323:C077",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v",
+        "contextserveroauth/unicode.v"
+      ],
+      "implementation_symbols": [
+        "parse_auth_params",
+        "rust_whitespace",
+        "trim_unicode",
+        "unicode_lowercase",
+        "unicode_sigma_is_final",
+        "unicode_case_mapping",
+        "unicode_in_ranges"
+      ]
+    },
+    {
+      "source_line": 329,
+      "text": "// Find the key (everything before '=').",
+      "marker": "oauth.rs:L329:C078",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v",
+        "contextserveroauth/unicode.v"
+      ],
+      "implementation_symbols": [
+        "parse_auth_params",
+        "rust_whitespace",
+        "trim_unicode",
+        "unicode_lowercase",
+        "unicode_sigma_is_final",
+        "unicode_case_mapping",
+        "unicode_in_ranges"
+      ]
+    },
+    {
+      "source_line": 339,
+      "text": "// Parse the value: either quoted or unquoted (token).",
+      "marker": "oauth.rs:L339:C079",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v",
+        "contextserveroauth/unicode.v"
+      ],
+      "implementation_symbols": [
+        "parse_auth_params",
+        "rust_whitespace",
+        "trim_unicode",
+        "unicode_lowercase",
+        "unicode_sigma_is_final",
+        "unicode_case_mapping",
+        "unicode_in_ranges"
+      ]
+    },
+    {
+      "source_line": 342,
+      "text": "// Quoted string: find the closing quote, handling escaped chars.",
+      "marker": "oauth.rs:L342:C080",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v",
+        "contextserveroauth/unicode.v"
+      ],
+      "implementation_symbols": [
+        "parse_auth_params",
+        "rust_whitespace",
+        "trim_unicode",
+        "unicode_lowercase",
+        "unicode_sigma_is_final",
+        "unicode_case_mapping",
+        "unicode_in_ranges"
+      ]
+    },
+    {
+      "source_line": 343,
+      "text": "// skip opening quote",
+      "marker": "oauth.rs:L343:C081",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v",
+        "contextserveroauth/unicode.v"
+      ],
+      "implementation_symbols": [
+        "parse_auth_params",
+        "rust_whitespace",
+        "trim_unicode",
+        "unicode_lowercase",
+        "unicode_sigma_is_final",
+        "unicode_case_mapping",
+        "unicode_in_ranges"
+      ]
+    },
+    {
+      "source_line": 349,
+      "text": "// Escaped character — take the next char literally.",
+      "marker": "oauth.rs:L349:C082",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v",
+        "contextserveroauth/unicode.v"
+      ],
+      "implementation_symbols": [
+        "parse_auth_params",
+        "rust_whitespace",
+        "trim_unicode",
+        "unicode_lowercase",
+        "unicode_sigma_is_final",
+        "unicode_case_mapping",
+        "unicode_in_ranges"
+      ]
+    },
+    {
+      "source_line": 367,
+      "text": "// Unquoted token: read until comma or whitespace.",
+      "marker": "oauth.rs:L367:C083",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v",
+        "contextserveroauth/unicode.v"
+      ],
+      "implementation_symbols": [
+        "parse_auth_params",
+        "rust_whitespace",
+        "trim_unicode",
+        "unicode_lowercase",
+        "unicode_sigma_is_final",
+        "unicode_case_mapping",
+        "unicode_in_ranges"
+      ]
+    },
+    {
+      "source_line": 383,
+      "text": "/// Construct the well-known Protected Resource Metadata URIs for a given MCP",
+      "marker": "oauth.rs:L383:C084",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "protected_resource_metadata_urls"
+      ]
+    },
+    {
+      "source_line": 384,
+      "text": "/// server URL, per RFC 9728 Section 3.",
+      "marker": "oauth.rs:L384:C085",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "protected_resource_metadata_urls"
+      ]
+    },
+    {
+      "source_line": 385,
+      "text": "///",
+      "marker": "oauth.rs:L385:C086",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "protected_resource_metadata_urls"
+      ]
+    },
+    {
+      "source_line": 386,
+      "text": "/// Returns URIs in priority order:",
+      "marker": "oauth.rs:L386:C087",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "protected_resource_metadata_urls"
+      ]
+    },
+    {
+      "source_line": 387,
+      "text": "/// 1. Path-specific: `https://<host>/.well-known/oauth-protected-resource/<path>`",
+      "marker": "oauth.rs:L387:C088",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "protected_resource_metadata_urls"
+      ]
+    },
+    {
+      "source_line": 388,
+      "text": "/// 2. Root: `https://<host>/.well-known/oauth-protected-resource`",
+      "marker": "oauth.rs:L388:C089",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "protected_resource_metadata_urls"
+      ]
+    },
+    {
+      "source_line": 410,
+      "text": "/// Construct the well-known Authorization Server Metadata URIs for a given",
+      "marker": "oauth.rs:L410:C090",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "auth_server_metadata_urls"
+      ]
+    },
+    {
+      "source_line": 411,
+      "text": "/// issuer URL, per RFC 8414 Section 3.1 and Section 5 (OIDC compat).",
+      "marker": "oauth.rs:L411:C091",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "auth_server_metadata_urls"
+      ]
+    },
+    {
+      "source_line": 412,
+      "text": "///",
+      "marker": "oauth.rs:L412:C092",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "auth_server_metadata_urls"
+      ]
+    },
+    {
+      "source_line": 413,
+      "text": "/// Returns URIs in priority order, which differs depending on whether the",
+      "marker": "oauth.rs:L413:C093",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "auth_server_metadata_urls"
+      ]
+    },
+    {
+      "source_line": 414,
+      "text": "/// issuer URL has a path component.",
+      "marker": "oauth.rs:L414:C094",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "auth_server_metadata_urls"
+      ]
+    },
+    {
+      "source_line": 421,
+      "text": "// Issuer with path: try path-inserted variants first.",
+      "marker": "oauth.rs:L421:C095",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "auth_server_metadata_urls"
+      ]
+    },
+    {
+      "source_line": 441,
+      "text": "// No path: standard well-known locations.",
+      "marker": "oauth.rs:L441:C096",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "auth_server_metadata_urls"
+      ]
+    },
+    {
+      "source_line": 453,
+      "text": "// -- Canonical server URI (RFC 8707) -----------------------------------------",
+      "marker": "oauth.rs:L453:C097",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "canonical_server_uri"
+      ]
+    },
+    {
+      "source_line": 455,
+      "text": "/// Derive the canonical resource URI for an MCP server URL, suitable for the",
+      "marker": "oauth.rs:L455:C098",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "canonical_server_uri"
+      ]
+    },
+    {
+      "source_line": 456,
+      "text": "/// `resource` parameter in authorization and token requests per RFC 8707.",
+      "marker": "oauth.rs:L456:C099",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "canonical_server_uri"
+      ]
+    },
+    {
+      "source_line": 457,
+      "text": "///",
+      "marker": "oauth.rs:L457:C100",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "canonical_server_uri"
+      ]
+    },
+    {
+      "source_line": 458,
+      "text": "/// Lowercases the scheme and host, preserves the path (without trailing slash),",
+      "marker": "oauth.rs:L458:C101",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "canonical_server_uri"
+      ]
+    },
+    {
+      "source_line": 459,
+      "text": "/// strips fragments and query strings.",
+      "marker": "oauth.rs:L459:C102",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "canonical_server_uri"
+      ]
+    },
+    {
+      "source_line": 476,
+      "text": "// -- Scope selection ---------------------------------------------------------",
+      "marker": "oauth.rs:L476:C103",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "select_scopes"
+      ]
+    },
+    {
+      "source_line": 478,
+      "text": "/// Select scopes following the MCP spec's Scope Selection Strategy:",
+      "marker": "oauth.rs:L478:C104",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "select_scopes"
+      ]
+    },
+    {
+      "source_line": 479,
+      "text": "/// 1. Use `scope` from the `WWW-Authenticate` challenge if present.",
+      "marker": "oauth.rs:L479:C105",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "select_scopes"
+      ]
+    },
+    {
+      "source_line": 480,
+      "text": "/// 2. Fall back to `scopes_supported` from Protected Resource Metadata.",
+      "marker": "oauth.rs:L480:C106",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "select_scopes"
+      ]
+    },
+    {
+      "source_line": 481,
+      "text": "/// 3. Return empty if neither is available.",
+      "marker": "oauth.rs:L481:C107",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "select_scopes"
+      ]
+    },
+    {
+      "source_line": 497,
+      "text": "// -- Client registration strategy --------------------------------------------",
+      "marker": "oauth.rs:L497:C108",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 499,
+      "text": "/// The registration approach to use, determined from auth server metadata.",
+      "marker": "oauth.rs:L499:C109",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 502,
+      "text": "/// The auth server supports CIMD. Use the CIMD URL as client_id directly.",
+      "marker": "oauth.rs:L502:C110",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 504,
+      "text": "/// The auth server has a registration endpoint. Caller must POST to it.",
+      "marker": "oauth.rs:L504:C111",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 506,
+      "text": "/// No supported registration mechanism.",
+      "marker": "oauth.rs:L506:C112",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 510,
+      "text": "/// Determine how to register with the authorization server, following the",
+      "marker": "oauth.rs:L510:C113",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "determine_registration_strategy"
+      ]
+    },
+    {
+      "source_line": 511,
+      "text": "/// spec's recommended priority: CIMD first, DCR fallback.",
+      "marker": "oauth.rs:L511:C114",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "determine_registration_strategy"
+      ]
+    },
+    {
+      "source_line": 528,
+      "text": "// -- PKCE (RFC 7636) ---------------------------------------------------------",
+      "marker": "oauth.rs:L528:C115",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 530,
+      "text": "/// A PKCE code verifier and its S256 challenge.",
+      "marker": "oauth.rs:L530:C116",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 546,
+      "text": "/// Generate a PKCE code verifier and S256 challenge per RFC 7636.",
+      "marker": "oauth.rs:L546:C117",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "generate_pkce_challenge",
+        "pkce_from_random"
+      ]
+    },
+    {
+      "source_line": 547,
+      "text": "///",
+      "marker": "oauth.rs:L547:C118",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "generate_pkce_challenge",
+        "pkce_from_random"
+      ]
+    },
+    {
+      "source_line": 548,
+      "text": "/// The verifier is 43 base64url characters derived from 32 random bytes.",
+      "marker": "oauth.rs:L548:C119",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "generate_pkce_challenge",
+        "pkce_from_random"
+      ]
+    },
+    {
+      "source_line": 549,
+      "text": "/// The challenge is `BASE64URL(SHA256(verifier))`.",
+      "marker": "oauth.rs:L549:C120",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "generate_pkce_challenge",
+        "pkce_from_random"
+      ]
+    },
+    {
+      "source_line": 565,
+      "text": "// -- Authorization URL construction ------------------------------------------",
+      "marker": "oauth.rs:L565:C121",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "build_authorization_url",
+        "form_encode",
+        "form_body"
+      ]
+    },
+    {
+      "source_line": 567,
+      "text": "/// Build the authorization URL for the OAuth Authorization Code + PKCE flow.",
+      "marker": "oauth.rs:L567:C122",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "build_authorization_url",
+        "form_encode",
+        "form_body"
+      ]
+    },
+    {
+      "source_line": 594,
+      "text": "// -- Token endpoint request bodies -------------------------------------------",
+      "marker": "oauth.rs:L594:C123",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 596,
+      "text": "/// The JSON body returned by the token endpoint on success.",
+      "marker": "oauth.rs:L596:C124",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 623,
+      "text": "/// Convert into `OAuthTokens`, computing `expires_at` from `expires_in`.",
+      "marker": "oauth.rs:L623:C125",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "into_tokens"
+      ]
+    },
+    {
+      "source_line": 636,
+      "text": "/// An OAuth token error response (RFC 6749 Section 5.2).",
+      "marker": "oauth.rs:L636:C126",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 656,
+      "text": "/// Build the form-encoded body for an authorization code token exchange.",
+      "marker": "oauth.rs:L656:C127",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "token_exchange_params"
+      ]
+    },
+    {
+      "source_line": 679,
+      "text": "/// Build the form-encoded body for a token refresh request.",
+      "marker": "oauth.rs:L679:C128",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "token_refresh_params"
+      ]
+    },
+    {
+      "source_line": 698,
+      "text": "// -- DCR request body (RFC 7591) ---------------------------------------------",
+      "marker": "oauth.rs:L698:C129",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 700,
+      "text": "/// Build the JSON body for a Dynamic Client Registration request.",
+      "marker": "oauth.rs:L700:C130",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 701,
+      "text": "///",
+      "marker": "oauth.rs:L701:C131",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 702,
+      "text": "/// The `redirect_uri` should be the actual loopback URI with the ephemeral",
+      "marker": "oauth.rs:L702:C132",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 703,
+      "text": "/// port (e.g. `http://127.0.0.1:12345/callback`). Some auth servers do strict",
+      "marker": "oauth.rs:L703:C133",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 704,
+      "text": "/// redirect URI matching even for loopback addresses, so we register the",
+      "marker": "oauth.rs:L704:C134",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 705,
+      "text": "/// exact URI we intend to use.",
+      "marker": "oauth.rs:L705:C135",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 706,
+      "text": "/// The grant types Zed can use. Intersected with the server's",
+      "marker": "oauth.rs:L706:C136",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 707,
+      "text": "/// `grant_types_supported` to build the DCR request.",
+      "marker": "oauth.rs:L707:C137",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 715,
+      "text": "// Use the intersection of what we support and what the server advertises.",
+      "marker": "oauth.rs:L715:C138",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "dcr_registration_body",
+        "encode_dcr_body",
+        "json_quote",
+        "json_strings"
+      ]
+    },
+    {
+      "source_line": 716,
+      "text": "// When the server doesn't advertise grant_types_supported, send all of",
+      "marker": "oauth.rs:L716:C139",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "dcr_registration_body",
+        "encode_dcr_body",
+        "json_quote",
+        "json_strings"
+      ]
+    },
+    {
+      "source_line": 717,
+      "text": "// ours — the server will reject what it doesn't like.",
+      "marker": "oauth.rs:L717:C140",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "dcr_registration_body",
+        "encode_dcr_body",
+        "json_quote",
+        "json_strings"
+      ]
+    },
+    {
+      "source_line": 735,
+      "text": "// Use the scopes the server requests or advertises for this registration.",
+      "marker": "oauth.rs:L735:C141",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "dcr_registration_body",
+        "encode_dcr_body",
+        "json_quote",
+        "json_strings"
+      ]
+    },
+    {
+      "source_line": 736,
+      "text": "// When the server doesn't request/advertise any scopes on the initial challenge,",
+      "marker": "oauth.rs:L736:C142",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "dcr_registration_body",
+        "encode_dcr_body",
+        "json_quote",
+        "json_strings"
+      ]
+    },
+    {
+      "source_line": 737,
+      "text": "// leave the field out so the server selects a default set of scopes to include.",
+      "marker": "oauth.rs:L737:C143",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v"
+      ],
+      "implementation_symbols": [
+        "dcr_registration_body",
+        "encode_dcr_body",
+        "json_quote",
+        "json_strings"
+      ]
+    },
+    {
+      "source_line": 745,
+      "text": "// -- Discovery (async, hits real endpoints) ----------------------------------",
+      "marker": "oauth.rs:L745:C144",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "fetch_protected_resource_metadata",
+        "protected_resource_candidates",
+        "same_origin"
+      ]
+    },
+    {
+      "source_line": 747,
+      "text": "/// Fetch Protected Resource Metadata from the MCP server.",
+      "marker": "oauth.rs:L747:C145",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "fetch_protected_resource_metadata",
+        "protected_resource_candidates",
+        "same_origin"
+      ]
+    },
+    {
+      "source_line": 748,
+      "text": "///",
+      "marker": "oauth.rs:L748:C146",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "fetch_protected_resource_metadata",
+        "protected_resource_candidates",
+        "same_origin"
+      ]
+    },
+    {
+      "source_line": 749,
+      "text": "/// Tries the `resource_metadata` URL from the `WWW-Authenticate` header first,",
+      "marker": "oauth.rs:L749:C147",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "fetch_protected_resource_metadata",
+        "protected_resource_candidates",
+        "same_origin"
+      ]
+    },
+    {
+      "source_line": 750,
+      "text": "/// then falls back to well-known URIs constructed from `server_url`.",
+      "marker": "oauth.rs:L750:C148",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "fetch_protected_resource_metadata",
+        "protected_resource_candidates",
+        "same_origin"
+      ]
+    },
+    {
+      "source_line": 758,
+      "text": "// Try the header-provided URL first (per MCP spec: \"use the resource",
+      "marker": "oauth.rs:L758:C149",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "fetch_protected_resource_metadata",
+        "protected_resource_candidates",
+        "same_origin"
+      ]
+    },
+    {
+      "source_line": 759,
+      "text": "// metadata URL from the parsed WWW-Authenticate headers when present\"),",
+      "marker": "oauth.rs:L759:C150",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "fetch_protected_resource_metadata",
+        "protected_resource_candidates",
+        "same_origin"
+      ]
+    },
+    {
+      "source_line": 760,
+      "text": "// then fall back to RFC 9728 well-known URIs in case the header URL is",
+      "marker": "oauth.rs:L760:C151",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "fetch_protected_resource_metadata",
+        "protected_resource_candidates",
+        "same_origin"
+      ]
+    },
+    {
+      "source_line": 761,
+      "text": "// wrong (e.g. a buggy server that doubles the path component).",
+      "marker": "oauth.rs:L761:C152",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "fetch_protected_resource_metadata",
+        "protected_resource_candidates",
+        "same_origin"
+      ]
+    },
+    {
+      "source_line": 813,
+      "text": "/// Fetch Authorization Server Metadata, trying RFC 8414 and OIDC Discovery",
+      "marker": "oauth.rs:L813:C153",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "fetch_auth_server_metadata"
+      ]
+    },
+    {
+      "source_line": 814,
+      "text": "/// endpoints in the priority order specified by the MCP spec.",
+      "marker": "oauth.rs:L814:C154",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "fetch_auth_server_metadata"
+      ]
+    },
+    {
+      "source_line": 863,
+      "text": "/// Run the full discovery flow: fetch resource metadata, then auth server",
+      "marker": "oauth.rs:L863:C155",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 864,
+      "text": "/// metadata, then select scopes. Client registration is resolved separately,",
+      "marker": "oauth.rs:L864:C156",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 865,
+      "text": "/// once the real redirect URI is known.",
+      "marker": "oauth.rs:L865:C157",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 881,
+      "text": "// Verify PKCE S256 support (spec requirement).",
+      "marker": "oauth.rs:L881:C158",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 897,
+      "text": "/// Resolve the OAuth client registration for an authorization flow.",
+      "marker": "oauth.rs:L897:C159",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "resolve_client_registration"
+      ]
+    },
+    {
+      "source_line": 898,
+      "text": "///",
+      "marker": "oauth.rs:L898:C160",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "resolve_client_registration"
+      ]
+    },
+    {
+      "source_line": 899,
+      "text": "/// CIMD uses the static client metadata document directly. For DCR, a fresh",
+      "marker": "oauth.rs:L899:C161",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "resolve_client_registration"
+      ]
+    },
+    {
+      "source_line": 900,
+      "text": "/// registration is performed each time because the loopback redirect URI",
+      "marker": "oauth.rs:L900:C162",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "resolve_client_registration"
+      ]
+    },
+    {
+      "source_line": 901,
+      "text": "/// includes an ephemeral port that changes every flow.",
+      "marker": "oauth.rs:L901:C163",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "resolve_client_registration"
+      ]
+    },
+    {
+      "source_line": 933,
+      "text": "// -- Dynamic Client Registration (RFC 7591) ----------------------------------",
+      "marker": "oauth.rs:L933:C164",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "perform_dcr"
+      ]
+    },
+    {
+      "source_line": 935,
+      "text": "/// Perform Dynamic Client Registration with the authorization server.",
+      "marker": "oauth.rs:L935:C165",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "perform_dcr"
+      ]
+    },
+    {
+      "source_line": 982,
+      "text": "// -- Token exchange and refresh (async) --------------------------------------",
+      "marker": "oauth.rs:L982:C166",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "exchange_code"
+      ]
+    },
+    {
+      "source_line": 984,
+      "text": "/// Exchange an authorization code for tokens at the token endpoint.",
+      "marker": "oauth.rs:L984:C167",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "exchange_code"
+      ]
+    },
+    {
+      "source_line": 1006,
+      "text": "/// Refresh tokens using a refresh token.",
+      "marker": "oauth.rs:L1006:C168",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "refresh_tokens"
+      ]
+    },
+    {
+      "source_line": 1019,
+      "text": "/// POST form-encoded parameters to a token endpoint and parse the response.",
+      "marker": "oauth.rs:L1019:C169",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "post_token_request",
+        "form_body"
+      ]
+    },
+    {
+      "source_line": 1044,
+      "text": "// Try to parse as an OAuth error response (RFC 6749 Section 5.2).",
+      "marker": "oauth.rs:L1044:C170",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/logic.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "post_token_request",
+        "form_body"
+      ]
+    },
+    {
+      "source_line": 1063,
+      "text": "// -- Loopback HTTP callback server -------------------------------------------",
+      "marker": "oauth.rs:L1063:C171",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 1065,
+      "text": "/// An OAuth authorization callback received via the loopback HTTP server.",
+      "marker": "oauth.rs:L1065:C172",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 1081,
+      "text": "/// Parse the query string from a callback URL like",
+      "marker": "oauth.rs:L1081:C173",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/callback.v"
+      ],
+      "implementation_symbols": [
+        "parse_callback_query"
+      ]
+    },
+    {
+      "source_line": 1082,
+      "text": "/// `http://127.0.0.1:<port>/callback?code=...&state=...`.",
+      "marker": "oauth.rs:L1082:C174",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/callback.v"
+      ],
+      "implementation_symbols": [
+        "parse_callback_query"
+      ]
+    },
+    {
+      "source_line": 1092,
+      "text": "/// Start a loopback HTTP server to receive the OAuth authorization callback.",
+      "marker": "oauth.rs:L1092:C175",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/callback.v"
+      ],
+      "implementation_symbols": [
+        "start_callback_server",
+        "CallbackFuture.poll",
+        "release_callback",
+        "CallbackFuture.drop"
+      ]
+    },
+    {
+      "source_line": 1093,
+      "text": "///",
+      "marker": "oauth.rs:L1093:C176",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/callback.v"
+      ],
+      "implementation_symbols": [
+        "start_callback_server",
+        "CallbackFuture.poll",
+        "release_callback",
+        "CallbackFuture.drop"
+      ]
+    },
+    {
+      "source_line": 1094,
+      "text": "/// Binds to an ephemeral loopback port for each flow.",
+      "marker": "oauth.rs:L1094:C177",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/callback.v"
+      ],
+      "implementation_symbols": [
+        "start_callback_server",
+        "CallbackFuture.poll",
+        "release_callback",
+        "CallbackFuture.drop"
+      ]
+    },
+    {
+      "source_line": 1095,
+      "text": "///",
+      "marker": "oauth.rs:L1095:C178",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/callback.v"
+      ],
+      "implementation_symbols": [
+        "start_callback_server",
+        "CallbackFuture.poll",
+        "release_callback",
+        "CallbackFuture.drop"
+      ]
+    },
+    {
+      "source_line": 1096,
+      "text": "/// Returns `(redirect_uri, callback_future)`. The caller should use the",
+      "marker": "oauth.rs:L1096:C179",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/callback.v"
+      ],
+      "implementation_symbols": [
+        "start_callback_server",
+        "CallbackFuture.poll",
+        "release_callback",
+        "CallbackFuture.drop"
+      ]
+    },
+    {
+      "source_line": 1097,
+      "text": "/// redirect URI in the authorization request, open the browser, then await",
+      "marker": "oauth.rs:L1097:C180",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/callback.v"
+      ],
+      "implementation_symbols": [
+        "start_callback_server",
+        "CallbackFuture.poll",
+        "release_callback",
+        "CallbackFuture.drop"
+      ]
+    },
+    {
+      "source_line": 1098,
+      "text": "/// the future to receive the callback.",
+      "marker": "oauth.rs:L1098:C181",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/callback.v"
+      ],
+      "implementation_symbols": [
+        "start_callback_server",
+        "CallbackFuture.poll",
+        "release_callback",
+        "CallbackFuture.drop"
+      ]
+    },
+    {
+      "source_line": 1099,
+      "text": "///",
+      "marker": "oauth.rs:L1099:C182",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/callback.v"
+      ],
+      "implementation_symbols": [
+        "start_callback_server",
+        "CallbackFuture.poll",
+        "release_callback",
+        "CallbackFuture.drop"
+      ]
+    },
+    {
+      "source_line": 1100,
+      "text": "/// The server accepts exactly one request on `/callback`, validates that it",
+      "marker": "oauth.rs:L1100:C183",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/callback.v"
+      ],
+      "implementation_symbols": [
+        "start_callback_server",
+        "CallbackFuture.poll",
+        "release_callback",
+        "CallbackFuture.drop"
+      ]
+    },
+    {
+      "source_line": 1101,
+      "text": "/// contains `code` and `state` query parameters, responds with a minimal",
+      "marker": "oauth.rs:L1101:C184",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/callback.v"
+      ],
+      "implementation_symbols": [
+        "start_callback_server",
+        "CallbackFuture.poll",
+        "release_callback",
+        "CallbackFuture.drop"
+      ]
+    },
+    {
+      "source_line": 1102,
+      "text": "/// HTML page telling the user they can close the tab, and shuts down.",
+      "marker": "oauth.rs:L1102:C185",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/callback.v"
+      ],
+      "implementation_symbols": [
+        "start_callback_server",
+        "CallbackFuture.poll",
+        "release_callback",
+        "CallbackFuture.drop"
+      ]
+    },
+    {
+      "source_line": 1103,
+      "text": "///",
+      "marker": "oauth.rs:L1103:C186",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/callback.v"
+      ],
+      "implementation_symbols": [
+        "start_callback_server",
+        "CallbackFuture.poll",
+        "release_callback",
+        "CallbackFuture.drop"
+      ]
+    },
+    {
+      "source_line": 1104,
+      "text": "/// The callback server shuts down when the returned future is dropped (e.g.",
+      "marker": "oauth.rs:L1104:C187",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/callback.v"
+      ],
+      "implementation_symbols": [
+        "start_callback_server",
+        "CallbackFuture.poll",
+        "release_callback",
+        "CallbackFuture.drop"
+      ]
+    },
+    {
+      "source_line": 1105,
+      "text": "/// because the authentication task was cancelled), or after a timeout.",
+      "marker": "oauth.rs:L1105:C188",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/callback.v"
+      ],
+      "implementation_symbols": [
+        "start_callback_server",
+        "CallbackFuture.poll",
+        "release_callback",
+        "CallbackFuture.drop"
+      ]
+    },
+    {
+      "source_line": 1124,
+      "text": "// -- JSON fetch helper -------------------------------------------------------",
+      "marker": "oauth.rs:L1124:C189",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/native.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "fetch_json",
+        "send",
+        "read_body",
+        "decode"
+      ]
+    },
+    {
+      "source_line": 1149,
+      "text": "// -- Serde response types for discovery --------------------------------------",
+      "marker": "oauth.rs:L1149:C190",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 1188,
+      "text": "/// Provides OAuth tokens to the HTTP transport layer.",
+      "marker": "oauth.rs:L1188:C191",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 1189,
+      "text": "///",
+      "marker": "oauth.rs:L1189:C192",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 1190,
+      "text": "/// The transport calls `access_token()` before each request. On a 401 response",
+      "marker": "oauth.rs:L1190:C193",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 1191,
+      "text": "/// it calls `try_refresh()` and retries once if the refresh succeeds.",
+      "marker": "oauth.rs:L1191:C194",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 1194,
+      "text": "/// Returns the current access token, if one is available.",
+      "marker": "oauth.rs:L1194:C195",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/types.v"
+      ],
+      "implementation_symbols": [
+        "OAuthTokenProvider.access_token"
+      ]
+    },
+    {
+      "source_line": 1197,
+      "text": "/// Attempts to refresh the access token. Returns `true` if a new token was",
+      "marker": "oauth.rs:L1197:C196",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/types.v"
+      ],
+      "implementation_symbols": [
+        "OAuthTokenProvider.try_refresh"
+      ]
+    },
+    {
+      "source_line": 1198,
+      "text": "/// obtained and the request should be retried.",
+      "marker": "oauth.rs:L1198:C197",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/types.v"
+      ],
+      "implementation_symbols": [
+        "OAuthTokenProvider.try_refresh"
+      ]
+    },
+    {
+      "source_line": 1202,
+      "text": "/// Concrete `OAuthTokenProvider` backed by a full persisted OAuth session and",
+      "marker": "oauth.rs:L1202:C198",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 1203,
+      "text": "/// an HTTP client for token refresh. The same provider type is used both after",
+      "marker": "oauth.rs:L1203:C199",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 1204,
+      "text": "/// an interactive authentication flow and when restoring a saved session from",
+      "marker": "oauth.rs:L1204:C200",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    },
+    {
+      "source_line": 1205,
+      "text": "/// the keychain on startup.",
+      "marker": "oauth.rs:L1205:C201",
+      "v_file": "contextserveroauth/source_comments.v",
+      "v_files": [
+        "contextserveroauth/source_comments.v",
+        "contextserveroauth/requests.v"
+      ],
+      "implementation_symbols": [
+        "discover"
+      ]
+    }
+  ]
+}

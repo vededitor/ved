@@ -1,0 +1,10 @@
+module main
+import openlistener
+fn main() {
+	listener, initial_receiver := openlistener.new_listener()
+	mut receiver := initial_receiver
+	listener.open(openlistener.RawOpenRequest{})
+	borrowed := &receiver
+	_ = receiver.receive() // expected ownership error: conflicting receiver borrow
+	println(borrowed.sender_count())
+}

@@ -1,0 +1,619 @@
+{
+  "source": "crates/terminal/src/alacritty/hyperlinks.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "hyperlinks",
+  "functions": [
+    {
+      "rust_owner": "impl From<(String, bool, Match)> for HyperlinkMatch",
+      "rust_name": "from",
+      "source_line": 41,
+      "end_line": 47,
+      "status": "translated",
+      "v_symbols": [
+        "from_parts"
+      ],
+      "v_files": [
+        "hyperlinks/types.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Default for RegexSearches",
+      "rust_name": "default",
+      "source_line": 51,
+      "end_line": 53,
+      "status": "translated",
+      "v_symbols": [
+        "default_searches"
+      ],
+      "v_files": [
+        "hyperlinks/core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl RegexSearches",
+      "rust_name": "new",
+      "source_line": 57,
+      "end_line": 66,
+      "status": "translated",
+      "v_symbols": [
+        "new_searches"
+      ],
+      "v_files": [
+        "hyperlinks/core.v"
+      ]
+    },
+    {
+      "rust_owner": "impl RegexSearches",
+      "rust_name": "path_hyperlink_regexes",
+      "source_line": 68,
+      "end_line": 88,
+      "status": "translated",
+      "v_symbols": [
+        "compile_path_hyperlink_regexes"
+      ],
+      "v_files": [
+        "hyperlinks/core.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_from_grid_point",
+      "source_line": 91,
+      "end_line": 151,
+      "status": "translated",
+      "v_symbols": [
+        "find_from_grid_point",
+        "same_link"
+      ],
+      "v_files": [
+        "hyperlinks/core.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "normalize_found_word",
+      "source_line": 153,
+      "end_line": 164,
+      "status": "translated",
+      "v_symbols": [
+        "normalize_found_word"
+      ],
+      "v_files": [
+        "hyperlinks/core.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "normalize_hyperlink_match",
+      "source_line": 166,
+      "end_line": 217,
+      "status": "translated",
+      "v_symbols": [
+        "normalize_hyperlink_match"
+      ],
+      "v_files": [
+        "hyperlinks/core.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "try_osc8_url_to_path",
+      "source_line": 219,
+      "end_line": 233,
+      "status": "translated",
+      "v_symbols": [
+        "try_osc8_url_to_path",
+        "percent_decode",
+        "hex_value"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sanitize_url_punctuation",
+      "source_line": 235,
+      "end_line": 284,
+      "status": "translated",
+      "v_symbols": [
+        "sanitize_url_punctuation"
+      ],
+      "v_files": [
+        "hyperlinks/core.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "first_unbalanced_open_paren",
+      "source_line": 286,
+      "end_line": 311,
+      "status": "translated",
+      "v_symbols": [
+        "first_unbalanced_open_paren"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "path_match",
+      "source_line": 313,
+      "end_line": 480,
+      "status": "translated",
+      "v_symbols": [
+        "path_match",
+        "read_grid_line",
+        "match_one_regex",
+        "found_from_range",
+        "advance_point_by_str",
+        "parse_capture_u32",
+        "validate_range"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 76,
+      "rust_name": "warn!",
+      "status": "translated",
+      "v_symbols": [
+        "compile_path_hyperlink_regexes"
+      ],
+      "v_files": [
+        "hyperlinks/core.v"
+      ]
+    },
+    {
+      "source_line": 77,
+      "rust_name": "concat!",
+      "status": "translated",
+      "v_symbols": [
+        "compile_path_hyperlink_regexes"
+      ],
+      "v_files": [
+        "hyperlinks/core.v"
+      ]
+    },
+    {
+      "source_line": 324,
+      "rust_name": "debug_assert!",
+      "status": "translated",
+      "v_symbols": [
+        "path_match"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "source_line": 325,
+      "rust_name": "debug_assert!",
+      "status": "translated",
+      "v_symbols": [
+        "path_match"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "source_line": 364,
+      "rust_name": "debug_assert!",
+      "status": "translated",
+      "v_symbols": [
+        "read_grid_line"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "source_line": 406,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "found_from_range"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "source_line": 407,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "found_from_range"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "source_line": 473,
+      "rust_name": "warn!",
+      "status": "translated",
+      "v_symbols": [
+        "path_match"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "source_line": 474,
+      "rust_name": "info!",
+      "status": "translated",
+      "v_symbols": [
+        "path_match"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    }
+  ],
+  "closures": [
+    {
+      "source_line": 73,
+      "source_parameters": "|regex|",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "compile_path_hyperlink_regexes"
+      ],
+      "v_files": [
+        "hyperlinks/core.v"
+      ]
+    },
+    {
+      "source_line": 75,
+      "source_parameters": "|error|",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "compile_path_hyperlink_regexes"
+      ],
+      "v_files": [
+        "hyperlinks/core.v"
+      ]
+    },
+    {
+      "source_line": 126,
+      "source_parameters": "|url_regex|",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "find_from_grid_point"
+      ],
+      "v_files": [
+        "hyperlinks/core.v"
+      ]
+    },
+    {
+      "source_line": 128,
+      "source_parameters": "|rm|",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "find_from_grid_point",
+        "Range.contains"
+      ],
+      "v_files": [
+        "hyperlinks/core.v",
+        "hyperlinks/types.v"
+      ]
+    },
+    {
+      "source_line": 129,
+      "source_parameters": "|url_match|",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "find_from_grid_point",
+        "sanitize_url_punctuation"
+      ],
+      "v_files": [
+        "hyperlinks/core.v"
+      ]
+    },
+    {
+      "source_line": 146,
+      "source_parameters": "|(path, path_match)|",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "find_from_grid_point"
+      ],
+      "v_files": [
+        "hyperlinks/core.v"
+      ]
+    },
+    {
+      "source_line": 150,
+      "source_parameters": "|found_word|",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "find_from_grid_point",
+        "normalize_found_word"
+      ],
+      "v_files": [
+        "hyperlinks/core.v"
+      ]
+    },
+    {
+      "source_line": 230,
+      "source_parameters": "|segment|",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "try_osc8_url_to_path",
+        "percent_decode"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "source_line": 247,
+      "source_parameters": "|(opens, closes), c|",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "sanitize_url_punctuation"
+      ],
+      "v_files": [
+        "hyperlinks/core.v"
+      ]
+    },
+    {
+      "source_line": 310,
+      "source_parameters": "|_|",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "first_unbalanced_open_paren"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "source_line": 328,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "path_match",
+        "clock_now"
+      ],
+      "v_files": [
+        "hyperlinks/native.v",
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "source_line": 373,
+      "source_parameters": "|path_range: StdRange<usize>,\n                            link_range: StdRange<usize>,\n                            position: Option<(u32, Option<u32>)>|",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "found_from_range"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "source_line": 376,
+      "source_parameters": "|mut point: AlacPoint, s: &str|",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "advance_point_by_str"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "source_line": 405,
+      "source_parameters": "|(line, column)|",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "found_from_range"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "source_line": 407,
+      "source_parameters": "|column|",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "found_from_range"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "source_line": 420,
+      "source_parameters": "|captures|",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "match_one_regex"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "source_line": 425,
+      "source_parameters": "|name: &str|",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "parse_capture_u32"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "source_line": 428,
+      "source_parameters": "|capture|",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "parse_capture_u32"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "source_line": 433,
+      "source_parameters": "|line|",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "match_one_regex",
+        "parse_capture_u32"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "source_line": 440,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "match_one_regex"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    },
+    {
+      "source_line": 440,
+      "source_parameters": "|link|",
+      "status": "translated",
+      "ownership": "Synchronous scoped borrowing closure; translated to a local loop/branch or a named helper. Owned strings, matches and byte arrays move to their result; no borrow escapes.",
+      "v_symbols": [
+        "match_one_regex"
+      ],
+      "v_files": [
+        "hyperlinks/path.v"
+      ]
+    }
+  ],
+  "derives": [
+    {
+      "source_line": 33,
+      "rust_type": "HyperlinkMatch",
+      "rust_name": "Clone",
+      "status": "translated",
+      "v_symbols": [
+        "HyperlinkMatch.clone"
+      ],
+      "v_files": [
+        "hyperlinks/types.v"
+      ]
+    },
+    {
+      "source_line": 33,
+      "rust_type": "HyperlinkMatch",
+      "rust_name": "Debug",
+      "status": "translated",
+      "v_symbols": [
+        "HyperlinkMatch.debug"
+      ],
+      "v_files": [
+        "hyperlinks/types.v"
+      ]
+    },
+    {
+      "source_line": 33,
+      "rust_type": "HyperlinkMatch",
+      "rust_name": "Eq",
+      "status": "translated",
+      "v_symbols": [
+        "HyperlinkMatch.equal"
+      ],
+      "v_files": [
+        "hyperlinks/types.v"
+      ]
+    },
+    {
+      "source_line": 33,
+      "rust_type": "HyperlinkMatch",
+      "rust_name": "PartialEq",
+      "status": "translated",
+      "v_symbols": [
+        "HyperlinkMatch.equal"
+      ],
+      "v_files": [
+        "hyperlinks/types.v"
+      ]
+    }
+  ],
+  "async_blocks": [],
+  "constants": [
+    {
+      "source_line": 22,
+      "rust_name": "URL_REGEX",
+      "v_file": "hyperlinks/regex.v",
+      "v_name": "url_regex"
+    },
+    {
+      "source_line": 23,
+      "rust_name": "WIDE_CHAR_SPACERS",
+      "v_file": "hyperlinks/types.v",
+      "v_name": "wide_char_spacers"
+    }
+  ],
+  "native_ownership": {
+    "v_symbols": [
+      "new_host",
+      "Host.clone",
+      "Host.drop",
+      "HostCore.drop",
+      "Handle.drop",
+      "release_handle",
+      "new_term",
+      "compile_regex",
+      "new_missing_host",
+      "missing_request",
+      "iterate_after",
+      "next_cell",
+      "url_matches",
+      "next_match",
+      "regex_captures",
+      "next_capture"
+    ],
+    "v_files": [
+      "hyperlinks/native.v"
+    ]
+  },
+  "ownership_adaptations": {
+    "mode": "Requires unchanged V -ownership; Owned aggregates and strings, reference/mut borrows, IClone snapshots and Arc-backed native host leases. No unsafe code or ownership suppression.",
+    "regexes": "RegexSearches is unique, owns its optional URL regex (zero-or-one array), ordered path regex handles, duration and host lease. Each native handle releases exactly once before dropping its host lease.",
+    "terminal": "Term transfers one external Term handle into V; find/path/sanitize borrow it. Native operations must address the same stable terminal contents throughout one synchronous call.",
+    "iterators": "Grid, URL-regex and capture iterators are private unique Handle owners. next() leaves advance once; early matches return immediately and Drop releases the native cursor before its borrowed terminal/regex scope ends. Grid and capture helpers end their cursor scopes before regex selection or timeout checks.",
+    "matches": "Owning result strings and parsed URL segments cannot alias freed native buffers; output snapshots clone owned borrowed data. Positions, flags and ranges remain Copy scalars.",
+    "errors": "Native runtime failures propagate through !FindResult. Regex compilation and URL parse/file-conversion failures follow the source-specific filtering/fallback branches.",
+    "debug": "HyperlinkMatch.debug uses V structural formatting; field identity/equality and cloned contents are preserved, not Rust Debug presentation punctuation."
+  }
+}

@@ -1,0 +1,8 @@
+module main
+import hyperlinks
+fn main() {
+	host := hyperlinks.new_missing_host()
+	value := hyperlinks.new_term(&host, 4)
+	hyperlinks.consume_term(value)
+	hyperlinks.consume_term(value) // expected ownership error
+}

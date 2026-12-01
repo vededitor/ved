@@ -1,0 +1,69 @@
+{
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/492ffea223d2/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "contextserveroauth/ownership_fixtures/host_move.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "5837a14f3ba55f3df7086c5d18f9c62074d0b825df92f34c2c012f3ef282fe7f",
+      "log_sha256": "1c2c1486c88633a58d4c04aca51f0c94edfc91f9d751b9b547a3817df561a043"
+    },
+    {
+      "fixture": "contextserveroauth/ownership_fixtures/session_move.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "508c2d60a08e19cbbc7667bdaedf60411f6f5241ba0288fd67e75ce2f900dc93",
+      "log_sha256": "7692388fce3813f2b1ad92599f0e653157b884881330c10a2bcb28e89330a759"
+    },
+    {
+      "fixture": "contextserveroauth/ownership_fixtures/provider_move.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "6c6ac7a1258ce67e9889a450ab194b81df0a05335bbd3c4f1c76f8a97c188714",
+      "log_sha256": "c203c5e3b7ad440f2d6186dcb59e963b5fda46311bff5ffd7a54d13f64044a10"
+    },
+    {
+      "fixture": "contextserveroauth/ownership_fixtures/callback_move.v.txt",
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "d58d05d47bdc45305c5831b4f94f0d557a16ca83d13c94c47a6b3e773239816c",
+      "log_sha256": "e73961ba9a233498987d8d6027e2d1a8290c1b7ec9171c0e812541a5ec195ee4"
+    },
+    {
+      "fixture": "contextserveroauth/ownership_fixtures/live_borrow.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "cannot move .*borrowed",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "3da5e8e2cd872f597c66939bd5fc40f61310d7a068e87e21e8825b7904164198",
+      "log_sha256": "786e83c6dafedd0a93fd0f639d34d13a03a395dead61c533ea765ad554e992ec"
+    }
+  ],
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "OAuth ownership positive control passed"
+  }
+}

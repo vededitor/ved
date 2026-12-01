@@ -1,0 +1,1558 @@
+{
+  "source": "crates/zed/src/zed/open_listener.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "openlistener",
+  "functions": [
+    {
+      "rust_owner": "impl std::fmt::Debug for OpenRequestKind",
+      "rust_name": "fmt",
+      "source_line": 86,
+      "end_line": 122,
+      "status": "translated",
+      "v_symbols": [
+        "OpenKind.debug_string",
+        "debug_text",
+        "debug_optional_text"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenRequest",
+      "rust_name": "is_focus_app_only",
+      "source_line": 126,
+      "end_line": 133,
+      "status": "translated",
+      "v_symbols": [
+        "OpenRequest.is_focus_app_only"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenRequest",
+      "rust_name": "parse",
+      "source_line": 135,
+      "end_line": 215,
+      "status": "translated",
+      "v_symbols": [
+        "parse"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenRequest",
+      "rust_name": "parse_file_path",
+      "source_line": 217,
+      "end_line": 221,
+      "status": "translated",
+      "v_symbols": [
+        "OpenRequest.parse_file_path",
+        "percent_decode"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenRequest",
+      "rust_name": "parse_local_file_path",
+      "source_line": 223,
+      "end_line": 228,
+      "status": "translated",
+      "v_symbols": [
+        "OpenRequest.parse_local_file_path"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenRequest",
+      "rust_name": "parse_agent_url",
+      "source_line": 230,
+      "end_line": 241,
+      "status": "translated",
+      "v_symbols": [
+        "OpenRequest.parse_agent_url",
+        "first_query_parameter"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenRequest",
+      "rust_name": "parse_skill_install_url",
+      "source_line": 243,
+      "end_line": 248,
+      "status": "translated",
+      "v_symbols": [
+        "OpenRequest.parse_skill_install_url"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenRequest",
+      "rust_name": "parse_git_clone_url",
+      "source_line": 250,
+      "end_line": 268,
+      "status": "translated",
+      "v_symbols": [
+        "OpenRequest.parse_git_clone_url"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenRequest",
+      "rust_name": "parse_git_commit_url",
+      "source_line": 270,
+      "end_line": 290,
+      "status": "translated",
+      "v_symbols": [
+        "OpenRequest.parse_git_commit_url"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenRequest",
+      "rust_name": "parse_ssh_file_path",
+      "source_line": 292,
+      "end_line": 329,
+      "status": "translated",
+      "v_symbols": [
+        "OpenRequest.parse_ssh_file_path",
+        "same_remote"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_ssh_url",
+      "source_line": 332,
+      "end_line": 385,
+      "status": "translated",
+      "v_symbols": [
+        "parse_ssh_url",
+        "percent_encode",
+        "encode_userinfo",
+        "encode_user_and_password"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenListener",
+      "rust_name": "new",
+      "source_line": 403,
+      "end_line": 406,
+      "status": "translated",
+      "v_symbols": [
+        "new_listener",
+        "new_channel"
+      ],
+      "v_files": [
+        "openlistener/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenListener",
+      "rust_name": "open",
+      "source_line": 408,
+      "end_line": 413,
+      "status": "translated",
+      "v_symbols": [
+        "OpenListener.open",
+        "Sender.send"
+      ],
+      "v_files": [
+        "openlistener/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "listen_for_cli_connections",
+      "source_line": 417,
+      "end_line": 439,
+      "status": "translated",
+      "v_symbols": [
+        "listen_for_cli_connections",
+        "datagram_worker"
+      ],
+      "v_files": [
+        "openlistener/transport.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "connect_to_cli",
+      "source_line": 441,
+      "end_line": 470,
+      "status": "translated",
+      "v_symbols": [
+        "connect_to_cli",
+        "ipc_forward_worker"
+      ],
+      "v_files": [
+        "openlistener/transport.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_paths_with_positions",
+      "source_line": 472,
+      "end_line": 581,
+      "status": "translated",
+      "v_symbols": [
+        "open_paths_with_positions",
+        "finish_canonicalize",
+        "borrow_workspace_weak"
+      ],
+      "v_files": [
+        "openlistener/paths.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_cli_connection",
+      "source_line": 583,
+      "end_line": 594,
+      "status": "translated",
+      "v_symbols": [
+        "handle_cli_connection"
+      ],
+      "v_files": [
+        "openlistener/cli.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_cli_request",
+      "source_line": 596,
+      "end_line": 715,
+      "status": "translated",
+      "v_symbols": [
+        "handle_cli_request"
+      ],
+      "v_files": [
+        "openlistener/cli.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_open_behavior",
+      "source_line": 717,
+      "end_line": 804,
+      "status": "translated",
+      "v_symbols": [
+        "resolve_open_behavior",
+        "paths_in_existing_workspace"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_options_for_request",
+      "source_line": 806,
+      "end_line": 818,
+      "status": "translated",
+      "v_symbols": [
+        "open_options_for_request"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_options_for_behavior",
+      "source_line": 820,
+      "end_line": 853,
+      "status": "translated",
+      "v_symbols": [
+        "open_options_for_behavior"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_behavior_for_default_setting",
+      "source_line": 855,
+      "end_line": 860,
+      "status": "translated",
+      "v_symbols": [
+        "open_behavior_for_default_setting"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_workspaces",
+      "source_line": 862,
+      "end_line": 977,
+      "status": "translated",
+      "v_symbols": [
+        "open_workspaces",
+        "open_remote_group",
+        "remote_worker"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_local_workspace",
+      "source_line": 979,
+      "end_line": 1125,
+      "status": "translated",
+      "v_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "derive_paths_with_position",
+      "source_line": 1127,
+      "end_line": 1162,
+      "status": "translated",
+      "v_symbols": [
+        "derive_paths_with_position"
+      ],
+      "v_files": [
+        "openlistener/paths.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 88,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "OpenKind.debug_string",
+        "debug_text",
+        "debug_optional_text"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 89,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "OpenKind.debug_string",
+        "debug_text",
+        "debug_optional_text"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 127,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "OpenRequest.is_focus_app_only"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 145,
+      "rust_name": "anyhow::bail!",
+      "status": "translated",
+      "v_symbols": [
+        "parse"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 210,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "parse"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 275,
+      "rust_name": "anyhow::ensure!",
+      "status": "translated",
+      "v_symbols": [
+        "OpenRequest.parse_git_commit_url"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 296,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "OpenRequest.parse_ssh_file_path",
+        "same_remote"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 309,
+      "rust_name": "anyhow::ensure!",
+      "status": "translated",
+      "v_symbols": [
+        "OpenRequest.parse_ssh_file_path",
+        "same_remote"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 321,
+      "rust_name": "anyhow::ensure!",
+      "status": "translated",
+      "v_symbols": [
+        "OpenRequest.parse_ssh_file_path",
+        "same_remote"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 343,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "parse_ssh_url",
+        "percent_encode",
+        "encode_userinfo",
+        "encode_user_and_password"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 346,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "parse_ssh_url",
+        "percent_encode",
+        "encode_userinfo",
+        "encode_user_and_password"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 348,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "parse_ssh_url",
+        "percent_encode",
+        "encode_userinfo",
+        "encode_user_and_password"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 350,
+      "rust_name": "anyhow::bail!",
+      "status": "translated",
+      "v_symbols": [
+        "parse_ssh_url",
+        "percent_encode",
+        "encode_userinfo",
+        "encode_user_and_password"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 356,
+      "rust_name": "anyhow::ensure!",
+      "status": "translated",
+      "v_symbols": [
+        "parse_ssh_url",
+        "percent_encode",
+        "encode_userinfo",
+        "encode_user_and_password"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 366,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "parse_ssh_url",
+        "percent_encode",
+        "encode_userinfo",
+        "encode_user_and_password"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 377,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "parse_ssh_url",
+        "percent_encode",
+        "encode_userinfo",
+        "encode_user_and_password"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 382,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "parse_ssh_url",
+        "percent_encode",
+        "encode_userinfo",
+        "encode_user_and_password"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 421,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "listen_for_cli_connections",
+        "datagram_worker"
+      ],
+      "v_files": [
+        "openlistener/transport.v"
+      ]
+    },
+    {
+      "source_line": 433,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "listen_for_cli_connections",
+        "datagram_worker"
+      ],
+      "v_files": [
+        "openlistener/transport.v"
+      ]
+    },
+    {
+      "source_line": 526,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "open_paths_with_positions",
+        "finish_canonicalize",
+        "borrow_workspace_weak"
+      ],
+      "v_files": [
+        "openlistener/paths.v"
+      ]
+    },
+    {
+      "source_line": 534,
+      "rust_name": "futures::join!",
+      "status": "translated",
+      "v_symbols": [
+        "open_paths_with_positions",
+        "finish_canonicalize",
+        "borrow_workspace_weak"
+      ],
+      "v_files": [
+        "openlistener/paths.v"
+      ]
+    },
+    {
+      "source_line": 570,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "open_paths_with_positions",
+        "finish_canonicalize",
+        "borrow_workspace_weak"
+      ],
+      "v_files": [
+        "openlistener/paths.v"
+      ]
+    },
+    {
+      "source_line": 638,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "handle_cli_request"
+      ],
+      "v_files": [
+        "openlistener/cli.v"
+      ]
+    },
+    {
+      "source_line": 695,
+      "rust_name": "debug_panic!",
+      "status": "translated",
+      "v_symbols": [
+        "handle_cli_request"
+      ],
+      "v_files": [
+        "openlistener/cli.v"
+      ]
+    },
+    {
+      "source_line": 704,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "handle_cli_request"
+      ],
+      "v_files": [
+        "openlistener/cli.v"
+      ]
+    },
+    {
+      "source_line": 877,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "open_workspaces",
+        "open_remote_group",
+        "remote_worker"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 886,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "open_workspaces",
+        "open_remote_group",
+        "remote_worker"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 895,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "open_workspaces",
+        "open_remote_group",
+        "remote_worker"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 974,
+      "rust_name": "anyhow::ensure!",
+      "status": "translated",
+      "v_symbols": [
+        "open_workspaces",
+        "open_remote_group",
+        "remote_worker"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 1034,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 1037,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 1088,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 1091,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 1106,
+      "rust_name": "futures::pin_mut!",
+      "status": "translated",
+      "v_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 1113,
+      "rust_name": "futures::select_biased!",
+      "status": "translated",
+      "v_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 1147,
+      "rust_name": "cfg!",
+      "status": "translated",
+      "v_symbols": [
+        "derive_paths_with_position"
+      ],
+      "v_files": [
+        "openlistener/paths.v"
+      ]
+    }
+  ],
+  "closures": [
+    {
+      "source_line": 233,
+      "source_parameters": "|query|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "OpenRequest.parse_agent_url",
+        "first_query_parameter"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 235,
+      "source_parameters": "|(key, value)|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "OpenRequest.parse_agent_url",
+        "first_query_parameter"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 236,
+      "source_parameters": "|prompt|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "OpenRequest.parse_agent_url",
+        "first_query_parameter"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 259,
+      "source_parameters": "|(key, value)|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "OpenRequest.parse_git_clone_url"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 260,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "OpenRequest.parse_git_clone_url"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 278,
+      "source_parameters": "|(key, value)|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "OpenRequest.parse_git_commit_url"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 279,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "OpenRequest.parse_git_commit_url"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 296,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "OpenRequest.parse_ssh_file_path",
+        "same_remote"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 343,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "parse_ssh_url",
+        "percent_encode",
+        "encode_userinfo",
+        "encode_user_and_password"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 355,
+      "source_parameters": "|(userinfo, host)|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "parse_ssh_url",
+        "percent_encode",
+        "encode_userinfo",
+        "encode_user_and_password"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 429,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "listen_for_cli_connections",
+        "datagram_worker"
+      ],
+      "v_files": [
+        "openlistener/transport.v"
+      ]
+    },
+    {
+      "source_line": 460,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "connect_to_cli",
+        "ipc_forward_worker"
+      ],
+      "v_files": [
+        "openlistener/transport.v"
+      ]
+    },
+    {
+      "source_line": 485,
+      "source_parameters": "|path_with_position|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_paths_with_positions",
+        "finish_canonicalize",
+        "borrow_workspace_weak"
+      ],
+      "v_files": [
+        "openlistener/paths.v"
+      ]
+    },
+    {
+      "source_line": 493,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_paths_with_positions",
+        "finish_canonicalize",
+        "borrow_workspace_weak"
+      ],
+      "v_files": [
+        "openlistener/paths.v"
+      ]
+    },
+    {
+      "source_line": 508,
+      "source_parameters": "|multi_workspace, window, cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_paths_with_positions",
+        "finish_canonicalize",
+        "borrow_workspace_weak"
+      ],
+      "v_files": [
+        "openlistener/paths.v"
+      ]
+    },
+    {
+      "source_line": 509,
+      "source_parameters": "|workspace, cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_paths_with_positions",
+        "finish_canonicalize",
+        "borrow_workspace_weak"
+      ],
+      "v_files": [
+        "openlistener/paths.v"
+      ]
+    },
+    {
+      "source_line": 518,
+      "source_parameters": "|multi_workspace, _cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_paths_with_positions",
+        "finish_canonicalize",
+        "borrow_workspace_weak"
+      ],
+      "v_files": [
+        "openlistener/paths.v"
+      ]
+    },
+    {
+      "source_line": 521,
+      "source_parameters": "|parsed: &PathWithPosition|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_paths_with_positions",
+        "finish_canonicalize",
+        "borrow_workspace_weak"
+      ],
+      "v_files": [
+        "openlistener/paths.v"
+      ]
+    },
+    {
+      "source_line": 526,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_paths_with_positions",
+        "finish_canonicalize",
+        "borrow_workspace_weak"
+      ],
+      "v_files": [
+        "openlistener/paths.v"
+      ]
+    },
+    {
+      "source_line": 545,
+      "source_parameters": "|row|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_paths_with_positions",
+        "finish_canonicalize",
+        "borrow_workspace_weak"
+      ],
+      "v_files": [
+        "openlistener/paths.v"
+      ]
+    },
+    {
+      "source_line": 551,
+      "source_parameters": "|_multi_workspace, window, cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_paths_with_positions",
+        "finish_canonicalize",
+        "borrow_workspace_weak"
+      ],
+      "v_files": [
+        "openlistener/paths.v"
+      ]
+    },
+    {
+      "source_line": 576,
+      "source_parameters": "|item|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_paths_with_positions",
+        "finish_canonicalize",
+        "borrow_workspace_weak"
+      ],
+      "v_files": [
+        "openlistener/paths.v"
+      ]
+    },
+    {
+      "source_line": 576,
+      "source_parameters": "|r|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_paths_with_positions",
+        "finish_canonicalize",
+        "borrow_workspace_weak"
+      ],
+      "v_files": [
+        "openlistener/paths.v"
+      ]
+    },
+    {
+      "source_line": 618,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "handle_cli_request"
+      ],
+      "v_files": [
+        "openlistener/cli.v"
+      ]
+    },
+    {
+      "source_line": 669,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "handle_cli_request"
+      ],
+      "v_files": [
+        "openlistener/cli.v"
+      ]
+    },
+    {
+      "source_line": 672,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "handle_cli_request"
+      ],
+      "v_files": [
+        "openlistener/cli.v"
+      ]
+    },
+    {
+      "source_line": 700,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "handle_cli_request"
+      ],
+      "v_files": [
+        "openlistener/cli.v"
+      ]
+    },
+    {
+      "source_line": 730,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "resolve_open_behavior",
+        "paths_in_existing_workspace"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 733,
+      "source_parameters": "|window|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "resolve_open_behavior",
+        "paths_in_existing_workspace"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 741,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "resolve_open_behavior",
+        "paths_in_existing_workspace"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 763,
+      "source_parameters": "|path|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "resolve_open_behavior",
+        "paths_in_existing_workspace"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 765,
+      "source_parameters": "|is_dir|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "resolve_open_behavior",
+        "paths_in_existing_workspace"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 794,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "resolve_open_behavior",
+        "paths_in_existing_workspace"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 795,
+      "source_parameters": "|content, _cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "resolve_open_behavior",
+        "paths_in_existing_workspace"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 811,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_options_for_request"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 894,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_workspaces",
+        "open_remote_group",
+        "remote_worker"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 896,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_workspaces",
+        "open_remote_group",
+        "remote_worker"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 900,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_workspaces",
+        "open_remote_group",
+        "remote_worker"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 905,
+      "source_parameters": "|workspace, window, cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_workspaces",
+        "open_remote_group",
+        "remote_worker"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 918,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_workspaces",
+        "open_remote_group",
+        "remote_worker"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 931,
+      "source_parameters": "|path|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_workspaces",
+        "open_remote_group",
+        "remote_worker"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 953,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_workspaces",
+        "open_remote_group",
+        "remote_worker"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 958,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_workspaces",
+        "open_remote_group",
+        "remote_worker"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 1004,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 1007,
+      "source_parameters": "|window|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 1031,
+      "source_parameters": "|p|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 1063,
+      "source_parameters": "|_, _, cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 1064,
+      "source_parameters": "|_, _|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 1077,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 1080,
+      "source_parameters": "|_|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "open_local_workspace",
+        "is_active_local_window"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 1144,
+      "source_parameters": "|name|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "derive_paths_with_position"
+      ],
+      "v_files": [
+        "openlistener/paths.v"
+      ]
+    },
+    {
+      "source_line": 1145,
+      "source_parameters": "|name|",
+      "status": "translated",
+      "ownership": "Borrowing closures execute in the owning call frame. Background transport/remote workers move an owned Host and owned captures. Release callbacks are native oneshot/subscription resources retained through the biased wait.",
+      "v_symbols": [
+        "derive_paths_with_position"
+      ],
+      "v_files": [
+        "openlistener/paths.v"
+      ]
+    }
+  ],
+  "derives": [
+    {
+      "source_line": 36,
+      "rust_name": "Default, Debug",
+      "status": "translated",
+      "v_symbols": [
+        "new_open_request",
+        "OpenRequest.debug_string"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    },
+    {
+      "source_line": 387,
+      "rust_name": "Clone",
+      "status": "translated",
+      "v_symbols": [
+        "OpenListener.clone",
+        "Sender.clone"
+      ],
+      "v_files": [
+        "openlistener/ownership.v"
+      ]
+    },
+    {
+      "source_line": 390,
+      "rust_name": "Default",
+      "status": "translated",
+      "v_symbols": [
+        "new_raw_request"
+      ],
+      "v_files": [
+        "openlistener/parse.v"
+      ]
+    }
+  ],
+  "async_blocks": [
+    {
+      "source_line": 765,
+      "status": "translated",
+      "ownership": "Directory futures are all launched before the native unordered-any wait. Early success cancels the remaining native query owners.",
+      "v_symbols": [
+        "resolve_open_behavior"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    },
+    {
+      "source_line": 1101,
+      "status": "translated",
+      "ownership": "Subscription/receiver arrays stay owned through try_join_all versus one-second timer selection; ready/canceled receiver completion has priority, and disconnect cancels subscriptions.",
+      "v_symbols": [
+        "open_local_workspace"
+      ],
+      "v_files": [
+        "openlistener/workspaces.v"
+      ]
+    }
+  ],
+  "ownership_adaptations": {
+    "values": "Owned V requests and collections. Read-only functions borrow; independent retained records clone. CLI receiver and request kinds remain unique owners.",
+    "resources": "Arc/Weak control blocks preserve native identity. Host service parents remain owned until all returned native handles are released.",
+    "channels": "Unbounded Arc-backed queue, reference-counted senders, unique Drop receiver, close-aware wake channel. Background transport workers own their captures.",
+    "async": "This portable component uses blocking host completion calls and explicit start/join native future owners. Run top-level CLI calls on an executor worker; the host must marshal App updates to the GUI thread and pump it while waiting. It must never treat a pending result as success."
+  }
+}

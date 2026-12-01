@@ -1,0 +1,1186 @@
+{
+  "file": "crates/context_server/src/oauth.rs",
+  "production_last_line": 2896,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "require_https_or_loopback",
+      "source_line": 39,
+      "end_line": 63,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "validate_oauth_url",
+      "source_line": 65,
+      "end_line": 129,
+      "test_only": false,
+      "body_comments": [
+        "// Loopback is already allowed by require_https_or_loopback.",
+        "// Check for IPv4-mapped IPv6 addresses (::ffff:a.b.c.d) which",
+        "// could bypass the IPv4 checks above.",
+        "// IPv6 Unique Local Addresses (fc00::/7). is_unique_local() is",
+        "// nightly-only, so check the prefix manually.",
+        "// Domain-based SSRF prevention requires resolver-level checks.",
+        "// See known limitation in the doc comment above."
+      ]
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for OAuthClientRegistration",
+      "rust_name": "fmt",
+      "source_line": 163,
+      "end_line": 171,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for OAuthTokens",
+      "rust_name": "fmt",
+      "source_line": 183,
+      "end_line": 192,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for OAuthSession",
+      "rust_name": "fmt",
+      "source_line": 218,
+      "end_line": 225,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl BearerError",
+      "rust_name": "parse",
+      "source_line": 243,
+      "end_line": 250,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_www_authenticate",
+      "source_line": 267,
+      "end_line": 314,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_auth_params",
+      "source_line": 316,
+      "end_line": 381,
+      "test_only": false,
+      "body_comments": [
+        "// Skip leading whitespace and commas.",
+        "// Find the key (everything before '=').",
+        "// Parse the value: either quoted or unquoted (token).",
+        "// Quoted string: find the closing quote, handling escaped chars.",
+        "// skip opening quote",
+        "// Escaped character — take the next char literally.",
+        "// Unquoted token: read until comma or whitespace."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "protected_resource_metadata_urls",
+      "source_line": 383,
+      "end_line": 408,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "auth_server_metadata_urls",
+      "source_line": 410,
+      "end_line": 451,
+      "test_only": false,
+      "body_comments": [
+        "// Issuer with path: try path-inserted variants first.",
+        "// No path: standard well-known locations."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "canonical_server_uri",
+      "source_line": 453,
+      "end_line": 474,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "select_scopes",
+      "source_line": 476,
+      "end_line": 495,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "determine_registration_strategy",
+      "source_line": 510,
+      "end_line": 526,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for PkceChallenge",
+      "rust_name": "fmt",
+      "source_line": 538,
+      "end_line": 543,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "generate_pkce_challenge",
+      "source_line": 546,
+      "end_line": 563,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_authorization_url",
+      "source_line": 565,
+      "end_line": 592,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for TokenResponse",
+      "rust_name": "fmt",
+      "source_line": 609,
+      "end_line": 619,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TokenResponse",
+      "rust_name": "into_tokens",
+      "source_line": 623,
+      "end_line": 633,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::fmt::Display for OAuthTokenError",
+      "rust_name": "fmt",
+      "source_line": 645,
+      "end_line": 651,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "token_exchange_params",
+      "source_line": 656,
+      "end_line": 677,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "token_refresh_params",
+      "source_line": 679,
+      "end_line": 696,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "dcr_registration_body",
+      "source_line": 710,
+      "end_line": 743,
+      "test_only": false,
+      "body_comments": [
+        "// Use the intersection of what we support and what the server advertises.",
+        "// When the server doesn't advertise grant_types_supported, send all of",
+        "// ours — the server will reject what it doesn't like.",
+        "// Use the scopes the server requests or advertises for this registration.",
+        "// When the server doesn't request/advertise any scopes on the initial challenge,",
+        "// leave the field out so the server selects a default set of scopes to include."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "fetch_protected_resource_metadata",
+      "source_line": 745,
+      "end_line": 811,
+      "test_only": false,
+      "body_comments": [
+        "// Try the header-provided URL first (per MCP spec: \"use the resource",
+        "// metadata URL from the parsed WWW-Authenticate headers when present\"),",
+        "// then fall back to RFC 9728 well-known URIs in case the header URL is",
+        "// wrong (e.g. a buggy server that doubles the path component)."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "fetch_auth_server_metadata",
+      "source_line": 813,
+      "end_line": 861,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "discover",
+      "source_line": 863,
+      "end_line": 895,
+      "test_only": false,
+      "body_comments": [
+        "// Verify PKCE S256 support (spec requirement)."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_client_registration",
+      "source_line": 897,
+      "end_line": 931,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "perform_dcr",
+      "source_line": 933,
+      "end_line": 980,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "exchange_code",
+      "source_line": 982,
+      "end_line": 1004,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "refresh_tokens",
+      "source_line": 1006,
+      "end_line": 1017,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "post_token_request",
+      "source_line": 1019,
+      "end_line": 1061,
+      "test_only": false,
+      "body_comments": [
+        "// Try to parse as an OAuth error response (RFC 6749 Section 5.2)."
+      ]
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for OAuthCallback",
+      "rust_name": "fmt",
+      "source_line": 1072,
+      "end_line": 1077,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OAuthCallback",
+      "rust_name": "parse_query",
+      "source_line": 1081,
+      "end_line": 1089,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "start_callback_server",
+      "source_line": 1092,
+      "end_line": 1122,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "fetch_json",
+      "source_line": 1124,
+      "end_line": 1147,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait OAuthTokenProvider: Send + Sync",
+      "rust_name": "access_token",
+      "source_line": 1194,
+      "end_line": 1195,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait OAuthTokenProvider: Send + Sync",
+      "rust_name": "try_refresh",
+      "source_line": 1197,
+      "end_line": 1199,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl McpOAuthTokenProvider",
+      "rust_name": "new",
+      "source_line": 1213,
+      "end_line": 1223,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl McpOAuthTokenProvider",
+      "rust_name": "access_token_is_expired",
+      "source_line": 1225,
+      "end_line": 1231,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OAuthTokenProvider for McpOAuthTokenProvider",
+      "rust_name": "access_token",
+      "source_line": 1236,
+      "end_line": 1242,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OAuthTokenProvider for McpOAuthTokenProvider",
+      "rust_name": "try_refresh",
+      "source_line": 1244,
+      "end_line": 1292,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "//! OAuth 2.0 authentication for MCP servers using the Authorization Code +",
+      "line": 1
+    },
+    {
+      "text": "//! PKCE flow, per the MCP spec's OAuth profile.",
+      "line": 2
+    },
+    {
+      "text": "//!",
+      "line": 3
+    },
+    {
+      "text": "//! The flow is split into two phases:",
+      "line": 4
+    },
+    {
+      "text": "//!",
+      "line": 5
+    },
+    {
+      "text": "//! 1. **Discovery** ([`discover`]) fetches Protected Resource Metadata and",
+      "line": 6
+    },
+    {
+      "text": "//!    Authorization Server Metadata. This can happen early (e.g. on a 401",
+      "line": 7
+    },
+    {
+      "text": "//!    during server startup) because it doesn't need the redirect URI yet.",
+      "line": 8
+    },
+    {
+      "text": "//!",
+      "line": 9
+    },
+    {
+      "text": "//! 2. **Client registration** ([`resolve_client_registration`]) is separate",
+      "line": 10
+    },
+    {
+      "text": "//!    because DCR requires the actual loopback redirect URI, which includes an",
+      "line": 11
+    },
+    {
+      "text": "//!    ephemeral port that only exists once the callback server has started.",
+      "line": 12
+    },
+    {
+      "text": "//!",
+      "line": 13
+    },
+    {
+      "text": "//! After authentication, the full state is captured in [`OAuthSession`] which",
+      "line": 14
+    },
+    {
+      "text": "//! is persisted to the keychain. On next startup, the stored session feeds",
+      "line": 15
+    },
+    {
+      "text": "//! directly into [`McpOAuthTokenProvider`], giving a refresh-capable provider",
+      "line": 16
+    },
+    {
+      "text": "//! without requiring another browser flow.",
+      "line": 17
+    },
+    {
+      "text": "/// The CIMD URL where Zed's OAuth client metadata document is hosted.",
+      "line": 36
+    },
+    {
+      "text": "/// Validate that a URL is safe to use as an OAuth endpoint.",
+      "line": 39
+    },
+    {
+      "text": "///",
+      "line": 40
+    },
+    {
+      "text": "/// OAuth endpoints carry sensitive material (authorization codes, PKCE",
+      "line": 41
+    },
+    {
+      "text": "/// verifiers, tokens) and must use TLS. Plain HTTP is only permitted for",
+      "line": 42
+    },
+    {
+      "text": "/// loopback addresses, per RFC 8252 Section 8.3.",
+      "line": 43
+    },
+    {
+      "text": "/// Validate that a URL is safe to use as an OAuth endpoint, including SSRF",
+      "line": 65
+    },
+    {
+      "text": "/// protections against private/reserved IP ranges.",
+      "line": 66
+    },
+    {
+      "text": "///",
+      "line": 67
+    },
+    {
+      "text": "/// This wraps [`require_https_or_loopback`] and adds IP-range checks to prevent",
+      "line": 68
+    },
+    {
+      "text": "/// an attacker-controlled MCP server from directing Zed to fetch internal",
+      "line": 69
+    },
+    {
+      "text": "/// network resources via metadata URLs.",
+      "line": 70
+    },
+    {
+      "text": "///",
+      "line": 71
+    },
+    {
+      "text": "/// **Known limitation:** Domain-name URLs that resolve to private IPs are *not*",
+      "line": 72
+    },
+    {
+      "text": "/// blocked here — full mitigation requires resolver-level validation (e.g. a",
+      "line": 73
+    },
+    {
+      "text": "/// custom `Resolve` implementation). This function only blocks IP-literal URLs.",
+      "line": 74
+    },
+    {
+      "text": "// Loopback is already allowed by require_https_or_loopback.",
+      "line": 81
+    },
+    {
+      "text": "// Check for IPv4-mapped IPv6 addresses (::ffff:a.b.c.d) which",
+      "line": 91
+    },
+    {
+      "text": "// could bypass the IPv4 checks above.",
+      "line": 92
+    },
+    {
+      "text": "// IPv6 Unique Local Addresses (fc00::/7). is_unique_local() is",
+      "line": 112
+    },
+    {
+      "text": "// nightly-only, so check the prefix manually.",
+      "line": 113
+    },
+    {
+      "text": "// Domain-based SSRF prevention requires resolver-level checks.",
+      "line": 122
+    },
+    {
+      "text": "// See known limitation in the doc comment above.",
+      "line": 123
+    },
+    {
+      "text": "/// Parsed from the MCP server's WWW-Authenticate header or well-known endpoint",
+      "line": 131
+    },
+    {
+      "text": "/// per RFC 9728 (OAuth 2.0 Protected Resource Metadata).",
+      "line": 132
+    },
+    {
+      "text": "/// Parsed from the authorization server's .well-known endpoint",
+      "line": 140
+    },
+    {
+      "text": "/// per RFC 8414 (OAuth 2.0 Authorization Server Metadata).",
+      "line": 141
+    },
+    {
+      "text": "/// The result of client registration — either CIMD or DCR.",
+      "line": 154
+    },
+    {
+      "text": "/// Only present for DCR-minted registrations.",
+      "line": 158
+    },
+    {
+      "text": "/// Access and refresh tokens obtained from the token endpoint.",
+      "line": 174
+    },
+    {
+      "text": "/// Everything discovered before the browser flow starts. Client registration is",
+      "line": 195
+    },
+    {
+      "text": "/// resolved separately, once the real redirect URI is known.",
+      "line": 196
+    },
+    {
+      "text": "/// The persisted OAuth session for a context server.",
+      "line": 204
+    },
+    {
+      "text": "///",
+      "line": 205
+    },
+    {
+      "text": "/// Stored in the keychain so startup can restore a refresh-capable provider",
+      "line": 206
+    },
+    {
+      "text": "/// without another browser flow. Deliberately excludes the full discovery",
+      "line": 207
+    },
+    {
+      "text": "/// metadata to keep the serialized size well within keychain item limits.",
+      "line": 208
+    },
+    {
+      "text": "/// Error codes defined by RFC 6750 Section 3.1 for Bearer token authentication.",
+      "line": 228
+    },
+    {
+      "text": "/// The request is missing a required parameter, includes an unsupported",
+      "line": 231
+    },
+    {
+      "text": "/// parameter or parameter value, or is otherwise malformed.",
+      "line": 232
+    },
+    {
+      "text": "/// The access token provided is expired, revoked, malformed, or invalid.",
+      "line": 234
+    },
+    {
+      "text": "/// The request requires higher privileges than provided by the access token.",
+      "line": 236
+    },
+    {
+      "text": "/// An unrecognized error code (extension or future spec addition).",
+      "line": 238
+    },
+    {
+      "text": "/// Fields extracted from a `WWW-Authenticate: Bearer` header.",
+      "line": 253
+    },
+    {
+      "text": "///",
+      "line": 254
+    },
+    {
+      "text": "/// Per RFC 9728 Section 5.1, MCP servers include `resource_metadata` to point",
+      "line": 255
+    },
+    {
+      "text": "/// at the Protected Resource Metadata document. The optional `scope` parameter",
+      "line": 256
+    },
+    {
+      "text": "/// (RFC 6750 Section 3) indicates scopes required for the request.",
+      "line": 257
+    },
+    {
+      "text": "/// The parsed `error` parameter per RFC 6750 Section 3.1.",
+      "line": 262
+    },
+    {
+      "text": "/// Parse a `WWW-Authenticate` header value.",
+      "line": 267
+    },
+    {
+      "text": "///",
+      "line": 268
+    },
+    {
+      "text": "/// Expects the `Bearer` scheme followed by comma-separated `key=\"value\"` pairs.",
+      "line": 269
+    },
+    {
+      "text": "/// Per RFC 6750 and RFC 9728, the relevant parameters are:",
+      "line": 270
+    },
+    {
+      "text": "/// - `resource_metadata` — URL of the Protected Resource Metadata document",
+      "line": 271
+    },
+    {
+      "text": "/// - `scope` — space-separated list of required scopes",
+      "line": 272
+    },
+    {
+      "text": "/// - `error` — error code (e.g. \"insufficient_scope\")",
+      "line": 273
+    },
+    {
+      "text": "/// - `error_description` — human-readable error description",
+      "line": 274
+    },
+    {
+      "text": "/// Parse comma-separated `key=\"value\"` or `key=token` parameters from an",
+      "line": 316
+    },
+    {
+      "text": "/// auth-param list (RFC 7235 Section 2.1).",
+      "line": 317
+    },
+    {
+      "text": "// Skip leading whitespace and commas.",
+      "line": 323
+    },
+    {
+      "text": "// Find the key (everything before '=').",
+      "line": 329
+    },
+    {
+      "text": "// Parse the value: either quoted or unquoted (token).",
+      "line": 339
+    },
+    {
+      "text": "// Quoted string: find the closing quote, handling escaped chars.",
+      "line": 342
+    },
+    {
+      "text": "// skip opening quote",
+      "line": 343
+    },
+    {
+      "text": "// Escaped character — take the next char literally.",
+      "line": 349
+    },
+    {
+      "text": "// Unquoted token: read until comma or whitespace.",
+      "line": 367
+    },
+    {
+      "text": "/// Construct the well-known Protected Resource Metadata URIs for a given MCP",
+      "line": 383
+    },
+    {
+      "text": "/// server URL, per RFC 9728 Section 3.",
+      "line": 384
+    },
+    {
+      "text": "///",
+      "line": 385
+    },
+    {
+      "text": "/// Returns URIs in priority order:",
+      "line": 386
+    },
+    {
+      "text": "/// 1. Path-specific: `https://<host>/.well-known/oauth-protected-resource/<path>`",
+      "line": 387
+    },
+    {
+      "text": "/// 2. Root: `https://<host>/.well-known/oauth-protected-resource`",
+      "line": 388
+    },
+    {
+      "text": "/// Construct the well-known Authorization Server Metadata URIs for a given",
+      "line": 410
+    },
+    {
+      "text": "/// issuer URL, per RFC 8414 Section 3.1 and Section 5 (OIDC compat).",
+      "line": 411
+    },
+    {
+      "text": "///",
+      "line": 412
+    },
+    {
+      "text": "/// Returns URIs in priority order, which differs depending on whether the",
+      "line": 413
+    },
+    {
+      "text": "/// issuer URL has a path component.",
+      "line": 414
+    },
+    {
+      "text": "// Issuer with path: try path-inserted variants first.",
+      "line": 421
+    },
+    {
+      "text": "// No path: standard well-known locations.",
+      "line": 441
+    },
+    {
+      "text": "// -- Canonical server URI (RFC 8707) -----------------------------------------",
+      "line": 453
+    },
+    {
+      "text": "/// Derive the canonical resource URI for an MCP server URL, suitable for the",
+      "line": 455
+    },
+    {
+      "text": "/// `resource` parameter in authorization and token requests per RFC 8707.",
+      "line": 456
+    },
+    {
+      "text": "///",
+      "line": 457
+    },
+    {
+      "text": "/// Lowercases the scheme and host, preserves the path (without trailing slash),",
+      "line": 458
+    },
+    {
+      "text": "/// strips fragments and query strings.",
+      "line": 459
+    },
+    {
+      "text": "// -- Scope selection ---------------------------------------------------------",
+      "line": 476
+    },
+    {
+      "text": "/// Select scopes following the MCP spec's Scope Selection Strategy:",
+      "line": 478
+    },
+    {
+      "text": "/// 1. Use `scope` from the `WWW-Authenticate` challenge if present.",
+      "line": 479
+    },
+    {
+      "text": "/// 2. Fall back to `scopes_supported` from Protected Resource Metadata.",
+      "line": 480
+    },
+    {
+      "text": "/// 3. Return empty if neither is available.",
+      "line": 481
+    },
+    {
+      "text": "// -- Client registration strategy --------------------------------------------",
+      "line": 497
+    },
+    {
+      "text": "/// The registration approach to use, determined from auth server metadata.",
+      "line": 499
+    },
+    {
+      "text": "/// The auth server supports CIMD. Use the CIMD URL as client_id directly.",
+      "line": 502
+    },
+    {
+      "text": "/// The auth server has a registration endpoint. Caller must POST to it.",
+      "line": 504
+    },
+    {
+      "text": "/// No supported registration mechanism.",
+      "line": 506
+    },
+    {
+      "text": "/// Determine how to register with the authorization server, following the",
+      "line": 510
+    },
+    {
+      "text": "/// spec's recommended priority: CIMD first, DCR fallback.",
+      "line": 511
+    },
+    {
+      "text": "// -- PKCE (RFC 7636) ---------------------------------------------------------",
+      "line": 528
+    },
+    {
+      "text": "/// A PKCE code verifier and its S256 challenge.",
+      "line": 530
+    },
+    {
+      "text": "/// Generate a PKCE code verifier and S256 challenge per RFC 7636.",
+      "line": 546
+    },
+    {
+      "text": "///",
+      "line": 547
+    },
+    {
+      "text": "/// The verifier is 43 base64url characters derived from 32 random bytes.",
+      "line": 548
+    },
+    {
+      "text": "/// The challenge is `BASE64URL(SHA256(verifier))`.",
+      "line": 549
+    },
+    {
+      "text": "// -- Authorization URL construction ------------------------------------------",
+      "line": 565
+    },
+    {
+      "text": "/// Build the authorization URL for the OAuth Authorization Code + PKCE flow.",
+      "line": 567
+    },
+    {
+      "text": "// -- Token endpoint request bodies -------------------------------------------",
+      "line": 594
+    },
+    {
+      "text": "/// The JSON body returned by the token endpoint on success.",
+      "line": 596
+    },
+    {
+      "text": "/// Convert into `OAuthTokens`, computing `expires_at` from `expires_in`.",
+      "line": 623
+    },
+    {
+      "text": "/// An OAuth token error response (RFC 6749 Section 5.2).",
+      "line": 636
+    },
+    {
+      "text": "/// Build the form-encoded body for an authorization code token exchange.",
+      "line": 656
+    },
+    {
+      "text": "/// Build the form-encoded body for a token refresh request.",
+      "line": 679
+    },
+    {
+      "text": "// -- DCR request body (RFC 7591) ---------------------------------------------",
+      "line": 698
+    },
+    {
+      "text": "/// Build the JSON body for a Dynamic Client Registration request.",
+      "line": 700
+    },
+    {
+      "text": "///",
+      "line": 701
+    },
+    {
+      "text": "/// The `redirect_uri` should be the actual loopback URI with the ephemeral",
+      "line": 702
+    },
+    {
+      "text": "/// port (e.g. `http://127.0.0.1:12345/callback`). Some auth servers do strict",
+      "line": 703
+    },
+    {
+      "text": "/// redirect URI matching even for loopback addresses, so we register the",
+      "line": 704
+    },
+    {
+      "text": "/// exact URI we intend to use.",
+      "line": 705
+    },
+    {
+      "text": "/// The grant types Zed can use. Intersected with the server's",
+      "line": 706
+    },
+    {
+      "text": "/// `grant_types_supported` to build the DCR request.",
+      "line": 707
+    },
+    {
+      "text": "// Use the intersection of what we support and what the server advertises.",
+      "line": 715
+    },
+    {
+      "text": "// When the server doesn't advertise grant_types_supported, send all of",
+      "line": 716
+    },
+    {
+      "text": "// ours — the server will reject what it doesn't like.",
+      "line": 717
+    },
+    {
+      "text": "// Use the scopes the server requests or advertises for this registration.",
+      "line": 735
+    },
+    {
+      "text": "// When the server doesn't request/advertise any scopes on the initial challenge,",
+      "line": 736
+    },
+    {
+      "text": "// leave the field out so the server selects a default set of scopes to include.",
+      "line": 737
+    },
+    {
+      "text": "// -- Discovery (async, hits real endpoints) ----------------------------------",
+      "line": 745
+    },
+    {
+      "text": "/// Fetch Protected Resource Metadata from the MCP server.",
+      "line": 747
+    },
+    {
+      "text": "///",
+      "line": 748
+    },
+    {
+      "text": "/// Tries the `resource_metadata` URL from the `WWW-Authenticate` header first,",
+      "line": 749
+    },
+    {
+      "text": "/// then falls back to well-known URIs constructed from `server_url`.",
+      "line": 750
+    },
+    {
+      "text": "// Try the header-provided URL first (per MCP spec: \"use the resource",
+      "line": 758
+    },
+    {
+      "text": "// metadata URL from the parsed WWW-Authenticate headers when present\"),",
+      "line": 759
+    },
+    {
+      "text": "// then fall back to RFC 9728 well-known URIs in case the header URL is",
+      "line": 760
+    },
+    {
+      "text": "// wrong (e.g. a buggy server that doubles the path component).",
+      "line": 761
+    },
+    {
+      "text": "/// Fetch Authorization Server Metadata, trying RFC 8414 and OIDC Discovery",
+      "line": 813
+    },
+    {
+      "text": "/// endpoints in the priority order specified by the MCP spec.",
+      "line": 814
+    },
+    {
+      "text": "/// Run the full discovery flow: fetch resource metadata, then auth server",
+      "line": 863
+    },
+    {
+      "text": "/// metadata, then select scopes. Client registration is resolved separately,",
+      "line": 864
+    },
+    {
+      "text": "/// once the real redirect URI is known.",
+      "line": 865
+    },
+    {
+      "text": "// Verify PKCE S256 support (spec requirement).",
+      "line": 881
+    },
+    {
+      "text": "/// Resolve the OAuth client registration for an authorization flow.",
+      "line": 897
+    },
+    {
+      "text": "///",
+      "line": 898
+    },
+    {
+      "text": "/// CIMD uses the static client metadata document directly. For DCR, a fresh",
+      "line": 899
+    },
+    {
+      "text": "/// registration is performed each time because the loopback redirect URI",
+      "line": 900
+    },
+    {
+      "text": "/// includes an ephemeral port that changes every flow.",
+      "line": 901
+    },
+    {
+      "text": "// -- Dynamic Client Registration (RFC 7591) ----------------------------------",
+      "line": 933
+    },
+    {
+      "text": "/// Perform Dynamic Client Registration with the authorization server.",
+      "line": 935
+    },
+    {
+      "text": "// -- Token exchange and refresh (async) --------------------------------------",
+      "line": 982
+    },
+    {
+      "text": "/// Exchange an authorization code for tokens at the token endpoint.",
+      "line": 984
+    },
+    {
+      "text": "/// Refresh tokens using a refresh token.",
+      "line": 1006
+    },
+    {
+      "text": "/// POST form-encoded parameters to a token endpoint and parse the response.",
+      "line": 1019
+    },
+    {
+      "text": "// Try to parse as an OAuth error response (RFC 6749 Section 5.2).",
+      "line": 1044
+    },
+    {
+      "text": "// -- Loopback HTTP callback server -------------------------------------------",
+      "line": 1063
+    },
+    {
+      "text": "/// An OAuth authorization callback received via the loopback HTTP server.",
+      "line": 1065
+    },
+    {
+      "text": "/// Parse the query string from a callback URL like",
+      "line": 1081
+    },
+    {
+      "text": "/// `http://127.0.0.1:<port>/callback?code=...&state=...`.",
+      "line": 1082
+    },
+    {
+      "text": "/// Start a loopback HTTP server to receive the OAuth authorization callback.",
+      "line": 1092
+    },
+    {
+      "text": "///",
+      "line": 1093
+    },
+    {
+      "text": "/// Binds to an ephemeral loopback port for each flow.",
+      "line": 1094
+    },
+    {
+      "text": "///",
+      "line": 1095
+    },
+    {
+      "text": "/// Returns `(redirect_uri, callback_future)`. The caller should use the",
+      "line": 1096
+    },
+    {
+      "text": "/// redirect URI in the authorization request, open the browser, then await",
+      "line": 1097
+    },
+    {
+      "text": "/// the future to receive the callback.",
+      "line": 1098
+    },
+    {
+      "text": "///",
+      "line": 1099
+    },
+    {
+      "text": "/// The server accepts exactly one request on `/callback`, validates that it",
+      "line": 1100
+    },
+    {
+      "text": "/// contains `code` and `state` query parameters, responds with a minimal",
+      "line": 1101
+    },
+    {
+      "text": "/// HTML page telling the user they can close the tab, and shuts down.",
+      "line": 1102
+    },
+    {
+      "text": "///",
+      "line": 1103
+    },
+    {
+      "text": "/// The callback server shuts down when the returned future is dropped (e.g.",
+      "line": 1104
+    },
+    {
+      "text": "/// because the authentication task was cancelled), or after a timeout.",
+      "line": 1105
+    },
+    {
+      "text": "// -- JSON fetch helper -------------------------------------------------------",
+      "line": 1124
+    },
+    {
+      "text": "// -- Serde response types for discovery --------------------------------------",
+      "line": 1149
+    },
+    {
+      "text": "/// Provides OAuth tokens to the HTTP transport layer.",
+      "line": 1188
+    },
+    {
+      "text": "///",
+      "line": 1189
+    },
+    {
+      "text": "/// The transport calls `access_token()` before each request. On a 401 response",
+      "line": 1190
+    },
+    {
+      "text": "/// it calls `try_refresh()` and retries once if the refresh succeeds.",
+      "line": 1191
+    },
+    {
+      "text": "/// Returns the current access token, if one is available.",
+      "line": 1194
+    },
+    {
+      "text": "/// Attempts to refresh the access token. Returns `true` if a new token was",
+      "line": 1197
+    },
+    {
+      "text": "/// obtained and the request should be retried.",
+      "line": 1198
+    },
+    {
+      "text": "/// Concrete `OAuthTokenProvider` backed by a full persisted OAuth session and",
+      "line": 1202
+    },
+    {
+      "text": "/// an HTTP client for token refresh. The same provider type is used both after",
+      "line": 1203
+    },
+    {
+      "text": "/// an interactive authentication flow and when restoring a saved session from",
+      "line": 1204
+    },
+    {
+      "text": "/// the keychain on startup.",
+      "line": 1205
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1294
+    }
+  ],
+  "production_lines": 1294,
+  "production_bytes": 45345,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1295,
+      "end_line": 2896
+    }
+  ]
+}

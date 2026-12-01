@@ -1,0 +1,19 @@
+module main
+import hyperlinks
+fn length(value &hyperlinks.HyperlinkMatch) int { return value.text.len }
+fn escaped_term() hyperlinks.Term {
+	host := hyperlinks.new_missing_host()
+	return hyperlinks.new_term(&host, 4)
+}
+fn main() {
+	value := hyperlinks.from_parts('x.v'.to_owned(), false, hyperlinks.Range{})
+	copy := value.clone()
+	assert length(&value) == 3
+	assert value.equal(&copy)
+	hyperlinks.consume_match(value)
+	assert length(&copy) == 3
+	term := escaped_term()
+	assert hyperlinks.terminal_id(&term) == 4
+	hyperlinks.consume_term(term)
+	println('hyperlinks ownership positive: independent clones, scoped borrows and retained native host')
+}

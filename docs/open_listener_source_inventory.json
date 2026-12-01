@@ -1,0 +1,444 @@
+{
+  "file": "crates/zed/src/zed/open_listener.rs",
+  "production_last_line": 3319,
+  "functions": [
+    {
+      "rust_owner": "impl std::fmt::Debug for OpenRequestKind",
+      "rust_name": "fmt",
+      "source_line": 86,
+      "end_line": 122,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OpenRequest",
+      "rust_name": "is_focus_app_only",
+      "source_line": 126,
+      "end_line": 133,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OpenRequest",
+      "rust_name": "parse",
+      "source_line": 135,
+      "end_line": 215,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OpenRequest",
+      "rust_name": "parse_file_path",
+      "source_line": 217,
+      "end_line": 221,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OpenRequest",
+      "rust_name": "parse_local_file_path",
+      "source_line": 223,
+      "end_line": 228,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OpenRequest",
+      "rust_name": "parse_agent_url",
+      "source_line": 230,
+      "end_line": 241,
+      "test_only": false,
+      "body_comments": [
+        "// Format: \"\" or \"?prompt=<text>\"."
+      ]
+    },
+    {
+      "rust_owner": "impl OpenRequest",
+      "rust_name": "parse_skill_install_url",
+      "source_line": 243,
+      "end_line": 248,
+      "test_only": false,
+      "body_comments": [
+        "// Format: zed://skill?data=<base64url of SKILL.md contents>"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenRequest",
+      "rust_name": "parse_git_clone_url",
+      "source_line": 250,
+      "end_line": 268,
+      "test_only": false,
+      "body_comments": [
+        "// Format: /?repo=<url> or ?repo=<url>"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenRequest",
+      "rust_name": "parse_git_commit_url",
+      "source_line": 270,
+      "end_line": 290,
+      "test_only": false,
+      "body_comments": [
+        "// Format: <sha>?repo=<path>"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenRequest",
+      "rust_name": "parse_ssh_file_path",
+      "source_line": 292,
+      "end_line": 329,
+      "test_only": false,
+      "body_comments": [
+        "// Refuse earlier local paths; earlier ssh paths are left to the connection check below."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_ssh_url",
+      "source_line": 332,
+      "end_line": 385,
+      "test_only": false,
+      "body_comments": [
+        "// SCP/git style urls use ':' to separate from Authority and Path.",
+        "// They are unsupported by Url::parse, but can be normalized into a Url.",
+        "//   SCPUrl(\"ssh://user@host:~/relpath\") => Url(\"ssh://user@host/~/relpath\")",
+        "//   SCPUrl(\"ssh://user@host:/abs/path\") => Url(\"ssh://user@host/abs/path\")",
+        "//   SCPUrl(\"ssh://[2600::]:~/foo\") => Url(\"ssh://[2600::]/~/foo\")"
+      ]
+    },
+    {
+      "rust_owner": "impl OpenListener",
+      "rust_name": "new",
+      "source_line": 403,
+      "end_line": 406,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl OpenListener",
+      "rust_name": "open",
+      "source_line": 408,
+      "end_line": 413,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "listen_for_cli_connections",
+      "source_line": 417,
+      "end_line": 439,
+      "test_only": false,
+      "body_comments": [
+        "// remove the socket if the process listening on it has died"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "connect_to_cli",
+      "source_line": 441,
+      "end_line": 470,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_paths_with_positions",
+      "source_line": 472,
+      "end_line": 581,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_cli_connection",
+      "source_line": 583,
+      "end_line": 594,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_cli_request",
+      "source_line": 596,
+      "end_line": 715,
+      "test_only": false,
+      "body_comments": [
+        "// We handle this case in a situation-specific way in",
+        "// resolve_open_behavior",
+        "// Deliberately does not activate the app: activation redraws",
+        "// windows and would disturb the state being inspected."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_open_behavior",
+      "source_line": 717,
+      "end_line": 804,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_options_for_request",
+      "source_line": 806,
+      "end_line": 818,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_options_for_behavior",
+      "source_line": 820,
+      "end_line": 853,
+      "test_only": false,
+      "body_comments": [
+        "// If reuse flag is passed, open a new workspace in an existing window."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_behavior_for_default_setting",
+      "source_line": 855,
+      "end_line": 860,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_workspaces",
+      "source_line": 862,
+      "end_line": 977,
+      "test_only": false,
+      "body_comments": [
+        "// If we have no paths to open, show the welcome screen if this is the first launch",
+        "// If not the first launch, show an empty window with empty editor",
+        "// If there are paths to open, open a workspace for each grouping of paths"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_local_workspace",
+      "source_line": 979,
+      "end_line": 1125,
+      "test_only": false,
+      "body_comments": [
+        "// When only diff paths are provided (no regular paths), add the CLI's",
+        "// working directory so the workspace opens with the right context.",
+        "// Note: must use the CLI process's cwd (forwarded via `cli_cwd`), not",
+        "// `std::env::current_dir()`, since the Zed app process's cwd is typically",
+        "// `/` on macOS bundles or the launch dir of an already-running instance.",
+        "// Avoid adding cwd as a root to the focused window with `--add`.",
+        "// Without a focused local window, retain cwd for workspace matching.",
+        "// If --wait flag is used with no paths, or a directory, then wait until",
+        "// the entire workspace is closed.",
+        "// Repeatedly check if CLI is still open to avoid wasting resources",
+        "// waiting for files or workspaces to close."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "derive_paths_with_position",
+      "source_line": 1127,
+      "end_line": 1162,
+      "test_only": false,
+      "body_comments": [
+        "// If the unparsed path string actually points to an existing file or directory, use it",
+        "// instead of parsing out the line/col number. This matters for paths whose final",
+        "// component looks like a position suffix, e.g. a folder named `Test (3)` would",
+        "// otherwise be parsed as `Test ` at row 3.",
+        "// Colon : is not valid in NTFS file names, so skip this logic if colon on windows."
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Full `SKILL.md` contents embedded in a `zed://skill` share link.",
+      "line": 64
+    },
+    {
+      "text": "/// `None` opens settings without navigating to a specific path.",
+      "line": 74
+    },
+    {
+      "text": "// Format: \"\" or \"?prompt=<text>\".",
+      "line": 231
+    },
+    {
+      "text": "// Format: zed://skill?data=<base64url of SKILL.md contents>",
+      "line": 244
+    },
+    {
+      "text": "// Format: /?repo=<url> or ?repo=<url>",
+      "line": 251
+    },
+    {
+      "text": "// Format: <sha>?repo=<path>",
+      "line": 271
+    },
+    {
+      "text": "// Refuse earlier local paths; earlier ssh paths are left to the connection check below.",
+      "line": 308
+    },
+    {
+      "text": "// SCP/git style urls use ':' to separate from Authority and Path.",
+      "line": 336
+    },
+    {
+      "text": "// They are unsupported by Url::parse, but can be normalized into a Url.",
+      "line": 337
+    },
+    {
+      "text": "//   SCPUrl(\"ssh://user@host:~/relpath\") => Url(\"ssh://user@host/~/relpath\")",
+      "line": 338
+    },
+    {
+      "text": "//   SCPUrl(\"ssh://user@host:/abs/path\") => Url(\"ssh://user@host/abs/path\")",
+      "line": 339
+    },
+    {
+      "text": "//   SCPUrl(\"ssh://[2600::]:~/foo\") => Url(\"ssh://[2600::]/~/foo\")",
+      "line": 340
+    },
+    {
+      "text": "// remove the socket if the process listening on it has died",
+      "line": 422
+    },
+    {
+      "text": "// We handle this case in a situation-specific way in",
+      "line": 693
+    },
+    {
+      "text": "// resolve_open_behavior",
+      "line": 694
+    },
+    {
+      "text": "// Deliberately does not activate the app: activation redraws",
+      "line": 698
+    },
+    {
+      "text": "// windows and would disturb the state being inspected.",
+      "line": 699
+    },
+    {
+      "text": "/// Resolves the CLI open behavior when no explicit open behavior flag was given.",
+      "line": 717
+    },
+    {
+      "text": "/// May prompt the user interactively on first run.",
+      "line": 718
+    },
+    {
+      "text": "///",
+      "line": 719
+    },
+    {
+      "text": "/// Returns `Some(behavior)` to override the default, or `None` if no override",
+      "line": 720
+    },
+    {
+      "text": "/// is needed (e.g. no existing windows, paths already in a workspace, or the",
+      "line": 721
+    },
+    {
+      "text": "/// user has already configured `cli_default_open_behavior` in settings).",
+      "line": 722
+    },
+    {
+      "text": "// If reuse flag is passed, open a new workspace in an existing window.",
+      "line": 831
+    },
+    {
+      "text": "// If we have no paths to open, show the welcome screen if this is the first launch",
+      "line": 893
+    },
+    {
+      "text": "// If not the first launch, show an empty window with empty editor",
+      "line": 898
+    },
+    {
+      "text": "// If there are paths to open, open a workspace for each grouping of paths",
+      "line": 913
+    },
+    {
+      "text": "// When only diff paths are provided (no regular paths), add the CLI's",
+      "line": 991
+    },
+    {
+      "text": "// working directory so the workspace opens with the right context.",
+      "line": 992
+    },
+    {
+      "text": "// Note: must use the CLI process's cwd (forwarded via `cli_cwd`), not",
+      "line": 993
+    },
+    {
+      "text": "// `std::env::current_dir()`, since the Zed app process's cwd is typically",
+      "line": 994
+    },
+    {
+      "text": "// `/` on macOS bundles or the launch dir of an already-running instance.",
+      "line": 995
+    },
+    {
+      "text": "// Avoid adding cwd as a root to the focused window with `--add`.",
+      "line": 1000
+    },
+    {
+      "text": "// Without a focused local window, retain cwd for workspace matching.",
+      "line": 1001
+    },
+    {
+      "text": "// If --wait flag is used with no paths, or a directory, then wait until",
+      "line": 1047
+    },
+    {
+      "text": "// the entire workspace is closed.",
+      "line": 1048
+    },
+    {
+      "text": "// Repeatedly check if CLI is still open to avoid wasting resources",
+      "line": 1110
+    },
+    {
+      "text": "// waiting for files or workspaces to close.",
+      "line": 1111
+    },
+    {
+      "text": "// If the unparsed path string actually points to an existing file or directory, use it",
+      "line": 1137
+    },
+    {
+      "text": "// instead of parsing out the line/col number. This matters for paths whose final",
+      "line": 1138
+    },
+    {
+      "text": "// component looks like a position suffix, e.g. a folder named `Test (3)` would",
+      "line": 1139
+    },
+    {
+      "text": "// otherwise be parsed as `Test ` at row 3.",
+      "line": 1140
+    },
+    {
+      "text": "// Colon : is not valid in NTFS file names, so skip this logic if colon on windows.",
+      "line": 1141
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1163
+    }
+  ],
+  "production_lines": 1163,
+  "production_bytes": 41932,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1164,
+      "end_line": 3319
+    }
+  ]
+}

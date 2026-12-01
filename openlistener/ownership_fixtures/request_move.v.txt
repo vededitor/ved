@@ -1,0 +1,7 @@
+module main
+import openlistener
+fn main() {
+	request := openlistener.new_open_request()
+	openlistener.consume_request(request)
+	println(request.diff_all) // expected ownership error: use of moved value
+}

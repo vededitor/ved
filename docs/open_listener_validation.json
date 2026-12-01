@@ -1,0 +1,74 @@
+{
+  "rank": 94,
+  "module": "openlistener",
+  "compiler_source_commit": "79cad14ce7e4a03655a83452f41f3b1eb48254f6",
+  "compiler_sha256": "d05e825c54d685880d89df3ee9ccbb23d4d877b95f5f621a7b868b2a9d25dc0b",
+  "compiler_modified": false,
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "module_typecheck": {
+    "command": "v_ownership -ownership -gc none -cc gcc -enable-globals -nocache -no-parallel -path \"$PWD|@vlib|@vmodules\" -shared -check openlistener",
+    "exit_code": 0
+  },
+  "behavior": {
+    "command": "bash scripts/test_open_listener.sh",
+    "exit_code": 0,
+    "tests": [
+      "test_url_dispatch_owned_values_and_form_order",
+      "test_agent_empty_prompt_and_wsl_validation",
+      "test_percent_encoding_invalid_utf8_and_lossy_query",
+      "test_open_options_distinguish_cli_and_application_defaults",
+      "test_existing_suffix_paths_and_windows_colons",
+      "test_debug_request_does_not_activate_and_sends_exit",
+      "test_interactive_behavior_consumes_one_answer_and_persists_it",
+      "test_diff_join_starts_both_and_reports_each_error_in_order",
+      "test_wait_pings_and_releases_subscriptions",
+      "test_listener_clones_share_queue_and_preserve_message_order"
+    ],
+    "tests_passed": 10,
+    "binary_sha256": "fb5db39de7f9d60904d9e52a3fd983619cc749688ce1bafb13cdea9e7d5a1b50",
+    "source_sha256": "3b128ed7e62db1e8855e506ea043db161054739dc797bb26e1b081d83cc46aa2",
+    "runtime_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime_diagnostics": []
+  },
+  "example": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "binary_sha256": "951333339a110372dff9f531c0f9773f18e4e6ca24d2cb5c8d5f9d13de01d3be",
+    "source_sha256": "8921a857e32d4323cb948e31d8e98c2d4884fd4ed3669da83a75e21bcdfdd2d0",
+    "observed_stdout": "openlistener: URL routing, borrowed form parsing and owned listener queue passed"
+  },
+  "ownership": {
+    "report": "open_listener_ownership_validation.json",
+    "negative_cases_passed": 5,
+    "positive_control_passed": true
+  },
+  "source_coverage": {
+    "functions": 25,
+    "comments": 43,
+    "macros": 36,
+    "closures": 52,
+    "derive_sites": 3,
+    "separate_async_blocks": 2
+  },
+  "compiler_compatible_source_shapes": [
+    "The borrowed OpenOptions parameter in open_local_workspace is named open_config to avoid a cross-function same-name ownership inference false positive. No ownership checks were disabled.",
+    "SSH user/password normalization uses separate scoped helpers, avoiding generated cleanup references to strings declared inside an optional conditional branch. The original decoding/encoding order is unchanged."
+  ],
+  "limits": [
+    "Native GUI/IPC/filesystem/URL dependencies require the typed host adapters.",
+    "Async source awaits use blocking host completion calls on an executor worker, with coherent foreground snapshot guards and explicit start/join futures.",
+    "This is not a full Zed GUI integration test or general heap leak audit."
+  ]
+}

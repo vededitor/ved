@@ -1,0 +1,10 @@
+module main
+import openlistener
+fn take(receiver openlistener.Receiver) { mut owned := receiver; _ = owned.receive() }
+fn main() {
+	listener, initial_receiver := openlistener.new_listener()
+	mut receiver := initial_receiver
+	listener.open(openlistener.RawOpenRequest{})
+	take(receiver)
+	_ = receiver.receive() // expected ownership error: use of moved value
+}

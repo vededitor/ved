@@ -1,0 +1,136 @@
+{
+  "source": "crates/terminal/src/alacritty/hyperlinks.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "hyperlinks",
+  "operations": [
+    {
+      "operation": "compile",
+      "request": "kind=url_regex/path_regex; text=exact regex string",
+      "reply": "resource=owned native RegexSearch or Regex ID; error for invalid pattern. URL regex compile errors are ignored and path compile errors logged.",
+      "boundary": "Missing external/native dependency method, not source-local logic."
+    },
+    {
+      "operation": "dimensions",
+      "request": "resource=terminal ID",
+      "reply": "columns=positive terminal column count",
+      "boundary": "Missing external/native dependency method, not source-local logic."
+    },
+    {
+      "operation": "cell",
+      "request": "resource=terminal ID; point=Alacritty point",
+      "reply": "cell=owned snapshot of c, normalized spacer flags and optional OSC8 ID/URI",
+      "boundary": "Missing external/native dependency method, not source-local logic."
+    },
+    {
+      "operation": "move_point",
+      "request": "resource=terminal ID; point; boundary=cursor/grid; direction; count",
+      "reply": "point=Alacritty Point.add/sub with exact boundary clamping",
+      "boundary": "Missing external/native dependency method, not source-local logic."
+    },
+    {
+      "operation": "line_bounds",
+      "request": "resource=terminal ID; point",
+      "reply": "range.start=Term.line_search_left(point), range.end=Term.line_search_right(point), including wraps",
+      "boundary": "Missing external/native dependency method, not source-local logic."
+    },
+    {
+      "operation": "iterate_after",
+      "request": "resource=terminal ID; point=start; other_point=end",
+      "reply": "resource=unique lazy Grid::iter_from(start) iterator ID, strictly after start and optionally capped at end. Do not materialize a suffix array.",
+      "boundary": "Missing external/native dependency method, not source-local logic."
+    },
+    {
+      "operation": "expand_wide",
+      "request": "resource=terminal ID; point; direction",
+      "reply": "point=Term.expand_wide(point,direction)",
+      "boundary": "Missing external/native dependency method, not source-local logic."
+    },
+    {
+      "operation": "bounds_to_string",
+      "request": "resource=terminal ID; point=start; other_point=inclusive end",
+      "reply": "text=Term.bounds_to_string(start,end), with native zero-width/tab rules",
+      "boundary": "Missing external/native dependency method, not source-local logic."
+    },
+    {
+      "operation": "url_matches",
+      "request": "resource=URL RegexSearch ID; other_resource=terminal ID; point=start; other_point=end; direction=right",
+      "reply": "resource=unique lazy RegexIter ID in native iterator order. No match is scanned until next_match; V stops at the first hovered match.",
+      "boundary": "Missing external/native dependency method, not source-local logic."
+    },
+    {
+      "operation": "captures",
+      "request": "resource=path Regex ID; text=cell-accurate line",
+      "reply": "resource=unique lazy Regex.captures_iter ID. Retain an owned copy of request text until cursor release. No captures are collected eagerly.",
+      "boundary": "Missing external/native dependency method, not source-local logic."
+    },
+    {
+      "operation": "parse_url",
+      "request": "text=input URL",
+      "reply": "url=owned canonical serialization, scheme, path_segments presence and encoded segment strings from url::Url; error preserves source parse-failure branch",
+      "boundary": "Missing external/native dependency method, not source-local logic."
+    },
+    {
+      "operation": "url_to_file_path",
+      "request": "url=parsed snapshot; path_style=posix/windows",
+      "reply": "text=UrlExt.to_file_path_ext(style).to_string_lossy().into_owned(); error preserves source conversion-failure branch",
+      "boundary": "Missing external/native dependency method, not source-local logic."
+    },
+    {
+      "operation": "next_cell",
+      "request": "resource=unique grid_iterator cursor ID",
+      "reply": "Advance exactly once: present=true with point and owned cell snapshot, or present=false at exhaustion. No prefetch of subsequent values.",
+      "boundary": "Native iterator next() method; source-local selection and early stopping remain in V."
+    },
+    {
+      "operation": "next_match",
+      "request": "resource=unique url_iterator cursor ID",
+      "reply": "Advance exactly once: present=true with inclusive range, or present=false at exhaustion. No prefetch of subsequent values.",
+      "boundary": "Native iterator next() method; source-local selection and early stopping remain in V."
+    },
+    {
+      "operation": "next_capture",
+      "request": "resource=unique path_iterator cursor ID",
+      "reply": "Advance exactly once: present=true with capture zero and optional path/link/line/column UTF-8 byte ranges, or present=false at exhaustion. No prefetch of subsequent values.",
+      "boundary": "Native iterator next() method; source-local selection and early stopping remain in V."
+    }
+  ],
+  "host_callbacks": {
+    "request": "Synchronous borrowed Request; returned Reply owns every string/array. Must retain stable terminal state throughout the synchronous top-level operation.",
+    "release_resource": "Required. Called exactly once per successfully acquired unique regex, terminal or iterator ID while the native Host is alive. Iterator release precedes release of its borrowed regex/terminal. Must destroy only the specified native resource.",
+    "release_host": "Required. Called when the last Arc host lease is dropped, after native child resources release.",
+    "now_ns": "Monotonic nanoseconds (default V time.sys_mono_now). Saturating elapsed subtraction is in V.",
+    "log": "Warning/info sink. No-op sinks are permitted; source message text and emission order remain in V."
+  },
+  "placeholder": "new_missing_host uses a request callback which returns an explicit missing-adapter error, and no-op release callbacks because it owns no external context. Normal source error filtering/fallback still applies.",
+  "dependencies": [
+    {
+      "name": "alacritty_terminal",
+      "source": "https://github.com/zed-industries/alacritty",
+      "commit": "4c129667ce56611becdc82de6e28218c80e2e88f"
+    },
+    {
+      "name": "regex",
+      "source": "https://github.com/rust-lang/regex",
+      "workspace_requirement": "1.5; std, perf; default-features=false"
+    },
+    {
+      "name": "url",
+      "source": "https://github.com/servo/rust-url",
+      "workspace_requirement": "2.2"
+    },
+    {
+      "name": "percent-encoding",
+      "workspace_requirement": "2.3.2",
+      "implementation": "Pinned source use is reproduced locally: valid %HH decodes one byte; invalid escape remains literal; UTF-8 validation is after concatenation."
+    },
+    {
+      "name": "util::paths::UrlExt",
+      "source": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/util/src/paths.rs"
+    },
+    {
+      "name": "crate::Range",
+      "source": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/terminal/src/terminal.rs",
+      "implementation": "Copied scalar line/column coordinates and inclusive end. Source Range::contains is start <= point <= end."
+    }
+  ]
+}

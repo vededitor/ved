@@ -1,0 +1,68 @@
+{
+  "compiler_source_commit": "79cad14ce7e4a03655a83452f41f3b1eb48254f6",
+  "compiler_binary_sha256": "d05e825c54d685880d89df3ee9ccbb23d4d877b95f5f621a7b868b2a9d25dc0b",
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/492ffea223d2/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "hyperlinks/ownership_fixtures/match_move.v.txt",
+      "line": 6,
+      "expected": "use of moved value",
+      "verified": true,
+      "exit_code": 1,
+      "source_sha256": "31dd6e2853613743a859724677321711d224c6e1042e17347de31d0f77fc20a5"
+    },
+    {
+      "fixture": "hyperlinks/ownership_fixtures/term_move.v.txt",
+      "line": 7,
+      "expected": "use of moved value",
+      "verified": true,
+      "exit_code": 1,
+      "source_sha256": "e7c7014b98dfbef8bb5d1452bb69159784b6b7993f20d54f32f2d5a0bd0412cd"
+    },
+    {
+      "fixture": "hyperlinks/ownership_fixtures/searches_move.v.txt",
+      "line": 7,
+      "expected": "use of moved value",
+      "verified": true,
+      "exit_code": 1,
+      "source_sha256": "dec0297542c5c4a861fb4974bae17c8ad4f66a4181e37d0b9c789841b85b13d6"
+    },
+    {
+      "fixture": "hyperlinks/ownership_fixtures/live_borrow.v.txt",
+      "line": 6,
+      "expected": "cannot move .*borrowed",
+      "verified": true,
+      "exit_code": 1,
+      "source_sha256": "068017d2b9490a673314803fc6910807d48a80d84b66d8379a7d324d0831b615"
+    },
+    {
+      "fixture": "hyperlinks/ownership_fixtures/reassign_borrow.v.txt",
+      "line": 6,
+      "expected": "cannot assign .*borrowed",
+      "verified": true,
+      "exit_code": 1,
+      "source_sha256": "97162e980c6be298b1bc7391f3d9e55095e93fce468213fd94f8367c8f5477fe"
+    }
+  ],
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "hyperlinks ownership positive: independent clones, scoped borrows and retained native host",
+    "binary_sha256": "4ba2c232cd0e32f2a931799fe5c80bd80c5c6150bd0cdae1941f6cf62623b346",
+    "log_sha256": "8167de1b44513ee06cd3d10cf7cb92b90247a67586572eb19c73f9aea7e175ea"
+  }
+}

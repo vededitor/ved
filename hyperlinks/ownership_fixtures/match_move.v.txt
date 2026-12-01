@@ -1,0 +1,7 @@
+module main
+import hyperlinks
+fn main() {
+	value := hyperlinks.from_parts('x.v'.to_owned(), false, hyperlinks.Range{})
+	hyperlinks.consume_match(value)
+	hyperlinks.consume_match(value) // expected ownership error
+}

@@ -1,0 +1,67 @@
+{
+  "negative_fixtures": [
+    {
+      "fixture": "openlistener/ownership_fixtures/request_move.v.txt",
+      "line": 6,
+      "diagnostic": "use of moved value",
+      "verified": true,
+      "source_sha256": "09270583d4dc6fdf1064727b0bf7fa1afb38a76f8c4fb8d93c1a6ab5d60f3378",
+      "diagnostic_sha256": "149da902e008b0009d27c68e025e0a2bb5aeb141827c6279314a25c90ccd4bd8"
+    },
+    {
+      "fixture": "openlistener/ownership_fixtures/raw_move.v.txt",
+      "line": 6,
+      "diagnostic": "use of moved value",
+      "verified": true,
+      "source_sha256": "0678e01515c060a7abb0973717d58e6818272463029a5271f62d1725949539ef",
+      "diagnostic_sha256": "104a01a97ac62108aec9039c7f55c454059f9f12480bbd03eba80def5ae4f276"
+    },
+    {
+      "fixture": "openlistener/ownership_fixtures/receiver_move.v.txt",
+      "line": 9,
+      "diagnostic": "use of moved value",
+      "verified": true,
+      "source_sha256": "c14a1b4e04e2e044d2847cf7c211ee035761d81dcb06c32e3f20952fd0f32716",
+      "diagnostic_sha256": "ceeea72ee3c777c88ab14d4db08e582cc369fcc2687bb511570208e940c6c318"
+    },
+    {
+      "fixture": "openlistener/ownership_fixtures/live_borrow.v.txt",
+      "line": 6,
+      "diagnostic": "cannot move .*borrowed",
+      "verified": true,
+      "source_sha256": "5c19fd801c1dd84c63cac260f8e59a93a03363cc118d67a32c43084b3bd9b510",
+      "diagnostic_sha256": "3883b2d7d9a73dc52e2c43307345b87d30e1175502f4073ac8c08015eff6d571"
+    },
+    {
+      "fixture": "openlistener/ownership_fixtures/receiver_alias.v.txt",
+      "line": 8,
+      "diagnostic": ".*borrow",
+      "verified": true,
+      "source_sha256": "24dcb2a3a66da8db3a41d1d6c4eef721eb43c305e6a2ce122dde0136d236f82d",
+      "diagnostic_sha256": "bcfffd457ebc2b5922140c1135c3635c7ef8bfdc97f28bfb4bf302f51188f94e"
+    }
+  ],
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "openlistener ownership: move-safe clones, live borrows, unique receiver, Arc/Weak expiration passed",
+    "source_sha256": "da9ee60346321b0bfd17763b7449ee12ca04f599e8ec244c096c6d2f14fc926c",
+    "binary_sha256": "58647c1894d076d929255068365839ef97661e6ab47afc5b5c104f83f096d5f9"
+  },
+  "compiler_sha256": "d05e825c54d685880d89df3ee9ccbb23d4d877b95f5f621a7b868b2a9d25dc0b",
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/492ffea223d2/zed.v|@vlib|@vmodules"
+  ]
+}

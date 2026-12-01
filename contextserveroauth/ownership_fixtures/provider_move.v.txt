@@ -1,0 +1,7 @@
+module main
+import contextserveroauth as oauth
+fn main() {
+	provider := oauth.new_provider(oauth.OAuthSession{}, oauth.new_host(1, oauth.NativeApi{}), []u64{})
+	oauth.consume_provider(provider)
+	println(oauth.provider_count(&provider)) // expected ownership error: moved
+}

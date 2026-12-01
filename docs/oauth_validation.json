@@ -1,0 +1,83 @@
+{
+  "upstream_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler_source_commit": "79cad14ce7e4a03655a83452f41f3b1eb48254f6",
+  "compiler_mode": "-ownership",
+  "compiler_modifications": "None; task-owned RAM-backed bootstrap and queued execution adapted only to workspace disk limits.",
+  "module_check": {
+    "passed": true,
+    "exit_code": 0,
+    "flags": [
+      "-ownership",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-path",
+      "$PWD|@vlib|@vmodules",
+      "-shared",
+      "-check",
+      "contextserveroauth"
+    ]
+  },
+  "behavior": {
+    "passed": true,
+    "exit_code": 0,
+    "script": "scripts/test_oauth.sh",
+    "test_count": 11,
+    "tests": [
+      "test_auth_params_preserve_quotes_tokens_case_and_unicode_space",
+      "test_tls_and_exact_ip_policy",
+      "test_metadata_priority_and_cross_origin_filter",
+      "test_scope_registration_body_and_exact_form_encoding",
+      "test_pkce_known_vector_authorization_query_and_redaction",
+      "test_discovery_fallback_and_terminal_document_errors",
+      "test_expiry_boundary_and_overflow",
+      "test_provider_refresh_preserves_token_and_persists_under_lock",
+      "test_callback_wait_cancel_and_release_once",
+      "test_typed_token_error_and_raw_failure",
+      "test_clock_is_only_read_for_present_expiry"
+    ],
+    "source_sha256": "511b56e8e0955a78851b3987dcfbfd7b47a5c3e5ac11ca54b0b1b873ded21525",
+    "binary_sha256": "e925467c04c3d5f4a965dd39bdc4b9cfeb0bc4014329a758d66c0e99784c443b",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime_output": "",
+    "diagnostic_gate": "Reject nonzero exit, double-free diagnostics, AddressSanitizer diagnostic text and runtime errors. This run was not instrumented with ASan."
+  },
+  "ownership_controls": {
+    "passed": true,
+    "report": "docs/oauth_ownership_validation.json",
+    "negative_controls": 5,
+    "positive_control_compiled_and_executed": true
+  },
+  "source_audit": {
+    "passed": true,
+    "script": "scripts/record_oauth_translation.py",
+    "function_bodies": 38,
+    "interface_declarations": 2,
+    "comments": 201,
+    "macros": 43,
+    "closures": 22,
+    "derives": 15,
+    "async_blocks": 1
+  },
+  "implementation_sha256": {
+    "contextserveroauth/behavior_test.v": "511b56e8e0955a78851b3987dcfbfd7b47a5c3e5ac11ca54b0b1b873ded21525",
+    "contextserveroauth/callback.v": "42248b7f981d0018efea32f9643dc743d62c4adf30ebaca748224d30f5a4be2d",
+    "contextserveroauth/equality.v": "69f69c9b85172ec2e70f26754316dd89316352aa26c170a3f072f3b5b89c527d",
+    "contextserveroauth/logic.v": "aef6eae6724d1b8bc3d1521e7c91e2abbef420594b0fd4fac830df54afb4f10d",
+    "contextserveroauth/native.v": "cb4f438bd4e7ee7537a3eaa5fac29805b86bb011b83c2af691b6a7b5c37189e1",
+    "contextserveroauth/provider.v": "9a2fe994d738f1da9a1ea884e0702c6372f128651826a14b1bfc81b43c0c70bb",
+    "contextserveroauth/redaction.v": "6629e9ad8fad5fa3194fcf6a916ffc030057f3e1f762e3c1ec2ca66ca4c19659",
+    "contextserveroauth/requests.v": "a464653bba77b7937c44615c388a9e327479306af518c676717c5b30189758ba",
+    "contextserveroauth/source_comments.v": "16a979f10de9eb82670bde311598dfbf88dbd2ad6a568e78bea7c2dc0ace4a95",
+    "contextserveroauth/types.v": "2e54b3cda75a65ac114fb9dd1f707e59c1b171785152ead18feadea21a86d3b6",
+    "contextserveroauth/unicode.v": "33a3eb47de76f0e8a94dc76427c9c080b265f4dac77a673cbedc7daeb97f9ff6"
+  },
+  "limits": [
+    "Typed native HTTP, URL, serde, callback listener and persistence adapters are placeholders by design; fixture tests exercise translated control flow without real network/keychain/browser services.",
+    "HTTP awaits use a documented blocking host boundary; callback waiting/cancellation remains an explicit unique polling future."
+  ]
+}

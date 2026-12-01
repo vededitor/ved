@@ -1,0 +1,251 @@
+{
+  "file": "crates/terminal/src/alacritty/hyperlinks.rs",
+  "production_last_line": 2010,
+  "functions": [
+    {
+      "rust_owner": "impl From<(String, bool, Match)> for HyperlinkMatch",
+      "rust_name": "from",
+      "source_line": 41,
+      "end_line": 47,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Default for RegexSearches",
+      "rust_name": "default",
+      "source_line": 51,
+      "end_line": 53,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RegexSearches",
+      "rust_name": "new",
+      "source_line": 57,
+      "end_line": 66,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RegexSearches",
+      "rust_name": "path_hyperlink_regexes",
+      "source_line": 68,
+      "end_line": 88,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_from_grid_point",
+      "source_line": 91,
+      "end_line": 151,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "normalize_found_word",
+      "source_line": 153,
+      "end_line": 164,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "normalize_hyperlink_match",
+      "source_line": 166,
+      "end_line": 217,
+      "test_only": false,
+      "body_comments": [
+        "// Treat \"file://\" IRIs like file paths to ensure",
+        "// that line numbers at the end of the path are",
+        "// handled correctly.",
+        "// Use Url::to_file_path() to properly handle Windows drive letters",
+        "// (e.g., file:///C:/path -> C:\\path)",
+        "// Fallback: strip file:// prefix if URL parsing fails"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "try_osc8_url_to_path",
+      "source_line": 219,
+      "end_line": 233,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sanitize_url_punctuation",
+      "source_line": 235,
+      "end_line": 284,
+      "test_only": false,
+      "body_comments": [
+        "// Count parentheses in the URL",
+        "// Remove trailing characters that shouldn't be at the end of URLs",
+        "// These may be part of a URL but not at the end. It's not that the spec",
+        "// doesn't allow them, but they are frequently used in plain text as delimiters",
+        "// where they're not meant to be part of the URL."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "first_unbalanced_open_paren",
+      "source_line": 286,
+      "end_line": 311,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "path_match",
+      "source_line": 313,
+      "end_line": 480,
+      "test_only": false,
+      "body_comments": [
+        "// This used to be: `let line = term.bounds_to_string(line_start, line_end)`, however, that",
+        "// api compresses tab characters into a single space, whereas we require a cell accurate",
+        "// string representation of the line. The below algorithm does this, but seems a bit odd.",
+        "// Maybe there is a clean api for doing this, but I couldn't find it.",
+        "// There does not appear to be an alacritty api that is",
+        "// \"move to start of current wide char\", so we have to do it ourselves.",
+        "// Strip prefix up to the first unbalanced `(` in the matched path.",
+        "// This handles delimiter parens like `Update(.claude/SKILL.md)` while",
+        "// preserving balanced parens in filenames like `file(copy).txt`.",
+        "// Analogous to `sanitize_url_punctuation` which strips unbalanced",
+        "// trailing `)` from URLs.",
+        "// No match, just skip."
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "text": "// Treat \"file://\" IRIs like file paths to ensure",
+      "line": 173
+    },
+    {
+      "text": "// that line numbers at the end of the path are",
+      "line": 174
+    },
+    {
+      "text": "// handled correctly.",
+      "line": 175
+    },
+    {
+      "text": "// Use Url::to_file_path() to properly handle Windows drive letters",
+      "line": 176
+    },
+    {
+      "text": "// (e.g., file:///C:/path -> C:\\path)",
+      "line": 177
+    },
+    {
+      "text": "// Fallback: strip file:// prefix if URL parsing fails",
+      "line": 196
+    },
+    {
+      "text": "// OSC 8 mandates that file:// URIs must be encoded as file://{host}{path}",
+      "line": 219
+    },
+    {
+      "text": "// We need to skip the {host} part if it's set",
+      "line": 220
+    },
+    {
+      "text": "// Count parentheses in the URL",
+      "line": 243
+    },
+    {
+      "text": "// Remove trailing characters that shouldn't be at the end of URLs",
+      "line": 253
+    },
+    {
+      "text": "// These may be part of a URL but not at the end. It's not that the spec",
+      "line": 256
+    },
+    {
+      "text": "// doesn't allow them, but they are frequently used in plain text as delimiters",
+      "line": 257
+    },
+    {
+      "text": "// where they're not meant to be part of the URL.",
+      "line": 258
+    },
+    {
+      "text": "/// Returns the byte offset just past the first unbalanced `(` in `s`, or `None`",
+      "line": 286
+    },
+    {
+      "text": "/// if all parentheses are balanced. Used to strip prefixes like `Update(` from",
+      "line": 287
+    },
+    {
+      "text": "/// path matches while preserving balanced parens in filenames like `file(copy).txt`.",
+      "line": 288
+    },
+    {
+      "text": "// This used to be: `let line = term.bounds_to_string(line_start, line_end)`, however, that",
+      "line": 334
+    },
+    {
+      "text": "// api compresses tab characters into a single space, whereas we require a cell accurate",
+      "line": 335
+    },
+    {
+      "text": "// string representation of the line. The below algorithm does this, but seems a bit odd.",
+      "line": 336
+    },
+    {
+      "text": "// Maybe there is a clean api for doing this, but I couldn't find it.",
+      "line": 337
+    },
+    {
+      "text": "// There does not appear to be an alacritty api that is",
+      "line": 383
+    },
+    {
+      "text": "// \"move to start of current wide char\", so we have to do it ourselves.",
+      "line": 384
+    },
+    {
+      "text": "// Strip prefix up to the first unbalanced `(` in the matched path.",
+      "line": 447
+    },
+    {
+      "text": "// This handles delimiter parens like `Update(.claude/SKILL.md)` while",
+      "line": 448
+    },
+    {
+      "text": "// preserving balanced parens in filenames like `file(copy).txt`.",
+      "line": 449
+    },
+    {
+      "text": "// Analogous to `sanitize_url_punctuation` which strips unbalanced",
+      "line": 450
+    },
+    {
+      "text": "// trailing `)` from URLs.",
+      "line": 451
+    },
+    {
+      "text": "// No match, just skip.",
+      "line": 458
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 481
+    }
+  ],
+  "production_lines": 481,
+  "production_bytes": 16033,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 482,
+      "end_line": 2010
+    }
+  ]
+}

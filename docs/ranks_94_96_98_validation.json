@@ -1,0 +1,785 @@
+{
+  "validated_at": "2026-12-01T11:34:36+03:00",
+  "ranks": [
+    94,
+    96,
+    98
+  ],
+  "upstream_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "source_commit": "79cad14ce7e4a03655a83452f41f3b1eb48254f6",
+    "bootstrap_vc_commit": "65b8bd65bcc4865f812646bf359c108de8a9a690",
+    "binary_sha256": "d05e825c54d685880d89df3ee9ccbb23d4d877b95f5f621a7b868b2a9d25dc0b",
+    "compiler_source_modified": false,
+    "ownership_implementation_enabled": true,
+    "ownership_reference": "https://github.com/vlang/v/blob/79cad14ce7e4a03655a83452f41f3b1eb48254f6/doc/ownership.md",
+    "ownership_reference_sha256": "db5bcd69739efa607f66adb97216a70691cc45383ee3c4a8ff9199f3d954e190",
+    "flags": [
+      "-ownership",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-cflags",
+      "-pipe",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel"
+    ],
+    "c_compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+    "native_helpers": "Built from unchanged V C sources with -fPIC for the shared-library gate."
+  },
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "temporary_storage": "Compiler source, intermediate C objects and output binaries used anonymous RAM-backed files to accommodate the workspace disk limit. Real GCC compiled and linked the unchanged generated C; no ownership checks were disabled."
+  },
+  "source_audit": {
+    "command": "python3 scripts/audit_ranks_94_96_98.py ../upstream",
+    "exit_code": 0,
+    "output": "openlistener: 25 production function mappings present; 0 test helpers excluded.\nrank 94: 25 bodies, 0 declarations, 43 comments, 36 macros, 52 closures, 3 derives, 2 async blocks verified\nhyperlinks: 11 production function mappings present; 0 test helpers excluded.\nrank 96: 11 bodies, 0 declarations, 28 comments, 9 macros, 21 closures, 1 derives, 0 async blocks verified\ncontextserveroauth: 38 production function mappings and 2 interface declarations present; 0 test helpers excluded.\nrank 98: 38 bodies, 2 declarations, 201 comments, 43 macros, 22 closures, 15 derives, 1 async blocks verified\n{\"comments\": 272, \"interface_declarations\": 2, \"production_bodies\": 74}\n",
+    "totals": {
+      "production_bodies": 74,
+      "interface_declarations": 2,
+      "comments": 272,
+      "macros": 88,
+      "closures": 95,
+      "derive_sites": 19,
+      "separate_async_blocks": 3
+    }
+  },
+  "full_production_compile": {
+    "command": "bash scripts/build_ranks_94_96_98.sh",
+    "exit_code": 0,
+    "additional_shared_flags": [
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "symbol_verification": "nm --defined-only confirms every mapped V implementation symbol is present in its native shared library. The two interface signatures are checked in the source audit.",
+    "combined_example": {
+      "compiled": true,
+      "executed": true,
+      "exit_code": 0,
+      "binary_sha256": "8331ca5f04c8753a9ae43c47a9116c906b24772c3b7f9b57c0bf897c0a50541e",
+      "stdout": "Open listener: owned URL request and borrowed routing context\nhyperlinks: balanced delimiters, owned matches, typed native adapters\nOAuth: borrowed header parsing, owned PKCE and retained token provider\n",
+      "runtime_diagnostics": []
+    }
+  },
+  "commands": [
+    {
+      "command": "bash scripts/test_open_listener.sh",
+      "exit_code": 0,
+      "output": "openlistener: URL routing, borrowed form parsing and owned listener queue passed\n"
+    },
+    {
+      "command": "bash scripts/test_hyperlinks.sh",
+      "exit_code": 0,
+      "output": "check_pure_helpers()\ncheck_url_hover_before_sanitation()\ncheck_osc8_range_and_identity()\ncheck_wide_character_and_first_tab()\ncheck_named_captures_and_delimiter()\ncheck_first_matching_regex_blocks_fallback()\ncheck_timeout(1_000_000, true)\ncheck_timeout(1_000_001, false)\ncheck_submillisecond_disables_paths()\ncheck_normalization()\ncheck_escaped_host_lifetime()\nhyperlinks: URL/OSC8, Unicode cells, captures, priority, timeout and native lifetime regressions passed\n"
+    },
+    {
+      "command": "bash scripts/test_oauth.sh",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "bash scripts/check_open_listener_ownership.sh",
+      "exit_code": 0,
+      "output": "request_move: rejected at intended source line\nraw_move: rejected at intended source line\nreceiver_move: rejected at intended source line\nlive_borrow: rejected at intended source line\nreceiver_alias: rejected at intended source line\nopenlistener ownership: move-safe clones, live borrows, unique receiver, Arc/Weak expiration passed\n"
+    },
+    {
+      "command": "python3 scripts/check_hyperlinks_ownership.py",
+      "exit_code": 0,
+      "output": "match_move: rejected at intended line 6\nterm_move: rejected at intended line 7\nsearches_move: rejected at intended line 7\nlive_borrow: rejected at intended line 6\nreassign_borrow: rejected at intended line 6\nhyperlinks ownership positive: independent clones, scoped borrows and retained native host\n"
+    },
+    {
+      "command": "python3 scripts/check_oauth_ownership.py",
+      "exit_code": 0,
+      "output": "host_move: correctly rejected\nsession_move: correctly rejected\nprovider_move: correctly rejected\ncallback_move: correctly rejected\nlive_borrow: correctly rejected\nOAuth ownership positive control passed\n"
+    }
+  ],
+  "modules": [
+    {
+      "rank": 94,
+      "module": "openlistener",
+      "source_coverage": {
+        "production_bodies": 25,
+        "interface_declarations": 0,
+        "comments": 43,
+        "macros": 36,
+        "closures": 52,
+        "derive_sites": 3,
+        "separate_async_blocks": 2
+      },
+      "shared_library": {
+        "path": "build/ranks_94_96_98/libopenlistener.so",
+        "bytes": 1666648,
+        "sha256": "34471231d771685707c7f1af52c9c249b15f0c847d76b513f413f41f3fd940bb",
+        "mapped_v_symbols_defined": [
+          {
+            "v_symbol": "OpenKind.debug_string",
+            "native_symbol": "openlistener__OpenKind__debug_string"
+          },
+          {
+            "v_symbol": "debug_text",
+            "native_symbol": "openlistener__debug_text"
+          },
+          {
+            "v_symbol": "debug_optional_text",
+            "native_symbol": "openlistener__debug_optional_text"
+          },
+          {
+            "v_symbol": "OpenRequest.is_focus_app_only",
+            "native_symbol": "openlistener__OpenRequest__is_focus_app_only"
+          },
+          {
+            "v_symbol": "parse",
+            "native_symbol": "openlistener__parse"
+          },
+          {
+            "v_symbol": "OpenRequest.parse_file_path",
+            "native_symbol": "openlistener__OpenRequest__parse_file_path"
+          },
+          {
+            "v_symbol": "percent_decode",
+            "native_symbol": "openlistener__percent_decode"
+          },
+          {
+            "v_symbol": "OpenRequest.parse_local_file_path",
+            "native_symbol": "openlistener__OpenRequest__parse_local_file_path"
+          },
+          {
+            "v_symbol": "OpenRequest.parse_agent_url",
+            "native_symbol": "openlistener__OpenRequest__parse_agent_url"
+          },
+          {
+            "v_symbol": "first_query_parameter",
+            "native_symbol": "openlistener__first_query_parameter"
+          },
+          {
+            "v_symbol": "OpenRequest.parse_skill_install_url",
+            "native_symbol": "openlistener__OpenRequest__parse_skill_install_url"
+          },
+          {
+            "v_symbol": "OpenRequest.parse_git_clone_url",
+            "native_symbol": "openlistener__OpenRequest__parse_git_clone_url"
+          },
+          {
+            "v_symbol": "OpenRequest.parse_git_commit_url",
+            "native_symbol": "openlistener__OpenRequest__parse_git_commit_url"
+          },
+          {
+            "v_symbol": "OpenRequest.parse_ssh_file_path",
+            "native_symbol": "openlistener__OpenRequest__parse_ssh_file_path"
+          },
+          {
+            "v_symbol": "same_remote",
+            "native_symbol": "openlistener__same_remote"
+          },
+          {
+            "v_symbol": "parse_ssh_url",
+            "native_symbol": "openlistener__parse_ssh_url"
+          },
+          {
+            "v_symbol": "percent_encode",
+            "native_symbol": "openlistener__percent_encode"
+          },
+          {
+            "v_symbol": "encode_userinfo",
+            "native_symbol": "openlistener__encode_userinfo"
+          },
+          {
+            "v_symbol": "encode_user_and_password",
+            "native_symbol": "openlistener__encode_user_and_password"
+          },
+          {
+            "v_symbol": "new_listener",
+            "native_symbol": "openlistener__new_listener"
+          },
+          {
+            "v_symbol": "new_channel",
+            "native_symbol": "openlistener__new_channel"
+          },
+          {
+            "v_symbol": "OpenListener.open",
+            "native_symbol": "openlistener__OpenListener__open"
+          },
+          {
+            "v_symbol": "Sender.send",
+            "native_symbol": "openlistener__Sender__send"
+          },
+          {
+            "v_symbol": "listen_for_cli_connections",
+            "native_symbol": "openlistener__listen_for_cli_connections"
+          },
+          {
+            "v_symbol": "datagram_worker",
+            "native_symbol": "openlistener__datagram_worker"
+          },
+          {
+            "v_symbol": "connect_to_cli",
+            "native_symbol": "openlistener__connect_to_cli"
+          },
+          {
+            "v_symbol": "ipc_forward_worker",
+            "native_symbol": "openlistener__ipc_forward_worker"
+          },
+          {
+            "v_symbol": "open_paths_with_positions",
+            "native_symbol": "openlistener__open_paths_with_positions"
+          },
+          {
+            "v_symbol": "finish_canonicalize",
+            "native_symbol": "openlistener__finish_canonicalize"
+          },
+          {
+            "v_symbol": "borrow_workspace_weak",
+            "native_symbol": "openlistener__borrow_workspace_weak"
+          },
+          {
+            "v_symbol": "handle_cli_connection",
+            "native_symbol": "openlistener__handle_cli_connection"
+          },
+          {
+            "v_symbol": "handle_cli_request",
+            "native_symbol": "openlistener__handle_cli_request"
+          },
+          {
+            "v_symbol": "resolve_open_behavior",
+            "native_symbol": "openlistener__resolve_open_behavior"
+          },
+          {
+            "v_symbol": "paths_in_existing_workspace",
+            "native_symbol": "openlistener__paths_in_existing_workspace"
+          },
+          {
+            "v_symbol": "open_options_for_request",
+            "native_symbol": "openlistener__open_options_for_request"
+          },
+          {
+            "v_symbol": "open_options_for_behavior",
+            "native_symbol": "openlistener__open_options_for_behavior"
+          },
+          {
+            "v_symbol": "open_behavior_for_default_setting",
+            "native_symbol": "openlistener__open_behavior_for_default_setting"
+          },
+          {
+            "v_symbol": "open_workspaces",
+            "native_symbol": "openlistener__open_workspaces"
+          },
+          {
+            "v_symbol": "open_remote_group",
+            "native_symbol": "openlistener__open_remote_group"
+          },
+          {
+            "v_symbol": "remote_worker",
+            "native_symbol": "openlistener__remote_worker"
+          },
+          {
+            "v_symbol": "open_local_workspace",
+            "native_symbol": "openlistener__open_local_workspace"
+          },
+          {
+            "v_symbol": "is_active_local_window",
+            "native_symbol": "openlistener__is_active_local_window"
+          },
+          {
+            "v_symbol": "derive_paths_with_position",
+            "native_symbol": "openlistener__derive_paths_with_position"
+          }
+        ]
+      },
+      "behavior": {
+        "cases": 10,
+        "exit_code": 0,
+        "binary_sha256": "fb5db39de7f9d60904d9e52a3fd983619cc749688ce1bafb13cdea9e7d5a1b50",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime_diagnostics": []
+      },
+      "ownership": {
+        "negative_fixtures_rejected_at_expected_line": 5,
+        "positive_control_compiled_and_executed": true,
+        "report": "docs/open_listener_ownership_validation.json"
+      }
+    },
+    {
+      "rank": 96,
+      "module": "hyperlinks",
+      "source_coverage": {
+        "production_bodies": 11,
+        "interface_declarations": 0,
+        "comments": 28,
+        "macros": 9,
+        "closures": 21,
+        "derive_sites": 1,
+        "separate_async_blocks": 0
+      },
+      "shared_library": {
+        "path": "build/ranks_94_96_98/libhyperlinks.so",
+        "bytes": 1084168,
+        "sha256": "75e6982cc08d8e4ad6c4a343481a6f06109d3c84dfc5b8bf97e1fdfa5f81dc17",
+        "mapped_v_symbols_defined": [
+          {
+            "v_symbol": "from_parts",
+            "native_symbol": "hyperlinks__from_parts"
+          },
+          {
+            "v_symbol": "default_searches",
+            "native_symbol": "hyperlinks__default_searches"
+          },
+          {
+            "v_symbol": "new_searches",
+            "native_symbol": "hyperlinks__new_searches"
+          },
+          {
+            "v_symbol": "compile_path_hyperlink_regexes",
+            "native_symbol": "hyperlinks__compile_path_hyperlink_regexes"
+          },
+          {
+            "v_symbol": "find_from_grid_point",
+            "native_symbol": "hyperlinks__find_from_grid_point"
+          },
+          {
+            "v_symbol": "same_link",
+            "native_symbol": "hyperlinks__same_link"
+          },
+          {
+            "v_symbol": "normalize_found_word",
+            "native_symbol": "hyperlinks__normalize_found_word"
+          },
+          {
+            "v_symbol": "normalize_hyperlink_match",
+            "native_symbol": "hyperlinks__normalize_hyperlink_match"
+          },
+          {
+            "v_symbol": "try_osc8_url_to_path",
+            "native_symbol": "hyperlinks__try_osc8_url_to_path"
+          },
+          {
+            "v_symbol": "percent_decode",
+            "native_symbol": "hyperlinks__percent_decode"
+          },
+          {
+            "v_symbol": "hex_value",
+            "native_symbol": "hyperlinks__hex_value"
+          },
+          {
+            "v_symbol": "sanitize_url_punctuation",
+            "native_symbol": "hyperlinks__sanitize_url_punctuation"
+          },
+          {
+            "v_symbol": "first_unbalanced_open_paren",
+            "native_symbol": "hyperlinks__first_unbalanced_open_paren"
+          },
+          {
+            "v_symbol": "path_match",
+            "native_symbol": "hyperlinks__path_match"
+          },
+          {
+            "v_symbol": "read_grid_line",
+            "native_symbol": "hyperlinks__read_grid_line"
+          },
+          {
+            "v_symbol": "match_one_regex",
+            "native_symbol": "hyperlinks__match_one_regex"
+          },
+          {
+            "v_symbol": "found_from_range",
+            "native_symbol": "hyperlinks__found_from_range"
+          },
+          {
+            "v_symbol": "advance_point_by_str",
+            "native_symbol": "hyperlinks__advance_point_by_str"
+          },
+          {
+            "v_symbol": "parse_capture_u32",
+            "native_symbol": "hyperlinks__parse_capture_u32"
+          },
+          {
+            "v_symbol": "validate_range",
+            "native_symbol": "hyperlinks__validate_range"
+          }
+        ]
+      },
+      "behavior": {
+        "cases": 11,
+        "exit_code": 0,
+        "binary_sha256": "6668c8e1490130ecefbb117d93980fb23142102671c3281dbba0a227453178c1",
+        "log_sha256": "66c545a04807929f8bacd9913fd15779018d8d55099eed0684df52f32e0b1f22",
+        "runtime_diagnostics": []
+      },
+      "ownership": {
+        "negative_fixtures_rejected_at_expected_line": 5,
+        "positive_control_compiled_and_executed": true,
+        "report": "docs/hyperlinks_ownership_validation.json"
+      }
+    },
+    {
+      "rank": 98,
+      "module": "contextserveroauth",
+      "source_coverage": {
+        "production_bodies": 38,
+        "interface_declarations": 2,
+        "comments": 201,
+        "macros": 43,
+        "closures": 22,
+        "derive_sites": 15,
+        "separate_async_blocks": 1
+      },
+      "shared_library": {
+        "path": "build/ranks_94_96_98/libcontextserveroauth.so",
+        "bytes": 1793384,
+        "sha256": "4c4cd5e6697365ceec4de745a6d8779b23fe304a0f27e3727ff2efbf5ad908a0",
+        "mapped_v_symbols_defined": [
+          {
+            "v_symbol": "require_https_or_loopback",
+            "native_symbol": "contextserveroauth__require_https_or_loopback"
+          },
+          {
+            "v_symbol": "ipv6_loopback",
+            "native_symbol": "contextserveroauth__ipv6_loopback"
+          },
+          {
+            "v_symbol": "validate_oauth_url",
+            "native_symbol": "contextserveroauth__validate_oauth_url"
+          },
+          {
+            "v_symbol": "blocked_ipv4",
+            "native_symbol": "contextserveroauth__blocked_ipv4"
+          },
+          {
+            "v_symbol": "ipv4_text",
+            "native_symbol": "contextserveroauth__ipv4_text"
+          },
+          {
+            "v_symbol": "OAuthClientRegistration.str",
+            "native_symbol": "contextserveroauth__OAuthClientRegistration__str"
+          },
+          {
+            "v_symbol": "redacted_optional",
+            "native_symbol": "contextserveroauth__redacted_optional"
+          },
+          {
+            "v_symbol": "OAuthTokens.str",
+            "native_symbol": "contextserveroauth__OAuthTokens__str"
+          },
+          {
+            "v_symbol": "redacted_optional",
+            "native_symbol": "contextserveroauth__redacted_optional"
+          },
+          {
+            "v_symbol": "display_expiry",
+            "native_symbol": "contextserveroauth__display_expiry"
+          },
+          {
+            "v_symbol": "OAuthSession.str",
+            "native_symbol": "contextserveroauth__OAuthSession__str"
+          },
+          {
+            "v_symbol": "parse_bearer_error",
+            "native_symbol": "contextserveroauth__parse_bearer_error"
+          },
+          {
+            "v_symbol": "parse_www_authenticate",
+            "native_symbol": "contextserveroauth__parse_www_authenticate"
+          },
+          {
+            "v_symbol": "split_whitespace",
+            "native_symbol": "contextserveroauth__split_whitespace"
+          },
+          {
+            "v_symbol": "parse_auth_params",
+            "native_symbol": "contextserveroauth__parse_auth_params"
+          },
+          {
+            "v_symbol": "rust_whitespace",
+            "native_symbol": "contextserveroauth__rust_whitespace"
+          },
+          {
+            "v_symbol": "trim_unicode",
+            "native_symbol": "contextserveroauth__trim_unicode"
+          },
+          {
+            "v_symbol": "unicode_lowercase",
+            "native_symbol": "contextserveroauth__unicode_lowercase"
+          },
+          {
+            "v_symbol": "unicode_sigma_is_final",
+            "native_symbol": "contextserveroauth__unicode_sigma_is_final"
+          },
+          {
+            "v_symbol": "unicode_case_mapping",
+            "native_symbol": "contextserveroauth__unicode_case_mapping"
+          },
+          {
+            "v_symbol": "unicode_in_ranges",
+            "native_symbol": "contextserveroauth__unicode_in_ranges"
+          },
+          {
+            "v_symbol": "protected_resource_metadata_urls",
+            "native_symbol": "contextserveroauth__protected_resource_metadata_urls"
+          },
+          {
+            "v_symbol": "auth_server_metadata_urls",
+            "native_symbol": "contextserveroauth__auth_server_metadata_urls"
+          },
+          {
+            "v_symbol": "canonical_server_uri",
+            "native_symbol": "contextserveroauth__canonical_server_uri"
+          },
+          {
+            "v_symbol": "select_scopes",
+            "native_symbol": "contextserveroauth__select_scopes"
+          },
+          {
+            "v_symbol": "determine_registration_strategy",
+            "native_symbol": "contextserveroauth__determine_registration_strategy"
+          },
+          {
+            "v_symbol": "PkceChallenge.str",
+            "native_symbol": "contextserveroauth__PkceChallenge__str"
+          },
+          {
+            "v_symbol": "generate_pkce_challenge",
+            "native_symbol": "contextserveroauth__generate_pkce_challenge"
+          },
+          {
+            "v_symbol": "pkce_from_random",
+            "native_symbol": "contextserveroauth__pkce_from_random"
+          },
+          {
+            "v_symbol": "build_authorization_url",
+            "native_symbol": "contextserveroauth__build_authorization_url"
+          },
+          {
+            "v_symbol": "form_encode",
+            "native_symbol": "contextserveroauth__form_encode"
+          },
+          {
+            "v_symbol": "form_body",
+            "native_symbol": "contextserveroauth__form_body"
+          },
+          {
+            "v_symbol": "TokenResponse.str",
+            "native_symbol": "contextserveroauth__TokenResponse__str"
+          },
+          {
+            "v_symbol": "display_optional",
+            "native_symbol": "contextserveroauth__display_optional"
+          },
+          {
+            "v_symbol": "into_tokens",
+            "native_symbol": "contextserveroauth__into_tokens"
+          },
+          {
+            "v_symbol": "OAuthTokenError.str",
+            "native_symbol": "contextserveroauth__OAuthTokenError__str"
+          },
+          {
+            "v_symbol": "OAuthTokenError.msg",
+            "native_symbol": "contextserveroauth__OAuthTokenError__msg"
+          },
+          {
+            "v_symbol": "OAuthTokenError.code",
+            "native_symbol": "contextserveroauth__OAuthTokenError__code"
+          },
+          {
+            "v_symbol": "token_exchange_params",
+            "native_symbol": "contextserveroauth__token_exchange_params"
+          },
+          {
+            "v_symbol": "token_refresh_params",
+            "native_symbol": "contextserveroauth__token_refresh_params"
+          },
+          {
+            "v_symbol": "dcr_registration_body",
+            "native_symbol": "contextserveroauth__dcr_registration_body"
+          },
+          {
+            "v_symbol": "encode_dcr_body",
+            "native_symbol": "contextserveroauth__encode_dcr_body"
+          },
+          {
+            "v_symbol": "json_quote",
+            "native_symbol": "contextserveroauth__json_quote"
+          },
+          {
+            "v_symbol": "json_strings",
+            "native_symbol": "contextserveroauth__json_strings"
+          },
+          {
+            "v_symbol": "fetch_protected_resource_metadata",
+            "native_symbol": "contextserveroauth__fetch_protected_resource_metadata"
+          },
+          {
+            "v_symbol": "protected_resource_candidates",
+            "native_symbol": "contextserveroauth__protected_resource_candidates"
+          },
+          {
+            "v_symbol": "same_origin",
+            "native_symbol": "contextserveroauth__same_origin"
+          },
+          {
+            "v_symbol": "fetch_auth_server_metadata",
+            "native_symbol": "contextserveroauth__fetch_auth_server_metadata"
+          },
+          {
+            "v_symbol": "discover",
+            "native_symbol": "contextserveroauth__discover"
+          },
+          {
+            "v_symbol": "resolve_client_registration",
+            "native_symbol": "contextserveroauth__resolve_client_registration"
+          },
+          {
+            "v_symbol": "perform_dcr",
+            "native_symbol": "contextserveroauth__perform_dcr"
+          },
+          {
+            "v_symbol": "exchange_code",
+            "native_symbol": "contextserveroauth__exchange_code"
+          },
+          {
+            "v_symbol": "refresh_tokens",
+            "native_symbol": "contextserveroauth__refresh_tokens"
+          },
+          {
+            "v_symbol": "post_token_request",
+            "native_symbol": "contextserveroauth__post_token_request"
+          },
+          {
+            "v_symbol": "form_body",
+            "native_symbol": "contextserveroauth__form_body"
+          },
+          {
+            "v_symbol": "OAuthCallback.str",
+            "native_symbol": "contextserveroauth__OAuthCallback__str"
+          },
+          {
+            "v_symbol": "parse_callback_query",
+            "native_symbol": "contextserveroauth__parse_callback_query"
+          },
+          {
+            "v_symbol": "start_callback_server",
+            "native_symbol": "contextserveroauth__start_callback_server"
+          },
+          {
+            "v_symbol": "CallbackFuture.poll",
+            "native_symbol": "contextserveroauth__CallbackFuture__poll"
+          },
+          {
+            "v_symbol": "release_callback",
+            "native_symbol": "contextserveroauth__release_callback"
+          },
+          {
+            "v_symbol": "CallbackFuture.drop",
+            "native_symbol": "contextserveroauth__CallbackFuture__drop"
+          },
+          {
+            "v_symbol": "fetch_json",
+            "native_symbol": "contextserveroauth__fetch_json"
+          },
+          {
+            "v_symbol": "send",
+            "native_symbol": "contextserveroauth__send"
+          },
+          {
+            "v_symbol": "read_body",
+            "native_symbol": "contextserveroauth__read_body"
+          },
+          {
+            "v_symbol": "decode",
+            "native_symbol": "contextserveroauth__decode"
+          },
+          {
+            "v_symbol": "new_provider",
+            "native_symbol": "contextserveroauth__new_provider"
+          },
+          {
+            "v_symbol": "access_token_is_expired",
+            "native_symbol": "contextserveroauth__access_token_is_expired"
+          },
+          {
+            "v_symbol": "McpOAuthTokenProvider.access_token",
+            "native_symbol": "contextserveroauth__McpOAuthTokenProvider__access_token"
+          },
+          {
+            "v_symbol": "McpOAuthTokenProvider.try_refresh",
+            "native_symbol": "contextserveroauth__McpOAuthTokenProvider__try_refresh"
+          }
+        ]
+      },
+      "behavior": {
+        "cases": 11,
+        "exit_code": 0,
+        "binary_sha256": "e925467c04c3d5f4a965dd39bdc4b9cfeb0bc4014329a758d66c0e99784c443b",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runtime_diagnostics": []
+      },
+      "ownership": {
+        "negative_fixtures_rejected_at_expected_line": 5,
+        "positive_control_compiled_and_executed": true,
+        "report": "docs/oauth_ownership_validation.json"
+      }
+    }
+  ],
+  "test_totals": {
+    "behavior_cases": 32,
+    "v_test_functions": 22,
+    "negative_ownership_fixtures": 15,
+    "positive_ownership_controls": 3
+  },
+  "source_sha256": {
+    "openlistener/behavior_test.v": "3b128ed7e62db1e8855e506ea043db161054739dc797bb26e1b081d83cc46aa2",
+    "openlistener/cli.v": "786b3b79db512b8ee6e56c41b0b3f4c4aa04b22bfdcafb6f804f8d8cd70aa277",
+    "openlistener/ownership.v": "5b77ce48e834e39ce3115746d9ce2bded68b0b95f8a672e6dabaf9b8dee1de7a",
+    "openlistener/ownership_fixtures/live_borrow.v.txt": "5c19fd801c1dd84c63cac260f8e59a93a03363cc118d67a32c43084b3bd9b510",
+    "openlistener/ownership_fixtures/positive.v.txt": "da9ee60346321b0bfd17763b7449ee12ca04f599e8ec244c096c6d2f14fc926c",
+    "openlistener/ownership_fixtures/raw_move.v.txt": "0678e01515c060a7abb0973717d58e6818272463029a5271f62d1725949539ef",
+    "openlistener/ownership_fixtures/receiver_alias.v.txt": "24dcb2a3a66da8db3a41d1d6c4eef721eb43c305e6a2ce122dde0136d236f82d",
+    "openlistener/ownership_fixtures/receiver_move.v.txt": "c14a1b4e04e2e044d2847cf7c211ee035761d81dcb06c32e3f20952fd0f32716",
+    "openlistener/ownership_fixtures/request_move.v.txt": "09270583d4dc6fdf1064727b0bf7fa1afb38a76f8c4fb8d93c1a6ab5d60f3378",
+    "openlistener/parse.v": "5604eca9a5ad938f778d6cc5787e556f6b289d839d6e2a6d1c5cee840bb0133d",
+    "openlistener/paths.v": "8f29841fc74e817582dff052ea33abe6e179f573cd917a5ae11880ad333457ad",
+    "openlistener/source_comments.v": "b2cf6d762270f1a7e9a50da3b5c4d86aaa8923906dc029f3a1ad5dce3feda8fc",
+    "openlistener/transport.v": "11c478c2739af1aa98f96092b4ce6edc887dc587ffb24c213c925004e722913b",
+    "openlistener/types.v": "469edf55452ec2daf1953acbbd46786042a26b69c5639ce5e20db4332d747763",
+    "openlistener/workspaces.v": "f2d9038a19ca7154c6cf21ce8f033560d7bc0e19a04fb860307d3df987474c7e",
+    "hyperlinks/behavior_test.v": "717f0e830621c04a1b9433621133b52639a201399be1d0bdf1fb6f045bfdcb7b",
+    "hyperlinks/core.v": "5722cc83190aa709c213391b5200ff4df545e07f2b26630561b5eb146cc56da9",
+    "hyperlinks/native.v": "12e93a82d43c73b347b920e4948f3b9afb80bd387f07768026cdda2e4a98787e",
+    "hyperlinks/ownership_fixtures/live_borrow.v.txt": "068017d2b9490a673314803fc6910807d48a80d84b66d8379a7d324d0831b615",
+    "hyperlinks/ownership_fixtures/match_move.v.txt": "31dd6e2853613743a859724677321711d224c6e1042e17347de31d0f77fc20a5",
+    "hyperlinks/ownership_fixtures/positive.v.txt": "2112472117cd9d01782ec9547ab791b0733d3e95bdc3439c4122515a022e92f3",
+    "hyperlinks/ownership_fixtures/reassign_borrow.v.txt": "97162e980c6be298b1bc7391f3d9e55095e93fce468213fd94f8367c8f5477fe",
+    "hyperlinks/ownership_fixtures/searches_move.v.txt": "dec0297542c5c4a861fb4974bae17c8ad4f66a4181e37d0b9c789841b85b13d6",
+    "hyperlinks/ownership_fixtures/term_move.v.txt": "e7c7014b98dfbef8bb5d1452bb69159784b6b7993f20d54f32f2d5a0bd0412cd",
+    "hyperlinks/path.v": "ca4bcf6d31a44fb41d03582cb9234c2adfb0ce374256b79548b9e2f50cb9082c",
+    "hyperlinks/regex.v": "c90d13ee17ca622418183bf472a59f184f8205f02178b8ab62c1d76260c27a3b",
+    "hyperlinks/source_comments.v": "427732c137ffa9fb993f7c4b359b12edb39ff5b4b131f31e0dff9b89b4548917",
+    "hyperlinks/types.v": "b5983c3d8f364d82d92b3537cbd493e39cc8a9f44042fa6928cc1ddf6889da7c",
+    "contextserveroauth/behavior_test.v": "511b56e8e0955a78851b3987dcfbfd7b47a5c3e5ac11ca54b0b1b873ded21525",
+    "contextserveroauth/callback.v": "42248b7f981d0018efea32f9643dc743d62c4adf30ebaca748224d30f5a4be2d",
+    "contextserveroauth/equality.v": "69f69c9b85172ec2e70f26754316dd89316352aa26c170a3f072f3b5b89c527d",
+    "contextserveroauth/logic.v": "aef6eae6724d1b8bc3d1521e7c91e2abbef420594b0fd4fac830df54afb4f10d",
+    "contextserveroauth/native.v": "cb4f438bd4e7ee7537a3eaa5fac29805b86bb011b83c2af691b6a7b5c37189e1",
+    "contextserveroauth/ownership_fixtures/callback_move.v.txt": "d58d05d47bdc45305c5831b4f94f0d557a16ca83d13c94c47a6b3e773239816c",
+    "contextserveroauth/ownership_fixtures/host_move.v.txt": "5837a14f3ba55f3df7086c5d18f9c62074d0b825df92f34c2c012f3ef282fe7f",
+    "contextserveroauth/ownership_fixtures/live_borrow.v.txt": "3da5e8e2cd872f597c66939bd5fc40f61310d7a068e87e21e8825b7904164198",
+    "contextserveroauth/ownership_fixtures/positive.v.txt": "66bc73b5ec39df91b97b44f0789f2b118e22f89e6df0977843664911bc791582",
+    "contextserveroauth/ownership_fixtures/provider_move.v.txt": "6c6ac7a1258ce67e9889a450ab194b81df0a05335bbd3c4f1c76f8a97c188714",
+    "contextserveroauth/ownership_fixtures/session_move.v.txt": "508c2d60a08e19cbbc7667bdaedf60411f6f5241ba0288fd67e75ce2f900dc93",
+    "contextserveroauth/provider.v": "9a2fe994d738f1da9a1ea884e0702c6372f128651826a14b1bfc81b43c0c70bb",
+    "contextserveroauth/redaction.v": "6629e9ad8fad5fa3194fcf6a916ffc030057f3e1f762e3c1ec2ca66ca4c19659",
+    "contextserveroauth/requests.v": "a464653bba77b7937c44615c388a9e327479306af518c676717c5b30189758ba",
+    "contextserveroauth/source_comments.v": "16a979f10de9eb82670bde311598dfbf88dbd2ad6a568e78bea7c2dc0ace4a95",
+    "contextserveroauth/types.v": "2e54b3cda75a65ac114fb9dd1f707e59c1b171785152ead18feadea21a86d3b6",
+    "contextserveroauth/unicode.v": "33a3eb47de76f0e8a94dc76427c9c080b265f4dac77a673cbedc7daeb97f9ff6"
+  },
+  "limits": [
+    "Missing editor, terminal, URL/regex, HTTP, JSON, callback, IPC, filesystem and persistence dependencies are typed native/sibling-module adapters, not a complete runnable Zed editor.",
+    "Tests use deterministic host fixtures and local examples; no live GUI, terminal, OAuth server, keychain or network integration was claimed.",
+    "The Rust inline test modules are excluded following top50.txt; production code and comments through each recorded boundary are audited.",
+    "The run uses -gc none and screens runtime diagnostic text, but was not instrumented with AddressSanitizer and is not a general heap-leak audit."
+  ]
+}

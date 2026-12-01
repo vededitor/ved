@@ -1,0 +1,1656 @@
+{
+  "source": "crates/context_server/src/oauth.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "contextserveroauth",
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "require_https_or_loopback",
+      "source_line": 39,
+      "end_line": 63,
+      "status": "translated",
+      "v_symbols": [
+        "require_https_or_loopback",
+        "ipv6_loopback"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "validate_oauth_url",
+      "source_line": 65,
+      "end_line": 129,
+      "status": "translated",
+      "v_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for OAuthClientRegistration",
+      "rust_name": "fmt",
+      "source_line": 163,
+      "end_line": 171,
+      "status": "translated",
+      "v_symbols": [
+        "OAuthClientRegistration.str",
+        "redacted_optional"
+      ],
+      "v_files": [
+        "contextserveroauth/redaction.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for OAuthTokens",
+      "rust_name": "fmt",
+      "source_line": 183,
+      "end_line": 192,
+      "status": "translated",
+      "v_symbols": [
+        "OAuthTokens.str",
+        "redacted_optional",
+        "display_expiry"
+      ],
+      "v_files": [
+        "contextserveroauth/redaction.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for OAuthSession",
+      "rust_name": "fmt",
+      "source_line": 218,
+      "end_line": 225,
+      "status": "translated",
+      "v_symbols": [
+        "OAuthSession.str"
+      ],
+      "v_files": [
+        "contextserveroauth/redaction.v"
+      ]
+    },
+    {
+      "rust_owner": "impl BearerError",
+      "rust_name": "parse",
+      "source_line": 243,
+      "end_line": 250,
+      "status": "translated",
+      "v_symbols": [
+        "parse_bearer_error"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_www_authenticate",
+      "source_line": 267,
+      "end_line": 314,
+      "status": "translated",
+      "v_symbols": [
+        "parse_www_authenticate",
+        "split_whitespace"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "parse_auth_params",
+      "source_line": 316,
+      "end_line": 381,
+      "status": "translated",
+      "v_symbols": [
+        "parse_auth_params",
+        "rust_whitespace",
+        "trim_unicode",
+        "unicode_lowercase",
+        "unicode_sigma_is_final",
+        "unicode_case_mapping",
+        "unicode_in_ranges"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v",
+        "contextserveroauth/unicode.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "protected_resource_metadata_urls",
+      "source_line": 383,
+      "end_line": 408,
+      "status": "translated",
+      "v_symbols": [
+        "protected_resource_metadata_urls"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "auth_server_metadata_urls",
+      "source_line": 410,
+      "end_line": 451,
+      "status": "translated",
+      "v_symbols": [
+        "auth_server_metadata_urls"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "canonical_server_uri",
+      "source_line": 453,
+      "end_line": 474,
+      "status": "translated",
+      "v_symbols": [
+        "canonical_server_uri"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "select_scopes",
+      "source_line": 476,
+      "end_line": 495,
+      "status": "translated",
+      "v_symbols": [
+        "select_scopes"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "determine_registration_strategy",
+      "source_line": 510,
+      "end_line": 526,
+      "status": "translated",
+      "v_symbols": [
+        "determine_registration_strategy"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for PkceChallenge",
+      "rust_name": "fmt",
+      "source_line": 538,
+      "end_line": 543,
+      "status": "translated",
+      "v_symbols": [
+        "PkceChallenge.str"
+      ],
+      "v_files": [
+        "contextserveroauth/redaction.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "generate_pkce_challenge",
+      "source_line": 546,
+      "end_line": 563,
+      "status": "translated",
+      "v_symbols": [
+        "generate_pkce_challenge",
+        "pkce_from_random"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_authorization_url",
+      "source_line": 565,
+      "end_line": 592,
+      "status": "translated",
+      "v_symbols": [
+        "build_authorization_url",
+        "form_encode",
+        "form_body"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for TokenResponse",
+      "rust_name": "fmt",
+      "source_line": 609,
+      "end_line": 619,
+      "status": "translated",
+      "v_symbols": [
+        "TokenResponse.str",
+        "display_optional"
+      ],
+      "v_files": [
+        "contextserveroauth/redaction.v"
+      ]
+    },
+    {
+      "rust_owner": "impl TokenResponse",
+      "rust_name": "into_tokens",
+      "source_line": 623,
+      "end_line": 633,
+      "status": "translated",
+      "v_symbols": [
+        "into_tokens"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::fmt::Display for OAuthTokenError",
+      "rust_name": "fmt",
+      "source_line": 645,
+      "end_line": 651,
+      "status": "translated",
+      "v_symbols": [
+        "OAuthTokenError.str",
+        "OAuthTokenError.msg",
+        "OAuthTokenError.code"
+      ],
+      "v_files": [
+        "contextserveroauth/redaction.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "token_exchange_params",
+      "source_line": 656,
+      "end_line": 677,
+      "status": "translated",
+      "v_symbols": [
+        "token_exchange_params"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "token_refresh_params",
+      "source_line": 679,
+      "end_line": 696,
+      "status": "translated",
+      "v_symbols": [
+        "token_refresh_params"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "dcr_registration_body",
+      "source_line": 710,
+      "end_line": 743,
+      "status": "translated",
+      "v_symbols": [
+        "dcr_registration_body",
+        "encode_dcr_body",
+        "json_quote",
+        "json_strings"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "fetch_protected_resource_metadata",
+      "source_line": 745,
+      "end_line": 811,
+      "status": "translated",
+      "v_symbols": [
+        "fetch_protected_resource_metadata",
+        "protected_resource_candidates",
+        "same_origin"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "fetch_auth_server_metadata",
+      "source_line": 813,
+      "end_line": 861,
+      "status": "translated",
+      "v_symbols": [
+        "fetch_auth_server_metadata"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "discover",
+      "source_line": 863,
+      "end_line": 895,
+      "status": "translated",
+      "v_symbols": [
+        "discover"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_client_registration",
+      "source_line": 897,
+      "end_line": 931,
+      "status": "translated",
+      "v_symbols": [
+        "resolve_client_registration"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "perform_dcr",
+      "source_line": 933,
+      "end_line": 980,
+      "status": "translated",
+      "v_symbols": [
+        "perform_dcr"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "exchange_code",
+      "source_line": 982,
+      "end_line": 1004,
+      "status": "translated",
+      "v_symbols": [
+        "exchange_code"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "refresh_tokens",
+      "source_line": 1006,
+      "end_line": 1017,
+      "status": "translated",
+      "v_symbols": [
+        "refresh_tokens"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "post_token_request",
+      "source_line": 1019,
+      "end_line": 1061,
+      "status": "translated",
+      "v_symbols": [
+        "post_token_request",
+        "form_body"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v",
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for OAuthCallback",
+      "rust_name": "fmt",
+      "source_line": 1072,
+      "end_line": 1077,
+      "status": "translated",
+      "v_symbols": [
+        "OAuthCallback.str"
+      ],
+      "v_files": [
+        "contextserveroauth/redaction.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OAuthCallback",
+      "rust_name": "parse_query",
+      "source_line": 1081,
+      "end_line": 1089,
+      "status": "translated",
+      "v_symbols": [
+        "parse_callback_query"
+      ],
+      "v_files": [
+        "contextserveroauth/callback.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "start_callback_server",
+      "source_line": 1092,
+      "end_line": 1122,
+      "status": "translated",
+      "v_symbols": [
+        "start_callback_server",
+        "CallbackFuture.poll",
+        "release_callback",
+        "CallbackFuture.drop"
+      ],
+      "v_files": [
+        "contextserveroauth/callback.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "fetch_json",
+      "source_line": 1124,
+      "end_line": 1147,
+      "status": "translated",
+      "v_symbols": [
+        "fetch_json",
+        "send",
+        "read_body",
+        "decode"
+      ],
+      "v_files": [
+        "contextserveroauth/native.v",
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "rust_owner": "pub trait OAuthTokenProvider: Send + Sync",
+      "rust_name": "access_token",
+      "source_line": 1194,
+      "end_line": 1195,
+      "status": "translated",
+      "v_symbols": [
+        "OAuthTokenProvider.access_token"
+      ],
+      "v_files": [
+        "contextserveroauth/types.v"
+      ],
+      "mapping_kind": "interface_declaration"
+    },
+    {
+      "rust_owner": "pub trait OAuthTokenProvider: Send + Sync",
+      "rust_name": "try_refresh",
+      "source_line": 1197,
+      "end_line": 1199,
+      "status": "translated",
+      "v_symbols": [
+        "OAuthTokenProvider.try_refresh"
+      ],
+      "v_files": [
+        "contextserveroauth/types.v"
+      ],
+      "mapping_kind": "interface_declaration"
+    },
+    {
+      "rust_owner": "impl McpOAuthTokenProvider",
+      "rust_name": "new",
+      "source_line": 1213,
+      "end_line": 1223,
+      "status": "translated",
+      "v_symbols": [
+        "new_provider"
+      ],
+      "v_files": [
+        "contextserveroauth/provider.v"
+      ]
+    },
+    {
+      "rust_owner": "impl McpOAuthTokenProvider",
+      "rust_name": "access_token_is_expired",
+      "source_line": 1225,
+      "end_line": 1231,
+      "status": "translated",
+      "v_symbols": [
+        "access_token_is_expired"
+      ],
+      "v_files": [
+        "contextserveroauth/provider.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OAuthTokenProvider for McpOAuthTokenProvider",
+      "rust_name": "access_token",
+      "source_line": 1236,
+      "end_line": 1242,
+      "status": "translated",
+      "v_symbols": [
+        "McpOAuthTokenProvider.access_token"
+      ],
+      "v_files": [
+        "contextserveroauth/provider.v"
+      ]
+    },
+    {
+      "rust_owner": "impl OAuthTokenProvider for McpOAuthTokenProvider",
+      "rust_name": "try_refresh",
+      "source_line": 1244,
+      "end_line": 1292,
+      "status": "translated",
+      "v_symbols": [
+        "McpOAuthTokenProvider.try_refresh"
+      ],
+      "v_files": [
+        "contextserveroauth/provider.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 58,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "require_https_or_loopback",
+        "ipv6_loopback"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 84,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 99,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 107,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 115,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "validate_oauth_url",
+        "blocked_ipv4",
+        "ipv4_text"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 281,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "parse_www_authenticate",
+        "split_whitespace"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 299,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "parse_www_authenticate",
+        "split_whitespace"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 391,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "protected_resource_metadata_urls"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 395,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "protected_resource_metadata_urls"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 403,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "protected_resource_metadata_urls"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 417,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "auth_server_metadata_urls"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 422,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "auth_server_metadata_urls"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 428,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "auth_server_metadata_urls"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 434,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "auth_server_metadata_urls"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 442,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "auth_server_metadata_urls"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 445,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "auth_server_metadata_urls"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 461,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "canonical_server_uri"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 467,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "canonical_server_uri"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 646,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "OAuthTokenError.str",
+        "OAuthTokenError.msg",
+        "OAuthTokenError.code"
+      ],
+      "v_files": [
+        "contextserveroauth/redaction.v"
+      ]
+    },
+    {
+      "source_line": 648,
+      "rust_name": "write!",
+      "status": "translated",
+      "v_symbols": [
+        "OAuthTokenError.str",
+        "OAuthTokenError.msg",
+        "OAuthTokenError.code"
+      ],
+      "v_files": [
+        "contextserveroauth/redaction.v"
+      ]
+    },
+    {
+      "source_line": 665,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "token_exchange_params"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 686,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "token_refresh_params"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 727,
+      "rust_name": "serde_json::json!",
+      "status": "translated",
+      "v_symbols": [
+        "dcr_registration_body",
+        "encode_dcr_body",
+        "json_quote",
+        "json_strings"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 762,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "fetch_protected_resource_metadata",
+        "protected_resource_candidates",
+        "same_origin"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 771,
+      "rust_name": "log::warn!",
+      "status": "translated",
+      "v_symbols": [
+        "fetch_protected_resource_metadata",
+        "protected_resource_candidates",
+        "same_origin"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 786,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "fetch_protected_resource_metadata",
+        "protected_resource_candidates",
+        "same_origin"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 798,
+      "rust_name": "log::debug!",
+      "status": "translated",
+      "v_symbols": [
+        "fetch_protected_resource_metadata",
+        "protected_resource_candidates",
+        "same_origin"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 807,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "fetch_protected_resource_metadata",
+        "protected_resource_candidates",
+        "same_origin"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 827,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "fetch_auth_server_metadata"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 839,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "fetch_auth_server_metadata"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 842,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "fetch_auth_server_metadata"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 852,
+      "rust_name": "log::debug!",
+      "status": "translated",
+      "v_symbols": [
+        "fetch_auth_server_metadata"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 857,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "fetch_auth_server_metadata"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 877,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "discover"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 884,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "discover"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 885,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "discover"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 928,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "resolve_client_registration"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 960,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "perform_dcr"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 1048,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "post_token_request",
+        "form_body"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v",
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 1115,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "start_callback_server",
+        "CallbackFuture.poll",
+        "release_callback",
+        "CallbackFuture.drop"
+      ],
+      "v_files": [
+        "contextserveroauth/callback.v"
+      ]
+    },
+    {
+      "source_line": 1141,
+      "rust_name": "bail!",
+      "status": "translated",
+      "v_symbols": [
+        "fetch_json",
+        "send",
+        "read_body",
+        "decode"
+      ],
+      "v_files": [
+        "contextserveroauth/native.v",
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 1146,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "fetch_json",
+        "send",
+        "read_body",
+        "decode"
+      ],
+      "v_files": [
+        "contextserveroauth/native.v",
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 1288,
+      "rust_name": "log::warn!",
+      "status": "translated",
+      "v_symbols": [
+        "McpOAuthTokenProvider.try_refresh"
+      ],
+      "v_files": [
+        "contextserveroauth/provider.v"
+      ]
+    }
+  ],
+  "closures": [
+    {
+      "source_line": 168,
+      "source_parameters": "|_|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "OAuthClientRegistration.str",
+        "redacted_optional"
+      ],
+      "v_files": [
+        "contextserveroauth/redaction.v"
+      ]
+    },
+    {
+      "source_line": 188,
+      "source_parameters": "|_|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "OAuthTokens.str",
+        "redacted_optional",
+        "display_expiry"
+      ],
+      "v_files": [
+        "contextserveroauth/redaction.v"
+      ]
+    },
+    {
+      "source_line": 297,
+      "source_parameters": "|v|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "parse_www_authenticate",
+        "split_whitespace"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 299,
+      "source_parameters": "|e|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "parse_www_authenticate",
+        "split_whitespace"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 303,
+      "source_parameters": "|v|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "parse_www_authenticate",
+        "split_whitespace"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 305,
+      "source_parameters": "|v|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "parse_www_authenticate",
+        "split_whitespace"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 324,
+      "source_parameters": "|c: char|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "parse_auth_params",
+        "rust_whitespace",
+        "trim_unicode",
+        "unicode_lowercase",
+        "unicode_sigma_is_final",
+        "unicode_case_mapping",
+        "unicode_in_ranges"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v",
+        "contextserveroauth/unicode.v"
+      ]
+    },
+    {
+      "source_line": 369,
+      "source_parameters": "|c: char|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "parse_auth_params",
+        "rust_whitespace",
+        "trim_unicode",
+        "unicode_lowercase",
+        "unicode_sigma_is_final",
+        "unicode_case_mapping",
+        "unicode_in_ranges"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v",
+        "contextserveroauth/unicode.v"
+      ]
+    },
+    {
+      "source_line": 614,
+      "source_parameters": "|_|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "TokenResponse.str",
+        "display_optional"
+      ],
+      "v_files": [
+        "contextserveroauth/redaction.v"
+      ]
+    },
+    {
+      "source_line": 627,
+      "source_parameters": "|secs|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "into_tokens"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 722,
+      "source_parameters": "|gt|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "dcr_registration_body",
+        "encode_dcr_body",
+        "json_quote",
+        "json_strings"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 722,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "dcr_registration_body",
+        "encode_dcr_body",
+        "json_quote",
+        "json_strings"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v"
+      ]
+    },
+    {
+      "source_line": 792,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "fetch_protected_resource_metadata",
+        "protected_resource_candidates",
+        "same_origin"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 824,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "fetch_auth_server_metadata"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 839,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "fetch_auth_server_metadata"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 842,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "fetch_auth_server_metadata"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 877,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "discover"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 883,
+      "source_parameters": "|m|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "discover"
+      ],
+      "v_files": [
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 1028,
+      "source_parameters": "|(k, v)|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "post_token_request",
+        "form_body"
+      ],
+      "v_files": [
+        "contextserveroauth/logic.v",
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 1146,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "fetch_json",
+        "send",
+        "read_body",
+        "decode"
+      ],
+      "v_files": [
+        "contextserveroauth/native.v",
+        "contextserveroauth/requests.v"
+      ]
+    },
+    {
+      "source_line": 1226,
+      "source_parameters": "|expires_at|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "access_token_is_expired"
+      ],
+      "v_files": [
+        "contextserveroauth/provider.v"
+      ]
+    },
+    {
+      "source_line": 1229,
+      "source_parameters": "|now_with_buffer|",
+      "status": "translated",
+      "ownership": "Synchronous borrowed closure becomes a local branch/loop/helper; returned strings and collections own independent storage.",
+      "v_symbols": [
+        "access_token_is_expired"
+      ],
+      "v_files": [
+        "contextserveroauth/provider.v"
+      ]
+    }
+  ],
+  "derives": [
+    {
+      "source_line": 133,
+      "rust_type": "ProtectedResourceMetadata",
+      "rust_derives": [
+        "Debug",
+        "Clone",
+        "Serialize",
+        "Deserialize"
+      ],
+      "status": "translated",
+      "v_symbols": [],
+      "v_files": [
+        "contextserveroauth/types.v",
+        "contextserveroauth/redaction.v"
+      ],
+      "adaptation": "V IClone derives independent owning copies; scalar enums/option records retain value equality. Serde decode/encode is an explicit typed native dependency; secret-bearing Debug implementations are custom redacted str methods."
+    },
+    {
+      "source_line": 142,
+      "rust_type": "AuthServerMetadata",
+      "rust_derives": [
+        "Debug",
+        "Clone",
+        "Serialize",
+        "Deserialize"
+      ],
+      "status": "translated",
+      "v_symbols": [],
+      "v_files": [
+        "contextserveroauth/types.v",
+        "contextserveroauth/redaction.v"
+      ],
+      "adaptation": "V IClone derives independent owning copies; scalar enums/option records retain value equality. Serde decode/encode is an explicit typed native dependency; secret-bearing Debug implementations are custom redacted str methods."
+    },
+    {
+      "source_line": 155,
+      "rust_type": "OAuthClientRegistration",
+      "rust_derives": [
+        "Clone",
+        "Serialize",
+        "Deserialize"
+      ],
+      "status": "translated",
+      "v_symbols": [],
+      "v_files": [
+        "contextserveroauth/types.v",
+        "contextserveroauth/redaction.v"
+      ],
+      "adaptation": "V IClone derives independent owning copies; scalar enums/option records retain value equality. Serde decode/encode is an explicit typed native dependency; secret-bearing Debug implementations are custom redacted str methods."
+    },
+    {
+      "source_line": 175,
+      "rust_type": "OAuthTokens",
+      "rust_derives": [
+        "Clone",
+        "Serialize",
+        "Deserialize"
+      ],
+      "status": "translated",
+      "v_symbols": [],
+      "v_files": [
+        "contextserveroauth/types.v",
+        "contextserveroauth/redaction.v"
+      ],
+      "adaptation": "V IClone derives independent owning copies; scalar enums/option records retain value equality. Serde decode/encode is an explicit typed native dependency; secret-bearing Debug implementations are custom redacted str methods."
+    },
+    {
+      "source_line": 197,
+      "rust_type": "OAuthDiscovery",
+      "rust_derives": [
+        "Debug",
+        "Clone",
+        "Serialize",
+        "Deserialize"
+      ],
+      "status": "translated",
+      "v_symbols": [],
+      "v_files": [
+        "contextserveroauth/types.v",
+        "contextserveroauth/redaction.v"
+      ],
+      "adaptation": "V IClone derives independent owning copies; scalar enums/option records retain value equality. Serde decode/encode is an explicit typed native dependency; secret-bearing Debug implementations are custom redacted str methods."
+    },
+    {
+      "source_line": 209,
+      "rust_type": "OAuthSession",
+      "rust_derives": [
+        "Clone",
+        "Serialize",
+        "Deserialize"
+      ],
+      "status": "translated",
+      "v_symbols": [],
+      "v_files": [
+        "contextserveroauth/types.v",
+        "contextserveroauth/redaction.v"
+      ],
+      "adaptation": "V IClone derives independent owning copies; scalar enums/option records retain value equality. Serde decode/encode is an explicit typed native dependency; secret-bearing Debug implementations are custom redacted str methods."
+    },
+    {
+      "source_line": 229,
+      "rust_type": "BearerError",
+      "rust_derives": [
+        "Debug",
+        "Clone",
+        "Copy",
+        "PartialEq",
+        "Eq"
+      ],
+      "status": "translated",
+      "v_symbols": [],
+      "v_files": [
+        "contextserveroauth/types.v",
+        "contextserveroauth/redaction.v"
+      ],
+      "adaptation": "V IClone derives independent owning copies; scalar enums/option records retain value equality. Serde decode/encode is an explicit typed native dependency; secret-bearing Debug implementations are custom redacted str methods."
+    },
+    {
+      "source_line": 258,
+      "rust_type": "WwwAuthenticate",
+      "rust_derives": [
+        "Debug",
+        "Clone",
+        "PartialEq",
+        "Eq"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "www_authenticate_equal"
+      ],
+      "v_files": [
+        "contextserveroauth/types.v",
+        "contextserveroauth/redaction.v",
+        "contextserveroauth/equality.v"
+      ],
+      "adaptation": "V IClone derives independent owning copies; scalar enums/option records retain value equality. Serde decode/encode is an explicit typed native dependency; secret-bearing Debug implementations are custom redacted str methods."
+    },
+    {
+      "source_line": 500,
+      "rust_type": "ClientRegistrationStrategy",
+      "rust_derives": [
+        "Debug",
+        "Clone",
+        "PartialEq",
+        "Eq"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "registration_strategy_equal"
+      ],
+      "v_files": [
+        "contextserveroauth/types.v",
+        "contextserveroauth/redaction.v",
+        "contextserveroauth/equality.v"
+      ],
+      "adaptation": "V IClone derives independent owning copies; scalar enums/option records retain value equality. Serde decode/encode is an explicit typed native dependency; secret-bearing Debug implementations are custom redacted str methods."
+    },
+    {
+      "source_line": 531,
+      "rust_type": "PkceChallenge",
+      "rust_derives": [
+        "Clone"
+      ],
+      "status": "translated",
+      "v_symbols": [],
+      "v_files": [
+        "contextserveroauth/types.v",
+        "contextserveroauth/redaction.v"
+      ],
+      "adaptation": "V IClone derives independent owning copies; scalar enums/option records retain value equality. Serde decode/encode is an explicit typed native dependency; secret-bearing Debug implementations are custom redacted str methods."
+    },
+    {
+      "source_line": 597,
+      "rust_type": "TokenResponse",
+      "rust_derives": [
+        "Deserialize"
+      ],
+      "status": "translated",
+      "v_symbols": [],
+      "v_files": [
+        "contextserveroauth/types.v",
+        "contextserveroauth/redaction.v"
+      ],
+      "adaptation": "V IClone derives independent owning copies; scalar enums/option records retain value equality. Serde decode/encode is an explicit typed native dependency; secret-bearing Debug implementations are custom redacted str methods."
+    },
+    {
+      "source_line": 637,
+      "rust_type": "OAuthTokenError",
+      "rust_derives": [
+        "Debug",
+        "Deserialize",
+        "PartialEq"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "token_error_equal"
+      ],
+      "v_files": [
+        "contextserveroauth/types.v",
+        "contextserveroauth/redaction.v",
+        "contextserveroauth/equality.v"
+      ],
+      "adaptation": "V IClone derives independent owning copies; scalar enums/option records retain value equality. Serde decode/encode is an explicit typed native dependency; secret-bearing Debug implementations are custom redacted str methods."
+    },
+    {
+      "source_line": 1151,
+      "rust_type": "ProtectedResourceMetadataResponse",
+      "rust_derives": [
+        "Debug",
+        "Deserialize"
+      ],
+      "status": "translated",
+      "v_symbols": [],
+      "v_files": [
+        "contextserveroauth/types.v",
+        "contextserveroauth/redaction.v"
+      ],
+      "adaptation": "V IClone derives independent owning copies; scalar enums/option records retain value equality. Serde decode/encode is an explicit typed native dependency; secret-bearing Debug implementations are custom redacted str methods."
+    },
+    {
+      "source_line": 1161,
+      "rust_type": "AuthServerMetadataResponse",
+      "rust_derives": [
+        "Debug",
+        "Deserialize"
+      ],
+      "status": "translated",
+      "v_symbols": [],
+      "v_files": [
+        "contextserveroauth/types.v",
+        "contextserveroauth/redaction.v"
+      ],
+      "adaptation": "V IClone derives independent owning copies; scalar enums/option records retain value equality. Serde decode/encode is an explicit typed native dependency; secret-bearing Debug implementations are custom redacted str methods."
+    },
+    {
+      "source_line": 1181,
+      "rust_type": "DcrResponse",
+      "rust_derives": [
+        "Debug",
+        "Deserialize"
+      ],
+      "status": "translated",
+      "v_symbols": [],
+      "v_files": [
+        "contextserveroauth/types.v",
+        "contextserveroauth/redaction.v"
+      ],
+      "adaptation": "V IClone derives independent owning copies; scalar enums/option records retain value equality. Serde decode/encode is an explicit typed native dependency; secret-bearing Debug implementations are custom redacted str methods."
+    }
+  ],
+  "async_blocks": [
+    {
+      "source_line": 1108,
+      "async_move": true,
+      "status": "translated",
+      "ownership": "CallbackFuture owns its receiver ID and a strong Host Arc lease. poll maps ready, inner error, and channel shutdown; Drop closes the receiver once and then releases the host.",
+      "v_symbols": [
+        "start_callback_server",
+        "CallbackFuture.poll",
+        "CallbackFuture.drop"
+      ],
+      "v_files": [
+        "contextserveroauth/callback.v"
+      ]
+    }
+  ],
+  "ownership_adaptations": {
+    "mode": "Unmodified V -ownership; no unsafe or ownership bypasses.",
+    "borrows": "Read-only inputs use explicit & references; returned strings, URL snapshots, metadata, token/session records are owning values with IClone.",
+    "shared": "Host and McpOAuthTokenProvider own real sync.arc.Arc control blocks; provider data uses shared locks. Last-drop releases native service and sender resources.",
+    "await": "HTTP adapter calls block until each native await resolves. Source ordering, fallback and errors remain local; no synthetic successful HTTP result. Provider lock is released across HTTP refresh.",
+    "callback": "Unique CallbackFuture cannot be cloned; it retains the service during native callback wait and cancels on drop.",
+    "secrets": "All seven source-specific Debug/Display impls have explicit translated methods; tokens, refresh tokens, client secrets, verifier, code and state retain redaction."
+  }
+}

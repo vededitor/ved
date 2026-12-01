@@ -1,0 +1,24 @@
+module main
+import openlistener
+fn released(_ u64) {}
+fn weak_owner() openlistener.WeakNative {
+	owner := openlistener.new_native(7, released)
+	clone := owner.clone()
+	assert openlistener.native_count(&owner) == 2
+	assert clone.id == owner.id
+	return owner.downgrade()
+}
+fn main() {
+	request := openlistener.RawOpenRequest{urls: ['zed://open'.to_owned()]}
+	openlistener.consume_raw(request.clone())
+	assert request.urls[0] == 'zed://open'
+	weak := weak_owner()
+	assert weak.upgrade().len == 0
+	listener, initial_receiver := openlistener.new_listener()
+	mut receiver := initial_receiver
+	clone := listener.clone()
+	clone.open(request.clone())
+	message := receiver.receive()
+	assert message.message.raw.urls[0] == 'zed://open'
+	println('openlistener ownership: move-safe clones, live borrows, unique receiver, Arc/Weak expiration passed')
+}

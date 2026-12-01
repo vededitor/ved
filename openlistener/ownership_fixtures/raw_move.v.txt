@@ -1,0 +1,7 @@
+module main
+import openlistener
+fn main() {
+	request := openlistener.RawOpenRequest{urls: ['zed://open'.to_owned()]}
+	openlistener.consume_raw(request)
+	println(request.urls.len) // expected ownership error: use of moved value
+}

@@ -1,0 +1,8 @@
+module main
+import contextserveroauth as oauth
+fn main() {
+	session := oauth.OAuthSession{tokens: oauth.OAuthTokens{access_token: 'token'.to_owned()}}
+	borrowed := &session
+	oauth.consume_session(session) // expected ownership error: borrowed
+	println(borrowed.tokens.access_token.len)
+}

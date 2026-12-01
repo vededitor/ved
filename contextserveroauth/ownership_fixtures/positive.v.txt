@@ -1,0 +1,14 @@
+module main
+import contextserveroauth as oauth
+fn hold(host oauth.Host) { assert oauth.host_count(&host) == 2 }
+fn main() {
+	host := oauth.new_host(1, oauth.NativeApi{})
+	hold(host.clone())
+	assert oauth.host_count(&host) == 1
+	session := oauth.OAuthSession{tokens: oauth.OAuthTokens{access_token: 'token'.to_owned()}}
+	oauth.consume_session(session.clone())
+	assert session.tokens.access_token == 'token'
+	provider := oauth.new_provider(session.clone(), host.clone(), []u64{})
+	assert provider.access_token().value == 'token'
+	println('OAuth ownership positive control passed')
+}

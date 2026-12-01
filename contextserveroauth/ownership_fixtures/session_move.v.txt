@@ -1,0 +1,7 @@
+module main
+import contextserveroauth as oauth
+fn main() {
+	session := oauth.OAuthSession{tokens: oauth.OAuthTokens{access_token: 'token'.to_owned()}}
+	oauth.consume_session(session)
+	println(session.tokens.access_token.len) // expected ownership error: moved
+}

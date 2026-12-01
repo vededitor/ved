@@ -518,5 +518,11 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('editorgit','editor_git','git.rs',146,3255,minimum_macros=20),
         check('semantictokens','semantic_tokens_translation_map.json','semantic_tokens_source_inventory.json',expected_production_count=13),
         check_ranked_comments_and_macros('semantictokens','semantic_tokens','semantic_tokens.rs',3,507,minimum_macros=8),
+        check('openlistener','open_listener_translation_map.json','open_listener_source_inventory.json',expected_production_count=25),
+        check_ranked_comments_and_macros('openlistener','open_listener','open_listener.rs',43,1163,minimum_macros=36),
+        check('hyperlinks','hyperlinks_translation_map.json','hyperlinks_source_inventory.json',expected_production_count=11),
+        check_ranked_comments_and_macros('hyperlinks','hyperlinks','hyperlinks.rs',28,481,minimum_macros=9),
+        check('contextserveroauth','oauth_translation_map.json','oauth_source_inventory.json',expected_production_count=40),
+        check_ranked_comments_and_macros('contextserveroauth','oauth','oauth.rs',201,1294,minimum_macros=43),
     ]
     sys.exit(0 if all(results) else 1)
