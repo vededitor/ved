@@ -1,0 +1,261 @@
+{
+  "module": "semantictokens",
+  "rank": 92,
+  "status": "passed",
+  "recorded_at_utc": "2026-12-01T07:18:00.203606+00:00",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_git_blob": "34f955760da5f3fcc54ecc405da1b9cd85b32b36",
+  "source_sha256": "994bd60433d9dfcda697641cf8deb751c8a6d439ac909da75adca64040ee0f5a",
+  "coverage": {
+    "production_bodies": 13,
+    "excluded_cfg_test_helpers": 1,
+    "production_comments": 3,
+    "production_macros": 8,
+    "closures": 43,
+    "separate_async_blocks": 1
+  },
+  "changes": [
+    "Modifier-name lookup borrows &string, retaining the caller-owned name; positive ownership control reuses it.",
+    "All three source precedence comments are colocated with the translated base calculation and the recorder enforces their position.",
+    "The ownership checker records the compiler actually used, including PATH-resolved binaries; old validation and freeze records remain historical."
+  ],
+  "checks": {
+    "pinned_source_identity": "passed",
+    "production_declaration_inventory": "passed",
+    "comments_and_macros": "passed",
+    "shell_syntax": "passed",
+    "diff_whitespace": "passed",
+    "ownership_native_library": "passed",
+    "behavior": "passed",
+    "ownership_fixtures": "passed",
+    "asan": "passed",
+    "formatter": {
+      "status": "passed",
+      "command": "../v/v fmt -verify semantictokens/style.v",
+      "exit_code": 0,
+      "scope": "Touched production V file"
+    },
+    "combined_example": "passed"
+  },
+  "files_sha256": {
+    "scripts/check_semantic_tokens_ownership.sh": "0caf98e6285444d998845c67ef2928a6ef3d41749acc0304465b3f5746f434f3",
+    "scripts/record_semantic_tokens_translation.py": "783fc360aff7fc50393f2d7240a35f857fac2aab88667abda6e2355a1374ef3b",
+    "scripts/test_semantic_tokens.sh": "2c216185dfcc6a4ea7283e0b474cf2b51119a2d73137d6d8bda580ddea6b38fe",
+    "semantictokens/behavior_test.v": "82372c7b405e334e20424b8c4c8b8c986eb87d9bb03ecb741f50c2bec3748987",
+    "semantictokens/ownership.v": "3c3a3b373c20eba6d144da2a16369f2cdf91d664f4109665fb07ae54b5747806",
+    "semantictokens/ownership_fixtures/editor_move.v.txt": "4f3be9f0e6e368d92c5cfb29bd111a6fd7190265c99571e02ff4d071e743e3dd",
+    "semantictokens/ownership_fixtures/live_borrow.v.txt": "89952b9267aa2ef61ad26a54a8cb3d773c0f86ca043eac47970d1e96f18a2175",
+    "semantictokens/ownership_fixtures/native_move.v.txt": "7abf56c52f768bc8c3b2ce1095782d8f98111607740df17bbd9f53691eab710f",
+    "semantictokens/ownership_fixtures/positive.v.txt": "28f87d728b36d8bf13af167acdc136ffecfb51393c267ffaf7c4868e3ea2cc51",
+    "semantictokens/ownership_fixtures/reassign_borrow.v.txt": "dc86efc5939965b263b7cfea0479269151da81356ce492cd0e5c55bfb3a790d1",
+    "semantictokens/ownership_fixtures/state_move.v.txt": "0efe0790f376c8f7c73d7514bc6dfd509128e10d153633044f6a6e8a22be0236",
+    "semantictokens/ownership_fixtures/tokens_move.v.txt": "149f54e3b4ef736b3301acf7d9af12fa8e936b7f68ab4516e4a4695c477dc09f",
+    "semantictokens/refresh.v": "cf80e7c3239f20958d7f11987f864e73942ec1ffac91af8cd3c1772813f0f4e2",
+    "semantictokens/source_comments.v": "5dd36ce1b2029636a77d1ad18f03796a8621cadc86088720cf11b3fab46a1372",
+    "semantictokens/state.v": "35a47d40a0406c8110064311a6813a86f200b8dc097c29fa172fb38549496b9b",
+    "semantictokens/style.v": "506a978b922295f5ba1f04b784368fe7e746b106146141368a5a443ceeb9d98d",
+    "semantictokens/types.v": "c8ef120400cf24bb682d91997627b41bec8ce0d59166bd396eb84f2d4c9491f1"
+  },
+  "historical_baseline": [
+    "docs/semantic_tokens_validation.json",
+    "docs/semantic_tokens_freeze.json"
+  ],
+  "limits": [
+    "Live GPUI, LSP and project services require the documented owning host adapters.",
+    "Behavior fixtures model genuine sibling-module leaves; they do not run a complete editor or language server.",
+    "Native release counters and AddressSanitizer invalid-access checks do not constitute a general heap leak audit."
+  ],
+  "compiler": {
+    "source_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+    "path": "../v/v_ownership",
+    "sha256": "00d0c6b6e32dd45d90eb9aed3173d2650e551d06c38c38cb8d928b51a7f2373c",
+    "version_query": null,
+    "version_query_exit_code": 1,
+    "ownership_document_sha256": "a4529731125578331ba9428c4a22691b96b7f1a70f6bd4c8292948a717bbf1fd",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel"
+    ]
+  },
+  "behavior": {
+    "binary": "build/semantic_tokens/behavior",
+    "binary_sha256": "0dbfcdab283b0e4e8cfcae9a092a0b568ad9732aa21d96d8b7ed9626d7531859",
+    "log": "build/semantic_tokens/behavior.log",
+    "log_sha256": "61a15529a521b173e6484a7bc7c17ae2e4de8c08147bcf398abcc4a0f4949ec4",
+    "exit_code": 0,
+    "output": "semantictokens: 12 cases; 157 native acquisitions / 157 final releases\n",
+    "cases": 12,
+    "native_acquisitions": 157,
+    "native_final_releases": 157
+  },
+  "ownership": {
+    "negative_fixture_count": 6,
+    "report": "docs/semantic_tokens_ownership_validation.json",
+    "negative_fixtures": [
+      {
+        "columns": [
+          10
+        ],
+        "fixture": "semantictokens/ownership_fixtures/native_move.v.txt",
+        "diagnostic_file": "build/semantic_tokens/ownership/native_move.v",
+        "line": 7,
+        "column": 10,
+        "expected": "use of moved value",
+        "exit_code": 1,
+        "verified": true,
+        "source_sha256": "7abf56c52f768bc8c3b2ce1095782d8f98111607740df17bbd9f53691eab710f",
+        "log_sha256": "90c13e594bdf1ae1b703525f8c89f3a71b70f637c5de4b00f0e9ae17132118fc"
+      },
+      {
+        "columns": [
+          10
+        ],
+        "fixture": "semantictokens/ownership_fixtures/state_move.v.txt",
+        "diagnostic_file": "build/semantic_tokens/ownership/state_move.v",
+        "line": 6,
+        "column": 10,
+        "expected": "use of moved value",
+        "exit_code": 1,
+        "verified": true,
+        "source_sha256": "0efe0790f376c8f7c73d7514bc6dfd509128e10d153633044f6a6e8a22be0236",
+        "log_sha256": "0d1db08ce681da283ff4d12d29be31e1979d9a969f0ea638b07181e0f1ce83ca"
+      },
+      {
+        "columns": [
+          10
+        ],
+        "fixture": "semantictokens/ownership_fixtures/editor_move.v.txt",
+        "diagnostic_file": "build/semantic_tokens/ownership/editor_move.v",
+        "line": 10,
+        "column": 10,
+        "expected": "use of moved value",
+        "exit_code": 1,
+        "verified": true,
+        "source_sha256": "4f3be9f0e6e368d92c5cfb29bd111a6fd7190265c99571e02ff4d071e743e3dd",
+        "log_sha256": "6e98cfe8052fb196ff717ab20d33619a87d41e0bb13f724789ec18ddb029e056"
+      },
+      {
+        "columns": [
+          10
+        ],
+        "fixture": "semantictokens/ownership_fixtures/tokens_move.v.txt",
+        "diagnostic_file": "build/semantic_tokens/ownership/tokens_move.v",
+        "line": 6,
+        "column": 10,
+        "expected": "use of moved value",
+        "exit_code": 1,
+        "verified": true,
+        "source_sha256": "149f54e3b4ef736b3301acf7d9af12fa8e936b7f68ab4516e4a4695c477dc09f",
+        "log_sha256": "fdc47d7cd90b9506e4994223e23990beec4579f01e1118d24822af626ed407f1"
+      },
+      {
+        "columns": [
+          32
+        ],
+        "fixture": "semantictokens/ownership_fixtures/live_borrow.v.txt",
+        "diagnostic_file": "build/semantic_tokens/ownership/live_borrow.v",
+        "line": 7,
+        "column": 32,
+        "expected": "cannot move .*borrowed",
+        "exit_code": 1,
+        "verified": true,
+        "source_sha256": "89952b9267aa2ef61ad26a54a8cb3d773c0f86ca043eac47970d1e96f18a2175",
+        "log_sha256": "5a1260e56bed5b594e303ab5176ae2036e7cd535c577c2c542f0d44abdfa4690"
+      },
+      {
+        "columns": [
+          85
+        ],
+        "fixture": "semantictokens/ownership_fixtures/reassign_borrow.v.txt",
+        "diagnostic_file": "build/semantic_tokens/ownership/reassign_borrow.v",
+        "line": 7,
+        "column": 85,
+        "expected": "cannot assign .*borrowed",
+        "exit_code": 1,
+        "verified": true,
+        "source_sha256": "dc86efc5939965b263b7cfea0479269151da81356ce492cd0e5c55bfb3a790d1",
+        "log_sha256": "584328253ded1a6ea0b1ae755983a0655a81facb79a434bbb811521465ff01fd"
+      }
+    ],
+    "positive_control": {
+      "fixture": "semantictokens/ownership_fixtures/positive.v.txt",
+      "binary": "build/semantic_tokens/ownership/positive",
+      "compiled": true,
+      "executed": true,
+      "exit_code": 0,
+      "output": "semantictokens ownership positive: clones, borrows, original weak identity and escaped native callback context passed; 2 acquisitions / 2 final releases",
+      "binary_sha256": "4648be992677928241c5bae778bf1cc4e4016361a8fad4eb1f13a9abd0c68ea3",
+      "source_sha256": "28f87d728b36d8bf13af167acdc136ffecfb51393c267ffaf7c4868e3ea2cc51"
+    }
+  },
+  "native_library": {
+    "path": "build/libsemantictokens.so",
+    "sha256": "bad4c98a0f2069f1a16d24ecc109bfc7820559ee5083e708bf23cbd9d95d92e0",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-no-skip-unused",
+      "-shared",
+      "-cc",
+      "tcc"
+    ],
+    "script": "scripts/build_ranks_88_90_92.sh",
+    "c_compiler_source": "VFLAGS=-cc tcc",
+    "mapped_v_symbols": 86,
+    "missing_mapped_symbols": [],
+    "defined_module_symbols": 93,
+    "symbol_command": "nm --defined-only build/libsemantictokens.so",
+    "symbol_scope": "All defined symbols, including local V module functions; this is compiled-body coverage, not a C ABI export claim.",
+    "symbol_log": "build/semantic_tokens/native_symbols.log",
+    "symbol_log_sha256": "a8c32f62a29f7e4b532ab53f954062f1ae589971d517975ddc66ddb689f50210"
+  },
+  "combined_example": {
+    "binary": "build/ranks_88_90_92",
+    "sha256": "3ec1f544be18a0bfd0720eccf99e246fe499d3cb8bbeede20ac4b332aad4a0f9",
+    "log": "build/ranks_88_90_92.log",
+    "log_sha256": "ef1e6db11200cb3fa72d8924e5a5daab9e8788dbc689c3e5b5980e5e80ca6463",
+    "output": "debugger session: debug_thread 1 Running; other threads Stopped\nEditor Git: ownership-checked hunk selection/staging/restoration, review overlays, blame and resumable tasks; native GPUI/project services are typed adapters.\nSemantic tokens: owned refresh continuations, vector-clock caching, server precedence and rule-based highlights\n",
+    "exit_code": 0,
+    "build_and_execution": "scripts/build_ranks_88_90_92.sh completed the full library builds and ran the combined example with exit code 0."
+  },
+  "asan": {
+    "binary": "build/sanitizers/semantictokens_behavior_test",
+    "binary_sha256": "159f9d59718d4eaf3011326e8d594081bf4f6f22ea08006ca17f336c992e5ca5",
+    "log": "build/sanitizers/semantictokens_behavior_test.log",
+    "log_sha256": "61a15529a521b173e6484a7bc7c17ae2e4de8c08147bcf398abcc4a0f4949ec4",
+    "output": "semantictokens: 12 cases; 157 native acquisitions / 157 final releases\n",
+    "exit_code": 0,
+    "script": "scripts/sanitize_ranks_88_90_92.sh",
+    "script_sha256": "653b815e437178028217eadd17bde75aad131e9edfad06d9de65eced0bf8856e",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-g"
+    ],
+    "cflags": [
+      "-pipe",
+      "-fsanitize=address",
+      "-fno-omit-frame-pointer",
+      "-fno-pie"
+    ],
+    "ldflags": [
+      "-fsanitize=address",
+      "-no-pie"
+    ],
+    "asan_options": "detect_leaks=0:halt_on_error=1",
+    "cases": 12,
+    "native_acquisitions": 157,
+    "native_final_releases": 157,
+    "scope": "Invalid-access/free and guarded duplicate-free checks. Native final release is counted independently; general heap leak detection is disabled."
+  }
+}

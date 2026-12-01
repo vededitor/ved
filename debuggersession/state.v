@@ -74,6 +74,9 @@ pub fn thread_states_any_stopped(states &ThreadStates) bool {
 	return false
 }
 
+// session.rs:L825-L827
+// Local sessions forward every new breakpoint to DAP. Remote peers forward only
+// breakpoints created by that peer; the breakpoint-store subscription supplies updates.
 pub fn new_session(config SessionConfig, host Host) !Session {
 	validate_host(&host)!
 	mut state := State{ id: config.id, label: config.label.clone(), adapter: config.adapter.clone(), quirks: config.quirks, parent: config.parent.clone() }
@@ -201,6 +204,8 @@ pub fn update_running(session &Session, running RunningMode) bool {
 	}
 }
 
+// session.rs:L595
+// Whether this debug session has stopped at least once.
 pub fn state_has_ever_stopped(state &State) bool {
 	return state.running.len > 0 && state.running[0].has_ever_stopped
 }

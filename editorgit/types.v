@@ -156,6 +156,13 @@ pub:
 	dirty         bool
 }
 
+// Owns the buffers supplied by the Rust IntoIterator<Item = Entity<Buffer>>.
+// Each element keeps its native entity alive while display-diff work is created.
+pub struct Buffers implements Owned {
+pub mut:
+	values []Native
+}
+
 pub struct Native implements IClone, Drop {
 pub:
 	id    u64
@@ -335,11 +342,23 @@ pub mut:
 	values []DisplayDiffHunk
 }
 
+// git.rs:L140:C001 translated
+// Represents a diff review button indicator that shows up when hovering over lines in the gutter
+// git.rs:L141:C002 translated
+// in diff view mode.
 pub struct PhantomDiffReviewIndicator implements Copy {
 pub:
+	// git.rs:L144:C003 translated
+	// The starting anchor of the selection (or the only row if not dragging).
 	start_anchor Anchor
-	end_anchor   Anchor
-	active       bool
+	// git.rs:L146:C004 translated
+	// The ending anchor of the selection. Equal to start_anchor for a single-line selection.
+	end_anchor Anchor
+	// git.rs:L148:C005 translated
+	// There's a small debounce between hovering over the line and showing the indicator.
+	// git.rs:L149:C006 translated
+	// We don't want to show the indicator when moving the mouse from editor to e.g. project panel.
+	active bool
 }
 
 pub struct DiffReviewDragState implements Copy {
@@ -348,17 +367,35 @@ pub:
 	current_anchor Anchor
 }
 
+// git.rs:L159:C007 translated
+// Identifies a specific hunk in the diff buffer.
+// git.rs:L160:C008 translated
+// Used as a key to group comments by their location.
 pub struct DiffHunkKey implements IClone {
 pub:
-	file_path         string
+	// git.rs:L163:C009 translated
+	// The file path (relative to worktree) this hunk belongs to.
+	file_path string
+	// git.rs:L165:C010 translated
+	// An anchor at the start of the hunk. This tracks position as the buffer changes.
 	hunk_start_anchor Anchor
 }
 
+// git.rs:L169:C011 translated
+// A review comment stored locally before being sent to the Agent panel.
 pub struct StoredReviewComment implements IClone {
 pub mut:
-	id         u64
-	comment    string
-	range      AnchorRange
+	// git.rs:L172:C012 translated
+	// Unique identifier for this comment (for edit/delete operations).
+	id u64
+	// git.rs:L174:C013 translated
+	// The comment text entered by the user.
+	comment string
+	// git.rs:L176:C014 translated
+	// Anchors for the code range being reviewed.
+	range AnchorRange
+	// git.rs:L178:C015 translated
+	// Whether this comment is currently being edited inline.
 	is_editing bool
 }
 
@@ -397,22 +434,44 @@ pub mut:
 
 pub struct InlineEdit implements IClone {
 pub:
-	id           u64
-	editor       Native
+	id     u64
+	editor Native
+	// git.rs:L196:C023 translated
+	// Subscriptions keep inline editors' action handlers alive.
+	// git.rs:L197:C024 translated
+	// Each InlineEdit owns the Newline subscription beside its editor and comment ID.
 	subscription Native
 }
 
+// git.rs:L182:C016 translated
+// Represents an active diff review overlay that appears when clicking the "Add Review" button.
 pub struct DiffReviewOverlay implements IClone {
 pub:
-	range         AnchorRange
-	block_id      u64
+	range AnchorRange
+	// git.rs:L185:C017 translated
+	// The block ID for the overlay.
+	block_id u64
+	// git.rs:L187:C018 translated
+	// The editor entity for the review input.
 	prompt_editor Native
-	key           DiffHunkKey
-	avatar_uri    []string
-	subscription  Native
+	// git.rs:L189:C019 translated
+	// The hunk key this overlay belongs to.
+	key DiffHunkKey
+	// git.rs:L199:C025 translated
+	// The current user's avatar URI for display in comment rows.
+	avatar_uri []string
+	// git.rs:L201:C026 translated
+	// The subscription keeps the prompt action handler alive.
+	subscription Native
 pub mut:
+	// git.rs:L191:C020 translated
+	// Whether the comments section is expanded.
 	comments_expanded bool = true
-	inline_edits      []InlineEdit
+	// git.rs:L193:C021 translated
+	// Editors for comments currently being edited inline.
+	// git.rs:L194:C022 translated
+	// Each entry pairs a comment ID with its inline editor.
+	inline_edits []InlineEdit
 }
 
 // BlameEntry and ParsedCommitMessage are complete sibling-owned values. Their
@@ -529,6 +588,7 @@ pub enum QueryKind {
 	global_blame_renderer
 	theme
 	renderer_as_staged
+	buffer_project_file
 }
 
 pub struct Query implements IClone {

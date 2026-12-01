@@ -67,11 +67,13 @@ Version reads occur after the timer. All query tasks are launched before join po
 
 Rules apply in source order. The last rule can disable highlighting when it defines no style and all its required modifiers match. For each field, an explicit rule value precedes the first named theme style that exists, which precedes the accumulated value. The explicit foreground is applied before inherited decoration colors. `InheritForeground(false)` still creates an active one-pixel decoration with no color. Underline is non-wavy. Unknown required modifiers fail the filter. No matching rule can still yield a default highlight when the last rule is not disabling.
 
+Modifier-name lookups borrow `&string`, matching the Rust rule iterator's borrowed modifier names. They do not consume or clone a caller's owned string. The ownership positive control reuses an explicitly owned modifier name after both matching and nonmatching queries. All three original precedence comments also remain directly beside the translated configured-base calculation, with the comment ledger identifying `server_precedences` as their implementation site.
+
 The source generic iterator is immediately extended into a vector by its only caller. V keeps all token/stylizer/theme/snapshot/interner borrows inside that synchronous conversion call, pairs anchors two at a time, zips only the available pairs with tokens, skips missing anchors/styles, interns in order and returns owned highlights. A trailing odd anchor and excess tokens are ignored exactly as the source tuple/zip pipeline does.
 
 ## Reproduction
 
-Use the pinned unchanged V ownership compiler from `semantic_tokens_validation.json`. Set `V_COMPILER` to its path, and use a writable `TMPDIR` such as `$PWD/build/tmp`.
+Use the pinned unchanged V ownership compiler identified in `semantic_tokens_revalidation.json`; the original measurements remain in the historical `semantic_tokens_validation.json`. Set `V_COMPILER` to its path, and use a writable `TMPDIR` such as `$PWD/build/tmp`.
 
 ```sh
 python3 scripts/record_semantic_tokens_translation.py ../upstream/crates/editor/src/semantic_tokens.rs

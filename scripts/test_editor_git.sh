@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.."
 V_COMPILER="${V_COMPILER:-v}"
 mkdir -p build/editor_git build/tmp
 export TMPDIR="${TMPDIR:-$PWD/build/tmp}"
+python3 scripts/check_editor_git_comments.py
 "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
   -path "$PWD|@vlib|@vmodules" -o build/editor_git/behavior_test editorgit/behavior_test.v
 status=0

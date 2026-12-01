@@ -50,14 +50,16 @@ pub fn rules_equal(a &Rules, b &Rules) bool {
 	return true
 }
 
-pub fn has_modifier(stylizer &Stylizer, modifiers u32, name string) bool {
-	for entry in stylizer.modifiers { if entry.name == name { return modifiers & entry.mask != 0 } }
+pub fn has_modifier(stylizer &Stylizer, modifiers u32, name &string) bool {
+	for entry in stylizer.modifiers {
+		if entry.name == *name { return modifiers & entry.mask != 0 }
+	}
 	return false
 }
 
 pub fn rule_matches(rule &Rule, stylizer &Stylizer, modifiers u32) bool {
 	for name in rule.token_modifiers {
-		if !has_modifier(stylizer, modifiers, name) { return false }
+		if !has_modifier(stylizer, modifiers, &name) { return false }
 	}
 	return true
 }
@@ -165,6 +167,9 @@ pub fn server_precedences(project &Native, language &Text, tokens &Tokens, host 
 			maximum = server.server_id
 		}
 	}
+	// We base this on the ids that are present rather than the adapter count,
+	// otherwise a server we can't resolve an adapter for outranks the
+	// configured ones and overrides them
 	base := if has_max { maximum + u64(1) } else { u64(0) }
 	mut values := []Precedence{}
 	for server in tokens.servers {

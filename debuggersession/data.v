@@ -99,6 +99,9 @@ fn process_response(mut state State, data &TaskState, host &Host, target &WeakSe
 			}
 			if success(response) {
 				for frame in response.frames {
+					// session.rs:L2541-L2542
+					// JavaScript adapters use fake frames as await separators. Their zero ID
+					// collides with real frames, so exclude only the complete separator shape.
 					if frame.id == 0 && frame.line == 0 && frame.column == 0 && frame.presentation_label {
 						continue
 					}
@@ -183,6 +186,10 @@ fn process_response(mut state State, data &TaskState, host &Host, target &WeakSe
 				if response.unreadable_bytes.present {
 					effect(host, Request{ op: .memory_unknown, handles: [builder.clone()], numbers: [response.unreadable_bytes.value] })
 				}
+				// session.rs:L1973-L1976
+				// If the page is incomplete, schedule the next smaller-range request.
+				// Recursion happens through the request callback, so successive requests
+				// do not accumulate recursive calls on the native stack.
 				memory_read_fetch_page_recursive_state(mut state, builder.clone(), host, target)
 			} else {
 				effect(host, Request{ op: .memory_unknown, handles: [builder.clone()], numbers: [data.args.count.value] })
@@ -281,6 +288,8 @@ pub fn loaded_sources(session &Session) Sources {
 	return Sources{ values: state.loaded_sources.clone() }
 }
 
+// session.rs:L1855
+// CodeLLDB exposes the pointed-to value's size, improving navigation to its memory.
 pub fn data_access_size(session &Session, frame_id OptU64, evaluate_name string) Task {
 	child := request(session, new_command(.evaluate, Arguments{ text: '?\${sizeof(${evaluate_name})}', frame_id: frame_id, eval_context: [EvalContext.repl] }, false), .identity)
 	core := session.core.get()
@@ -300,6 +309,11 @@ pub fn write_memory(session &Session, address u64, bytes []u8) {
 }
 
 pub fn read_memory(session &Session, start u64, end u64) Natives {
+	// session.rs:L1929-L1932
+	// Reading memory is page-based and must account for unreadable regions. Start
+	// with one request per page; the page builder can request smaller remaining spans.
+	// The source describes retrying failed reads, but its callback marks that span
+	// unknown without scheduling another request; process_response preserves this.
 	core := session.core.get()
 	target := downgrade_session(session)
 	lock core.storage {
@@ -342,6 +356,8 @@ pub fn read_single_page_memory(session &Session, page u64) {
 fn memory_read_fetch_page_recursive_state(mut state State, builder Native, host &Host, target &WeakSession) {
 	next := sync_call(host, Request{ op: .memory_next_request, handles: [builder.clone()] })
 	if next.memory_requests.len == 0 {
+		// session.rs:L1954
+		// Fetching is complete: build the page and insert it into the memory cache.
 		page := sync_call(host, Request{ op: .memory_build, handles: [builder.clone()] })
 		effect(host, Request{ op: .memory_insert, handles: state.memory.clone(), replies: [page.clone()] })
 		return
@@ -356,6 +372,10 @@ pub fn stack_frames(session &Session, thread_id ThreadId) !Frames {
 	target := downgrade_session(session)
 	lock core.storage {
 		mut state := &core.storage.values[0]
+		// session.rs:L2502-L2505
+		// TODO(debugger): Use a stronger stale-data check. The cached thread ID can
+		// belong to an older thread while a newer thread's request is already sent.
+		// This has only appeared in tests so far, but can cause subtle future bugs.
 		if thread_states_status(&state.active_snapshot.thread_states, thread_id) == .stopped && CommandKind.threads.str() in state.request_types && thread_id.value in state.active_snapshot.threads {
 			fetch_state(mut state, new_command(.stack_trace, Arguments{ thread_id: thread_id.value }, true), .stack_frames, &core.host, &target, Natives{})
 		}
@@ -422,6 +442,8 @@ pub fn variables(session &Session, reference u64) Variables {
 
 pub fn normalize_variables(adapter string, variables Variables) Variables {
 	if adapter != 'Debugpy' { return Variables{ values: variables.values.clone() } }
+	// session.rs:L2759
+	// Debugpy encodes string variables using Python repr() escaping.
 	mut result := variables.values.clone()
 	for mut variable in result {
 		if variable.type_name.len != 1 || variable.type_name[0] != 'str' { continue }
@@ -487,6 +509,8 @@ pub fn set_variable_value(session &Session, frame_id u64, reference u64, name st
 	}
 }
 
+// session.rs:L2947
+// Evaluate an expression to obtain its complete value for copying.
 pub fn evaluate_variable_value(session &Session, frame_id OptU64, expression string) Task {
 	caps := capabilities(session)
 	mut context := EvalContext.variables

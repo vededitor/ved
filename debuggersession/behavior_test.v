@@ -697,6 +697,20 @@ fn fixture_expired_watcher(host &Host) Task {
 	return add_watcher(&session, 'x', 3)
 }
 
+fn fixture_expired_stream_task(host &Host, kind TaskKind) Task {
+	session := fixture_session(host, false)
+	stream := fixture_native(.stream)
+	fixture_push_stream(stream.id, Reply{
+		texts:    ['late output']
+		messages: [DapMessage{ kind: .event, event: DapEvent{ kind: .stopped } }]
+	})
+	return new_task(TaskState{
+		kind:     kind
+		sessions: [downgrade_session(&session)]
+		handles:  [retain_handle(&stream, host)]
+	}, host)
+}
+
 fn case_outer_maps_and_expired_targets() {
 	host := fixture_host()
 	completion := fixture_expired_completion(&host)
@@ -705,6 +719,12 @@ fn case_outer_maps_and_expired_targets() {
 	watcher := fixture_expired_watcher(&host)
 	failed := fixture_complete(&watcher)
 	assert !failed.ok && failed.error == 'original evaluation error'
+	console := fixture_expired_stream_task(&host, .console)
+	console_result := fixture_complete(&console)
+	assert !console_result.ok && console_result.error == 'session was released'
+	messages := fixture_expired_stream_task(&host, .messages)
+	message_result := fixture_complete(&messages)
+	assert message_result.ok
 	session := fixture_session(&host, true)
 	fixture_plan(.evaluate, Reply{ result: 'answer' }, 0)
 	value_task := evaluate_variable_value(&session, OptU64{}, 'value')
@@ -812,6 +832,13 @@ fn case_breakpoint_join_all() {
 	assert first_context in fixture.released && unused_context in fixture.released
 	fixture_pump(8)
 	assert command_count(.set_data_breakpoints) == 2
+	orders_before_unset := trace_count(.error_map_order)
+	fixture_plan(.set_breakpoints, Reply{ state: .failed, error: 'unset failed' }, 2)
+	fixture_plan(.set_breakpoints, Reply{}, 0)
+	unset := running_unset_breakpoints_from_paths(&state.running[0], ['/project/a', '/project/b'], &host)
+	unset_result := fixture_complete(&unset)
+	assert unset_result.ok && fixture.logs.contains('Set breakpoints request failed: unset failed')
+	assert trace_count(.error_map_order) == orders_before_unset
 }
 
 fn case_memory_failure_and_recursion() {

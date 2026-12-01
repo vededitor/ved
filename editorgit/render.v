@@ -158,6 +158,8 @@ pub fn format_line_ranges(ranges &[]RowRange) Texts {
 			formatted.values << 'Lines ${start}-${end}'
 		}
 	}
+	// git.rs:L2506:C126 translated
+	// Don't show label for single line in single excerpt
 	if ranges.len == 1 && ranges[0].start == ranges[0].end { return Texts{} }
 	return Texts{ values: [formatted.values.join(' ⋯ ')] }
 }
@@ -184,6 +186,8 @@ pub fn render_diff_review_overlay(host &Host, target &WeakEditor, prompt &Native
 				avatar = overlay.avatar_uri.clone()
 				start := anchor_point(host, &snapshot, overlay.range.start)
 				end := anchor_point(host, &snapshot, overlay.range.end)
+				// git.rs:L2532:C127 translated
+				// Get line ranges per excerpt to detect discontinuities
 				ranges := query(host, Query{ kind: .range_to_buffers, target: snapshot.owner.id, points: PointRange{ start: start, end: end } })
 				for range in ranges.spans {
 					rows << RowRange{ start: range.points.start.row, end: range.points.end.row }
@@ -202,6 +206,8 @@ fn build_review_overlay(host &Host, prompt &Native, theme Theme, comments &Comme
 			attr(.border_bottom, 1), color_attr(.border_color, theme.border), attr(.padding_x, 2),
 			attr(.padding_bottom, 2), attr(.gap, 2)]
 	}
+	// git.rs:L2571:C128 translated
+	// Line range indicator (only shown for multi-line selections or multiple excerpts)
 	labels := format_line_ranges(rows)
 	if labels.values.len > 0 {
 		root.children << Node{
@@ -217,6 +223,8 @@ fn build_review_overlay(host &Host, prompt &Native, theme Theme, comments &Comme
 			}]
 		}
 	}
+	// git.rs:L2585:C129 translated
+	// Top row: editable input with user's avatar
 	input := Node{
 		kind:       .h_flex
 		attributes: [attr(.width_full, 0), attr(.items_center, 0), attr(.gap, 2), attr(.padding_x, 2),
@@ -234,6 +242,8 @@ fn build_review_overlay(host &Host, prompt &Native, theme Theme, comments &Comme
 		]
 	}
 	root.children << input.clone()
+	// git.rs:L2651:C130 translated
+	// Expandable comments section (only shown when there are comments)
 	if comments.values.len > 0 {
 		root.children << render_comments_section(host, comments, expanded, inline_editors, avatar, theme)
 	}
@@ -244,6 +254,8 @@ pub fn render_comments_section(host &Host, comments &Comments, expanded bool, in
 	count := comments.values.len
 	suffix := if count == 1 { '' } else { 's' }
 	icon := if expanded { 'ChevronDown' } else { 'ChevronRight' }
+	// git.rs:L2680:C131 translated
+	// Header with expand/collapse toggle
 	header := Node{
 		kind:       .h_flex
 		attributes: [
@@ -271,6 +283,8 @@ pub fn render_comments_section(host &Host, comments &Comments, expanded bool, in
 		]
 	}
 	mut root := Node{ kind: .v_flex, attributes: [attr(.width_full, 0), attr(.gap, 1)], children: [header.clone()] }
+	// git.rs:L2717:C132 translated
+	// Comments list (when expanded)
 	if expanded {
 		for comment in comments.values {
 			mut editors := Natives{}
@@ -295,11 +309,15 @@ pub fn render_comment_row(host &Host, comment &StoredReviewComment, inline_edito
 		children:   [avatar_node(avatar)]
 	}
 	if inline_editor.values.len > 0 {
+		// git.rs:L2770:C133 translated
+		// Inline edit mode: show an editable text field
 		root.children << input_node(&inline_editor.values[0], theme)
 	} else {
 		root.children << Node{
 			kind:       .div
 			attributes: [attr(.flex_1, 0), attr(.text_small, 0), color_attr(.color, theme.text)]
+			// git.rs:L2782:C134 translated
+			// Display mode: show the comment text
 			children:   [Node{ kind: .raw_text, attributes: [text_attr(.text, comment.comment.clone())] }]
 		}
 	}
@@ -308,11 +326,15 @@ pub fn render_comment_row(host &Host, comment &StoredReviewComment, inline_edito
 			kind:       .h_flex
 			attributes: [attr(.gap, 1)]
 			children:   [
+				// git.rs:L2791:C135 translated
+				// Editing mode: show close and confirm buttons
 				action_button(host, 'diff-review-cancel-edit-${comment.id}', 'Close', 'Cancel', Action{ kind: .cancel_edit, id: comment.id }, small_icons),
 				action_button(host, 'diff-review-confirm-edit-${comment.id}', 'Return', 'Confirm', Action{ kind: .confirm_edit, id: comment.id }, small_icons),
 			]
 		}
 	} else {
+		// git.rs:L2830:C136 translated
+		// Display mode: no action buttons for now (edit/delete not yet implemented)
 		root.children << Node{}
 	}
 	return root.clone()
@@ -382,7 +404,11 @@ fn render_diff_hunk_controls_local(editor &Editor, request &RenderHunkRequest, _
 		root.children << hunk_button(editor, request, .restore, 'restore', 'Restore', 'Restore Hunk', 'git::Restore', '')
 	}
 	if show_navigation {
+		// git.rs:L3156:C145 translated
+		// Disabled-state check for has_multiple_hunks remains intentionally inactive, as in Rust.
 		root.children << hunk_button(editor, request, .next_hunk, 'next-hunk', '', 'Next Hunk', 'GoToHunk', 'ArrowDown')
+		// git.rs:L3186:C146 translated
+		// Disabled-state check for has_multiple_hunks remains intentionally inactive, as in Rust.
 		root.children << hunk_button(editor, request, .previous_hunk, 'prev-hunk', '', 'Previous Hunk', 'GoToPreviousHunk', 'ArrowUp')
 	}
 	return root.clone()

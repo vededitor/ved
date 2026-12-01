@@ -1,0 +1,264 @@
+{
+  "status": "passed",
+  "validated_utc": "2026-12-01T07:19:27.468298+00:00",
+  "repository": "https://github.com/vlang/zed.v",
+  "base_commit": "7ec13b468aaaa2f751091743de27e119ff982eaa",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "work_assignment": "One parallel agent per requested rank, followed by cross-review and shared native builds.",
+  "changes": [
+    "Colocate all 187 production comments with translated V logic; retain all 193 source comment entries, including six excluded-helper comments.",
+    "Propagate expired debugger console-session errors and preserve the separate clean DAP-loop termination.",
+    "Join and log unset-breakpoint requests, then return unit without a path-error-map adapter call.",
+    "Preserve the editor Git helper's borrowed project and consumed ordered buffer iterator, querying each native buffer's current file type.",
+    "Make set_expand_all_diff_hunks unconditionally expand, matching Rust.",
+    "Borrow semantic-token modifier names as &string and prove the owned caller's string remains usable.",
+    "Record actual compiler identities and verify negative fixtures fail for intended ownership reasons.",
+    "Use GCC -pipe in sanitizer builds to reduce temporary storage without changing sanitizer instrumentation."
+  ],
+  "toolchain": {
+    "repository": "https://github.com/vlang/v",
+    "commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+    "source_changes": [],
+    "regular_version": "V 0.5.2 bcc7f9b",
+    "regular_sha256": "72faf1de386119bebb66e987068ba379b94ef74cab38a00f12991131671b9dc1",
+    "ownership_sha256": "00d0c6b6e32dd45d90eb9aed3173d2650e551d06c38c38cb8d928b51a7f2373c",
+    "ownership_doc_sha256": "a4529731125578331ba9428c4a22691b96b7f1a70f6bd4c8292948a717bbf1fd",
+    "ownership_build_command": "./v -no-parallel -nocache -gc none -cc tcc -d ownership -o v_ownership vlib/v/v.v",
+    "bootstrap_vc_commit": "71feb21488003593d5a2573e01785baf86ccf327",
+    "bootstrap_tcc_commit": "60d606e37e6afe1ac5801fd88c55036a56b7caae",
+    "bootstrap_flags": "make local=1 CC=cc CFLAGS=\"-Os -pipe\" VFLAGS=\"-cc tcc\" BOOTSTRAP_STAGES=2",
+    "note": "The raw ownership driver does not implement -version. Its source identity is established by this build from a clean checkout; hashes identify the actual binaries."
+  },
+  "full_native_build": {
+    "passed": true,
+    "exit_code": 0,
+    "command": "VFLAGS='-cc tcc' V_COMPILER=/workspace/scratch/24df8c49f445/v/v_ownership TMPDIR=/workspace/scratch/24df8c49f445/tmp ./scripts/build_ranks_88_90_92.sh",
+    "artifacts": {
+      "build/libdebuggersession.so": "5e45de4ad1bac237b301b14a3a92b3829d9f03783c92b9a1a9e276a53763dea8",
+      "build/libeditorgit.so": "856afa8d4a6ba8fabf33f8dabb6afeb4704842d635fd9cc0af635d0a091bc53b",
+      "build/libsemantictokens.so": "bad4c98a0f2069f1a16d24ecc109bfc7820559ee5083e708bf23cbd9d95d92e0",
+      "build/ranks_88_90_92": "3ec1f544be18a0bfd0720eccf99e246fe499d3cb8bbeede20ac4b332aad4a0f9",
+      "build/ranks_88_90_92.log": "ef1e6db11200cb3fa72d8924e5a5daab9e8788dbc689c3e5b5980e5e80ca6463"
+    },
+    "script_sha256": "50ae043e71f6689090d365a18b7f0fa43c962673da82adf710a29c9e781c4e48",
+    "example_output": "debugger session: debug_thread 1 Running; other threads Stopped\nEditor Git: ownership-checked hunk selection/staging/restoration, review overlays, blame and resumable tasks; native GPUI/project services are typed adapters.\nSemantic tokens: owned refresh continuations, vector-clock caching, server precedence and rule-based highlights\n",
+    "scope": "All production bodies compiled with -ownership -no-skip-unused -shared; combined example compiled and executed. The default GCC link first failed for temporary disk exhaustion; the same sources compiled successfully with TCC."
+  },
+  "modules": [
+    {
+      "rank": 88,
+      "module": "debuggersession",
+      "source_path": "crates/project/src/debugger/session.rs",
+      "source_sha256": "76d51daf00e8baad8642584c976e4fa0abb391640e308a6f5d22a856fe8af1bd",
+      "production_function_bodies": 144,
+      "rust_interface_declarations": 3,
+      "colocated_production_comments": 44,
+      "preserved_source_comment_entries": 44,
+      "mapped_native_symbols_verified": 276,
+      "behavior_groups_or_cases": 14,
+      "native_acquisitions": 133,
+      "native_final_releases": 133,
+      "rejected_ownership_misuse_fixtures": 6,
+      "positive_ownership_control_passed": true,
+      "current_module_record": "docs/debugger_session_revalidation.json",
+      "current_module_record_sha256": "3eb7aee13e92c17419c447c273e3c250740e264cf153c96c2647f62c8f30ffa4",
+      "asan": {
+        "passed": true,
+        "binary": "build/sanitizers/debuggersession_behavior_test",
+        "binary_sha256": "7ec9598e7408eaab775db8acf5f7f28b25f16e3be17ff0729dc384037cb4c1b0",
+        "log_sha256": "4e01e7483cd12a9213454cdbaf091d92998f5aa1eae499bbc824dcb9ec0c6d56",
+        "output": "debuggersession case 1: all native owners released\ndebuggersession case 2: all native owners released\ndebuggersession case 3: all native owners released\ndebuggersession case 4: all native owners released\ndebuggersession case 5: all native owners released\ndebuggersession case 6: all native owners released\ndebuggersession case 7: all native owners released\ndebuggersession case 8: all native owners released\ndebuggersession case 9: all native owners released\ndebuggersession case 10: all native owners released\ndebuggersession case 11: all native owners released\ndebuggersession case 12: all native owners released\ndebuggersession case 13: all native owners released\ndebuggersession case 14: all native owners released\ndebuggersession: 14 behavior cases; native acquisitions 133; native final releases 133\n"
+      }
+    },
+    {
+      "rank": 90,
+      "module": "editorgit",
+      "source_path": "crates/editor/src/git.rs",
+      "source_sha256": "89635c7591437138076012b4d4dba579686fec7f128a076c90ddfc74c20f85c7",
+      "production_function_bodies": 117,
+      "rust_interface_declarations": 1,
+      "colocated_production_comments": 140,
+      "preserved_source_comment_entries": 146,
+      "mapped_native_symbols_verified": 255,
+      "behavior_groups_or_cases": 12,
+      "native_acquisitions": 161,
+      "native_final_releases": 161,
+      "rejected_ownership_misuse_fixtures": 9,
+      "positive_ownership_control_passed": true,
+      "current_module_record": "docs/editor_git_revalidation.json",
+      "current_module_record_sha256": "5397a847fe6f21867c97eb21ec81906430f39703936a64983789adb51ba47a61",
+      "asan": {
+        "passed": true,
+        "binary": "build/sanitizers/editorgit_behavior_test",
+        "binary_sha256": "2eadd4fc09d5d2beb09a990cbd2e9841fecbc0ee017b7de66e5a90a27b1fb46a",
+        "log_sha256": "4f1a416f99b4087c206f11e5af7689c81e6883bbd3fd27d8a4a5754c1e002b89",
+        "output": "editorgit behavior: 12 groups, 13 lifetime checkpoints; native acquisitions=161; final releases=161\n"
+      }
+    },
+    {
+      "rank": 92,
+      "module": "semantictokens",
+      "source_path": "crates/editor/src/semantic_tokens.rs",
+      "source_sha256": "994bd60433d9dfcda697641cf8deb751c8a6d439ac909da75adca64040ee0f5a",
+      "production_function_bodies": 13,
+      "rust_interface_declarations": 0,
+      "colocated_production_comments": 3,
+      "preserved_source_comment_entries": 3,
+      "mapped_native_symbols_verified": 86,
+      "behavior_groups_or_cases": 12,
+      "native_acquisitions": 157,
+      "native_final_releases": 157,
+      "rejected_ownership_misuse_fixtures": 6,
+      "positive_ownership_control_passed": true,
+      "current_module_record": "docs/semantic_tokens_revalidation.json",
+      "current_module_record_sha256": "ed12b942189e32b39f693903603e650b5c155349e446ef1299f0a528b5816c01",
+      "asan": {
+        "passed": true,
+        "binary": "build/sanitizers/semantictokens_behavior_test",
+        "binary_sha256": "159f9d59718d4eaf3011326e8d594081bf4f6f22ea08006ca17f336c992e5ca5",
+        "log_sha256": "61a15529a521b173e6484a7bc7c17ae2e4de8c08147bcf398abcc4a0f4949ec4",
+        "output": "semantictokens: 12 cases; 157 native acquisitions / 157 final releases\n"
+      }
+    }
+  ],
+  "totals": {
+    "production_function_bodies": 274,
+    "rust_interface_declarations": 4,
+    "colocated_production_comments": 187,
+    "preserved_source_comment_entries": 193,
+    "mapped_native_symbols_verified": 617,
+    "bodyless_v_interface_signatures_verified": 1,
+    "behavior_groups_or_cases": 38,
+    "native_acquisitions": 451,
+    "native_final_releases": 451,
+    "negative_ownership_fixtures": 21,
+    "positive_ownership_controls": 3,
+    "positive_control_native_acquisitions": 8,
+    "positive_control_native_final_releases": 8
+  },
+  "final_source_audit": {
+    "command": "python3 scripts/audit_ranks_88_90_92.py ../zed-upstream",
+    "passed": true,
+    "log_sha256": "87645d095128ecceed334e66d8666bd7753573981ea661bf1b2505b5e8d50e5c",
+    "output": "rank 88: all 163 closure ledger sites agree with pinned source (163 production, 0 test-only)\nrank 88: all 16 derive and 12 async-block sites mapped\ndebuggersession: 144 production function mappings and 3 interface declarations present; 0 test helpers excluded.\ndebuggersession: all 44 source comments, test exclusions and 63 macro mappings preserved.\nrank 88: all 44 comments accompany their translated V implementation\nrank 88: exact pinned source, 144 bodies, 3 interface declarations, comments and macros agree\nrank 90: all 183 closure ledger sites agree with pinned source (181 production, 2 test-only)\nrank 90: all 8 derive and 0 async-block sites mapped\neditorgit: 117 production function mappings and 1 interface declarations present; 2 test helpers excluded.\neditorgit: all 146 source comments, test exclusions and 20 macro mappings preserved.\neditorgit: all 140 production comments colocated; six test-helper comments retained in ledger\nrank 90: exact pinned source, 117 bodies, 1 interface declarations, comments and macros agree\nrank 92: all 43 closure ledger sites agree with pinned source (43 production, 0 test-only)\nrank 92: all 0 derive and 1 async-block sites mapped\nsemantictokens: 13 production function mappings present; 1 test helpers excluded.\nsemantictokens: all 3 source comments, test exclusions and 8 macro mappings preserved.\nrank 92: all 3 comments accompany the translated precedence calculation\nrank 92: exact pinned source, 13 bodies, 0 interface declarations, comments and macros agree\n"
+  },
+  "source_and_check_sha256": {
+    "debuggersession/behavior_test.v": "35bd8998fa43188d9d12ff0c28918e69a5c74b3ffe8ea36cd4b5e778049bcdb2",
+    "debuggersession/breakpoints.v": "1f92e8e49146ddc33d83d011b2b404ecd3dab2967a01278ddb6642a507787485",
+    "debuggersession/companion.v": "8a3d73beeeebf508e25521d255fad1fa6651c083fdc098e321285f76b1190f15",
+    "debuggersession/control.v": "d26a1bf8c1076d31a2f74c107d0535eb8fc9126c7acbc6950782d2b1e2833c02",
+    "debuggersession/data.v": "05e1f7752c7eca054a5eb4a824ea2fa93aa7c88841d942c1e27cad391d0113e8",
+    "debuggersession/derives.v": "d87f7a63ff75ddbba0b8c6845eb55a63bb926676782472c3eb31d559c2159ccb",
+    "debuggersession/events.v": "d59904ee4dc20df5db8381eec6201b1c4a856143ec1d9a5679a7cfa0bd9886b2",
+    "debuggersession/ownership.v": "125a9283257fcf4ed02369b5dd0173349f4e43aadba2dfb7c1e2cf96fdf5a297",
+    "debuggersession/serialization.v": "50006054cf546e13797c950fdad5d1d67bfdbedc23d938b4ddf669c36306a7a6",
+    "debuggersession/source_comments.v": "0e542a07c502c759124143445e2b849d25a6cad0bbf7c3b409289a807a2349fb",
+    "debuggersession/startup.v": "8bf6d1d611237df7c8a022468eb673a873e3acdab204034d72d835113503e2a8",
+    "debuggersession/state.v": "b627ca4e323ee3768d6775fbae4c93974439c72663f600e26d72fdf755756b08",
+    "debuggersession/tasks.v": "50ff0367e52c4a36aea7cc19ea4c0e2842d2642ea19cd5e004af6e152efad559",
+    "debuggersession/types.v": "dbc54d082f54dfdf35696628eb8614baf50af0487a0261d38ff9a44f2bae37dc",
+    "docs/debugger_session_comment_preservation.json": "bd67712771d79c7bed95c89cee0e1ae65bbdc23739ea9eb44f1ebab447d311f0",
+    "docs/debugger_session_native_symbols.json": "c59d162059040a1547340483b66c9f47cbeb0fcfde1107493ce680e708dbea7e",
+    "docs/debugger_session_source_inventory.json": "2071aa1ef18eb068906dd032e5904951e829fcfea7417e0ac277866b277fa3e9",
+    "docs/debugger_session_translation_map.json": "7017ba66577987d5ce8848672e1e103227e8a9ce199ae7450997506ca3333b8c",
+    "editorgit/behavior_test.v": "3998bcf465507de75b164eff7edb3e315a6d8d02b380ed01d2251a5f432c0926",
+    "editorgit/blame.v": "ed5d1cc30f51f1f7643773d0995e7177b66f74fd29737b43d151be25f8bc24e2",
+    "editorgit/derived.v": "ba41ca19bccbdd26c7dfb6c560055af0b466c842a5b01c900bb5c7af6d5288b4",
+    "editorgit/hunks.v": "f88fefb50ad1efafe1f79f44fac04f03bfe5c3be7cac98173d37039814140b46",
+    "editorgit/ownership.v": "f97feab283676f6ec3fe0d65841a8ab4fc035831074bb0ad5af53966ae519ce5",
+    "editorgit/ownership_fixtures/buffers_move.v.txt": "f802c9b25dba06392215a90d4184c9816786d6c39d9744b0962f4a0e98d57bee",
+    "editorgit/ownership_fixtures/callback_move.v.txt": "36a5adeeaa1d01c6566077c11e132f84a36fd7a185f4c7ebfcae9767788ef9ff",
+    "editorgit/ownership_fixtures/comments_move.v.txt": "8300f407b019d9877f07a293fcd65cda29c27793da5b51f46d39c495aa733b7d",
+    "editorgit/ownership_fixtures/editor_move.v.txt": "b82618761d8ae48b83fdd4044ec6e5cc1b6c9eb7d36f5b32781c92a53502925d",
+    "editorgit/ownership_fixtures/live_borrow.v.txt": "abdf18072df73b4f17082e059c7c0abdf9057bcb3f654c5c624d1cf8f8ff4727",
+    "editorgit/ownership_fixtures/native_move.v.txt": "34e3b15a9a5b166a0b999a12e96bd73606d31d03615e393ba26f556a47e389b9",
+    "editorgit/ownership_fixtures/positive.v.txt": "fdc8d3e67bc4d805479c5233b750effb9d74edab3da4c422472e3876426ab3ed",
+    "editorgit/ownership_fixtures/reassign_borrow.v.txt": "5149fe9d0836c0938c9be4a85598841b1d358dc6163f88ce77f527433ad9b818",
+    "editorgit/ownership_fixtures/task_move.v.txt": "dff8b20ea85b67c9861a1f48626de0def023198270461efcf5e3b5b9bd31ae77",
+    "editorgit/ownership_fixtures/weak_move.v.txt": "a6e3f260df960a3b8319d00aacbbcf50386b8d6b5365aead967d8066bbac6ae7",
+    "editorgit/pretty_debug.v": "25bfa0232d83aecccefba3a0586e1b3eb22969fedbc1bf692d2a394a5f146c14",
+    "editorgit/render.v": "0a6df6c010c4546694a9f402ce9b88ae5ec87259200634b01874a61121771498",
+    "editorgit/reviews.v": "373f13b921431048bb1f849243c54149f585169486e99f426e4290058cc05f4f",
+    "editorgit/source_comments.v": "224a0b87a238f0f2ee4dd2be187616f64e9b82a2f073ef27befbafe8bf819ec6",
+    "editorgit/tasks.v": "4f78c9058fada75401ab15d6c11a5823b7bb89b77c9163da09e8637bd38c4924",
+    "editorgit/types.v": "9ddf8d39a2cd601c84df83dd6a50cca0e1ebffecc5731851e0f84e42f2b7be18",
+    "scripts/build_ranks_88_90_92.sh": "50ae043e71f6689090d365a18b7f0fa43c962673da82adf710a29c9e781c4e48",
+    "scripts/check_debugger_session_ownership.sh": "64d151477182d8b0505f7783b7f0cd12394ef0c8e8ca4f9197a5ffbf2427531a",
+    "scripts/check_editor_git_comments.py": "13f9d58f056af2454f4ea9e0d1e10581364d656d36ed5d5bd7029e3fee96c495",
+    "scripts/check_editor_git_ownership.sh": "21d5fa79d6ddf4a59e24903ab46fa878dd636e5f51ea7c671500f4609c5ce45d",
+    "scripts/check_semantic_tokens_ownership.sh": "0caf98e6285444d998845c67ef2928a6ef3d41749acc0304465b3f5746f434f3",
+    "scripts/record_debugger_session_translation.py": "d3e9e2ff95675a9b9ee979652b77c2f42bb95f22389e50013f4a30807696bd51",
+    "scripts/record_editor_git_translation.py": "5dd8e1d6f2474e89a40995e29850b242a500a0329a1142cc875b34955d510098",
+    "scripts/record_semantic_tokens_translation.py": "783fc360aff7fc50393f2d7240a35f857fac2aab88667abda6e2355a1374ef3b",
+    "scripts/sanitize_ranks_88_90_92.sh": "653b815e437178028217eadd17bde75aad131e9edfad06d9de65eced0bf8856e",
+    "scripts/test_debugger_session.sh": "9e8f90586095258b62af97457ade028380e9ea40c2b9101e45c5f5ac1a02bd6b",
+    "scripts/test_editor_git.sh": "1db23a5f4429d9ee020dd8eecda85a5038b739f3d67651473e74fbb7cb490bee",
+    "scripts/test_semantic_tokens.sh": "2c216185dfcc6a4ea7283e0b474cf2b51119a2d73137d6d8bda580ddea6b38fe",
+    "semantictokens/behavior_test.v": "82372c7b405e334e20424b8c4c8b8c986eb87d9bb03ecb741f50c2bec3748987",
+    "semantictokens/ownership.v": "3c3a3b373c20eba6d144da2a16369f2cdf91d664f4109665fb07ae54b5747806",
+    "semantictokens/ownership_fixtures/editor_move.v.txt": "4f3be9f0e6e368d92c5cfb29bd111a6fd7190265c99571e02ff4d071e743e3dd",
+    "semantictokens/ownership_fixtures/live_borrow.v.txt": "89952b9267aa2ef61ad26a54a8cb3d773c0f86ca043eac47970d1e96f18a2175",
+    "semantictokens/ownership_fixtures/native_move.v.txt": "7abf56c52f768bc8c3b2ce1095782d8f98111607740df17bbd9f53691eab710f",
+    "semantictokens/ownership_fixtures/positive.v.txt": "28f87d728b36d8bf13af167acdc136ffecfb51393c267ffaf7c4868e3ea2cc51",
+    "semantictokens/ownership_fixtures/reassign_borrow.v.txt": "dc86efc5939965b263b7cfea0479269151da81356ce492cd0e5c55bfb3a790d1",
+    "semantictokens/ownership_fixtures/state_move.v.txt": "0efe0790f376c8f7c73d7514bc6dfd509128e10d153633044f6a6e8a22be0236",
+    "semantictokens/ownership_fixtures/tokens_move.v.txt": "149f54e3b4ef736b3301acf7d9af12fa8e936b7f68ab4516e4a4695c477dc09f",
+    "semantictokens/refresh.v": "cf80e7c3239f20958d7f11987f864e73942ec1ffac91af8cd3c1772813f0f4e2",
+    "semantictokens/source_comments.v": "5dd36ce1b2029636a77d1ad18f03796a8621cadc86088720cf11b3fab46a1372",
+    "semantictokens/state.v": "35a47d40a0406c8110064311a6813a86f200b8dc097c29fa172fb38549496b9b",
+    "semantictokens/style.v": "506a978b922295f5ba1f04b784368fe7e746b106146141368a5a443ceeb9d98d",
+    "semantictokens/types.v": "c8ef120400cf24bb682d91997627b41bec8ce0d59166bd396eb84f2d4c9491f1"
+  },
+  "shared_check_sha256": {
+    "scripts/audit_ranks_88_90_92.py": "ddffd647ddd8afb571437a5bf9282a02d0e0a83be54d506bbba38ce099b4e194",
+    "scripts/build_ranks_88_90_92.sh": "50ae043e71f6689090d365a18b7f0fa43c962673da82adf710a29c9e781c4e48",
+    "scripts/sanitize_ranks_88_90_92.sh": "653b815e437178028217eadd17bde75aad131e9edfad06d9de65eced0bf8856e"
+  },
+  "retired_generated_artifacts": {
+    "reason": "Already executed or native-symbol-verified outputs retired to make room for GCC AddressSanitizer. Logs and source hashes are retained.",
+    "artifacts": {
+      "build/libdebuggersession.so": {
+        "sha256": "5e45de4ad1bac237b301b14a3a92b3829d9f03783c92b9a1a9e276a53763dea8",
+        "bytes": 6051360
+      },
+      "build/libeditorgit.so": {
+        "sha256": "856afa8d4a6ba8fabf33f8dabb6afeb4704842d635fd9cc0af635d0a091bc53b",
+        "bytes": 2035864
+      },
+      "build/libsemantictokens.so": {
+        "sha256": "bad4c98a0f2069f1a16d24ecc109bfc7820559ee5083e708bf23cbd9d95d92e0",
+        "bytes": 1353984
+      },
+      "build/debugger_session/behavior_test": {
+        "sha256": "6b9a134c3f25b763dcbaec26eacfd626cff9e3368fafbb0be4bb06b46e5b5d17",
+        "bytes": 9463269
+      },
+      "build/debugger_session/ownership/positive": {
+        "sha256": "cc114518dca67c62e78007d45cc41357944b33b4565a5475d7e737d93a59e9f9",
+        "bytes": 1419838
+      },
+      "build/editor_git/behavior_test": {
+        "sha256": "35db64e2e607d4815881a05c8e720a7f7de18be35f5b5ce3f8a16829ae3f603a",
+        "bytes": 2694626
+      },
+      "build/editor_git/ownership/positive": {
+        "sha256": "72db3453c44f1335fd17c0044d6892b2a3d8abb023c6d847a6ce8edba0b498ec",
+        "bytes": 750585
+      },
+      "build/semantic_tokens/behavior": {
+        "sha256": "0dbfcdab283b0e4e8cfcae9a092a0b568ad9732aa21d96d8b7ed9626d7531859",
+        "bytes": 1455387
+      },
+      "build/semantic_tokens/ownership/positive": {
+        "sha256": "4648be992677928241c5bae778bf1cc4e4016361a8fad4eb1f13a9abd0c68ea3",
+        "bytes": 741382
+      }
+    }
+  },
+  "limits": [
+    "Native DAP, GPUI, Git, LSP, project and other sibling-module operations retain explicit typed owning adapters. Live external integration is outside these module checks.",
+    "Rust inline tests and explicitly test-only helpers are excluded by top50.txt's established scope policy.",
+    "AddressSanitizer ran with -gc none and detect_leaks=0:halt_on_error=1. Invalid accesses/frees and native lifetime balance were checked; this is not a general heap-leak audit.",
+    "Validation covers the three selected modules and their combined example. Earlier translated modules retain their own existing evidence."
+  ]
+}

@@ -239,6 +239,9 @@ fn request_result(data &TaskState) Reply {
 	return result.reply.clone()
 }
 
+// session.rs:L1661
+// Ensure an idempotent command has a cached request in flight, sending it only
+// when no equivalent concrete command is already cached.
 fn fetch_state(mut state State, command Command, callback CallbackKind, host &Host, target &WeakSession, captures Natives) {
 	assert command.core.get().cacheable, 'Only requests marked as cacheable should invoke fetch'
 	type_key := command_type(&command)

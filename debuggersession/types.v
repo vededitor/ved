@@ -293,6 +293,8 @@ pub mut:
 	states       map[i64]ThreadStatus
 }
 
+// session.rs:L674
+// TODO(debugger): Share DAP payload ownership so UI refreshes do not need to clone them.
 pub struct SessionSnapshot implements IClone {
 pub mut:
 	thread_ids     []i64
@@ -823,6 +825,8 @@ pub:
 	http_client      []Native
 }
 
+// session.rs:L690
+// State for one debug adapter, with operations that mutate that state.
 pub struct Session implements IClone, Drop {
 pub:
 	core arc.Arc[SessionCore]
@@ -851,7 +855,10 @@ mut:
 
 pub struct State implements IClone {
 pub mut:
-	running                 []RunningMode
+	running []RunningMode
+	// session.rs:L155-L157
+	// Booting owns the asynchronous tasks needed to initialize the session, even
+	// when no pre-build task is configured. An empty running array represents it.
 	boot_tasks              []Task
 	active_snapshot         SessionSnapshot
 	snapshots               []SessionSnapshot

@@ -163,7 +163,10 @@ pub fn set_diff_hunk_renderer(mut editor Editor, renderer []Renderer) {
 	if was_set && !is_set {
 		command(&editor.host, Command{ kind: .set_all_collapsed, target: editor.buffer.id })
 		if editor.project.len > 0 {
-			task := update_uncommitted_diff_for_buffer(editor)
+			snapshot := editor_snapshot(editor)
+			mut buffers := Buffers{}
+			for info in snapshot.buffers { buffers.values << clone_native(&info.owner) }
+			task := update_uncommitted_diff_for_buffer(editor, &editor.project[0], buffers)
 			editor.load_diff_task = [spawn_task(&editor.host, task)]
 		}
 	}
@@ -211,8 +214,8 @@ pub fn go_to_hunk_before_or_after_position(editor &Editor, snapshot &Snapshot, p
 	command(&editor.host, Command{ kind: .select_point, target: editor.entity.id, point: point, text: 'center' })
 }
 
-pub fn set_expand_all_diff_hunks(editor &Editor, expand bool) {
-	command(&editor.host, Command{ kind: .set_all_expanded, target: editor.buffer.id, flag: expand })
+pub fn set_expand_all_diff_hunks(editor &Editor) {
+	command(&editor.host, Command{ kind: .set_all_expanded, target: editor.buffer.id, flag: true })
 }
 
 pub fn expand_all_diff_hunks(editor &Editor) {
@@ -313,6 +316,10 @@ pub fn hunks_for_ranges(host &Host, snapshot &Snapshot, ranges PointRanges) Hunk
 		candidates := hunk_query(host, snapshot, PointRange{ start: Point{ row: query_rows.start }, end: Point{ row: query_rows.end } })
 		for hunk in candidates.values {
 			mut intersects := hunk.rows.start < query_rows.end && query_rows.start < hunk.rows.end
+			// git.rs:L2988:C143 translated
+			// Include deleted hunks that are adjacent to the query range, because
+			// git.rs:L2989:C144 translated
+			// otherwise they would be missed.
 			if hunk.status.kind == .deleted {
 				intersects = intersects || hunk.rows.start == query_rows.end || hunk.rows.end == query_rows.start
 			}
@@ -514,6 +521,12 @@ pub fn restore_file(mut editor Editor) {
 	restore_hunks_in_ranges(mut editor, ranges)
 }
 
+// git.rs:L882:C062 translated
+// Restores the diff hunks in the editor's selections and moves the cursor
+// git.rs:L883:C063 translated
+// to the next diff hunk. Wraps around to the beginning of the buffer if
+// git.rs:L884:C064 translated
+// not all diff hunks are expanded.
 pub fn restore_and_next(mut editor Editor) {
 	if editor.read_only { return }
 	git_restore(mut editor)

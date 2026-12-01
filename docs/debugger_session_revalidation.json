@@ -1,0 +1,189 @@
+{
+  "module": "debuggersession",
+  "rank": 88,
+  "status": "passed",
+  "recorded_at_utc": "2026-12-01T07:17:08.625967+00:00",
+  "repository_base_commit": "7ec13b468aaaa2f751091743de27e119ff982eaa",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_path": "crates/project/src/debugger/session.rs",
+  "source_sha256": "76d51daf00e8baad8642584c976e4fa0abb391640e308a6f5d22a856fe8af1bd",
+  "changes": [
+    "All 44 source comments are translated beside their V implementation or type; the recorder rejects missing, duplicate or empty comment associations.",
+    "Console-output tasks propagate expired-session errors; DAP message loops preserve their source clean-break behavior.",
+    "Unset-breakpoint tasks join and log all children, then complete unit without calling the bulk path-error-map adapter.",
+    "Ownership evidence records the actual compiler binary and separates an unsupported raw-driver version probe from checkout/build provenance."
+  ],
+  "compiler": {
+    "repository": "https://github.com/vlang/v",
+    "commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+    "source_changes": [],
+    "regular_version": "V 0.5.2 bcc7f9b",
+    "regular_sha256": "72faf1de386119bebb66e987068ba379b94ef74cab38a00f12991131671b9dc1",
+    "ownership_sha256": "00d0c6b6e32dd45d90eb9aed3173d2650e551d06c38c38cb8d928b51a7f2373c",
+    "ownership_doc_sha256": "a4529731125578331ba9428c4a22691b96b7f1a70f6bd4c8292948a717bbf1fd",
+    "ownership_build_command": "./v -no-parallel -nocache -gc none -cc tcc -d ownership -o v_ownership vlib/v/v.v",
+    "bootstrap_vc_commit": "71feb21488003593d5a2573e01785baf86ccf327",
+    "bootstrap_tcc_commit": "60d606e37e6afe1ac5801fd88c55036a56b7caae",
+    "bootstrap_flags": "make local=1 CC=cc CFLAGS=\"-Os -pipe\" VFLAGS=\"-cc tcc\" BOOTSTRAP_STAGES=2",
+    "note": "The raw ownership driver does not implement -version. Its source identity is established by this build from a clean checkout; hashes identify the actual binaries."
+  },
+  "source_audit": {
+    "command": "python3 scripts/record_debugger_session_translation.py ../zed-upstream/crates/project/src/debugger/session.rs",
+    "exit_code": 0,
+    "production_bodies": 144,
+    "interface_declarations": 3,
+    "production_comments": 44,
+    "colocated_translated_comments": 44,
+    "translated_comment_blocks": 25,
+    "macros": 63,
+    "closures": 163,
+    "derives": 16,
+    "async_blocks": 12,
+    "comment_record": "docs/debugger_session_comment_preservation.json",
+    "log": "build/debugger_session/record.log"
+  },
+  "format": {
+    "command": "TMPDIR=../tmp ../v/v fmt -verify debuggersession",
+    "exit_code": 0,
+    "driver_sha256": "72faf1de386119bebb66e987068ba379b94ef74cab38a00f12991131671b9dc1",
+    "log": "build/debugger_session/format_verify.log"
+  },
+  "native_build": {
+    "command": "VFLAGS='-cc tcc' V_COMPILER=/workspace/scratch/24df8c49f445/v/v_ownership TMPDIR=/workspace/scratch/24df8c49f445/tmp ./scripts/build_ranks_88_90_92.sh",
+    "exit_code": 0,
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-no-skip-unused",
+      "-shared",
+      "-cc",
+      "tcc"
+    ],
+    "library": "build/libdebuggersession.so",
+    "library_sha256": "5e45de4ad1bac237b301b14a3a92b3829d9f03783c92b9a1a9e276a53763dea8",
+    "mapped_symbols": 276,
+    "defined_module_symbols": 361,
+    "missing_mapped_symbols": [],
+    "symbol_record": "docs/debugger_session_native_symbols.json",
+    "symbol_log": "build/debugger_session/native_symbols.log"
+  },
+  "combined_example": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "binary": "build/ranks_88_90_92",
+    "binary_sha256": "3ec1f544be18a0bfd0720eccf99e246fe499d3cb8bbeede20ac4b332aad4a0f9",
+    "output": "debugger session: debug_thread 1 Running; other threads Stopped\nEditor Git: ownership-checked hunk selection/staging/restoration, review overlays, blame and resumable tasks; native GPUI/project services are typed adapters.\nSemantic tokens: owned refresh continuations, vector-clock caching, server precedence and rule-based highlights\n",
+    "log": "build/ranks_88_90_92.log",
+    "log_sha256": "ef1e6db11200cb3fa72d8924e5a5daab9e8788dbc689c3e5b5980e5e80ca6463"
+  },
+  "behavior": {
+    "command": "V_COMPILER=../v/v_ownership TMPDIR=../tmp bash scripts/test_debugger_session.sh",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel"
+    ],
+    "exit_code": 0,
+    "scenarios": 14,
+    "native_acquisitions": 133,
+    "native_final_releases": 133,
+    "new_regressions": [
+      "Expired console Session reports failure; expired DAP message Session completes successfully.",
+      "Unset joins a delayed failed request and a ready successful request, logs the failure, and makes no error-map-order call."
+    ],
+    "binary": "build/debugger_session/behavior_test",
+    "binary_sha256": "6b9a134c3f25b763dcbaec26eacfd626cff9e3368fafbb0be4bb06b46e5b5d17",
+    "log": "build/debugger_session/behavior.log",
+    "build_and_run_log": "build/debugger_session/behavior_build_and_run.log",
+    "runtime_ownership_diagnostic": false
+  },
+  "ownership": {
+    "command": "V_COMPILER=../v/v_ownership TMPDIR=../tmp bash scripts/check_debugger_session_ownership.sh",
+    "exit_code": 0,
+    "record": "docs/debugger_session_ownership_validation.json",
+    "record_sha256": "33605fd895d8353d64af4509e292acc77e9b213581b752382197c2ad4a66015f",
+    "negative_fixture_count": 6,
+    "all_rejected_at_exact_source_spans": true,
+    "positive_executed": true,
+    "positive_native_acquisitions": 4,
+    "positive_native_final_releases": 4,
+    "positive_binary_sha256": "cc114518dca67c62e78007d45cc41357944b33b4565a5475d7e737d93a59e9f9",
+    "log": "build/debugger_session/ownership_run.log"
+  },
+  "asan": {
+    "command": "V_COMPILER=../v/v_ownership TMPDIR=../tmp bash scripts/sanitize_ranks_88_90_92.sh debuggersession",
+    "exit_code": 0,
+    "c_compiler": "gcc",
+    "gc_mode": "none",
+    "cflags": [
+      "-pipe",
+      "-fsanitize=address",
+      "-fno-omit-frame-pointer",
+      "-fno-pie"
+    ],
+    "ldflags": [
+      "-fsanitize=address",
+      "-no-pie"
+    ],
+    "asan_options": "detect_leaks=0:halt_on_error=1",
+    "scenarios": 14,
+    "native_acquisitions": 133,
+    "native_final_releases": 133,
+    "binary": "build/sanitizers/debuggersession_behavior_test",
+    "binary_sha256": "7ec9598e7408eaab775db8acf5f7f28b25f16e3be17ff0729dc384037cb4c1b0",
+    "log": "build/sanitizers/debuggersession_behavior_test.log",
+    "gate_log": "build/sanitizers/debuggersession_gate.log",
+    "memory_or_guarded_ownership_diagnostic": false
+  },
+  "production_source_sha256": {
+    "debuggersession/breakpoints.v": "1f92e8e49146ddc33d83d011b2b404ecd3dab2967a01278ddb6642a507787485",
+    "debuggersession/companion.v": "8a3d73beeeebf508e25521d255fad1fa6651c083fdc098e321285f76b1190f15",
+    "debuggersession/control.v": "d26a1bf8c1076d31a2f74c107d0535eb8fc9126c7acbc6950782d2b1e2833c02",
+    "debuggersession/data.v": "05e1f7752c7eca054a5eb4a824ea2fa93aa7c88841d942c1e27cad391d0113e8",
+    "debuggersession/derives.v": "d87f7a63ff75ddbba0b8c6845eb55a63bb926676782472c3eb31d559c2159ccb",
+    "debuggersession/events.v": "d59904ee4dc20df5db8381eec6201b1c4a856143ec1d9a5679a7cfa0bd9886b2",
+    "debuggersession/ownership.v": "125a9283257fcf4ed02369b5dd0173349f4e43aadba2dfb7c1e2cf96fdf5a297",
+    "debuggersession/serialization.v": "50006054cf546e13797c950fdad5d1d67bfdbedc23d938b4ddf669c36306a7a6",
+    "debuggersession/source_comments.v": "0e542a07c502c759124143445e2b849d25a6cad0bbf7c3b409289a807a2349fb",
+    "debuggersession/startup.v": "8bf6d1d611237df7c8a022468eb673a873e3acdab204034d72d835113503e2a8",
+    "debuggersession/state.v": "b627ca4e323ee3768d6775fbae4c93974439c72663f600e26d72fdf755756b08",
+    "debuggersession/tasks.v": "50ff0367e52c4a36aea7cc19ea4c0e2842d2642ea19cd5e004af6e152efad559",
+    "debuggersession/types.v": "dbc54d082f54dfdf35696628eb8614baf50af0487a0261d38ff9a44f2bae37dc"
+  },
+  "test_source_sha256": {
+    "debuggersession/behavior_test.v": "35bd8998fa43188d9d12ff0c28918e69a5c74b3ffe8ea36cd4b5e778049bcdb2"
+  },
+  "checks_sha256": {
+    "scripts/record_debugger_session_translation.py": "d3e9e2ff95675a9b9ee979652b77c2f42bb95f22389e50013f4a30807696bd51",
+    "scripts/test_debugger_session.sh": "9e8f90586095258b62af97457ade028380e9ea40c2b9101e45c5f5ac1a02bd6b",
+    "scripts/check_debugger_session_ownership.sh": "64d151477182d8b0505f7783b7f0cd12394ef0c8e8ca4f9197a5ffbf2427531a",
+    "scripts/build_ranks_88_90_92.sh": "50ae043e71f6689090d365a18b7f0fa43c962673da82adf710a29c9e781c4e48",
+    "scripts/sanitize_ranks_88_90_92.sh": "653b815e437178028217eadd17bde75aad131e9edfad06d9de65eced0bf8856e"
+  },
+  "records_sha256": {
+    "docs/debugger_session_comment_preservation.json": "bd67712771d79c7bed95c89cee0e1ae65bbdc23739ea9eb44f1ebab447d311f0",
+    "docs/debugger_session_translation_map.json": "7017ba66577987d5ce8848672e1e103227e8a9ce199ae7450997506ca3333b8c",
+    "docs/debugger_session_source_inventory.json": "2071aa1ef18eb068906dd032e5904951e829fcfea7417e0ac277866b277fa3e9",
+    "docs/debugger_session_native_symbols.json": "c59d162059040a1547340483b66c9f47cbeb0fcfde1107493ce680e708dbea7e"
+  },
+  "log_sha256": {
+    "build/debugger_session/record.log": "6c266546e74754dfd17347dc54d585626aa4dd81f4ec7f93ab79c9ec7d4dda35",
+    "build/debugger_session/format_verify.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build/debugger_session/native_symbols.log": "45d8abe3923308f1308fa9edfb06c0740d90ba661c183ce208b168506bf4b540",
+    "build/debugger_session/behavior.log": "4e01e7483cd12a9213454cdbaf091d92998f5aa1eae499bbc824dcb9ec0c6d56",
+    "build/debugger_session/behavior_build_and_run.log": "a4834631b12fb075a604d08a3483537919fcb00d4b2116f883b24d3961989695",
+    "build/debugger_session/ownership_run.log": "b185f5df8a94740564c64d4cf706c3deabf1e457cf92604cbaf56ce9c06930b9",
+    "build/sanitizers/debuggersession_behavior_test.log": "4e01e7483cd12a9213454cdbaf091d92998f5aa1eae499bbc824dcb9ec0c6d56",
+    "build/sanitizers/debuggersession_gate.log": "ae6a8a65b6f72580105eec1d6699b00e8fd0a76f5768dbfc65dd9f729ae20c62"
+  },
+  "limits": [
+    "Typed owning GPUI/DAP/project/breakpoint/memory/remote/node/http adapters still need native integration; these deterministic tests do not run a complete editor or live debugger.",
+    "GCC ASan checks invalid accesses/frees with leak detection disabled; native final releases and callback context lifetime are separately counted. No general heap-leak audit is claimed.",
+    "Validated binaries may be removed from scratch after their identities are recorded to make room for sanitizer compilation; repository deliverables are source and reproducible check scripts.",
+    "The earlier exhaustive validation/freeze records remain explicitly historical baselines and do not certify the current source."
+  ]
+}

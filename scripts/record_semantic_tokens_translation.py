@@ -83,8 +83,11 @@ def record(path):
     for index, comment in enumerate(inv['comments'], 1):
         marker = f"semantic_tokens.rs:L{comment['line']}:C{index:03d}"
         lines += ['// ' + marker] + ['// ' + text for text in comment['text'].splitlines()] + ['']
-        comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker, 'v_files': [ledger]})
+        comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker, 'v_files': [ledger, 'semantictokens/style.v'], 'implementation_symbol': 'server_precedences'})
     (ROOT / ledger).write_text('\n'.join(lines))
+    implementation = (ROOT / 'semantictokens/style.v').read_text()
+    comment_block = '\n'.join('\t' + comment['text'] for comment in inv['comments'])
+    assert comment_block + '\n\tbase :=' in implementation, 'server precedence rationale must remain beside its translated calculation'
     write('comment_preservation', {'source': SOURCE, 'comments': comments})
     found = declarations('semantictokens')
     def target(symbols):
@@ -128,6 +131,7 @@ def record(path):
             'options': 'Zero-or-one owner arrays replace owning Options. Copy-only style/anchor options use present-plus-value wrappers, and rule equality ignores absent payloads.',
             'async': 'Foreground poll_update drives created/timer/launch/queries/apply/done. Genuine native timer/query leaves may remain pending; missing adapters report explicit errors.',
             'iterator': 'buffer_into_editor_highlights preserves tuple pairing, zip truncation, missing anchors, conversion order and interner effects. Source lifetime generics remain scoped borrows and the eager result is owned.',
+            'modifier_names': 'The rules iterator lends each name to has_modifier as &string. An owned caller name remains usable without an implicit consuming copy.',
             'collections': 'Local V filtering/deduplication/cache mutation is authoritative; a typed native standard-collection order primitive replays full insertion/removal/clear history and validates exact live key sets. Original server-token map iteration order is supplied directly by the owning query reply.',
             'dependency_values': 'Global.changed_since is locally translated vector-clock comparison. Rules retain exact active-payload equality; HighlightStyleInterner Eq/Hash, anchor cmp and Rgba->Hsla remain typed pinned-native leaves.',
         },

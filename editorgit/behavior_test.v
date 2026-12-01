@@ -404,6 +404,9 @@ fn fixture_query(context u64, request &Query) !Reply {
 		.global_blame_renderer { return owning_reply(context, 'blame-renderer') }
 		.theme { return Reply{ theme: fixture_theme() } }
 		.renderer_as_staged { return Reply{ flag: false } }
+		.buffer_project_file {
+			return Reply{ flag: !fixture.missing_file && target != 'non-project-buffer' }
+		}
 		.debug_value {
 			match request.text {
 				'DisplayRow' { return fixture_debug_row(request.auxiliary, request.flag) }
@@ -729,6 +732,9 @@ fn check_hunk_boundaries_and_display() {
 		assert after.values[0].rows.start == 5
 		wrap := hunk_after_position(&core.state.values[0], &snapshot, Point{ row: 6 }, true)
 		assert wrap.values[0].rows.start == 2
+		set_expand_all_diff_hunks(&core.state.values[0])
+		assert count_calls(.set_all_expanded) == 1
+		assert fixture.calls[0].flag && fixture.calls[0].target == 'multibuffer'
 	}
 }
 
@@ -1001,12 +1007,22 @@ mut:
 }
 
 fn make_join_task() TaskAndWeak {
-	handle := fixture_editor(true)
+	// The source takes an explicit project and buffer iterator. Neither is
+	// required to match the editor's project or complete current buffer set.
+	handle := fixture_editor(false)
+	project := cached_native('explicit-project')
+	buffers := Buffers{
+		values: [
+			cached_native('buffer4'),
+			cached_native('non-project-buffer'),
+			cached_native('buffer2'),
+		]
+	}
 	weak := downgrade_editor(&handle)
 	core := handle.core[0].get()
 	mut tasks := []Task{}
 	lock core.state {
-		tasks << update_uncommitted_diff_for_buffer(&core.state.values[0])
+		tasks << update_uncommitted_diff_for_buffer(&core.state.values[0], &project, buffers)
 	}
 	return TaskAndWeak{ task: tasks[0].clone(), weak: weak.clone() }
 }
@@ -1017,6 +1033,13 @@ fn check_join_order_and_completed_capture_release() {
 	fixture.poll_results['open2'] = ['display-diff2']
 	mut pair := make_join_task()
 	assert count_creates(.open_display_diff) == 2
+	assert fixture.created[0].natives == ['explicit-project', 'buffer4']
+	assert fixture.created[1].natives == ['explicit-project', 'buffer2']
+	assert fixture.created[0].target == 'explicit-project'
+	assert fixture.queries.len == 3, 'each supplied buffer must be inspected without an editor snapshot'
+	assert fixture.queries[0].kind == .buffer_project_file && fixture.queries[0].target == 'buffer4'
+	assert fixture.queries[1].kind == .buffer_project_file && fixture.queries[1].target == 'non-project-buffer'
+	assert fixture.queries[2].kind == .buffer_project_file && fixture.queries[2].target == 'buffer2'
 	pending := poll_task(mut pair.task)
 	assert pending.kind == .pending && count_calls(.add_diff) == 0
 	ready := poll_task(mut pair.task)

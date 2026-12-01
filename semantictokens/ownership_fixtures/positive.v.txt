@@ -22,6 +22,13 @@ fn escaped() semantictokens.Native {
 }
 fn borrowed(owner &semantictokens.Native) u64 { return owner.id }
 fn run() {
+	modifier := 'declaration'.to_owned()
+	stylizer := semantictokens.Stylizer{
+		modifiers: [semantictokens.Modifier{ name: modifier.clone(), mask: 2 }]
+	}
+	assert semantictokens.has_modifier(&stylizer, 2, &modifier)
+	assert !semantictokens.has_modifier(&stylizer, 1, &modifier)
+	assert modifier == 'declaration'
 	owner := escaped()
 	assert borrowed(&owner) == 2
 	weak := semantictokens.downgrade_native(&owner)

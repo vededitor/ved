@@ -182,7 +182,7 @@ and its pinned [`-ownership` rules](https://github.com/vlang/v/blob/bcc7f9b287e0
 Compile every production body, run the combined example, and audit the exact sources:
 
 ```sh
-V_COMPILER=/absolute/path/to/v_ownership ./scripts/build_ranks_88_90_92.sh
+VFLAGS='-cc tcc' V_COMPILER=/absolute/path/to/v_ownership ./scripts/build_ranks_88_90_92.sh
 python3 scripts/check_translation.py
 python3 scripts/audit_ranks_88_90_92.py /path/to/pinned/zed
 ```
@@ -193,6 +193,13 @@ The exact-source audit covers **274 function bodies, four interface declarations
 two excluded test-only sites. The lexical ledgers check source coverage; source
 review and focused regressions assess behavior. Three explicitly test-only helpers
 and rank 92's inline test module are excluded.
+
+The source audit also verifies **187 production comments beside the translated V
+implementation**. The six comments inside excluded rank 90 test helpers remain in
+the complete source ledger. The follow-up source review restores the Git helper's
+explicit project and consumed buffer iterator, its unconditional expand-all
+operation, console-task errors after session release, and unit-returning breakpoint
+removal. Semantic-token modifier names are borrowed as `&string`.
 
 ```sh
 export V_COMPILER=/absolute/path/to/v_ownership
@@ -211,6 +218,14 @@ and measured resource release. The [toolchain record](docs/ranks_88_90_92_toolch
 pins the compiler, ownership reference and sanitizer flags. Per-module adapter
 and compiler limitation guides explain native integration boundaries and
 supported ownership lowerings.
+
+The [follow-up validation record](docs/ranks_88_90_92_revalidation.json) identifies
+the current source hashes and actual compiler used for the corrected modules.
+Earlier validation and freeze records remain historical evidence for their recorded
+source hashes; they do not certify later source changes. The follow-up built every
+production body with TCC, ran the three behavioral suites and 21 negative ownership
+fixtures, and passed the same suites under GCC AddressSanitizer. The sanitizer runner
+uses `-pipe` to avoid intermediate assembly files on storage-constrained systems.
 
 ### Ranks 82, 84 and 86
 

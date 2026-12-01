@@ -4,6 +4,9 @@ module debuggersession
 fn handle_stopped_event_state(mut state State, event &DapEvent, host &Host, target &WeakSession) {
 	push_history_state(mut state)
 	state_stopped(mut state)
+	// session.rs:L1467
+	// Source TODO(debugger): Avoid the breakpoint-store clone. Here the store is
+	// borrowed under the Session lock; the pending verification task keeps it weakly.
 	if state.running.len > 0 && state.running[0].tmp_breakpoint.len > 0 {
 		path := state.running[0].tmp_breakpoint[0].path.clone()
 		state.running[0].tmp_breakpoint.clear()
@@ -15,6 +18,8 @@ fn handle_stopped_event_state(mut state State, event &DapEvent, host &Host, targ
 		thread_states_stop_all(mut state.active_snapshot.thread_states)
 		invalidate_type_state(mut state, CommandKind.stack_trace.str())
 	}
+	// session.rs:L1489-L1490
+	// Even after stopping every thread, record the event's thread ID in our own state.
 	if event.thread_id.present {
 		thread_states_process_stop(mut state.active_snapshot.thread_states, ThreadId{ value: event.thread_id.value })
 		command := new_command(.stack_trace, Arguments{ thread_id: event.thread_id.value }, true)
@@ -48,12 +53,16 @@ fn handle_dap_event_state(mut state State, event &DapEvent, host &Host, target &
 		}
 		.stopped { handle_stopped_event_state(mut state, event, host, target) }
 		.continued {
+			// session.rs:L1529
+			// DAP treats an absent all_threads_continued field as true.
 			if opt_true(event.all_threads_continued) {
 				thread_states_continue_all(mut state.active_snapshot.thread_states)
 				clear_active_debug_line_state(&state, host)
 			} else {
 				thread_states_process_continue(mut state.active_snapshot.thread_states, ThreadId{ value: event.thread_id.value })
 			}
+			// session.rs:L1540
+			// TODO(debugger): Restrict generic invalidation to events continuing all threads.
 			invalidate_generic_state(mut state, host)
 		}
 		.exited { clear_active_debug_line_state(&state, host) }
@@ -114,6 +123,9 @@ fn handle_dap_event_state(mut state State, event &DapEvent, host &Host, target &
 				}
 				else {}
 			}
+			// session.rs:L1605-L1606
+			// TODO(debugger): Send module invalidation only to downstream clients.
+			// Keep the source's local Modules command invalidation disabled here.
 		}
 		.loaded_source {
 			command := new_command(.loaded_sources, Arguments{}, true)
@@ -129,6 +141,8 @@ fn handle_dap_event_state(mut state State, event &DapEvent, host &Host, target &
 			})
 			assert merged.capabilities.len == 1
 			state.capabilities = merged.capabilities[0].clone()
+			// session.rs:L1614
+			// The adapter may have enabled new exception filters or disabled existing ones.
 			mut recent := map[string]ExceptionFilter{}
 			for filter in state.capabilities.exception_breakpoint_filters {
 				recent[filter.filter] = filter.clone()
@@ -141,6 +155,8 @@ fn handle_dap_event_state(mut state State, event &DapEvent, host &Host, target &
 					state.exception_breakpoints[key] = ExceptionEntry{ filter: filter.clone(), enabled: opt_false(filter.default_enabled) }
 				}
 			}
+			// session.rs:L1634
+			// Remove exception filters that no longer exist.
 			old := state.exception_breakpoints.keys()
 			for key in old { if key !in recent { state.exception_breakpoints.delete(key) } }
 			if state.running.len > 0 && state.running[0].is_started {

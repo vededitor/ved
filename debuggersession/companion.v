@@ -191,6 +191,8 @@ fn poll_launch_browser(mut data TaskState, host &Host) {
 			}
 			5 {
 				create_process_watchers(mut data, host)
+				// session.rs:L3168
+				// TODO: Pass wslInfo to the companion when required.
 				data.index = 0
 				data.phase = 6
 			}

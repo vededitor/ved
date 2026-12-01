@@ -88,9 +88,15 @@ pub fn request_initialize(session &Session) Task {
 pub fn running_initialize_sequence(running &RunningMode, capabilities &Capabilities, initialized_rx Native, dap_store WeakNative, host &Host, target &WeakSession) Task {
 	mut kind := CommandKind.launch
 	if running.binary.request == .attach { kind = .attach }
+	// session.rs:L426
+	// Initialization ordering: https://github.com/microsoft/vscode/issues/4902#issuecomment-368583522
 	launch := direct_request(running, new_command(kind, Arguments{ raw: running.binary.configuration.clone() }, false), host)
 	configuration_command := new_command(.configuration_done, Arguments{}, false)
 	configuration_done := supported(&configuration_command, capabilities, host)
+	// session.rs:L437-L440
+	// The DAP initialization sequence sends set_exception_breakpoints when filters
+	// were advertised or configuration_done is unsupported. Send it even when
+	// applying defaults leaves data.filters empty, provided options existed initially.
 	should_send := (capabilities.exception_filters_present && capabilities.exception_breakpoint_filters.len > 0) || !configuration_done
 	mut weak_handles := [dap_store.clone()]
 	weak_handles << running.worktree.clone()
@@ -238,7 +244,9 @@ fn poll_messages(mut data TaskState, host &Host) {
 		if data.kind == .console {
 			targets := upgrade_session(&data.sessions[0])
 			if targets.values.len == 0 {
-				finish_ok(mut data, Reply{})
+				// The console future propagates this.update(...)?; unlike the DAP
+				// message loop below, losing its Session is an error, not a clean break.
+				finish_error(mut data, 'session was released')
 				return
 			}
 			core := targets.values[0].core.get()

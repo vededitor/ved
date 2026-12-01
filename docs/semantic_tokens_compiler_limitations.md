@@ -1,5 +1,7 @@
 # Semantic-token ownership compiler notes
 
+The measurements and compiler hashes below describe the original translation baseline. They remain historical evidence; current source and binary checks are recorded separately in `semantic_tokens_revalidation.json`.
+
 Compiler source: `bcc7f9b287e07a8f2dbaaeed4b01c659445840a4`. Compiler binary SHA256: `9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736`. Authoritative `doc/ownership.md` SHA256: `a4529731125578331ba9428c4a22691b96b7f1a70f6bd4c8292948a717bbf1fd`. The compiler, generated C and ownership diagnostics are unmodified. No unsafe bypass or diagnostic suppression is used.
 
 ## Measured whole-receiver assignment defect
@@ -24,6 +26,6 @@ The source's lifetime-generic iterator has one immediate consumer. An ordinary f
 
 ## Verification boundaries
 
-Final evidence is in `semantic_tokens_validation.json`, `semantic_tokens_ownership_validation.json` and `semantic_tokens_freeze.json`. The complete library build includes `-no-skip-unused -shared`; `nm` must contain every recursively mapped production, closure, macro and native-ownership symbol. The direct `_test.v` executable is used because the ownership compiler's normal test runner command is unavailable.
+Historical baseline evidence is in `semantic_tokens_validation.json` and `semantic_tokens_freeze.json`. Current verification is in `semantic_tokens_revalidation.json`, with the latest ownership fixtures in `semantic_tokens_ownership_validation.json`. The complete library build includes `-no-skip-unused -shared`; `nm` must contain every recursively mapped production, closure, macro and native-ownership symbol. The direct `_test.v` executable is used because the ownership compiler's normal test runner command is unavailable.
 
 ASan runs GCC with `-gc none`, debug symbols, frame pointers and no PIE. `detect_leaks=0:halt_on_error=1` checks invalid access/free behavior; exact native resource counts independently check finalization and context lifetime. There is no claim that all V internal heap allocations are leak-audited. Native sibling leaves remain real integration requirements, documented in `semantic_tokens_adapters.md`.

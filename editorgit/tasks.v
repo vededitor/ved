@@ -143,23 +143,20 @@ pub fn open_permalink_to_line(editor &Editor) {
 	detach(&editor.host, Task{ kind: .permalink_open, receivers: task.receivers.clone(), message: task.message.clone(), captures: editor.workspace.clone(), host: editor.host.clone() }, false)
 }
 
-pub fn update_uncommitted_diff_for_buffer(editor &Editor) Task {
-	snapshot := editor_snapshot(editor)
+pub fn update_uncommitted_diff_for_buffer(editor &Editor, project &Native, buffers Buffers) Task {
 	mut tasks := Natives{}
-	if editor.project.len > 0 {
-		for buffer in snapshot.buffers {
-			if !buffer.project_file { continue }
-			reply := create(&editor.host, CreateRequest{
-				kind:    .open_display_diff
-				natives: [
-					clone_native(&editor.project[0]),
-					clone_native(&buffer.owner),
-				]
-				target:  editor.project[0].id
-			})
-			assert reply.natives.len == 1
-			tasks.values << clone_native(&reply.natives[0])
-		}
+	// The caller chooses both the project and the buffer iterator. Borrowing the
+	// editor does not authorize replacing that iterator with all editor buffers.
+	for buffer in buffers.values {
+		file := query(&editor.host, Query{ kind: .buffer_project_file, target: buffer.id })
+		if !file.flag { continue }
+		reply := create(&editor.host, CreateRequest{
+			kind:    .open_display_diff
+			natives: [clone_native(project), clone_native(&buffer)]
+			target:  project.id
+		})
+		assert reply.natives.len == 1
+		tasks.values << clone_native(&reply.natives[0])
 	}
 	return Task{ kind: .uncommitted_diff, strong_editor: [editor_owner(editor)], captures: [clone_native(&editor.buffer)], receivers: tasks.values.clone(), host: editor.host.clone() }
 }

@@ -1,6 +1,19 @@
 {
+  "compiled_module_sha256": {
+    "editorgit/types.v": "9ddf8d39a2cd601c84df83dd6a50cca0e1ebffecc5731851e0f84e42f2b7be18",
+    "editorgit/tasks.v": "4f78c9058fada75401ab15d6c11a5823b7bb89b77c9163da09e8637bd38c4924",
+    "editorgit/derived.v": "ba41ca19bccbdd26c7dfb6c560055af0b466c842a5b01c900bb5c7af6d5288b4",
+    "editorgit/blame.v": "ed5d1cc30f51f1f7643773d0995e7177b66f74fd29737b43d151be25f8bc24e2",
+    "editorgit/render.v": "0a6df6c010c4546694a9f402ce9b88ae5ec87259200634b01874a61121771498",
+    "editorgit/source_comments.v": "224a0b87a238f0f2ee4dd2be187616f64e9b82a2f073ef27befbafe8bf819ec6",
+    "editorgit/reviews.v": "373f13b921431048bb1f849243c54149f585169486e99f426e4290058cc05f4f",
+    "editorgit/hunks.v": "f88fefb50ad1efafe1f79f44fac04f03bfe5c3be7cac98173d37039814140b46",
+    "editorgit/ownership.v": "f97feab283676f6ec3fe0d65841a8ab4fc035831074bb0ad5af53966ae519ce5",
+    "editorgit/pretty_debug.v": "25bfa0232d83aecccefba3a0586e1b3eb22969fedbc1bf692d2a394a5f146c14"
+  },
   "compiler_source_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
-  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "compiler_version": null,
+  "compiler_sha256": "00d0c6b6e32dd45d90eb9aed3173d2650e551d06c38c38cb8d928b51a7f2373c",
   "ownership_doc_sha256": "a4529731125578331ba9428c4a22691b96b7f1a70f6bd4c8292948a717bbf1fd",
   "flags": [
     "-ownership",
@@ -8,7 +21,7 @@
     "-nocache",
     "-no-parallel",
     "-path",
-    "/home/agent/.codex/skills/remote-skills/.tmp-zed-workspace-2a6752597684/zed.v|@vlib|@vmodules"
+    "/workspace/scratch/24df8c49f445/zed.v|@vlib|@vmodules"
   ],
   "negative_fixtures": [
     {
@@ -72,6 +85,16 @@
       "log_sha256": "b32862590114831ecbd87dc19325c3cada9590eaf6e900c6512d2a006e5f2d2a"
     },
     {
+      "fixture": "editorgit/ownership_fixtures/buffers_move.v.txt",
+      "fixture_sha256": "f802c9b25dba06392215a90d4184c9816786d6c39d9744b0962f4a0e98d57bee",
+      "diagnostic_file": "build/editor_git/ownership/buffers_move.v",
+      "line": 8,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "52401d1b62e4ffd889f80e934c95409091bc3c98ed9719728345a84c6c6f2556"
+    },
+    {
       "fixture": "editorgit/ownership_fixtures/live_borrow.v.txt",
       "fixture_sha256": "abdf18072df73b4f17082e059c7c0abdf9057bcb3f654c5c624d1cf8f8ff4727",
       "diagnostic_file": "build/editor_git/ownership/live_borrow.v",
@@ -102,7 +125,7 @@
     "output": "ownership positive: native acquired=2 released=2; clone, borrow, consumption, parent lifetime and weak expiry passed",
     "native_acquisitions": 2,
     "native_final_releases": 2,
-    "binary_sha256": "046b330022dcba2a9490534011cceb1113f956985b184375d457b7c58aeee877"
+    "binary_sha256": "72db3453c44f1335fd17c0044d6892b2a3d8abb023c6d847a6ce8edba0b498ec"
   },
-  "scope": "Exact intended file/line/reason for moved native, weak, editor, callback, task and review-comment aggregate; whole-owner live borrow and reassignment. Compiled/executed legal clones/borrows, child-before-service lifetime and failed weak upgrade."
+  "scope": "Exact intended file/line/reason for moved native, weak, editor, callback, task and review-comment aggregate; whole-owner live borrow and reassignment. All unrelated errors are rejected. Compiled/executed legal clones/borrows, child-before-service lifetime and failed weak upgrade."
 }

@@ -130,6 +130,10 @@ fn poll_breakpoints(mut data TaskState, host &Host) {
 				log_message(host, .warn, 'Set breakpoints request failed: ${result.error}')
 			}
 		}
+		// The source joins and logs unit-returning unset requests. Only the bulk
+		// source-breakpoint operation below constructs a path-error map.
+		finish_ok(mut data, Reply{})
+		return
 	}
 	ordered := sync_call(host, Request{ op: .error_map_order, replies: [Reply{ errors: errors.clone() }] })
 	finish_ok(mut data, Reply{ errors: ordered.errors.clone() })
@@ -178,6 +182,8 @@ pub fn set_ignore_breakpoints(session &Session, ignore bool) Task {
 		}
 		state.ignore_breakpoints = ignore
 		if state.running.len == 0 {
+			// session.rs:L2011
+			// TODO(debugger): Propagate the change downstream and send it upstream.
 			panic('unimplemented: propagate breakpoint changes while booting')
 		}
 		assert state.breakpoint_store.len == 1

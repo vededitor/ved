@@ -6,352 +6,572 @@
       "text": "/// Represents a session that is building/initializing",
       "marker": "session.rs:L155:C001",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/types.v"
+      ],
+      "v_file": "debuggersession/types.v",
+      "v_comment_line": 860,
+      "translation_marker": "session.rs:L155-L157",
+      "translated_comment": "Booting owns the asynchronous tasks needed to initialize the session, even\nwhen no pre-build task is configured. An empty running array represents it."
     },
     {
       "source_line": 156,
       "text": "/// even if a session doesn't have a pre build task this state",
       "marker": "session.rs:L156:C002",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/types.v"
+      ],
+      "v_file": "debuggersession/types.v",
+      "v_comment_line": 860,
+      "translation_marker": "session.rs:L155-L157",
+      "translated_comment": "Booting owns the asynchronous tasks needed to initialize the session, even\nwhen no pre-build task is configured. An empty running array represents it."
     },
     {
       "source_line": 157,
       "text": "/// is used to run all the async tasks that are required to start the session",
       "marker": "session.rs:L157:C003",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/types.v"
+      ],
+      "v_file": "debuggersession/types.v",
+      "v_comment_line": 860,
+      "translation_marker": "session.rs:L155-L157",
+      "translated_comment": "Booting owns the asynchronous tasks needed to initialize the session, even\nwhen no pre-build task is configured. An empty running array represents it."
     },
     {
       "source_line": 426,
       "text": "// Of relevance: https://github.com/microsoft/vscode/issues/4902#issuecomment-368583522",
       "marker": "session.rs:L426:C004",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/startup.v"
+      ],
+      "v_file": "debuggersession/startup.v",
+      "v_comment_line": 92,
+      "translation_marker": "session.rs:L426",
+      "translated_comment": "Initialization ordering: https://github.com/microsoft/vscode/issues/4902#issuecomment-368583522"
     },
     {
       "source_line": 437,
       "text": "// From spec (on initialization sequence):",
       "marker": "session.rs:L437:C005",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/startup.v"
+      ],
+      "v_file": "debuggersession/startup.v",
+      "v_comment_line": 97,
+      "translation_marker": "session.rs:L437-L440",
+      "translated_comment": "The DAP initialization sequence sends set_exception_breakpoints when filters\nwere advertised or configuration_done is unsupported. Send it even when\napplying defaults leaves data.filters empty, provided options existed initially."
     },
     {
       "source_line": 438,
       "text": "// client sends a setExceptionBreakpoints request if one or more exceptionBreakpointFilters have been defined (or if supportsConfigurationDoneRequest is not true)",
       "marker": "session.rs:L438:C006",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/startup.v"
+      ],
+      "v_file": "debuggersession/startup.v",
+      "v_comment_line": 97,
+      "translation_marker": "session.rs:L437-L440",
+      "translated_comment": "The DAP initialization sequence sends set_exception_breakpoints when filters\nwere advertised or configuration_done is unsupported. Send it even when\napplying defaults leaves data.filters empty, provided options existed initially."
     },
     {
       "source_line": 439,
       "text": "//",
       "marker": "session.rs:L439:C007",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/startup.v"
+      ],
+      "v_file": "debuggersession/startup.v",
+      "v_comment_line": 97,
+      "translation_marker": "session.rs:L437-L440",
+      "translated_comment": "The DAP initialization sequence sends set_exception_breakpoints when filters\nwere advertised or configuration_done is unsupported. Send it even when\napplying defaults leaves data.filters empty, provided options existed initially."
     },
     {
       "source_line": 440,
       "text": "// Thus we should send setExceptionBreakpoints even if `exceptionFilters` variable is empty (as long as there were some options in the first place).",
       "marker": "session.rs:L440:C008",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/startup.v"
+      ],
+      "v_file": "debuggersession/startup.v",
+      "v_comment_line": 97,
+      "translation_marker": "session.rs:L437-L440",
+      "translated_comment": "The DAP initialization sequence sends set_exception_breakpoints when filters\nwere advertised or configuration_done is unsupported. Send it even when\napplying defaults leaves data.filters empty, provided options existed initially."
     },
     {
       "source_line": 595,
       "text": "/// Did this debug session stop at least once?",
       "marker": "session.rs:L595:C009",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/state.v"
+      ],
+      "v_file": "debuggersession/state.v",
+      "v_comment_line": 208,
+      "translation_marker": "session.rs:L595",
+      "translated_comment": "Whether this debug session has stopped at least once."
     },
     {
       "source_line": 674,
       "text": "// TODO(debugger): Wrap dap types with reference counting so the UI doesn't have to clone them on refresh",
       "marker": "session.rs:L674:C010",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/types.v"
+      ],
+      "v_file": "debuggersession/types.v",
+      "v_comment_line": 297,
+      "translation_marker": "session.rs:L674",
+      "translated_comment": "TODO(debugger): Share DAP payload ownership so UI refreshes do not need to clone them."
     },
     {
       "source_line": 690,
       "text": "/// Represents a current state of a single debug adapter and provides ways to mutate it.",
       "marker": "session.rs:L690:C011",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/types.v"
+      ],
+      "v_file": "debuggersession/types.v",
+      "v_comment_line": 829,
+      "translation_marker": "session.rs:L690",
+      "translated_comment": "State for one debug adapter, with operations that mutate that state."
     },
     {
       "source_line": 825,
       "text": "// local session will send breakpoint updates to DAP for all new breakpoints",
       "marker": "session.rs:L825:C012",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/state.v"
+      ],
+      "v_file": "debuggersession/state.v",
+      "v_comment_line": 78,
+      "translation_marker": "session.rs:L825-L827",
+      "translated_comment": "Local sessions forward every new breakpoint to DAP. Remote peers forward only\nbreakpoints created by that peer; the breakpoint-store subscription supplies updates."
     },
     {
       "source_line": 826,
       "text": "// remote side will only send breakpoint updates when it is a breakpoint created by that peer",
       "marker": "session.rs:L826:C013",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/state.v"
+      ],
+      "v_file": "debuggersession/state.v",
+      "v_comment_line": 78,
+      "translation_marker": "session.rs:L825-L827",
+      "translated_comment": "Local sessions forward every new breakpoint to DAP. Remote peers forward only\nbreakpoints created by that peer; the breakpoint-store subscription supplies updates."
     },
     {
       "source_line": 827,
       "text": "// BreakpointStore notifies session on breakpoint changes",
       "marker": "session.rs:L827:C014",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/state.v"
+      ],
+      "v_file": "debuggersession/state.v",
+      "v_comment_line": 78,
+      "translation_marker": "session.rs:L825-L827",
+      "translated_comment": "Local sessions forward every new breakpoint to DAP. Remote peers forward only\nbreakpoints created by that peer; the breakpoint-store subscription supplies updates."
     },
     {
       "source_line": 1467,
       "text": "// todo(debugger): Find a clean way to get around the clone",
       "marker": "session.rs:L1467:C015",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/events.v"
+      ],
+      "v_file": "debuggersession/events.v",
+      "v_comment_line": 8,
+      "translation_marker": "session.rs:L1467",
+      "translated_comment": "Source TODO(debugger): Avoid the breakpoint-store clone. Here the store is\nborrowed under the Session lock; the pending verification task keeps it weakly."
     },
     {
       "source_line": 1489,
       "text": "// Event if we stopped all threads we still need to insert the thread_id",
       "marker": "session.rs:L1489:C016",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/events.v"
+      ],
+      "v_file": "debuggersession/events.v",
+      "v_comment_line": 22,
+      "translation_marker": "session.rs:L1489-L1490",
+      "translated_comment": "Even after stopping every thread, record the event's thread ID in our own state."
     },
     {
       "source_line": 1490,
       "text": "// to our own data",
       "marker": "session.rs:L1490:C017",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/events.v"
+      ],
+      "v_file": "debuggersession/events.v",
+      "v_comment_line": 22,
+      "translation_marker": "session.rs:L1489-L1490",
+      "translated_comment": "Even after stopping every thread, record the event's thread ID in our own state."
     },
     {
       "source_line": 1529,
       "text": "// DAP defines an omitted `allThreadsContinued` as `true`.",
       "marker": "session.rs:L1529:C018",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/events.v"
+      ],
+      "v_file": "debuggersession/events.v",
+      "v_comment_line": 57,
+      "translation_marker": "session.rs:L1529",
+      "translated_comment": "DAP treats an absent all_threads_continued field as true."
     },
     {
       "source_line": 1540,
       "text": "// todo(debugger): We should be able to get away with only invalidating generic if all threads were continued",
       "marker": "session.rs:L1540:C019",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/events.v"
+      ],
+      "v_file": "debuggersession/events.v",
+      "v_comment_line": 65,
+      "translation_marker": "session.rs:L1540",
+      "translated_comment": "TODO(debugger): Restrict generic invalidation to events continuing all threads."
     },
     {
       "source_line": 1605,
       "text": "// todo(debugger): We should only send the invalidate command to downstream clients.",
       "marker": "session.rs:L1605:C020",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/events.v"
+      ],
+      "v_file": "debuggersession/events.v",
+      "v_comment_line": 127,
+      "translation_marker": "session.rs:L1605-L1606",
+      "translated_comment": "TODO(debugger): Send module invalidation only to downstream clients.\nKeep the source's local Modules command invalidation disabled here."
     },
     {
       "source_line": 1606,
       "text": "// self.invalidate_state(&ModulesCommand.into());",
       "marker": "session.rs:L1606:C021",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/events.v"
+      ],
+      "v_file": "debuggersession/events.v",
+      "v_comment_line": 127,
+      "translation_marker": "session.rs:L1605-L1606",
+      "translated_comment": "TODO(debugger): Send module invalidation only to downstream clients.\nKeep the source's local Modules command invalidation disabled here."
     },
     {
       "source_line": 1614,
       "text": "// The adapter might've enabled new exception breakpoints (or disabled existing ones).",
       "marker": "session.rs:L1614:C022",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/events.v"
+      ],
+      "v_file": "debuggersession/events.v",
+      "v_comment_line": 145,
+      "translation_marker": "session.rs:L1614",
+      "translated_comment": "The adapter may have enabled new exception filters or disabled existing ones."
     },
     {
       "source_line": 1634,
       "text": "// Remove the ones that no longer exist.",
       "marker": "session.rs:L1634:C023",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/events.v"
+      ],
+      "v_file": "debuggersession/events.v",
+      "v_comment_line": 159,
+      "translation_marker": "session.rs:L1634",
+      "translated_comment": "Remove exception filters that no longer exist."
     },
     {
       "source_line": 1661,
       "text": "/// Ensure that there's a request in flight for the given command, and if not, send it. Use this to run requests that are idempotent.",
       "marker": "session.rs:L1661:C024",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/tasks.v"
+      ],
+      "v_file": "debuggersession/tasks.v",
+      "v_comment_line": 243,
+      "translation_marker": "session.rs:L1661",
+      "translated_comment": "Ensure an idempotent command has a cached request in flight, sending it only\nwhen no equivalent concrete command is already cached."
     },
     {
       "source_line": 1855,
       "text": "// CodeLLDB returns the size of a pointed-to-memory, which we can use to make the experience of go-to-memory better.",
       "marker": "session.rs:L1855:C025",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/data.v"
+      ],
+      "v_file": "debuggersession/data.v",
+      "v_comment_line": 292,
+      "translation_marker": "session.rs:L1855",
+      "translated_comment": "CodeLLDB exposes the pointed-to value's size, improving navigation to its memory."
     },
     {
       "source_line": 1929,
       "text": "// This function is a bit more involved when it comes to fetching data.",
       "marker": "session.rs:L1929:C026",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/data.v"
+      ],
+      "v_file": "debuggersession/data.v",
+      "v_comment_line": 313,
+      "translation_marker": "session.rs:L1929-L1932",
+      "translated_comment": "Reading memory is page-based and must account for unreadable regions. Start\nwith one request per page; the page builder can request smaller remaining spans.\nThe source describes retrying failed reads, but its callback marks that span\nunknown without scheduling another request; process_response preserves this."
     },
     {
       "source_line": 1930,
       "text": "// Since we attempt to read memory in pages, we need to account for some parts",
       "marker": "session.rs:L1930:C027",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/data.v"
+      ],
+      "v_file": "debuggersession/data.v",
+      "v_comment_line": 313,
+      "translation_marker": "session.rs:L1929-L1932",
+      "translated_comment": "Reading memory is page-based and must account for unreadable regions. Start\nwith one request per page; the page builder can request smaller remaining spans.\nThe source describes retrying failed reads, but its callback marks that span\nunknown without scheduling another request; process_response preserves this."
     },
     {
       "source_line": 1931,
       "text": "// of memory being unreadable. Therefore, we start off by fetching a page per request.",
       "marker": "session.rs:L1931:C028",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/data.v"
+      ],
+      "v_file": "debuggersession/data.v",
+      "v_comment_line": 313,
+      "translation_marker": "session.rs:L1929-L1932",
+      "translated_comment": "Reading memory is page-based and must account for unreadable regions. Start\nwith one request per page; the page builder can request smaller remaining spans.\nThe source describes retrying failed reads, but its callback marks that span\nunknown without scheduling another request; process_response preserves this."
     },
     {
       "source_line": 1932,
       "text": "// In case that fails, we try to re-fetch smaller regions until we have the full range.",
       "marker": "session.rs:L1932:C029",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/data.v"
+      ],
+      "v_file": "debuggersession/data.v",
+      "v_comment_line": 313,
+      "translation_marker": "session.rs:L1929-L1932",
+      "translated_comment": "Reading memory is page-based and must account for unreadable regions. Start\nwith one request per page; the page builder can request smaller remaining spans.\nThe source describes retrying failed reads, but its callback marks that span\nunknown without scheduling another request; process_response preserves this."
     },
     {
       "source_line": 1954,
       "text": "// We're done fetching. Let's grab the page and insert it into our memory store.",
       "marker": "session.rs:L1954:C030",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/data.v"
+      ],
+      "v_file": "debuggersession/data.v",
+      "v_comment_line": 360,
+      "translation_marker": "session.rs:L1954",
+      "translated_comment": "Fetching is complete: build the page and insert it into the memory cache."
     },
     {
       "source_line": 1973,
       "text": "// This is the recursive bit: if we're not yet done with",
       "marker": "session.rs:L1973:C031",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/data.v"
+      ],
+      "v_file": "debuggersession/data.v",
+      "v_comment_line": 190,
+      "translation_marker": "session.rs:L1973-L1976",
+      "translated_comment": "If the page is incomplete, schedule the next smaller-range request.\nRecursion happens through the request callback, so successive requests\ndo not accumulate recursive calls on the native stack."
     },
     {
       "source_line": 1974,
       "text": "// the whole page, we'll kick off a new request with smaller range.",
       "marker": "session.rs:L1974:C032",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/data.v"
+      ],
+      "v_file": "debuggersession/data.v",
+      "v_comment_line": 190,
+      "translation_marker": "session.rs:L1973-L1976",
+      "translated_comment": "If the page is incomplete, schedule the next smaller-range request.\nRecursion happens through the request callback, so successive requests\ndo not accumulate recursive calls on the native stack."
     },
     {
       "source_line": 1975,
       "text": "// Note that this function is recursive only conceptually;",
       "marker": "session.rs:L1975:C033",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/data.v"
+      ],
+      "v_file": "debuggersession/data.v",
+      "v_comment_line": 190,
+      "translation_marker": "session.rs:L1973-L1976",
+      "translated_comment": "If the page is incomplete, schedule the next smaller-range request.\nRecursion happens through the request callback, so successive requests\ndo not accumulate recursive calls on the native stack."
     },
     {
       "source_line": 1976,
       "text": "// since it kicks off a new request with callback, we don't need to worry about stack overflow.",
       "marker": "session.rs:L1976:C034",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/data.v"
+      ],
+      "v_file": "debuggersession/data.v",
+      "v_comment_line": 190,
+      "translation_marker": "session.rs:L1973-L1976",
+      "translated_comment": "If the page is incomplete, schedule the next smaller-range request.\nRecursion happens through the request callback, so successive requests\ndo not accumulate recursive calls on the native stack."
     },
     {
       "source_line": 2011,
       "text": "// todo(debugger): We need to propagate this change to downstream sessions and send a message to upstream sessions",
       "marker": "session.rs:L2011:C035",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/breakpoints.v"
+      ],
+      "v_file": "debuggersession/breakpoints.v",
+      "v_comment_line": 186,
+      "translation_marker": "session.rs:L2011",
+      "translated_comment": "TODO(debugger): Propagate the change downstream and send it upstream."
     },
     {
       "source_line": 2502,
       "text": "// ^ todo(debugger): We need a better way to check that we're not querying stale data",
       "marker": "session.rs:L2502:C036",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/data.v"
+      ],
+      "v_file": "debuggersession/data.v",
+      "v_comment_line": 376,
+      "translation_marker": "session.rs:L2502-L2505",
+      "translated_comment": "TODO(debugger): Use a stronger stale-data check. The cached thread ID can\nbelong to an older thread while a newer thread's request is already sent.\nThis has only appeared in tests so far, but can cause subtle future bugs."
     },
     {
       "source_line": 2503,
       "text": "// We could still be using an old thread id and have sent a new thread's request",
       "marker": "session.rs:L2503:C037",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/data.v"
+      ],
+      "v_file": "debuggersession/data.v",
+      "v_comment_line": 376,
+      "translation_marker": "session.rs:L2502-L2505",
+      "translated_comment": "TODO(debugger): Use a stronger stale-data check. The cached thread ID can\nbelong to an older thread while a newer thread's request is already sent.\nThis has only appeared in tests so far, but can cause subtle future bugs."
     },
     {
       "source_line": 2504,
       "text": "// This isn't the biggest concern right now because it hasn't caused any issues outside of tests",
       "marker": "session.rs:L2504:C038",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/data.v"
+      ],
+      "v_file": "debuggersession/data.v",
+      "v_comment_line": 376,
+      "translation_marker": "session.rs:L2502-L2505",
+      "translated_comment": "TODO(debugger): Use a stronger stale-data check. The cached thread ID can\nbelong to an older thread while a newer thread's request is already sent.\nThis has only appeared in tests so far, but can cause subtle future bugs."
     },
     {
       "source_line": 2505,
       "text": "// But it very well could cause a minor bug in the future that is hard to track down",
       "marker": "session.rs:L2505:C039",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/data.v"
+      ],
+      "v_file": "debuggersession/data.v",
+      "v_comment_line": 376,
+      "translation_marker": "session.rs:L2502-L2505",
+      "translated_comment": "TODO(debugger): Use a stronger stale-data check. The cached thread ID can\nbelong to an older thread while a newer thread's request is already sent.\nThis has only appeared in tests so far, but can cause subtle future bugs."
     },
     {
       "source_line": 2541,
       "text": "// Workaround for JavaScript debug adapter sending out \"fake\" stack frames for delineating await points. This is fine,",
       "marker": "session.rs:L2541:C040",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/data.v"
+      ],
+      "v_file": "debuggersession/data.v",
+      "v_comment_line": 103,
+      "translation_marker": "session.rs:L2541-L2542",
+      "translated_comment": "JavaScript adapters use fake frames as await separators. Their zero ID\ncollides with real frames, so exclude only the complete separator shape."
     },
     {
       "source_line": 2542,
       "text": "// except that they always use an id of 0 for it, which collides with other (valid) stack frames.",
       "marker": "session.rs:L2542:C041",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/data.v"
+      ],
+      "v_file": "debuggersession/data.v",
+      "v_comment_line": 103,
+      "translation_marker": "session.rs:L2541-L2542",
+      "translated_comment": "JavaScript adapters use fake frames as await separators. Their zero ID\ncollides with real frames, so exclude only the complete separator shape."
     },
     {
       "source_line": 2759,
       "text": "// Debugpy returns Python repr() escaping for string variables.",
       "marker": "session.rs:L2759:C042",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/data.v"
+      ],
+      "v_file": "debuggersession/data.v",
+      "v_comment_line": 446,
+      "translation_marker": "session.rs:L2759",
+      "translated_comment": "Debugpy encodes string variables using Python repr() escaping."
     },
     {
       "source_line": 2947,
       "text": "/// Evaluates an expression to obtain its full value for copying.",
       "marker": "session.rs:L2947:C043",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/data.v"
+      ],
+      "v_file": "debuggersession/data.v",
+      "v_comment_line": 513,
+      "translation_marker": "session.rs:L2947",
+      "translated_comment": "Evaluate an expression to obtain its complete value for copying."
     },
     {
       "source_line": 3168,
       "text": "// TODO pass wslInfo as needed",
       "marker": "session.rs:L3168:C044",
       "v_files": [
-        "debuggersession/source_comments.v"
-      ]
+        "debuggersession/source_comments.v",
+        "debuggersession/companion.v"
+      ],
+      "v_file": "debuggersession/companion.v",
+      "v_comment_line": 195,
+      "translation_marker": "session.rs:L3168",
+      "translated_comment": "TODO: Pass wslInfo to the companion when required."
     }
   ]
 }

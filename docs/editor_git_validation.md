@@ -1,5 +1,7 @@
 # Editor Git validation
 
+This document, `editor_git_validation.json`, and `editor_git_freeze.json` describe the original validation baseline before the follow-up source-fidelity changes. The current follow-up checks and exact changed-source hashes are recorded separately in `editor_git_revalidation.json`. The historical binary hashes and resource totals below are not evidence for a later source revision.
+
 The complete translated module compiles with actual V `-ownership`, including all otherwise-unused production bodies. Source records cover117 function bodies, one renderer interface declaration, 146 comments, 20 macros, 181 production closure sites, two excluded test closure sites and eight derives. Only the two explicit conditional test helpers are excluded; the production suffix remains compiled.
 
 ## Behavior and lifetime regressions

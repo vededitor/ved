@@ -24,7 +24,7 @@ for module in "$@"; do
     binary="build/sanitizers/${module}_${suite_name}"
     "$V_COMPILER" -ownership -enable-globals -nocache -no-parallel \
       -gc none -cc gcc -g \
-      -cflags '-fsanitize=address -fno-omit-frame-pointer -fno-pie' \
+      -cflags '-pipe -fsanitize=address -fno-omit-frame-pointer -fno-pie' \
       -ldflags '-fsanitize=address -no-pie' \
       -path "$PWD|@vlib|@vmodules" -o "$binary" "$source_file"
     runtime_log="${binary}.log"

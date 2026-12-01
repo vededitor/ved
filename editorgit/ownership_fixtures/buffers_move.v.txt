@@ -1,0 +1,9 @@
+module main
+import editorgit
+fn release(_ u64) {}
+fn consume(value editorgit.Buffers) { println(value.values.len) }
+fn main() {
+ value := editorgit.Buffers{values:[editorgit.new_native(1,release)]}
+ consume(value)
+ println(value.values.len) // expected ownership error
+}

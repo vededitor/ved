@@ -64,6 +64,28 @@ def audit_closure_ledger(rank, production, masked, mapping, functions):
           f'({len(closures) - excluded_count} production, {excluded_count} test-only)')
 
 
+def audit_colocated_comments(rank, comments):
+    """Check translated explanations beside the implementation, beyond the ledger."""
+    if rank == 88:
+        from record_debugger_session_translation import translated_comment_sites
+        sites = translated_comment_sites(comments)
+        recorded = json.loads((ROOT / 'docs/debugger_session_comment_preservation.json').read_text())
+        for comment in recorded['comments']:
+            site = sites[comment['source_line']]
+            assert all(comment.get(key) == value for key, value in site.items()), (
+                'rank 88: translated comment location or explanation changed; regenerate its record')
+        print('rank 88: all 44 comments accompany their translated V implementation')
+    elif rank == 90:
+        from check_editor_git_comments import check as check_inline_comments
+        check_inline_comments()
+    else:
+        implementation = (ROOT / 'semantictokens/style.v').read_text()
+        comment_block = '\n'.join('\t' + comment['text'] for comment in comments)
+        assert comment_block + '\n\tbase :=' in implementation, (
+            'rank 92: server precedence rationale must remain beside its translated calculation')
+        print('rank 92: all 3 comments accompany the translated precedence calculation')
+
+
 def audit(source_root):
     for port in PORTS:
         rank, module, prefix, relative = (port[key] for key in ('rank', 'module', 'doc_stem', 'path'))
@@ -151,6 +173,7 @@ def audit(source_root):
         assert check_ranked_comments_and_macros(module, prefix, Path(relative).name,
                                                comments, last_line, minimum_macros=macros,
                                                production_sections=port['production_sections'])
+        audit_colocated_comments(rank, actual['comments'])
         print(f'rank {rank}: exact pinned source, {bodies} bodies, {declarations} interface declarations, comments and macros agree')
 
 

@@ -1,8 +1,8 @@
 # Debugger session ownership compiler notes
 
-The port uses the unchanged V source `bcc7f9b287e07a8f2dbaaeed4b01c659445840a4`, ownership compiler SHA256 `9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736` and authoritative ownership document SHA256 `a4529731125578331ba9428c4a22691b96b7f1a70f6bd4c8292948a717bbf1fd`. The authoritative document hash is also independently recorded by the batch validation; implementations must use that pinned file. No compiler patch, generated-C edit, unsafe ownership bypass or diagnostic suppression is part of this translation.
+The historical baseline used unchanged V source `bcc7f9b287e07a8f2dbaaeed4b01c659445840a4`, ownership compiler SHA256 `9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736` and ownership document SHA256 `a4529731125578331ba9428c4a22691b96b7f1a70f6bd4c8292948a717bbf1fd`. Its source and binary hashes are retained as historical evidence. Current compiler identity and results are recorded in `debugger_session_revalidation.json`; a rebuilt binary is identified by its actual hash instead of inheriting the historical binary hash. No compiler patch, generated-C edit, unsafe ownership bypass or diagnostic suppression is part of this translation.
 
-The ordinary formatter is the separate regular compiler at SHA256 `1870bab64cb36f32af6f21e87193dca9287953103c3a45d5f5c90dc7777bb950`. Formatting converged and passed `fmt -verify` before the final native/runtime binaries and freeze hashes were recorded. The ownership binary does not supply the normal test-runner workflow, so focused `_test.v` files are compiled directly and their produced binaries are executed.
+The baseline formatter was the separate regular compiler at SHA256 `1870bab64cb36f32af6f21e87193dca9287953103c3a45d5f5c90dc7777bb950`. Formatting converged and passed `fmt -verify` before that baseline's native/runtime binaries and freeze hashes were recorded. The ownership binary does not supply the normal test-runner workflow, so focused `_test.v` files are compiled directly and their produced binaries are executed.
 
 ## Measured getter lowering
 
@@ -48,7 +48,17 @@ The independent continuation review caught semantic issues that compilation alon
 
 These corrections are ordinary V control-flow changes, not compiler exceptions. The review's source ranges and symbol evidence are in the ignored batch review report; final tests and symbol ledgers must include the corrected forms. A task reporting ready must clear its pending captures, while a pending task must not manufacture completion to satisfy a test.
 
-## Validation limits
+## Current source review corrections
+
+The source review located two additional control-flow differences. The Rust console-output future returns an error from `this.update(...)?` if its Session has expired, while the DAP message loop deliberately breaks and succeeds. `poll_messages` now preserves that distinction. Retained task regressions exercise both branches after the only Session owner has left scope.
+
+The Rust unset-breakpoint task joins children and logs failures, then returns unit. The V collector formerly continued into the path-error-map adapter used by bulk source-breakpoint updates. It now completes immediately after the join/log loop. A delayed-failure regression verifies that all children finish, the error is logged, and no map-order adapter is called.
+
+The preserved comment ledger is supplemented by translated comments at all 44 source-comment sites. The source recorder validates their exact coverage and links each comment to its implementation file and line. These changes supersede the historical source freeze; current results are reported separately rather than reusing old validation claims.
+
+The current ordinary and GCC ASan suites each pass all 14 scenarios with 133 native acquisitions and 133 final releases. All six negative ownership fixtures and the executed four-resource positive control pass. The full native library exposes all 276 mapped V symbols. Temporary-disk exhaustion required TCC for the complete library build and GCC `-pipe` for the ASan build; no source or ownership checks were relaxed. Current command, compiler and artifact identities are recorded in `debugger_session_revalidation.json`.
+
+## Historical validation limits
 
 The full native library was built with `-ownership -enable-globals -nocache -no-parallel -no-skip-unused -shared` and checked for all 276 mapped concrete symbols. Bodyless interface signatures are verified as declarations separately. Debug/serde/dynamic-equality behavior is mapped explicitly; native standard/sibling leaves remain documented integration requirements.
 

@@ -1,6 +1,6 @@
 # Editor Git compiler and ownership notes
 
-Validated with unmodified V source `bcc7f9b287e07a8f2dbaaeed4b01c659445840a4`, ownership compiler SHA256 `9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736`. The regular formatter binary SHA256 is `1870bab64cb36f32af6f21e87193dca9287953103c3a45d5f5c90dc7777bb950`. The pinned ownership document is authoritative: aggregate ownership is recursively inferred for strings, arrays, maps and owning fields.
+The original validation baseline used unmodified V source `bcc7f9b287e07a8f2dbaaeed4b01c659445840a4`, ownership compiler SHA256 `9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736`. The regular formatter binary SHA256 was `1870bab64cb36f32af6f21e87193dca9287953103c3a45d5f5c90dc7777bb950`. Current follow-up compilation and ownership evidence is recorded separately in `editor_git_revalidation.json`; those historical binary hashes must not be read as a claim about the current run. The pinned ownership document is authoritative: aggregate ownership is recursively inferred for strings, arrays, maps and owning fields.
 
 ## Measured in this port
 
@@ -24,6 +24,6 @@ The task executor contract prevents polling an editor callback reentrantly durin
 
 The complete module is built with `-ownership -enable-globals -nocache -no-parallel -no-skip-unused -shared`, and every mapped concrete body/helper is checked against `nm -a --defined-only`. Merely building `-shared` without the no-skip flag is insufficient.
 
-The test runner command is not used by this ownership compiler. The `_test.v` is compiled directly, then its executable is run. Eight negative fixtures require the intended exact file, line and ownership diagnostic. A separate positive fixture is actually compiled and executed. Runtime checks reject guarded duplicate-free messages as well as AddressSanitizer diagnostics.
+The test runner command is not used by this ownership compiler. The `_test.v` is compiled directly, then its executable is run. The current ownership gate contains nine negative fixtures, including the owned supplied-buffer iterator; each requires the intended exact file, line and ownership diagnostic and rejects unrelated errors. A separate positive fixture is compiled and executed. Runtime checks reject guarded duplicate-free messages as well as AddressSanitizer diagnostics.
 
 GCC ASan uses `-gc none`, frame pointers, debug information and non-PIE linkage, with `detect_leaks=0:halt_on_error=1`. Native ownership is independently counted with exact acquisition/final-release balance and child-before-service checks. No whole-process heap leak audit is claimed. No compiler patches, diagnostic suppression, unsafe lifetime bypasses or generated-C edits were used.

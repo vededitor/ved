@@ -4,6 +4,7 @@ from pathlib import Path
 import hashlib, json, re, sys
 from source_inventory import inventory, mask_rust
 from check_translation import declarations, check, check_ranked_comments_and_macros
+from check_editor_git_comments import check as check_inline_comments
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = 'crates/editor/src/git.rs'
@@ -86,7 +87,7 @@ OWNERSHIP = {
  2835: 'Explicit newest selection determines direction independently of all-selection document order; first/last excerpt and both base-point conversions remain local.',
  2919: 'Both input display endpoints use BiasLeft. Folded/start-column, empty-hunk expansion and final display-row increment remain local.',
  3016: 'UI visibility and styles remain local. Button callbacks own strong editor and focus leases; stage/restore use zero-length start ranges, next uses end and previous start.',
- 3222: 'All eligible child tasks are constructed before join. Completion slots preserve original order across out-of-order readiness; failures flatten away. Captures release at completion even if a shared ticket survives.',
+ 3222: 'The explicit project is borrowed and the supplied buffer iterator is an owned Buffers aggregate; neither is replaced by current editor state. All eligible child tasks are constructed before join. Completion slots preserve original order across out-of-order readiness; failures flatten away. Captures release at completion even if a shared ticket survives.',
 }
 def write(name, data):
  (ROOT/'docs'/name).write_text(json.dumps(data, indent=2, ensure_ascii=False)+'\n')
@@ -100,13 +101,15 @@ def record(path):
  assert len(inv['functions']) == 120 and sum(f['test_only'] for f in inv['functions']) == 2
  assert len(inv['comments']) == 146 and inv['production_sections'] == [{'start_line': 1, 'end_line': 3255}]
  write('editor_git_source_inventory.json', inv)
+ inline_comments = check_inline_comments()
  ledger = 'editorgit/source_comments.v'
  lines = ['// SPDX-License-Identifier: GPL-3.0-or-later', '// Copyright Zed Industries, Inc. Original indexed comments retained verbatim.', 'module editorgit', '']
  comments = []
  for i, comment in enumerate(inv['comments'], 1):
   marker = f"git.rs:L{comment['line']}:C{i:03d}"
   lines += ['// '+marker] + ['// '+line for line in comment['text'].splitlines()] + ['']
-  comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker, 'v_files': [ledger]})
+  translated = inline_comments.get(comment['line'])
+  comments.append({'source_line': comment['line'], 'text': comment['text'], 'marker': marker, 'v_files': [ledger] + ([translated['v_file']] if translated else []), 'translated_comment': translated})
  (ROOT/ledger).write_text('\n'.join(lines))
  write('editor_git_comment_preservation.json', {'source': SOURCE, 'comments': comments})
  found = {symbol: file for symbol, file in declarations('editorgit').items() if not file.endswith('_test.v')}

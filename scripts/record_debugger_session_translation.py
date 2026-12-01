@@ -45,7 +45,7 @@ DERIVES = {
 }
 CAPTURES = {
 196:'The owned message sender is retained by the typed native client callback; parent Session is consumed after obtaining the client Arc; worktree is Weak, and client/executor/sender/binary are retained in RunningMode.',
-237:'All direct request children are started before the background join_all collector; it retains every child until every result is ready and logs all errors without short-circuiting.',
+237:'All direct request children are started before the background join_all collector; it retains every child until every result is ready, logs all errors without short-circuiting, and completes unit without the bulk path-error-map adapter.',
 262:'The foreground path continuation owns its DAP child and raw-breakpoint vector and holds a weak breakpoint-store target; verified output is zipped in V, skipping absent IDs.',
 344:'Per-path foreground continuations capture each path/raw vector and weak store; the background join_all collector retains all children and builds the error map before native HashMap iteration selection.',
 417:'Launch and foreground configuration are independent owned children of a background try_join frame; first error cancels the sibling. Configuration retains the client, initialized receiver, weak DAP store/worktree/session, defaults and filters. A separate foreground continuation sets is_started before propagating failure.',
@@ -53,7 +53,7 @@ CAPTURES = {
 564:'The background request owns the complete Command Arc, client Arc and eventual receiver, with conversion before/after the await. Cancellation drops the receiver/captures.',
 829:'The detached breakpoint subscription owns its store service callback context and weak Session target; its local event switches and ignore/running guards are translated in handle_breakpoint_store_event.',
 910:'The message loop owns message receiver and one-shot sender with weak Session. Boot retains binary, worktree, parent/child client construction, initialized receiver and weak DAP store; each startup child is owned through its await.',
-1084:'The detached console loop owns its stream receiver and retains callback context, upgrades Session weakly per output, and deliberately emits no notify.',
+1084:'The detached console loop owns its stream receiver and retains callback context, upgrades Session weakly per output, propagates a released-target error from the source update question-mark operator, and deliberately emits no notify.',
 1136:'Parsing/emission precedes spawning; the foreground continuation acquires the running response client on its later turn, while response I/O is background.',
 1173:'Terminal receiver, sequence, parsed/error payload and weak Session remain in the foreground frame. Response body serialization and source StartDebugging error-command quirk are local.',
 1270:'The initialize future retains its immutable Command and current response/reconnect child; retry awaits connection and weakly rereads the running client. Original failure survives failed target access.',
@@ -75,6 +75,40 @@ CAPTURES = {
 
 def write(stem, data):
     (ROOT/'docs'/('debugger_session_'+stem+'.json')).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+
+def translated_comment_sites(comments):
+    """Require every production comment beside its translated V implementation."""
+    expected = {comment['line'] for comment in comments}
+    sites = {}
+    for path in sorted((ROOT/'debuggersession').glob('*.v')):
+        if path.name == 'source_comments.v' or path.name.endswith('_test.v'):
+            continue
+        lines = path.read_text().splitlines()
+        for index, line in enumerate(lines):
+            match = re.fullmatch(r'\s*// (session\.rs:L(\d+)(?:-L(\d+))?)\s*', line)
+            if not match:
+                continue
+            first, last = int(match[2]), int(match[3] or match[2])
+            assert first <= last, (path, line)
+            translated = []
+            for following in lines[index + 1:]:
+                comment = re.fullmatch(r'\s*// ?(.*)', following)
+                if not comment or comment[1].startswith('session.rs:L'):
+                    break
+                translated.append(comment[1])
+            assert any(translated), f'Missing translated comment after {path}:{index + 1}'
+            site = {
+                'v_file': str(path.relative_to(ROOT)),
+                'v_comment_line': index + 2,
+                'translation_marker': match[1],
+                'translated_comment': '\n'.join(translated),
+            }
+            for source_line in range(first, last + 1):
+                assert source_line in expected, f'Not a source comment: {source_line}'
+                assert source_line not in sites, f'Duplicate translated comment: {source_line}'
+                sites[source_line] = site
+    assert set(sites) == expected, f'Untranslated source comments: {sorted(expected - sites.keys())}'
+    return sites
 
 def lexical_sites(source, masked):
     """Locate exact closure/derive/async sites without ignored build artifacts."""
@@ -111,10 +145,13 @@ def record(path):
     ledger='debuggersession/source_comments.v'
     lines=['// SPDX-License-Identifier: GPL-3.0-or-later','// Copyright Zed Industries, Inc. Original production comments retained verbatim.','module debuggersession','']
     comments=[]
+    translated = translated_comment_sites(inv['comments'])
     for i,c in enumerate(inv['comments'],1):
         marker=f"session.rs:L{c['line']}:C{i:03d}"
         lines+=['// '+marker]+['// '+line for line in c['text'].splitlines()]+['']
-        comments.append({'source_line':c['line'],'text':c['text'],'marker':marker,'v_files':[ledger]})
+        site = translated[c['line']]
+        comments.append({'source_line':c['line'],'text':c['text'],'marker':marker,
+                         'v_files':[ledger,site['v_file']],**site})
     (ROOT/ledger).write_text('\n'.join(lines))
     write('comment_preservation',{'source':SOURCE,'comments':comments})
     found=declarations('debuggersession')
@@ -152,7 +189,7 @@ def record(path):
     write('translation_map',{'source':SOURCE,'commit':COMMIT,'module':'debuggersession','functions':functions,'macros':macros,'closures':closures,'async_blocks':async_blocks,'derives':derives,'native_ownership':target(owners),'serde_attributes':[{'source_line':3253,'behavior':'camelCase serverPort/params; flattened other map, exact unsigned u16; JSON Value decoding/encoding are typed standard-library leaves with ordered fields.'},{'source_line':3257,'behavior':'Flatten unknown entries into other; serialize declared serverPort and params before flattened map entries using native HashMap iteration order.'},{'source_line':3262,'behavior':'camelCase launchId with full u64; required field, ignored unknown object fields, and one-element struct sequence support.'}],'ownership_adaptations':{'mode':'Actual pinned V -ownership, recursively owned aggregates, original-identity sync.arc Arc/Weak and retained callback-context parents. No compiler edits or unsafe bypasses.','tasks':'Weak enqueue plus explicit foreground/background Task frames; detached registry owns tasks; child awaits read results only. Cancellation drops receivers and captures; completion clears non-result captures. Native returned owners retain callback context independently.','collections':'Ordered vectors plus maps preserve IndexMap order; sorted keys preserve BTreeMap order. Native exact leaves supply Rust HashMap error/JSON iteration and HashSet output order. Linear cache lookup preserves full Eq/type identity with O(n) lookup instead of hashing.','borrowed_getters':'Owned retained snapshots replace Rust borrowed Option/slice returns where the pinned compiler cannot safely enforce a returned lifetime. No unchecked view escapes locks.','external':'Missing GPUI/DAP/breakpoint/memory/remote/node/http/native standard-library leaves are explicit typed adapters. Source-local decisions and continuation logic remain V. Missing adapters fail.'}})
     write('upstream',{'rank':88,'repository':'https://github.com/zed-industries/zed','commit':COMMIT,'path':SOURCE,'url':f'https://github.com/zed-industries/zed/blob/{COMMIT}/{SOURCE}','git_blob':'8862ce863a6a399a1be48ba37a640cd0b8791afe','sha256':SHA,'bytes':len(raw),'lines':raw.count(b'\n'),'production_sections':inv['production_sections'],'production_functions':144,'interface_declarations':3,'excluded_cfg_test_helpers':0,'production_comments':44,'production_macros':63,'closures':163,'derives':16,'async_blocks':12,'excluded_inline_test_modules':inv['excluded_inline_test_modules'],'license':'GPL-3.0-or-later','license_source':'crates/project/Cargo.toml','cargo_git_blob':'eb7e0ba9c446d124d11d61084ed033b19fa702b1','cargo_sha256':'05a5e1a07ab8855bd627838c18fabb34de1de296878282dc9156785544aba181','additional_fetched_dependency_definitions':[]})
     assert check('debuggersession','debugger_session_translation_map.json','debugger_session_source_inventory.json',147)
-    print('Recorded all144 production bodies,3 trait declarations,44 comments,63 macros,163 closures,16 derives and12 async blocks.')
+    print('Recorded all 144 production bodies, 3 trait declarations, 44 colocated comments, 63 macros, 163 closures, 16 derives and 12 async blocks.')
 
 if __name__=='__main__':
     record(Path(sys.argv[1]))

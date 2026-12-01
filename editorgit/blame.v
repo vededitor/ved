@@ -155,6 +155,22 @@ pub fn show_blame_popover(mut editor Editor, buffer_id u64, entry &BlameEntry, p
 	editor.show_popover_task = [spawn_task(&editor.host, task)]
 }
 
+// git.rs:L449:C027 translated
+// Hides the inline blame popover element, in case it's already visible, or
+// git.rs:L450:C028 translated
+// interrupts the task meant to show it, in case the task is running.
+// git.rs:L451:C029 translated
+//
+// git.rs:L452:C030 translated
+// When `ignore_timeout` is set to `true`, the popover is hidden
+// git.rs:L453:C031 translated
+// immediately, otherwise it'll be hidden after a short delay.
+// git.rs:L454:C032 translated
+//
+// git.rs:L455:C033 translated
+// Returns `true` if the popover was visible and was hidden, `false`
+// git.rs:L456:C034 translated
+// otherwise.
 pub fn hide_blame_popover(mut editor Editor, ignore_timeout bool) bool {
 	editor.show_popover_task.clear()
 	if editor.popover.len == 0 { return false }
