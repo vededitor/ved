@@ -1,0 +1,85 @@
+{
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/04e384fdb19e/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "cloudmodels/ownership_fixtures/host_move.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "9d0fadbd7badca7761ca9739a8c2078fa90ea531ed7b23f784facee4071efd2c",
+      "log_sha256": "b5a6864fc17c3046edad9fc6ba6ca214b4f72308fbfda390e7b3ff7122473eb2"
+    },
+    {
+      "fixture": "cloudmodels/ownership_fixtures/model_move.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "21faef5ef0d23d68833d7568473328226ae1c8110e7c8c0269a7e5ba5bc57798",
+      "log_sha256": "0a86e85a9736114fe526e063d5de9819423387d3acc62b6faf8b7e0139dc3036"
+    },
+    {
+      "fixture": "cloudmodels/ownership_fixtures/provider_move.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "b9bfcf8eb8a0f435c06209af9dbc5ccb7b3e610860315828fc91b0cd99a8c5d7",
+      "log_sha256": "69ae5d544a1187ba37c721218d2d627d4e3a8b52417d871e10b45314d83fb145"
+    },
+    {
+      "fixture": "cloudmodels/ownership_fixtures/request_move.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "962462b4ea6b238b89fc776f48c8cf0eb13b906dfc47fe5ed0e8c4bb8c3d6b6e",
+      "log_sha256": "d06ee1412379e3accd5094c33a09d38d5a07c8bf04e593f0a3b66a3d0f6eb7dd"
+    },
+    {
+      "fixture": "cloudmodels/ownership_fixtures/model_live_borrow.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "cannot move .*borrowed",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "8d8556c4e2684eaba4c79cc0c5a2a28f0731eb69385995d11d0fa795f566fdc3",
+      "log_sha256": "57281f3196727d80557e53aaa27c1ade69f2e2490cfa63933c90a3fecfb64264"
+    },
+    {
+      "fixture": "cloudmodels/ownership_fixtures/catalog_live_borrow.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "cannot move .*borrowed",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "d76736d380f446407a3d7edc576b648694b8d9a5f212391a7a64aed9bc7f9777",
+      "log_sha256": "2039cacc699da1bf32f578bfdedad9315deb1e766615ce51e18b77e72ce5a0e8"
+    },
+    {
+      "fixture": "cloudmodels/ownership_fixtures/model_reassign_borrow.v.txt",
+      "expected_line": 5,
+      "expected_diagnostic": "cannot assign to .*borrowed",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "db35cd3a163f29ae2f144260184f94704fd21967516232510a8852ba80c5cc30",
+      "log_sha256": "7475314c79ed51958827ac2bbbd8fd3d551af14da35f67cd5ae0f1c28078c1e1"
+    }
+  ],
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "cloudmodels ownership: clone identity and scoped borrow controls passed"
+  }
+}

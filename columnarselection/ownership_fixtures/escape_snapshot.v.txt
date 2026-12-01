@@ -1,0 +1,10 @@
+module columnarselection
+fn escape['a]() ColumnarSelectionRows['a] {
+	snapshot := DisplaySnapshot{tab_rows: [SnapshotRow{length: 3, ascii: true}], buffer_rows: [SnapshotRow{length: 3, ascii: true}], host: identity_host()}
+	return new_rows(&snapshot) // expected ownership error
+}
+fn ownership_probe() {
+	rows := escape()
+	queries := [RowQuery{row: 0, columns: ColumnRange{0, 1}}]
+	println(rows.points_for_rows(&queries).len)
+}

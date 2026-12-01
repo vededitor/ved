@@ -1,0 +1,10 @@
+module main
+import columnarselection as c
+fn main() {
+	snapshot := c.DisplaySnapshot{tab_rows: [c.SnapshotRow{length: 3, ascii: true}], buffer_rows: [c.SnapshotRow{length: 3, ascii: true}], host: c.identity_host()}
+	ranges := [c.PointRange{start: c.Point{0, 0}, end: c.Point{0, 2}}]
+	answers := c.columns_for_ranges(&snapshot, &ranges)
+	moved := answers
+	println(moved.len())
+	println(answers.at(0).start) // expected ownership error
+}

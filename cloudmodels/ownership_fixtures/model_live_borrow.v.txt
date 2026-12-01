@@ -1,0 +1,8 @@
+import cloudmodels
+fn consume(value cloudmodels.ModelLease) { assert value.get().id.len > 0 }
+fn main() {
+ owner := cloudmodels.new_model_lease(cloudmodels.CloudModel{id: 'model'})
+ view := &owner
+ consume(owner) // expected ownership error
+ println(view.strong_count())
+}

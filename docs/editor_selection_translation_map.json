@@ -1,0 +1,2632 @@
+{
+  "source": "crates/editor/src/selection.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "editorselection",
+  "functions": [
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "sync_selections",
+      "source_line": 16,
+      "end_line": 45,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.sync_selections"
+      ],
+      "v_files": [
+        "editorselection/adapters.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "change_selections",
+      "source_line": 47,
+      "end_line": 58,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.change_selections"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "refresh_selection_anchors",
+      "source_line": 60,
+      "end_line": 76,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.refresh_selection_anchors"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "with_selection_effects_deferred",
+      "source_line": 78,
+      "end_line": 93,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.with_selection_effects_deferred"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "has_non_empty_selection",
+      "source_line": 95,
+      "end_line": 100,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.has_non_empty_selection"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "is_range_selected",
+      "source_line": 102,
+      "end_line": 124,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.is_range_selected"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "has_pending_nonempty_selection",
+      "source_line": 126,
+      "end_line": 135,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.has_pending_nonempty_selection"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "has_pending_selection",
+      "source_line": 137,
+      "end_line": 139,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.has_pending_selection"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "set_selections_from_remote",
+      "source_line": 141,
+      "end_line": 164,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.set_selections_from_remote"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "set_mark",
+      "source_line": 166,
+      "end_line": 176,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.set_mark"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "swap_selection_ends",
+      "source_line": 178,
+      "end_line": 192,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.swap_selection_ends"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_to_end",
+      "source_line": 194,
+      "end_line": 203,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_to_end"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_all",
+      "source_line": 205,
+      "end_line": 209,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_all"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_line",
+      "source_line": 211,
+      "end_line": 224,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_line"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "split_selection_into_lines",
+      "source_line": 226,
+      "end_line": 283,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.split_selection_into_lines"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "add_selection_above",
+      "source_line": 285,
+      "end_line": 292,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.add_selection_above"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "add_selection_below",
+      "source_line": 294,
+      "end_line": 301,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.add_selection_below"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_all_matches",
+      "source_line": 303,
+      "end_line": 366,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_all_matches"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_next",
+      "source_line": 368,
+      "end_line": 382,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_next"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_previous",
+      "source_line": 384,
+      "end_line": 527,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_previous"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "find_next_match",
+      "source_line": 529,
+      "end_line": 551,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.find_next_match"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "find_previous_match",
+      "source_line": 553,
+      "end_line": 575,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.find_previous_match"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_enclosing_symbol",
+      "source_line": 577,
+      "end_line": 631,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_enclosing_symbol"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "update_selection",
+      "source_line": 589,
+      "end_line": 610,
+      "status": "translated",
+      "v_symbols": [
+        "update_enclosing_selection"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_larger_syntax_node",
+      "source_line": 633,
+      "end_line": 755,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_larger_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_smaller_syntax_node",
+      "source_line": 757,
+      "end_line": 794,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_smaller_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_next_syntax_node",
+      "source_line": 796,
+      "end_line": 855,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_next_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_prev_syntax_node",
+      "source_line": 857,
+      "end_line": 913,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_prev_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "move_to_start_of_larger_syntax_node",
+      "source_line": 915,
+      "end_line": 922,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.move_to_start_of_larger_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "move_to_end_of_larger_syntax_node",
+      "source_line": 924,
+      "end_line": 931,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.move_to_end_of_larger_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_to_start_of_larger_syntax_node",
+      "source_line": 933,
+      "end_line": 940,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_to_start_of_larger_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_to_end_of_larger_syntax_node",
+      "source_line": 942,
+      "end_line": 949,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_to_end_of_larger_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_inside_delimiters",
+      "source_line": 951,
+      "end_line": 958,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_inside_delimiters"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_around_delimiters",
+      "source_line": 960,
+      "end_line": 967,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_around_delimiters"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_delimiters_impl",
+      "source_line": 969,
+      "end_line": 1012,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_delimiters_impl"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "move_to_enclosing_bracket",
+      "source_line": 1014,
+      "end_line": 1068,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.move_to_enclosing_bracket"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "undo_selection",
+      "source_line": 1070,
+      "end_line": 1093,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.undo_selection"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "redo_selection",
+      "source_line": 1095,
+      "end_line": 1118,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.redo_selection"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select",
+      "source_line": 1120,
+      "end_line": 1151,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "extend_selection",
+      "source_line": 1153,
+      "end_line": 1217,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.extend_selection"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "begin_selection",
+      "source_line": 1219,
+      "end_line": 1321,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.begin_selection"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "update_selection",
+      "source_line": 1323,
+      "end_line": 1419,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.update_selection"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "end_selection",
+      "source_line": 1421,
+      "end_line": 1443,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.end_selection"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "begin_columnar_selection",
+      "source_line": 1445,
+      "end_line": 1503,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.begin_columnar_selection"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "republish_active_selections",
+      "source_line": 1505,
+      "end_line": 1531,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.republish_active_selections"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "selections_did_change",
+      "source_line": 1533,
+      "end_line": 1737,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.selections_did_change"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "prepare_selection_effects",
+      "source_line": 1740,
+      "end_line": 1751,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.prepare_selection_effects"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "finish_deferred_selection_effects",
+      "source_line": 1754,
+      "end_line": 1766,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.finish_deferred_selection_effects"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "apply_selection_effects",
+      "source_line": 1769,
+      "end_line": 1813,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.apply_selection_effects"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_columns",
+      "source_line": 1815,
+      "end_line": 1939,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_columns"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "pending_selection_and_mode",
+      "source_line": 1941,
+      "end_line": 1946,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.pending_selection_and_mode"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "invalidate_add_selection_goals_after_change",
+      "source_line": 1948,
+      "end_line": 1981,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.invalidate_add_selection_goals_after_change"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "sync_selections_from",
+      "source_line": 1983,
+      "end_line": 1989,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.sync_selections_from"
+      ],
+      "v_files": [
+        "editorselection/adapters.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "retain_add_selection_goals",
+      "source_line": 1991,
+      "end_line": 2010,
+      "status": "translated",
+      "v_symbols": [
+        "retain_add_selection_goals"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "reconcile_add_selection_groups",
+      "source_line": 2012,
+      "end_line": 2047,
+      "status": "translated",
+      "v_symbols": [
+        "reconcile_add_selection_groups"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "resolve_add_selection_anchors",
+      "source_line": 2049,
+      "end_line": 2060,
+      "status": "translated",
+      "v_symbols": [
+        "resolve_add_selection_anchors"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "change_selections_without_effects",
+      "source_line": 2062,
+      "end_line": 2085,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.change_selections_without_effects"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "selection_history_entry",
+      "source_line": 2087,
+      "end_line": 2094,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.selection_history_entry"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "change_selections_with_history",
+      "source_line": 2096,
+      "end_line": 2133,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.change_selections_with_history"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "add_selection",
+      "source_line": 2135,
+      "end_line": 2466,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_match_ranges",
+      "source_line": 2468,
+      "end_line": 2498,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_match_ranges"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_next_match_internal",
+      "source_line": 2500,
+      "end_line": 2655,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_next_match_internal"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "build_query",
+      "source_line": 2657,
+      "end_line": 2665,
+      "status": "translated",
+      "v_symbols": [
+        "build_query"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "build_select_state",
+      "source_line": 2667,
+      "end_line": 2686,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.build_select_state"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "find_syntax_node_boundary",
+      "source_line": 2688,
+      "end_line": 2742,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.find_syntax_node_boundary"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "move_cursors_to_syntax_nodes",
+      "source_line": 2744,
+      "end_line": 2790,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.move_cursors_to_syntax_nodes"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "select_to_syntax_nodes",
+      "source_line": 2792,
+      "end_line": 2821,
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_to_syntax_nodes"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 201,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_to_end"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "source_line": 207,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_all"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "source_line": 821,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_next_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 879,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_prev_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 1182,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "Editor.extend_selection"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "source_line": 1413,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "Editor.update_selection"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "source_line": 1726,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "Editor.selections_did_change"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 1894,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "Editor.select_columns"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "source_line": 2194,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2683,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "Editor.build_select_state"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    }
+  ],
+  "closures": [
+    {
+      "source_line": 23,
+      "source_parameters": "|editor, other, event, cx|",
+      "status": "translated",
+      "ownership": "Joined native callbacks retain reference-counted SubscriptionState; final Drop calls the supplied unsubscribe adapter. Event handlers borrow the editor and move/clone owned selection payloads; peer IDs preserve Entity identity.",
+      "v_symbols": [
+        "Editor.sync_selections",
+        "Editor.receive_sync_change",
+        "Editor.send_sync_change",
+        "SyncSubscription.clone"
+      ],
+      "v_files": [
+        "editorselection/adapters.v"
+      ]
+    },
+    {
+      "source_line": 32,
+      "source_parameters": "|editor, event, cx|",
+      "status": "translated",
+      "ownership": "Joined native callbacks retain reference-counted SubscriptionState; final Drop calls the supplied unsubscribe adapter. Event handlers borrow the editor and move/clone owned selection payloads; peer IDs preserve Entity identity.",
+      "v_symbols": [
+        "Editor.sync_selections",
+        "Editor.receive_sync_change",
+        "Editor.send_sync_change",
+        "SyncSubscription.clone"
+      ],
+      "v_files": [
+        "editorselection/adapters.v"
+      ]
+    },
+    {
+      "source_line": 38,
+      "source_parameters": "|other_editor, cx|",
+      "status": "translated",
+      "ownership": "Joined native callbacks retain reference-counted SubscriptionState; final Drop calls the supplied unsubscribe adapter. Event handlers borrow the editor and move/clone owned selection payloads; peer IDs preserve Entity identity.",
+      "v_symbols": [
+        "Editor.sync_selections",
+        "Editor.receive_sync_change",
+        "Editor.send_sync_change",
+        "SyncSubscription.clone"
+      ],
+      "v_files": [
+        "editorselection/adapters.v"
+      ]
+    },
+    {
+      "source_line": 73,
+      "source_parameters": "|selection_collection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.refresh_selection_anchors"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 99,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.has_non_empty_selection"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 106,
+      "source_parameters": "|pending_selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.is_range_selected"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 117,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.is_range_selected"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 149,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.set_selections_from_remote"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 168,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.set_mark"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "source_line": 169,
+      "source_parameters": "|_, sel|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.set_mark"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "source_line": 184,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.swap_selection_ends"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "source_line": 185,
+      "source_parameters": "|_, sel|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.swap_selection_ends"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "source_line": 200,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_to_end"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "source_line": 206,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_all"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "source_line": 212,
+      "source_parameters": "|map, cx|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_line"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "source_line": 221,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_line"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "source_line": 236,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.split_selection_into_lines"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "source_line": 280,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.split_selection_into_lines"
+      ],
+      "v_files": [
+        "editorselection/actions.v"
+      ]
+    },
+    {
+      "source_line": 309,
+      "source_parameters": "|map, cx|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_all_matches"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "source_line": 312,
+      "source_parameters": "|state|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_all_matches"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "source_line": 361,
+      "source_parameters": "|selections|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_all_matches"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "source_line": 374,
+      "source_parameters": "|map, cx|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_next"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "source_line": 390,
+      "source_parameters": "|map, cx|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_previous"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "source_line": 398,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_previous"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "source_line": 402,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_previous"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "source_line": 412,
+      "source_parameters": "|result|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_previous"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "source_line": 416,
+      "source_parameters": "|result|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_previous"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "source_line": 538,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.find_next_match"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "source_line": 562,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.find_previous_match"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "source_line": 615,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_enclosing_symbol"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 627,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_enclosing_symbol"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 650,
+      "source_parameters": "|map, cx|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_larger_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 656,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_larger_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 724,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_larger_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 748,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_larger_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 748,
+      "source_parameters": "|offset|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_larger_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 773,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_smaller_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 773,
+      "source_parameters": "|anchor|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_smaller_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 777,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_smaller_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 812,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_next_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 817,
+      "source_parameters": "|buf, _excerpt_range, input_buffer_range|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_next_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 850,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_next_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 870,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_prev_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 875,
+      "source_parameters": "|buf, _excerpt_range, input_buffer_range|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_prev_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 908,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_prev_syntax_node"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 975,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_delimiters_impl"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 976,
+      "source_parameters": "|snapshot, selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_delimiters_impl"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 1020,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.move_to_enclosing_bracket"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 1021,
+      "source_parameters": "|snapshot, selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.move_to_enclosing_bracket"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 1078,
+      "source_parameters": "|this, window, cx|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.undo_selection"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 1084,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.undo_selection"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 1103,
+      "source_parameters": "|this, window, cx|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.redo_selection"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 1109,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.redo_selection"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 1160,
+      "source_parameters": "|map, cx|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.extend_selection"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "source_line": 1213,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.extend_selection"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "source_line": 1232,
+      "source_parameters": "|map, cx|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.begin_selection"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "source_line": 1290,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.begin_selection"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "source_line": 1295,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.begin_selection"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "source_line": 1306,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.begin_selection"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "source_line": 1331,
+      "source_parameters": "|map, cx|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.update_selection"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "source_line": 1409,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.update_selection"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "source_line": 1436,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.end_selection"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "source_line": 1459,
+      "source_parameters": "|map, cx|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.begin_columnar_selection"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "source_line": 1470,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.begin_columnar_selection"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "source_line": 1517,
+      "source_parameters": "|hub|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.republish_active_selections"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 1522,
+      "source_parameters": "|buffer, cx|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.republish_active_selections"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 1564,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.selections_did_change"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 1573,
+      "source_parameters": "|hub|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.selections_did_change"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 1578,
+      "source_parameters": "|buffer, cx|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.selections_did_change"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 1589,
+      "source_parameters": "|display_map, cx|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.selections_did_change"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 1627,
+      "source_parameters": "|menu|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.selections_did_change"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 1692,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.selections_did_change"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 1698,
+      "source_parameters": "|data|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.selections_did_change"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 1715,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The persistence request owns resolved selection records, editor/workspace IDs and a generation. The executor owns the timer/database future. A new generation cancels the replaced task; no borrowed snapshot escapes.",
+      "v_symbols": [
+        "Editor.selections_did_change"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 1725,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "The persistence request owns resolved selection records, editor/workspace IDs and a generation. The executor owns the timer/database future. A new generation cancels the replaced task; no borrowed snapshot escapes.",
+      "v_symbols": [
+        "Editor.selections_did_change"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 1749,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.prepare_selection_effects"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 1788,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.apply_selection_effects"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 1831,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_columns"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "source_line": 1860,
+      "source_parameters": "|point: DisplayPoint|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_columns"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "source_line": 1882,
+      "source_parameters": "|row|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_columns"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "source_line": 1924,
+      "source_parameters": "|selection_range|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_columns"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "source_line": 1935,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_columns"
+      ],
+      "v_files": [
+        "editorselection/gestures.v"
+      ]
+    },
+    {
+      "source_line": 1963,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.invalidate_add_selection_goals_after_change"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 1967,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.invalidate_add_selection_goals_after_change"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 1968,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.invalidate_add_selection_goals_after_change"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 1972,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.invalidate_add_selection_goals_after_change"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 1973,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.invalidate_add_selection_goals_after_change"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 1985,
+      "source_parameters": "|collection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.sync_selections_from"
+      ],
+      "v_files": [
+        "editorselection/adapters.v"
+      ]
+    },
+    {
+      "source_line": 1998,
+      "source_parameters": "|group|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "retain_add_selection_goals"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 1999,
+      "source_parameters": "|id|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "retain_add_selection_goals"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2003,
+      "source_parameters": "|id|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "retain_add_selection_goals"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2007,
+      "source_parameters": "|id|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "retain_add_selection_goals"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2019,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "reconcile_add_selection_groups"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2029,
+      "source_parameters": "|current|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "reconcile_add_selection_groups"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2033,
+      "source_parameters": "|current|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "reconcile_add_selection_groups"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2034,
+      "source_parameters": "|current|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "reconcile_add_selection_groups"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2055,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "resolve_add_selection_anchors"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2058,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "resolve_add_selection_anchors"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2058,
+      "source_parameters": "|anchor|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "resolve_add_selection_anchors"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2070,
+      "source_parameters": "|_|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.change_selections_without_effects"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 2109,
+      "source_parameters": "|state|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.change_selections_with_history"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 2110,
+      "source_parameters": "|selections: &mut MutableSelectionsCollection<'_, '_>|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.change_selections_with_history"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    },
+    {
+      "source_line": 2142,
+      "source_parameters": "|map, cx|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2146,
+      "source_parameters": "|selection: &Selection<Point>|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2158,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2162,
+      "source_parameters": "|state|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2169,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2183,
+      "source_parameters": "|group|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2190,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2198,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2203,
+      "source_parameters": "|id|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2207,
+      "source_parameters": "|source|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2214,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2222,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2226,
+      "source_parameters": "|(_, range)|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2231,
+      "source_parameters": "|(id, _)|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2372,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2377,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2385,
+      "source_parameters": "|(selection, _)|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2457,
+      "source_parameters": "|selections|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.add_selection"
+      ],
+      "v_files": [
+        "editorselection/columns.v"
+      ]
+    },
+    {
+      "source_line": 2488,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_match_ranges"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "source_line": 2515,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_next_match_internal"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "source_line": 2519,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_next_match_internal"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "source_line": 2529,
+      "source_parameters": "|result|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_next_match_internal"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "source_line": 2533,
+      "source_parameters": "|result|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_next_match_internal"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "source_line": 2546,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_next_match_internal"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "source_line": 2549,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_next_match_internal"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "source_line": 2674,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.build_select_state"
+      ],
+      "v_files": [
+        "editorselection/search.v"
+      ]
+    },
+    {
+      "source_line": 2758,
+      "source_parameters": "|map, cx|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.move_cursors_to_syntax_nodes"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 2763,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.move_cursors_to_syntax_nodes"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 2786,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.move_cursors_to_syntax_nodes"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 2798,
+      "source_parameters": "|map, cx|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_to_syntax_nodes"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 2804,
+      "source_parameters": "|selection|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_to_syntax_nodes"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    },
+    {
+      "source_line": 2818,
+      "source_parameters": "|s|",
+      "status": "translated",
+      "ownership": "The one-invocation mutation callback borrows the mutable collection and returns its generic result. Snapshot/Host remain borrowed; loop replacements borrow inputs and create owned results. Replacement closures own independent selection payloads. Shared immutable history uses sync.arc.Arc.",
+      "v_symbols": [
+        "Editor.select_to_syntax_nodes"
+      ],
+      "v_files": [
+        "editorselection/syntax.v"
+      ]
+    }
+  ],
+  "derives": [],
+  "async_blocks": [
+    {
+      "source_line": 1711,
+      "status": "translated",
+      "ownership": "The pending request owns resolved selection records and IDs. The native executor supplies the serialization throttle and database future; generation checks cancel replaced tasks and completion reports contextual errors.",
+      "v_symbols": [
+        "Editor.selections_did_change",
+        "Editor.persistence_request_is_current",
+        "Editor.finish_persistence"
+      ],
+      "v_files": [
+        "editorselection/effects.v"
+      ]
+    }
+  ],
+  "ownership_adaptations": {
+    "values": "Inferred owned Editor/Snapshot aggregates; read-only adapters borrow and mutation uses mut receivers. No borrowed carrier is returned publicly.",
+    "FnOnce": "Generic callbacks execute exactly once with exclusive mutable collection borrows and return their generic result.",
+    "Arc": "History and joined subscriptions use sync.arc; clones retain the same allocation and final Drop releases native subscriptions.",
+    "columnar": "Scoped rank-93 calls borrow DisplaySnapshot and return owned answers, avoiding the compiler borrowed-carrier escape gap.",
+    "native": "Typed pending Effect records carry owned GPUI/clipboard/collaboration/persistence requests. Host completion alone confirms external effects."
+  }
+}

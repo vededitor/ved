@@ -524,5 +524,11 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('hyperlinks','hyperlinks','hyperlinks.rs',28,481,minimum_macros=9),
         check('contextserveroauth','oauth_translation_map.json','oauth_source_inventory.json',expected_production_count=40),
         check_ranked_comments_and_macros('contextserveroauth','oauth','oauth.rs',201,1294,minimum_macros=43),
+        check('cloudmodels','cloud_models_translation_map.json','cloud_models_source_inventory.json',expected_production_count=39),
+        check_ranked_comments_and_macros('cloudmodels','cloud_models','language_models_cloud.rs',51,1399),
+        check('columnarselection','columnar_selection_translation_map.json','columnar_selection_source_inventory.json',expected_production_count=22),
+        check_ranked_comments_and_macros('columnarselection','columnar_selection','columnar_selection.rs',0,600),
+        check('editorselection','editor_selection_translation_map.json','editor_selection_source_inventory.json',expected_production_count=67),
+        check_ranked_comments_and_macros('editorselection','editor_selection','selection.rs',73,2822),
     ]
     sys.exit(0 if all(results) else 1)

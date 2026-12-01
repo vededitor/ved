@@ -1,0 +1,124 @@
+{
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "version": "V 0.5.2 951e940",
+    "commit": "951e94037d43e542dceacd81c915e51c9a70d8c9",
+    "source_unmodified": true,
+    "ownership_mode": true
+  },
+  "coverage": {
+    "production_bodies": 35,
+    "interface_declarations": 4,
+    "comments_preserved_and_adapted": 51,
+    "macros": 15,
+    "closures": 49,
+    "derives": 5,
+    "async_blocks": 28
+  },
+  "build": {
+    "whole_module": "passed by integrated parent validation with -ownership -gc none -cc gcc -enable-globals -nocache -no-parallel -no-skip-unused -shared",
+    "source_audit": "passed by integrated exact-source audit",
+    "global_inventory": "passed by integrated 77-source checker"
+  },
+  "behavior": {
+    "test_count": 19,
+    "tests": [
+      "test_authentication_retries_once_and_header_presence_is_enough",
+      "test_token_error_classification_is_distinct_from_transport",
+      "test_cloud_error_status_precedence_retry_and_fallback",
+      "test_catalog_arcs_defaults_recommendations_and_clear",
+      "test_model_description_and_retention_guard",
+      "test_request_modes_speed_and_reasoning",
+      "test_stream_status_queue_mapping_eof_and_cleanup",
+      "test_stream_preserves_pending_parse_failure_and_missing_end",
+      "test_count_tokens_omits_status_and_context_and_unknown_provider_is_none",
+      "test_openai_compaction_uses_endpoint_and_original_provider_identity",
+      "test_anthropic_compaction_is_streamed_and_collector_may_stop_early",
+      "test_serialization_failure_releases_permit_and_preserves_provider",
+      "test_owned_catalog_and_snapshot_outlive_provider",
+      "test_abandoned_stream_releases_resources_automatically",
+      "test_outer_serialization_failure_uses_zed_provider",
+      "test_compaction_schema_failure_is_typed_and_closes_body",
+      "test_compaction_failed_and_premature_end_status_close_body",
+      "test_providers_sharing_host_keep_separate_limiter_registries",
+      "test_stream_retains_limiter_registry_after_provider_drop"
+    ],
+    "normal_exit_code": 0,
+    "independent_reviewer_exit_code": 0,
+    "scope": "Deterministic typed native dependency fixtures exercise translated V control flow and resource lifetimes; no live backend integration is claimed."
+  },
+  "ownership": {
+    "script": "scripts/check_cloud_models_ownership.py",
+    "negative_count": 7,
+    "report": "docs/cloud_models_ownership_validation.json",
+    "positive_control": "Owned Arc clones preserve identity; independent snapshots and catalog leases survive source destruction. Public borrowed configuration views are not exposed."
+  },
+  "sanitizers": {
+    "compile_command": "v_ownership -ownership -gc none -cc gcc -cflags \"-pipe -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined\" -ldflags \"-fsanitize=address,undefined\" -enable-globals -no-parallel -nocache -path \"$PWD|@vlib|@vmodules\" -o build/cloud_models/asan_behavior cloudmodels/behavior_test.v",
+    "environment": {
+      "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1:abort_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+    },
+    "compile_exit_code": 0,
+    "run_exit_code": 0,
+    "diagnostics": [],
+    "leak_detection": false,
+    "note": "Address/undefined-behavior instrumentation covers all behavior cases. LeakSanitizer is disabled; native body, mapper, permit and registry release counts are asserted explicitly."
+  },
+  "review_corrections": [
+    "Exact sibling converter boolean and absent-option contracts; no streaming override.",
+    "Explicit schema codec at line decoding, including compacted-response validation.",
+    "Lexical cleanup of both compaction paths on success, errors and premature stream end.",
+    "Per-provider limiter registries with retained Arc ownership in active streams."
+  ],
+  "source_sha256": {
+    "cloudmodels/behavior_test.v": "a8aa427ce07c4b46d4c6d62547ee5f00f492391925b567b4a64ba63809798e2c",
+    "cloudmodels/errors.v": "b79266c1a3de8cb91d91caefebe639343594037420fc16ae631b0df61fdacc74",
+    "cloudmodels/models.v": "49c341e3146d00a1a3c7698bf318e2fca686e1fc6ca18866b6baf03a4fa42e6b",
+    "cloudmodels/native.v": "4c1fde3159b4b530d00d54899686f2225971e2785519b759efe4d892087b4a20",
+    "cloudmodels/ownership_fixtures/catalog_live_borrow.v.txt": "d76736d380f446407a3d7edc576b648694b8d9a5f212391a7a64aed9bc7f9777",
+    "cloudmodels/ownership_fixtures/host_move.v.txt": "9d0fadbd7badca7761ca9739a8c2078fa90ea531ed7b23f784facee4071efd2c",
+    "cloudmodels/ownership_fixtures/model_live_borrow.v.txt": "8d8556c4e2684eaba4c79cc0c5a2a28f0731eb69385995d11d0fa795f566fdc3",
+    "cloudmodels/ownership_fixtures/model_move.v.txt": "21faef5ef0d23d68833d7568473328226ae1c8110e7c8c0269a7e5ba5bc57798",
+    "cloudmodels/ownership_fixtures/model_reassign_borrow.v.txt": "db35cd3a163f29ae2f144260184f94704fd21967516232510a8852ba80c5cc30",
+    "cloudmodels/ownership_fixtures/positive.v.txt": "f141fdc78d0ec59479fb0a82aa5940509cc8bf5d013e90b3ddd69cb995c9c379",
+    "cloudmodels/ownership_fixtures/provider_move.v.txt": "b9bfcf8eb8a0f435c06209af9dbc5ccb7b3e610860315828fc91b0cd99a8c5d7",
+    "cloudmodels/ownership_fixtures/request_move.v.txt": "962462b4ea6b238b89fc776f48c8cf0eb13b906dfc47fe5ed0e8c4bb8c3d6b6e",
+    "cloudmodels/provider.v": "6659398dc57c38af3e55862a546042973b113e579b471f6c4873c8247a95a096",
+    "cloudmodels/requests.v": "dd39b4ac860aa86be99fc67d91e20cabf0c434d1c21135af48431a1d065e45dd",
+    "cloudmodels/source_comments.v": "8a803e09a5b750a0f127b3f2d99e6d3bbac2a6c845e4ed30d0c98a0d73d816f2",
+    "cloudmodels/stream.v": "b29ac249d9b9f7bd7e8a3f77417c51182596616982fc728557259d47d9665c5e",
+    "cloudmodels/types.v": "64daf48c9827581de19b10a1625f2035abc04fffd93c93193f0faf7c0be8152b",
+    "examples/cloud_models/main.v": "41eb1fbe21141963fe9db4f82a88886479e8ad89a6aa399330eea653c8b3059b",
+    "scripts/check_cloud_models_ownership.py": "4e040da250b1b90faaf10a947ca06fbf53e8212bda2d79b1cbc11dd8a624f1c2",
+    "scripts/record_cloud_models_translation.py": "606fe7d428f13b261e3b217bb669ee82b9f30a53f16cba8f9bd6b8e62c3de648",
+    "scripts/test_cloud_models.sh": "c397a7a623e35f7468cf897e3ae7e049d8b0f7f2cded4dc39ecb6d2e24aed223"
+  },
+  "nonfunctional_post_validation_normalization": {
+    "reason": "Remove one extra terminal blank line from the generated original-comment ledger and make its generator reproduce the normalized file. No production logic changed.",
+    "before_sha256": {
+      "cloudmodels/source_comments.v": "8054255e95bc93b214a7a9f0dc6803d1b0dc7facf5de8de626fbc60588fbc1d1",
+      "scripts/record_cloud_models_translation.py": "8ce6831596c8e39d9217750e78b55b171dd6dabbdb926661406ff52bcfa1a976"
+    },
+    "after_sha256": {
+      "cloudmodels/source_comments.v": "8a803e09a5b750a0f127b3f2d99e6d3bbac2a6c845e4ed30d0c98a0d73d816f2",
+      "scripts/record_cloud_models_translation.py": "606fe7d428f13b261e3b217bb669ee82b9f30a53f16cba8f9bd6b8e62c3de648"
+    },
+    "verified_utc": "2026-12-01T20:25:01.958056+00:00",
+    "checks": [
+      {
+        "command": "python3 scripts/record_cloud_models_translation.py /path/to/pinned/zed/crates/language_models_cloud/src/language_models_cloud.rs",
+        "exit_code": 0
+      },
+      {
+        "command": "python3 scripts/audit_ranks_91_93_95.py /path/to/pinned/zed",
+        "exit_code": 0
+      },
+      {
+        "command": "git diff --cached --check",
+        "exit_code": 0,
+        "output": ""
+      }
+    ]
+  }
+}

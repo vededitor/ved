@@ -1,0 +1,1781 @@
+{
+  "source": "crates/language_models_cloud/src/language_models_cloud.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "cloudmodels",
+  "functions": [
+    {
+      "source_line": 59,
+      "end_line": 59,
+      "rust_owner": "pub trait CloudLlmTokenProvider: Send + Sync",
+      "rust_name": "auth_context",
+      "status": "translated",
+      "v_symbols": [
+        "Host.auth_context"
+      ],
+      "v_files": [
+        "cloudmodels/native.v"
+      ],
+      "mapping_kind": "typed_native_adapter"
+    },
+    {
+      "source_line": 60,
+      "end_line": 63,
+      "rust_owner": "pub trait CloudLlmTokenProvider: Send + Sync",
+      "rust_name": "cached_token",
+      "status": "translated",
+      "v_symbols": [
+        "Host.cached_token"
+      ],
+      "v_files": [
+        "cloudmodels/native.v"
+      ],
+      "mapping_kind": "typed_native_adapter"
+    },
+    {
+      "source_line": 64,
+      "end_line": 67,
+      "rust_owner": "pub trait CloudLlmTokenProvider: Send + Sync",
+      "rust_name": "refresh_token",
+      "status": "translated",
+      "v_symbols": [
+        "Host.refresh_token"
+      ],
+      "v_files": [
+        "cloudmodels/native.v"
+      ],
+      "mapping_kind": "typed_native_adapter"
+    },
+    {
+      "source_line": 69,
+      "end_line": 72,
+      "rust_owner": "pub trait CloudLlmTokenProvider: Send + Sync",
+      "rust_name": "has_data_retention_consent",
+      "status": "translated",
+      "v_symbols": [
+        "Host.has_data_retention_consent"
+      ],
+      "v_files": [
+        "cloudmodels/native.v"
+      ],
+      "mapping_kind": "typed_native_adapter"
+    },
+    {
+      "source_line": 89,
+      "end_line": 140,
+      "rust_owner": "impl LlmRequestError",
+      "rust_name": "into_completion_error",
+      "status": "translated",
+      "v_symbols": [
+        "LlmRequestError.into_completion_error"
+      ],
+      "v_files": [
+        "cloudmodels/errors.v"
+      ]
+    },
+    {
+      "source_line": 143,
+      "end_line": 152,
+      "rust_owner": "free",
+      "rust_name": "payment_required_error",
+      "status": "translated",
+      "v_symbols": [
+        "payment_required_error"
+      ],
+      "v_files": [
+        "cloudmodels/errors.v"
+      ]
+    },
+    {
+      "source_line": 154,
+      "end_line": 185,
+      "rust_owner": "free",
+      "rust_name": "authenticated_llm_request",
+      "status": "translated",
+      "v_symbols": [
+        "authenticated_llm_request",
+        "send_authenticated"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 199,
+      "end_line": 204,
+      "rust_owner": "impl From<ModelMode> for AnthropicModelMode",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "into_anthropic_model_mode"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 218,
+      "end_line": 235,
+      "rust_owner": "impl<TP: CloudLlmTokenProvider> CloudModelProvider<TP>",
+      "rust_name": "perform_llm_completion",
+      "status": "translated",
+      "v_symbols": [
+        "perform_llm_completion"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 237,
+      "end_line": 254,
+      "rust_owner": "impl<TP: CloudLlmTokenProvider> CloudModelProvider<TP>",
+      "rust_name": "perform_llm_compaction",
+      "status": "translated",
+      "v_symbols": [
+        "perform_llm_compaction"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 256,
+      "end_line": 329,
+      "rust_owner": "impl<TP: CloudLlmTokenProvider> CloudModelProvider<TP>",
+      "rust_name": "perform_llm_request",
+      "status": "translated",
+      "v_symbols": [
+        "perform_llm_request"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 332,
+      "end_line": 364,
+      "rust_owner": "free",
+      "rust_name": "anthropic_request",
+      "status": "translated",
+      "v_symbols": [
+        "anthropic_request"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 366,
+      "end_line": 397,
+      "rust_owner": "free",
+      "rust_name": "open_ai_request",
+      "status": "translated",
+      "v_symbols": [
+        "open_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 399,
+      "end_line": 408,
+      "rust_owner": "free",
+      "rust_name": "needs_llm_token_refresh",
+      "status": "translated",
+      "v_symbols": [
+        "needs_llm_token_refresh"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 439,
+      "end_line": 445,
+      "rust_owner": "free",
+      "rust_name": "deserialize_optional_status_code",
+      "status": "translated",
+      "v_symbols": [
+        "deserialize_optional_status_code"
+      ],
+      "v_files": [
+        "cloudmodels/errors.v"
+      ]
+    },
+    {
+      "source_line": 448,
+      "end_line": 497,
+      "rust_owner": "impl From<ApiError> for LanguageModelCompletionError",
+      "rust_name": "from",
+      "status": "translated",
+      "v_symbols": [
+        "ApiError.into_completion_error",
+        "parse_status"
+      ],
+      "v_files": [
+        "cloudmodels/errors.v"
+      ]
+    },
+    {
+      "source_line": 500,
+      "end_line": 579,
+      "rust_owner": "free",
+      "rust_name": "language_model",
+      "status": "translated",
+      "v_symbols": [
+        "language_model"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 581,
+      "end_line": 584,
+      "rust_owner": "free",
+      "rust_name": "requires_data_retention",
+      "status": "translated",
+      "v_symbols": [
+        "requires_data_retention"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 586,
+      "end_line": 592,
+      "rust_owner": "free",
+      "rust_name": "supports_explicit_compaction",
+      "status": "translated",
+      "v_symbols": [
+        "supports_explicit_compaction"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 606,
+      "end_line": 621,
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "new",
+      "status": "translated",
+      "v_symbols": [
+        "new_provider"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 623,
+      "end_line": 635,
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "refresh_models",
+      "status": "translated",
+      "v_symbols": [
+        "CloudModelProvider.refresh_models"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 637,
+      "end_line": 667,
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "fetch_models_request",
+      "status": "translated",
+      "v_symbols": [
+        "fetch_models_request"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 669,
+      "end_line": 697,
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "update_models",
+      "status": "translated",
+      "v_symbols": [
+        "CloudModelProvider.update_models"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 699,
+      "end_line": 704,
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "clear_models",
+      "status": "translated",
+      "v_symbols": [
+        "CloudModelProvider.clear_models"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 706,
+      "end_line": 716,
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "config",
+      "status": "translated",
+      "v_symbols": [
+        "CloudModelProvider.config"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 718,
+      "end_line": 729,
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "check_data_retention_consent",
+      "status": "translated",
+      "v_symbols": [
+        "CloudModelProvider.check_data_retention_consent"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 731,
+      "end_line": 787,
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "compact_anthropic",
+      "status": "translated",
+      "v_symbols": [
+        "CloudModelProvider.compact_anthropic",
+        "CloudModelProvider.start_stream"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 788,
+      "end_line": 887,
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "compact_open_ai",
+      "status": "translated",
+      "v_symbols": [
+        "CloudModelProvider.compact_open_ai",
+        "wait_raw"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/stream.v"
+      ]
+    },
+    {
+      "source_line": 888,
+      "end_line": 930,
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "compact",
+      "status": "translated",
+      "v_symbols": [
+        "CloudModelProvider.compact"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 932,
+      "end_line": 1005,
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "count_input_tokens",
+      "status": "translated",
+      "v_symbols": [
+        "CloudModelProvider.count_input_tokens"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 1007,
+      "end_line": 1245,
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "stream_completion",
+      "status": "translated",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1247,
+      "end_line": 1249,
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "models",
+      "status": "translated",
+      "v_symbols": [
+        "CloudModelProvider.models"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 1251,
+      "end_line": 1253,
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "default_model",
+      "status": "translated",
+      "v_symbols": [
+        "CloudModelProvider.default_model"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 1255,
+      "end_line": 1257,
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "default_fast_model",
+      "status": "translated",
+      "v_symbols": [
+        "CloudModelProvider.default_fast_model"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 1259,
+      "end_line": 1261,
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "recommended_models",
+      "status": "translated",
+      "v_symbols": [
+        "CloudModelProvider.recommended_models"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 1264,
+      "end_line": 1332,
+      "rust_owner": "free",
+      "rust_name": "map_cloud_completion_events",
+      "status": "translated",
+      "v_symbols": [
+        "map_cloud_completion_events",
+        "CompletionStream.poll"
+      ],
+      "v_files": [
+        "cloudmodels/stream.v"
+      ]
+    },
+    {
+      "source_line": 1334,
+      "end_line": 1343,
+      "rust_owner": "free",
+      "rust_name": "provider_name",
+      "status": "translated",
+      "v_symbols": [
+        "provider_name"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 1356,
+      "end_line": 1368,
+      "rust_owner": "impl ResponseStreamError",
+      "rust_name": "into_completion_error",
+      "status": "translated",
+      "v_symbols": [
+        "ResponseStreamError.into_completion_error"
+      ],
+      "v_files": [
+        "cloudmodels/errors.v"
+      ]
+    },
+    {
+      "source_line": 1371,
+      "end_line": 1398,
+      "rust_owner": "free",
+      "rust_name": "response_lines",
+      "status": "translated",
+      "v_symbols": [
+        "response_lines",
+        "ResponseLines.poll"
+      ],
+      "v_files": [
+        "cloudmodels/stream.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 179,
+      "rust_name": "log::info!",
+      "status": "translated",
+      "v_symbols": [
+        "authenticated_llm_request",
+        "send_authenticated"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 284,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "perform_llm_request"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 285,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "perform_llm_request"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 297,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "perform_llm_request"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 568,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "language_model"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 575,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "language_model"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 587,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "supports_explicit_compaction"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 649,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "fetch_models_request"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 662,
+      "rust_name": "anyhow::bail!",
+      "status": "translated",
+      "v_symbols": [
+        "fetch_models_request"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 854,
+      "rust_name": "futures::pin_mut!",
+      "status": "translated",
+      "v_symbols": [
+        "CloudModelProvider.compact_open_ai",
+        "wait_raw"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/stream.v"
+      ]
+    },
+    {
+      "source_line": 905,
+      "rust_name": "anyhow::anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "CloudModelProvider.compact"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 924,
+      "rust_name": "anyhow::anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "CloudModelProvider.compact"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 1297,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "map_cloud_completion_events",
+        "CompletionStream.poll"
+      ],
+      "v_files": [
+        "cloudmodels/stream.v"
+      ]
+    },
+    {
+      "source_line": 1301,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "map_cloud_completion_events",
+        "CompletionStream.poll"
+      ],
+      "v_files": [
+        "cloudmodels/stream.v"
+      ]
+    },
+    {
+      "source_line": 1309,
+      "rust_name": "vec!",
+      "status": "translated",
+      "v_symbols": [
+        "map_cloud_completion_events",
+        "CompletionStream.poll"
+      ],
+      "v_files": [
+        "cloudmodels/stream.v"
+      ]
+    }
+  ],
+  "closures": [
+    {
+      "source_line": 164,
+      "source_parameters": "|token: String|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "authenticated_llm_request",
+        "send_authenticated"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 269,
+      "source_parameters": "|error|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "perform_llm_request"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 276,
+      "source_parameters": "|token|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "perform_llm_request"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 280,
+      "source_parameters": "|builder, app_version|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "perform_llm_request"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 293,
+      "source_parameters": "|error|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "perform_llm_request"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 319,
+      "source_parameters": "|error|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "perform_llm_request"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 340,
+      "source_parameters": "|effort|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "anthropic_request"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 374,
+      "source_parameters": "|effort|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "open_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 375,
+      "source_parameters": "|effort|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "open_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 376,
+      "source_parameters": "|effort|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "open_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 378,
+      "source_parameters": "|effort|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "open_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 444,
+      "source_parameters": "|code|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "deserialize_optional_status_code"
+      ],
+      "v_files": [
+        "cloudmodels/errors.v"
+      ]
+    },
+    {
+      "source_line": 461,
+      "source_parameters": "|code_str|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "ApiError.into_completion_error",
+        "parse_status"
+      ],
+      "v_files": [
+        "cloudmodels/errors.v"
+      ]
+    },
+    {
+      "source_line": 462,
+      "source_parameters": "|code|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "ApiError.into_completion_error",
+        "parse_status"
+      ],
+      "v_files": [
+        "cloudmodels/errors.v"
+      ]
+    },
+    {
+      "source_line": 550,
+      "source_parameters": "|effort_level|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "language_model"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 626,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.refresh_models"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 630,
+      "source_parameters": "|this, cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.refresh_models"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 644,
+      "source_parameters": "|token|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "fetch_models_request"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 674,
+      "source_parameters": "|model|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.update_models"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 678,
+      "source_parameters": "|default_model_id|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.update_models"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 683,
+      "source_parameters": "|model|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.update_models"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 687,
+      "source_parameters": "|default_fast_model_id|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.update_models"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 693,
+      "source_parameters": "|id|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.update_models"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 693,
+      "source_parameters": "|model|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.update_models"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 713,
+      "source_parameters": "|config|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.config"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 715,
+      "source_parameters": "||",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.config"
+      ],
+      "v_files": [
+        "cloudmodels/models.v"
+      ]
+    },
+    {
+      "source_line": 764,
+      "source_parameters": "|error|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.compact_anthropic",
+        "CloudModelProvider.start_stream"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 779,
+      "source_parameters": "|event|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.compact_anthropic",
+        "CloudModelProvider.start_stream"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 802,
+      "source_parameters": "|effort|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.compact_open_ai",
+        "wait_raw"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/stream.v"
+      ]
+    },
+    {
+      "source_line": 804,
+      "source_parameters": "|effort|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.compact_open_ai",
+        "wait_raw"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/stream.v"
+      ]
+    },
+    {
+      "source_line": 840,
+      "source_parameters": "|error|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.compact_open_ai",
+        "wait_raw"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/stream.v"
+      ]
+    },
+    {
+      "source_line": 856,
+      "source_parameters": "|error|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.compact_open_ai",
+        "wait_raw"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/stream.v"
+      ]
+    },
+    {
+      "source_line": 951,
+      "source_parameters": "|request|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.count_input_tokens"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 953,
+      "source_parameters": "|request|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.count_input_tokens"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 988,
+      "source_parameters": "|error|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.count_input_tokens"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 996,
+      "source_parameters": "|error|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.count_input_tokens"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 1058,
+      "source_parameters": "|error|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1073,
+      "source_parameters": "|event|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1106,
+      "source_parameters": "|error|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1120,
+      "source_parameters": "|event|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1161,
+      "source_parameters": "|error|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1175,
+      "source_parameters": "|event|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1190,
+      "source_parameters": "|effort|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1194,
+      "source_parameters": "|level|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1225,
+      "source_parameters": "|error|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1239,
+      "source_parameters": "|event|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1283,
+      "source_parameters": "|cx|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "map_cloud_completion_events",
+        "CompletionStream.poll"
+      ],
+      "v_files": [
+        "cloudmodels/stream.v"
+      ]
+    },
+    {
+      "source_line": 1309,
+      "source_parameters": "|event|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "map_cloud_completion_events",
+        "CompletionStream.poll"
+      ],
+      "v_files": [
+        "cloudmodels/stream.v"
+      ]
+    },
+    {
+      "source_line": 1377,
+      "source_parameters": "|(mut line, mut body)|",
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "response_lines",
+        "ResponseLines.poll"
+      ],
+      "v_files": [
+        "cloudmodels/stream.v"
+      ]
+    }
+  ],
+  "derives": [
+    {
+      "source_line": 77,
+      "status": "translated",
+      "v_files": [
+        "cloudmodels/types.v",
+        "cloudmodels/errors.v",
+        "cloudmodels/native.v"
+      ],
+      "adaptation": "Scalar enum/option records preserve Default and equality; owning data derives IClone. Typed IError msg/code methods preserve error variants; serde request/response and JSON-schema integration are explicit native dependency contracts."
+    },
+    {
+      "source_line": 187,
+      "status": "translated",
+      "v_files": [
+        "cloudmodels/types.v",
+        "cloudmodels/errors.v",
+        "cloudmodels/native.v"
+      ],
+      "adaptation": "Scalar enum/option records preserve Default and equality; owning data derives IClone. Typed IError msg/code methods preserve error variants; serde request/response and JSON-schema integration are explicit native dependency contracts."
+    },
+    {
+      "source_line": 410,
+      "status": "translated",
+      "v_files": [
+        "cloudmodels/types.v",
+        "cloudmodels/errors.v",
+        "cloudmodels/native.v"
+      ],
+      "adaptation": "Scalar enum/option records preserve Default and equality; owning data derives IClone. Typed IError msg/code methods preserve error variants; serde request/response and JSON-schema integration are explicit native dependency contracts."
+    },
+    {
+      "source_line": 428,
+      "status": "translated",
+      "v_files": [
+        "cloudmodels/types.v",
+        "cloudmodels/errors.v",
+        "cloudmodels/native.v"
+      ],
+      "adaptation": "Scalar enum/option records preserve Default and equality; owning data derives IClone. Typed IError msg/code methods preserve error variants; serde request/response and JSON-schema integration are explicit native dependency contracts."
+    },
+    {
+      "source_line": 992,
+      "status": "translated",
+      "v_files": [
+        "cloudmodels/types.v",
+        "cloudmodels/errors.v",
+        "cloudmodels/native.v"
+      ],
+      "adaptation": "Scalar enum/option records preserve Default and equality; owning data derives IClone. Typed IError msg/code methods preserve error variants; serde request/response and JSON-schema integration are explicit native dependency contracts."
+    }
+  ],
+  "async_blocks": [
+    {
+      "source_line": 743,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.compact_anthropic",
+        "CloudModelProvider.start_stream"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 750,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.compact_anthropic",
+        "CloudModelProvider.start_stream"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 820,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.compact_open_ai",
+        "wait_raw"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/stream.v"
+      ]
+    },
+    {
+      "source_line": 826,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.compact_open_ai",
+        "wait_raw"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/stream.v"
+      ]
+    },
+    {
+      "source_line": 897,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.compact"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 901,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.compact"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 904,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.compact"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 923,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.compact"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 942,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.count_input_tokens"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 946,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.count_input_tokens"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 954,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.count_input_tokens"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 964,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.count_input_tokens"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 971,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.count_input_tokens"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v"
+      ]
+    },
+    {
+      "source_line": 1017,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1021,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1037,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1044,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1080,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1087,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1092,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1127,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1143,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1147,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1182,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1208,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1211,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1242,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "CloudModelProvider.stream_completion",
+        "CloudModelProvider.start_stream",
+        "google_request",
+        "x_ai_request"
+      ],
+      "v_files": [
+        "cloudmodels/provider.v",
+        "cloudmodels/requests.v"
+      ]
+    },
+    {
+      "source_line": 1377,
+      "status": "translated",
+      "ownership": "Borrowing closures become local loops and branches. Native await calls retain owned request and host leases until they complete; incremental stream poll state owns its queue, mapper, body and limiter lease. Returned payloads are moved, and retaining a shared model/service uses Arc.clone().",
+      "v_symbols": [
+        "response_lines",
+        "ResponseLines.poll"
+      ],
+      "v_files": [
+        "cloudmodels/stream.v"
+      ]
+    }
+  ],
+  "ownership_adaptations": {
+    "mode": "Unmodified V -ownership, no unsafe ownership bypasses.",
+    "sharing": "ModelLease, Host, per-provider LimiterSet and private StreamCore use real sync.arc.Arc. Active streams retain the registry independently of their provider; clone retains allocation identity.",
+    "borrowing": "Read-only internal inputs use scoped & references. Public catalog/default views own Arc leases; ModelLease.get returns an independent immutable configuration snapshot so no borrowed view can outlive its owner.",
+    "resources": "Response bodies, incremental streams, mapper state and rate-limit permits have unique owners and cleanup on early exits.",
+    "await": "Native calls block to resolve each Rust await; adapters must retain/reject concrete native work, never synthesize success. Stream poll returns pending/item/done and the executor adapter receives the original background choice.",
+    "external": "Token/HTTP, serde, sibling request converters, provider event mappers, native scheduler, rate limiter and compaction collector are typed contracts; all selected-file branching and state machines remain in V."
+  }
+}

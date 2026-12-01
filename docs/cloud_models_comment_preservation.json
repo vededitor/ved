@@ -1,0 +1,772 @@
+{
+  "source": "crates/language_models_cloud/src/language_models_cloud.rs",
+  "comments": [
+    {
+      "source_line": 55,
+      "text": "/// Trait for acquiring and refreshing LLM authentication tokens.",
+      "marker": "language_models_cloud.rs:L55:C001",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/native.v"
+      ],
+      "translated_v_file": "cloudmodels/native.v",
+      "translated_comment": "// Typed adapter contract for acquiring and refreshing LLM authentication tokens.",
+      "implementation_symbols": [
+        "Host.auth_context"
+      ]
+    },
+    {
+      "source_line": 69,
+      "text": "/// Whether the user has consented to upstream providers retaining",
+      "marker": "language_models_cloud.rs:L69:C002",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/native.v"
+      ],
+      "translated_v_file": "cloudmodels/native.v",
+      "translated_comment": "// Whether the user consented to upstream providers retaining inference logs\n// for models whose LanguageModel.requires_data_retention flag is set.",
+      "implementation_symbols": [
+        "Host.has_data_retention_consent"
+      ]
+    },
+    {
+      "source_line": 70,
+      "text": "/// inference logs for models that require it (see",
+      "marker": "language_models_cloud.rs:L70:C003",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/native.v"
+      ],
+      "translated_v_file": "cloudmodels/native.v",
+      "translated_comment": "// Whether the user consented to upstream providers retaining inference logs\n// for models whose LanguageModel.requires_data_retention flag is set.",
+      "implementation_symbols": [
+        "Host.has_data_retention_consent"
+      ]
+    },
+    {
+      "source_line": 71,
+      "text": "/// [`LanguageModel::requires_data_retention`]).",
+      "marker": "language_models_cloud.rs:L71:C004",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/native.v"
+      ],
+      "translated_v_file": "cloudmodels/native.v",
+      "translated_comment": "// Whether the user consented to upstream providers retaining inference logs\n// for models whose LanguageModel.requires_data_retention flag is set.",
+      "implementation_symbols": [
+        "Host.has_data_retention_consent"
+      ]
+    },
+    {
+      "source_line": 75,
+      "text": "/// Why an authenticated request to the Zed LLM service failed before a",
+      "marker": "language_models_cloud.rs:L75:C005",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/types.v",
+      "translated_comment": "// Why an authenticated request to the Zed LLM service failed before a response arrived.",
+      "implementation_symbols": [
+        "LlmRequestError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 76,
+      "text": "/// response arrived.",
+      "marker": "language_models_cloud.rs:L76:C006",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/types.v",
+      "translated_comment": "// Why an authenticated request to the Zed LLM service failed before a response arrived.",
+      "implementation_symbols": [
+        "LlmRequestError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 79,
+      "text": "/// The token provider could not supply an LLM token.",
+      "marker": "language_models_cloud.rs:L79:C007",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/types.v",
+      "translated_comment": "// The token variant records that the token provider could not supply an LLM token.",
+      "implementation_symbols": [
+        "LlmRequestError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 89,
+      "text": "/// Classifies the failure as a completion error for a request to `host`.",
+      "marker": "language_models_cloud.rs:L89:C008",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/errors.v",
+      "translated_comment": "// Classify a failure as a completion error for the requested host.\n//\n// Credential and billing failures during token acquisition become provider\n// rejections, keeping them distinct from connectivity failures.",
+      "implementation_symbols": [
+        "LlmRequestError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 90,
+      "text": "///",
+      "marker": "language_models_cloud.rs:L90:C009",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/errors.v",
+      "translated_comment": "// Classify a failure as a completion error for the requested host.\n//\n// Credential and billing failures during token acquisition become provider\n// rejections, keeping them distinct from connectivity failures.",
+      "implementation_symbols": [
+        "LlmRequestError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 91,
+      "text": "/// Credential and billing failures while acquiring a token become provider",
+      "marker": "language_models_cloud.rs:L91:C010",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/errors.v",
+      "translated_comment": "// Classify a failure as a completion error for the requested host.\n//\n// Credential and billing failures during token acquisition become provider\n// rejections, keeping them distinct from connectivity failures.",
+      "implementation_symbols": [
+        "LlmRequestError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 92,
+      "text": "/// rejections, so callers can tell them apart from connectivity problems.",
+      "marker": "language_models_cloud.rs:L92:C011",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/errors.v",
+      "translated_comment": "// Classify a failure as a completion error for the requested host.\n//\n// Credential and billing failures during token acquisition become provider\n// rejections, keeping them distinct from connectivity failures.",
+      "implementation_symbols": [
+        "LlmRequestError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 154,
+      "text": "/// Sends an authenticated request to the Zed LLM service, retrying once with",
+      "marker": "language_models_cloud.rs:L154:C012",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/requests.v"
+      ],
+      "translated_v_file": "cloudmodels/requests.v",
+      "translated_comment": "// Send an authenticated request to the Zed LLM service. Retry once with a\n// refreshed token when the server rejects the cached token or marks it expired.\n// Return the raw response so callers can inspect headers and stream its body.",
+      "implementation_symbols": [
+        "authenticated_llm_request"
+      ]
+    },
+    {
+      "source_line": 155,
+      "text": "/// a refreshed token if the server signals that the cached LLM token is",
+      "marker": "language_models_cloud.rs:L155:C013",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/requests.v"
+      ],
+      "translated_v_file": "cloudmodels/requests.v",
+      "translated_comment": "// Send an authenticated request to the Zed LLM service. Retry once with a\n// refreshed token when the server rejects the cached token or marks it expired.\n// Return the raw response so callers can inspect headers and stream its body.",
+      "implementation_symbols": [
+        "authenticated_llm_request"
+      ]
+    },
+    {
+      "source_line": 156,
+      "text": "/// expired or otherwise rejected. Returns the raw response so callers can",
+      "marker": "language_models_cloud.rs:L156:C014",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/requests.v"
+      ],
+      "translated_v_file": "cloudmodels/requests.v",
+      "translated_comment": "// Send an authenticated request to the Zed LLM service. Retry once with a\n// refreshed token when the server rejects the cached token or marks it expired.\n// Return the raw response so callers can inspect headers and stream its body.",
+      "implementation_symbols": [
+        "authenticated_llm_request"
+      ]
+    },
+    {
+      "source_line": 157,
+      "text": "/// inspect headers and stream the body.",
+      "marker": "language_models_cloud.rs:L157:C015",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/requests.v"
+      ],
+      "translated_v_file": "cloudmodels/requests.v",
+      "translated_comment": "// Send an authenticated request to the Zed LLM service. Retry once with a\n// refreshed token when the server rejects the cached token or marks it expired.\n// Return the raw response so callers can inspect headers and stream its body.",
+      "implementation_symbols": [
+        "authenticated_llm_request"
+      ]
+    },
+    {
+      "source_line": 193,
+      "text": "/// The maximum number of tokens to use for reasoning. Must be lower than the model's `max_output_tokens`.",
+      "marker": "language_models_cloud.rs:L193:C016",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/models.v"
+      ],
+      "translated_v_file": "cloudmodels/types.v",
+      "translated_comment": "// The optional reasoning-token budget must be lower than the model's max_output_tokens.",
+      "implementation_symbols": [
+        "into_anthropic_model_mode"
+      ]
+    },
+    {
+      "source_line": 418,
+      "text": "/// Represents error responses from Zed's cloud API.",
+      "marker": "language_models_cloud.rs:L418:C017",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/types.v",
+      "translated_comment": "// An error response from Zed's cloud API.\n//\n// Example upstream HTTP error JSON:\n// ```json\n// {\n//   \"code\": \"upstream_http_error\",\n//   \"message\": \"Received an error from the Anthropic API: upstream connect error or disconnect/reset before headers, reset reason: connection timeout\",\n//   \"upstream_status\": 503\n// }\n// ```",
+      "implementation_symbols": [
+        "ApiError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 419,
+      "text": "///",
+      "marker": "language_models_cloud.rs:L419:C018",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/types.v",
+      "translated_comment": "// An error response from Zed's cloud API.\n//\n// Example upstream HTTP error JSON:\n// ```json\n// {\n//   \"code\": \"upstream_http_error\",\n//   \"message\": \"Received an error from the Anthropic API: upstream connect error or disconnect/reset before headers, reset reason: connection timeout\",\n//   \"upstream_status\": 503\n// }\n// ```",
+      "implementation_symbols": [
+        "ApiError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 420,
+      "text": "/// Example JSON for an upstream HTTP error:",
+      "marker": "language_models_cloud.rs:L420:C019",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/types.v",
+      "translated_comment": "// An error response from Zed's cloud API.\n//\n// Example upstream HTTP error JSON:\n// ```json\n// {\n//   \"code\": \"upstream_http_error\",\n//   \"message\": \"Received an error from the Anthropic API: upstream connect error or disconnect/reset before headers, reset reason: connection timeout\",\n//   \"upstream_status\": 503\n// }\n// ```",
+      "implementation_symbols": [
+        "ApiError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 421,
+      "text": "/// ```json",
+      "marker": "language_models_cloud.rs:L421:C020",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/types.v",
+      "translated_comment": "// An error response from Zed's cloud API.\n//\n// Example upstream HTTP error JSON:\n// ```json\n// {\n//   \"code\": \"upstream_http_error\",\n//   \"message\": \"Received an error from the Anthropic API: upstream connect error or disconnect/reset before headers, reset reason: connection timeout\",\n//   \"upstream_status\": 503\n// }\n// ```",
+      "implementation_symbols": [
+        "ApiError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 422,
+      "text": "/// {",
+      "marker": "language_models_cloud.rs:L422:C021",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/types.v",
+      "translated_comment": "// An error response from Zed's cloud API.\n//\n// Example upstream HTTP error JSON:\n// ```json\n// {\n//   \"code\": \"upstream_http_error\",\n//   \"message\": \"Received an error from the Anthropic API: upstream connect error or disconnect/reset before headers, reset reason: connection timeout\",\n//   \"upstream_status\": 503\n// }\n// ```",
+      "implementation_symbols": [
+        "ApiError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 423,
+      "text": "///   \"code\": \"upstream_http_error\",",
+      "marker": "language_models_cloud.rs:L423:C022",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/types.v",
+      "translated_comment": "// An error response from Zed's cloud API.\n//\n// Example upstream HTTP error JSON:\n// ```json\n// {\n//   \"code\": \"upstream_http_error\",\n//   \"message\": \"Received an error from the Anthropic API: upstream connect error or disconnect/reset before headers, reset reason: connection timeout\",\n//   \"upstream_status\": 503\n// }\n// ```",
+      "implementation_symbols": [
+        "ApiError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 424,
+      "text": "///   \"message\": \"Received an error from the Anthropic API: upstream connect error or disconnect/reset before headers, reset reason: connection timeout\",",
+      "marker": "language_models_cloud.rs:L424:C023",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/types.v",
+      "translated_comment": "// An error response from Zed's cloud API.\n//\n// Example upstream HTTP error JSON:\n// ```json\n// {\n//   \"code\": \"upstream_http_error\",\n//   \"message\": \"Received an error from the Anthropic API: upstream connect error or disconnect/reset before headers, reset reason: connection timeout\",\n//   \"upstream_status\": 503\n// }\n// ```",
+      "implementation_symbols": [
+        "ApiError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 425,
+      "text": "///   \"upstream_status\": 503",
+      "marker": "language_models_cloud.rs:L425:C024",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/types.v",
+      "translated_comment": "// An error response from Zed's cloud API.\n//\n// Example upstream HTTP error JSON:\n// ```json\n// {\n//   \"code\": \"upstream_http_error\",\n//   \"message\": \"Received an error from the Anthropic API: upstream connect error or disconnect/reset before headers, reset reason: connection timeout\",\n//   \"upstream_status\": 503\n// }\n// ```",
+      "implementation_symbols": [
+        "ApiError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 426,
+      "text": "/// }",
+      "marker": "language_models_cloud.rs:L426:C025",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/types.v",
+      "translated_comment": "// An error response from Zed's cloud API.\n//\n// Example upstream HTTP error JSON:\n// ```json\n// {\n//   \"code\": \"upstream_http_error\",\n//   \"message\": \"Received an error from the Anthropic API: upstream connect error or disconnect/reset before headers, reset reason: connection timeout\",\n//   \"upstream_status\": 503\n// }\n// ```",
+      "implementation_symbols": [
+        "ApiError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 427,
+      "text": "/// ```",
+      "marker": "language_models_cloud.rs:L427:C026",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/types.v",
+      "translated_comment": "// An error response from Zed's cloud API.\n//\n// Example upstream HTTP error JSON:\n// ```json\n// {\n//   \"code\": \"upstream_http_error\",\n//   \"message\": \"Received an error from the Anthropic API: upstream connect error or disconnect/reset before headers, reset reason: connection timeout\",\n//   \"upstream_status\": 503\n// }\n// ```",
+      "implementation_symbols": [
+        "ApiError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 456,
+      "text": "// If there's a status code in the code string (e.g. \"upstream_http_429\")",
+      "marker": "language_models_cloud.rs:L456:C027",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/errors.v",
+      "translated_comment": "\t\t\t\t// Use the status encoded in a code such as upstream_http_429 when a valid\n\t\t\t\t// JSON upstream_status did not already take precedence.",
+      "implementation_symbols": [
+        "ApiError.into_completion_error",
+        "parse_status"
+      ]
+    },
+    {
+      "source_line": 457,
+      "text": "// then use that; otherwise, see if the JSON contains a status code.",
+      "marker": "language_models_cloud.rs:L457:C028",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/errors.v",
+      "translated_comment": "\t\t\t\t// Use the status encoded in a code such as upstream_http_429 when a valid\n\t\t\t\t// JSON upstream_status did not already take precedence.",
+      "implementation_symbols": [
+        "ApiError.into_completion_error",
+        "parse_status"
+      ]
+    },
+    {
+      "source_line": 500,
+      "text": "/// Describes a model from the Zed cloud model list.",
+      "marker": "language_models_cloud.rs:L500:C029",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/models.v"
+      ],
+      "translated_v_file": "cloudmodels/models.v",
+      "translated_comment": "// Describe a model from the Zed cloud model list.",
+      "implementation_symbols": [
+        "language_model"
+      ]
+    },
+    {
+      "source_line": 563,
+      "text": "// Anthropic invalidates cached messages when `tool_choice` changes.",
+      "marker": "language_models_cloud.rs:L563:C030",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/models.v"
+      ],
+      "translated_v_file": "cloudmodels/models.v",
+      "translated_comment": "\t\t// Anthropic invalidates cached messages when tool_choice changes.",
+      "implementation_symbols": [
+        "language_model"
+      ]
+    },
+    {
+      "source_line": 582,
+      "text": "// Anthropic cannot offer Fable models with Zero Data Retention",
+      "marker": "language_models_cloud.rs:L582:C031",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/models.v"
+      ],
+      "translated_v_file": "cloudmodels/models.v",
+      "translated_comment": "// Anthropic cannot offer Fable models with Zero Data Retention.",
+      "implementation_symbols": [
+        "requires_data_retention"
+      ]
+    },
+    {
+      "source_line": 706,
+      "text": "/// The current configuration of `model`, if the model list still contains it.",
+      "marker": "language_models_cloud.rs:L706:C032",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/models.v"
+      ],
+      "translated_v_file": "cloudmodels/models.v",
+      "translated_comment": "// Return the current model configuration if the model list still contains it.\n// The returned Arc lease owns a shared reference to that immutable configuration.",
+      "implementation_symbols": [
+        "CloudModelProvider.config"
+      ]
+    },
+    {
+      "source_line": 788,
+      "text": "/// Explicit compaction via OpenAI's dedicated compact operation, proxied",
+      "marker": "language_models_cloud.rs:L788:C033",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/provider.v"
+      ],
+      "translated_v_file": "cloudmodels/provider.v",
+      "translated_comment": "// Explicit compaction uses OpenAI's dedicated compact operation through\n// the cloud /completions/compact endpoint.",
+      "implementation_symbols": [
+        "CloudModelProvider.compact_open_ai"
+      ]
+    },
+    {
+      "source_line": 789,
+      "text": "/// through the cloud's `/completions/compact` endpoint.",
+      "marker": "language_models_cloud.rs:L789:C034",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/provider.v"
+      ],
+      "translated_v_file": "cloudmodels/provider.v",
+      "translated_comment": "// Explicit compaction uses OpenAI's dedicated compact operation through\n// the cloud /completions/compact endpoint.",
+      "implementation_symbols": [
+        "CloudModelProvider.compact_open_ai"
+      ]
+    },
+    {
+      "source_line": 806,
+      "text": "// Cloud proxies to OpenAI's own infrastructure, so the resulting",
+      "marker": "language_models_cloud.rs:L806:C035",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/provider.v"
+      ],
+      "translated_v_file": "cloudmodels/provider.v",
+      "translated_comment": "\t// Cloud proxies to OpenAI's infrastructure. The resulting compaction state\n\t// is owned by and interchangeable with OpenAI, rather than the cloud transport.",
+      "implementation_symbols": [
+        "CloudModelProvider.compact_open_ai"
+      ]
+    },
+    {
+      "source_line": 807,
+      "text": "// compaction state is owned by (and interchangeable with) OpenAI",
+      "marker": "language_models_cloud.rs:L807:C036",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/provider.v"
+      ],
+      "translated_v_file": "cloudmodels/provider.v",
+      "translated_comment": "\t// Cloud proxies to OpenAI's infrastructure. The resulting compaction state\n\t// is owned by and interchangeable with OpenAI, rather than the cloud transport.",
+      "implementation_symbols": [
+        "CloudModelProvider.compact_open_ai"
+      ]
+    },
+    {
+      "source_line": 808,
+      "text": "// proper, not by the cloud transport.",
+      "marker": "language_models_cloud.rs:L808:C037",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/provider.v"
+      ],
+      "translated_v_file": "cloudmodels/provider.v",
+      "translated_comment": "\t// Cloud proxies to OpenAI's infrastructure. The resulting compaction state\n\t// is owned by and interchangeable with OpenAI, rather than the cloud transport.",
+      "implementation_symbols": [
+        "CloudModelProvider.compact_open_ai"
+      ]
+    },
+    {
+      "source_line": 888,
+      "text": "/// Compacts `request`'s conversation with the listed model `model`.",
+      "marker": "language_models_cloud.rs:L888:C038",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/provider.v"
+      ],
+      "translated_v_file": "cloudmodels/provider.v",
+      "translated_comment": "// Compact the request conversation using the listed model.",
+      "implementation_symbols": [
+        "CloudModelProvider.compact"
+      ]
+    },
+    {
+      "source_line": 919,
+      "text": "// Unreachable while the `supports_explicit_compaction` guard",
+      "marker": "language_models_cloud.rs:L919:C039",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/provider.v"
+      ],
+      "translated_v_file": "cloudmodels/provider.v",
+      "translated_comment": "\t\t\t// The explicit-compaction guard currently makes these provider branches\n\t\t\t// unreachable. A future provider mismatch returns the same unsupported error\n\t\t\t// instead of panicking.",
+      "implementation_symbols": [
+        "CloudModelProvider.compact"
+      ]
+    },
+    {
+      "source_line": 920,
+      "text": "// above holds, but a provider mismatch should degrade to the",
+      "marker": "language_models_cloud.rs:L920:C040",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/provider.v"
+      ],
+      "translated_v_file": "cloudmodels/provider.v",
+      "translated_comment": "\t\t\t// The explicit-compaction guard currently makes these provider branches\n\t\t\t// unreachable. A future provider mismatch returns the same unsupported error\n\t\t\t// instead of panicking.",
+      "implementation_symbols": [
+        "CloudModelProvider.compact"
+      ]
+    },
+    {
+      "source_line": 921,
+      "text": "// same unsupported error rather than panic.",
+      "marker": "language_models_cloud.rs:L921:C041",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/provider.v"
+      ],
+      "translated_v_file": "cloudmodels/provider.v",
+      "translated_comment": "\t\t\t// The explicit-compaction guard currently makes these provider branches\n\t\t\t// unreachable. A future provider mismatch returns the same unsupported error\n\t\t\t// instead of panicking.",
+      "implementation_symbols": [
+        "CloudModelProvider.compact"
+      ]
+    },
+    {
+      "source_line": 932,
+      "text": "/// Counts `request`'s input tokens for the listed model `model`, or",
+      "marker": "language_models_cloud.rs:L932:C042",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/provider.v"
+      ],
+      "translated_v_file": "cloudmodels/provider.v",
+      "translated_comment": "// Count request input tokens for the listed model. Return an absent Number\n// when its upstream provider cannot count them.",
+      "implementation_symbols": [
+        "CloudModelProvider.count_input_tokens"
+      ]
+    },
+    {
+      "source_line": 933,
+      "text": "/// returns `None` when its upstream provider cannot count them.",
+      "marker": "language_models_cloud.rs:L933:C043",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/provider.v"
+      ],
+      "translated_v_file": "cloudmodels/provider.v",
+      "translated_comment": "// Count request input tokens for the listed model. Return an absent Number\n// when its upstream provider cannot count them.",
+      "implementation_symbols": [
+        "CloudModelProvider.count_input_tokens"
+      ]
+    },
+    {
+      "source_line": 1007,
+      "text": "/// Streams a completion of `request` from the listed model `model`.",
+      "marker": "language_models_cloud.rs:L1007:C044",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/provider.v"
+      ],
+      "translated_v_file": "cloudmodels/provider.v",
+      "translated_comment": "// Stream a completion of the request from the listed model.",
+      "implementation_symbols": [
+        "CloudModelProvider.stream_completion"
+      ]
+    },
+    {
+      "source_line": 1188,
+      "text": "// A thread keeps its effort across model switches, and Gemini rejects levels a",
+      "marker": "language_models_cloud.rs:L1188:C045",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/requests.v"
+      ],
+      "translated_v_file": "cloudmodels/requests.v",
+      "translated_comment": "// A thread retains effort across model switches. Gemini rejects levels that\n// the new model does not accept, including every level for thinking-budget models.",
+      "implementation_symbols": [
+        "google_request"
+      ]
+    },
+    {
+      "source_line": 1189,
+      "text": "// model doesn't accept, including any level for thinking-budget models.",
+      "marker": "language_models_cloud.rs:L1189:C046",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/requests.v"
+      ],
+      "translated_v_file": "cloudmodels/requests.v",
+      "translated_comment": "// A thread retains effort across model switches. Gemini rejects levels that\n// the new model does not accept, including every level for thinking-budget models.",
+      "implementation_symbols": [
+        "google_request"
+      ]
+    },
+    {
+      "source_line": 1345,
+      "text": "/// A failure while reading the streamed completion response body.",
+      "marker": "language_models_cloud.rs:L1345:C047",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/types.v",
+      "translated_comment": "// A failure while reading the streamed completion response body.\n//\n// Keep a typed read/deserialize error so consumers can attach the provider\n// and construct a structured CompletionError without a runtime downcast.",
+      "implementation_symbols": [
+        "ResponseStreamError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 1346,
+      "text": "///",
+      "marker": "language_models_cloud.rs:L1346:C048",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/types.v",
+      "translated_comment": "// A failure while reading the streamed completion response body.\n//\n// Keep a typed read/deserialize error so consumers can attach the provider\n// and construct a structured CompletionError without a runtime downcast.",
+      "implementation_symbols": [
+        "ResponseStreamError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 1347,
+      "text": "/// Kept as a typed error (rather than `anyhow::Error`) so the consumer can",
+      "marker": "language_models_cloud.rs:L1347:C049",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/types.v",
+      "translated_comment": "// A failure while reading the streamed completion response body.\n//\n// Keep a typed read/deserialize error so consumers can attach the provider\n// and construct a structured CompletionError without a runtime downcast.",
+      "implementation_symbols": [
+        "ResponseStreamError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 1348,
+      "text": "/// attach the provider name and build a structured",
+      "marker": "language_models_cloud.rs:L1348:C050",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/types.v",
+      "translated_comment": "// A failure while reading the streamed completion response body.\n//\n// Keep a typed read/deserialize error so consumers can attach the provider\n// and construct a structured CompletionError without a runtime downcast.",
+      "implementation_symbols": [
+        "ResponseStreamError.into_completion_error"
+      ]
+    },
+    {
+      "source_line": 1349,
+      "text": "/// [`LanguageModelCompletionError`] without a runtime downcast.",
+      "marker": "language_models_cloud.rs:L1349:C051",
+      "v_file": "cloudmodels/source_comments.v",
+      "v_files": [
+        "cloudmodels/source_comments.v",
+        "cloudmodels/errors.v"
+      ],
+      "translated_v_file": "cloudmodels/types.v",
+      "translated_comment": "// A failure while reading the streamed completion response body.\n//\n// Keep a typed read/deserialize error so consumers can attach the provider\n// and construct a structured CompletionError without a runtime downcast.",
+      "implementation_symbols": [
+        "ResponseStreamError.into_completion_error"
+      ]
+    }
+  ]
+}

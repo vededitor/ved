@@ -1,0 +1,118 @@
+{
+  "compiler_commit": "951e94037d43e542dceacd81c915e51c9a70d8c9",
+  "compiler_binary_sha256": "d0d146e2eda147f764e0e77b8e607fdd1ac27529512b0e99f3fe484d35e76119",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_sha256": "a961e829a82b11d35047bd3226154cf1113292495473766f201b90f30c0e8e75",
+  "behavior_tests": 6,
+  "checks": [
+    {
+      "name": "all_production_declarations",
+      "steps": [
+        {
+          "command": [
+            "/workspace/scratch/04e384fdb19e/v/v_ownership",
+            "-ownership",
+            "-gc",
+            "none",
+            "-cc",
+            "gcc",
+            "-enable-globals",
+            "-nocache",
+            "-no-parallel",
+            "-path",
+            "/workspace/scratch/04e384fdb19e/zed.v|@vlib|@vmodules",
+            "-no-skip-unused",
+            "-shared",
+            "-o",
+            "/workspace/scratch/04e384fdb19e/zed.v/build/columnar_selection/libcolumnarselection.so",
+            "columnarselection"
+          ],
+          "exit_code": 0,
+          "output": "",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "behavior",
+      "steps": [
+        {
+          "command": [
+            "bash",
+            "scripts/test_columnar_selection.sh"
+          ],
+          "exit_code": 0,
+          "output": "",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "address_sanitizer",
+      "steps": [
+        {
+          "command": [
+            "/workspace/scratch/04e384fdb19e/v/v_ownership",
+            "-ownership",
+            "-gc",
+            "none",
+            "-cc",
+            "gcc",
+            "-enable-globals",
+            "-nocache",
+            "-no-parallel",
+            "-path",
+            "/workspace/scratch/04e384fdb19e/zed.v|@vlib|@vmodules",
+            "-g",
+            "-cflags",
+            "-pipe -fsanitize=address -fno-omit-frame-pointer -fno-pie",
+            "-ldflags",
+            "-fsanitize=address -no-pie",
+            "-o",
+            "/workspace/scratch/04e384fdb19e/zed.v/build/columnar_selection/behavior_asan",
+            "columnarselection/behavior_test.v"
+          ],
+          "exit_code": 0,
+          "output": "",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/scratch/04e384fdb19e/zed.v/build/columnar_selection/behavior_asan"
+          ],
+          "exit_code": 0,
+          "output": "",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "name": "ownership",
+      "steps": [
+        {
+          "command": [
+            "python3",
+            "scripts/check_columnar_selection_ownership.py"
+          ],
+          "exit_code": 0,
+          "output": "snapshot_move: ownership rejection at intended line 7\nresult_move: ownership rejection at intended line 9\ncolumn_result_move: ownership rejection at intended line 9\nrow_cache_move: ownership rejection at intended line 7\nescape_snapshot: ownership rejection at intended line 4\nescape_row: ownership rejection at intended line 4\nsnapshot_live_borrow: ACCEPTED compiler gap in inaccessible private carrier API\nsnapshot_reassign_borrow: ACCEPTED compiler gap in inaccessible private carrier API\nprivate_carrier_gate: public access denied (visibility only)\n6 ownership rejections verified; 2 private compiler gaps; visibility gate and positive control passed.\n",
+          "log_sha256": "894e9c9fac198ee03dea788d5e76168f2845230c25f8af96724f499580d59f6b"
+        }
+      ]
+    }
+  ],
+  "source_hashes": {
+    "columnarselection/api.v": "b76289c1422d06b068e05b904d0495ae73e766be3040020358540a04165a2a13",
+    "columnarselection/behavior_test.v": "184b3058162401bd5f6ee1c7fcf76da55f37c88dd974d22cd455d3246b76c265",
+    "columnarselection/example.v": "63607c5a67d3aa5bbcdc06bcc5a706af1052973598fc41a487fab32ece2e41bf",
+    "columnarselection/rows.v": "7d5937e71c32331cae893002bfae270a94709a49459011e51c630f87d5fb6e32",
+    "columnarselection/source_comments.v": "540d54d03c6c0d3e20165a5976b71091dc7c0931a75500fa0a825ac42bfcc633",
+    "columnarselection/text.v": "c1f1d7c6b0b181d7d1d2c8cab533fba9b660c9b7c66561aae635dd12e1d57e34",
+    "columnarselection/types.v": "318177c9f7730fcaddb23c1fca880ca2b8fc8a4501c19707661d8ef6696fed1c"
+  },
+  "limits": [
+    "Unicode GraphemeCursor and native projections remain explicit external adapters.",
+    "Private borrowed-carrier move/reassignment enforcement gaps are blocked by scoped public calls; scalar result arrays are protected by explicit owning wrappers.",
+    "AddressSanitizer detects invalid accesses/frees; leak detection is disabled for V standard-library allocation policy."
+  ]
+}

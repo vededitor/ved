@@ -1,0 +1,9 @@
+module columnarselection
+fn escape['a]() RowText['a] {
+	row := SnapshotRow{length: 3, ascii: true, chunks: [InputChunk{text: 'abc'.to_owned()}]}
+	return row_text(&row) // expected ownership error
+}
+fn ownership_probe() {
+	row := escape()
+	println(row.cursor(0).byte())
+}

@@ -1,0 +1,7 @@
+import cloudmodels
+fn consume(value cloudmodels.LanguageModelRequest) { println(value.payload_json) }
+fn main() {
+ request := cloudmodels.LanguageModelRequest{payload_json: '{}'.to_owned()}
+ consume(request)
+ println(request.payload_json) // expected ownership error
+}

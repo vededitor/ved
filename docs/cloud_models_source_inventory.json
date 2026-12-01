@@ -1,0 +1,563 @@
+{
+  "file": "crates/language_models_cloud/src/language_models_cloud.rs",
+  "production_last_line": 2908,
+  "functions": [
+    {
+      "rust_owner": "pub trait CloudLlmTokenProvider: Send + Sync",
+      "rust_name": "auth_context",
+      "source_line": 59,
+      "end_line": 59,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait CloudLlmTokenProvider: Send + Sync",
+      "rust_name": "cached_token",
+      "source_line": 60,
+      "end_line": 63,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait CloudLlmTokenProvider: Send + Sync",
+      "rust_name": "refresh_token",
+      "source_line": 64,
+      "end_line": 67,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "pub trait CloudLlmTokenProvider: Send + Sync",
+      "rust_name": "has_data_retention_consent",
+      "source_line": 69,
+      "end_line": 72,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl LlmRequestError",
+      "rust_name": "into_completion_error",
+      "source_line": 89,
+      "end_line": 140,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "payment_required_error",
+      "source_line": 143,
+      "end_line": 152,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "authenticated_llm_request",
+      "source_line": 154,
+      "end_line": 185,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<ModelMode> for AnthropicModelMode",
+      "rust_name": "from",
+      "source_line": 199,
+      "end_line": 204,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<TP: CloudLlmTokenProvider> CloudModelProvider<TP>",
+      "rust_name": "perform_llm_completion",
+      "source_line": 218,
+      "end_line": 235,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<TP: CloudLlmTokenProvider> CloudModelProvider<TP>",
+      "rust_name": "perform_llm_compaction",
+      "source_line": 237,
+      "end_line": 254,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<TP: CloudLlmTokenProvider> CloudModelProvider<TP>",
+      "rust_name": "perform_llm_request",
+      "source_line": 256,
+      "end_line": 329,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "anthropic_request",
+      "source_line": 332,
+      "end_line": 364,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_ai_request",
+      "source_line": 366,
+      "end_line": 397,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "needs_llm_token_refresh",
+      "source_line": 399,
+      "end_line": 408,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "deserialize_optional_status_code",
+      "source_line": 439,
+      "end_line": 445,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<ApiError> for LanguageModelCompletionError",
+      "rust_name": "from",
+      "source_line": 448,
+      "end_line": 497,
+      "test_only": false,
+      "body_comments": [
+        "// If there's a status code in the code string (e.g. \"upstream_http_429\")",
+        "// then use that; otherwise, see if the JSON contains a status code."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "language_model",
+      "source_line": 500,
+      "end_line": 579,
+      "test_only": false,
+      "body_comments": [
+        "// Anthropic invalidates cached messages when `tool_choice` changes."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "requires_data_retention",
+      "source_line": 581,
+      "end_line": 584,
+      "test_only": false,
+      "body_comments": [
+        "// Anthropic cannot offer Fable models with Zero Data Retention"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "supports_explicit_compaction",
+      "source_line": 586,
+      "end_line": 592,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "new",
+      "source_line": 606,
+      "end_line": 621,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "refresh_models",
+      "source_line": 623,
+      "end_line": 635,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "fetch_models_request",
+      "source_line": 637,
+      "end_line": 667,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "update_models",
+      "source_line": 669,
+      "end_line": 697,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "clear_models",
+      "source_line": 699,
+      "end_line": 704,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "config",
+      "source_line": 706,
+      "end_line": 716,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "check_data_retention_consent",
+      "source_line": 718,
+      "end_line": 729,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "compact_anthropic",
+      "source_line": 731,
+      "end_line": 787,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "compact_open_ai",
+      "source_line": 788,
+      "end_line": 887,
+      "test_only": false,
+      "body_comments": [
+        "// Cloud proxies to OpenAI's own infrastructure, so the resulting",
+        "// compaction state is owned by (and interchangeable with) OpenAI",
+        "// proper, not by the cloud transport."
+      ]
+    },
+    {
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "compact",
+      "source_line": 888,
+      "end_line": 930,
+      "test_only": false,
+      "body_comments": [
+        "// Unreachable while the `supports_explicit_compaction` guard",
+        "// above holds, but a provider mismatch should degrade to the",
+        "// same unsupported error rather than panic."
+      ]
+    },
+    {
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "count_input_tokens",
+      "source_line": 932,
+      "end_line": 1005,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "stream_completion",
+      "source_line": 1007,
+      "end_line": 1245,
+      "test_only": false,
+      "body_comments": [
+        "// A thread keeps its effort across model switches, and Gemini rejects levels a",
+        "// model doesn't accept, including any level for thinking-budget models."
+      ]
+    },
+    {
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "models",
+      "source_line": 1247,
+      "end_line": 1249,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "default_model",
+      "source_line": 1251,
+      "end_line": 1253,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "default_fast_model",
+      "source_line": 1255,
+      "end_line": 1257,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<TP: CloudLlmTokenProvider + 'static> CloudModelProvider<TP>",
+      "rust_name": "recommended_models",
+      "source_line": 1259,
+      "end_line": 1261,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "map_cloud_completion_events",
+      "source_line": 1264,
+      "end_line": 1332,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "provider_name",
+      "source_line": 1334,
+      "end_line": 1343,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ResponseStreamError",
+      "rust_name": "into_completion_error",
+      "source_line": 1356,
+      "end_line": 1368,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "response_lines",
+      "source_line": 1371,
+      "end_line": 1398,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Trait for acquiring and refreshing LLM authentication tokens.",
+      "line": 55
+    },
+    {
+      "text": "/// Whether the user has consented to upstream providers retaining",
+      "line": 69
+    },
+    {
+      "text": "/// inference logs for models that require it (see",
+      "line": 70
+    },
+    {
+      "text": "/// [`LanguageModel::requires_data_retention`]).",
+      "line": 71
+    },
+    {
+      "text": "/// Why an authenticated request to the Zed LLM service failed before a",
+      "line": 75
+    },
+    {
+      "text": "/// response arrived.",
+      "line": 76
+    },
+    {
+      "text": "/// The token provider could not supply an LLM token.",
+      "line": 79
+    },
+    {
+      "text": "/// Classifies the failure as a completion error for a request to `host`.",
+      "line": 89
+    },
+    {
+      "text": "///",
+      "line": 90
+    },
+    {
+      "text": "/// Credential and billing failures while acquiring a token become provider",
+      "line": 91
+    },
+    {
+      "text": "/// rejections, so callers can tell them apart from connectivity problems.",
+      "line": 92
+    },
+    {
+      "text": "/// Sends an authenticated request to the Zed LLM service, retrying once with",
+      "line": 154
+    },
+    {
+      "text": "/// a refreshed token if the server signals that the cached LLM token is",
+      "line": 155
+    },
+    {
+      "text": "/// expired or otherwise rejected. Returns the raw response so callers can",
+      "line": 156
+    },
+    {
+      "text": "/// inspect headers and stream the body.",
+      "line": 157
+    },
+    {
+      "text": "/// The maximum number of tokens to use for reasoning. Must be lower than the model's `max_output_tokens`.",
+      "line": 193
+    },
+    {
+      "text": "/// Represents error responses from Zed's cloud API.",
+      "line": 418
+    },
+    {
+      "text": "///",
+      "line": 419
+    },
+    {
+      "text": "/// Example JSON for an upstream HTTP error:",
+      "line": 420
+    },
+    {
+      "text": "/// ```json",
+      "line": 421
+    },
+    {
+      "text": "/// {",
+      "line": 422
+    },
+    {
+      "text": "///   \"code\": \"upstream_http_error\",",
+      "line": 423
+    },
+    {
+      "text": "///   \"message\": \"Received an error from the Anthropic API: upstream connect error or disconnect/reset before headers, reset reason: connection timeout\",",
+      "line": 424
+    },
+    {
+      "text": "///   \"upstream_status\": 503",
+      "line": 425
+    },
+    {
+      "text": "/// }",
+      "line": 426
+    },
+    {
+      "text": "/// ```",
+      "line": 427
+    },
+    {
+      "text": "// If there's a status code in the code string (e.g. \"upstream_http_429\")",
+      "line": 456
+    },
+    {
+      "text": "// then use that; otherwise, see if the JSON contains a status code.",
+      "line": 457
+    },
+    {
+      "text": "/// Describes a model from the Zed cloud model list.",
+      "line": 500
+    },
+    {
+      "text": "// Anthropic invalidates cached messages when `tool_choice` changes.",
+      "line": 563
+    },
+    {
+      "text": "// Anthropic cannot offer Fable models with Zero Data Retention",
+      "line": 582
+    },
+    {
+      "text": "/// The current configuration of `model`, if the model list still contains it.",
+      "line": 706
+    },
+    {
+      "text": "/// Explicit compaction via OpenAI's dedicated compact operation, proxied",
+      "line": 788
+    },
+    {
+      "text": "/// through the cloud's `/completions/compact` endpoint.",
+      "line": 789
+    },
+    {
+      "text": "// Cloud proxies to OpenAI's own infrastructure, so the resulting",
+      "line": 806
+    },
+    {
+      "text": "// compaction state is owned by (and interchangeable with) OpenAI",
+      "line": 807
+    },
+    {
+      "text": "// proper, not by the cloud transport.",
+      "line": 808
+    },
+    {
+      "text": "/// Compacts `request`'s conversation with the listed model `model`.",
+      "line": 888
+    },
+    {
+      "text": "// Unreachable while the `supports_explicit_compaction` guard",
+      "line": 919
+    },
+    {
+      "text": "// above holds, but a provider mismatch should degrade to the",
+      "line": 920
+    },
+    {
+      "text": "// same unsupported error rather than panic.",
+      "line": 921
+    },
+    {
+      "text": "/// Counts `request`'s input tokens for the listed model `model`, or",
+      "line": 932
+    },
+    {
+      "text": "/// returns `None` when its upstream provider cannot count them.",
+      "line": 933
+    },
+    {
+      "text": "/// Streams a completion of `request` from the listed model `model`.",
+      "line": 1007
+    },
+    {
+      "text": "// A thread keeps its effort across model switches, and Gemini rejects levels a",
+      "line": 1188
+    },
+    {
+      "text": "// model doesn't accept, including any level for thinking-budget models.",
+      "line": 1189
+    },
+    {
+      "text": "/// A failure while reading the streamed completion response body.",
+      "line": 1345
+    },
+    {
+      "text": "///",
+      "line": 1346
+    },
+    {
+      "text": "/// Kept as a typed error (rather than `anyhow::Error`) so the consumer can",
+      "line": 1347
+    },
+    {
+      "text": "/// attach the provider name and build a structured",
+      "line": 1348
+    },
+    {
+      "text": "/// [`LanguageModelCompletionError`] without a runtime downcast.",
+      "line": 1349
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1399
+    }
+  ],
+  "production_lines": 1399,
+  "production_bytes": 55725,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1400,
+      "end_line": 2908
+    }
+  ]
+}

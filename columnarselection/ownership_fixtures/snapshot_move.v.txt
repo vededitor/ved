@@ -1,0 +1,8 @@
+module main
+import columnarselection as c
+fn main() {
+	snapshot := c.DisplaySnapshot{tab_rows: [c.SnapshotRow{length: 3, ascii: true}]}
+	moved := snapshot
+	println(moved.tab_rows.len)
+	println(snapshot.tab_rows.len) // expected ownership error
+}

@@ -1,0 +1,7 @@
+import cloudmodels
+fn main() {
+ mut owner := cloudmodels.new_model_lease(cloudmodels.CloudModel{id: 'one'})
+ view := &owner
+ owner = cloudmodels.new_model_lease(cloudmodels.CloudModel{id: 'two'}) // expected ownership error
+ println(view.strong_count())
+}

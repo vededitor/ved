@@ -1,0 +1,37 @@
+{
+  "compiler_repository": "https://github.com/vlang/v",
+  "compiler_commit": "951e94037d43e542dceacd81c915e51c9a70d8c9",
+  "compiler_version": "V 0.5.2 951e940",
+  "compiler_source_modified": false,
+  "ownership_reference": "https://github.com/vlang/v/blob/951e94037d43e542dceacd81c915e51c9a70d8c9/doc/ownership.md",
+  "ownership_reference_sha256": "db5bcd69739efa607f66adb97216a70691cc45383ee3c4a8ff9199f3d954e190",
+  "bootstrap_vc_commit": "8263a8ee62522c89a646895a068af90117c595fb",
+  "bootstrap_tcc_commit": "60d606e37e6afe1ac5801fd88c55036a56b7caae",
+  "bootstrap_commands": [
+    "make -j2",
+    "./v -no-parallel -gc none -d ownership -o v_ownership cmd/v"
+  ],
+  "compiler_binary_sha256": "d0d146e2eda147f764e0e77b8e607fdd1ac27529512b0e99f3fe484d35e76119",
+  "c_compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "program_flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "whole_module_flags": [
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "notes": [
+    "The direct ownership binary avoids rebuilding the optional compiler on every -nocache invocation.",
+    "No compiler patches or disabled ownership checks are used.",
+    "Known returned-borrow and implicit array ownership gaps are documented with concrete probes; public API ownership is made explicit and checked separately."
+  ]
+}

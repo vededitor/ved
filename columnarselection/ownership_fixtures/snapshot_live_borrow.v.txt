@@ -1,0 +1,9 @@
+module columnarselection
+fn ownership_probe() {
+	snapshot := DisplaySnapshot{tab_rows: [SnapshotRow{length: 3, ascii: true}], buffer_rows: [SnapshotRow{length: 3, ascii: true}], host: identity_host()}
+	rows := new_rows(&snapshot)
+	moved := snapshot // expected ownership error
+	queries := [RowQuery{row: 0, columns: ColumnRange{0, 1}}]
+	println(rows.points_for_rows(&queries).len)
+	println(moved.tab_rows.len)
+}

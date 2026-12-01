@@ -1,0 +1,72 @@
+{
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "sources": [
+    {
+      "path": "crates/anthropic/src/anthropic.rs",
+      "git_blob": "f91ca33d7b23ee927d25c4fe9d4d3c6bc180b2cb",
+      "sha256": "20ade56c5074586484b45f8d94c79f18ef9720c845d0870bc7d027fc60981100",
+      "bytes": 75650,
+      "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/anthropic/src/anthropic.rs"
+    },
+    {
+      "path": "crates/language_model_core/src/language_model_core.rs",
+      "git_blob": "93903f42be79eb59335a9ae7aa1851fae9fcdfa1",
+      "sha256": "4a19922b9a847e6981197dcd5fa0b675aeb3cd57b0a5abfbd5dd94dc249f0e02",
+      "bytes": 48258,
+      "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/language_model_core/src/language_model_core.rs"
+    },
+    {
+      "path": "crates/language_model_core/src/provider.rs",
+      "git_blob": "04cfa3ac6a5a6fc5916cb766612c808edb5ac171",
+      "sha256": "c6ae0817325487eaa84b77dc9889443dda23f378e094f3f51fa52d333eae77e8",
+      "bytes": 1753,
+      "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/language_model_core/src/provider.rs"
+    },
+    {
+      "path": "crates/cloud_llm_client/src/cloud_llm_client.rs",
+      "git_blob": "3173463b8ffc271caac7bcb743061e12a5125298",
+      "sha256": "f40289fef5ecdd1b0d611fd1f8a9668f3fb0c2851522d33bdb0a917f075359b8",
+      "bytes": 13682,
+      "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/cloud_llm_client/src/cloud_llm_client.rs"
+    }
+  ],
+  "verified_constants": {
+    "fable_model_prefix": "claude-fable-5",
+    "fable_fallback_model_id": "claude-opus-4-8",
+    "minimum_compaction_trigger_tokens": 50000,
+    "anthropic_effort": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "openai_reasoning_effort": [
+      "none",
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "effort_parsing": "case sensitive; Google supported-effort matching alone is ASCII case insensitive",
+    "google_provider_name": "Google AI",
+    "cloud_provider_id": "zed.dev",
+    "cloud_provider_name": "Zed"
+  },
+  "provider_converter_signatures": [
+    {
+      "path": "crates/open_ai/src/completion.rs",
+      "git_blob": "2e33450edf28e809a537dd86f9b3d3895a63af9c",
+      "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/open_ai/src/completion.rs",
+      "verified_arguments": "OpenAI Responses: supports_prompt_cache_key=true, model_max_output_tokens=None, default_reasoning_effort=None; xAI Chat: supports_prompt_cache_key=false, model_max_output_tokens=None, max_completion_tokens parameter, reasoning_effort=None, interleaved_reasoning=false. Streaming is chosen by the sibling converter, not overridden here."
+    },
+    {
+      "path": "crates/anthropic/src/completion.rs",
+      "git_blob": "63bd43f1e2ebc69fdfdabfa730e1f2c31551fd0e",
+      "url": "https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/anthropic/src/completion.rs",
+      "verified_arguments": "default_temperature=1.0, config.max_output_tokens, selected model mode, thinking_types=None, allows_per_message_effort=true, automatic cache mode, Anthropic compaction-state owner."
+    }
+  ]
+}

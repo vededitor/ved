@@ -1,0 +1,93 @@
+{
+  "module": "editorselection",
+  "rank": 95,
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler": {
+    "revision": "951e94037d43e542dceacd81c915e51c9a70d8c9",
+    "version": "V 0.5.2",
+    "modified": false,
+    "mode": "-ownership -gc none -cc gcc -enable-globals -nocache -no-parallel"
+  },
+  "coverage": {
+    "production_functions": 67,
+    "source_comments": 73,
+    "adjacent_adapted_comment_groups": 29,
+    "macro_sites": 10,
+    "closures": 134,
+    "separate_async_blocks": 1,
+    "excluded_test_helpers": 0
+  },
+  "checks": [
+    {
+      "command": "v_ownership -ownership -gc none -cc gcc -enable-globals -nocache -no-parallel -path \"$PWD|@vlib|@vmodules\" -no-skip-unused -shared -o build/editor_selection/libeditorselection.so editorselection",
+      "status": "passed",
+      "scope": "Every production declaration, including uncalled functions"
+    },
+    {
+      "command": "V_COMPILER=/path/to/v_ownership bash scripts/test_editor_selection.sh",
+      "status": "passed",
+      "output": "editorselection: 6 behavioral groups passed\n",
+      "scope": "Six groups: search; lines/gestures; cursor groups; syntax/brackets; effects/anchors; shared ownership"
+    },
+    {
+      "command": "v_ownership -ownership -gc none -cc gcc -enable-globals -nocache -no-parallel -path \"$PWD|@vlib|@vmodules\" -cflags \"-fsanitize=address,undefined -fno-omit-frame-pointer -g\" -ldflags \"-fsanitize=address,undefined\" -o build/editor_selection/behavior_asan tests/editor_selection",
+      "status": "passed",
+      "execution": "ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 build/editor_selection/behavior_asan",
+      "output": "editorselection: 6 behavioral groups passed\n"
+    },
+    {
+      "command": "python3 scripts/record_editor_selection_translation.py /path/to/zed/crates/editor/src/selection.rs",
+      "status": "passed",
+      "scope": "Pinned Git blob/SHA256, complete functions/macros/closures/async records, exact comments and adjacent adapted groups"
+    },
+    {
+      "command": "V_COMPILER=/path/to/v_ownership python3 scripts/check_editor_selection_ownership.py",
+      "status": "passed with explicit known compiler gap",
+      "probes": [
+        {
+          "case": "editor_use_after_move",
+          "returncode": 1,
+          "output": "build/editor_selection/ownership/editor_use_after_move.v:7:13: error: use of moved value: `original`; move occurs because `original` has type `editorselection.Editor`, which does not implement `Copy`; value moved to `moved`; consider cloning the value\n    5 |     moved := original\n    6 |     println(moved.selections.values.len)\n    7 |     println(original.selections.values.len)\n      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    8 | }\n",
+          "known_compiler_gap": false
+        },
+        {
+          "case": "snapshot_use_after_move",
+          "returncode": 1,
+          "output": "build/editor_selection/ownership/snapshot_use_after_move.v:7:13: error: use of moved value: `snapshot`; move occurs because `snapshot` has type `editorselection.Snapshot`, which does not implement `Copy`; value moved to `moved`; consider cloning the value\n    5 |     moved := snapshot\n    6 |     println(moved.text)\n    7 |     println(snapshot.text)\n      |             ~~~~~~~~~~~~~\n    8 | }\n",
+          "known_compiler_gap": false
+        },
+        {
+          "case": "local_snapshot_escape",
+          "returncode": 0,
+          "output": "",
+          "known_compiler_gap": true
+        },
+        {
+          "case": "arc_history_borrow_escape",
+          "returncode": 1,
+          "output": "build/editor_selection/ownership/arc_history_borrow_escape.v:6:12: error: cannot return a reference to local storage `history`\n    4 |     editor := es.new_editor()\n    5 |     history := editor.selection_history_entry()\n    6 |     return history.selections.get()\n      |            ~~~~~~~~~~~~~~~~~~~~~~~~\n    7 | }\n    8 | fn main() { println(leak().values.len) }\n",
+          "known_compiler_gap": false
+        },
+        {
+          "case": "history_use_after_move",
+          "returncode": 1,
+          "output": "build/editor_selection/ownership/history_use_after_move.v:8:13: error: use of moved value: `history`; move occurs because `history` has type `editorselection.HistoryEntry`, which does not implement `Copy`; value moved to `moved`; consider cloning the value\n    6 |     moved := history\n    7 |     println(moved.selections.strong_count())\n    8 |     println(history.selections.strong_count())\n      |             ~~~~~~~~~~~~~~~~~~\n    9 | }\n",
+          "known_compiler_gap": false
+        },
+        {
+          "case": "match_results_use_after_move",
+          "returncode": 1,
+          "output": "build/editor_selection/ownership/match_results_use_after_move.v:9:13: error: use of moved value: `results`; move occurs because `results` has type `editorselection.MatchResults`, which does not implement `Copy`; value moved to `moved`; consider cloning the value\n    7 |     moved := results\n    8 |     println(moved.len())\n    9 |     println(results.len())\n      |             ~~~~~~~\n   10 | }\n",
+          "known_compiler_gap": false
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "The unmodified V compiler accepts an arbitrary local Snapshot reference return. The public port API returns no borrowed Snapshot/Editor carrier.",
+    "MatchResults and the rank-93 result bridge use explicit owning wrappers with private arrays to avoid exposing the current scalar-array result move gap.",
+    "Native GPUI, collaboration, clipboard, CRDT/language/parser/font-layout, timer and database services remain typed external contracts; queued requests are pending.",
+    "Multiple-pattern Aho-Corasick construction returns an explicit missing-adapter error. Every selected-source call constructs one pattern.",
+    "AddressSanitizer leak detection is disabled for standard-library GC-managed allocations in -gc none mode."
+  ]
+}

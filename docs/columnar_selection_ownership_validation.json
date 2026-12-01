@@ -1,0 +1,117 @@
+{
+  "compiler_source_commit": "951e94037d43e542dceacd81c915e51c9a70d8c9",
+  "compiler_binary_sha256": "d0d146e2eda147f764e0e77b8e607fdd1ac27529512b0e99f3fe484d35e76119",
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/04e384fdb19e/zed.v|@vlib|@vmodules"
+  ],
+  "verified_ownership_rejections": [
+    {
+      "fixture": "columnarselection/ownership_fixtures/snapshot_move.v.txt",
+      "line": 7,
+      "scope": "public_api",
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "source_sha256": "4591f19e7b7c03b2e44cb2a6ddea4c7c02b99c6ed5a8cf559ea55722f5778e9d",
+      "enforced": true,
+      "status": "rejected_at_expected_line"
+    },
+    {
+      "fixture": "columnarselection/ownership_fixtures/result_move.v.txt",
+      "line": 9,
+      "scope": "public_api",
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "source_sha256": "a9b97cbc04d229d5c8cd15fbe9d09d1b63a20d8da3a2f06fae4254e0d58ec31b",
+      "enforced": true,
+      "status": "rejected_at_expected_line"
+    },
+    {
+      "fixture": "columnarselection/ownership_fixtures/column_result_move.v.txt",
+      "line": 9,
+      "scope": "public_api",
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "source_sha256": "fac1bad7404a64ea08f5b3a2ddc424215487e6a916e172854d8f403329278036",
+      "enforced": true,
+      "status": "rejected_at_expected_line"
+    },
+    {
+      "fixture": "columnarselection/ownership_fixtures/row_cache_move.v.txt",
+      "line": 7,
+      "scope": "module_private",
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "source_sha256": "74f2689367ba76bcd43ba994f65a68c1e901455682e2b0e3c01476e720846625",
+      "enforced": true,
+      "status": "rejected_at_expected_line"
+    },
+    {
+      "fixture": "columnarselection/ownership_fixtures/escape_snapshot.v.txt",
+      "line": 4,
+      "scope": "module_private",
+      "expected_diagnostic": "cannot return a reference to local storage",
+      "exit_code": 1,
+      "source_sha256": "722d7f1f679619a3683426c9d9d8698ed045c7242b790b0e06e02137eed50ca3",
+      "enforced": true,
+      "status": "rejected_at_expected_line"
+    },
+    {
+      "fixture": "columnarselection/ownership_fixtures/escape_row.v.txt",
+      "line": 4,
+      "scope": "module_private",
+      "expected_diagnostic": "cannot return a reference to local storage",
+      "exit_code": 1,
+      "source_sha256": "6ba5f38ad384b6d26a1b0ccdf53f3571103a1fd82c7f0dd66fc937fd0c195d3d",
+      "enforced": true,
+      "status": "rejected_at_expected_line"
+    }
+  ],
+  "private_compiler_gaps": [
+    {
+      "fixture": "columnarselection/ownership_fixtures/snapshot_live_borrow.v.txt",
+      "line": 5,
+      "scope": "module_private",
+      "expected_diagnostic": "cannot move .*borrowed",
+      "exit_code": 0,
+      "source_sha256": "e1210e4e85c0afc3788eedeccdc4a4937aacaee7a1fbad41dae592a08575e4aa",
+      "enforced": false,
+      "status": "accepted_known_compiler_gap"
+    },
+    {
+      "fixture": "columnarselection/ownership_fixtures/snapshot_reassign_borrow.v.txt",
+      "line": 5,
+      "scope": "module_private",
+      "expected_diagnostic": "cannot assign .*borrowed",
+      "exit_code": 0,
+      "source_sha256": "50055d161caa9daa8c385c776b888ce78d8db2003ac3bdc9c990bffea75cfddb",
+      "enforced": false,
+      "status": "accepted_known_compiler_gap"
+    }
+  ],
+  "public_api_visibility_gate": {
+    "fixture": "columnarselection/ownership_fixtures/private_carrier_gate.v.txt",
+    "verified": true,
+    "exit_code": 1,
+    "classification": "visibility_gate_not_ownership_rejection",
+    "diagnostic": "build/columnar_selection/ownership/private_carrier_gate.v:5:9: error: function `columnarselection.new_rows` is private\n    3 | fn main() {\n    4 |     snapshot := c.DisplaySnapshot{}\n    5 |     _ := c.new_rows(&snapshot) // expected visibility error, not ownership rejection\n      |            ~~~~~~~~~~~~~~~~~~~\n    6 | }"
+  },
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "Columnar selection: borrowed snapshot, batched ranges and clipped row endpoints",
+    "binary_sha256": "de503016062d6dd51b1454dc7c7181833dfaed76a3c823b47819f286fa2043db"
+  },
+  "mitigation": "All borrowed carrier types, constructors and traversal methods are module-private. Public columns_for_ranges/points_for_rows borrow the snapshot for one synchronous call and return owned arrays, preventing external callers from retaining a carrier while moving or replacing its snapshot. The private implementation never mutates or moves the borrowed snapshot."
+}

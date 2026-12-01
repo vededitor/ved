@@ -1,0 +1,17 @@
+import cloudmodels
+fn consume(value cloudmodels.ModelLease) { assert value.get().id == 'model' }
+fn main() {
+ host := cloudmodels.new_host(0, cloudmodels.NativeApi{})
+ another := host.clone()
+ assert cloudmodels.host_count(&host) == 2
+ value := cloudmodels.new_model_lease(cloudmodels.CloudModel{id: 'model'})
+ second := value.clone()
+ consume(second)
+ assert value.strong_count() == 1
+ {
+  borrowed := value.get()
+  assert borrowed.id == 'model'
+ }
+ assert cloudmodels.host_count(&another) == 2
+ println('cloudmodels ownership: clone identity and scoped borrow controls passed')
+}

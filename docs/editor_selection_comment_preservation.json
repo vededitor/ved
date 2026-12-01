@@ -1,0 +1,1100 @@
+{
+  "source": "crates/editor/src/selection.rs",
+  "comments": [
+    {
+      "source_line": 4,
+      "text": "/// How a [`crate::actions::SelectNext`] or [`crate::actions::SelectPrevious`]",
+      "marker": "selection.rs:L4:C001",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.build_select_state"
+      ],
+      "translated_v_file": "editorselection/search.v",
+      "translated_marker": "selection.rs adapted L4-L9",
+      "translated_comment": "Record whether match selection began at a caret or from selected text.\nCaret-origin searches always use whole-word matching; selection-origin searches use the configured whole-word option."
+    },
+    {
+      "source_line": 5,
+      "text": "/// action originated.",
+      "marker": "selection.rs:L5:C002",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.build_select_state"
+      ],
+      "translated_v_file": "editorselection/search.v",
+      "translated_marker": "selection.rs adapted L4-L9",
+      "translated_comment": "Record whether match selection began at a caret or from selected text.\nCaret-origin searches always use whole-word matching; selection-origin searches use the configured whole-word option."
+    },
+    {
+      "source_line": 6,
+      "text": "///",
+      "marker": "selection.rs:L6:C003",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.build_select_state"
+      ],
+      "translated_v_file": "editorselection/search.v",
+      "translated_marker": "selection.rs adapted L4-L9",
+      "translated_comment": "Record whether match selection began at a caret or from selected text.\nCaret-origin searches always use whole-word matching; selection-origin searches use the configured whole-word option."
+    },
+    {
+      "source_line": 7,
+      "text": "/// When started from a caret, whole-word matching is always enabled, compared",
+      "marker": "selection.rs:L7:C004",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.build_select_state"
+      ],
+      "translated_v_file": "editorselection/search.v",
+      "translated_marker": "selection.rs adapted L4-L9",
+      "translated_comment": "Record whether match selection began at a caret or from selected text.\nCaret-origin searches always use whole-word matching; selection-origin searches use the configured whole-word option."
+    },
+    {
+      "source_line": 8,
+      "text": "/// to when started from a selection, where the configured whole-word option is",
+      "marker": "selection.rs:L8:C005",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.build_select_state"
+      ],
+      "translated_v_file": "editorselection/search.v",
+      "translated_marker": "selection.rs adapted L4-L9",
+      "translated_comment": "Record whether match selection began at a caret or from selected text.\nCaret-origin searches always use whole-word matching; selection-origin searches use the configured whole-word option."
+    },
+    {
+      "source_line": 9,
+      "text": "/// used instead.",
+      "marker": "selection.rs:L9:C006",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.build_select_state"
+      ],
+      "translated_v_file": "editorselection/search.v",
+      "translated_marker": "selection.rs adapted L4-L9",
+      "translated_comment": "Record whether match selection began at a caret or from selected text.\nCaret-origin searches always use whole-word matching; selection-origin searches use the configured whole-word option."
+    },
+    {
+      "source_line": 47,
+      "text": "/// Changes selections using the provided mutation function. Changes to `self.selections` occur",
+      "marker": "selection.rs:L47:C007",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.change_selections"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L47-L49",
+      "translated_comment": "Apply the supplied mutation immediately to e.selections.\nInside a transaction or with_selection_effects_deferred, apply the associated effects when the outer scope finishes."
+    },
+    {
+      "source_line": 48,
+      "text": "/// immediately, but when run within `transact` or `with_selection_effects_deferred` other",
+      "marker": "selection.rs:L48:C008",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.change_selections"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L47-L49",
+      "translated_comment": "Apply the supplied mutation immediately to e.selections.\nInside a transaction or with_selection_effects_deferred, apply the associated effects when the outer scope finishes."
+    },
+    {
+      "source_line": 49,
+      "text": "/// effects of selection change occur at the end of the transaction.",
+      "marker": "selection.rs:L49:C009",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.change_selections"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L47-L49",
+      "translated_comment": "Apply the supplied mutation immediately to e.selections.\nInside a transaction or with_selection_effects_deferred, apply the associated effects when the outer scope finishes."
+    },
+    {
+      "source_line": 60,
+      "text": "/// Re-resolves selection anchors so they reference live buffer fragments.",
+      "marker": "selection.rs:L60:C010",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.refresh_selection_anchors"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L60-L69",
+      "translated_comment": "Resolve anchors onto live buffer fragments. A deleted CRDT fragment can remain as a tombstone:\nits anchor may resolve to the visible offset while still ordering a later insertion on the wrong side of the cursor.\nRound-trip all selections through their offsets to create live-fragment anchors.\nReplace pending selection state as well, without emitting selection effects."
+    },
+    {
+      "source_line": 61,
+      "text": "///",
+      "marker": "selection.rs:L61:C011",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.refresh_selection_anchors"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L60-L69",
+      "translated_comment": "Resolve anchors onto live buffer fragments. A deleted CRDT fragment can remain as a tombstone:\nits anchor may resolve to the visible offset while still ordering a later insertion on the wrong side of the cursor.\nRound-trip all selections through their offsets to create live-fragment anchors.\nReplace pending selection state as well, without emitting selection effects."
+    },
+    {
+      "source_line": 62,
+      "text": "/// Deleted CRDT fragments remain as tombstones. An anchor associated with a",
+      "marker": "selection.rs:L62:C012",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.refresh_selection_anchors"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L60-L69",
+      "translated_comment": "Resolve anchors onto live buffer fragments. A deleted CRDT fragment can remain as a tombstone:\nits anchor may resolve to the visible offset while still ordering a later insertion on the wrong side of the cursor.\nRound-trip all selections through their offsets to create live-fragment anchors.\nReplace pending selection state as well, without emitting selection effects."
+    },
+    {
+      "source_line": 63,
+      "text": "/// tombstone can resolve to the correct visible offset while causing later",
+      "marker": "selection.rs:L63:C013",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.refresh_selection_anchors"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L60-L69",
+      "translated_comment": "Resolve anchors onto live buffer fragments. A deleted CRDT fragment can remain as a tombstone:\nits anchor may resolve to the visible offset while still ordering a later insertion on the wrong side of the cursor.\nRound-trip all selections through their offsets to create live-fragment anchors.\nReplace pending selection state as well, without emitting selection effects."
+    },
+    {
+      "source_line": 64,
+      "text": "/// insertions to be ordered on the wrong side of the cursor. Round-tripping",
+      "marker": "selection.rs:L64:C014",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.refresh_selection_anchors"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L60-L69",
+      "translated_comment": "Resolve anchors onto live buffer fragments. A deleted CRDT fragment can remain as a tombstone:\nits anchor may resolve to the visible offset while still ordering a later insertion on the wrong side of the cursor.\nRound-trip all selections through their offsets to create live-fragment anchors.\nReplace pending selection state as well, without emitting selection effects."
+    },
+    {
+      "source_line": 65,
+      "text": "/// selections through their offsets creates fresh anchors associated with",
+      "marker": "selection.rs:L65:C015",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.refresh_selection_anchors"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L60-L69",
+      "translated_comment": "Resolve anchors onto live buffer fragments. A deleted CRDT fragment can remain as a tombstone:\nits anchor may resolve to the visible offset while still ordering a later insertion on the wrong side of the cursor.\nRound-trip all selections through their offsets to create live-fragment anchors.\nReplace pending selection state as well, without emitting selection effects."
+    },
+    {
+      "source_line": 66,
+      "text": "/// live fragments.",
+      "marker": "selection.rs:L66:C016",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.refresh_selection_anchors"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L60-L69",
+      "translated_comment": "Resolve anchors onto live buffer fragments. A deleted CRDT fragment can remain as a tombstone:\nits anchor may resolve to the visible offset while still ordering a later insertion on the wrong side of the cursor.\nRound-trip all selections through their offsets to create live-fragment anchors.\nReplace pending selection state as well, without emitting selection effects."
+    },
+    {
+      "source_line": 67,
+      "text": "///",
+      "marker": "selection.rs:L67:C017",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.refresh_selection_anchors"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L60-L69",
+      "translated_comment": "Resolve anchors onto live buffer fragments. A deleted CRDT fragment can remain as a tombstone:\nits anchor may resolve to the visible offset while still ordering a later insertion on the wrong side of the cursor.\nRound-trip all selections through their offsets to create live-fragment anchors.\nReplace pending selection state as well, without emitting selection effects."
+    },
+    {
+      "source_line": 68,
+      "text": "/// This does not emit selection effects, but it replaces pending selection",
+      "marker": "selection.rs:L68:C018",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.refresh_selection_anchors"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L60-L69",
+      "translated_comment": "Resolve anchors onto live buffer fragments. A deleted CRDT fragment can remain as a tombstone:\nits anchor may resolve to the visible offset while still ordering a later insertion on the wrong side of the cursor.\nRound-trip all selections through their offsets to create live-fragment anchors.\nReplace pending selection state as well, without emitting selection effects."
+    },
+    {
+      "source_line": 69,
+      "text": "/// state with the resolved selections.",
+      "marker": "selection.rs:L69:C019",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.refresh_selection_anchors"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L60-L69",
+      "translated_comment": "Resolve anchors onto live buffer fragments. A deleted CRDT fragment can remain as a tombstone:\nits anchor may resolve to the visible offset while still ordering a later insertion on the wrong side of the cursor.\nRound-trip all selections through their offsets to create live-fragment anchors.\nReplace pending selection state as well, without emitting selection effects."
+    },
+    {
+      "source_line": 78,
+      "text": "/// Defers the effects of selection change, so that the effects of multiple calls to",
+      "marker": "selection.rs:L78:C020",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.with_selection_effects_deferred"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L78-L81",
+      "translated_comment": "Coalesce selection-change effects until the outer deferred scope finishes.\nIntermediate states must not enter history or spuriously update position-dependent popovers."
+    },
+    {
+      "source_line": 79,
+      "text": "/// `change_selections` are applied at the end. This way these intermediate states aren't added",
+      "marker": "selection.rs:L79:C021",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.with_selection_effects_deferred"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L78-L81",
+      "translated_comment": "Coalesce selection-change effects until the outer deferred scope finishes.\nIntermediate states must not enter history or spuriously update position-dependent popovers."
+    },
+    {
+      "source_line": 80,
+      "text": "/// to selection history and the state of popovers based on selection position aren't",
+      "marker": "selection.rs:L80:C022",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.with_selection_effects_deferred"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L78-L81",
+      "translated_comment": "Coalesce selection-change effects until the outer deferred scope finishes.\nIntermediate states must not enter history or spuriously update position-dependent popovers."
+    },
+    {
+      "source_line": 81,
+      "text": "/// erroneously updated.",
+      "marker": "selection.rs:L81:C023",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.with_selection_effects_deferred"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L78-L81",
+      "translated_comment": "Coalesce selection-change effects until the outer deferred scope finishes.\nIntermediate states must not enter history or spuriously update position-dependent popovers."
+    },
+    {
+      "source_line": 118,
+      "text": "// This is needed to cover a corner case, if we just check for an existing",
+      "marker": "selection.rs:L118:C024",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.is_range_selected"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L118-L120",
+      "translated_comment": "A caret at the beginning of a fold must not mark the fold as selected.\nOnly an intersecting non-empty selection satisfies this disjoint-selection check."
+    },
+    {
+      "source_line": 119,
+      "text": "// selection in the fold range, having a cursor at the start of the fold",
+      "marker": "selection.rs:L119:C025",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.is_range_selected"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L118-L120",
+      "translated_comment": "A caret at the beginning of a fold must not mark the fold as selected.\nOnly an intersecting non-empty selection satisfies this disjoint-selection check."
+    },
+    {
+      "source_line": 120,
+      "text": "// marks it as selected. Non-empty selections don't cause this.",
+      "marker": "selection.rs:L120:C026",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.is_range_selected"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L118-L120",
+      "translated_comment": "A caret at the beginning of a fold must not mark the fold as selected.\nOnly an intersecting non-empty selection satisfies this disjoint-selection check."
+    },
+    {
+      "source_line": 249,
+      "text": "// Keep the selection range for each line",
+      "marker": "selection.rs:L249:C027",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.split_selection_into_lines"
+      ],
+      "translated_v_file": "editorselection/actions.v",
+      "translated_marker": "selection.rs adapted L249-L249",
+      "translated_comment": "When keep_selections is enabled, retain each line's selected range."
+    },
+    {
+      "source_line": 257,
+      "text": "// Collapse to cursor at end of line",
+      "marker": "selection.rs:L257:C028",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.split_selection_into_lines"
+      ],
+      "translated_v_file": "editorselection/actions.v",
+      "translated_marker": "selection.rs adapted L257-L257",
+      "translated_comment": "Otherwise collapse each per-line selection to a caret at that line's end."
+    },
+    {
+      "source_line": 263,
+      "text": "// Don't insert last one if it's a multi-line selection ending at the start of a line,",
+      "marker": "selection.rs:L263:C029",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.split_selection_into_lines"
+      ],
+      "translated_v_file": "editorselection/actions.v",
+      "translated_marker": "selection.rs adapted L263-L264",
+      "translated_comment": "Skip the final line when a multi-line selection ends at column zero.\nThis keeps line splitting consistent with other line-selection operations."
+    },
+    {
+      "source_line": 264,
+      "text": "// so this action feels more ergonomic when paired with other selection operations",
+      "marker": "selection.rs:L264:C030",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.split_selection_into_lines"
+      ],
+      "translated_v_file": "editorselection/actions.v",
+      "translated_marker": "selection.rs adapted L263-L264",
+      "translated_comment": "Skip the final line when a multi-line selection ends at column zero.\nThis keeps line splitting consistent with other line-selection operations."
+    },
+    {
+      "source_line": 326,
+      "text": "// can only fail due to I/O",
+      "marker": "selection.rs:L326:C031",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_all_matches"
+      ],
+      "translated_v_file": "editorselection/search.v",
+      "translated_marker": "selection.rs adapted L326-L326",
+      "translated_comment": "The native streaming matcher can fail only through I/O.\nThe portable in-memory matcher performs no I/O."
+    },
+    {
+      "source_line": 346,
+      "text": "// Ensure that the initial range is the last selection, as",
+      "marker": "selection.rs:L346:C032",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_all_matches"
+      ],
+      "translated_v_file": "editorselection/search.v",
+      "translated_marker": "selection.rs adapted L346-L351",
+      "translated_comment": "Append the initial directed range last. SelectionCollection.select_ranges assigns the newest ID\nto the last range, which becomes the primary cursor for scroll targeting.\nThis keeps editing focused on the original match rather than moving focus to the final match."
+    },
+    {
+      "source_line": 347,
+      "text": "// `MutableSelectionsCollection::select_ranges` makes the last selection",
+      "marker": "selection.rs:L347:C033",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_all_matches"
+      ],
+      "translated_v_file": "editorselection/search.v",
+      "translated_marker": "selection.rs adapted L346-L351",
+      "translated_comment": "Append the initial directed range last. SelectionCollection.select_ranges assigns the newest ID\nto the last range, which becomes the primary cursor for scroll targeting.\nThis keeps editing focused on the original match rather than moving focus to the final match."
+    },
+    {
+      "source_line": 348,
+      "text": "// the newest selection, which the editor then relies on as the primary",
+      "marker": "selection.rs:L348:C034",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_all_matches"
+      ],
+      "translated_v_file": "editorselection/search.v",
+      "translated_marker": "selection.rs adapted L346-L351",
+      "translated_comment": "Append the initial directed range last. SelectionCollection.select_ranges assigns the newest ID\nto the last range, which becomes the primary cursor for scroll targeting.\nThis keeps editing focused on the original match rather than moving focus to the final match."
+    },
+    {
+      "source_line": 349,
+      "text": "// cursor for scroll targeting. Without this, the last match would then",
+      "marker": "selection.rs:L349:C035",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_all_matches"
+      ],
+      "translated_v_file": "editorselection/search.v",
+      "translated_marker": "selection.rs adapted L346-L351",
+      "translated_comment": "Append the initial directed range last. SelectionCollection.select_ranges assigns the newest ID\nto the last range, which becomes the primary cursor for scroll targeting.\nThis keeps editing focused on the original match rather than moving focus to the final match."
+    },
+    {
+      "source_line": 350,
+      "text": "// be automatically focused when the user started editing the selected",
+      "marker": "selection.rs:L350:C036",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_all_matches"
+      ],
+      "translated_v_file": "editorselection/search.v",
+      "translated_marker": "selection.rs adapted L346-L351",
+      "translated_comment": "Append the initial directed range last. SelectionCollection.select_ranges assigns the newest ID\nto the last range, which becomes the primary cursor for scroll targeting.\nThis keeps editing focused on the original match rather than moving focus to the final match."
+    },
+    {
+      "source_line": 351,
+      "text": "// matches.",
+      "marker": "selection.rs:L351:C037",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_all_matches"
+      ],
+      "translated_v_file": "editorselection/search.v",
+      "translated_marker": "selection.rs adapted L346-L351",
+      "translated_comment": "Append the initial directed range last. SelectionCollection.select_ranges assigns the newest ID\nto the last range, which becomes the primary cursor for scroll targeting.\nThis keeps editing focused on the original match rather than moving focus to the final match."
+    },
+    {
+      "source_line": 405,
+      "text": "// When we're iterating matches backwards, the oldest match will actually be the furthest one in the buffer.",
+      "marker": "selection.rs:L405:C038",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_previous"
+      ],
+      "translated_v_file": "editorselection/search.v",
+      "translated_marker": "selection.rs adapted L405-L405",
+      "translated_comment": "During backward iteration, the oldest selected match lies furthest forward in the buffer."
+    },
+    {
+      "source_line": 660,
+      "text": "// manually select word at selection",
+      "marker": "selection.rs:L660:C039",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_larger_syntax_node"
+      ],
+      "translated_v_file": "editorselection/syntax.v",
+      "translated_marker": "selection.rs adapted L660-L660",
+      "translated_comment": "For string-content or inline nodes, first select the word at the current selection."
+    },
+    {
+      "source_line": 663,
+      "text": "// ignore if word is already selected",
+      "marker": "selection.rs:L663:C040",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_larger_syntax_node"
+      ],
+      "translated_v_file": "editorselection/syntax.v",
+      "translated_marker": "selection.rs adapted L663-L663",
+      "translated_comment": "Do not repeat the word-expansion step when that word is already selected."
+    },
+    {
+      "source_line": 666,
+      "text": "// only select word if start and end point belongs to same word",
+      "marker": "selection.rs:L666:C041",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_larger_syntax_node"
+      ],
+      "translated_v_file": "editorselection/syntax.v",
+      "translated_marker": "selection.rs adapted L666-L666",
+      "translated_comment": "Use word expansion only when both selection endpoints belong to the same word."
+    },
+    {
+      "source_line": 706,
+      "text": "// don't put this call in the history",
+      "marker": "selection.rs:L706:C042",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_larger_syntax_node"
+      ],
+      "translated_v_file": "editorselection/syntax.v",
+      "translated_marker": "selection.rs adapted L706-L706",
+      "translated_comment": "If expansion changed nothing, do not add an entry to syntax-selection history."
+    },
+    {
+      "source_line": 709,
+      "text": "// scroll based on transformation done to the last selection created by the user",
+      "marker": "selection.rs:L709:C043",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_larger_syntax_node"
+      ],
+      "translated_v_file": "editorselection/syntax.v",
+      "translated_marker": "selection.rs adapted L709-L709",
+      "translated_comment": "Choose scrolling from the transformation of the last user-created selection."
+    },
+    {
+      "source_line": 993,
+      "text": "// Skip any bracket pair that is already covered by the",
+      "marker": "selection.rs:L993:C044",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_delimiters_impl"
+      ],
+      "translated_v_file": "editorselection/syntax.v",
+      "translated_marker": "selection.rs adapted L993-L995",
+      "translated_comment": "Skip any bracket pair already covered by the current selection.\nRepeated delimiter selection must expand outward to the next enclosing pair."
+    },
+    {
+      "source_line": 994,
+      "text": "// selection so repeated uses of delimiters selection only",
+      "marker": "selection.rs:L994:C045",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_delimiters_impl"
+      ],
+      "translated_v_file": "editorselection/syntax.v",
+      "translated_marker": "selection.rs adapted L993-L995",
+      "translated_comment": "Skip any bracket pair already covered by the current selection.\nRepeated delimiter selection must expand outward to the next enclosing pair."
+    },
+    {
+      "source_line": 995,
+      "text": "// evere expands outwards to the next pair.",
+      "marker": "selection.rs:L995:C046",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_delimiters_impl"
+      ],
+      "translated_v_file": "editorselection/syntax.v",
+      "translated_marker": "selection.rs adapted L993-L995",
+      "translated_comment": "Skip any bracket pair already covered by the current selection.\nRepeated delimiter selection must expand outward to the next enclosing pair."
+    },
+    {
+      "source_line": 1039,
+      "text": "// If best is next to a bracket and current isn't, skip",
+      "marker": "selection.rs:L1039:C047",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.move_to_enclosing_bracket"
+      ],
+      "translated_v_file": "editorselection/syntax.v",
+      "translated_marker": "selection.rs adapted L1039-L1039",
+      "translated_comment": "If the best pair is adjacent to the cursor and this pair is not, keep the current best pair."
+    },
+    {
+      "source_line": 1044,
+      "text": "// Prefer smaller lengths unless best is inside and current isn't",
+      "marker": "selection.rs:L1044:C048",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.move_to_enclosing_bracket"
+      ],
+      "translated_v_file": "editorselection/syntax.v",
+      "translated_marker": "selection.rs adapted L1044-L1044",
+      "translated_comment": "Prefer shorter pairs unless the best candidate is outside the selection and this candidate is inside."
+    },
+    {
+      "source_line": 1427,
+      "text": "// `select` below resets the selections' granularity to `Character`, since it's the",
+      "marker": "selection.rs:L1427:C049",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.end_selection"
+      ],
+      "translated_v_file": "editorselection/gestures.v",
+      "translated_marker": "selection.rs adapted L1427-L1430",
+      "translated_comment": "SelectionCollection.select resets selection granularity to character mode because all wholesale replacements use it.\nWhen extending a gesture, retain the granularity established by the original gesture instead of overwriting it with pending_mode."
+    },
+    {
+      "source_line": 1428,
+      "text": "// funnel every wholesale selection replacement goes through. When extending, the",
+      "marker": "selection.rs:L1428:C050",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.end_selection"
+      ],
+      "translated_v_file": "editorselection/gestures.v",
+      "translated_marker": "selection.rs adapted L1427-L1430",
+      "translated_comment": "SelectionCollection.select resets selection granularity to character mode because all wholesale replacements use it.\nWhen extending a gesture, retain the granularity established by the original gesture instead of overwriting it with pending_mode."
+    },
+    {
+      "source_line": 1429,
+      "text": "// granularity established by the selection gesture that started the extension must",
+      "marker": "selection.rs:L1429:C051",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.end_selection"
+      ],
+      "translated_v_file": "editorselection/gestures.v",
+      "translated_marker": "selection.rs adapted L1427-L1430",
+      "translated_comment": "SelectionCollection.select resets selection granularity to character mode because all wholesale replacements use it.\nWhen extending a gesture, retain the granularity established by the original gesture instead of overwriting it with pending_mode."
+    },
+    {
+      "source_line": 1430,
+      "text": "// survive that reset instead of being overwritten by `pending_mode`.",
+      "marker": "selection.rs:L1430:C052",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.end_selection"
+      ],
+      "translated_v_file": "editorselection/gestures.v",
+      "translated_marker": "selection.rs adapted L1427-L1430",
+      "translated_comment": "SelectionCollection.select resets selection granularity to character mode because all wholesale replacements use it.\nWhen extending a gesture, retain the granularity established by the original gesture instead of overwriting it with pending_mode."
+    },
+    {
+      "source_line": 1505,
+      "text": "/// Re-publishes the current selections to collaborators immediately. The",
+      "marker": "selection.rs:L1505:C053",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.republish_active_selections"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L1505-L1509",
+      "translated_comment": "Request publication of the current selections to collaborators immediately when a project becomes shared.\nPer-change broadcasting is disabled while unshared; publishing now restores the peer cursor without waiting for another selection change."
+    },
+    {
+      "source_line": 1506,
+      "text": "/// per-change broadcast in `selections_did_change` is skipped while the",
+      "marker": "selection.rs:L1506:C054",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.republish_active_selections"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L1505-L1509",
+      "translated_comment": "Request publication of the current selections to collaborators immediately when a project becomes shared.\nPer-change broadcasting is disabled while unshared; publishing now restores the peer cursor without waiting for another selection change."
+    },
+    {
+      "source_line": 1507,
+      "text": "/// project is unshared, so when a project becomes shared this is called to",
+      "marker": "selection.rs:L1507:C055",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.republish_active_selections"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L1505-L1509",
+      "translated_comment": "Request publication of the current selections to collaborators immediately when a project becomes shared.\nPer-change broadcasting is disabled while unshared; publishing now restores the peer cursor without waiting for another selection change."
+    },
+    {
+      "source_line": 1508,
+      "text": "/// re-establish this editor's cursor for peers, who would otherwise not see",
+      "marker": "selection.rs:L1508:C056",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.republish_active_selections"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L1505-L1509",
+      "translated_comment": "Request publication of the current selections to collaborators immediately when a project becomes shared.\nPer-change broadcasting is disabled while unshared; publishing now restores the peer cursor without waiting for another selection change."
+    },
+    {
+      "source_line": 1509,
+      "text": "/// it until the next selection change.",
+      "marker": "selection.rs:L1509:C057",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.republish_active_selections"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L1505-L1509",
+      "translated_comment": "Request publication of the current selections to collaborators immediately when a project becomes shared.\nPer-change broadcasting is disabled while unshared; publishing now restores the peer cursor without waiting for another selection change."
+    },
+    {
+      "source_line": 1544,
+      "text": "// Copy selections to primary selection buffer",
+      "marker": "selection.rs:L1544:C058",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.selections_did_change"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L1544-L1544",
+      "translated_comment": "Copy selected text to the platform primary-selection buffer when the host supports it."
+    },
+    {
+      "source_line": 1645,
+      "text": "// Snippet choices can be shown even when the cursor is in whitespace.",
+      "marker": "selection.rs:L1645:C059",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.selections_did_change"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L1645-L1647",
+      "translated_comment": "Snippet choices may remain visible while the cursor is in whitespace.\nInvalidation regions handle dismissing choices after actions such as backspace."
+    },
+    {
+      "source_line": 1646,
+      "text": "// Dismissing the menu with actions like backspace is handled by",
+      "marker": "selection.rs:L1646:C060",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.selections_did_change"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L1645-L1647",
+      "translated_comment": "Snippet choices may remain visible while the cursor is in whitespace.\nInvalidation regions handle dismissing choices after actions such as backspace."
+    },
+    {
+      "source_line": 1647,
+      "text": "// invalidation regions.",
+      "marker": "selection.rs:L1647:C061",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.selections_did_change"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L1645-L1647",
+      "translated_comment": "Snippet choices may remain visible while the cursor is in whitespace.\nInvalidation regions handle dismissing choices after actions such as backspace."
+    },
+    {
+      "source_line": 1840,
+      "text": "// Anchor the columnar rectangle in x pixels rather than byte columns so",
+      "marker": "selection.rs:L1840:C062",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_columns"
+      ],
+      "translated_v_file": "editorselection/gestures.v",
+      "translated_marker": "selection.rs adapted L1840-L1841",
+      "translated_comment": "Measure the columnar rectangle in x pixels, so rows containing multi-byte characters remain visually aligned."
+    },
+    {
+      "source_line": 1841,
+      "text": "// rows with multi-byte characters (e.g. diacritics) stay visually aligned.",
+      "marker": "selection.rs:L1841:C063",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_columns"
+      ],
+      "translated_v_file": "editorselection/gestures.v",
+      "translated_marker": "selection.rs adapted L1840-L1841",
+      "translated_comment": "Measure the columnar rectangle in x pixels, so rows containing multi-byte characters remain visually aligned."
+    },
+    {
+      "source_line": 1844,
+      "text": "// The mouse handlers encode drags past a line's end as extra columns",
+      "marker": "selection.rs:L1844:C064",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_columns"
+      ],
+      "translated_v_file": "editorselection/gestures.v",
+      "translated_marker": "selection.rs adapted L1844-L1848",
+      "translated_comment": "Pointer drags past a line end encode extra columns measured in em widths.\nx_for_point clamps at the shaped line width; x_for_unclipped_point restores the overshoot in the same em unit\nso the rectangle follows the pointer beyond short lines."
+    },
+    {
+      "source_line": 1845,
+      "text": "// beyond the line length, in em layout widths (see",
+      "marker": "selection.rs:L1845:C065",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_columns"
+      ],
+      "translated_v_file": "editorselection/gestures.v",
+      "translated_marker": "selection.rs adapted L1844-L1848",
+      "translated_comment": "Pointer drags past a line end encode extra columns measured in em widths.\nx_for_point clamps at the shaped line width; x_for_unclipped_point restores the overshoot in the same em unit\nso the rectangle follows the pointer beyond short lines."
+    },
+    {
+      "source_line": 1846,
+      "text": "// `PositionMap::point_for_position`). `x_for_display_point` clamps at",
+      "marker": "selection.rs:L1846:C066",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_columns"
+      ],
+      "translated_v_file": "editorselection/gestures.v",
+      "translated_marker": "selection.rs adapted L1844-L1848",
+      "translated_comment": "Pointer drags past a line end encode extra columns measured in em widths.\nx_for_point clamps at the shaped line width; x_for_unclipped_point restores the overshoot in the same em unit\nso the rectangle follows the pointer beyond short lines."
+    },
+    {
+      "source_line": 1847,
+      "text": "// the line's width, so convert that overshoot back to pixels with the",
+      "marker": "selection.rs:L1847:C067",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_columns"
+      ],
+      "translated_v_file": "editorselection/gestures.v",
+      "translated_marker": "selection.rs adapted L1844-L1848",
+      "translated_comment": "Pointer drags past a line end encode extra columns measured in em widths.\nx_for_point clamps at the shaped line width; x_for_unclipped_point restores the overshoot in the same em unit\nso the rectangle follows the pointer beyond short lines."
+    },
+    {
+      "source_line": 1848,
+      "text": "// same unit to keep the rectangle tracking the mouse past short lines.",
+      "marker": "selection.rs:L1848:C068",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.select_columns"
+      ],
+      "translated_v_file": "editorselection/gestures.v",
+      "translated_marker": "selection.rs adapted L1844-L1848",
+      "translated_comment": "Pointer drags past a line end encode extra columns measured in em widths.\nx_for_point clamps at the shaped line width; x_for_unclipped_point restores the overshoot in the same em unit\nso the rectangle follows the pointer beyond short lines."
+    },
+    {
+      "source_line": 2112,
+      "text": "// Folded display coordinates would otherwise move anchor-based jump destinations.",
+      "marker": "selection.rs:L2112:C069",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.change_selections_with_history"
+      ],
+      "translated_v_file": "editorselection/effects.v",
+      "translated_marker": "selection.rs adapted L2112-L2112",
+      "translated_comment": "Preserve buffer positions before unfolding; folded display coordinates would otherwise shift anchor-based jump targets."
+    },
+    {
+      "source_line": 2703,
+      "text": "// If cursor is already at the end of the syntax node, continue searching",
+      "marker": "selection.rs:L2703:C070",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.find_syntax_node_boundary"
+      ],
+      "translated_v_file": "editorselection/syntax.v",
+      "translated_marker": "selection.rs adapted L2703-L2703",
+      "translated_comment": "When moving to a node end, continue upward if the cursor is already at that end."
+    },
+    {
+      "source_line": 2705,
+      "text": "// If cursor is already at the start of the syntax node, continue searching",
+      "marker": "selection.rs:L2705:C071",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.find_syntax_node_boundary"
+      ],
+      "translated_v_file": "editorselection/syntax.v",
+      "translated_marker": "selection.rs adapted L2705-L2705",
+      "translated_comment": "When moving to a node start, continue upward if the cursor is already at that start."
+    },
+    {
+      "source_line": 2711,
+      "text": "// If we found a string_content node, find the largest parent that is still string_content",
+      "marker": "selection.rs:L2711:C072",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.find_syntax_node_boundary"
+      ],
+      "translated_v_file": "editorselection/syntax.v",
+      "translated_marker": "selection.rs adapted L2711-L2712",
+      "translated_comment": "For string_content, walk to the largest parent whose kind remains string_content.\nThis reaches the string boundary in one motion instead of stepping through nested string-content nodes."
+    },
+    {
+      "source_line": 2712,
+      "text": "// Enables us to skip to the end of strings without taking multiple steps inside the string",
+      "marker": "selection.rs:L2712:C073",
+      "v_file": "editorselection/source_comments.v",
+      "v_files": [
+        "editorselection/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.find_syntax_node_boundary"
+      ],
+      "translated_v_file": "editorselection/syntax.v",
+      "translated_marker": "selection.rs adapted L2711-L2712",
+      "translated_comment": "For string_content, walk to the largest parent whose kind remains string_content.\nThis reaches the string boundary in one motion instead of stepping through nested string-content nodes."
+    }
+  ]
+}

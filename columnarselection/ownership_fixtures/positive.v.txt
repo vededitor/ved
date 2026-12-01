@@ -1,0 +1,11 @@
+module main
+import columnarselection as c
+fn main() {
+    println(c.example_summary())
+    snapshot := c.DisplaySnapshot{tab_rows: [c.SnapshotRow{length: 3, ascii: true}], buffer_rows: [c.SnapshotRow{length: 3, ascii: true}], host: c.identity_host()}
+    queries := [c.RowQuery{row: 0, columns: c.ColumnRange{1, 2}}]
+    answers := c.points_for_rows(&snapshot, &queries)
+    assert answers.at(0).valid
+    assert answers.len() == 1
+    assert snapshot.tab_rows[0].length == 3
+}

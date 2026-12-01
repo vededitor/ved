@@ -1,0 +1,7 @@
+import cloudmodels
+fn consume(value cloudmodels.Host) { assert cloudmodels.host_count(&value) > 0 }
+fn main() {
+ host := cloudmodels.new_host(0, cloudmodels.NativeApi{})
+ consume(host)
+ println(cloudmodels.host_count(&host)) // expected ownership error
+}

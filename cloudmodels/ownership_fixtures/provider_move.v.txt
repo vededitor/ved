@@ -1,0 +1,7 @@
+import cloudmodels
+fn consume(value cloudmodels.CloudModelProvider) { assert value.models().len == 0 }
+fn main() {
+ value := cloudmodels.new_provider(cloudmodels.new_host(0, cloudmodels.NativeApi{}), cloudmodels.Text{})
+ consume(value)
+ println(value.models().len) // expected ownership error
+}

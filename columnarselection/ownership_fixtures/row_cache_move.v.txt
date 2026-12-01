@@ -1,0 +1,8 @@
+module columnarselection
+fn ownership_probe() {
+	row := SnapshotRow{length: 3, ascii: true}
+	cache := row_text(&row)
+	moved := cache
+	println(moved.cursor(0).byte())
+	println(cache.cursor(0).byte()) // expected ownership error
+}

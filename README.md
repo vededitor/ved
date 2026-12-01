@@ -1,6 +1,6 @@
 # Zed source files in V
 
-Ownership-checked V translations of the production code in **seventy-four Zed Rust source files: ranks 1–28, 30, 32, 34, 36, 38, 40, 42, 44–68, 70, 72, 74, 76, 80, 82, 84, 86, 88, 90, 92, 94, 96 and 98 by on-disk byte size**. The seventy-four source files are split into seventy-three modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, `semantictokens`, `terminaltool`, `pythonlang`, `vimobject`, `openlistener`, `hyperlinks`, and `contextserveroauth`. The sixth file, `ThreadView`, extends the existing `conversation` module.
+Ownership-checked V translations of the production code in **seventy-seven Zed Rust source files: ranks 1–28, 30, 32, 34, 36, 38, 40, 42, 44–68, 70, 72, 74, 76, 80, 82, 84, 86, 88, 90–96 and 98 by on-disk byte size**. The seventy-seven source files are split into seventy-six modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, `semantictokens`, `terminaltool`, `pythonlang`, `vimobject`, `openlistener`, `hyperlinks`, `contextserveroauth`, `cloudmodels`, `columnarselection`, and `editorselection`. The sixth file, `ThreadView`, extends the existing `conversation` module.
 
 [top50.txt](top50.txt) records the ranked Rust sources, including byte sizes, line counts, and the pinned source revision. The list has been extended to **100 entries** while retaining its original filename. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed --limit 100 > top50.txt`.
 
@@ -181,10 +181,56 @@ Rank 96 is [`crates/terminal/src/alacritty/hyperlinks.rs` at the pinned revision
 
 Rank 98 is [`crates/context_server/src/oauth.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/context_server/src/oauth.rs): **106,376 bytes and 2,896 lines**. The `contextserveroauth` module translates **38 production function bodies, two interface declarations and 201 comments** through line **1,294**. It includes OAuth endpoint validation, authentication-header parsing, metadata discovery and issuer checks, CIMD/DCR selection, PKCE, authorization URLs, token exchange and refresh, callback cancellation, shared provider state and secret-redacted formatting. Native URL/JSON/HTTP and callback-server dependencies have typed placeholders. See [provenance](docs/oauth_upstream.json), [function map](docs/oauth_translation_map.json), and [adapter guide](docs/oauth_adapters.md).
 
-Run `python3 scripts/check_translation.py` to verify all seventy-four complete function inventories against the V declarations and check the indexed comment ledgers, including all **736 comments** from ranks 26, 28 and 30 and **696 comments** from ranks 23, 25 and 27. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. The opt-in qualified-function inventory also covers native unsafe/ABI callbacks without changing earlier source inventories. Test-only interface declarations do not contribute to production counts. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
+Rank 91 is [`crates/language_models_cloud/src/language_models_cloud.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/language_models_cloud/src/language_models_cloud.rs): **115,787 bytes and 2,908 lines**. The `cloudmodels` module covers **35 production function bodies, four interface declarations and 51 comments** through line **1,399**. It translates authenticated requests and the single token-refresh retry, cloud error classification, model capabilities and catalog updates, provider request construction, token counts, both compaction paths, and incremental completion/status streams. Native HTTP, tokens, serialization, provider conversions, executors and rate limiters have typed adapters. See [provenance](docs/cloud_models_upstream.json), [function map](docs/cloud_models_translation_map.json), and [adapter guide](docs/cloud_models_adapters.md).
+
+Rank 93 is [`crates/editor/src/columnar_selection.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/columnar_selection.rs): **113,955 bytes and 2,852 lines**. The `columnarselection` module covers **22 production function bodies** through line **600**; that prefix contains **zero source comments**. Three test helpers and the inline test module are excluded. Its V logic batches endpoints, calculates grapheme columns, resolves folds and hidden rows, caches chunks lazily, and preserves the cross-chunk grapheme/pre-context protocol. Snapshot projection and Unicode segmentation use explicit external contracts. Public batch calls borrow snapshots for the duration of the calculation and return explicit owning result containers. See [provenance](docs/columnar_selection_upstream.json), [function map](docs/columnar_selection_translation_map.json), and [adapter guide](docs/columnar_selection_adapters.md).
+
+Rank 95 is [`crates/editor/src/selection.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/selection.rs): **109,171 bytes and 2,822 lines**, all in production scope. The `editorselection` module covers **67 function bodies and 73 comments**. It translates deferred selection effects and history, remote synchronization, selection gestures, occurrence matching, syntax/bracket navigation, and logical/display cursor groups. Logical column selection calls the rank-93 implementation. Missing GPUI, CRDT, display and persistence services use typed snapshots, requests and completion boundaries. See [provenance](docs/editor_selection_upstream.json), [function map](docs/editor_selection_translation_map.json), and [adapter guide](docs/editor_selection_adapters.md).
+
+Run `python3 scripts/check_translation.py` to verify all seventy-seven complete function inventories against the V declarations and check the indexed comment ledgers, including all **736 comments** from ranks 26, 28 and 30 and **696 comments** from ranks 23, 25 and 27. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. The opt-in qualified-function inventory also covers native unsafe/ABI callbacks without changing earlier source inventories. Test-only interface declarations do not contribute to production counts. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
 
 
 ## Build
+
+### Ranks 91, 93 and 95
+
+These translations use the unmodified V ownership compiler at
+[`951e940`](https://github.com/vlang/v/commit/951e94037d43e542dceacd81c915e51c9a70d8c9),
+following its [ownership documentation](https://github.com/vlang/v/blob/951e94037d43e542dceacd81c915e51c9a70d8c9/doc/ownership.md).
+The [compiler record](docs/ranks_91_93_95_toolchain.json) records exact bootstrap
+revisions and the direct ownership binary. All production declarations, including
+those unused by the example, compile with `-ownership -gc none -no-skip-unused`.
+
+```sh
+export V_COMPILER=/absolute/path/to/v/v_ownership
+bash scripts/build_ranks_91_93_95.sh
+python3 scripts/audit_ranks_91_93_95.py /path/to/pinned/zed
+python3 scripts/check_translation.py
+bash scripts/test_cloud_models.sh
+bash scripts/test_columnar_selection.sh
+bash scripts/test_editor_selection.sh
+python3 scripts/check_cloud_models_ownership.py
+python3 scripts/check_columnar_selection_ownership.py
+python3 scripts/check_editor_selection_ownership.py
+```
+
+The exact-source audit covers **124 production bodies, four interface declarations,
+124 comments and three excluded test helpers**, together with macro, closure, derive
+and async-block sites. Indexed comments preserve the original explanations;
+adapted explanations accompany the V implementation. Source inventories establish
+coverage, while behavioral and ownership probes check the executable port.
+The [batch validation record](docs/ranks_91_93_95_validation.json) identifies the
+checked files, compiler, commands, results and limits.
+
+The compiler does not reject every move or reassignment of an owner behind a
+returned aggregate borrow. The columnar-selection API therefore keeps borrowed
+row carriers private and performs each public calculation within a scoped
+snapshot borrow. It returns explicit owning result containers with scalar accessors.
+Cloud model access returns retained Arc handles or independent configuration snapshots.
+Compile-fail ownership checks,
+API visibility checks and known compiler limitations are reported separately.
+External native services remain typed placeholders; the combined example does not
+contact the cloud or instantiate a native editor.
 
 ### Ranks 94, 96 and 98
 
