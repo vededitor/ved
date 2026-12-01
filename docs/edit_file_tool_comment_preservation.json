@@ -1,0 +1,285 @@
+{
+  "source": "crates/agent/src/tools/edit_file_tool.rs",
+  "comments": [
+    {
+      "source_line": 24,
+      "text": "/// This is a tool for applying edits to an existing file.",
+      "marker": "edit_file_tool.rs:L24:C001",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 25,
+      "text": "///",
+      "marker": "edit_file_tool.rs:L25:C002",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 26,
+      "text": "/// Before using this tool, use the `read_file` tool to understand the file's contents and context.",
+      "marker": "edit_file_tool.rs:L26:C003",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 27,
+      "text": "/// To create a new file or overwrite an existing one with completely new contents, use the `write_file` tool instead.",
+      "marker": "edit_file_tool.rs:L27:C004",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 28,
+      "text": "///",
+      "marker": "edit_file_tool.rs:L28:C005",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 29,
+      "text": "/// The only supported path outside the project is `~/.agents/skills` or a descendant, for global agent skills.",
+      "marker": "edit_file_tool.rs:L29:C006",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 30,
+      "text": "///",
+      "marker": "edit_file_tool.rs:L30:C007",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 31,
+      "text": "/// `read_file` prefixes each line of its output with a line number right-aligned in a",
+      "marker": "edit_file_tool.rs:L31:C008",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 32,
+      "text": "/// 6-character field followed by a single tab, then the line's actual content. When you",
+      "marker": "edit_file_tool.rs:L32:C009",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 33,
+      "text": "/// derive `old_text` or `new_text` from that output, strip this prefix and keep only what",
+      "marker": "edit_file_tool.rs:L33:C010",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 34,
+      "text": "/// comes after the tab, preserving the original indentation (tabs and spaces) exactly.",
+      "marker": "edit_file_tool.rs:L34:C011",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 35,
+      "text": "/// Never include any part of the line number prefix in `old_text` or `new_text`.",
+      "marker": "edit_file_tool.rs:L35:C012",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 38,
+      "text": "/// The full path of the file to edit in the project.",
+      "marker": "edit_file_tool.rs:L38:C013",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 39,
+      "text": "///",
+      "marker": "edit_file_tool.rs:L39:C014",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 40,
+      "text": "/// WARNING: When specifying which file path need changing, you MUST start each path with one of the project's root directories, unless it's a global agent skill under `~/.agents/skills`.",
+      "marker": "edit_file_tool.rs:L40:C015",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 41,
+      "text": "///",
+      "marker": "edit_file_tool.rs:L41:C016",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 42,
+      "text": "/// The following examples assume we have two root directories in the project:",
+      "marker": "edit_file_tool.rs:L42:C017",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 43,
+      "text": "/// - /a/b/backend",
+      "marker": "edit_file_tool.rs:L43:C018",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 44,
+      "text": "/// - /c/d/frontend",
+      "marker": "edit_file_tool.rs:L44:C019",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 45,
+      "text": "///",
+      "marker": "edit_file_tool.rs:L45:C020",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 46,
+      "text": "/// <example>",
+      "marker": "edit_file_tool.rs:L46:C021",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 47,
+      "text": "/// `backend/src/main.rs`",
+      "marker": "edit_file_tool.rs:L47:C022",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 48,
+      "text": "///",
+      "marker": "edit_file_tool.rs:L48:C023",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 49,
+      "text": "/// Notice how the file path starts with `backend`. Without that, the path would be ambiguous and the call would fail!",
+      "marker": "edit_file_tool.rs:L49:C024",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 50,
+      "text": "/// </example>",
+      "marker": "edit_file_tool.rs:L50:C025",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 51,
+      "text": "///",
+      "marker": "edit_file_tool.rs:L51:C026",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 52,
+      "text": "/// <example>",
+      "marker": "edit_file_tool.rs:L52:C027",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 53,
+      "text": "/// `frontend/db.js`",
+      "marker": "edit_file_tool.rs:L53:C028",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 54,
+      "text": "/// </example>",
+      "marker": "edit_file_tool.rs:L54:C029",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 55,
+      "text": "///",
+      "marker": "edit_file_tool.rs:L55:C030",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 56,
+      "text": "/// <example>",
+      "marker": "edit_file_tool.rs:L56:C031",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 57,
+      "text": "/// To edit a global agent skill file, you may provide a path under `~/.agents/skills`, such as `~/.agents/skills/my-skill/SKILL.md`.",
+      "marker": "edit_file_tool.rs:L57:C032",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 58,
+      "text": "/// </example>",
+      "marker": "edit_file_tool.rs:L58:C033",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 61,
+      "text": "/// List of edit operations to apply sequentially.",
+      "marker": "edit_file_tool.rs:L61:C034",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 62,
+      "text": "/// Each edit finds `old_text` in the file and replaces it with `new_text`.",
+      "marker": "edit_file_tool.rs:L62:C035",
+      "v_files": [
+        "editfiletool/source_comments.v"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+module main
+import editfiletool
+fn release(_ u64) {}
+fn tool_fixture() editfiletool.Tool {
+	project := editfiletool.new_native(1, .project, release)
+	target := editfiletool.new_native(2, .thread, release)
+	weak := editfiletool.downgrade_native(&target)
+	actions := editfiletool.new_native(3, .action_log, release)
+	languages := editfiletool.new_native(4, .language_registry, release)
+	return editfiletool.new_tool(project, weak, actions, languages, editfiletool.Host{ static_context: true }) or { panic(err) }
+}
+fn main() {
+	tool := tool_fixture()
+	input := editfiletool.new_native(5, .input_stream, release)
+	events := editfiletool.new_native(6, .event_stream, release)
+	task := editfiletool.run(tool, input, events) or { panic(err) }
+	editfiletool.consume_task(task)
+	state := editfiletool.snapshot(&task) // expected ownership error
+	println(state.phase)
+}

@@ -1,0 +1,12 @@
+module main
+
+import terminalelement
+
+fn release(_ u64) {}
+fn consume(value terminalelement.WeakNative) { println(value.id) }
+fn main() {
+ owner := terminalelement.new_native(1,release)
+ weak := terminalelement.downgrade_native(&owner)
+ consume(weak)
+ println(weak.id) // expected ownership error
+}

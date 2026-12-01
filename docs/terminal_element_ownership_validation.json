@@ -1,0 +1,108 @@
+{
+  "compiler_source_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "ownership_doc_sha256": "a4529731125578331ba9428c4a22691b96b7f1a70f6bd4c8292948a717bbf1fd",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/home/agent/.codex/skills/remote-skills/.tmp-zed-workspace-2a6752597684/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "terminalelement/ownership_fixtures/native_move.v.txt",
+      "fixture_sha256": "ef2b8886e4e2e2a3c0c9ee412ef822eb4a779fbd94f29c285fa20f08407bdca8",
+      "diagnostic_file": "build/terminal_element/ownership/native_move.v",
+      "line": 10,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "71254c5c96db3ea74fc5910716dfaa118138afbe238b96f20b98f04a4f8be5a0"
+    },
+    {
+      "fixture": "terminalelement/ownership_fixtures/weak_move.v.txt",
+      "fixture_sha256": "cbc3851c9467195234c3edca5632e4185b1d97cd90178ff3358f65462ec2463e",
+      "diagnostic_file": "build/terminal_element/ownership/weak_move.v",
+      "line": 11,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "93bd3e1ea8356c109ad917fbc508e7dfb23f2d49e424ffa451c454dd974c216c"
+    },
+    {
+      "fixture": "terminalelement/ownership_fixtures/cells_move.v.txt",
+      "fixture_sha256": "91366bb06bb0b9c15dd445e97b1fc17f6c17ce68a5cdc6296e5074d1f78397b9",
+      "diagnostic_file": "build/terminal_element/ownership/cells_move.v",
+      "line": 10,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "933734220aae7812597bd2d1f968bde32fae562c515e8cbe286565350cc36bb1"
+    },
+    {
+      "fixture": "terminalelement/ownership_fixtures/callback_move.v.txt",
+      "fixture_sha256": "adb89f8caa119b8a8dc5aa7f2072f9f260c81440f6a9bfee6ba2ed095b5064f1",
+      "diagnostic_file": "build/terminal_element/ownership/callback_move.v",
+      "line": 10,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "98d365b7a7eb994ba85ff9a09875ad9b61d747c942286526367efe96c8543f7b"
+    },
+    {
+      "fixture": "terminalelement/ownership_fixtures/element_move.v.txt",
+      "fixture_sha256": "837196dec5d47f1141d85bfc93e54a20325bf81bdb0e01ece4ad81c8fed65acd",
+      "diagnostic_file": "build/terminal_element/ownership/element_move.v",
+      "line": 12,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "56387c8b8a582764676016259d1308254ffddfa34800aec45b8a3ada1f44bf52"
+    },
+    {
+      "fixture": "terminalelement/ownership_fixtures/input_handler_move.v.txt",
+      "fixture_sha256": "b8843cf0f81befcf686fc3462dbbaaa1f4f6727619ead6b1c1f196ccedc474b8",
+      "diagnostic_file": "build/terminal_element/ownership/input_handler_move.v",
+      "line": 11,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "92ee2066ee726f5f5704d147a7ce301a10d0883dd0de0bc9f8b046559f2258de"
+    },
+    {
+      "fixture": "terminalelement/ownership_fixtures/live_borrow.v.txt",
+      "fixture_sha256": "9a687a36434ba014f447ae2ef029aef416dab5462b9fe6a15098e96bc956da1e",
+      "diagnostic_file": "build/terminal_element/ownership/live_borrow.v",
+      "line": 10,
+      "expected": "cannot move .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "905002943f933c96824ffcfa8d5d56d66177d829fd9d941826ddf3bfc540f674"
+    },
+    {
+      "fixture": "terminalelement/ownership_fixtures/reassign_borrow.v.txt",
+      "fixture_sha256": "d23ffccdbabb58e98968fb2e0606d47d5b67505a323dfcaebca1dca0761455e5",
+      "diagnostic_file": "build/terminal_element/ownership/reassign_borrow.v",
+      "line": 9,
+      "expected": "cannot assign .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "log_sha256": "02e564f706ef482da02380fff8becf2c04be1851e211af576254556d1a0cb09f"
+    }
+  ],
+  "positive_control": {
+    "fixture": "terminalelement/ownership_fixtures/positive.v.txt",
+    "fixture_sha256": "ea49da8c9291633456b3bcd1afdac111f535c2e0bd24f99a8eb2354b8bc9f575",
+    "binary": "build/terminal_element/ownership/positive",
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "ownership positive: native acquired=2 released=2; clone, borrow, consumption, parent lifetime and weak expiry passed",
+    "native_acquisitions": 2,
+    "native_final_releases": 2,
+    "binary_sha256": "9de1e071f7bf244e915f43142bbfacd693784cf2ed0aca5ebab4d08bbf9a0d6a"
+  },
+  "scope": "Exact intended file/line/reason for moved native, weak, cell aggregate, callback, terminal element and input handler; whole-owner live borrow and reassignment. Compiled/executed legal clones/borrows, child-before-service lifetime and failed weak upgrade."
+}

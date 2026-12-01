@@ -1,0 +1,13 @@
+module main
+
+import terminalelement
+
+fn release(_ u64) {}
+fn consume(value terminalelement.TerminalElement) { println(value.focused) }
+fn main() {
+ owner := terminalelement.new_native(1,release)
+ weak := terminalelement.downgrade_native(&owner)
+ element := terminalelement.terminal_element_new(owner.clone(),owner.clone(),weak,owner.clone(),true,true,terminalelement.Blocks{},.standalone,terminalelement.Host{owner:owner.clone()})
+ consume(element)
+ println(element.focused) // expected ownership error
+}

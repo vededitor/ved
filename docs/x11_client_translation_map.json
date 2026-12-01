@@ -1,0 +1,3251 @@
+{
+  "source": "crates/gpui_linux/src/linux/x11/client.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "x11client",
+  "functions": [
+    {
+      "rust_owner": "impl WindowRef",
+      "rust_name": "handle",
+      "source_line": 90,
+      "end_line": 92,
+      "status": "translated",
+      "v_symbols": [
+        "window_ref_handle"
+      ],
+      "v_files": [
+        "x11client/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl WindowRef",
+      "rust_name": "visibility",
+      "source_line": 94,
+      "end_line": 103,
+      "status": "translated",
+      "v_symbols": [
+        "window_ref_visibility"
+      ],
+      "v_files": [
+        "x11client/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Deref for WindowRef",
+      "rust_name": "deref",
+      "source_line": 109,
+      "end_line": 111,
+      "status": "translated",
+      "v_symbols": [
+        "window_ref_deref"
+      ],
+      "v_files": [
+        "x11client/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::fmt::Display for EventHandlerError",
+      "rust_name": "fmt",
+      "source_line": 134,
+      "end_line": 139,
+      "status": "translated",
+      "v_symbols": [
+        "event_handler_error_display"
+      ],
+      "v_files": [
+        "x11client/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<ConnectionError> for EventHandlerError",
+      "rust_name": "from",
+      "source_line": 143,
+      "end_line": 145,
+      "status": "translated",
+      "v_symbols": [
+        "connection_error_from"
+      ],
+      "v_files": [
+        "x11client/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<xim::ClientError> for EventHandlerError",
+      "rust_name": "from",
+      "source_line": 149,
+      "end_line": 151,
+      "status": "translated",
+      "v_symbols": [
+        "xim_error_from"
+      ],
+      "v_files": [
+        "x11client/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11ClientStatePtr",
+      "rust_name": "get_client",
+      "source_line": 248,
+      "end_line": 250,
+      "status": "translated",
+      "v_symbols": [
+        "get_client"
+      ],
+      "v_files": [
+        "x11client/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11ClientStatePtr",
+      "rust_name": "drop_window",
+      "source_line": 252,
+      "end_line": 275,
+      "status": "translated",
+      "v_symbols": [
+        "drop_window"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11ClientStatePtr",
+      "rust_name": "update_ime_position",
+      "source_line": 277,
+      "end_line": 319,
+      "status": "translated",
+      "v_symbols": [
+        "update_ime_position",
+        "xim_attributes",
+        "spot",
+        "rust_f32_to_u32"
+      ],
+      "v_files": [
+        "x11client/algorithms.v",
+        "x11client/ime.v"
+      ]
+    },
+    {
+      "rust_owner": "impl std::ops::Deref for X11Connection",
+      "rust_name": "deref",
+      "source_line": 331,
+      "end_line": 333,
+      "status": "translated",
+      "v_symbols": [
+        "connection_deref"
+      ],
+      "v_files": [
+        "x11client/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Drop for X11Connection",
+      "rust_name": "drop",
+      "source_line": 337,
+      "end_line": 359,
+      "status": "translated",
+      "v_symbols": [
+        "drop_connection",
+        "Connection.drop",
+        "remove_registration"
+      ],
+      "v_files": [
+        "x11client/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Connection",
+      "rust_name": "attach",
+      "source_line": 363,
+      "end_line": 564,
+      "status": "translated",
+      "v_symbols": [
+        "attach",
+        "new_client",
+        "register_sources",
+        "drop_connection",
+        "query",
+        "acquire",
+        "clone_host"
+      ],
+      "v_files": [
+        "x11client/connection.v",
+        "x11client/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "register_sources",
+      "source_line": 571,
+      "end_line": 646,
+      "status": "translated",
+      "v_symbols": [
+        "register_sources",
+        "callback_dispatch",
+        "portal_event"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "has_windows",
+      "source_line": 648,
+      "end_line": 650,
+      "status": "translated",
+      "v_symbols": [
+        "has_windows"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "graphical_environment",
+      "source_line": 652,
+      "end_line": 654,
+      "status": "translated",
+      "v_symbols": [
+        "graphical_environment"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "process_x11_events",
+      "source_line": 656,
+      "end_line": 819,
+      "status": "translated",
+      "v_symbols": [
+        "process_x11_events",
+        "poll_event_batch",
+        "flush_pending"
+      ],
+      "v_files": [
+        "x11client/events.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "enable_ime",
+      "source_line": 821,
+      "end_line": 863,
+      "status": "translated",
+      "v_symbols": [
+        "enable_ime",
+        "xim_attributes"
+      ],
+      "v_files": [
+        "x11client/ime.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "reset_ime",
+      "source_line": 865,
+      "end_line": 876,
+      "status": "translated",
+      "v_symbols": [
+        "reset_ime"
+      ],
+      "v_files": [
+        "x11client/ime.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "get_window",
+      "source_line": 878,
+      "end_line": 884,
+      "status": "translated",
+      "v_symbols": [
+        "get_window"
+      ],
+      "v_files": [
+        "x11client/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "handle_event",
+      "source_line": 886,
+      "end_line": 1516,
+      "status": "translated",
+      "v_symbols": [
+        "handle_event",
+        "handle_client_message",
+        "handle_selection",
+        "handle_xkb_state",
+        "handle_key",
+        "handle_button",
+        "handle_motion",
+        "handle_leave",
+        "handle_pinch",
+        "rust_lines",
+        "event_position",
+        "modifiers_from_event",
+        "button_from_detail",
+        "pressed_button",
+        "same_button"
+      ],
+      "v_files": [
+        "x11client/events.v",
+        "x11client/input.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "handle_xim_callback_event",
+      "source_line": 1518,
+      "end_line": 1530,
+      "status": "translated",
+      "v_symbols": [
+        "handle_xim_callback_event"
+      ],
+      "v_files": [
+        "x11client/ime.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "xim_handle_event",
+      "source_line": 1532,
+      "end_line": 1561,
+      "status": "translated",
+      "v_symbols": [
+        "xim_handle_event"
+      ],
+      "v_files": [
+        "x11client/ime.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "xim_handle_commit",
+      "source_line": 1563,
+      "end_line": 1573,
+      "status": "translated",
+      "v_symbols": [
+        "xim_handle_commit"
+      ],
+      "v_files": [
+        "x11client/ime.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "xim_handle_preedit",
+      "source_line": 1575,
+      "end_line": 1613,
+      "status": "translated",
+      "v_symbols": [
+        "xim_handle_preedit",
+        "xim_attributes"
+      ],
+      "v_files": [
+        "x11client/ime.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "handle_keyboard_layout_change",
+      "source_line": 1615,
+      "end_line": 1635,
+      "status": "translated",
+      "v_symbols": [
+        "handle_keyboard_layout_change"
+      ],
+      "v_files": [
+        "x11client/ime.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "compositor_name",
+      "source_line": 1639,
+      "end_line": 1641,
+      "status": "translated",
+      "v_symbols": [
+        "compositor_name"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "with_common",
+      "source_line": 1643,
+      "end_line": 1646,
+      "status": "translated",
+      "v_symbols": [
+        "with_common"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "keyboard_layout",
+      "source_line": 1648,
+      "end_line": 1651,
+      "status": "translated",
+      "v_symbols": [
+        "keyboard_layout"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "displays",
+      "source_line": 1653,
+      "end_line": 1666,
+      "status": "translated",
+      "v_symbols": [
+        "displays"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "primary_display",
+      "source_line": 1668,
+      "end_line": 1677,
+      "status": "translated",
+      "v_symbols": [
+        "primary_display"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "is_screen_capture_supported",
+      "source_line": 1680,
+      "end_line": 1682,
+      "status": "translated",
+      "v_symbols": [
+        "is_screen_capture_supported"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "screen_capture_sources",
+      "source_line": 1685,
+      "end_line": 1691,
+      "status": "translated",
+      "v_symbols": [
+        "screen_capture_sources"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "open_window",
+      "source_line": 1693,
+      "end_line": 1760,
+      "status": "translated",
+      "v_symbols": [
+        "open_window",
+        "query",
+        "acquire"
+      ],
+      "v_files": [
+        "x11client/ownership.v",
+        "x11client/windows.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "set_cursor_style",
+      "source_line": 1762,
+      "end_line": 1806,
+      "status": "translated",
+      "v_symbols": [
+        "set_cursor_style"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "hide_cursor_until_mouse_moves",
+      "source_line": 1808,
+      "end_line": 1810,
+      "status": "translated",
+      "v_symbols": [
+        "hide_cursor_until_mouse_moves"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "is_cursor_visible",
+      "source_line": 1812,
+      "end_line": 1814,
+      "status": "translated",
+      "v_symbols": [
+        "is_cursor_visible"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "open_uri",
+      "source_line": 1816,
+      "end_line": 1823,
+      "status": "translated",
+      "v_symbols": [
+        "open_uri"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "reveal_path",
+      "source_line": 1825,
+      "end_line": 1832,
+      "status": "translated",
+      "v_symbols": [
+        "reveal_path"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "write_to_primary",
+      "source_line": 1834,
+      "end_line": 1845,
+      "status": "translated",
+      "v_symbols": [
+        "write_to_primary"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "write_to_clipboard",
+      "source_line": 1847,
+      "end_line": 1859,
+      "status": "translated",
+      "v_symbols": [
+        "write_to_clipboard"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "read_from_primary",
+      "source_line": 1861,
+      "end_line": 1868,
+      "status": "translated",
+      "v_symbols": [
+        "read_from_primary"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "read_from_clipboard",
+      "source_line": 1870,
+      "end_line": 1885,
+      "status": "translated",
+      "v_symbols": [
+        "read_from_clipboard"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "active_window",
+      "source_line": 1887,
+      "end_line": 1895,
+      "status": "translated",
+      "v_symbols": [
+        "active_window"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "window_stack",
+      "source_line": 1897,
+      "end_line": 1935,
+      "status": "translated",
+      "v_symbols": [
+        "window_stack"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11Client",
+      "rust_name": "window_identifier",
+      "source_line": 1937,
+      "end_line": 1947,
+      "status": "translated",
+      "v_symbols": [
+        "window_identifier"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11ClientState",
+      "rust_name": "has_xim",
+      "source_line": 1951,
+      "end_line": 1953,
+      "status": "translated",
+      "v_symbols": [
+        "has_xim"
+      ],
+      "v_files": [
+        "x11client/ime.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11ClientState",
+      "rust_name": "take_xim",
+      "source_line": 1955,
+      "end_line": 1968,
+      "status": "translated",
+      "v_symbols": [
+        "take_xim"
+      ],
+      "v_files": [
+        "x11client/ime.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11ClientState",
+      "rust_name": "restore_xim",
+      "source_line": 1970,
+      "end_line": 1973,
+      "status": "translated",
+      "v_symbols": [
+        "restore_xim"
+      ],
+      "v_files": [
+        "x11client/ime.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11ClientState",
+      "rust_name": "update_refresh_loop",
+      "source_line": 1975,
+      "end_line": 2053,
+      "status": "translated",
+      "v_symbols": [
+        "update_refresh_loop",
+        "crtc_request",
+        "crtc_reply"
+      ],
+      "v_files": [
+        "x11client/algorithms.v",
+        "x11client/windows.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11ClientState",
+      "rust_name": "start_refresh_loop",
+      "source_line": 2056,
+      "end_line": 2094,
+      "status": "translated",
+      "v_symbols": [
+        "start_refresh_loop",
+        "callback_dispatch"
+      ],
+      "v_files": [
+        "x11client/connection.v",
+        "x11client/windows.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11ClientState",
+      "rust_name": "get_cursor_icon",
+      "source_line": 2096,
+      "end_line": 2158,
+      "status": "translated",
+      "v_symbols": [
+        "get_cursor_icon",
+        "append_owners",
+        "cursor_names_debug",
+        "debug_string"
+      ],
+      "v_files": [
+        "x11client/derives.v",
+        "x11client/ownership.v",
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11ClientState",
+      "rust_name": "get_or_create_invisible_cursor",
+      "source_line": 2160,
+      "end_line": 2169,
+      "status": "translated",
+      "v_symbols": [
+        "get_or_create_invisible_cursor"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11ClientState",
+      "rust_name": "hide_cursor_until_mouse_moves",
+      "source_line": 2171,
+      "end_line": 2195,
+      "status": "translated",
+      "v_symbols": [
+        "state_hide_cursor_until_mouse_moves",
+        "set_native_cursor"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "rust_owner": "impl X11ClientState",
+      "rust_name": "restore_cursor_after_hide",
+      "source_line": 2197,
+      "end_line": 2225,
+      "status": "translated",
+      "v_symbols": [
+        "restore_cursor_after_hide",
+        "set_native_cursor",
+        "cursor_style_debug"
+      ],
+      "v_files": [
+        "x11client/derives.v",
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "mode_refresh_rate",
+      "source_line": 2228,
+      "end_line": 2239,
+      "status": "translated",
+      "v_symbols": [
+        "mode_refresh_rate",
+        "mode_refresh_rate_logged"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_visibility_changed",
+      "source_line": 2241,
+      "end_line": 2253,
+      "status": "translated",
+      "v_symbols": [
+        "handle_visibility_changed"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "fp3232_to_f32",
+      "source_line": 2255,
+      "end_line": 2257,
+      "status": "translated",
+      "v_symbols": [
+        "fp3232_to_f32"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "detect_compositor_gpu",
+      "source_line": 2259,
+      "end_line": 2280,
+      "status": "translated",
+      "v_symbols": [
+        "detect_compositor_gpu"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "check_compositor_present",
+      "source_line": 2282,
+      "end_line": 2349,
+      "status": "translated",
+      "v_symbols": [
+        "check_compositor_present"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "check_gtk_frame_extents_supported",
+      "source_line": 2351,
+      "end_line": 2378,
+      "status": "translated",
+      "v_symbols": [
+        "check_gtk_frame_extents_supported",
+        "native_u32"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "xdnd_is_atom_supported",
+      "source_line": 2380,
+      "end_line": 2387,
+      "status": "translated",
+      "v_symbols": [
+        "xdnd_is_atom_supported"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "xdnd_get_supported_atom",
+      "source_line": 2389,
+      "end_line": 2415,
+      "status": "translated",
+      "v_symbols": [
+        "xdnd_get_supported_atom",
+        "native_u32"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "xdnd_send_finished",
+      "source_line": 2417,
+      "end_line": 2437,
+      "status": "translated",
+      "v_symbols": [
+        "xdnd_send_finished"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "xdnd_send_status",
+      "source_line": 2439,
+      "end_line": 2460,
+      "status": "translated",
+      "v_symbols": [
+        "xdnd_send_status"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "current_pointer_device_states",
+      "source_line": 2462,
+      "end_line": 2516,
+      "status": "translated",
+      "v_symbols": [
+        "current_pointer_device_states"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_pointer_device",
+      "source_line": 2518,
+      "end_line": 2521,
+      "status": "translated",
+      "v_symbols": [
+        "is_pointer_device"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "scroll_data_to_axis_state",
+      "source_line": 2523,
+      "end_line": 2532,
+      "status": "translated",
+      "v_symbols": [
+        "scroll_data_to_axis_state"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "reset_all_pointer_device_scroll_positions",
+      "source_line": 2534,
+      "end_line": 2540,
+      "status": "translated",
+      "v_symbols": [
+        "reset_all_pointer_device_scroll_positions"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "reset_pointer_device_scroll_positions",
+      "source_line": 2542,
+      "end_line": 2545,
+      "status": "translated",
+      "v_symbols": [
+        "reset_pointer_device_scroll_positions"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_scroll_delta_and_update_state",
+      "source_line": 2547,
+      "end_line": 2559,
+      "status": "translated",
+      "v_symbols": [
+        "get_scroll_delta_and_update_state"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_axis_scroll_delta_and_update_state",
+      "source_line": 2561,
+      "end_line": 2577,
+      "status": "translated",
+      "v_symbols": [
+        "get_axis_scroll_delta_and_update_state",
+        "valuator_axis_index"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "make_scroll_wheel_event",
+      "source_line": 2579,
+      "end_line": 2600,
+      "status": "translated",
+      "v_symbols": [
+        "make_scroll_wheel_event"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "create_invisible_cursor",
+      "source_line": 2602,
+      "end_line": 2616,
+      "status": "translated",
+      "v_symbols": [
+        "create_invisible_cursor"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_scale_factor",
+      "source_line": 2624,
+      "end_line": 2697,
+      "status": "translated",
+      "v_symbols": [
+        "get_scale_factor",
+        "display_f32"
+      ],
+      "v_files": [
+        "x11client/algorithms.v",
+        "x11client/derives.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_randr_scale_factor",
+      "source_line": 2699,
+      "end_line": 2733,
+      "status": "translated",
+      "v_symbols": [
+        "get_randr_scale_factor"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "legacy_get_randr_scale_factor",
+      "source_line": 2735,
+      "end_line": 2834,
+      "status": "translated",
+      "v_symbols": [
+        "legacy_get_randr_scale_factor",
+        "crtc_request",
+        "crtc_reply",
+        "output_request",
+        "output_reply",
+        "rust_collection_order"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_dpi_factor",
+      "source_line": 2836,
+      "end_line": 2863,
+      "status": "translated",
+      "v_symbols": [
+        "get_dpi_factor"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "valid_scale_factor",
+      "source_line": 2866,
+      "end_line": 2868,
+      "status": "translated",
+      "v_symbols": [
+        "valid_scale_factor"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "xkb_state_for_key_event",
+      "source_line": 2871,
+      "end_line": 2901,
+      "status": "translated",
+      "v_symbols": [
+        "xkb_state_for_key_event"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 98,
+      "rust_name": "matches!",
+      "status": "translated",
+      "v_symbols": [
+        "window_ref_visibility"
+      ],
+      "v_files": [
+        "x11client/ownership.v"
+      ]
+    },
+    {
+      "source_line": 287,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "update_ime_position",
+        "xim_attributes",
+        "spot",
+        "rust_f32_to_u32"
+      ],
+      "v_files": [
+        "x11client/algorithms.v",
+        "x11client/ime.v"
+      ],
+      "log_level": "error"
+    },
+    {
+      "source_line": 291,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "update_ime_position",
+        "xim_attributes",
+        "spot",
+        "rust_f32_to_u32"
+      ],
+      "v_files": [
+        "x11client/algorithms.v",
+        "x11client/ime.v"
+      ],
+      "log_level": "error"
+    },
+    {
+      "source_line": 383,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "attach",
+        "new_client",
+        "register_sources",
+        "drop_connection",
+        "query",
+        "acquire",
+        "clone_host"
+      ],
+      "v_files": [
+        "x11client/connection.v",
+        "x11client/ownership.v"
+      ]
+    },
+    {
+      "source_line": 397,
+      "rust_name": "anyhow::ensure!",
+      "status": "translated",
+      "v_symbols": [
+        "attach",
+        "new_client",
+        "register_sources",
+        "drop_connection",
+        "query",
+        "acquire",
+        "clone_host"
+      ],
+      "v_files": [
+        "x11client/connection.v",
+        "x11client/ownership.v"
+      ]
+    },
+    {
+      "source_line": 403,
+      "rust_name": "log::info!",
+      "status": "translated",
+      "v_symbols": [
+        "attach",
+        "new_client",
+        "register_sources",
+        "drop_connection",
+        "query",
+        "acquire",
+        "clone_host"
+      ],
+      "v_files": [
+        "x11client/connection.v",
+        "x11client/ownership.v"
+      ],
+      "log_level": "info"
+    },
+    {
+      "source_line": 423,
+      "rust_name": "log::info!",
+      "status": "translated",
+      "v_symbols": [
+        "attach",
+        "new_client",
+        "register_sources",
+        "drop_connection",
+        "query",
+        "acquire",
+        "clone_host"
+      ],
+      "v_files": [
+        "x11client/connection.v",
+        "x11client/ownership.v"
+      ],
+      "log_level": "info"
+    },
+    {
+      "source_line": 434,
+      "rust_name": "anyhow::ensure!",
+      "status": "translated",
+      "v_symbols": [
+        "attach",
+        "new_client",
+        "register_sources",
+        "drop_connection",
+        "query",
+        "acquire",
+        "clone_host"
+      ],
+      "v_files": [
+        "x11client/connection.v",
+        "x11client/ownership.v"
+      ]
+    },
+    {
+      "source_line": 599,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "register_sources",
+        "callback_dispatch",
+        "portal_event"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ]
+    },
+    {
+      "source_line": 635,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "register_sources",
+        "callback_dispatch",
+        "portal_event"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ]
+    },
+    {
+      "source_line": 734,
+      "rust_name": "log::warn!",
+      "status": "translated",
+      "v_symbols": [
+        "process_x11_events",
+        "poll_event_batch",
+        "flush_pending"
+      ],
+      "v_files": [
+        "x11client/events.v"
+      ],
+      "log_level": "warn"
+    },
+    {
+      "source_line": 792,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "process_x11_events",
+        "poll_event_batch",
+        "flush_pending"
+      ],
+      "v_files": [
+        "x11client/events.v"
+      ],
+      "log_level": "error"
+    },
+    {
+      "source_line": 840,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "enable_ime",
+        "xim_attributes"
+      ],
+      "v_files": [
+        "x11client/ime.v"
+      ],
+      "log_level": "error"
+    },
+    {
+      "source_line": 872,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "reset_ime"
+      ],
+      "v_files": [
+        "x11client/ime.v"
+      ],
+      "log_level": "error"
+    },
+    {
+      "source_line": 1028,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "handle_event",
+        "handle_client_message",
+        "handle_selection",
+        "handle_xkb_state",
+        "handle_key",
+        "handle_button",
+        "handle_motion",
+        "handle_leave",
+        "handle_pinch",
+        "rust_lines",
+        "event_position",
+        "modifiers_from_event",
+        "button_from_detail",
+        "pressed_button",
+        "same_button"
+      ],
+      "v_files": [
+        "x11client/events.v",
+        "x11client/input.v"
+      ],
+      "log_level": "error"
+    },
+    {
+      "source_line": 1312,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "handle_event",
+        "handle_client_message",
+        "handle_selection",
+        "handle_xkb_state",
+        "handle_key",
+        "handle_button",
+        "handle_motion",
+        "handle_leave",
+        "handle_pinch",
+        "rust_lines",
+        "event_position",
+        "modifiers_from_event",
+        "button_from_detail",
+        "pressed_button",
+        "same_button"
+      ],
+      "v_files": [
+        "x11client/events.v",
+        "x11client/input.v"
+      ],
+      "log_level": "error"
+    },
+    {
+      "source_line": 1565,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "xim_handle_commit"
+      ],
+      "v_files": [
+        "x11client/ime.v"
+      ],
+      "log_level": "error"
+    },
+    {
+      "source_line": 1577,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "xim_handle_preedit",
+        "xim_attributes"
+      ],
+      "v_files": [
+        "x11client/ime.v"
+      ],
+      "log_level": "error"
+    },
+    {
+      "source_line": 1959,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "take_xim"
+      ],
+      "v_files": [
+        "x11client/ime.v"
+      ]
+    },
+    {
+      "source_line": 1965,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "take_xim"
+      ],
+      "v_files": [
+        "x11client/ime.v"
+      ],
+      "log_level": "error"
+    },
+    {
+      "source_line": 2035,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "update_refresh_loop",
+        "crtc_request",
+        "crtc_reply"
+      ],
+      "v_files": [
+        "x11client/algorithms.v",
+        "x11client/windows.v"
+      ],
+      "log_level": "error"
+    },
+    {
+      "source_line": 2121,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "get_cursor_icon",
+        "append_owners",
+        "cursor_names_debug",
+        "debug_string"
+      ],
+      "v_files": [
+        "x11client/derives.v",
+        "x11client/ownership.v",
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "source_line": 2127,
+      "rust_name": "anyhow!",
+      "status": "translated",
+      "v_symbols": [
+        "get_cursor_icon",
+        "append_owners",
+        "cursor_names_debug",
+        "debug_string"
+      ],
+      "v_files": [
+        "x11client/derives.v",
+        "x11client/ownership.v",
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "source_line": 2139,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "get_cursor_icon",
+        "append_owners",
+        "cursor_names_debug",
+        "debug_string"
+      ],
+      "v_files": [
+        "x11client/derives.v",
+        "x11client/ownership.v",
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "source_line": 2146,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "get_cursor_icon",
+        "append_owners",
+        "cursor_names_debug",
+        "debug_string"
+      ],
+      "v_files": [
+        "x11client/derives.v",
+        "x11client/ownership.v",
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "source_line": 2207,
+      "rust_name": "log::warn!",
+      "status": "translated",
+      "v_symbols": [
+        "restore_cursor_after_hide",
+        "set_native_cursor",
+        "cursor_style_debug"
+      ],
+      "v_files": [
+        "x11client/derives.v",
+        "x11client/protocol.v"
+      ],
+      "log_level": "warn"
+    },
+    {
+      "source_line": 2237,
+      "rust_name": "log::info!",
+      "status": "translated",
+      "v_symbols": [
+        "mode_refresh_rate",
+        "mode_refresh_rate_logged"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ],
+      "log_level": "info"
+    },
+    {
+      "source_line": 2276,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "detect_compositor_gpu"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "source_line": 2284,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "check_compositor_present"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "source_line": 2286,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "check_compositor_present"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "source_line": 2293,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "check_compositor_present"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "source_line": 2306,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "check_compositor_present"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "source_line": 2313,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "check_compositor_present"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "source_line": 2325,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "check_compositor_present"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "source_line": 2332,
+      "rust_name": "format!",
+      "status": "translated",
+      "v_symbols": [
+        "check_compositor_present"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ]
+    },
+    {
+      "source_line": 2341,
+      "rust_name": "log::debug!",
+      "status": "translated",
+      "v_symbols": [
+        "check_compositor_present"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ],
+      "log_level": "debug"
+    },
+    {
+      "source_line": 2513,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "current_pointer_device_states"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ],
+      "log_level": "error"
+    },
+    {
+      "source_line": 2574,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "get_axis_scroll_delta_and_update_state",
+        "valuator_axis_index"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ],
+      "log_level": "error"
+    },
+    {
+      "source_line": 2638,
+      "rust_name": "panic!",
+      "status": "translated",
+      "v_symbols": [
+        "get_scale_factor",
+        "display_f32"
+      ],
+      "v_files": [
+        "x11client/algorithms.v",
+        "x11client/derives.v"
+      ]
+    },
+    {
+      "source_line": 2646,
+      "rust_name": "panic!",
+      "status": "translated",
+      "v_symbols": [
+        "get_scale_factor",
+        "display_f32"
+      ],
+      "v_files": [
+        "x11client/algorithms.v",
+        "x11client/derives.v"
+      ]
+    },
+    {
+      "source_line": 2656,
+      "rust_name": "log::info!",
+      "status": "translated",
+      "v_symbols": [
+        "get_scale_factor",
+        "display_f32"
+      ],
+      "v_files": [
+        "x11client/algorithms.v",
+        "x11client/derives.v"
+      ],
+      "log_level": "info"
+    },
+    {
+      "source_line": 2665,
+      "rust_name": "log::info!",
+      "status": "translated",
+      "v_symbols": [
+        "get_scale_factor",
+        "display_f32"
+      ],
+      "v_files": [
+        "x11client/algorithms.v",
+        "x11client/derives.v"
+      ],
+      "log_level": "info"
+    },
+    {
+      "source_line": 2672,
+      "rust_name": "log::warn!",
+      "status": "translated",
+      "v_symbols": [
+        "get_scale_factor",
+        "display_f32"
+      ],
+      "v_files": [
+        "x11client/algorithms.v",
+        "x11client/derives.v"
+      ],
+      "log_level": "warn"
+    },
+    {
+      "source_line": 2686,
+      "rust_name": "log::info!",
+      "status": "translated",
+      "v_symbols": [
+        "get_scale_factor",
+        "display_f32"
+      ],
+      "v_files": [
+        "x11client/algorithms.v",
+        "x11client/derives.v"
+      ],
+      "log_level": "info"
+    },
+    {
+      "source_line": 2691,
+      "rust_name": "log::info!",
+      "status": "translated",
+      "v_symbols": [
+        "get_scale_factor",
+        "display_f32"
+      ],
+      "v_files": [
+        "x11client/algorithms.v",
+        "x11client/derives.v"
+      ],
+      "log_level": "info"
+    },
+    {
+      "source_line": 2695,
+      "rust_name": "log::info!",
+      "status": "translated",
+      "v_symbols": [
+        "get_scale_factor",
+        "display_f32"
+      ],
+      "v_files": [
+        "x11client/algorithms.v",
+        "x11client/derives.v"
+      ],
+      "log_level": "info"
+    },
+    {
+      "source_line": 2857,
+      "rust_name": "log::warn!",
+      "status": "translated",
+      "v_symbols": [
+        "get_dpi_factor"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ],
+      "log_level": "warn"
+    }
+  ],
+  "closures": [
+    {
+      "source_line": 304,
+      "source_parameters": "|b|",
+      "rust_owner": "impl X11ClientStatePtr",
+      "rust_function": "update_ime_position",
+      "status": "translated",
+      "v_symbols": [
+        "update_ime_position",
+        "xim_attributes",
+        "spot",
+        "rust_f32_to_u32"
+      ],
+      "v_files": [
+        "x11client/algorithms.v",
+        "x11client/ime.v"
+      ],
+      "capture_ownership": "Immediate IC attribute builder is lowered to xim_attributes with copied saturated/wrapped spot coordinates; native XIM owners remain retained across the request."
+    },
+    {
+      "source_line": 346,
+      "source_parameters": "|window|",
+      "rust_owner": "impl Drop for X11Connection",
+      "rust_function": "drop",
+      "status": "translated",
+      "v_symbols": [
+        "drop_connection",
+        "Connection.drop",
+        "remove_registration"
+      ],
+      "v_files": [
+        "x11client/ownership.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 376,
+      "source_parameters": "|display|",
+      "rust_owner": "impl X11Connection",
+      "rust_function": "attach",
+      "status": "translated",
+      "v_symbols": [
+        "attach",
+        "new_client",
+        "register_sources",
+        "drop_connection",
+        "query",
+        "acquire",
+        "clone_host"
+      ],
+      "v_files": [
+        "x11client/connection.v",
+        "x11client/ownership.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 383,
+      "source_parameters": "||",
+      "rust_owner": "impl X11Connection",
+      "rust_function": "attach",
+      "status": "translated",
+      "v_symbols": [
+        "attach",
+        "new_client",
+        "register_sources",
+        "drop_connection",
+        "query",
+        "acquire",
+        "clone_host"
+      ],
+      "v_files": [
+        "x11client/connection.v",
+        "x11client/ownership.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 394,
+      "source_parameters": "||",
+      "rust_owner": "impl X11Connection",
+      "rust_function": "attach",
+      "status": "translated",
+      "v_symbols": [
+        "attach",
+        "new_client",
+        "register_sources",
+        "drop_connection",
+        "query",
+        "acquire",
+        "clone_host"
+      ],
+      "v_files": [
+        "x11client/connection.v",
+        "x11client/ownership.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 430,
+      "source_parameters": "||",
+      "rust_owner": "impl X11Connection",
+      "rust_function": "attach",
+      "status": "translated",
+      "v_symbols": [
+        "attach",
+        "new_client",
+        "register_sources",
+        "drop_connection",
+        "query",
+        "acquire",
+        "clone_host"
+      ],
+      "v_files": [
+        "x11client/connection.v",
+        "x11client/ownership.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 448,
+      "source_parameters": "||",
+      "rust_owner": "impl X11Connection",
+      "rust_function": "attach",
+      "status": "translated",
+      "v_symbols": [
+        "attach",
+        "new_client",
+        "register_sources",
+        "drop_connection",
+        "query",
+        "acquire",
+        "clone_host"
+      ],
+      "v_files": [
+        "x11client/connection.v",
+        "x11client/ownership.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 501,
+      "source_parameters": "|this|",
+      "rust_owner": "impl X11Connection",
+      "rust_function": "attach",
+      "status": "translated",
+      "v_symbols": [
+        "attach",
+        "new_client",
+        "register_sources",
+        "drop_connection",
+        "query",
+        "acquire",
+        "clone_host"
+      ],
+      "v_files": [
+        "x11client/connection.v",
+        "x11client/ownership.v"
+      ],
+      "capture_ownership": "Rc::new_cyclic lowered to Arc[ClientCore] plus explicit WeakClient capture creation when sources/timers/windows register; no strong client cycle."
+    },
+    {
+      "source_line": 591,
+      "source_parameters": "|_readiness, _, _|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "register_sources",
+      "status": "translated",
+      "v_symbols": [
+        "register_sources",
+        "callback_dispatch",
+        "portal_event"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ],
+      "capture_ownership": "Deferred event-loop callback owns connection and loop/service leases plus WeakClient. Upgrades are temporary strong owners; dead clients stop refresh timers and otherwise continue idle sources. Presentation signal timestamp is copied."
+    },
+    {
+      "source_line": 599,
+      "source_parameters": "|err|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "register_sources",
+      "status": "translated",
+      "v_symbols": [
+        "register_sources",
+        "callback_dispatch",
+        "portal_event"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 605,
+      "source_parameters": "|event, _, _|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "register_sources",
+      "status": "translated",
+      "v_symbols": [
+        "register_sources",
+        "callback_dispatch",
+        "portal_event"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ],
+      "capture_ownership": "Deferred event-loop callback owns connection and loop/service leases plus WeakClient. Upgrades are temporary strong owners; dead clients stop refresh timers and otherwise continue idle sources. Presentation signal timestamp is copied."
+    },
+    {
+      "source_line": 611,
+      "source_parameters": "|common|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "register_sources",
+      "status": "translated",
+      "v_symbols": [
+        "register_sources",
+        "callback_dispatch",
+        "portal_event"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 620,
+      "source_parameters": "|common|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "register_sources",
+      "status": "translated",
+      "v_symbols": [
+        "register_sources",
+        "callback_dispatch",
+        "portal_event"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 635,
+      "source_parameters": "|err|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "register_sources",
+      "status": "translated",
+      "v_symbols": [
+        "register_sources",
+        "callback_dispatch",
+        "portal_event"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 640,
+      "source_parameters": "||",
+      "rust_owner": "impl X11Client",
+      "rust_function": "register_sources",
+      "status": "translated",
+      "v_symbols": [
+        "register_sources",
+        "callback_dispatch",
+        "portal_event"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ],
+      "capture_ownership": "Deferred event-loop callback owns connection and loop/service leases plus WeakClient. Upgrades are temporary strong owners; dead clients stop refresh timers and otherwise continue idle sources. Presentation signal timestamp is copied."
+    },
+    {
+      "source_line": 807,
+      "source_parameters": "|window|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "process_x11_events",
+      "status": "translated",
+      "v_symbols": [
+        "process_x11_events",
+        "poll_event_batch",
+        "flush_pending"
+      ],
+      "v_files": [
+        "x11client/events.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 807,
+      "source_parameters": "||",
+      "rust_owner": "impl X11Client",
+      "rust_function": "process_x11_events",
+      "status": "translated",
+      "v_symbols": [
+        "process_x11_events",
+        "poll_event_batch",
+        "flush_pending"
+      ],
+      "v_files": [
+        "x11client/events.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 848,
+      "source_parameters": "|b|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "enable_ime",
+      "status": "translated",
+      "v_symbols": [
+        "enable_ime",
+        "xim_attributes"
+      ],
+      "v_files": [
+        "x11client/ime.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 883,
+      "source_parameters": "|window_reference|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "get_window",
+      "status": "translated",
+      "v_symbols": [
+        "get_window"
+      ],
+      "v_files": [
+        "x11client/ownership.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 943,
+      "source_parameters": "|atom|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "handle_event",
+      "status": "translated",
+      "v_symbols": [
+        "handle_event",
+        "handle_client_message",
+        "handle_selection",
+        "handle_xkb_state",
+        "handle_key",
+        "handle_button",
+        "handle_motion",
+        "handle_leave",
+        "handle_pinch",
+        "rust_lines",
+        "event_position",
+        "modifiers_from_event",
+        "button_from_detail",
+        "pressed_button",
+        "same_button"
+      ],
+      "v_files": [
+        "x11client/events.v",
+        "x11client/input.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 957,
+      "source_parameters": "||",
+      "rust_owner": "impl X11Client",
+      "rust_function": "handle_event",
+      "status": "translated",
+      "v_symbols": [
+        "handle_event",
+        "handle_client_message",
+        "handle_selection",
+        "handle_xkb_state",
+        "handle_key",
+        "handle_button",
+        "handle_motion",
+        "handle_leave",
+        "handle_pinch",
+        "rust_lines",
+        "event_position",
+        "modifiers_from_event",
+        "button_from_detail",
+        "pressed_button",
+        "same_button"
+      ],
+      "v_files": [
+        "x11client/events.v",
+        "x11client/input.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 967,
+      "source_parameters": "||",
+      "rust_owner": "impl X11Client",
+      "rust_function": "handle_event",
+      "status": "translated",
+      "v_symbols": [
+        "handle_event",
+        "handle_client_message",
+        "handle_selection",
+        "handle_xkb_state",
+        "handle_key",
+        "handle_button",
+        "handle_motion",
+        "handle_leave",
+        "handle_pinch",
+        "rust_lines",
+        "event_position",
+        "modifiers_from_event",
+        "button_from_detail",
+        "pressed_button",
+        "same_button"
+      ],
+      "v_files": [
+        "x11client/events.v",
+        "x11client/input.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1007,
+      "source_parameters": "||",
+      "rust_owner": "impl X11Client",
+      "rust_function": "handle_event",
+      "status": "translated",
+      "v_symbols": [
+        "handle_event",
+        "handle_client_message",
+        "handle_selection",
+        "handle_xkb_state",
+        "handle_key",
+        "handle_button",
+        "handle_motion",
+        "handle_leave",
+        "handle_pinch",
+        "rust_lines",
+        "event_position",
+        "modifiers_from_event",
+        "button_from_detail",
+        "pressed_button",
+        "same_button"
+      ],
+      "v_files": [
+        "x11client/events.v",
+        "x11client/input.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1024,
+      "source_parameters": "|path|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "handle_event",
+      "status": "translated",
+      "v_symbols": [
+        "handle_event",
+        "handle_client_message",
+        "handle_selection",
+        "handle_xkb_state",
+        "handle_key",
+        "handle_button",
+        "handle_motion",
+        "handle_leave",
+        "handle_pinch",
+        "rust_lines",
+        "event_position",
+        "modifiers_from_event",
+        "button_from_detail",
+        "pressed_button",
+        "same_button"
+      ],
+      "v_files": [
+        "x11client/events.v",
+        "x11client/input.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1025,
+      "source_parameters": "|url|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "handle_event",
+      "status": "translated",
+      "v_symbols": [
+        "handle_event",
+        "handle_client_message",
+        "handle_selection",
+        "handle_xkb_state",
+        "handle_key",
+        "handle_button",
+        "handle_motion",
+        "handle_leave",
+        "handle_pinch",
+        "rust_lines",
+        "event_position",
+        "modifiers_from_event",
+        "button_from_detail",
+        "pressed_button",
+        "same_button"
+      ],
+      "v_files": [
+        "x11client/events.v",
+        "x11client/input.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1268,
+      "source_parameters": "|prev_button|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "handle_event",
+      "status": "translated",
+      "v_symbols": [
+        "handle_event",
+        "handle_client_message",
+        "handle_selection",
+        "handle_xkb_state",
+        "handle_key",
+        "handle_button",
+        "handle_motion",
+        "handle_leave",
+        "handle_pinch",
+        "rust_lines",
+        "event_position",
+        "modifiers_from_event",
+        "button_from_detail",
+        "pressed_button",
+        "same_button"
+      ],
+      "v_files": [
+        "x11client/events.v",
+        "x11client/input.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1359,
+      "source_parameters": "||",
+      "rust_owner": "impl X11Client",
+      "rust_function": "handle_event",
+      "status": "translated",
+      "v_symbols": [
+        "handle_event",
+        "handle_client_message",
+        "handle_selection",
+        "handle_xkb_state",
+        "handle_key",
+        "handle_button",
+        "handle_motion",
+        "handle_leave",
+        "handle_pinch",
+        "rust_lines",
+        "event_position",
+        "modifiers_from_event",
+        "button_from_detail",
+        "pressed_button",
+        "same_button"
+      ],
+      "v_files": [
+        "x11client/events.v",
+        "x11client/input.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1596,
+      "source_parameters": "|b|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "xim_handle_preedit",
+      "status": "translated",
+      "v_symbols": [
+        "xim_handle_preedit",
+        "xim_attributes"
+      ],
+      "v_files": [
+        "x11client/ime.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1660,
+      "source_parameters": "|(root_id, _)|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "displays",
+      "status": "translated",
+      "v_symbols": [
+        "displays"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1676,
+      "source_parameters": "|display|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "primary_display",
+      "status": "translated",
+      "v_symbols": [
+        "primary_display"
+      ],
+      "v_files": [
+        "x11client/connection.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1701,
+      "source_parameters": "|focused_window|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "open_window",
+      "status": "translated",
+      "v_symbols": [
+        "open_window",
+        "query",
+        "acquire"
+      ],
+      "v_files": [
+        "x11client/ownership.v",
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1702,
+      "source_parameters": "|w|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "open_window",
+      "status": "translated",
+      "v_symbols": [
+        "open_window",
+        "query",
+        "acquire"
+      ],
+      "v_files": [
+        "x11client/ownership.v",
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1719,
+      "source_parameters": "|v|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "open_window",
+      "status": "translated",
+      "v_symbols": [
+        "open_window",
+        "query",
+        "acquire"
+      ],
+      "v_files": [
+        "x11client/ownership.v",
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1739,
+      "source_parameters": "||",
+      "rust_owner": "impl X11Client",
+      "rust_function": "open_window",
+      "status": "translated",
+      "v_symbols": [
+        "open_window",
+        "query",
+        "acquire"
+      ],
+      "v_files": [
+        "x11client/ownership.v",
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1774,
+      "source_parameters": "|w|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "set_cursor_style",
+      "status": "translated",
+      "v_symbols": [
+        "set_cursor_style"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1777,
+      "source_parameters": "|w|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "set_cursor_style",
+      "status": "translated",
+      "v_symbols": [
+        "set_cursor_style"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1795,
+      "source_parameters": "||",
+      "rust_owner": "impl X11Client",
+      "rust_function": "set_cursor_style",
+      "status": "translated",
+      "v_symbols": [
+        "set_cursor_style"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1818,
+      "source_parameters": "|c|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "open_uri",
+      "status": "translated",
+      "v_symbols": [
+        "open_uri"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1827,
+      "source_parameters": "|c|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "reveal_path",
+      "status": "translated",
+      "v_symbols": [
+        "reveal_path"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1889,
+      "source_parameters": "|focused_window|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "active_window",
+      "status": "translated",
+      "v_symbols": [
+        "active_window"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1893,
+      "source_parameters": "|window|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "active_window",
+      "status": "translated",
+      "v_symbols": [
+        "active_window"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1918,
+      "source_parameters": "|chunk|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "window_stack",
+      "status": "translated",
+      "v_symbols": [
+        "window_stack"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1929,
+      "source_parameters": "|&win|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "window_stack",
+      "status": "translated",
+      "v_symbols": [
+        "window_stack"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1943,
+      "source_parameters": "|focused_window|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "window_identifier",
+      "status": "translated",
+      "v_symbols": [
+        "window_identifier"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1944,
+      "source_parameters": "|window|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "window_identifier",
+      "status": "translated",
+      "v_symbols": [
+        "window_identifier"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 1945,
+      "source_parameters": "|x_window|",
+      "rust_owner": "impl X11Client",
+      "rust_function": "window_identifier",
+      "status": "translated",
+      "v_symbols": [
+        "window_identifier"
+      ],
+      "v_files": [
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2008,
+      "source_parameters": "||",
+      "rust_owner": "impl X11ClientState",
+      "rust_function": "update_refresh_loop",
+      "status": "translated",
+      "v_symbols": [
+        "update_refresh_loop",
+        "crtc_request",
+        "crtc_reply"
+      ],
+      "v_files": [
+        "x11client/algorithms.v",
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2019,
+      "source_parameters": "|crtc|",
+      "rust_owner": "impl X11ClientState",
+      "rust_function": "update_refresh_loop",
+      "status": "translated",
+      "v_symbols": [
+        "update_refresh_loop",
+        "crtc_request",
+        "crtc_reply"
+      ],
+      "v_files": [
+        "x11client/algorithms.v",
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2030,
+      "source_parameters": "|m|",
+      "rust_owner": "impl X11ClientState",
+      "rust_function": "update_refresh_loop",
+      "status": "translated",
+      "v_symbols": [
+        "update_refresh_loop",
+        "crtc_request",
+        "crtc_reply"
+      ],
+      "v_files": [
+        "x11client/algorithms.v",
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2064,
+      "source_parameters": "|mut instant, (), _|",
+      "rust_owner": "impl X11ClientState",
+      "rust_function": "start_refresh_loop",
+      "status": "translated",
+      "v_symbols": [
+        "start_refresh_loop",
+        "callback_dispatch"
+      ],
+      "v_files": [
+        "x11client/connection.v",
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Deferred event-loop callback owns connection and loop/service leases plus WeakClient. Upgrades are temporary strong owners; dead clients stop refresh timers and otherwise continue idle sources. Presentation signal timestamp is copied."
+    },
+    {
+      "source_line": 2077,
+      "source_parameters": "||",
+      "rust_owner": "impl X11ClientState",
+      "rust_function": "start_refresh_loop",
+      "status": "translated",
+      "v_symbols": [
+        "start_refresh_loop",
+        "callback_dispatch"
+      ],
+      "v_files": [
+        "x11client/connection.v",
+        "x11client/windows.v"
+      ],
+      "capture_ownership": "Deferred event-loop callback owns connection and loop/service leases plus WeakClient. Upgrades are temporary strong owners; dead clients stop refresh timers and otherwise continue idle sources. Presentation signal timestamp is copied."
+    },
+    {
+      "source_line": 2183,
+      "source_parameters": "||",
+      "rust_owner": "impl X11ClientState",
+      "rust_function": "hide_cursor_until_mouse_moves",
+      "status": "translated",
+      "v_symbols": [
+        "state_hide_cursor_until_mouse_moves",
+        "set_native_cursor"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2214,
+      "source_parameters": "||",
+      "rust_owner": "impl X11ClientState",
+      "rust_function": "restore_cursor_after_hide",
+      "status": "translated",
+      "v_symbols": [
+        "restore_cursor_after_hide",
+        "set_native_cursor",
+        "cursor_style_debug"
+      ],
+      "v_files": [
+        "x11client/derives.v",
+        "x11client/protocol.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2286,
+      "source_parameters": "||",
+      "rust_owner": "free",
+      "rust_function": "check_compositor_present",
+      "status": "translated",
+      "v_symbols": [
+        "check_compositor_present"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2293,
+      "source_parameters": "||",
+      "rust_owner": "free",
+      "rust_function": "check_compositor_present",
+      "status": "translated",
+      "v_symbols": [
+        "check_compositor_present"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2296,
+      "source_parameters": "|reply|",
+      "rust_owner": "free",
+      "rust_function": "check_compositor_present",
+      "status": "translated",
+      "v_symbols": [
+        "check_compositor_present"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2306,
+      "source_parameters": "||",
+      "rust_owner": "free",
+      "rust_function": "check_compositor_present",
+      "status": "translated",
+      "v_symbols": [
+        "check_compositor_present"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2313,
+      "source_parameters": "||",
+      "rust_owner": "free",
+      "rust_function": "check_compositor_present",
+      "status": "translated",
+      "v_symbols": [
+        "check_compositor_present"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2316,
+      "source_parameters": "|reply|",
+      "rust_owner": "free",
+      "rust_function": "check_compositor_present",
+      "status": "translated",
+      "v_symbols": [
+        "check_compositor_present"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2325,
+      "source_parameters": "||",
+      "rust_owner": "free",
+      "rust_function": "check_compositor_present",
+      "status": "translated",
+      "v_symbols": [
+        "check_compositor_present"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2332,
+      "source_parameters": "||",
+      "rust_owner": "free",
+      "rust_function": "check_compositor_present",
+      "status": "translated",
+      "v_symbols": [
+        "check_compositor_present"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2335,
+      "source_parameters": "|reply|",
+      "rust_owner": "free",
+      "rust_function": "check_compositor_present",
+      "status": "translated",
+      "v_symbols": [
+        "check_compositor_present"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2357,
+      "source_parameters": "||",
+      "rust_owner": "free",
+      "rust_function": "check_gtk_frame_extents_supported",
+      "status": "translated",
+      "v_symbols": [
+        "check_gtk_frame_extents_supported",
+        "native_u32"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2374,
+      "source_parameters": "|chunk|",
+      "rust_owner": "free",
+      "rust_function": "check_gtk_frame_extents_supported",
+      "status": "translated",
+      "v_symbols": [
+        "check_gtk_frame_extents_supported",
+        "native_u32"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2395,
+      "source_parameters": "||",
+      "rust_owner": "free",
+      "rust_function": "xdnd_get_supported_atom",
+      "status": "translated",
+      "v_symbols": [
+        "xdnd_get_supported_atom",
+        "native_u32"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2432,
+      "source_parameters": "||",
+      "rust_owner": "free",
+      "rust_function": "xdnd_send_finished",
+      "status": "translated",
+      "v_symbols": [
+        "xdnd_send_finished"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2455,
+      "source_parameters": "||",
+      "rust_owner": "free",
+      "rust_function": "xdnd_send_status",
+      "status": "translated",
+      "v_symbols": [
+        "xdnd_send_status"
+      ],
+      "v_files": [
+        "x11client/protocol.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2469,
+      "source_parameters": "||",
+      "rust_owner": "free",
+      "rust_function": "current_pointer_device_states",
+      "status": "translated",
+      "v_symbols": [
+        "current_pointer_device_states"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2479,
+      "source_parameters": "|info|",
+      "rust_owner": "free",
+      "rust_function": "current_pointer_device_states",
+      "status": "translated",
+      "v_symbols": [
+        "current_pointer_device_states"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2480,
+      "source_parameters": "|info|",
+      "rust_owner": "free",
+      "rust_function": "current_pointer_device_states",
+      "status": "translated",
+      "v_symbols": [
+        "current_pointer_device_states"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2484,
+      "source_parameters": "|class|",
+      "rust_owner": "free",
+      "rust_function": "current_pointer_device_states",
+      "status": "translated",
+      "v_symbols": [
+        "current_pointer_device_states"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2489,
+      "source_parameters": "|state|",
+      "rust_owner": "free",
+      "rust_function": "current_pointer_device_states",
+      "status": "translated",
+      "v_symbols": [
+        "current_pointer_device_states"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2490,
+      "source_parameters": "|state|",
+      "rust_owner": "free",
+      "rust_function": "current_pointer_device_states",
+      "status": "translated",
+      "v_symbols": [
+        "current_pointer_device_states"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2493,
+      "source_parameters": "|data|",
+      "rust_owner": "free",
+      "rust_function": "current_pointer_device_states",
+      "status": "translated",
+      "v_symbols": [
+        "current_pointer_device_states"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2494,
+      "source_parameters": "|data|",
+      "rust_owner": "free",
+      "rust_function": "current_pointer_device_states",
+      "status": "translated",
+      "v_symbols": [
+        "current_pointer_device_states"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2497,
+      "source_parameters": "|data|",
+      "rust_owner": "free",
+      "rust_function": "current_pointer_device_states",
+      "status": "translated",
+      "v_symbols": [
+        "current_pointer_device_states"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2498,
+      "source_parameters": "|data|",
+      "rust_owner": "free",
+      "rust_function": "current_pointer_device_states",
+      "status": "translated",
+      "v_symbols": [
+        "current_pointer_device_states"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2530,
+      "source_parameters": "|state|",
+      "rust_owner": "free",
+      "rust_function": "scroll_data_to_axis_state",
+      "status": "translated",
+      "v_symbols": [
+        "scroll_data_to_axis_state"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2539,
+      "source_parameters": "|(_, device_state)|",
+      "rust_owner": "free",
+      "rust_function": "reset_all_pointer_device_scroll_positions",
+      "status": "translated",
+      "v_symbols": [
+        "reset_all_pointer_device_scroll_positions"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2570,
+      "source_parameters": "|old_scroll|",
+      "rust_owner": "free",
+      "rust_function": "get_axis_scroll_delta_and_update_state",
+      "status": "translated",
+      "v_symbols": [
+        "get_axis_scroll_delta_and_update_state",
+        "valuator_axis_index"
+      ],
+      "v_files": [
+        "x11client/algorithms.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    },
+    {
+      "source_line": 2631,
+      "source_parameters": "|var|",
+      "rust_owner": "free",
+      "rust_function": "get_scale_factor",
+      "status": "translated",
+      "v_symbols": [
+        "get_scale_factor",
+        "display_f32"
+      ],
+      "v_files": [
+        "x11client/algorithms.v",
+        "x11client/derives.v"
+      ],
+      "capture_ownership": "Immediate Rust closure lowered to the enclosing V control flow; owned outgoing values are cloned and temporary owners are scoped."
+    }
+  ],
+  "derives": [
+    {
+      "source_line": 124,
+      "status": "translated",
+      "v_symbols": [
+        "event_handler_error_debug"
+      ],
+      "v_files": [
+        "x11client/ownership.v"
+      ],
+      "semantics": "Default initializes the source fields; Clone retains the exact Arc/Weak identity; Debug emits source variant/field names and ordering, with native dependency Debug leaves where necessary."
+    },
+    {
+      "source_line": 154,
+      "status": "translated",
+      "v_symbols": [
+        "default_xdnd",
+        "xdnd_debug"
+      ],
+      "v_files": [
+        "x11client/derives.v"
+      ],
+      "semantics": "Default initializes the source fields; Clone retains the exact Arc/Weak identity; Debug emits source variant/field names and ordering, with native dependency Debug leaves where necessary."
+    },
+    {
+      "source_line": 162,
+      "status": "translated",
+      "v_symbols": [
+        "pointer_device_state_debug"
+      ],
+      "v_files": [
+        "x11client/derives.v"
+      ],
+      "semantics": "Default initializes the source fields; Clone retains the exact Arc/Weak identity; Debug emits source variant/field names and ordering, with native dependency Debug leaves where necessary."
+    },
+    {
+      "source_line": 168,
+      "status": "translated",
+      "v_symbols": [
+        "default_scroll_axis_state",
+        "scroll_axis_state_debug",
+        "debug_f32"
+      ],
+      "v_files": [
+        "x11client/derives.v"
+      ],
+      "semantics": "Default initializes the source fields; Clone retains the exact Arc/Weak identity; Debug emits source variant/field names and ordering, with native dependency Debug leaves where necessary."
+    },
+    {
+      "source_line": 244,
+      "status": "translated",
+      "v_symbols": [
+        "clone_weak_client",
+        "WeakClient.clone"
+      ],
+      "v_files": [
+        "x11client/ownership.v"
+      ],
+      "semantics": "Default initializes the source fields; Clone retains the exact Arc/Weak identity; Debug emits source variant/field names and ordering, with native dependency Debug leaves where necessary."
+    },
+    {
+      "source_line": 567,
+      "status": "translated",
+      "v_symbols": [
+        "clone_client",
+        "Client.clone"
+      ],
+      "v_files": [
+        "x11client/ownership.v"
+      ],
+      "semantics": "Default initializes the source fields; Clone retains the exact Arc/Weak identity; Debug emits source variant/field names and ordering, with native dependency Debug leaves where necessary."
+    }
+  ],
+  "async_blocks": [],
+  "support_symbols": [
+    "example_summary",
+    "xim_handles",
+    "new_native",
+    "clone_native",
+    "Native.clone",
+    "Native.drop",
+    "NativeResource.drop",
+    "release_resource",
+    "missing_release",
+    "missing_call",
+    "default_log",
+    "default_now",
+    "missing_click_distance",
+    "downgrade_client",
+    "Client.drop",
+    "WeakClient.drop",
+    "ClientCore.drop",
+    "drop_core",
+    "effect",
+    "logged_effect",
+    "release_retained_wrapper",
+    "connection_request",
+    "clone_windows",
+    "window_order",
+    "state_window",
+    "window_effect",
+    "window_input",
+    "window_text",
+    "snapshot",
+    "native_strong_count",
+    "client_strong_count",
+    "logged_debug_effect",
+    "Callback.drop",
+    "drop_callback",
+    "query_context",
+    "acquire_context",
+    "effect_context",
+    "cursor_warning",
+    "EventHandlerError.msg",
+    "EventHandlerError.code"
+  ],
+  "closure_lowering": "Immediate filtering/mapping/builders are local V loops; source/timer/runnable closures are owned Callback values with retained native contexts and WeakClient. The ready identifier future is a value snapshot; native screen capture returns an owning receiver. Native leaves do not replace source-local event ordering, cursor selection, refresh scheduling, compositor/DPI fallback, clipboard cache, XIM handoff or input algorithms.",
+  "ownership_adaptations": {
+    "connection": "Nonclone Connection removes source/refresh registrations, forgets windows outside the state lock, then releases its Client owner. Arc Client clones prolong the connection itself.",
+    "native": "Query factory results retain both original returned owner and all borrowed native argument/Host service owners. Child final release occurs before retained context release. Native ID leases, cookie owners and actual resources are distinct adapter responsibilities.",
+    "options": "Owning optional state is zero-or-one owned arrays. Copy scalar Options are preserved. Public consuming functions clone independent outgoing fields to avoid measured partial-move cleanup defects.",
+    "callbacks": "External executor owns each registered Callback. Each owns connection/loop and WeakClient; common after-runnable is cleared before state release. Timer computes skipped-frame catch-up locally.",
+    "locks": "GPUI input, visibility, refresh and IME callbacks run after releasing state locks at the source-defined callback points."
+  }
+}

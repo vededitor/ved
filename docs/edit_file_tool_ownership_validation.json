@@ -1,0 +1,111 @@
+{
+  "compiler_source_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/home/agent/.codex/skills/remote-skills/.tmp-zed-workspace-2a6752597684/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "columns": [
+        10
+      ],
+      "fixture": "editfiletool/ownership_fixtures/native_move.v.txt",
+      "diagnostic_file": "build/edit_file_tool/ownership/native_move.v",
+      "line": 7,
+      "column": 10,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "0a431ffd8e37b2513ef84b8daf2a7811fa18f2f24d47ca7e1adfd9db1baedb03",
+      "log_sha256": "f20552e0f56a1ce722f645de52bd215f9e22ef60ea680b90ea3f1c6c70e1afbe"
+    },
+    {
+      "columns": [
+        10
+      ],
+      "fixture": "editfiletool/ownership_fixtures/input_move.v.txt",
+      "diagnostic_file": "build/edit_file_tool/ownership/input_move.v",
+      "line": 6,
+      "column": 10,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "0b93df8741c3bf41b38b4d60aa792928788edb1e2317c952517a825990e121a9",
+      "log_sha256": "a39efb2ba78c41d388aa12714c9f4638d6308c54a059e06b3f6c7fa075729087"
+    },
+    {
+      "columns": [
+        34,
+        35
+      ],
+      "fixture": "editfiletool/ownership_fixtures/tool_move.v.txt",
+      "diagnostic_file": "build/edit_file_tool/ownership/tool_move.v",
+      "line": 15,
+      "column": 35,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "b4d48ea1ff5d7a6061643c3fa73b700f508fb76b981ec954de9049e6646e0d5f",
+      "log_sha256": "e8dd83044cf789ae1ec1c5575351fd9c0785a4d59c2f62c26e309e3489bf13e4"
+    },
+    {
+      "columns": [
+        33,
+        34
+      ],
+      "fixture": "editfiletool/ownership_fixtures/task_move.v.txt",
+      "diagnostic_file": "build/edit_file_tool/ownership/task_move.v",
+      "line": 18,
+      "column": 34,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "945c4f47d808d33b3ce3ee2d63a76a23b46bb8cb5e93b2d5c6e3cd1e65209b00",
+      "log_sha256": "15b3ee9befc51f504fe73c377a909c43ba8f6229fa614b7c27292fda726b0ee2"
+    },
+    {
+      "columns": [
+        30
+      ],
+      "fixture": "editfiletool/ownership_fixtures/live_borrow.v.txt",
+      "diagnostic_file": "build/edit_file_tool/ownership/live_borrow.v",
+      "line": 7,
+      "column": 30,
+      "expected": "cannot move .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "1694faf68f94da799cd3206aa4d467033a3d21ab49e9856226ece9e4da346daa",
+      "log_sha256": "36d76d2671795e5fc2566a451c473298fe70581a7f09841d6d732884e91cf0e7"
+    },
+    {
+      "columns": [
+        83
+      ],
+      "fixture": "editfiletool/ownership_fixtures/reassign_borrow.v.txt",
+      "diagnostic_file": "build/edit_file_tool/ownership/reassign_borrow.v",
+      "line": 7,
+      "column": 83,
+      "expected": "cannot assign .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "25763678e081af92c1899c3a2fbae54c6a82773f231acb601eb6922e9e26b3f2",
+      "log_sha256": "619e033379a99205f4a626fd65200207fb40b6b3fa796d6229560c7d03fbbaf8"
+    }
+  ],
+  "positive_control": {
+    "fixture": "editfiletool/ownership_fixtures/positive.v.txt",
+    "binary": "build/edit_file_tool/ownership/positive",
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "editfiletool positive ownership control: 5 acquisitions, 5 final releases; escaped context retained its service",
+    "binary_sha256": "cc99ec8f264a4f7021d44eb058a8feafc238a0235c3e8107ac1a5aca4ecd6aca",
+    "source_sha256": "c5cddbf734fa62e9c5b9ca4348b3561219648370d6e6e58517b27e26ca3c3da0"
+  },
+  "scope": "Actual ownership-mode move/borrow rejection at intended file, line and every reported column, with no unrelated errors. Positive clone/borrow/Arc-Weak/escaped callback-context control."
+}

@@ -1,0 +1,741 @@
+{
+  "source": "crates/gpui_linux/src/linux/x11/client.rs",
+  "comments": [
+    {
+      "source_line": 70,
+      "text": "/// Value for DeviceId parameters which selects all devices.",
+      "marker": "client.rs:L70:C001",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 73,
+      "text": "/// Value for DeviceId parameters which selects all device groups. Events that",
+      "marker": "client.rs:L73:C002",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 74,
+      "text": "/// occur within the group are emitted by the group itself.",
+      "marker": "client.rs:L74:C003",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 75,
+      "text": "///",
+      "marker": "client.rs:L75:C004",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 76,
+      "text": "/// In XInput 2's interface, these are referred to as \"master devices\", but that",
+      "marker": "client.rs:L76:C005",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 77,
+      "text": "/// terminology is both archaic and unclear.",
+      "marker": "client.rs:L77:C006",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 94,
+      "text": "/// Whether the X server is presenting this window. Compositing window",
+      "marker": "client.rs:L94:C007",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 95,
+      "text": "/// managers rarely report `FULLY_OBSCURED`, so under them this is the",
+      "marker": "client.rs:L95:C008",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 96,
+      "text": "/// mapped state alone.",
+      "marker": "client.rs:L96:C009",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 170,
+      "text": "/// Valuator number for looking up this axis's scroll value.",
+      "marker": "client.rs:L170:C010",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 172,
+      "text": "/// Conversion factor from scroll units to lines.",
+      "marker": "client.rs:L172:C011",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 174,
+      "text": "/// Last scroll value for calculating scroll delta.",
+      "marker": "client.rs:L174:C012",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 175,
+      "text": "///",
+      "marker": "client.rs:L175:C013",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 176,
+      "text": "/// This gets set to `None` whenever it might be invalid - when devices change or when window focus changes.",
+      "marker": "client.rs:L176:C014",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 177,
+      "text": "/// The logic errs on the side of invalidating this, since the consequence is just skipping the delta of one scroll event.",
+      "marker": "client.rs:L177:C015",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 178,
+      "text": "/// The consequence of not invalidating it can be large invalid deltas, which are much more user visible.",
+      "marker": "client.rs:L178:C016",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 183,
+      "text": "/// A weak pointer to this state, for event-loop callbacks registered by its methods.",
+      "marker": "client.rs:L183:C017",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 186,
+      "text": "/// Long-lived sources this client registered on the loop, removed when its",
+      "marker": "client.rs:L186:C018",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 187,
+      "text": "/// [`X11Connection`] drops.",
+      "marker": "client.rs:L187:C019",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 189,
+      "text": "/// The environment this connection was made in, without its activation token.",
+      "marker": "client.rs:L189:C020",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 219,
+      "text": "// TODO: Can the other updates to `modifiers` be removed so that this is unnecessary?",
+      "marker": "client.rs:L219:C021",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 220,
+      "text": "// capslock logic was done analog to modifiers",
+      "marker": "client.rs:L220:C022",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 322,
+      "text": "/// A connection to an X server.",
+      "marker": "client.rs:L322:C023",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 323,
+      "text": "///",
+      "marker": "client.rs:L323:C024",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 324,
+      "text": "/// Not `Clone`: dropping it removes the connection's event-loop sources and forgets its windows.",
+      "marker": "client.rs:L324:C025",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 325,
+      "text": "/// The X connection itself closes once the last [`X11Client`] handle is gone.",
+      "marker": "client.rs:L325:C026",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 363,
+      "text": "/// Connects to the X server `environment` names and registers its event sources on",
+      "marker": "client.rs:L363:C027",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 364,
+      "text": "/// `handle`.",
+      "marker": "client.rs:L364:C028",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 365,
+      "text": "///",
+      "marker": "client.rs:L365:C029",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 366,
+      "text": "/// Dropping the connection removes those sources, leaving the loop and `common` usable",
+      "marker": "client.rs:L366:C030",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 367,
+      "text": "/// without X11.",
+      "marker": "client.rs:L367:C031",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 389,
+      "text": "// Announce to X server that XInput up to 2.4 is supported.",
+      "marker": "client.rs:L389:C032",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 390,
+      "text": "// Version 2.4 is needed for gesture events (GesturePinchBegin/Update/End).",
+      "marker": "client.rs:L390:C033",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 391,
+      "text": "// The server responds with the highest version it supports; if < 2.4,",
+      "marker": "client.rs:L391:C034",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 392,
+      "text": "// we must not request gesture event masks in XISelectEvents.",
+      "marker": "client.rs:L392:C035",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 559,
+      "text": "// From here on, `Drop` removes whatever was registered if a later step fails.",
+      "marker": "client.rs:L559:C036",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 579,
+      "text": "// Safety: Safe if xcb::Connection always returns a valid fd",
+      "marker": "client.rs:L579:C037",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 626,
+      "text": "// noop, X11 manages this for us.",
+      "marker": "client.rs:L626:C038",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 629,
+      "text": "// noop, the desktop already folds this into `Xft.dpi`, which",
+      "marker": "client.rs:L629:C039",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 630,
+      "text": "// the scale factor comes from.",
+      "marker": "client.rs:L630:C040",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 638,
+      "text": "// Runnables' requests can read events into xcb's queue, where they don't wake the loop.",
+      "marker": "client.rs:L638:C041",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 666,
+      "text": "// event handlers for new keyboard / remapping refresh the state without using event",
+      "marker": "client.rs:L666:C042",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 667,
+      "text": "// details, this deduplicates them.",
+      "marker": "client.rs:L667:C043",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 702,
+      "text": "// We ignore that last KeyRelease if it's too close to this KeyPress,",
+      "marker": "client.rs:L702:C044",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 703,
+      "text": "// suggesting that it's auto-generated by X11 as a key-repeat event.",
+      "marker": "client.rs:L703:C045",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 788,
+      "text": "// this might happen when xim server crashes on one of the events",
+      "marker": "client.rs:L788:C046",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 789,
+      "text": "// we do lose 1-2 keys when crash happens since there is no reliable way to get that info",
+      "marker": "client.rs:L789:C047",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 790,
+      "text": "// luckily, x11 sends us window not found error when xim server crashes upon further key press",
+      "marker": "client.rs:L790:C048",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 791,
+      "text": "// hence we fall back to handle_event",
+      "marker": "client.rs:L791:C049",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 916,
+      "text": "// window \"x\" button clicked by user",
+      "marker": "client.rs:L916:C050",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 917,
+      "text": "// Rest of the close logic is handled in drop_window()",
+      "marker": "client.rs:L917:C051",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1081,
+      "text": "// Set last scroll values to `None` so that a large delta isn't created if scrolling is done outside the window (the valuator is global)",
+      "marker": "client.rs:L1081:C052",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1292,
+      "text": "// Emulated scroll button presses are sent simultaneously with smooth scrolling XinputMotion events.",
+      "marker": "client.rs:L1292:C053",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1293,
+      "text": "// Since handling those events does the scrolling, they are skipped here.",
+      "marker": "client.rs:L1293:C054",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1346,
+      "text": "// We want to set the cursor to the default arrow",
+      "marker": "client.rs:L1346:C055",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1347,
+      "text": "// when the window is blocked",
+      "marker": "client.rs:L1347:C056",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1412,
+      "text": "// Set last scroll values to `None` so that a large delta isn't created if scrolling is done outside the window (the valuator is global)",
+      "marker": "client.rs:L1412:C057",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1434,
+      "text": "// Temporarily use `state.pointer_device_states` to only store pointers that still have valid scroll values.",
+      "marker": "client.rs:L1434:C058",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1435,
+      "text": "// Any change to a device invalidates its scroll values.",
+      "marker": "client.rs:L1435:C059",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1481,
+      "text": "// scale is in FP16.16 format: divide by 65536 to get the float value",
+      "marker": "client.rs:L1481:C060",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1785,
+      "text": "// Don't clobber the invisible cursor; restore reads back from `cursor_styles`.",
+      "marker": "client.rs:L1785:C061",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1872,
+      "text": "// if the last copy was from this app, return our cached item",
+      "marker": "client.rs:L1872:C062",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1873,
+      "text": "// which has metadata attached.",
+      "marker": "client.rs:L1873:C063",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1923,
+      "text": "// We need to reverse, since _NET_CLIENT_LIST_STACKING has",
+      "marker": "client.rs:L1923:C064",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1924,
+      "text": "// a back-to-front order.",
+      "marker": "client.rs:L1924:C065",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1925,
+      "text": "// See: https://specifications.freedesktop.org/wm-spec/1.3/ar01s03.html",
+      "marker": "client.rs:L1925:C066",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2016,
+      "text": "// Ideally this would be re-queried when the window changes screens, but there",
+      "marker": "client.rs:L2016:C067",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2017,
+      "text": "// doesn't seem to be an efficient / straightforward way to do this. Should also be",
+      "marker": "client.rs:L2017:C068",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2018,
+      "text": "// updated when screen configurations change.",
+      "marker": "client.rs:L2018:C069",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2085,
+      "text": "// Take into account that some frames have been skipped",
+      "marker": "client.rs:L2085:C070",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2176,
+      "text": "// No window to apply the per-window invisible cursor to.",
+      "marker": "client.rs:L2176:C071",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2228,
+      "text": "// Adapted from:",
+      "marker": "client.rs:L2228:C072",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2229,
+      "text": "// https://docs.rs/winit/0.29.11/src/winit/platform_impl/linux/x11/monitor.rs.html#103-111",
+      "marker": "client.rs:L2229:C073",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2241,
+      "text": "/// Applies a mapped/obscured change to the refresh loop and reports the",
+      "marker": "client.rs:L2241:C074",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2242,
+      "text": "/// resulting visibility to the window. Consumes the client borrow because the",
+      "marker": "client.rs:L2242:C075",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2243,
+      "text": "/// visibility callback re-enters GPUI.",
+      "marker": "client.rs:L2243:C076",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2283,
+      "text": "// Method 1: Check for _NET_WM_CM_S{root}",
+      "marker": "client.rs:L2283:C077",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2303,
+      "text": "// Method 2: Check for _NET_WM_CM_OWNER",
+      "marker": "client.rs:L2303:C078",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2322,
+      "text": "// Method 3: Check for _NET_SUPPORTING_WM_CHECK",
+      "marker": "client.rs:L2322:C079",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2462,
+      "text": "/// Recomputes `pointer_device_states` by querying all pointer devices.",
+      "marker": "client.rs:L2462:C080",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2463,
+      "text": "/// When a device is present in `scroll_values_to_preserve`, its value for `ScrollAxisState.scroll_value` is used.",
+      "marker": "client.rs:L2463:C081",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2518,
+      "text": "/// Returns true if the device is a pointer device. Does not include pointer device groups.",
+      "marker": "client.rs:L2518:C082",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2547,
+      "text": "/// Returns the scroll delta for a smooth scrolling motion event, or `None` if no scroll data is present.",
+      "marker": "client.rs:L2547:C083",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2584,
+      "text": "// When shift is held down, vertical scrolling turns into horizontal scrolling.",
+      "marker": "client.rs:L2584:C084",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2678,
+      "text": "// TODO: Use scale factor from XSettings here",
+      "marker": "client.rs:L2678:C085",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2685,
+      "text": "// base dpi",
+      "marker": "client.rs:L2685:C086",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2707,
+      "text": "// for randr <1.5",
+      "marker": "client.rs:L2707:C087",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2710,
+      "text": "// true for active only",
+      "marker": "client.rs:L2710:C088",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2745,
+      "text": "// try primary",
+      "marker": "client.rs:L2745:C089",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2768,
+      "text": "// fallback: full scan",
+      "marker": "client.rs:L2768:C090",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2837,
+      "text": "// pixels per mm",
+      "marker": "client.rs:L2837:C091",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2841,
+      "text": "// e.g. 1.25 = 15/12, 1.5 = 18/12, 1.75 = 21/12, 2.0 = 24/12",
+      "marker": "client.rs:L2841:C092",
+      "v_files": [
+        "x11client/source_comments.v"
+      ]
+    }
+  ]
+}

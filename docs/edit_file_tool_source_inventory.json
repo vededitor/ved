@@ -1,0 +1,229 @@
+{
+  "file": "crates/agent/src/tools/edit_file_tool.rs",
+  "production_last_line": 3302,
+  "functions": [
+    {
+      "rust_owner": "impl EditFileTool",
+      "rust_name": "new",
+      "source_line": 80,
+      "end_line": 94,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditFileTool",
+      "rust_name": "authorize",
+      "source_line": 97,
+      "end_line": 105,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl EditFileTool",
+      "rust_name": "process_streaming_edits",
+      "source_line": 107,
+      "end_line": 221,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentTool for EditFileTool",
+      "rust_name": "supports_input_streaming",
+      "source_line": 230,
+      "end_line": 232,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentTool for EditFileTool",
+      "rust_name": "kind",
+      "source_line": 234,
+      "end_line": 236,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentTool for EditFileTool",
+      "rust_name": "initial_title",
+      "source_line": 238,
+      "end_line": 256,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentTool for EditFileTool",
+      "rust_name": "run",
+      "source_line": 258,
+      "end_line": 273,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentTool for EditFileTool",
+      "rust_name": "replay",
+      "source_line": 275,
+      "end_line": 283,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// This is a tool for applying edits to an existing file.",
+      "line": 24
+    },
+    {
+      "text": "///",
+      "line": 25
+    },
+    {
+      "text": "/// Before using this tool, use the `read_file` tool to understand the file's contents and context.",
+      "line": 26
+    },
+    {
+      "text": "/// To create a new file or overwrite an existing one with completely new contents, use the `write_file` tool instead.",
+      "line": 27
+    },
+    {
+      "text": "///",
+      "line": 28
+    },
+    {
+      "text": "/// The only supported path outside the project is `~/.agents/skills` or a descendant, for global agent skills.",
+      "line": 29
+    },
+    {
+      "text": "///",
+      "line": 30
+    },
+    {
+      "text": "/// `read_file` prefixes each line of its output with a line number right-aligned in a",
+      "line": 31
+    },
+    {
+      "text": "/// 6-character field followed by a single tab, then the line's actual content. When you",
+      "line": 32
+    },
+    {
+      "text": "/// derive `old_text` or `new_text` from that output, strip this prefix and keep only what",
+      "line": 33
+    },
+    {
+      "text": "/// comes after the tab, preserving the original indentation (tabs and spaces) exactly.",
+      "line": 34
+    },
+    {
+      "text": "/// Never include any part of the line number prefix in `old_text` or `new_text`.",
+      "line": 35
+    },
+    {
+      "text": "/// The full path of the file to edit in the project.",
+      "line": 38
+    },
+    {
+      "text": "///",
+      "line": 39
+    },
+    {
+      "text": "/// WARNING: When specifying which file path need changing, you MUST start each path with one of the project's root directories, unless it's a global agent skill under `~/.agents/skills`.",
+      "line": 40
+    },
+    {
+      "text": "///",
+      "line": 41
+    },
+    {
+      "text": "/// The following examples assume we have two root directories in the project:",
+      "line": 42
+    },
+    {
+      "text": "/// - /a/b/backend",
+      "line": 43
+    },
+    {
+      "text": "/// - /c/d/frontend",
+      "line": 44
+    },
+    {
+      "text": "///",
+      "line": 45
+    },
+    {
+      "text": "/// <example>",
+      "line": 46
+    },
+    {
+      "text": "/// `backend/src/main.rs`",
+      "line": 47
+    },
+    {
+      "text": "///",
+      "line": 48
+    },
+    {
+      "text": "/// Notice how the file path starts with `backend`. Without that, the path would be ambiguous and the call would fail!",
+      "line": 49
+    },
+    {
+      "text": "/// </example>",
+      "line": 50
+    },
+    {
+      "text": "///",
+      "line": 51
+    },
+    {
+      "text": "/// <example>",
+      "line": 52
+    },
+    {
+      "text": "/// `frontend/db.js`",
+      "line": 53
+    },
+    {
+      "text": "/// </example>",
+      "line": 54
+    },
+    {
+      "text": "///",
+      "line": 55
+    },
+    {
+      "text": "/// <example>",
+      "line": 56
+    },
+    {
+      "text": "/// To edit a global agent skill file, you may provide a path under `~/.agents/skills`, such as `~/.agents/skills/my-skill/SKILL.md`.",
+      "line": 57
+    },
+    {
+      "text": "/// </example>",
+      "line": 58
+    },
+    {
+      "text": "/// List of edit operations to apply sequentially.",
+      "line": 61
+    },
+    {
+      "text": "/// Each edit finds `old_text` in the file and replaces it with `new_text`.",
+      "line": 62
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 285
+    }
+  ],
+  "production_lines": 285,
+  "production_bytes": 11439,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 286,
+      "end_line": 3302
+    }
+  ]
+}

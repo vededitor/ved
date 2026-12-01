@@ -1,0 +1,12 @@
+module main
+
+import terminalelement
+
+fn release(_ u64) {}
+fn consume(value terminalelement.TerminalInputHandler) { println(value.terminal_view.id) }
+fn main() {
+ owner := terminalelement.new_native(1,release)
+ handler := terminalelement.TerminalInputHandler{terminal_view:owner.clone(),workspace:terminalelement.downgrade_native(&owner),host:terminalelement.Host{owner:owner.clone()}}
+ consume(handler)
+ println(handler.terminal_view.id) // expected ownership error
+}

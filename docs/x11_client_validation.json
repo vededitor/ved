@@ -1,0 +1,119 @@
+{
+  "module": "x11client",
+  "rank": 82,
+  "status": "passed",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "ownership_document_sha256": "a4529731125578331ba9428c4a22691b96b7f1a70f6bd4c8292948a717bbf1fd",
+  "coverage": {
+    "production_bodies": 79,
+    "production_declarations": 0,
+    "comments": 92,
+    "macros": 47,
+    "closures": 81,
+    "derives": 6,
+    "separate_async_blocks": 0,
+    "production_lines": [
+      1,
+      2902
+    ],
+    "excluded_inline_test_lines": [
+      2903,
+      3221
+    ]
+  },
+  "native_build": {
+    "path": "build/libx11client.so",
+    "sha256": "cbe5f9bb72ffb345a7601598c9b679989a7afc3aa6800a65788747f76f9bd18f",
+    "mapped_v_symbols": 131,
+    "missing_mapped_symbols": [],
+    "interface_signatures_verified": [],
+    "all_mapped_symbols_and_signatures": 131,
+    "symbol_scope": "All recursively mapped concrete V functions, macro/closure/derive lowerings and concrete interface forwarding methods. The two bodyless interface signatures are verified as declarations separately; they have no standalone native function symbol.",
+    "defined_module_symbols": 173
+  },
+  "explicit_production_and_support_symbols": 171,
+  "behavior": {
+    "tests": 15,
+    "scenarios": 16,
+    "native_acquisitions": 175,
+    "native_final_releases": 175,
+    "binary": "build/integration_82_84_86/independent_x11client_behavior",
+    "binary_sha256": "8a0f9e9e6d293b21fe65ed9012fed5a079b9af3c45fd3117c27a3221353df096",
+    "exit_code": 0,
+    "output": "test_math_scroll_and_dpi\nnative acquisitions=0 final_releases=0\ntest_event_coalescing\nnative acquisitions=11 final_releases=11\ntest_input_and_unlocked_callbacks\nnative acquisitions=11 final_releases=11\ntest_clipboard_and_stacking\nnative acquisitions=11 final_releases=11\ntest_xim_callback_before_error_fallback\nnative acquisitions=14 final_releases=14\ntest_connection_registration_and_rollback\nnative acquisitions=16 final_releases=16\nnative acquisitions=15 final_releases=15\ntest_native_result_retains_service_and_connection\nnative acquisitions=12 final_releases=12\ntest_cursor_hide_restore_and_failed_cache\nnative acquisitions=14 final_releases=14\ntest_scale_and_compositor_branches\nnative acquisitions=7 final_releases=7\ntest_pointer_requery_and_last_class_precedence\nnative acquisitions=2 final_releases=2\ntest_refresh_visibility_and_expose_rules\nnative acquisitions=13 final_releases=13\ntest_silent_ime_errors_and_debug_clipboard_errors\nnative acquisitions=13 final_releases=13\ntest_drag_selection_and_rust_line_boundaries\nnative acquisitions=11 final_releases=11\ntest_full_sibling_payloads_survive_round_trip\nnative acquisitions=14 final_releases=14\ntest_dead_callback_weak_upgrade_and_retained_context\nnative acquisitions=11 final_releases=11\nRefreshing every 16ms\n",
+    "runtime_ownership_diagnostic": false,
+    "log": "build/integration_82_84_86/x11client_behavior_run.log",
+    "log_sha256": "c96512c01cb9eaa66b6c7113076ec7d6eb39dce672cc17fbed048a7d9023d43e"
+  },
+  "asan": {
+    "tests": 15,
+    "scenarios": 16,
+    "native_acquisitions": 175,
+    "native_final_releases": 175,
+    "binary": "build/integration_82_84_86/independent_x11client_asan",
+    "binary_sha256": "13b135ca97514768bb4d252134f9fb9a3f901876763ec89a6b1b3ac4583d0b3d",
+    "exit_code": 0,
+    "output": "test_math_scroll_and_dpi\nnative acquisitions=0 final_releases=0\ntest_event_coalescing\nnative acquisitions=11 final_releases=11\ntest_input_and_unlocked_callbacks\nnative acquisitions=11 final_releases=11\ntest_clipboard_and_stacking\nnative acquisitions=11 final_releases=11\ntest_xim_callback_before_error_fallback\nnative acquisitions=14 final_releases=14\ntest_connection_registration_and_rollback\nnative acquisitions=16 final_releases=16\nnative acquisitions=15 final_releases=15\ntest_native_result_retains_service_and_connection\nnative acquisitions=12 final_releases=12\ntest_cursor_hide_restore_and_failed_cache\nnative acquisitions=14 final_releases=14\ntest_scale_and_compositor_branches\nnative acquisitions=7 final_releases=7\ntest_pointer_requery_and_last_class_precedence\nnative acquisitions=2 final_releases=2\ntest_refresh_visibility_and_expose_rules\nnative acquisitions=13 final_releases=13\ntest_silent_ime_errors_and_debug_clipboard_errors\nnative acquisitions=13 final_releases=13\ntest_drag_selection_and_rust_line_boundaries\nnative acquisitions=11 final_releases=11\ntest_full_sibling_payloads_survive_round_trip\nnative acquisitions=14 final_releases=14\ntest_dead_callback_weak_upgrade_and_retained_context\nnative acquisitions=11 final_releases=11\nRefreshing every 16ms\n",
+    "runtime_ownership_diagnostic": false,
+    "log": "build/integration_82_84_86/x11client_asan_run.log",
+    "log_sha256": "c96512c01cb9eaa66b6c7113076ec7d6eb39dce672cc17fbed048a7d9023d43e",
+    "options": "detect_leaks=0:halt_on_error=1",
+    "invalid_access_and_free_only": true
+  },
+  "ownership": {
+    "negative_checks": 8,
+    "positive_checks": 1,
+    "record": "docs/x11_client_ownership_validation.json",
+    "positive_runtime": {
+      "binary": "build/x11_client/ownership/borrow_clone_positive",
+      "binary_sha256": "7f241758c2f38f54d0117d562b04fb7dee1507ffada6dae23e6b780da29e9e75",
+      "exit_code": 0,
+      "output": "positive ownership: two native acquisitions, two final releases; parent retained; expired weak rejected\n",
+      "runtime_ownership_diagnostic": false,
+      "log": "build/integration_82_84_86/x11client_positive_run.log",
+      "log_sha256": "013aeec4bd8436b20fc735c0d91e88e4fae65ab53ff7a870e1b790c2b1030581"
+    }
+  },
+  "source_and_script_sha256": {
+    "examples/x11client/main.v": "899ea779fbb06ea110005f5581925c0d2f5f843cede48206f4ee3403cee26542",
+    "scripts/check_x11_client_ownership.sh": "9d871cb23e61b9dd8ba1c897d7190504df1a286c6245c84da43dbaba1de13c68",
+    "scripts/record_x11_client_translation.py": "de91e78f985fd5c4252da8f143a11a1f3ff7132225086d8cb21fadf7fc622244",
+    "scripts/test_x11_client.sh": "58bb77eb9c756d02833b47a4ea7edfc5441e7dcc9a1fc147b7fedddc86880d5b",
+    "x11client/algorithms.v": "63ea5e9f2a9afb7fa7290ecb145cc1bb85916cd1b337bd5f0b28a2a184a879d4",
+    "x11client/behavior_test.v": "ff69410d430ea102d61c25d4dd877994566e912f543b1e6cd125e09e78d10420",
+    "x11client/connection.v": "735feb4b9c2c9b860e8ef72f53ba6dbd7dadf000166ead2d9a079f04c6d74c0f",
+    "x11client/derives.v": "0301b643434c279e1caedbc5611b5f82039b79e806da46d67650fb76c686bef8",
+    "x11client/events.v": "223338012c2c3955f94b5338517e8fee5d77087efd78ee8ff61b8517bffb3ebb",
+    "x11client/example.v": "03a2edaf65812f7828cc52be2fd7efdf0d6b1e5143119bae5f9c2250e2bcc5c8",
+    "x11client/ime.v": "d248d590c81fa1c2e0706476ae87788462763faca95c8036c135938851230a5a",
+    "x11client/input.v": "727544ab0dd2d80dd86206dad84262e8771af3492e57594107109d75bf170980",
+    "x11client/ownership.v": "a78a25a8d517df37b413f684210ba91defd30ea12eaadde936327d260c8800fd",
+    "x11client/protocol.v": "89fa4a42375e25aa972b68538c66c61b32710a7f0a3280ad04c8b4fc094a8ec7",
+    "x11client/source_comments.v": "6d4c9f0864ee1bcf48ca45f6d0d20c9cc1624bf4f26e0c91f3732d2d96791fec",
+    "x11client/types.v": "c694924b9a79939ff19f8ada16782eaedf225526993172a5c3ad8b44c56869b2",
+    "x11client/windows.v": "4eb0d7a7ff3f8520945ae4ef6f327cfa904f3d83577366431ba62bc33abbc5e4"
+  },
+  "ownership_fixture_sha256": {
+    "build/x11_client/ownership/borrow_clone_positive.v": "78330fec12ac18722afcae5cb64b091d6dcc5f1a6479184c7b5e05267228e314",
+    "build/x11_client/ownership/borrow_prevents_move.v": "e0b01b33678cca69a7ff15831da08cd567de497ea39c2355e44cc08fec102574",
+    "build/x11_client/ownership/callback_recursive_ownership.v": "485dd10f4575d778e5f14829a87749d7207b6fc75db531e52d68cc64289d5ba9",
+    "build/x11_client/ownership/client_use_after_move.v": "d100547dd3d59ccbb1c96f2e78a7d018c1658bef5196db56488ff2ab1897a351",
+    "build/x11_client/ownership/clipboard_payload_move.v": "1bc1723234c72f8367f4613bf4d084e490a3d20408c233a82d526056aaf26d61",
+    "build/x11_client/ownership/connection_is_linear.v": "1f9fa4959075d73bd53ef81b25dba471423942ebce7cecae0d40a25e0c5b23a9",
+    "build/x11_client/ownership/native_use_after_move.v": "fa1dedee4255bc22c4939baabebdbe2a49aaac31d17c01d950d18be22050d170",
+    "build/x11_client/ownership/weak_capture_use_after_move.v": "343bd7cf7e36c00cd68400b88a74ff986de93a35a6c055c6db945011840f7b7a",
+    "build/x11_client/ownership/window_params_move.v": "a645e05fefb9596c626d0f6f118b985ecbe579dd696aeccb25c873a9bfaf0d95"
+  },
+  "independent_evidence": [
+    "build/integration_82_84_86/independent_x11_runtime.json",
+    "build/integration_82_84_86/combined_build_result.json",
+    "build/integration_82_84_86/frozen_runtime_results.json",
+    "build/integration_82_84_86/pinned_source_audit.log"
+  ],
+  "superseded_evidence": {
+    "build/x11_client/asan_gate.log": "Historical diagnostic before the ordinary fixture-string and owning map.values lowerings; superseded by the current-source independent ASan run."
+  },
+  "last_changes": "Final changes preserve exact Rust Display/Debug boundaries, source callback error policy, nanosecond clocks, native collection order, and parent-owning callbacks. No source/script changes after root independent verification."
+}

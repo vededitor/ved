@@ -1,0 +1,7 @@
+module main
+import editfiletool
+fn main() {
+	input := editfiletool.Input{ path: 'root/file'.to_owned(), edits: [editfiletool.Edit{ old_text: 'a', new_text: 'b' }] }
+	editfiletool.consume_input(input)
+	println(input.path) // expected ownership error
+}

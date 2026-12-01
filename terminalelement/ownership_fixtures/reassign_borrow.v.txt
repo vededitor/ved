@@ -1,0 +1,11 @@
+module main
+
+import terminalelement
+
+fn release(_ u64) {}
+fn main() {
+ mut owner := terminalelement.new_native(1,release)
+ borrowed := &owner
+ owner = terminalelement.new_native(2,release) // expected ownership error
+ println(borrowed.id)
+}

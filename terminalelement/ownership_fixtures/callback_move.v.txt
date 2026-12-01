@@ -1,0 +1,11 @@
+module main
+
+import terminalelement
+
+fn release(_ u64) {}
+fn consume(value terminalelement.Callback) { println(value.kind) }
+fn main() {
+ callback := terminalelement.Callback{host:terminalelement.Host{owner:terminalelement.new_native(1,release)}}
+ consume(callback)
+ println(callback.kind) // expected ownership error
+}

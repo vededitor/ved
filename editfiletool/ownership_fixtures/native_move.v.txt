@@ -1,0 +1,8 @@
+module main
+import editfiletool
+fn release(_ u64) {}
+fn main() {
+	owner := editfiletool.new_native(1, .project, release)
+	editfiletool.consume_native(owner)
+	println(owner.id) // expected ownership error
+}

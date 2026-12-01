@@ -1,0 +1,383 @@
+{
+  "source": "crates/agent/src/tools/edit_file_tool.rs",
+  "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "editfiletool",
+  "functions": [
+    {
+      "rust_owner": "impl EditFileTool",
+      "rust_name": "new",
+      "source_line": 80,
+      "end_line": 94,
+      "status": "translated",
+      "v_symbols": [
+        "new_tool"
+      ],
+      "v_files": [
+        "editfiletool/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl EditFileTool",
+      "rust_name": "authorize",
+      "source_line": 97,
+      "end_line": 105,
+      "status": "excluded_test",
+      "reason": "Explicit #[cfg(test)] authorize helper; trailing inline test module excluded independently.",
+      "v_symbols": [],
+      "v_files": []
+    },
+    {
+      "rust_owner": "impl EditFileTool",
+      "rust_name": "process_streaming_edits",
+      "source_line": 107,
+      "end_line": 221,
+      "status": "translated",
+      "v_symbols": [
+        "process_streaming_edits",
+        "select_next",
+        "await_request",
+        "poll_receiver",
+        "accept_payload",
+        "accept_partial",
+        "process_partial",
+        "create_session",
+        "session_path",
+        "finalize_session",
+        "fail_stream",
+        "drop_stream_frame",
+        "log_error"
+      ],
+      "v_files": [
+        "editfiletool/edit_file_tool.v"
+      ]
+    },
+    {
+      "rust_owner": "impl AgentTool for EditFileTool",
+      "rust_name": "supports_input_streaming",
+      "source_line": 230,
+      "end_line": 232,
+      "status": "translated",
+      "v_symbols": [
+        "supports_input_streaming"
+      ],
+      "v_files": [
+        "editfiletool/edit_file_tool.v"
+      ]
+    },
+    {
+      "rust_owner": "impl AgentTool for EditFileTool",
+      "rust_name": "kind",
+      "source_line": 234,
+      "end_line": 236,
+      "status": "translated",
+      "v_symbols": [
+        "kind"
+      ],
+      "v_files": [
+        "editfiletool/edit_file_tool.v"
+      ]
+    },
+    {
+      "rust_owner": "impl AgentTool for EditFileTool",
+      "rust_name": "initial_title",
+      "source_line": 238,
+      "end_line": 256,
+      "status": "translated",
+      "v_symbols": [
+        "initial_title",
+        "partial_path",
+        "title_from_path",
+        "rust_trim",
+        "rust_whitespace"
+      ],
+      "v_files": [
+        "editfiletool/edit_file_tool.v"
+      ]
+    },
+    {
+      "rust_owner": "impl AgentTool for EditFileTool",
+      "rust_name": "run",
+      "source_line": 258,
+      "end_line": 273,
+      "status": "translated",
+      "v_symbols": [
+        "run",
+        "poll_run",
+        "process_streaming_edits",
+        "validate_output"
+      ],
+      "v_files": [
+        "editfiletool/edit_file_tool.v"
+      ]
+    },
+    {
+      "rust_owner": "impl AgentTool for EditFileTool",
+      "rust_name": "replay",
+      "source_line": 275,
+      "end_line": 283,
+      "status": "translated",
+      "v_symbols": [
+        "replay",
+        "validate_output"
+      ],
+      "v_files": [
+        "editfiletool/edit_file_tool.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 117,
+      "rust_name": "futures::select!",
+      "status": "translated",
+      "v_symbols": [
+        "select_next",
+        "await_request",
+        "poll_receiver",
+        "accept_payload"
+      ],
+      "v_files": [
+        "editfiletool/edit_file_tool.v"
+      ]
+    },
+    {
+      "source_line": 144,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "log_error"
+      ],
+      "v_files": [
+        "editfiletool/edit_file_tool.v"
+      ]
+    },
+    {
+      "source_line": 156,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "log_error"
+      ],
+      "v_files": [
+        "editfiletool/edit_file_tool.v"
+      ]
+    },
+    {
+      "source_line": 177,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "log_error"
+      ],
+      "v_files": [
+        "editfiletool/edit_file_tool.v"
+      ]
+    },
+    {
+      "source_line": 189,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "log_error"
+      ],
+      "v_files": [
+        "editfiletool/edit_file_tool.v"
+      ]
+    },
+    {
+      "source_line": 198,
+      "rust_name": "log::error!",
+      "status": "translated",
+      "v_symbols": [
+        "log_error"
+      ],
+      "v_files": [
+        "editfiletool/edit_file_tool.v"
+      ]
+    }
+  ],
+  "closures": [
+    {
+      "source_line": 251,
+      "source_parameters": "|partial|",
+      "status": "translated",
+      "ownership": "Borrows PartialInput for the synchronous selector call and returns an independently cloned optional path.",
+      "v_symbols": [
+        "partial_path",
+        "initial_title"
+      ],
+      "v_files": [
+        "editfiletool/edit_file_tool.v"
+      ]
+    },
+    {
+      "source_line": 264,
+      "source_parameters": "|cx: &mut AsyncApp|",
+      "status": "translated",
+      "async_move": true,
+      "ownership": "run consumes Tool (Arc context), input stream and event stream into Task. poll_run retains all captures through process_streaming_edits and the subsequent run_session await. Drop releases receivers and sessions before captures and Host callback service parents.",
+      "v_symbols": [
+        "run",
+        "poll_run",
+        "await_request",
+        "drop_task"
+      ],
+      "v_files": [
+        "editfiletool/edit_file_tool.v",
+        "editfiletool/ownership.v"
+      ]
+    }
+  ],
+  "derives": [
+    {
+      "source_line": 36,
+      "rust_type": "EditFileToolInput",
+      "traits": [
+        "Clone",
+        "Debug",
+        "Serialize",
+        "Deserialize",
+        "JsonSchema"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "input_clone",
+        "input_debug",
+        "input_debug_pretty",
+        "input_serialize",
+        "input_deserialize",
+        "input_deserialize_value",
+        "input_from_value",
+        "input_schema",
+        "full_edits",
+        "edit_from_value",
+        "maybe_stringified_edits",
+        "debug_string",
+        "debug_path",
+        "decode_json",
+        "json_object",
+        "required_field",
+        "string_value",
+        "clone_json",
+        "reject_duplicate_fields",
+        "pretty_edit",
+        "pretty_sequence",
+        "debug_indent"
+      ],
+      "v_files": [
+        "editfiletool/debug.v",
+        "editfiletool/schema.v",
+        "editfiletool/serialization.v"
+      ]
+    },
+    {
+      "source_line": 67,
+      "rust_type": "EditFileToolPartialInput",
+      "traits": [
+        "Clone",
+        "Default",
+        "Debug",
+        "Deserialize"
+      ],
+      "status": "translated",
+      "v_symbols": [
+        "partial_clone",
+        "partial_default",
+        "partial_debug",
+        "partial_debug_pretty",
+        "partial_deserialize",
+        "partial_deserialize_direct",
+        "partial_from_value",
+        "partial_edits",
+        "partial_edit_from_value",
+        "maybe_stringified_partial_edits",
+        "debug_optional",
+        "optional_string",
+        "optional_string_value",
+        "pretty_optional",
+        "pretty_partial_edit"
+      ],
+      "v_files": [
+        "editfiletool/debug.v",
+        "editfiletool/serialization.v"
+      ]
+    }
+  ],
+  "async_blocks": [],
+  "native_ownership": {
+    "v_symbols": [
+      "new_native",
+      "native_count",
+      "downgrade_native",
+      "upgrade_native",
+      "retain_native",
+      "retain_weak",
+      "validate_host",
+      "context_snapshot",
+      "tool_count",
+      "new_shared_text",
+      "shared_text",
+      "shared_text_count",
+      "release_native",
+      "drop_native",
+      "drop_weak",
+      "drop_context",
+      "drop_task",
+      "retain_reply",
+      "call",
+      "missing_request",
+      "missing_poll",
+      "NativeResource.drop",
+      "Native.drop",
+      "WeakNative.drop",
+      "Context.drop",
+      "Task.drop"
+    ],
+    "v_files": [
+      "editfiletool/ownership.v"
+    ]
+  },
+  "serde_attributes": [
+    {
+      "source_line": 63,
+      "behavior": "edits accepts a JSON array or a string containing one JSON array; fallback decoding occurs exactly once.",
+      "v_symbols": [
+        "maybe_stringified_edits"
+      ],
+      "v_files": [
+        "editfiletool/serialization.v"
+      ]
+    },
+    {
+      "source_line": 69,
+      "behavior": "Missing or null path defaults to None.",
+      "v_symbols": [
+        "optional_string",
+        "partial_default"
+      ],
+      "v_files": [
+        "editfiletool/serialization.v"
+      ]
+    },
+    {
+      "source_line": 71,
+      "behavior": "Missing, null and stringified null edits are None; arrays and stringified arrays preserve partial old/new field presence.",
+      "v_symbols": [
+        "maybe_stringified_partial_edits",
+        "partial_default"
+      ],
+      "v_files": [
+        "editfiletool/serialization.v"
+      ]
+    }
+  ],
+  "ownership_adaptations": {
+    "ownership_mode": "Actual V -ownership with recursively inferred owning aggregates; Native and WeakNative use sync.arc Arc/Weak, with explicit Drop and mandatory Host context ownership unless explicitly static.",
+    "callbacks": "new_tool attaches service parents to stored captures; context snapshots, sessions and receivers retain callback contexts independently of their dispatch IDs. Child release precedes parent service release.",
+    "options": "Presence booleans plus independently owned values and zero-or-one owner arrays replace owning Option storage. Missing and present-empty are distinct.",
+    "async": "Explicit foreground Task phases preserve ready continuation order and all pending awaits. Only select_next selects cancellation; simultaneous-ready winner is supplied by an unbiased native futures::select! leaf. An unselected input is not consumed.",
+    "source_boundaries": "Permission/project/buffer edit/save/diff work remains in the missing sibling EditSession service. The V module preserves its call order, arguments, ownership and every local branch. Missing adapters return explicit errors.",
+    "standard_library": "JSON grammar is json2 with local serde shape/default/stringified rules. Rust String Debug and native PathBuf/OsStr Debug are separate exact typed standard-library leaves. Native paths preserve platform bytes; serialization rejects non-UTF-8 paths. Unicode White_Space trimming is local.",
+    "schema": "Typed Schema records the exact JsonSchema graph and all input/field descriptions; downstream schema generator chooses draft/reference presentation."
+  }
+}

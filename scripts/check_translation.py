@@ -494,5 +494,11 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('randomizedelementtree','randomized_element_tree','randomized_element_tree.rs',206,2979,minimum_macros=7),
         check('remoteservers','remote_servers_translation_map.json','remote_servers_source_inventory.json',expected_production_count=92),
         check_ranked_comments_and_macros('remoteservers','remote_servers','remote_servers.rs',38,3152,minimum_macros=32,production_sections=[{'start_line': 1, 'end_line': 3116}, {'start_line': 3152, 'end_line': 3152}]),
+        check('x11client','x11_client_translation_map.json','x11_client_source_inventory.json',expected_production_count=79),
+        check_ranked_comments_and_macros('x11client','x11_client','client.rs',92,2902,minimum_macros=47),
+        check('editfiletool','edit_file_tool_translation_map.json','edit_file_tool_source_inventory.json',expected_production_count=7),
+        check_ranked_comments_and_macros('editfiletool','edit_file_tool','edit_file_tool.rs',35,285,minimum_macros=6),
+        check('terminalelement','terminal_element_translation_map.json','terminal_element_source_inventory.json',expected_production_count=61),
+        check_ranked_comments_and_macros('terminalelement','terminal_element','terminal_element.rs',163,2019,minimum_macros=8),
     ]
     sys.exit(0 if all(results) else 1)

@@ -1,0 +1,169 @@
+{
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "negative_checks": 8,
+  "positive_checks": 1,
+  "cases": [
+    {
+      "case": "native_use_after_move",
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "native_use_after_move.v",
+          "line": 8,
+          "column": 10,
+          "message": "use of moved value: `value`; move occurs because `value` has type `x11client.Native`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "borrow_prevents_move",
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "borrowed",
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "borrow_prevents_move.v",
+          "line": 8,
+          "column": 10,
+          "message": "cannot move `value.resource` because `value` is borrowed by `borrowed`"
+        },
+        {
+          "file": "borrow_prevents_move.v",
+          "line": 8,
+          "column": 10,
+          "message": "cannot move `value` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "client_use_after_move",
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "client_use_after_move.v",
+          "line": 8,
+          "column": 25,
+          "message": "use of moved value: `value`; move occurs because `value` has type `x11client.Client`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "file": "client_use_after_move.v",
+          "line": 8,
+          "column": 24,
+          "message": "use of moved value: `value`; move occurs because `value` has type `x11client.Client`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "connection_is_linear",
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "connection_is_linear.v",
+          "line": 8,
+          "column": 10,
+          "message": "use of moved value: `value`; move occurs because `value` has type `x11client.Connection`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "weak_capture_use_after_move",
+      "exit_code": 1,
+      "expected_line": 9,
+      "expected_diagnostic": "use of moved value",
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "weak_capture_use_after_move.v",
+          "line": 9,
+          "column": 24,
+          "message": "use of moved value: `value`; move occurs because `value` has type `x11client.WeakClient`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        },
+        {
+          "file": "weak_capture_use_after_move.v",
+          "line": 9,
+          "column": 23,
+          "message": "use of moved value: `value`; move occurs because `value` has type `x11client.WeakClient`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "callback_recursive_ownership",
+      "exit_code": 1,
+      "expected_line": 10,
+      "expected_diagnostic": "use of moved value",
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "callback_recursive_ownership.v",
+          "line": 10,
+          "column": 10,
+          "message": "use of moved value: `value`; move occurs because `value` has type `x11client.Callback`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "clipboard_payload_move",
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "clipboard_payload_move.v",
+          "line": 8,
+          "column": 10,
+          "message": "use of moved value: `value`; move occurs because `value` has type `x11client.ClipboardItem`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "window_params_move",
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "passed": true,
+      "diagnostics": [
+        {
+          "file": "window_params_move.v",
+          "line": 8,
+          "column": 10,
+          "message": "use of moved value: `value`; move occurs because `value` has type `x11client.WindowParams`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "borrow_clone_positive",
+      "compiled": true,
+      "executed": true,
+      "passed": true,
+      "native_acquisitions": 2,
+      "native_final_releases": 2,
+      "assertions": [
+        "whole-owner borrow",
+        "explicit clone and consume",
+        "source owner retained",
+        "client shared state final release",
+        "returned child outlives parent scope",
+        "native release context retained",
+        "expired weak upgrade rejected"
+      ]
+    }
+  ]
+}

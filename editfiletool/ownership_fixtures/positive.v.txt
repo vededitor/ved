@@ -1,0 +1,41 @@
+module main
+import editfiletool
+__global releases [16]int
+fn release(id u64) {
+	assert releases[id] == 0
+	if id != 1 { assert releases[1] == 0 }
+	releases[id]++
+}
+fn escaped_context() editfiletool.ContextSnapshot {
+	service := editfiletool.new_native(1, .service, release)
+	host := editfiletool.Host{ owners: [service.clone()], context_id: 1 }
+	project := editfiletool.new_native(2, .project, release)
+	target := editfiletool.new_native(3, .thread, release)
+	weak := editfiletool.downgrade_native(&target)
+	actions := editfiletool.new_native(4, .action_log, release)
+	languages := editfiletool.new_native(5, .language_registry, release)
+	tool := editfiletool.new_tool(project, weak, actions, languages, host) or { panic(err) }
+	copy := tool.clone()
+	assert editfiletool.tool_count(&tool) == 2
+	editfiletool.consume_tool(copy)
+	assert editfiletool.tool_count(&tool) == 1
+	return editfiletool.context_snapshot(&tool)
+}
+fn control() {
+	context := escaped_context()
+	assert releases[1] == 0 && releases[3] == 1
+	assert editfiletool.native_count(&context.project[0]) == 1
+	thread_target := editfiletool.upgrade_native(&context.thread[0])
+	assert thread_target.values.len == 0
+	input := editfiletool.Input{ path: 'root/file'.to_owned() }
+	copy := editfiletool.input_clone(&input)
+	editfiletool.consume_input(copy)
+	assert input.path == 'root/file'
+	borrow := &input
+	assert borrow.path == 'root/file'
+}
+fn main() {
+	control()
+	for id in 1 .. 6 { assert releases[id] == 1 }
+	println('editfiletool positive ownership control: 5 acquisitions, 5 final releases; escaped context retained its service')
+}

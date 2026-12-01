@@ -1,0 +1,1191 @@
+{
+  "source_repository": "https://github.com/zed-industries/zed",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "target_repository": "https://github.com/vlang/zed.v",
+  "base_commit": "03153be22f64c96b4c461b56af874e8ee8b5efa0",
+  "validated_utc": "2026-12-01T00:51:15.194412+00:00",
+  "compiler_record": "docs/ranks_82_84_86_toolchain.json",
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "compiler_source_patches": [],
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "full_module_flags": [
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "totals": {
+    "production_function_bodies": 145,
+    "interface_declarations": 2,
+    "production_function_entries": 147,
+    "production_comments": 290,
+    "production_macro_invocations": 61,
+    "behavior_test_functions": 34,
+    "rejected_ownership_misuse_fixtures": 22,
+    "positive_ownership_controls": 3,
+    "mapped_native_symbols_verified": 377,
+    "closure_mappings": 125,
+    "derive_sites": 14,
+    "async_blocks": 0,
+    "native_acquisitions": 441,
+    "native_final_releases": 441
+  },
+  "modules": [
+    {
+      "rank": 82,
+      "module": "x11client",
+      "rust_source": "crates/gpui_linux/src/linux/x11/client.rs",
+      "rust_sha256": "15f000a62b675faf67cbad749b9a22e1d955155f1fb2ac6c6380fca2beb97a51",
+      "rust_blob_sha": "1a5fc8f1b2ab165f76c0fe304ff0aacfd5dbfdfa",
+      "production_sections": [
+        {
+          "start_line": 1,
+          "end_line": 2902
+        }
+      ],
+      "production_function_bodies": 79,
+      "interface_declarations": 0,
+      "production_function_entries": 79,
+      "production_comments": 92,
+      "production_macro_invocations": 47,
+      "closure_mappings": 81,
+      "derive_sites": 6,
+      "async_blocks": 0,
+      "native_lifetime_counts": {
+        "native_acquisitions": 175,
+        "native_final_releases": 175
+      },
+      "excluded_test_helpers": 0,
+      "license": "Apache-2.0",
+      "license_evidence_blob_sha": "a91818acd0e2a83c17775a7606db663dfb1feee1",
+      "source_inventory": "docs/x11_client_source_inventory.json",
+      "translation_map": "docs/x11_client_translation_map.json",
+      "adapter_guide": "docs/x11_client_adapters.md",
+      "module_validation_record": "docs/x11_client_validation.json",
+      "module_freeze_record": "docs/x11_client_freeze.json",
+      "module_freeze_record_sha256": "6447a51527e33b6da2c277d3d1df217da074c90afb78273d6a770e39dc0c7c7a",
+      "compiler_limitations": "docs/x11_client_compiler_limitations.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libx11client.so",
+        "sha256": "cbe5f9bb72ffb345a7601598c9b679989a7afc3aa6800a65788747f76f9bd18f",
+        "mapped_v_symbols": 131,
+        "missing_mapped_symbols": [],
+        "interface_signatures_verified": [],
+        "all_mapped_symbols_and_signatures": 131,
+        "symbol_scope": "All recursively mapped concrete V functions, macro/closure/derive lowerings and concrete interface forwarding methods. The two bodyless interface signatures are verified as declarations separately; they have no standalone native function symbol.",
+        "defined_module_symbols": 173
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 15,
+        "tests": [
+          "test_math_scroll_and_dpi",
+          "test_event_coalescing",
+          "test_input_and_unlocked_callbacks",
+          "test_clipboard_and_stacking",
+          "test_xim_callback_before_error_fallback",
+          "test_connection_registration_and_rollback",
+          "test_native_result_retains_service_and_connection",
+          "test_cursor_hide_restore_and_failed_cache",
+          "test_scale_and_compositor_branches",
+          "test_pointer_requery_and_last_class_precedence",
+          "test_refresh_visibility_and_expose_rules",
+          "test_silent_ime_errors_and_debug_clipboard_errors",
+          "test_drag_selection_and_rust_line_boundaries",
+          "test_full_sibling_payloads_survive_round_trip",
+          "test_dead_callback_weak_upgrade_and_retained_context"
+        ],
+        "runner": "scripts/test_x11_client.sh",
+        "binary": "build/integration_82_84_86/independent_x11client_behavior",
+        "binary_sha256": "8a0f9e9e6d293b21fe65ed9012fed5a079b9af3c45fd3117c27a3221353df096",
+        "exit_code": 0,
+        "output": "test_math_scroll_and_dpi\nnative acquisitions=0 final_releases=0\ntest_event_coalescing\nnative acquisitions=11 final_releases=11\ntest_input_and_unlocked_callbacks\nnative acquisitions=11 final_releases=11\ntest_clipboard_and_stacking\nnative acquisitions=11 final_releases=11\ntest_xim_callback_before_error_fallback\nnative acquisitions=14 final_releases=14\ntest_connection_registration_and_rollback\nnative acquisitions=16 final_releases=16\nnative acquisitions=15 final_releases=15\ntest_native_result_retains_service_and_connection\nnative acquisitions=12 final_releases=12\ntest_cursor_hide_restore_and_failed_cache\nnative acquisitions=14 final_releases=14\ntest_scale_and_compositor_branches\nnative acquisitions=7 final_releases=7\ntest_pointer_requery_and_last_class_precedence\nnative acquisitions=2 final_releases=2\ntest_refresh_visibility_and_expose_rules\nnative acquisitions=13 final_releases=13\ntest_silent_ime_errors_and_debug_clipboard_errors\nnative acquisitions=13 final_releases=13\ntest_drag_selection_and_rust_line_boundaries\nnative acquisitions=11 final_releases=11\ntest_full_sibling_payloads_survive_round_trip\nnative acquisitions=14 final_releases=14\ntest_dead_callback_weak_upgrade_and_retained_context\nnative acquisitions=11 final_releases=11\nRefreshing every 16ms\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_82_84_86/x11client_behavior_run.log",
+        "log_sha256": "c96512c01cb9eaa66b6c7113076ec7d6eb39dce672cc17fbed048a7d9023d43e"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "native_use_after_move",
+          "borrow_prevents_move",
+          "client_use_after_move",
+          "connection_is_linear",
+          "weak_capture_use_after_move",
+          "callback_recursive_ownership",
+          "clipboard_payload_move",
+          "window_params_move"
+        ],
+        "positive_controls": [
+          "borrow_clone_positive"
+        ],
+        "record": "docs/x11_client_ownership_validation.json",
+        "runner": "scripts/check_x11_client_ownership.sh",
+        "runner_sha256": "9d871cb23e61b9dd8ba1c897d7190504df1a286c6245c84da43dbaba1de13c68",
+        "fixture_sha256": {}
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "leak_detection": false,
+        "binary": "build/integration_82_84_86/independent_x11client_asan",
+        "binary_sha256": "13b135ca97514768bb4d252134f9fb9a3f901876763ec89a6b1b3ac4583d0b3d",
+        "exit_code": 0,
+        "output": "test_math_scroll_and_dpi\nnative acquisitions=0 final_releases=0\ntest_event_coalescing\nnative acquisitions=11 final_releases=11\ntest_input_and_unlocked_callbacks\nnative acquisitions=11 final_releases=11\ntest_clipboard_and_stacking\nnative acquisitions=11 final_releases=11\ntest_xim_callback_before_error_fallback\nnative acquisitions=14 final_releases=14\ntest_connection_registration_and_rollback\nnative acquisitions=16 final_releases=16\nnative acquisitions=15 final_releases=15\ntest_native_result_retains_service_and_connection\nnative acquisitions=12 final_releases=12\ntest_cursor_hide_restore_and_failed_cache\nnative acquisitions=14 final_releases=14\ntest_scale_and_compositor_branches\nnative acquisitions=7 final_releases=7\ntest_pointer_requery_and_last_class_precedence\nnative acquisitions=2 final_releases=2\ntest_refresh_visibility_and_expose_rules\nnative acquisitions=13 final_releases=13\ntest_silent_ime_errors_and_debug_clipboard_errors\nnative acquisitions=13 final_releases=13\ntest_drag_selection_and_rust_line_boundaries\nnative acquisitions=11 final_releases=11\ntest_full_sibling_payloads_survive_round_trip\nnative acquisitions=14 final_releases=14\ntest_dead_callback_weak_upgrade_and_retained_context\nnative acquisitions=11 final_releases=11\nRefreshing every 16ms\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_82_84_86/x11client_asan_run.log",
+        "log_sha256": "c96512c01cb9eaa66b6c7113076ec7d6eb39dce672cc17fbed048a7d9023d43e"
+      },
+      "positive_control_independent_execution": {
+        "binary": "build/x11_client/ownership/borrow_clone_positive",
+        "binary_sha256": "7f241758c2f38f54d0117d562b04fb7dee1507ffada6dae23e6b780da29e9e75",
+        "exit_code": 0,
+        "output": "positive ownership: two native acquisitions, two final releases; parent retained; expired weak rejected\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_82_84_86/x11client_positive_run.log",
+        "log_sha256": "013aeec4bd8436b20fc735c0d91e88e4fae65ab53ff7a870e1b790c2b1030581"
+      },
+      "v_source_sha256": {
+        "x11client/algorithms.v": "63ea5e9f2a9afb7fa7290ecb145cc1bb85916cd1b337bd5f0b28a2a184a879d4",
+        "x11client/behavior_test.v": "ff69410d430ea102d61c25d4dd877994566e912f543b1e6cd125e09e78d10420",
+        "x11client/connection.v": "735feb4b9c2c9b860e8ef72f53ba6dbd7dadf000166ead2d9a079f04c6d74c0f",
+        "x11client/derives.v": "0301b643434c279e1caedbc5611b5f82039b79e806da46d67650fb76c686bef8",
+        "x11client/events.v": "223338012c2c3955f94b5338517e8fee5d77087efd78ee8ff61b8517bffb3ebb",
+        "x11client/example.v": "03a2edaf65812f7828cc52be2fd7efdf0d6b1e5143119bae5f9c2250e2bcc5c8",
+        "x11client/ime.v": "d248d590c81fa1c2e0706476ae87788462763faca95c8036c135938851230a5a",
+        "x11client/input.v": "727544ab0dd2d80dd86206dad84262e8771af3492e57594107109d75bf170980",
+        "x11client/ownership.v": "a78a25a8d517df37b413f684210ba91defd30ea12eaadde936327d260c8800fd",
+        "x11client/protocol.v": "89fa4a42375e25aa972b68538c66c61b32710a7f0a3280ad04c8b4fc094a8ec7",
+        "x11client/source_comments.v": "6d4c9f0864ee1bcf48ca45f6d0d20c9cc1624bf4f26e0c91f3732d2d96791fec",
+        "x11client/types.v": "c694924b9a79939ff19f8ada16782eaedf225526993172a5c3ad8b44c56869b2",
+        "x11client/windows.v": "4eb0d7a7ff3f8520945ae4ef6f327cfa904f3d83577366431ba62bc33abbc5e4"
+      }
+    },
+    {
+      "rank": 84,
+      "module": "editfiletool",
+      "rust_source": "crates/agent/src/tools/edit_file_tool.rs",
+      "rust_sha256": "46eff9bb5f845c475202f0c77f15daf2a5b0f90c13d6bfb2e7c45f48c7b70667",
+      "rust_blob_sha": "a7eb225cc6ec662c910401be2e61099dbf7d2b57",
+      "production_sections": [
+        {
+          "start_line": 1,
+          "end_line": 285
+        }
+      ],
+      "production_function_bodies": 7,
+      "interface_declarations": 0,
+      "production_function_entries": 7,
+      "production_comments": 35,
+      "production_macro_invocations": 6,
+      "closure_mappings": 2,
+      "derive_sites": 2,
+      "async_blocks": 0,
+      "native_lifetime_counts": {
+        "native_acquisitions": 198,
+        "native_final_releases": 198
+      },
+      "excluded_test_helpers": 1,
+      "license": "GPL-3.0-or-later",
+      "license_evidence_blob_sha": "89b61be668c3d757124c147003104a53bb361ece",
+      "source_inventory": "docs/edit_file_tool_source_inventory.json",
+      "translation_map": "docs/edit_file_tool_translation_map.json",
+      "adapter_guide": "docs/edit_file_tool_adapters.md",
+      "module_validation_record": "docs/edit_file_tool_validation.json",
+      "module_freeze_record": "docs/edit_file_tool_freeze.json",
+      "module_freeze_record_sha256": "6cd1add0f69613c66fd6a5e5a2adbc4cf13dec4788da73dc76656f36b715f100",
+      "compiler_limitations": "docs/edit_file_tool_compiler_limitations.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libeditfiletool.so",
+        "sha256": "b5f3dbf9613107031360f6673f8e1273ca6509254652edfc2e6de15cf6293379",
+        "mapped_v_symbols": 88,
+        "missing_mapped_symbols": [],
+        "interface_signatures_verified": [],
+        "all_mapped_symbols_and_signatures": 88,
+        "symbol_scope": "All recursively mapped concrete V functions, macro/closure/derive lowerings and concrete interface forwarding methods. The two bodyless interface signatures are verified as declarations separately; they have no standalone native function symbol.",
+        "defined_module_symbols": 98
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 11,
+        "tests": [
+          "test_full_input_and_session_reuse",
+          "test_partial_path_reset_and_edits_before_creation",
+          "test_all_stream_error_branches",
+          "test_pending_await_boundaries_and_capture_lifetimes",
+          "test_select_preserves_either_simultaneous_ready_winner",
+          "test_task_drop_cancels_each_owned_await",
+          "test_initial_title_and_owned_replay",
+          "test_derived_json_clone_default_debug_and_schema",
+          "test_serde_sequences_duplicate_keys_and_stringified_validation",
+          "test_native_arc_weak_and_required_adapter_contracts",
+          "test_zz_resource_totals"
+        ],
+        "runner": "scripts/test_edit_file_tool.sh",
+        "binary": "build/edit_file_tool/behavior",
+        "binary_sha256": "c43753e9eb88fd186db20982b90f8319a54fc4af292b289b3ce9dc479626678b",
+        "exit_code": 0,
+        "output": "editfiletool: 27 scenarios; 198 native acquisitions, 198 final releases; callback contexts remained live\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_82_84_86/editfiletool_behavior_run.log",
+        "log_sha256": "ebd1c5139f889c455bdaf1754db99d3406f5a1d402e9ff8bf4709f52f4069cad"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "native_move",
+          "input_move",
+          "tool_move",
+          "task_move",
+          "live_borrow",
+          "reassign_borrow"
+        ],
+        "positive_controls": [
+          "editfiletool/ownership_fixtures/positive.v.txt"
+        ],
+        "record": "docs/edit_file_tool_ownership_validation.json",
+        "runner": "scripts/check_edit_file_tool_ownership.sh",
+        "runner_sha256": "c578272e5fb0116b6a9166eafa3228cffec3a0d9b036cb382113d3324b0ecf2e",
+        "fixture_sha256": {
+          "editfiletool/ownership_fixtures/input_move.v.txt": "0b93df8741c3bf41b38b4d60aa792928788edb1e2317c952517a825990e121a9",
+          "editfiletool/ownership_fixtures/live_borrow.v.txt": "1694faf68f94da799cd3206aa4d467033a3d21ab49e9856226ece9e4da346daa",
+          "editfiletool/ownership_fixtures/native_move.v.txt": "0a431ffd8e37b2513ef84b8daf2a7811fa18f2f24d47ca7e1adfd9db1baedb03",
+          "editfiletool/ownership_fixtures/positive.v.txt": "c5cddbf734fa62e9c5b9ca4348b3561219648370d6e6e58517b27e26ca3c3da0",
+          "editfiletool/ownership_fixtures/reassign_borrow.v.txt": "25763678e081af92c1899c3a2fbae54c6a82773f231acb601eb6922e9e26b3f2",
+          "editfiletool/ownership_fixtures/task_move.v.txt": "945c4f47d808d33b3ce3ee2d63a76a23b46bb8cb5e93b2d5c6e3cd1e65209b00",
+          "editfiletool/ownership_fixtures/tool_move.v.txt": "b4d48ea1ff5d7a6061643c3fa73b700f508fb76b981ec954de9049e6646e0d5f"
+        }
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "leak_detection": false,
+        "binary": "build/sanitizers/editfiletool_behavior_test",
+        "binary_sha256": "50f91735519fa86df46b4792d718f4a10758f7749c6a154ef34c1756e739c34c",
+        "exit_code": 0,
+        "output": "editfiletool: 27 scenarios; 198 native acquisitions, 198 final releases; callback contexts remained live\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_82_84_86/editfiletool_asan_run.log",
+        "log_sha256": "ebd1c5139f889c455bdaf1754db99d3406f5a1d402e9ff8bf4709f52f4069cad"
+      },
+      "positive_control_independent_execution": {
+        "binary": "build/edit_file_tool/ownership/positive",
+        "binary_sha256": "cc99ec8f264a4f7021d44eb058a8feafc238a0235c3e8107ac1a5aca4ecd6aca",
+        "exit_code": 0,
+        "output": "editfiletool positive ownership control: 5 acquisitions, 5 final releases; escaped context retained its service\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_82_84_86/editfiletool_positive_run.log",
+        "log_sha256": "b1b74b3ec1021c18e331bd4b017a32e28bc4aabda7711b3904221aa9ca27278a"
+      },
+      "v_source_sha256": {
+        "editfiletool/behavior_test.v": "989879174447cb55638558c9ec957f03d6cbde07fe3c00055182545b6012ac6a",
+        "editfiletool/debug.v": "36d683666ee22230949fccb47f2f4f5336dd33ac27d614f796cbadafbfe8ddd9",
+        "editfiletool/edit_file_tool.v": "b06381e3ed569f7254fc74989102940959eb352852530f4abd3315cd5361a7f0",
+        "editfiletool/ownership.v": "4b6b7862a5315b7f0f9270e61965ba736e616b479cf2834b8b16e2853b97eeeb",
+        "editfiletool/schema.v": "3f69d580cd8c128455eceb4b7e44ffc319fe0889b8b266f45ac6b9e746ddf780",
+        "editfiletool/serialization.v": "f83613102d613500668ab64dfbe71725643d74b8d209f07fe80f86e67b56fd18",
+        "editfiletool/source_comments.v": "2317c9554a0a0f506ace28a792963928141470389ebf59bd165ed474a410901e",
+        "editfiletool/types.v": "c0838b8530f54ef87cda264daa1d1a329e7a5c0217676787eecca6029e0510a1"
+      }
+    },
+    {
+      "rank": 86,
+      "module": "terminalelement",
+      "rust_source": "crates/terminal_view/src/terminal_element.rs",
+      "rust_sha256": "a7de97251aa7a5221e752f2a8e3df27a45aca347cf86ed5414db08dc2b2d9a1e",
+      "rust_blob_sha": "fa5285be669a2745706c48fa0d077c0d3b7ab79c",
+      "production_sections": [
+        {
+          "start_line": 1,
+          "end_line": 2019
+        }
+      ],
+      "production_function_bodies": 59,
+      "interface_declarations": 2,
+      "production_function_entries": 61,
+      "production_comments": 163,
+      "production_macro_invocations": 8,
+      "closure_mappings": 42,
+      "derive_sites": 6,
+      "async_blocks": 0,
+      "native_lifetime_counts": {
+        "native_acquisitions": 68,
+        "native_final_releases": 68
+      },
+      "excluded_test_helpers": 0,
+      "license": "GPL-3.0-or-later",
+      "license_evidence_blob_sha": "de0b777ee3093fc39eeb7a7b386ce4f52dd7eadf",
+      "source_inventory": "docs/terminal_element_source_inventory.json",
+      "translation_map": "docs/terminal_element_translation_map.json",
+      "adapter_guide": "docs/terminal_element_adapters.md",
+      "module_validation_record": "docs/terminal_element_validation.json",
+      "module_freeze_record": "docs/terminal_element_freeze.json",
+      "module_freeze_record_sha256": "cbf9d978f6a92cddc8df68b3788bdb24a39c269a6e63c917fa86d405d289c06c",
+      "compiler_limitations": "docs/terminal_element_compiler_limitations.md",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/libterminalelement.so",
+        "sha256": "6bb4837bf91a9dbc2cb3686424848cfb4e1e8eb48a3235b1d493e99d743f5cda",
+        "mapped_v_symbols": 158,
+        "missing_mapped_symbols": [],
+        "interface_signatures_verified": [
+          "TerminalLayoutCell.cell",
+          "TerminalLayoutCell.point"
+        ],
+        "all_mapped_symbols_and_signatures": 160,
+        "symbol_scope": "All recursively mapped concrete V functions, macro/closure/derive lowerings and concrete interface forwarding methods. The two bodyless interface signatures are verified as declarations separately; they have no standalone native function symbol.",
+        "defined_module_symbols": 160
+      },
+      "focused_behavior": {
+        "passed": true,
+        "test_functions": 8,
+        "tests": [
+          "test_geometry_blocks_colors_and_derived_contracts",
+          "test_batching_style_extras_spacers_and_regions",
+          "test_viewport_cursor_highlights_and_layout_rounding",
+          "test_mouse_callbacks_and_live_captures",
+          "test_ime_selection_readonly_and_workspace_order",
+          "test_paint_order_marked_empty_and_consumed_owners",
+          "test_native_children_outlive_host_and_weak_targets_expire",
+          "test_weak_scroll_preserves_original_entity_identity"
+        ],
+        "runner": "scripts/test_terminal_element.sh",
+        "binary": "build/terminal_element/behavior_test",
+        "binary_sha256": "94dcf2bc689e845a35995a7179ffbd13d3001307eb27431d5b8fb0fe170695a2",
+        "exit_code": 0,
+        "output": "geometry: native acquired=1 released=1\ngrid: native acquired=2 released=2\nlayout: native acquired=10 released=10\nmouse callbacks: native acquired=7 released=7\nIME: native acquired=3 released=3\npaint: native acquired=20 released=20\nescaped layout parent lifetime: native acquired=11 released=11\nexpired weak callback: native acquired=7 released=7\nexternal view identity: native acquired=7 released=7\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_82_84_86/terminalelement_behavior_run.log",
+        "log_sha256": "622cd4f8f93784d1c8ab90cbdd8327285c1eba89a11c9832ca223ac3efb9231b"
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_cases": [
+          "native_move",
+          "weak_move",
+          "cells_move",
+          "callback_move",
+          "element_move",
+          "input_handler_move",
+          "live_borrow",
+          "reassign_borrow"
+        ],
+        "positive_controls": [
+          "terminalelement/ownership_fixtures/positive.v.txt"
+        ],
+        "record": "docs/terminal_element_ownership_validation.json",
+        "runner": "scripts/check_terminal_element_ownership.sh",
+        "runner_sha256": "16ce6eb34de181fcbd085dbf7f117ec5643d330246d3efc1f7714a6208e54011",
+        "fixture_sha256": {
+          "terminalelement/ownership_fixtures/callback_move.v.txt": "adb89f8caa119b8a8dc5aa7f2072f9f260c81440f6a9bfee6ba2ed095b5064f1",
+          "terminalelement/ownership_fixtures/cells_move.v.txt": "91366bb06bb0b9c15dd445e97b1fc17f6c17ce68a5cdc6296e5074d1f78397b9",
+          "terminalelement/ownership_fixtures/element_move.v.txt": "837196dec5d47f1141d85bfc93e54a20325bf81bdb0e01ece4ad81c8fed65acd",
+          "terminalelement/ownership_fixtures/input_handler_move.v.txt": "b8843cf0f81befcf686fc3462dbbaaa1f4f6727619ead6b1c1f196ccedc474b8",
+          "terminalelement/ownership_fixtures/live_borrow.v.txt": "9a687a36434ba014f447ae2ef029aef416dab5462b9fe6a15098e96bc956da1e",
+          "terminalelement/ownership_fixtures/native_move.v.txt": "ef2b8886e4e2e2a3c0c9ee412ef822eb4a779fbd94f29c285fa20f08407bdca8",
+          "terminalelement/ownership_fixtures/positive.v.txt": "ea49da8c9291633456b3bcd1afdac111f535c2e0bd24f99a8eb2354b8bc9f575",
+          "terminalelement/ownership_fixtures/reassign_borrow.v.txt": "d23ffccdbabb58e98968fb2e0606d47d5b67505a323dfcaebca1dca0761455e5",
+          "terminalelement/ownership_fixtures/weak_move.v.txt": "cbc3851c9467195234c3edca5632e4185b1d97cd90178ff3358f65462ec2463e"
+        }
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "leak_detection": false,
+        "binary": "build/sanitizers/terminalelement_behavior_test",
+        "binary_sha256": "bba6c11a1061065fc547e96189eaf8bec36cf983ff10574fc1d93d6cf7c0a6b2",
+        "exit_code": 0,
+        "output": "geometry: native acquired=1 released=1\ngrid: native acquired=2 released=2\nlayout: native acquired=10 released=10\nmouse callbacks: native acquired=7 released=7\nIME: native acquired=3 released=3\npaint: native acquired=20 released=20\nescaped layout parent lifetime: native acquired=11 released=11\nexpired weak callback: native acquired=7 released=7\nexternal view identity: native acquired=7 released=7\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_82_84_86/terminalelement_asan_run.log",
+        "log_sha256": "622cd4f8f93784d1c8ab90cbdd8327285c1eba89a11c9832ca223ac3efb9231b"
+      },
+      "positive_control_independent_execution": {
+        "binary": "build/terminal_element/ownership/positive",
+        "binary_sha256": "9de1e071f7bf244e915f43142bbfacd693784cf2ed0aca5ebab4d08bbf9a0d6a",
+        "exit_code": 0,
+        "output": "ownership positive: native acquired=2 released=2; clone, borrow, consumption, parent lifetime and weak expiry passed\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_82_84_86/terminalelement_positive_run.log",
+        "log_sha256": "575700433b91d5287b17c4cdb98dbc987f384bc063beec0b498fd5d90c0632fb"
+      },
+      "v_source_sha256": {
+        "terminalelement/behavior_test.v": "66e5279a975b15740552c750ffb690a301868f470ac640d68ca0d25719162e69",
+        "terminalelement/events.v": "543bcb8b2232e198290784844ff75080a1b898286e2a47398c61ada29e3707ab",
+        "terminalelement/geometry.v": "7fab3999febcea3483856a7d318bab87907bfd964a9502b9210eb96e4ebd3ede",
+        "terminalelement/grid.v": "64cbbe6f2a31ec5465557cebe8647b1f0c0583753e924e6553be8b5104ff9355",
+        "terminalelement/layout.v": "f03f0ee3bf5bceef163f3dd37f28b192e12f506948046b328c842e03175def0d",
+        "terminalelement/ownership.v": "f83957f7f4f080b304bf43db49f39525e3e93623c3f90e2a9d5eab936cdf53ed",
+        "terminalelement/paint.v": "0c5af78b2b6c092bc07131eef629f2ac1991e049aebba745c262af1f11e250d2",
+        "terminalelement/source_comments.v": "58f22442d8c9c672fe4ab96f368a44031398fc83eea9f2f8d1172bf513772d13",
+        "terminalelement/types.v": "37d38782c8d39706736e8277a2eebd5b901347e0c0face1084f9a4f8a816ba79"
+      }
+    }
+  ],
+  "repository_source_coverage": {
+    "source_files": 62,
+    "modules": 61,
+    "command": "python3 scripts/check_translation.py",
+    "exit_code": 0,
+    "output": "acpthread: 431 production function mappings present; 4 test helpers excluded.\nconversation: 140 production function mappings present; 3 test helpers excluded.\nworkspace: 393 production function mappings and 30 interface declarations present; 5 test helpers excluded.\nlspstore: 383 production function mappings present; 8 test helpers excluded.\nlspstore: all 421 production-prefix comments preserved.\ngitpanel: 329 production function mappings present; 4 test helpers excluded.\ngitpanel: all 280 production-prefix comments preserved.\nthread_view: 315 production function mappings present; 7 test helpers excluded.\nthread_view: all 376 source-prefix comments preserved.\nagentpanel: 238 production function mappings present; 14 test helpers excluded.\nagentpanel: all 233 source-prefix comments preserved.\neditorelement: 168 production function mappings present; 0 test helpers excluded.\neditorelement: all 262 production-prefix comments preserved.\nsettingspage: 124 production function mappings present; 0 test helpers excluded.\nsettingspage: all 24 production-prefix comments and concatenation macro preserved.\ngitstore: 386 production function mappings present; 6 test helpers excluded.\ngitstore: all 304 production comments preserved, including the production suffix.\noutlinepanel: 143 production function mappings present; 0 test helpers excluded.\noutlinepanel: all 31 production comments and the 18-action macro preserved.\neditorcore: 491 production function mappings and 26 interface declarations present; 6 test helpers excluded.\neditorcore: all 349 source comments preserved.\ngpuiwindow: 432 production function mappings and 1 interface declarations present; 15 test helpers excluded.\ngpuiwindow: all 1,124 production-prefix comments preserved.\nnativeagent: 143 production function mappings and 2 interface declarations present; 1 test helpers excluded.\nnativeagent: all 342 production comments preserved, including the production suffix.\nacpv1: 93 production function mappings present; 1 test helpers excluded.\nacpv1: all 55 comments preserved, including the production suffix.\ndevcontainer: 80 production function mappings present; 0 test helpers excluded.\ndevcontainer: all 158 production comments preserved; inline tests excluded.\nzedapp: 58 production function mappings and 1 interface declarations present; 0 test helpers excluded.\nzedapp: all 89 production comments and 17 action declarations preserved.\nworkspacepane: 165 production function mappings present; 0 test helpers excluded.\nworkspacepane: all 148 source comments, test exclusions and 23 macro mappings preserved.\nacpv2: 84 production function mappings present; 0 test helpers excluded.\nacpv2: all 30 source comments, test exclusions and 0 macro mappings preserved.\ngitgraph: 151 production function mappings present; 7 test helpers excluded.\ngitgraph: all 109 source comments, test exclusions and 7 macro mappings preserved.\nagentthread: 271 production function mappings and 20 interface declarations present; 18 test helpers excluded.\nagentthread: all 569 source comments preserved; inline tests excluded.\nmarkdownview: 210 production function mappings present; 3 test helpers excluded.\nmarkdownview: all 176 source comments preserved; inline tests excluded.\nprojectsearch: 127 production function mappings present; 2 test helpers excluded.\nprojectsearch: all 63 source comments preserved; inline tests excluded.\nprojectpanel: 198 production function mappings present; 0 test helpers excluded.\nprojectpanel: all 249 source comments, test exclusions and 1 macro mappings preserved.\nsidebar: 204 production function mappings present; 2 test helpers excluded.\nsidebar: all 260 source comments, test exclusions and 2 macro mappings preserved.\nmultibuffer: 413 production function mappings and 8 interface declarations present; 11 test helpers excluded.\nmultibuffer: all 187 source comments, test exclusions and 5 macro mappings preserved.\nworktree: 304 production function mappings present; 14 test helpers excluded.\nworktree: all 450 source comments, test exclusions and 0 macro mappings preserved.\nsettingsui: 137 production function mappings and 7 interface declarations present; 0 test helpers excluded.\nsettingsui: all 189 source comments, test exclusions and 2 macro mappings preserved.\nworkspacepersistence: 92 production function mappings present; 1 test helpers excluded.\nworkspacepersistence: all 97 source comments, test exclusions and 120 macro mappings preserved.\nbedrock: 101 production function mappings present; 0 test helpers excluded.\nbedrock: all 190 source comments, test exclusions and 0 macro mappings preserved.\nzetaprompt: 104 production function mappings present; 0 test helpers excluded.\nzetaprompt: all 284 source comments, test exclusions and 0 macro mappings preserved.\nblockmap: 97 production function mappings present; 1 test helpers excluded.\nblockmap: all 83 source comments, test exclusions and 1 macro mappings preserved.\nlanguagebuffer: 251 production function mappings and 12 interface declarations present; 17 test helpers excluded.\nlanguagebuffer: all 535 source comments, test exclusions and 0 macro mappings preserved.\nlspcommand: 319 production function mappings and 9 interface declarations present; 0 test helpers excluded.\nlspcommand: all 40 source comments, test exclusions and 0 macro mappings preserved.\neditorsplit: 79 production function mappings present; 8 test helpers excluded.\neditorsplit: all 40 source comments, test exclusions and 0 macro mappings preserved.\nbuffersearch: 71 production function mappings present; 0 test helpers excluded.\nbuffersearch: all 24 source comments, test exclusions and 3 macro mappings preserved.\ndisplaymap: 146 production function mappings and 1 interface declarations present; 4 test helpers excluded.\ndisplaymap: all 159 source comments, test exclusions and 10 macro mappings preserved.\nvimmotion: 72 production function mappings present; 0 test helpers excluded.\nvimmotion: all 149 source comments, test exclusions and 8 macro mappings preserved.\nmarkdownpreview: 97 production function mappings present; 0 test helpers excluded.\nmarkdownpreview: all 38 source comments, test exclusions and 17 macro mappings preserved.\nopenaicompletion: 37 production function mappings present; 0 test helpers excluded.\nopenaicompletion: all 29 source comments, test exclusions and 0 macro mappings preserved.\nhoverpopover: 43 production function mappings present; 0 test helpers excluded.\nhoverpopover: all 35 source comments, test exclusions and 13 macro mappings preserved.\nvimhelix: 50 production function mappings present; 0 test helpers excluded.\nvimhelix: all 117 source comments, test exclusions and 4 macro mappings preserved.\nkeymapeditor: 146 production function mappings present; 0 test helpers excluded.\nkeymapeditor: all 57 source comments, test exclusions and 61 macro mappings preserved.\nmacoswindow: 206 production function mappings present; 1 test helpers excluded.\nmacoswindow: all 289 source comments, test exclusions and 428 macro mappings preserved.\nmigrator: 4 production function mappings present; 0 test helpers excluded.\nmigrator: all 19 source comments, test exclusions and 31 macro mappings preserved.\nthreadmetadatastore: 78 production function mappings present; 3 test helpers excluded.\nthreadmetadatastore: all 144 source comments, test exclusions and 20 macro mappings preserved.\ncollabpanel: 118 production function mappings present; 1 test helpers excluded.\ncollabpanel: all 27 source comments, test exclusions and 37 macro mappings preserved.\nbufferdiff: 86 production function mappings and 3 interface declarations present; 11 test helpers excluded.\nbufferdiff: all 105 source comments, test exclusions and 23 macro mappings preserved.\ncontextmenu: 93 production function mappings present; 0 test helpers excluded.\ncontextmenu: all 67 source comments, test exclusions and 14 macro mappings preserved.\ngpuilist: 75 production function mappings present; 0 test helpers excluded.\ngpuilist: all 184 source comments, test exclusions and 7 macro mappings preserved.\nzedfs: 85 production function mappings and 42 interface declarations present; 125 test helpers excluded.\nzedfs: all 212 source comments, test exclusions and 43 macro mappings preserved.\neditprediction: 100 production function mappings present; 1 test helpers excluded.\neditprediction: all 66 source comments, test exclusions and 39 macro mappings preserved.\nterminalview: 107 production function mappings present; 0 test helpers excluded.\nterminalview: all 84 source comments, test exclusions and 19 macro mappings preserved.\nutilpaths: 68 production function mappings and 6 interface declarations present; 0 test helpers excluded.\nutilpaths: all 294 source comments, test exclusions and 25 macro mappings preserved.\nvimcommand: 43 production function mappings present; 0 test helpers excluded.\nvimcommand: all 46 source comments, test exclusions and 33 macro mappings preserved.\nwaylandclient: 97 production function mappings and 4 interface declarations present; 0 test helpers excluded.\nwaylandclient: all 86 source comments, test exclusions and 47 macro mappings preserved.\nterminalpanel: 63 production function mappings present; 0 test helpers excluded.\nterminalpanel: all 18 source comments, test exclusions and 10 macro mappings preserved.\nrandomizedelementtree: 113 production function mappings present; 9 test helpers excluded.\nrandomizedelementtree: all 206 source comments, test exclusions and 7 macro mappings preserved.\nremoteservers: 92 production function mappings present; 0 test helpers excluded.\nremoteservers: all 38 source comments, test exclusions and 32 macro mappings preserved.\nx11client: 79 production function mappings present; 0 test helpers excluded.\nx11client: all 92 source comments, test exclusions and 47 macro mappings preserved.\neditfiletool: 7 production function mappings present; 1 test helpers excluded.\neditfiletool: all 35 source comments, test exclusions and 6 macro mappings preserved.\nterminalelement: 59 production function mappings and 2 interface declarations present; 0 test helpers excluded.\nterminalelement: all 163 source comments, test exclusions and 8 macro mappings preserved.\n"
+  },
+  "exact_source_audit": {
+    "command": "python3 scripts/audit_ranks_82_84_86.py ../upstream",
+    "exit_code": 0,
+    "output": "rank 82: all 81 closure ledger sites agree with pinned source\nrank 82: all 6 derive and 0 async-block sites mapped\nx11client: 79 production function mappings present; 0 test helpers excluded.\nx11client: all 92 source comments, test exclusions and 47 macro mappings preserved.\nrank 82: exact pinned source, 79 bodies, 0 interface declarations, comments and macros agree\nrank 84: all 2 closure ledger sites agree with pinned source\nrank 84: all 2 derive and 0 async-block sites mapped\neditfiletool: 7 production function mappings present; 1 test helpers excluded.\neditfiletool: all 35 source comments, test exclusions and 6 macro mappings preserved.\nrank 84: exact pinned source, 7 bodies, 0 interface declarations, comments and macros agree\nrank 86: all 42 closure ledger sites agree with pinned source\nrank 86: all 6 derive and 0 async-block sites mapped\nterminalelement: 59 production function mappings and 2 interface declarations present; 0 test helpers excluded.\nterminalelement: all 163 source comments, test exclusions and 8 macro mappings preserved.\nrank 86: exact pinned source, 59 bodies, 2 interface declarations, comments and macros agree\n"
+  },
+  "format_verification": {
+    "command": "v fmt -verify x11client editfiletool terminalelement examples/x11client examples/editfiletool examples/terminalelement examples/ranks_82_84_86",
+    "exit_code": 0,
+    "output": "",
+    "file_count": 34
+  },
+  "script_syntax": {
+    "shell": {
+      "command": "bash -n for each new/changed shell script",
+      "exit_code": 0,
+      "files": [
+        "scripts/build_ranks_82_84_86.sh",
+        "scripts/check_edit_file_tool_ownership.sh",
+        "scripts/check_terminal_element_ownership.sh",
+        "scripts/check_x11_client_ownership.sh",
+        "scripts/sanitize_ranks_82_84_86.sh",
+        "scripts/test_edit_file_tool.sh",
+        "scripts/test_terminal_element.sh",
+        "scripts/test_x11_client.sh"
+      ],
+      "output": ""
+    },
+    "python": {
+      "command": "ast.parse for all new/changed Python scripts",
+      "exit_code": 0,
+      "file_count": 5,
+      "output": ""
+    }
+  },
+  "complete_build_and_combined_example": {
+    "command": "V_COMPILER=/path/to/v_ownership bash scripts/build_ranks_82_84_86.sh",
+    "exit_code": 0,
+    "stdout": "X11 ownership port: refresh 16666us; scale 2.0; shift-scroll 3.0,0.0\nedit_file: streamed partial paths, retained edit sessions, owned asynchronous completion\nTerminal element: owned terminal/view/focus captures, grid batching, viewport layout, IME and native painting\n",
+    "binary_sha256": "79b313931032178e0be4399738309d901bf722f03bbc930572952b6372ad0255",
+    "changed_during_build": [],
+    "dependencies": [
+      {
+        "module": "x11client",
+        "native_and_sibling_contracts": [
+          "XCB/XInput/RandR/XKB/XIM protocol leaves",
+          "native windows, clipboard and cursor resources",
+          "LinuxCommon, GPUI event loop/executors and portal events",
+          "exact Rust f32 parsing, dependency Debug, HashMap/HashSet iteration and URL-to-path conversion"
+        ]
+      },
+      {
+        "module": "editfiletool",
+        "native_and_sibling_contracts": [
+          "EditSession creation, edit processing, finalization and output",
+          "ToolInput/event streams and unbiased next-input/cancellation selection",
+          "foreground task polling, event publication and replay",
+          "native project/thread/action-log/language registry owners"
+        ]
+      },
+      {
+        "module": "terminalelement",
+        "native_and_sibling_contracts": [
+          "terminal/view/workspace model snapshots and operations",
+          "GPUI interactivity, layout, text shaping, painting and event registration",
+          "theme/settings/color contrast and palette conversion",
+          "exact dependency Debug and captured block render callbacks"
+        ]
+      }
+    ],
+    "translated_dependencies": [],
+    "dependency_v_source_sha256": {},
+    "combined_example_sha256": "f575ec8abe7666c6d266431d1389068926936613636bb4bff10b88698f370861"
+  },
+  "sanitizer_reproduction": {
+    "command": "V_COMPILER=/path/to/v_ownership bash scripts/sanitize_ranks_82_84_86.sh",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-g",
+      "-cflags",
+      "-fsanitize=address -fno-omit-frame-pointer -fno-pie",
+      "-ldflags",
+      "-fsanitize=address -no-pie"
+    ],
+    "runtime_options": "detect_leaks=0:halt_on_error=1",
+    "all_three_suites_passed": true,
+    "scope": "Invalid memory accesses and frees in the focused regression suites; native final release is checked with Arc counts, callbacks and acquisition-versus-release assertions. Leak detection is disabled. Non-builtin standard-library allocations and some value-only temporary arrays are not deterministically freed by this pinned ownership compiler and rely on the normal GC policy outside the sanitizer runs. This is not a whole-program allocation leak audit."
+  },
+  "remote_reconciliation": {
+    "initial_base": "03153be22f64c96b4c461b56af874e8ee8b5efa0",
+    "observed_local_head": "03153be22f64c96b4c461b56af874e8ee8b5efa0",
+    "observed_remote_head": "03153be22f64c96b4c461b56af874e8ee8b5efa0",
+    "concurrent_changes": false,
+    "publication_requires_final_lease_check": true,
+    "prepublication_fetch_verified": true,
+    "verified_utc": "2026-12-01T00:51:14.966429+00:00",
+    "expected_ref_lease": "03153be22f64c96b4c461b56af874e8ee8b5efa0",
+    "base_commit": "03153be22f64c96b4c461b56af874e8ee8b5efa0",
+    "remote_head": "03153be22f64c96b4c461b56af874e8ee8b5efa0",
+    "base_tree": "3cb4da6951fff8373757c6862b809a53c5c4f03d"
+  },
+  "agent_freeze_verification": {
+    "editfiletool": {
+      "record": "docs/edit_file_tool_freeze.json",
+      "record_sha256": "6cd1add0f69613c66fd6a5e5a2adbc4cf13dec4788da73dc76656f36b715f100",
+      "source_fixture_script_files": 19,
+      "all_advertised_hashes_verified": 35,
+      "source_matches_independent_build": true,
+      "all_three_binaries_match_independent_runtime_replay": true
+    },
+    "terminalelement": {
+      "record": "docs/terminal_element_freeze.json",
+      "record_sha256": "cbf9d978f6a92cddc8df68b3788bdb24a39c269a6e63c917fa86d405d289c06c",
+      "source_fixture_script_files": 22,
+      "all_advertised_hashes_verified": 28,
+      "source_matches_independent_build": true,
+      "all_three_binaries_match_independent_runtime_replay": true
+    },
+    "x11client": {
+      "record": "docs/x11_client_freeze.json",
+      "record_sha256": "6447a51527e33b6da2c277d3d1df217da074c90afb78273d6a770e39dc0c7c7a",
+      "source_fixture_script_files": 17,
+      "all_advertised_hashes_verified": 38,
+      "source_matches_independent_build": true,
+      "all_three_binaries_match_independent_runtime_replay": true
+    }
+  },
+  "source_review": {
+    "reviewer": "root",
+    "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+    "status": "All selected production sections and review corrections reviewed; unchanged-source native, audit and runtime gates passed",
+    "scope": "Independent source review of local algorithms, closures/captures, derived behavior, ownership and adapter boundaries. Inline test modules excluded.",
+    "ports": [
+      {
+        "rank": 82,
+        "module": "x11client",
+        "read_sections": [
+          {
+            "start_line": 1,
+            "end_line": 2902
+          }
+        ],
+        "notes": [
+          "Connection is a unique owner distinct from cloned X11Client. Drop clears after_runnable, unregisters sources and timers, takes windows, and unlocks before dropping them because window destructors can reenter drop_window.",
+          "Window visibility requires mapped and not fully obscured. Expose refresh checks mapping only, coalesces IDs, retains pending key/keymap state and requires presentation. Same-key repeat suppresses release when the saturating timestamp difference is at most20.",
+          "Attachment validates a nonempty UTF-8 display without NUL. XInput2 is required and gestures need2.4. Failed pointer queries default to empty; failed XIM initialization becomes None. Compositor probes use roots[0], while GPU/display uses the selected root. Missing later compositor atoms return false even after an earlier successful probe.",
+          "XIM filtering takes and restores native client/handler around an unlocked callback. It snapshots connection state before filtering and dispatches the callback before checking the filter result. Filter errors drop XIM and fall back to ordinary event handling.",
+          "FocusOut resets pointer baselines, keyboard focus, compose/preedit and cursor state, then unlocks before IME reset/delete. Modifier changes with no focused window return before layout notification. Layout callbacks are taken, called and restored, preserving reentrant replacement behavior.",
+          "Xdnd Enter preserves existing type/retrieved state when no match is found. Leave emits Pending then Exited before reset; Drop sends Finished then Submit before reset. SelectionNotify requires UTF-8, uses Rust str.lines, logs per-line URL failures and emits Entered even with no valid paths.",
+          "ButtonPress handles preedit before classifying the button. Click counting uses strict elapsed<interval, matching button and click-distance checks. Emulated wheel events are suppressed. Pointer coordinate fixed-point denominator is65535; pinch scale denominator is65536; fixed32 conversion uses u32::MAX with f32 arithmetic.",
+          "Only slave pointer devices are included. Scroll classes are reversed before selecting each axis; only previous scroll values are retained. Invalid valuator data does not update the baseline. Shift scrolling maps vertical delta to horizontal and discards the original horizontal delta. Motion/leave pressed-button detection includes only Left, Middle and Right.",
+          "Clipboard writes cache the complete item even after native set_text failure; owner reads return the cached Option without fallback. Primary writes do not cache. Window stacking reverses complete native-endian four-byte values. Window construction consumes the GPU hint and forwards all atoms/parameters and owned sibling payloads.",
+          "Refresh transitions retain rates. Missing mode uses16666us; invalid mode dimensions use16ms; normal mode rates use integer millihertz division. Timers clone native owners and unlock before refreshing, advance the previous deadline until it reaches now, and stop when weak client upgrade fails.",
+          "Cursor caching distinguishes absent, cached None and Some(0). Fallback zero is accepted. The source has intentionally counterintuitive empty-error wording. Hide sets the marker even after attribute failure; restore clears it before lookup. The exact fallback name is left_ptr.",
+          "Scale parsing preserves Rust f32 grammar and rounding, positive-normal validation, empty-as-unset and case-insensitive randr. Xft DPI is divided by96 without validation. Legacy RandR preserves FxHashMap/std HashSet order and overwrite semantics; primary output is excluded from fallback selection.",
+          "XKB key events construct a fresh state using active low-eight event modifiers minus latched/locked masks and all serialized layout groups. Preserve source casts, saturation, wrapping, error contexts and log severity. Silent XIM .ok() operations must remain silent.",
+          "Exact f32 Display logs, cursor-name string-list Debug and all21 CursorStyle Debug names are preserved; Rust standard formatting leaves remain distinct from local V formatting."
+        ]
+      },
+      {
+        "rank": 84,
+        "module": "editfiletool",
+        "read_sections": [
+          {
+            "start_line": 1,
+            "end_line": 285
+          }
+        ],
+        "notes": [
+          "Seven production function bodies are included; one cfg(test) authorize helper is excluded. Clone, Debug, Serde, JsonSchema, partial defaults and stringified edit decoding remain semantic requirements.",
+          "The outer select races next input with user cancellation. Inner session creation and finalization awaits do not independently select cancellation. Simultaneous readiness requires the source futures selection contract.",
+          "Two consecutive valid Some paths establish a session. Invalid partial JSON is ignored without resetting last_path; valid None resets it. Existing sessions process every valid partial, including absent edits, and survive later path changes.",
+          "Full input reuses the session or creates one from its path. Constructor failure returns no session. Processing, finalization, input, invalid JSON and cancellation failures preserve any existing session. Invalid JSON logs; input errors do not add local logging.",
+          "Titles delegate full paths or cloned/trimmed partial paths, with fallback Editing file. Streaming is enabled, kind is Edit and name is edit_file. Run owns tool/input/events, awaits streaming, then always runs the session output handler. Replay owns output/events and ignores input.",
+          "Path authorization, edit application and session output are sibling leaves. Native state, pending requests and escaped ContextSnapshot values retain their callback service parents. Nested Edit schema descriptions come from the pinned sibling definition.",
+          "Full input PathBuf Debug has its own typed native-path primitive, separate from partial String Debug. Input serialization rejects invalid UTF-8 paths. Serde sequence and duplicate-key behavior is represented locally."
+        ]
+      },
+      {
+        "rank": 86,
+        "module": "terminalelement",
+        "read_sections": [
+          {
+            "start_line": 1,
+            "end_line": 2019
+          }
+        ],
+        "notes": [
+          "59 bodies and two interface declarations are included. Terminal, view, focus, interactivity and block properties are owned; workspace is weak. Service parent retention must preserve the original entity Arc identity and remain independent of weak target lifetime.",
+          "Batched run equality compares font, color, background, underline and strikethrough. UTF-8 byte lengths include zero-width extras while cell counts do not. Background regions merge repeatedly in source scan/removal order only when color and adjacent spans match.",
+          "Grid display rows are consecutive line-group indices plus start offset. Backgrounds are recorded after inverse-color swapping but before wide-spacer skipping. Spacers preserve the extras marker; a following space is skipped and resets it. Blank classification uses the original cell background.",
+          "Block geometry uses an8x24 subcell grid with exact eighths, quadrant/sextant masks and shade opacity. Contrast skips exact app colors and decorative characters, caches the original converted color pair, then applies dim alpha. Hsla equality uses bit/total_cmp semantics; FontWeight uses ordinary f32 PartialEq.",
+          "Cursor positioning tests only line<num_lines and permits negative rows. IME bounds are computed even for hidden cursors. Whitespace uses one cell width, other characters use max(shaped,cell), and width is rounded up. Highlights preserve saturated display offsets and inclusive endpoint behavior.",
+          "Left-down and drag adjust positive scroll_top only. A bubbling move callback can perform drag followed by an unadjusted move. Nonleft down/up guards differ. Scroll handlers weakly target the view and run for standalone or focused embedded terminals.",
+          "Request-layout forwards global and inspector IDs. Drag uses exact native hitbox bounds. Inline height rounds up to device pixels; standalone row sizing preserves source floor/round/cast behavior, at least one row and conditional bottom anchoring. Origins use the actual scale factor.",
+          "Search matches are cloned before terminal size/sync. Hover matching is checked after sync. Empty viewport intersection skips cells; full visibility streams all; clipped visibility skips/takes enumerated line groups with one extra visible row.",
+          "Block-below-cursor rendering requires display_offset0 and preserves its rem-size scope. Paint consumes cursor/tooltip/block options and orders input/key registration, backgrounds, highlights, text, block glyphs, marked text, cursor, block-below and tooltip.",
+          "Some(empty marked text) hides the normal cursor without drawing marked text. replace_text guards read-only and clears marks before committing; invalidation and telemetry require successful weak workspace upgrade. replace_and_mark intentionally has no read-only guard.",
+          "Pinned dependencies specify ratio.next_up().floor() for row/column counts; Named Background as the sole default background; Spec or Indexed>=16 as exact app colors; underline/inverse/strike as visible blank modifiers; and only calt=0 for disabled ligatures."
+        ]
+      }
+    ]
+  },
+  "dependency_semantics_provenance": [
+    {
+      "path": "crates/terminal/src/terminal.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "a2c7c3f84089bf1f53b5ad0dba661796d7431da3",
+      "sha256": "fe9a378dc60a5d5fdc060ae8aa427c9d9b8fca39ca98e926c207a01ff03eae96",
+      "bytes": 240723
+    },
+    {
+      "path": "crates/gpui/src/text_system.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "2db72fe060d0d333839899aef5396df254e17166",
+      "sha256": "565b13c6a13872d5a2d758785ddec7dc2da00486bdc08f4786ea345d96a0fa14",
+      "bytes": 48593
+    },
+    {
+      "path": "crates/terminal/src/alacritty.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "5f47be765c43a4fe57f3f771de79523647c07701",
+      "sha256": "fc1ca2e575bf5005ee021844d33a93a3f3c5646571349ed930cf14971974bd30",
+      "bytes": 39646
+    },
+    {
+      "path": "crates/gpui/src/text_system/font_features.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "9ce82d76d3c3c0c126d6b6c74e851c7cc60fc926",
+      "sha256": "cfd2af26dc7e269393858f2d7ce272380f7253a7f5eaa3a9a1f3fab4338623fc",
+      "bytes": 5065
+    },
+    {
+      "path": "crates/agent/src/tools/edit_session.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "7637e815544b081a8bcbc1449eaccf60cfba957f",
+      "sha256": "0d5c59993b98a6efbcfc5323836be2631539b6f5bbebc3385f78b8de670f7a38",
+      "bytes": 43844
+    },
+    {
+      "path": "crates/agent/src/tools.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "9b37432bfa8542abafc2ac54d2f659dc401fde63",
+      "sha256": "8a97683407b4a4c42303220fc37dc6729913bb5fa9200cfedb90a212b38c0967",
+      "bytes": 9476
+    },
+    {
+      "path": "crates/gpui/src/platform.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "ae10f6da44709b66f152f6892b28e904be5af81c",
+      "sha256": "b5b96bdf1a6a8d9b0180de52ce2a495e7a5cf0beb9a8147321e3582a70e3f736",
+      "bytes": 146277
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/platform.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "ed77695771be3cbaf940ea8c40404e1b2df89a6d",
+      "sha256": "5f56a178c404701421be970d03cdd966b7222e2a52b4c0ece949c5f474bdab02",
+      "bytes": 83850
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/x11.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "f9b97273309b4a344a1312cc22bc3c47bc227783",
+      "sha256": "df1e4f889ecaccf9ea9d7cc9f539fa4cdaac463998bbbd8367ff919f49e4ddf3",
+      "bytes": 272
+    },
+    {
+      "path": "crates/collections/src/collections.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "9a7f4942c8b66fdb2c74412ff18e0196bad1a130",
+      "sha256": "49d25d361182a7cdc5d95591d4f2c9a43dd3ae2217dee123b4133120d17494cd",
+      "bytes": 617
+    },
+    {
+      "path": "crates/gpui_linux/src/linux/x11/event.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "3fb916425b78fc995ce84d42342917d87a51b7af",
+      "sha256": "6303b0fd823f7fd7bcdab70ec085b31705f1e82fc254c385a523df309462e5b5",
+      "bytes": 5485
+    },
+    {
+      "path": "crates/gpui/src/interactive.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "cfb1410c78830fde3f501c303c72d3251a2ec0e9",
+      "sha256": "1f6eda4a1113e968c42cd19e6927f490c34b27c4e74e17a3fdb383e9dbb2bb34",
+      "bytes": 32794,
+      "retrieved_by": "rank86 agent; Git blob and SHA independently rechecked by root"
+    },
+    {
+      "path": "crates/gpui/src/geometry.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "1ef6d6243d6b3d38785573d0175d3d6c5d4a30b0",
+      "sha256": "38e761ff4bb379e3d7b79ddc2761490fa6ff11be7caccbc10893f4cacc3cf4be",
+      "bytes": 124501,
+      "retrieved_by": "rank86 agent; Git blob and SHA independently rechecked by root"
+    },
+    {
+      "path": "crates/gpui/src/platform/keystroke.rs",
+      "repository": "zed-industries/zed",
+      "commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+      "git_blob": "b995508cc3f554e82bf3990708e248671b5c90aa",
+      "sha256": "a322d71bb2b3ae6c388b7c53a34ff490b146780030361e9cdc9d5cf482148cac",
+      "bytes": 24712,
+      "retrieved_by": "rank86 agent; Git blob and SHA independently rechecked by root"
+    }
+  ],
+  "review_resolutions": [
+    {
+      "id": "terminal-weak-identity",
+      "rank": 86,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Adding service parents through a new Arc changed the identity observed by weak references.",
+      "required_resolution": "Retain parents on the original native resource control block; verify weak scroll upgrades while an external original view owner exists and expires after its final owner is dropped.",
+      "reviewer": "root",
+      "resolution": "Parent keepers now live in shared state inside the original Arc allocation; the original external view regression keeps weak upgrades live, then observes expiry after the final external owner drops.",
+      "evidence": [
+        "terminalelement/ownership.v",
+        "terminalelement/behavior_test.v"
+      ],
+      "evidence_sha256": {
+        "terminalelement/ownership.v": "f83957f7f4f080b304bf43db49f39525e3e93623c3f90e2a9d5eab936cdf53ed",
+        "terminalelement/behavior_test.v": "66e5279a975b15740552c750ffb690a301868f470ac640d68ca0d25719162e69"
+      },
+      "verification": [
+        "independent full native build",
+        "exact pinned source audit",
+        "normal runtime replay",
+        "GCC AddressSanitizer replay",
+        "positive ownership runtime replay"
+      ]
+    },
+    {
+      "id": "terminal-layout-arguments",
+      "rank": 86,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Request-layout omitted global/inspector IDs and drag received outer bounds instead of exact hitbox bounds.",
+      "required_resolution": "Forward both IDs and snapshot/store native hitbox bounds; verify forwarded values.",
+      "reviewer": "root",
+      "resolution": "Request-layout forwards global and inspector IDs; hitbox snapshots supply the actual bounds used by drag callbacks.",
+      "evidence": [
+        "terminalelement/layout.v",
+        "terminalelement/events.v",
+        "terminalelement/behavior_test.v"
+      ],
+      "evidence_sha256": {
+        "terminalelement/layout.v": "f03f0ee3bf5bceef163f3dd37f28b192e12f506948046b328c842e03175def0d",
+        "terminalelement/events.v": "543bcb8b2232e198290784844ff75080a1b898286e2a47398c61ada29e3707ab",
+        "terminalelement/behavior_test.v": "66e5279a975b15740552c750ffb690a301868f470ac640d68ca0d25719162e69"
+      },
+      "verification": [
+        "independent full native build",
+        "exact pinned source audit",
+        "normal runtime replay",
+        "GCC AddressSanitizer replay",
+        "positive ownership runtime replay"
+      ]
+    },
+    {
+      "id": "terminal-dependency-values",
+      "rank": 86,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Geometry/font/derived semantics require exact next_up, calt, f32 FontWeight and Rust Debug definitions.",
+      "required_resolution": "Use pinned definitions and rerun final native, behavior and ASan gates.",
+      "reviewer": "root",
+      "resolution": "Pinned geometry, font and input definitions drive next_up row counts, exclusive bounds, NaN ordering, calt-only ligature features, f32 FontWeight, Oblique style and complete event payloads.",
+      "evidence": [
+        "terminalelement/types.v",
+        "terminalelement/geometry.v",
+        "terminalelement/grid.v",
+        "terminalelement/behavior_test.v"
+      ],
+      "evidence_sha256": {
+        "terminalelement/types.v": "37d38782c8d39706736e8277a2eebd5b901347e0c0face1084f9a4f8a816ba79",
+        "terminalelement/geometry.v": "7fab3999febcea3483856a7d318bab87907bfd964a9502b9210eb96e4ebd3ede",
+        "terminalelement/grid.v": "64cbbe6f2a31ec5465557cebe8647b1f0c0583753e924e6553be8b5104ff9355",
+        "terminalelement/behavior_test.v": "66e5279a975b15740552c750ffb690a301868f470ac640d68ca0d25719162e69"
+      },
+      "verification": [
+        "independent full native build",
+        "exact pinned source audit",
+        "normal runtime replay",
+        "GCC AddressSanitizer replay",
+        "positive ownership runtime replay"
+      ]
+    },
+    {
+      "id": "edit-file-escaped-context",
+      "rank": 84,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "ContextSnapshot native owners could outlive their Tool and Host callback context.",
+      "required_resolution": "Attach service parents to stored native/weak owners; test escaped snapshots/replies and final-release callback liveness.",
+      "reviewer": "root",
+      "resolution": "Stored native and weak wrappers retain callback-service parents; escaped ContextSnapshot and native replies keep services live through final release. The producer remains responsible for independently valid original external unparented clones.",
+      "evidence": [
+        "editfiletool/ownership.v",
+        "editfiletool/behavior_test.v"
+      ],
+      "evidence_sha256": {
+        "editfiletool/ownership.v": "4b6b7862a5315b7f0f9270e61965ba736e616b479cf2834b8b16e2853b97eeeb",
+        "editfiletool/behavior_test.v": "989879174447cb55638558c9ec957f03d6cbde07fe3c00055182545b6012ac6a"
+      },
+      "verification": [
+        "independent full native build",
+        "exact pinned source audit",
+        "normal runtime replay",
+        "GCC AddressSanitizer replay",
+        "positive ownership runtime replay"
+      ]
+    },
+    {
+      "id": "x11-lines-and-float-parse",
+      "rank": 82,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "V line splitting accepts bare CR and atof64 has grammar and double-rounding differences from Rust parse::<f32>.",
+      "required_resolution": "Implement exact str.lines and a typed f32 parsing leaf, preserving parse-error versus invalid-positive-normal branches.",
+      "reviewer": "root",
+      "resolution": "Rust str.lines semantics are implemented locally; exact parse::<f32> is an explicit typed dependency primitive. Positive-normal validation and parse-error branches remain local.",
+      "evidence": [
+        "x11client/events.v",
+        "x11client/algorithms.v",
+        "x11client/behavior_test.v"
+      ],
+      "evidence_sha256": {
+        "x11client/events.v": "223338012c2c3955f94b5338517e8fee5d77087efd78ee8ff61b8517bffb3ebb",
+        "x11client/algorithms.v": "63ea5e9f2a9afb7fa7290ecb145cc1bb85916cd1b337bd5f0b28a2a184a879d4",
+        "x11client/behavior_test.v": "ff69410d430ea102d61c25d4dd877994566e912f543b1e6cd125e09e78d10420"
+      },
+      "verification": [
+        "independent full native build",
+        "exact pinned source audit",
+        "normal runtime replay",
+        "GCC AddressSanitizer replay",
+        "positive ownership runtime replay"
+      ]
+    },
+    {
+      "id": "x11-native-collection-order",
+      "rank": 82,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Legacy RandR resource-order vectors differ from FxHashMap/std HashSet iteration and overwrite semantics.",
+      "required_resolution": "Preserve duplicate-key replacement and use exact typed collection-order primitives.",
+      "reviewer": "root",
+      "resolution": "Typed collection-order requests preserve original insertions, removals, overwrite behavior and HashSet extend groups; returned orders are validated against the live key set.",
+      "evidence": [
+        "x11client/algorithms.v",
+        "x11client/ownership.v",
+        "x11client/events.v",
+        "x11client/behavior_test.v"
+      ],
+      "evidence_sha256": {
+        "x11client/algorithms.v": "63ea5e9f2a9afb7fa7290ecb145cc1bb85916cd1b337bd5f0b28a2a184a879d4",
+        "x11client/ownership.v": "a78a25a8d517df37b413f684210ba91defd30ea12eaadde936327d260c8800fd",
+        "x11client/events.v": "223338012c2c3955f94b5338517e8fee5d77087efd78ee8ff61b8517bffb3ebb",
+        "x11client/behavior_test.v": "ff69410d430ea102d61c25d4dd877994566e912f543b1e6cd125e09e78d10420"
+      },
+      "verification": [
+        "independent full native build",
+        "exact pinned source audit",
+        "normal runtime replay",
+        "GCC AddressSanitizer replay",
+        "positive ownership runtime replay"
+      ]
+    },
+    {
+      "id": "x11-sibling-value-forwarding",
+      "rank": 82,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Window creation omitted atoms; partial WindowParams/ClipboardItem carriers lost values; CursorStyle.other merged cursor identities.",
+      "required_resolution": "Forward atoms, retain complete sibling payloads and all21 distinct cursor variants.",
+      "reviewer": "root",
+      "resolution": "All atoms and window parameters are forwarded; owning opaque payloads preserve complete sibling values; CursorStyle contains all21 source variants.",
+      "evidence": [
+        "x11client/types.v",
+        "x11client/windows.v",
+        "x11client/behavior_test.v"
+      ],
+      "evidence_sha256": {
+        "x11client/types.v": "c694924b9a79939ff19f8ada16782eaedf225526993172a5c3ad8b44c56869b2",
+        "x11client/windows.v": "4eb0d7a7ff3f8520945ae4ef6f327cfa904f3d83577366431ba62bc33abbc5e4",
+        "x11client/behavior_test.v": "ff69410d430ea102d61c25d4dd877994566e912f543b1e6cd125e09e78d10420"
+      },
+      "verification": [
+        "independent full native build",
+        "exact pinned source audit",
+        "normal runtime replay",
+        "GCC AddressSanitizer replay",
+        "positive ownership runtime replay"
+      ]
+    },
+    {
+      "id": "x11-ime-error-policy",
+      "rank": 82,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "XIM logged operations that Rust ignores and suppressed a missing-handler diagnostic.",
+      "required_resolution": "Separate silent .ok() paths from logged operations and retain source restoration and early-return order.",
+      "reviewer": "root",
+      "resolution": "Silent source .ok() operations remain silent; logged XIM paths retain diagnostics and source take/restore ordering.",
+      "evidence": [
+        "x11client/ime.v",
+        "x11client/behavior_test.v"
+      ],
+      "evidence_sha256": {
+        "x11client/ime.v": "d248d590c81fa1c2e0706476ae87788462763faca95c8036c135938851230a5a",
+        "x11client/behavior_test.v": "ff69410d430ea102d61c25d4dd877994566e912f543b1e6cd125e09e78d10420"
+      },
+      "verification": [
+        "independent full native build",
+        "exact pinned source audit",
+        "normal runtime replay",
+        "GCC AddressSanitizer replay",
+        "positive ownership runtime replay"
+      ]
+    },
+    {
+      "id": "x11-default-cursor",
+      "rank": 82,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Cursor fallback used default instead of the pinned left_ptr constant.",
+      "required_resolution": "Use DEFAULT_CURSOR_ICON_NAME=left_ptr and verify fallback requests.",
+      "reviewer": "root",
+      "resolution": "The exact pinned fallback name left_ptr is requested and verified by focused cursor tests.",
+      "evidence": [
+        "x11client/protocol.v",
+        "x11client/behavior_test.v"
+      ],
+      "evidence_sha256": {
+        "x11client/protocol.v": "89fa4a42375e25aa972b68538c66c61b32710a7f0a3280ad04c8b4fc094a8ec7",
+        "x11client/behavior_test.v": "ff69410d430ea102d61c25d4dd877994566e912f543b1e6cd125e09e78d10420"
+      },
+      "verification": [
+        "independent full native build",
+        "exact pinned source audit",
+        "normal runtime replay",
+        "GCC AddressSanitizer replay",
+        "positive ownership runtime replay"
+      ]
+    },
+    {
+      "id": "x11-pressed-button-mask",
+      "rank": 82,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "The local pressed-button helper recognized navigation buttons, whereas the pinned sibling helper recognizes only Left, Middle and Right in priority order.",
+      "required_resolution": "Keep navigation button detail events but exclude navigation bits from motion/leave pressed-button detection; verify against pinned event.rs.",
+      "reviewer": "root",
+      "resolution": "Motion and leave pressed-button selection recognizes only Left, Middle and Right in source priority order; navigation button detail handling remains separate.",
+      "evidence": [
+        "x11client/input.v",
+        "x11client/behavior_test.v"
+      ],
+      "evidence_sha256": {
+        "x11client/input.v": "727544ab0dd2d80dd86206dad84262e8771af3492e57594107109d75bf170980",
+        "x11client/behavior_test.v": "ff69410d430ea102d61c25d4dd877994566e912f543b1e6cd125e09e78d10420"
+      },
+      "verification": [
+        "independent full native build",
+        "exact pinned source audit",
+        "normal runtime replay",
+        "GCC AddressSanitizer replay",
+        "positive ownership runtime replay"
+      ]
+    },
+    {
+      "id": "edit-file-nested-schema",
+      "rank": 84,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Nested Edit field schema descriptions were approximations rather than pinned source descriptions.",
+      "required_resolution": "Preserve complete type and field documentation in the derived input schema.",
+      "reviewer": "root",
+      "resolution": "Nested Edit type and field documentation is copied exactly from the pinned sibling schema source.",
+      "evidence": [
+        "editfiletool/schema.v",
+        "editfiletool/behavior_test.v"
+      ],
+      "evidence_sha256": {
+        "editfiletool/schema.v": "3f69d580cd8c128455eceb4b7e44ffc319fe0889b8b266f45ac6b9e746ddf780",
+        "editfiletool/behavior_test.v": "989879174447cb55638558c9ec957f03d6cbde07fe3c00055182545b6012ac6a"
+      },
+      "verification": [
+        "independent full native build",
+        "exact pinned source audit",
+        "normal runtime replay",
+        "GCC AddressSanitizer replay",
+        "positive ownership runtime replay"
+      ]
+    },
+    {
+      "id": "x11-log-levels",
+      "rank": 82,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "String-only logging erased source info/warn/error/debug levels.",
+      "required_resolution": "Use a typed log level and preserve source error-context and silent-XIM policies.",
+      "reviewer": "root",
+      "resolution": "A typed LogLevel preserves info, warn, error and debug; clipboard failures and silent-XIM policies retain source severity.",
+      "evidence": [
+        "x11client/types.v",
+        "x11client/ime.v",
+        "x11client/behavior_test.v"
+      ],
+      "evidence_sha256": {
+        "x11client/types.v": "c694924b9a79939ff19f8ada16782eaedf225526993172a5c3ad8b44c56869b2",
+        "x11client/ime.v": "d248d590c81fa1c2e0706476ae87788462763faca95c8036c135938851230a5a",
+        "x11client/behavior_test.v": "ff69410d430ea102d61c25d4dd877994566e912f543b1e6cd125e09e78d10420"
+      },
+      "verification": [
+        "independent full native build",
+        "exact pinned source audit",
+        "normal runtime replay",
+        "GCC AddressSanitizer replay",
+        "positive ownership runtime replay"
+      ]
+    },
+    {
+      "id": "edit-file-path-debug",
+      "rank": 84,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "Full input PathBuf/OsStr Debug was routed through Rust string Debug, which differs for non-UTF-8 native paths.",
+      "required_resolution": "Use a distinct Rust path Debug leaf; retain string Debug for partial paths; reject invalid UTF-8 input serialization and verify native path Debug delegation.",
+      "reviewer": "root",
+      "resolution": "Full input uses a separate Rust PathBuf/OsStr Debug primitive; partial paths keep String Debug. Invalid UTF-8 serialization and native-path Debug delegation have focused checks.",
+      "evidence": [
+        "editfiletool/serialization.v",
+        "editfiletool/behavior_test.v"
+      ],
+      "evidence_sha256": {
+        "editfiletool/serialization.v": "f83613102d613500668ab64dfbe71725643d74b8d209f07fe80f86e67b56fd18",
+        "editfiletool/behavior_test.v": "989879174447cb55638558c9ec957f03d6cbde07fe3c00055182545b6012ac6a"
+      },
+      "verification": [
+        "independent full native build",
+        "exact pinned source audit",
+        "normal runtime replay",
+        "GCC AddressSanitizer replay",
+        "positive ownership runtime replay"
+      ]
+    },
+    {
+      "id": "x11-display-and-cursor-debug",
+      "rank": 82,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "V f32 Display, string-array rendering and enum names differ from Rust log formatting.",
+      "required_resolution": "Use exact typed f32 Display, Rust string Debug for cursor-name lists and the21 CursorStyle Debug names before final freeze.",
+      "reviewer": "root",
+      "resolution": "f32 Display has its own typed primitive; cursor-name lists compose Rust String Debug and all21 CursorStyle Debug names are represented explicitly.",
+      "evidence": [
+        "x11client/derives.v",
+        "x11client/protocol.v",
+        "x11client/algorithms.v",
+        "x11client/behavior_test.v"
+      ],
+      "evidence_sha256": {
+        "x11client/derives.v": "0301b643434c279e1caedbc5611b5f82039b79e806da46d67650fb76c686bef8",
+        "x11client/protocol.v": "89fa4a42375e25aa972b68538c66c61b32710a7f0a3280ad04c8b4fc094a8ec7",
+        "x11client/algorithms.v": "63ea5e9f2a9afb7fa7290ecb145cc1bb85916cd1b337bd5f0b28a2a184a879d4",
+        "x11client/behavior_test.v": "ff69410d430ea102d61c25d4dd877994566e912f543b1e6cd125e09e78d10420"
+      },
+      "verification": [
+        "independent full native build",
+        "exact pinned source audit",
+        "normal runtime replay",
+        "GCC AddressSanitizer replay",
+        "positive ownership runtime replay"
+      ]
+    },
+    {
+      "id": "x11-refresh-adapter-retention",
+      "rank": 82,
+      "status": "resolved_reviewed_and_frozen",
+      "finding": "The focused adapter callbacks.values() array retained an extra cloned native Callback after refresh tests.",
+      "required_resolution": "Iterate copy-only keys and clone indexed callback owners explicitly; require final native acquisition/release balance in every behavior scenario.",
+      "reviewer": "root",
+      "resolution": "The fixture iterates copy-only callback keys and explicitly clones indexed owners, avoiding a leaked ownership-bearing values array. All current-source runtime and ASan scenarios have balanced native counts and no guarded-free diagnostics.",
+      "evidence": [
+        "x11client/behavior_test.v"
+      ],
+      "evidence_sha256": {
+        "x11client/behavior_test.v": "ff69410d430ea102d61c25d4dd877994566e912f543b1e6cd125e09e78d10420"
+      },
+      "verification": [
+        "independent full native build",
+        "exact pinned source audit",
+        "normal runtime replay",
+        "GCC AddressSanitizer replay",
+        "positive ownership runtime replay"
+      ]
+    }
+  ],
+  "native_lifetime_verification": {
+    "x11client": {
+      "native_acquisitions": 175,
+      "native_final_releases": 175,
+      "counted_scenarios": 16,
+      "assertions": [
+        "connection registration and rollback",
+        "unlocked callback dispatch",
+        "retained native result service and connection",
+        "refresh timer owners and expired weak clients",
+        "complete clipboard/window payload ownership",
+        "XIM restoration and callback order"
+      ]
+    },
+    "editfiletool": {
+      "native_acquisitions": 198,
+      "native_final_releases": 198,
+      "counted_scenarios": 27,
+      "assertions": [
+        "pending session construction/finalization/output cancellation",
+        "unbiased select contract and retained losing input",
+        "task capture destruction before callback service",
+        "escaped context and returned reply lifetime",
+        "real weak target expiry"
+      ]
+    },
+    "terminalelement": {
+      "native_acquisitions": 68,
+      "native_final_releases": 68,
+      "counted_scenarios": 9,
+      "assertions": [
+        "native children outlive creating element/Host",
+        "child release precedes callback-service release",
+        "weak scroll survives original external view owners",
+        "weak target expires after final original owner",
+        "paint consumes transferred owners once"
+      ]
+    }
+  },
+  "limits": [
+    "Validation covers full native builds of the three selected modules and a combined example. It does not establish a native build of the entire Zed editor or rerun every earlier module suite.",
+    "Missing sibling, native and external services are documented typed adapters. Focused fixtures do not exercise a live X server, XIM server, desktop portal, terminal process, GPU renderer or actual agent edit-session/project services.",
+    "Source-local branching, event order, grid/layout algorithms, error policies, session retention and resumable task logic remain in V. Integration hosts must provide the documented leaves and own callback contexts until completion or cancellation.",
+    "Exact dependency primitives such as Rust float parsing and Debug, FxHashMap/std HashSet order, URI conversion, text shaping and native event selection require adapters with the recorded semantics. Deterministic fixtures establish local composition and selected edge cases, not full external integration.",
+    "AddressSanitizer uses -gc none and detect_leaks=0. It rejects invalid accesses/frees and guarded duplicate-free diagnostics in focused suites; it is not a whole-program allocation leak or data-race audit.",
+    "Native lifetimes are checked separately with real Arc/Weak ownership and acquisition/final-release counters, including callback-context liveness. The unchanged pinned ownership compiler retains documented GC boundaries for some standard-library/value-container allocations.",
+    "Measured ownership compiler limitations are handled through documented V source-level lowerings. No compiler patches, generated-C edits, unsafe lifetime bypasses or suppressed diagnostics are used.",
+    "Inline Rust test modules and one explicitly cfg(test) helper in rank84 are excluded from production translation. Exact inventories/comment ledgers and focused V behavior regressions record this boundary."
+  ],
+  "callback_accounting": "Callback context liveness is asserted during native final release. These suites do not report a separate callback acquisition total."
+}

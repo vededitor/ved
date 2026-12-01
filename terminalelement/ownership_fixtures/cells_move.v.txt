@@ -1,0 +1,11 @@
+module main
+
+import terminalelement
+
+fn release(_ u64) {}
+fn consume(value terminalelement.Cells) { println(value.values.len) }
+fn main() {
+ cells := terminalelement.Cells{values:[terminalelement.IndexedCell{cell:terminalelement.Cell{character:`x`}}]}
+ consume(cells)
+ println(cells.values.len) // expected ownership error
+}

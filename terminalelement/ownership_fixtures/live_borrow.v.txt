@@ -1,0 +1,12 @@
+module main
+
+import terminalelement
+
+fn release(_ u64) {}
+fn consume(value terminalelement.Native) { println(value.id) }
+fn main() {
+ owner := terminalelement.new_native(1,release)
+ borrowed := &owner
+ consume(owner) // expected ownership error
+ println(borrowed.id)
+}

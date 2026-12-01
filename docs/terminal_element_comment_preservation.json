@@ -1,0 +1,1309 @@
+{
+  "source": "crates/terminal_view/src/terminal_element.rs",
+  "comments": [
+    {
+      "source_line": 34,
+      "text": "/// The information generated during layout that is necessary for painting.",
+      "marker": "terminal_element.rs:L34:C001",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 52,
+      "text": "/// Helper struct for converting terminal cursor points to displayed cursor points.",
+      "marker": "terminal_element.rs:L52:C002",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 96,
+      "text": "/// A batched text run that combines multiple adjacent cells with the same style",
+      "marker": "terminal_element.rs:L96:C003",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 113,
+      "text": "// Pre-allocate for typical line length",
+      "marker": "terminal_element.rs:L113:C004",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 182,
+      "text": "/// Block element glyphs are painted on a subcell grid: each terminal cell is",
+      "marker": "terminal_element.rs:L182:C005",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 183,
+      "text": "/// divided into 8 columns (for eighth blocks) and 24 lines (LCM of the 8-way",
+      "marker": "terminal_element.rs:L183:C006",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 184,
+      "text": "/// splits of eighth blocks and the 3-way splits of sextants).",
+      "marker": "terminal_element.rs:L184:C007",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 270,
+      "text": "/// Represents a rectangular region with a specific color on a logical grid.",
+      "marker": "terminal_element.rs:L270:C008",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 307,
+      "text": "/// Check if this region can be merged with another region",
+      "marker": "terminal_element.rs:L307:C009",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 313,
+      "text": "// Check if regions are adjacent horizontally",
+      "marker": "terminal_element.rs:L313:C010",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 318,
+      "text": "// Check if regions are adjacent vertically with same column span",
+      "marker": "terminal_element.rs:L318:C011",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 326,
+      "text": "/// Merge this region with another region",
+      "marker": "terminal_element.rs:L326:C012",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 360,
+      "text": "/// Merge grid regions to minimize the number of rectangles.",
+      "marker": "terminal_element.rs:L360:C013",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 369,
+      "text": "// Keep merging until no more merges are possible",
+      "marker": "terminal_element.rs:L369:C014",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 392,
+      "text": "/// The GPUI element that paints the terminal.",
+      "marker": "terminal_element.rs:L392:C015",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 393,
+      "text": "/// We need to keep a reference to the model for mouse events, do we need it for any other terminal stuff, or can we move that to connection?",
+      "marker": "terminal_element.rs:L393:C016",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 453,
+      "text": "// A grid repeats few color pairs, and each contrast check costs several `powf` calls",
+      "marker": "terminal_element.rs:L453:C017",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 454,
+      "text": "// (dozens when the color needs adjusting).",
+      "marker": "terminal_element.rs:L454:C018",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 457,
+      "text": "// Pre-allocate with estimated capacity to reduce reallocations",
+      "marker": "terminal_element.rs:L457:C019",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 459,
+      "text": "// Estimate ~10 cells per run",
+      "marker": "terminal_element.rs:L459:C020",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 460,
+      "text": "// Estimate ~20 cells per background region",
+      "marker": "terminal_element.rs:L460:C021",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 466,
+      "text": "// Collect background regions for efficient merging",
+      "marker": "terminal_element.rs:L466:C022",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 470,
+      "text": "// First pass: collect all cells and their backgrounds",
+      "marker": "terminal_element.rs:L470:C023",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 475,
+      "text": "// Flush any existing batch at line boundaries",
+      "marker": "terminal_element.rs:L475:C024",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 491,
+      "text": "// Collect background regions (skip default background)",
+      "marker": "terminal_element.rs:L491:C025",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 496,
+      "text": "// Try to extend the last region if it's on the same line with the same color",
+      "marker": "terminal_element.rs:L496:C026",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 508,
+      "text": "// Skip wide character spacers - they're just placeholders for the second cell of wide characters",
+      "marker": "terminal_element.rs:L508:C027",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 517,
+      "text": "// Skip spaces that follow cells with extras (emoji variation sequences)",
+      "marker": "terminal_element.rs:L517:C028",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 522,
+      "text": "// Update tracking for next iteration",
+      "marker": "terminal_element.rs:L522:C029",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 526,
+      "text": "//Layout current cell text",
+      "marker": "terminal_element.rs:L526:C030",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 557,
+      "text": "// Try to batch with existing run",
+      "marker": "terminal_element.rs:L557:C031",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 569,
+      "text": "// Flush current batch and start new one",
+      "marker": "terminal_element.rs:L569:C032",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 584,
+      "text": "// Start new batch",
+      "marker": "terminal_element.rs:L584:C033",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 601,
+      "text": "// Flush any remaining batch",
+      "marker": "terminal_element.rs:L601:C034",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 606,
+      "text": "// Second pass: merge background regions and convert to layout rects",
+      "marker": "terminal_element.rs:L606:C035",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 609,
+      "text": "// Estimate 2 rects per merged region",
+      "marker": "terminal_element.rs:L609:C036",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 611,
+      "text": "// Convert merged regions to layout rects",
+      "marker": "terminal_element.rs:L611:C037",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 612,
+      "text": "// Since LayoutRect only supports single-line rectangles, we need to split multi-line regions",
+      "marker": "terminal_element.rs:L612:C038",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 643,
+      "text": "/// Computes the cursor position based on the cursor point and terminal dimensions.",
+      "marker": "terminal_element.rs:L643:C039",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 649,
+      "text": "// When on pixel boundaries round the origin down",
+      "marker": "terminal_element.rs:L649:C040",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 659,
+      "text": "/// Checks if a character is a decorative block/box-like character that should",
+      "marker": "terminal_element.rs:L659:C041",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 660,
+      "text": "/// preserve its exact colors without contrast adjustment.",
+      "marker": "terminal_element.rs:L660:C042",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 661,
+      "text": "///",
+      "marker": "terminal_element.rs:L661:C043",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 662,
+      "text": "/// This specifically targets characters used as visual connectors, separators,",
+      "marker": "terminal_element.rs:L662:C044",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 663,
+      "text": "/// and borders where color matching with adjacent backgrounds is critical.",
+      "marker": "terminal_element.rs:L663:C045",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 664,
+      "text": "/// Regular icons (git, folders, etc.) are excluded as they need to remain readable.",
+      "marker": "terminal_element.rs:L664:C046",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 665,
+      "text": "///",
+      "marker": "terminal_element.rs:L665:C047",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 666,
+      "text": "/// Fixes https://github.com/zed-industries/zed/issues/34234",
+      "marker": "terminal_element.rs:L666:C048",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 670,
+      "text": "// Unicode Box Drawing and Block Elements",
+      "marker": "terminal_element.rs:L670:C049",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 671,
+      "text": "// Box Drawing (└ ┐ ─ │ etc.)",
+      "marker": "terminal_element.rs:L671:C050",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 672,
+      "text": "// Block Elements (▀ ▄ █ ░ ▒ ▓ etc.)",
+      "marker": "terminal_element.rs:L672:C051",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 673,
+      "text": "// Geometric Shapes (■ ▶ ● etc. - includes triangular/circular separators)",
+      "marker": "terminal_element.rs:L673:C052",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 674,
+      "text": "// Symbols for Legacy Computing sextants used by terminal QR renderers",
+      "marker": "terminal_element.rs:L674:C053",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 676,
+      "text": "// Private Use Area - Powerline separator symbols only",
+      "marker": "terminal_element.rs:L676:C054",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 677,
+      "text": "// Powerline separators: triangles (E0B0-E0B3) and half circles (E0B4-E0B7)",
+      "marker": "terminal_element.rs:L677:C055",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 678,
+      "text": "// Powerline separators: corner triangles",
+      "marker": "terminal_element.rs:L678:C056",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 679,
+      "text": "// Powerline separators: flames (E0C0-E0C3), pixelated (E0C4-E0C7), and ice (E0C8 & E0CA)",
+      "marker": "terminal_element.rs:L679:C057",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 680,
+      "text": "// Powerline separators: honeycombs (E0CC-E0CD) and lego (E0CE-E0D1)",
+      "marker": "terminal_element.rs:L680:C058",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 681,
+      "text": "// Powerline separators: trapezoid (E0D2 & E0D4) and inverted triangles (E0D6-E0D7)",
+      "marker": "terminal_element.rs:L681:C059",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 685,
+      "text": "/// Whether the application explicitly picked this foreground color and does not",
+      "marker": "terminal_element.rs:L685:C060",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 686,
+      "text": "/// want it adjusted for contrast: 24-bit true color (`\\e[38;2;R;G;Bm`) or a",
+      "marker": "terminal_element.rs:L686:C061",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 687,
+      "text": "/// specific entry in the 256-color palette (`\\e[38;5;Nm`) where N >= 16 (the",
+      "marker": "terminal_element.rs:L687:C062",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 688,
+      "text": "/// 6x6x6 cube at 16..=231 and the 24-step grayscale ramp at 232..=255).",
+      "marker": "terminal_element.rs:L688:C063",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 689,
+      "text": "/// Indices 0..=15 still go through contrast adjustment since those map to",
+      "marker": "terminal_element.rs:L689:C064",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 690,
+      "text": "/// theme-defined ANSI colors that can clash with the theme background.",
+      "marker": "terminal_element.rs:L690:C065",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 695,
+      "text": "/// Returns the filled subcells of a sextant character as a bitmap, where",
+      "marker": "terminal_element.rs:L695:C066",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 696,
+      "text": "/// bit `row * 2 + column` is set when that 2x3 subcell is filled.",
+      "marker": "terminal_element.rs:L696:C067",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 697,
+      "text": "///",
+      "marker": "terminal_element.rs:L697:C068",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 698,
+      "text": "/// U+1FB00..=U+1FB3B enumerate all 2x3 fill combinations except the four",
+      "marker": "terminal_element.rs:L698:C069",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 699,
+      "text": "/// that already exist as Block Elements (empty, `▌` = 0b010101,",
+      "marker": "terminal_element.rs:L699:C070",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 700,
+      "text": "/// `▐` = 0b101010, and `█` = 0b111111), hence the gap adjustments.",
+      "marker": "terminal_element.rs:L700:C071",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 710,
+      "text": "/// Returns the filled quadrants of a quadrant character as a bitmap, where",
+      "marker": "terminal_element.rs:L710:C072",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 711,
+      "text": "/// bit `row * 2 + column` is set when that 2x2 subcell is filled.",
+      "marker": "terminal_element.rs:L711:C073",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 728,
+      "text": "/// Returns `(column, line, num_of_columns, num_of_lines)` in subcell units",
+      "marker": "terminal_element.rs:L728:C074",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 729,
+      "text": "/// for block element characters that consist of a single rectangle.",
+      "marker": "terminal_element.rs:L729:C075",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 733,
+      "text": "// ▀ upper half",
+      "marker": "terminal_element.rs:L733:C076",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 735,
+      "text": "// ▁▂▃▄▅▆▇█ lower blocks of 1..=8 eighths",
+      "marker": "terminal_element.rs:L735:C077",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 740,
+      "text": "// ▉▊▋▌▍▎▏ left blocks of 7..=1 eighths",
+      "marker": "terminal_element.rs:L740:C078",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 742,
+      "text": "// ▐ right half",
+      "marker": "terminal_element.rs:L742:C079",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 744,
+      "text": "// ▔ upper eighth",
+      "marker": "terminal_element.rs:L744:C080",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 746,
+      "text": "// ▕ right eighth",
+      "marker": "terminal_element.rs:L746:C081",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 752,
+      "text": "/// Approximates the shade characters `░▒▓` with the foreground color at",
+      "marker": "terminal_element.rs:L752:C082",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 753,
+      "text": "/// reduced opacity instead of the stipple patterns fonts use, trading",
+      "marker": "terminal_element.rs:L753:C083",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 754,
+      "text": "/// pattern fidelity for seamless cell coverage.",
+      "marker": "terminal_element.rs:L754:C084",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 843,
+      "text": "// Extend the previous region when possible (e.g. runs of `█` in a QR",
+      "marker": "terminal_element.rs:L843:C085",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 844,
+      "text": "// code) to keep the quadratic merge pass over a small input.",
+      "marker": "terminal_element.rs:L844:C086",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 876,
+      "text": "/// Converts the Alacritty cell styles to GPUI text styles and background color.",
+      "marker": "terminal_element.rs:L876:C087",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 901,
+      "text": "// Use a dim multiplier that stays close to the existing Alacritty look.",
+      "marker": "terminal_element.rs:L901:C088",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1100,
+      "text": "// Our default UI font size is 14px on a 16px base scale.",
+      "marker": "terminal_element.rs:L1100:C089",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1101,
+      "text": "// This means the default UI font size is 0.875rems.",
+      "marker": "terminal_element.rs:L1101:C090",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1104,
+      "text": "// We then determine the delta between a single rem and the default font",
+      "marker": "terminal_element.rs:L1104:C091",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1105,
+      "text": "// size scale.",
+      "marker": "terminal_element.rs:L1105:C092",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1108,
+      "text": "// Finally, we add this delta to 1rem to get the scale factor that",
+      "marker": "terminal_element.rs:L1108:C093",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1109,
+      "text": "// should be used to scale up the UI.",
+      "marker": "terminal_element.rs:L1109:C094",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1144,
+      "text": "// Round up to a whole device pixel to prevent pixel snapping from rounding down,",
+      "marker": "terminal_element.rs:L1144:C095",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1145,
+      "text": "// which would result in the terminal being one row short after flooring.",
+      "marker": "terminal_element.rs:L1145:C096",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1261,
+      "text": "// These are going to be overridden per-cell",
+      "marker": "terminal_element.rs:L1261:C097",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1286,
+      "text": "// https://github.com/zed-industries/zed/issues/2750",
+      "marker": "terminal_element.rs:L1286:C098",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1287,
+      "text": "// if the terminal is one column wide, rendering 🦀",
+      "marker": "terminal_element.rs:L1287:C099",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1288,
+      "text": "// causes alacritty to misbehave.",
+      "marker": "terminal_element.rs:L1288:C100",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1328,
+      "text": "// Snap to device pixels to avoid subpixel jitter while resizing.",
+      "marker": "terminal_element.rs:L1328:C101",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1329,
+      "text": "// Terminal rendering is grid-based; allowing fractional origins can cause the",
+      "marker": "terminal_element.rs:L1329:C102",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1330,
+      "text": "// glyph rasterization to shift between frames, which looks like flicker.",
+      "marker": "terminal_element.rs:L1330:C103",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1395,
+      "text": "// searches, highlights to a single range representations",
+      "marker": "terminal_element.rs:L1395:C104",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1405,
+      "text": "// then have that representation be converted to the appropriate highlight data structure",
+      "marker": "terminal_element.rs:L1405:C105",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1409,
+      "text": "// Calculate the intersection of the terminal's bounds with the current",
+      "marker": "terminal_element.rs:L1409:C106",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1410,
+      "text": "// content mask (the visible viewport after all parent clipping).",
+      "marker": "terminal_element.rs:L1410:C107",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1411,
+      "text": "// This allows us to only render cells that are actually visible, which is",
+      "marker": "terminal_element.rs:L1411:C108",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1412,
+      "text": "// critical for performance when terminals are inside scrollable containers",
+      "marker": "terminal_element.rs:L1412:C109",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1413,
+      "text": "// like the Agent Panel thread view.",
+      "marker": "terminal_element.rs:L1413:C110",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1414,
+      "text": "//",
+      "marker": "terminal_element.rs:L1414:C111",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1415,
+      "text": "// This optimization is analogous to the editor optimization in PR #45077",
+      "marker": "terminal_element.rs:L1415:C112",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1416,
+      "text": "// which fixed performance issues with large AutoHeight editors inside Lists.",
+      "marker": "terminal_element.rs:L1416:C113",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1421,
+      "text": "// If the terminal is entirely outside the viewport, skip all cell processing.",
+      "marker": "terminal_element.rs:L1421:C114",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1422,
+      "text": "// This handles the case where the terminal has been scrolled past (above or",
+      "marker": "terminal_element.rs:L1422:C115",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1423,
+      "text": "// below the viewport), similar to the editor fix in PR #45077 where start_row",
+      "marker": "terminal_element.rs:L1423:C116",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1424,
+      "text": "// could exceed max_row when the editor was positioned above the viewport.",
+      "marker": "terminal_element.rs:L1424:C117",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1431,
+      "text": "// Fast path: terminal fully visible, no clipping needed.",
+      "marker": "terminal_element.rs:L1431:C118",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1432,
+      "text": "// Avoid grouping/allocation overhead by streaming cells directly.",
+      "marker": "terminal_element.rs:L1432:C119",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1444,
+      "text": "// Calculate which screen rows are visible based on pixel positions.",
+      "marker": "terminal_element.rs:L1444:C120",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1445,
+      "text": "// This works for both Scrollable and Inline modes because we filter",
+      "marker": "terminal_element.rs:L1445:C121",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1446,
+      "text": "// by screen position (enumerated line group index), not by the cell's",
+      "marker": "terminal_element.rs:L1446:C122",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1447,
+      "text": "// internal line number (which can be negative in Scrollable mode for",
+      "marker": "terminal_element.rs:L1447:C123",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1448,
+      "text": "// scrollback history).",
+      "marker": "terminal_element.rs:L1448:C124",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1456,
+      "text": "// Group cells by line and filter to only the visible screen rows.",
+      "marker": "terminal_element.rs:L1456:C125",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1457,
+      "text": "// skip() and take() work on enumerated line groups (screen position),",
+      "marker": "terminal_element.rs:L1457:C126",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1458,
+      "text": "// making this work regardless of the actual cell.point.line values.",
+      "marker": "terminal_element.rs:L1458:C127",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1476,
+      "text": "// Layout cursor. Rectangle is used for IME, so we should lay it out even",
+      "marker": "terminal_element.rs:L1476:C128",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1477,
+      "text": "// if we don't end up showing it.",
+      "marker": "terminal_element.rs:L1477:C129",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1495,
+      "text": "// For whitespace, use cell width to avoid cursor stretching.",
+      "marker": "terminal_element.rs:L1495:C130",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1496,
+      "text": "// For other characters, use the larger of shaped width and cell width",
+      "marker": "terminal_element.rs:L1496:C131",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1497,
+      "text": "// to properly cover wide characters like emojis.",
+      "marker": "terminal_element.rs:L1497:C132",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1694,
+      "text": "// Paint batched text runs instead of individual cells",
+      "marker": "terminal_element.rs:L1694:C133",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1729,
+      "text": "// Paint background to cover terminal text behind marked text",
+      "marker": "terminal_element.rs:L1729:C134",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1793,
+      "text": "// Always return a valid selection for IME positioning,",
+      "marker": "terminal_element.rs:L1793:C135",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1794,
+      "text": "// even in ALT_SCREEN mode (fullscreen TUI apps like opencode, vim, etc.)",
+      "marker": "terminal_element.rs:L1794:C136",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1795,
+      "text": "// The terminal still has a cursor position that should be used for IME candidate window placement.",
+      "marker": "terminal_element.rs:L1795:C137",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1918,
+      "text": "// Step 1. Normalize the points to be viewport relative.",
+      "marker": "terminal_element.rs:L1918:C138",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1919,
+      "text": "// When display_offset = 1, here's how the grid is arranged:",
+      "marker": "terminal_element.rs:L1919:C139",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1920,
+      "text": "//-2,0 -2,1...",
+      "marker": "terminal_element.rs:L1920:C140",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1921,
+      "text": "//--- Viewport top",
+      "marker": "terminal_element.rs:L1921:C141",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1922,
+      "text": "//-1,0 -1,1...",
+      "marker": "terminal_element.rs:L1922:C142",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1923,
+      "text": "//--------- Terminal Top",
+      "marker": "terminal_element.rs:L1923:C143",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1924,
+      "text": "// 0,0  0,1...",
+      "marker": "terminal_element.rs:L1924:C144",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1925,
+      "text": "// 1,0  1,1...",
+      "marker": "terminal_element.rs:L1925:C145",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1926,
+      "text": "//--- Viewport Bottom",
+      "marker": "terminal_element.rs:L1926:C146",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1927,
+      "text": "// 2,0  2,1...",
+      "marker": "terminal_element.rs:L1927:C147",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1928,
+      "text": "//--------- Terminal Bottom",
+      "marker": "terminal_element.rs:L1928:C148",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1930,
+      "text": "// Normalize to viewport relative, from terminal relative.",
+      "marker": "terminal_element.rs:L1930:C149",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1931,
+      "text": "// lines are i32s, which are negative above the top left corner of the terminal",
+      "marker": "terminal_element.rs:L1931:C150",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1932,
+      "text": "// If the user has scrolled, we use the display_offset to tell us which offset",
+      "marker": "terminal_element.rs:L1932:C151",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1933,
+      "text": "// of the grid data we should be looking at. But for the rendering step, we don't",
+      "marker": "terminal_element.rs:L1933:C152",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1934,
+      "text": "// want negatives. We want things relative to the 'viewport' (the area of the grid",
+      "marker": "terminal_element.rs:L1934:C153",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1935,
+      "text": "// which is currently shown according to the display offset)",
+      "marker": "terminal_element.rs:L1935:C154",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1942,
+      "text": "// Step 2. Clamp range to viewport, and return None if it doesn't overlap",
+      "marker": "terminal_element.rs:L1942:C155",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1951,
+      "text": "// Convert the start of the range to pixels",
+      "marker": "terminal_element.rs:L1951:C156",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1954,
+      "text": "// Step 3. Expand ranges that cross lines into a collection of single-line ranges.",
+      "marker": "terminal_element.rs:L1954:C157",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1955,
+      "text": "//  (also convert to pixels)",
+      "marker": "terminal_element.rs:L1955:C158",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1965,
+      "text": "// +1 for inclusive",
+      "marker": "terminal_element.rs:L1965:C159",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1977,
+      "text": "/// Converts a 2, 8, or 24 bit color ANSI color to the GPUI equivalent.",
+      "marker": "terminal_element.rs:L1977:C160",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1981,
+      "text": "// Named and theme defined colors",
+      "marker": "terminal_element.rs:L1981:C161",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2013,
+      "text": "// 'True' colors",
+      "marker": "terminal_element.rs:L2013:C162",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2015,
+      "text": "// 8 bit, indexed colors",
+      "marker": "terminal_element.rs:L2015:C163",
+      "v_files": [
+        "terminalelement/source_comments.v"
+      ]
+    }
+  ]
+}
