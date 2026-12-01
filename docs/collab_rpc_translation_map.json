@@ -1,0 +1,4437 @@
+{
+  "source": "crates/collab/src/rpc.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "module": "collabrpc",
+  "functions": [
+    {
+      "rust_owner": "impl ConnectionGuard",
+      "rust_name": "try_acquire",
+      "source_line": 98,
+      "end_line": 109,
+      "status": "translated",
+      "v_symbols": [
+        "try_acquire_global_connection",
+        "try_acquire_connection"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Drop for ConnectionGuard",
+      "rust_name": "drop",
+      "source_line": 113,
+      "end_line": 115,
+      "status": "translated",
+      "v_symbols": [
+        "ConnectionGuard.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<R: RequestMessage> Response<R>",
+      "rust_name": "send",
+      "source_line": 125,
+      "end_line": 129,
+      "status": "translated",
+      "v_symbols": [
+        "response_send"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<R: RequestMessage> StreamResponse<R>",
+      "rust_name": "send",
+      "source_line": 139,
+      "end_line": 142,
+      "status": "translated",
+      "v_symbols": [
+        "stream_response_send"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<R: RequestMessage> StreamResponse<R>",
+      "rust_name": "end",
+      "source_line": 144,
+      "end_line": 153,
+      "status": "translated",
+      "v_symbols": [
+        "stream_response_end"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Principal",
+      "rust_name": "update_span",
+      "source_line": 162,
+      "end_line": 170,
+      "status": "translated",
+      "v_symbols": [
+        "principal_update_span"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Deref for MessageContext",
+      "rust_name": "deref",
+      "source_line": 182,
+      "end_line": 184,
+      "status": "translated",
+      "v_symbols": [
+        "context_session"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl MessageContext",
+      "rust_name": "forward_request",
+      "source_line": 188,
+      "end_line": 206,
+      "status": "translated",
+      "v_symbols": [
+        "forward_request",
+        "record_host_wait"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "impl MessageContext",
+      "rust_name": "forward_request_stream",
+      "source_line": 208,
+      "end_line": 236,
+      "status": "translated",
+      "v_symbols": [
+        "forward_request_stream",
+        "stream_next",
+        "ResponseStream.drop"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v",
+        "collabrpc/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "db",
+      "source_line": 256,
+      "end_line": 263,
+      "status": "translated",
+      "v_symbols": [
+        "session_db",
+        "acquire_db",
+        "db_query",
+        "DbHandle.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "connection_pool",
+      "source_line": 265,
+      "end_line": 273,
+      "status": "translated",
+      "v_symbols": [
+        "session_connection_pool",
+        "acquire_pool",
+        "ConnectionPoolGuard.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "is_staff",
+      "source_line": 276,
+      "end_line": 280,
+      "status": "translated",
+      "v_symbols": [
+        "Session.is_staff"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "user_id",
+      "source_line": 282,
+      "end_line": 286,
+      "status": "translated",
+      "v_symbols": [
+        "Session.user_id"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Debug for Session",
+      "rust_name": "fmt",
+      "source_line": 290,
+      "end_line": 298,
+      "status": "translated",
+      "v_symbols": [
+        "Session.debug_string"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Deref for DbHandle",
+      "rust_name": "deref",
+      "source_line": 306,
+      "end_line": 308,
+      "status": "translated",
+      "v_symbols": [
+        "db_query",
+        "db_host"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "new",
+      "source_line": 326,
+      "end_line": 543,
+      "status": "translated",
+      "v_symbols": [
+        "new_server",
+        "registrations"
+      ],
+      "v_files": [
+        "collabrpc/registrations.v",
+        "collabrpc/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "start",
+      "source_line": 545,
+      "end_line": 714,
+      "status": "translated",
+      "v_symbols": [
+        "server_start",
+        "cleanup_server",
+        "cleanup_query",
+        "cleanup_user_contacts"
+      ],
+      "v_files": [
+        "collabrpc/cleanup.v",
+        "collabrpc/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "teardown",
+      "source_line": 716,
+      "end_line": 720,
+      "status": "translated",
+      "v_symbols": [
+        "server_teardown"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "reset",
+      "source_line": 723,
+      "end_line": 728,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": []
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "id",
+      "source_line": 731,
+      "end_line": 733,
+      "status": "excluded_test",
+      "v_symbols": [],
+      "v_files": []
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "add_handler",
+      "source_line": 735,
+      "end_line": 777,
+      "status": "translated",
+      "v_symbols": [
+        "add_handler",
+        "run_handler",
+        "run_job",
+        "record_handler_timing"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "add_message_handler",
+      "source_line": 779,
+      "end_line": 787,
+      "status": "translated",
+      "v_symbols": [
+        "add_message_handler",
+        "dispatch_message"
+      ],
+      "v_files": [
+        "collabrpc/registrations.v",
+        "collabrpc/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "add_request_handler",
+      "source_line": 789,
+      "end_line": 830,
+      "status": "translated",
+      "v_symbols": [
+        "add_request_handler",
+        "run_handler",
+        "respond_handler_error"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "add_request_stream_handler",
+      "source_line": 832,
+      "end_line": 873,
+      "status": "translated",
+      "v_symbols": [
+        "add_request_stream_handler",
+        "run_handler",
+        "respond_handler_error"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "handle_connection",
+      "source_line": 875,
+      "end_line": 1044,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "send_initial_client_update",
+      "source_line": 1046,
+      "end_line": 1096,
+      "status": "translated",
+      "v_symbols": [
+        "send_initial_client_update",
+        "initial_contacts",
+        "initial_pool_update",
+        "initial_incoming_call"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Deref for ConnectionPoolGuard<'_>",
+      "rust_name": "deref",
+      "source_line": 1102,
+      "end_line": 1104,
+      "status": "translated",
+      "v_symbols": [
+        "pool_host",
+        "pool_snapshot"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl DerefMut for ConnectionPoolGuard<'_>",
+      "rust_name": "deref_mut",
+      "source_line": 1108,
+      "end_line": 1110,
+      "status": "translated",
+      "v_symbols": [
+        "pool_update"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Drop for ConnectionPoolGuard<'_>",
+      "rust_name": "drop",
+      "source_line": 1114,
+      "end_line": 1117,
+      "status": "translated",
+      "v_symbols": [
+        "ConnectionPoolGuard.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "broadcast",
+      "source_line": 1120,
+      "end_line": 1134,
+      "status": "translated",
+      "v_symbols": [
+        "broadcast"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Header for ProtocolVersion",
+      "rust_name": "name",
+      "source_line": 1139,
+      "end_line": 1142,
+      "status": "translated",
+      "v_symbols": [
+        "protocol_version_name"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Header for ProtocolVersion",
+      "rust_name": "decode",
+      "source_line": 1144,
+      "end_line": 1157,
+      "status": "translated",
+      "v_symbols": [
+        "protocol_version_decode"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Header for ProtocolVersion",
+      "rust_name": "encode",
+      "source_line": 1159,
+      "end_line": 1161,
+      "status": "translated",
+      "v_symbols": [
+        "protocol_version_encode"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Header for AppVersionHeader",
+      "rust_name": "name",
+      "source_line": 1166,
+      "end_line": 1169,
+      "status": "translated",
+      "v_symbols": [
+        "app_version_name"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Header for AppVersionHeader",
+      "rust_name": "decode",
+      "source_line": 1171,
+      "end_line": 1184,
+      "status": "translated",
+      "v_symbols": [
+        "app_version_decode",
+        "parse_version"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Header for AppVersionHeader",
+      "rust_name": "encode",
+      "source_line": 1186,
+      "end_line": 1188,
+      "status": "translated",
+      "v_symbols": [
+        "app_version_encode"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Header for ReleaseChannelHeader",
+      "rust_name": "name",
+      "source_line": 1195,
+      "end_line": 1198,
+      "status": "translated",
+      "v_symbols": [
+        "release_channel_name"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Header for ReleaseChannelHeader",
+      "rust_name": "decode",
+      "source_line": 1200,
+      "end_line": 1213,
+      "status": "translated",
+      "v_symbols": [
+        "release_channel_decode"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ]
+    },
+    {
+      "rust_owner": "impl Header for ReleaseChannelHeader",
+      "rust_name": "encode",
+      "source_line": 1215,
+      "end_line": 1217,
+      "status": "translated",
+      "v_symbols": [
+        "release_channel_encode"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "routes",
+      "source_line": 1220,
+      "end_line": 1230,
+      "status": "translated",
+      "v_symbols": [
+        "routes"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_websocket_request",
+      "source_line": 1232,
+      "end_line": 1308,
+      "status": "translated",
+      "v_symbols": [
+        "handle_websocket_request"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_metrics",
+      "source_line": 1310,
+      "end_line": 1341,
+      "status": "translated",
+      "v_symbols": [
+        "handle_metrics"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "connection_lost",
+      "source_line": 1344,
+      "end_line": 1388,
+      "status": "translated",
+      "v_symbols": [
+        "connection_lost",
+        "finish_connection_lost",
+        "begin_connection_lost",
+        "poll_connection"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "ping",
+      "source_line": 1390,
+      "end_line": 1398,
+      "status": "translated",
+      "v_symbols": [
+        "ping"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "create_room",
+      "source_line": 1400,
+      "end_line": 1436,
+      "status": "translated",
+      "v_symbols": [
+        "create_room"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "join_room",
+      "source_line": 1438,
+      "end_line": 1503,
+      "status": "translated",
+      "v_symbols": [
+        "join_room"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "rejoin_room",
+      "source_line": 1505,
+      "end_line": 1595,
+      "status": "translated",
+      "v_symbols": [
+        "rejoin_room"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "notify_rejoined_projects",
+      "source_line": 1597,
+      "end_line": 1684,
+      "status": "translated",
+      "v_symbols": [
+        "notify_rejoined_projects",
+        "stream_project_state",
+        "notify_project_reconnection"
+      ],
+      "v_files": [
+        "collabrpc/projects.v",
+        "collabrpc/rooms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "leave_room",
+      "source_line": 1686,
+      "end_line": 1695,
+      "status": "translated",
+      "v_symbols": [
+        "leave_room"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "set_room_participant_role",
+      "source_line": 1697,
+      "end_line": 1743,
+      "status": "translated",
+      "v_symbols": [
+        "set_room_participant_role"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "call",
+      "source_line": 1745,
+      "end_line": 1812,
+      "status": "translated",
+      "v_symbols": [
+        "call"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "cancel_call",
+      "source_line": 1814,
+      "end_line": 1850,
+      "status": "translated",
+      "v_symbols": [
+        "cancel_call"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "decline_call",
+      "source_line": 1852,
+      "end_line": 1882,
+      "status": "translated",
+      "v_symbols": [
+        "decline_call"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_participant_location",
+      "source_line": 1884,
+      "end_line": 1901,
+      "status": "translated",
+      "v_symbols": [
+        "update_participant_location"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "share_project",
+      "source_line": 1903,
+      "end_line": 1927,
+      "status": "translated",
+      "v_symbols": [
+        "share_project"
+      ],
+      "v_files": [
+        "collabrpc/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "unshare_project",
+      "source_line": 1929,
+      "end_line": 1933,
+      "status": "translated",
+      "v_symbols": [
+        "unshare_project"
+      ],
+      "v_files": [
+        "collabrpc/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "unshare_project_internal",
+      "source_line": 1935,
+      "end_line": 1971,
+      "status": "translated",
+      "v_symbols": [
+        "unshare_project_internal"
+      ],
+      "v_files": [
+        "collabrpc/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "join_project",
+      "source_line": 1973,
+      "end_line": 2153,
+      "status": "translated",
+      "v_symbols": [
+        "join_project",
+        "join_project_database",
+        "stream_project_state",
+        "same_features"
+      ],
+      "v_files": [
+        "collabrpc/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "leave_project",
+      "source_line": 2155,
+      "end_line": 2173,
+      "status": "translated",
+      "v_symbols": [
+        "leave_project"
+      ],
+      "v_files": [
+        "collabrpc/projects.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_project",
+      "source_line": 2175,
+      "end_line": 2202,
+      "status": "translated",
+      "v_symbols": [
+        "update_project"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_worktree",
+      "source_line": 2204,
+      "end_line": 2227,
+      "status": "translated",
+      "v_symbols": [
+        "update_worktree"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_repository",
+      "source_line": 2229,
+      "end_line": 2251,
+      "status": "translated",
+      "v_symbols": [
+        "update_repository"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove_repository",
+      "source_line": 2253,
+      "end_line": 2275,
+      "status": "translated",
+      "v_symbols": [
+        "remove_repository"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_diagnostic_summary",
+      "source_line": 2277,
+      "end_line": 2299,
+      "status": "translated",
+      "v_symbols": [
+        "update_diagnostic_summary"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_worktree_settings",
+      "source_line": 2301,
+      "end_line": 2323,
+      "status": "translated",
+      "v_symbols": [
+        "update_worktree_settings"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "start_language_server",
+      "source_line": 2325,
+      "end_line": 2346,
+      "status": "translated",
+      "v_symbols": [
+        "start_language_server"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_language_server",
+      "source_line": 2348,
+      "end_line": 2376,
+      "status": "translated",
+      "v_symbols": [
+        "update_language_server"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "forward_read_only_project_request",
+      "source_line": 2378,
+      "end_line": 2397,
+      "status": "translated",
+      "v_symbols": [
+        "forward_read_only_project_request"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "forward_read_only_project_stream_request",
+      "source_line": 2399,
+      "end_line": 2423,
+      "status": "translated",
+      "v_symbols": [
+        "forward_read_only_project_stream_request"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "forward_mutating_project_request",
+      "source_line": 2425,
+      "end_line": 2445,
+      "status": "translated",
+      "v_symbols": [
+        "forward_mutating_project_request"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "forward_toggle_lsp_logs",
+      "source_line": 2447,
+      "end_line": 2461,
+      "status": "translated",
+      "v_symbols": [
+        "forward_toggle_lsp_logs"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "disallow_guest_request",
+      "source_line": 2463,
+      "end_line": 2479,
+      "status": "translated",
+      "v_symbols": [
+        "disallow_guest_request"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "lsp_query",
+      "source_line": 2481,
+      "end_line": 2494,
+      "status": "translated",
+      "v_symbols": [
+        "lsp_query"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "forward_lsp_query_response",
+      "source_line": 2496,
+      "end_line": 2514,
+      "status": "translated",
+      "v_symbols": [
+        "forward_lsp_query_response"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "create_buffer_for_peer",
+      "source_line": 2516,
+      "end_line": 2534,
+      "status": "translated",
+      "v_symbols": [
+        "create_buffer_for_peer"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "create_image_for_peer",
+      "source_line": 2536,
+      "end_line": 2554,
+      "status": "translated",
+      "v_symbols": [
+        "create_image_for_peer"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_buffer",
+      "source_line": 2556,
+      "end_line": 2601,
+      "status": "translated",
+      "v_symbols": [
+        "update_buffer"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "forward_project_search_chunk",
+      "source_line": 2603,
+      "end_line": 2615,
+      "status": "translated",
+      "v_symbols": [
+        "forward_project_search_chunk"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "broadcast_project_message_from_host",
+      "source_line": 2617,
+      "end_line": 2639,
+      "status": "translated",
+      "v_symbols": [
+        "broadcast_project_message_from_host"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "follow",
+      "source_line": 2641,
+      "end_line": 2671,
+      "status": "translated",
+      "v_symbols": [
+        "follow"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "unfollow",
+      "source_line": 2673,
+      "end_line": 2700,
+      "status": "translated",
+      "v_symbols": [
+        "unfollow"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_followers",
+      "source_line": 2702,
+      "end_line": 2732,
+      "status": "translated",
+      "v_symbols": [
+        "update_followers"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_users",
+      "source_line": 2734,
+      "end_line": 2762,
+      "status": "translated",
+      "v_symbols": [
+        "get_users"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "fuzzy_search_users",
+      "source_line": 2764,
+      "end_line": 2801,
+      "status": "translated",
+      "v_symbols": [
+        "fuzzy_search_users"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "request_contact",
+      "source_line": 2803,
+      "end_line": 2848,
+      "status": "translated",
+      "v_symbols": [
+        "request_contact"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "respond_to_contact_request",
+      "source_line": 2850,
+      "end_line": 2906,
+      "status": "translated",
+      "v_symbols": [
+        "respond_to_contact_request"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove_contact",
+      "source_line": 2908,
+      "end_line": 2957,
+      "status": "translated",
+      "v_symbols": [
+        "remove_contact"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "subscribe_to_channels",
+      "source_line": 2959,
+      "end_line": 2965,
+      "status": "translated",
+      "v_symbols": [
+        "subscribe_to_channels"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "subscribe_user_to_channels",
+      "source_line": 2967,
+      "end_line": 2982,
+      "status": "translated",
+      "v_symbols": [
+        "subscribe_user_to_channels"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "create_channel",
+      "source_line": 2984,
+      "end_line": 3037,
+      "status": "translated",
+      "v_symbols": [
+        "create_channel"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "delete_channel",
+      "source_line": 3039,
+      "end_line": 3065,
+      "status": "translated",
+      "v_symbols": [
+        "delete_channel"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "invite_channel_member",
+      "source_line": 3067,
+      "end_line": 3102,
+      "status": "translated",
+      "v_symbols": [
+        "invite_channel_member"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove_channel_member",
+      "source_line": 3104,
+      "end_line": 3144,
+      "status": "translated",
+      "v_symbols": [
+        "remove_channel_member"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "set_channel_visibility",
+      "source_line": 3146,
+      "end_line": 3191,
+      "status": "translated",
+      "v_symbols": [
+        "set_channel_visibility"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "set_channel_member_role",
+      "source_line": 3193,
+      "end_line": 3239,
+      "status": "translated",
+      "v_symbols": [
+        "set_channel_member_role"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "rename_channel",
+      "source_line": 3241,
+      "end_line": 3271,
+      "status": "translated",
+      "v_symbols": [
+        "rename_channel"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "move_channel",
+      "source_line": 3273,
+      "end_line": 3314,
+      "status": "translated",
+      "v_symbols": [
+        "move_channel"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "reorder_channel",
+      "source_line": 3316,
+      "end_line": 3359,
+      "status": "translated",
+      "v_symbols": [
+        "reorder_channel"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_channel_members",
+      "source_line": 3361,
+      "end_line": 3386,
+      "status": "translated",
+      "v_symbols": [
+        "get_channel_members"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "respond_to_channel_invite",
+      "source_line": 3388,
+      "end_line": 3427,
+      "status": "translated",
+      "v_symbols": [
+        "respond_to_channel_invite"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "join_channel",
+      "source_line": 3429,
+      "end_line": 3437,
+      "status": "translated",
+      "v_symbols": [
+        "join_channel"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ]
+    },
+    {
+      "rust_owner": "trait JoinChannelInternalResponse",
+      "rust_name": "send",
+      "source_line": 3440,
+      "end_line": 3440,
+      "status": "translated",
+      "v_symbols": [
+        "join_channel_response",
+        "join_room_response"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ]
+    },
+    {
+      "rust_owner": "impl JoinChannelInternalResponse for Response<proto::JoinChannel>",
+      "rust_name": "send",
+      "source_line": 3443,
+      "end_line": 3445,
+      "status": "translated",
+      "v_symbols": [
+        "join_channel_response"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ]
+    },
+    {
+      "rust_owner": "impl JoinChannelInternalResponse for Response<proto::JoinRoom>",
+      "rust_name": "send",
+      "source_line": 3448,
+      "end_line": 3450,
+      "status": "translated",
+      "v_symbols": [
+        "join_room_response"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "join_channel_internal",
+      "source_line": 3453,
+      "end_line": 3545,
+      "status": "translated",
+      "v_symbols": [
+        "join_channel_internal"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "join_channel_buffer",
+      "source_line": 3547,
+      "end_line": 3577,
+      "status": "translated",
+      "v_symbols": [
+        "join_channel_buffer"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_channel_buffer",
+      "source_line": 3579,
+      "end_line": 3628,
+      "status": "translated",
+      "v_symbols": [
+        "update_channel_buffer"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "rejoin_channel_buffers",
+      "source_line": 3630,
+      "end_line": 3663,
+      "status": "translated",
+      "v_symbols": [
+        "rejoin_channel_buffers"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "leave_channel_buffer",
+      "source_line": 3665,
+      "end_line": 3691,
+      "status": "translated",
+      "v_symbols": [
+        "leave_channel_buffer"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "channel_buffer_updated",
+      "source_line": 3693,
+      "end_line": 3702,
+      "status": "translated",
+      "v_symbols": [
+        "channel_buffer_updated"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "send_notifications",
+      "source_line": 3704,
+      "end_line": 3725,
+      "status": "translated",
+      "v_symbols": [
+        "send_notifications"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "send_channel_message",
+      "source_line": 3727,
+      "end_line": 3734,
+      "status": "translated",
+      "v_symbols": [
+        "send_channel_message"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove_channel_message",
+      "source_line": 3736,
+      "end_line": 3743,
+      "status": "translated",
+      "v_symbols": [
+        "remove_channel_message"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_channel_message",
+      "source_line": 3745,
+      "end_line": 3751,
+      "status": "translated",
+      "v_symbols": [
+        "update_channel_message"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "acknowledge_channel_message",
+      "source_line": 3753,
+      "end_line": 3759,
+      "status": "translated",
+      "v_symbols": [
+        "acknowledge_channel_message"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "acknowledge_buffer_version",
+      "source_line": 3761,
+      "end_line": 3778,
+      "status": "translated",
+      "v_symbols": [
+        "acknowledge_buffer_version"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "join_channel_chat",
+      "source_line": 3780,
+      "end_line": 3787,
+      "status": "translated",
+      "v_symbols": [
+        "join_channel_chat"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "leave_channel_chat",
+      "source_line": 3789,
+      "end_line": 3795,
+      "status": "translated",
+      "v_symbols": [
+        "leave_channel_chat"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_channel_messages",
+      "source_line": 3797,
+      "end_line": 3804,
+      "status": "translated",
+      "v_symbols": [
+        "get_channel_messages"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_channel_messages_by_id",
+      "source_line": 3806,
+      "end_line": 3813,
+      "status": "translated",
+      "v_symbols": [
+        "get_channel_messages_by_id"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_notifications",
+      "source_line": 3815,
+      "end_line": 3835,
+      "status": "translated",
+      "v_symbols": [
+        "get_notifications"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "mark_notification_as_read",
+      "source_line": 3837,
+      "end_line": 3857,
+      "status": "translated",
+      "v_symbols": [
+        "mark_notification_as_read"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "to_axum_message",
+      "source_line": 3859,
+      "end_line": 3883,
+      "status": "translated",
+      "v_symbols": [
+        "to_axum_message"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "to_tungstenite_message",
+      "source_line": 3885,
+      "end_line": 3898,
+      "status": "translated",
+      "v_symbols": [
+        "to_tungstenite_message"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "notify_membership_updated",
+      "source_line": 3900,
+      "end_line": 3939,
+      "status": "translated",
+      "v_symbols": [
+        "notify_membership_updated"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_update_user_channels",
+      "source_line": 3941,
+      "end_line": 3953,
+      "status": "translated",
+      "v_symbols": [
+        "build_update_user_channels"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_channels_update",
+      "source_line": 3955,
+      "end_line": 3978,
+      "status": "translated",
+      "v_symbols": [
+        "build_channels_update"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_initial_contacts_update",
+      "source_line": 3980,
+      "end_line": 4003,
+      "status": "translated",
+      "v_symbols": [
+        "build_initial_contacts_update"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "contact_for_user",
+      "source_line": 4005,
+      "end_line": 4011,
+      "status": "translated",
+      "v_symbols": [
+        "contact_for_user"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "room_updated",
+      "source_line": 4013,
+      "end_line": 4028,
+      "status": "translated",
+      "v_symbols": [
+        "room_updated"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "channel_updated",
+      "source_line": 4030,
+      "end_line": 4062,
+      "status": "translated",
+      "v_symbols": [
+        "channel_updated"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_user_contacts",
+      "source_line": 4064,
+      "end_line": 4097,
+      "status": "translated",
+      "v_symbols": [
+        "update_user_contacts"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "leave_room_for_session",
+      "source_line": 4099,
+      "end_line": 4171,
+      "status": "translated",
+      "v_symbols": [
+        "leave_room_for_session"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "leave_channel_buffers_for_session",
+      "source_line": 4173,
+      "end_line": 4193,
+      "status": "translated",
+      "v_symbols": [
+        "leave_channel_buffers_for_session"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "project_left",
+      "source_line": 4195,
+      "end_line": 4220,
+      "status": "translated",
+      "v_symbols": [
+        "project_left"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ]
+    },
+    {
+      "rust_owner": "pub trait ResultExt",
+      "rust_name": "trace_err",
+      "source_line": 4225,
+      "end_line": 4225,
+      "status": "translated",
+      "v_symbols": [
+        "trace_err"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl<T, E> ResultExt for Result<T, E>\nwhere\n    E: std::fmt::Debug,",
+      "rust_name": "trace_err",
+      "source_line": 4235,
+      "end_line": 4243,
+      "status": "translated",
+      "v_symbols": [
+        "trace_err"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ]
+    },
+    {
+      "rust_owner": "impl From<User> for proto::User",
+      "rust_name": "from",
+      "source_line": 4247,
+      "end_line": 4255,
+      "status": "translated",
+      "v_symbols": [
+        "user_to_proto"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ]
+    }
+  ],
+  "macros": [
+    {
+      "source_line": 102,
+      "status": "translated",
+      "v_symbols": [
+        "try_acquire_global_connection",
+        "try_acquire_connection"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ],
+      "rust_name": "tracing::error!"
+    },
+    {
+      "source_line": 195,
+      "status": "translated",
+      "v_symbols": [
+        "forward_request",
+        "record_host_wait"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 204,
+      "status": "translated",
+      "v_symbols": [
+        "forward_request",
+        "record_host_wait"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ],
+      "rust_name": "tracing::error!"
+    },
+    {
+      "source_line": 205,
+      "status": "translated",
+      "v_symbols": [
+        "forward_request",
+        "record_host_wait"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 218,
+      "status": "translated",
+      "v_symbols": [
+        "forward_request_stream",
+        "stream_next",
+        "ResponseStream.drop"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v",
+        "collabrpc/ownership.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 227,
+      "status": "translated",
+      "v_symbols": [
+        "forward_request_stream",
+        "stream_next",
+        "ResponseStream.drop"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v",
+        "collabrpc/ownership.v"
+      ],
+      "rust_name": "tracing::error!"
+    },
+    {
+      "source_line": 233,
+      "status": "translated",
+      "v_symbols": [
+        "forward_request_stream",
+        "stream_next",
+        "ResponseStream.drop"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v",
+        "collabrpc/ownership.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 553,
+      "status": "translated",
+      "v_symbols": [
+        "server_start",
+        "cleanup_server",
+        "cleanup_query",
+        "cleanup_user_contacts"
+      ],
+      "v_files": [
+        "collabrpc/cleanup.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "info_span!"
+    },
+    {
+      "source_line": 556,
+      "status": "translated",
+      "v_symbols": [
+        "server_start",
+        "cleanup_server",
+        "cleanup_query",
+        "cleanup_user_contacts"
+      ],
+      "v_files": [
+        "collabrpc/cleanup.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 558,
+      "status": "translated",
+      "v_symbols": [
+        "server_start",
+        "cleanup_server",
+        "cleanup_query",
+        "cleanup_user_contacts"
+      ],
+      "v_files": [
+        "collabrpc/cleanup.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 575,
+      "status": "translated",
+      "v_symbols": [
+        "server_start",
+        "cleanup_server",
+        "cleanup_query",
+        "cleanup_user_contacts"
+      ],
+      "v_files": [
+        "collabrpc/cleanup.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 576,
+      "status": "translated",
+      "v_symbols": [
+        "server_start",
+        "cleanup_server",
+        "cleanup_query",
+        "cleanup_user_contacts"
+      ],
+      "v_files": [
+        "collabrpc/cleanup.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 615,
+      "status": "translated",
+      "v_symbols": [
+        "server_start",
+        "cleanup_server",
+        "cleanup_query",
+        "cleanup_user_contacts"
+      ],
+      "v_files": [
+        "collabrpc/cleanup.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 667,
+      "status": "translated",
+      "v_symbols": [
+        "server_start",
+        "cleanup_server",
+        "cleanup_query",
+        "cleanup_user_contacts"
+      ],
+      "v_files": [
+        "collabrpc/cleanup.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "vec!"
+    },
+    {
+      "source_line": 746,
+      "status": "translated",
+      "v_symbols": [
+        "add_handler",
+        "run_handler",
+        "run_job",
+        "record_handler_timing"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 765,
+      "status": "translated",
+      "v_symbols": [
+        "add_handler",
+        "run_handler",
+        "run_job",
+        "record_handler_timing"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "rust_name": "tracing::error!"
+    },
+    {
+      "source_line": 767,
+      "status": "translated",
+      "v_symbols": [
+        "add_handler",
+        "run_handler",
+        "run_job",
+        "record_handler_timing"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 774,
+      "status": "translated",
+      "v_symbols": [
+        "add_handler",
+        "run_handler",
+        "run_job",
+        "record_handler_timing"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "rust_name": "panic!"
+    },
+    {
+      "source_line": 812,
+      "status": "translated",
+      "v_symbols": [
+        "add_request_handler",
+        "run_handler",
+        "respond_handler_error"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "rust_name": "anyhow!"
+    },
+    {
+      "source_line": 814,
+      "status": "translated",
+      "v_symbols": [
+        "add_request_handler",
+        "run_handler",
+        "respond_handler_error"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "rust_name": "format!"
+    },
+    {
+      "source_line": 822,
+      "status": "translated",
+      "v_symbols": [
+        "add_request_handler",
+        "run_handler",
+        "respond_handler_error"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "rust_name": "format!"
+    },
+    {
+      "source_line": 855,
+      "status": "translated",
+      "v_symbols": [
+        "add_request_stream_handler",
+        "run_handler",
+        "respond_handler_error"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "rust_name": "anyhow!"
+    },
+    {
+      "source_line": 857,
+      "status": "translated",
+      "v_symbols": [
+        "add_request_stream_handler",
+        "run_handler",
+        "respond_handler_error"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "rust_name": "format!"
+    },
+    {
+      "source_line": 865,
+      "status": "translated",
+      "v_symbols": [
+        "add_request_stream_handler",
+        "run_handler",
+        "respond_handler_error"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "rust_name": "format!"
+    },
+    {
+      "source_line": 890,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "info_span!"
+    },
+    {
+      "source_line": 913,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "tracing::error!"
+    },
+    {
+      "source_line": 922,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "format!"
+    },
+    {
+      "source_line": 924,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 947,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "tracing::error!"
+    },
+    {
+      "source_line": 953,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "futures::pin_mut!"
+    },
+    {
+      "source_line": 979,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "futures::pin_mut!"
+    },
+    {
+      "source_line": 980,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "futures::select_biased!"
+    },
+    {
+      "source_line": 984,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "tracing::error!"
+    },
+    {
+      "source_line": 995,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "tracing::info_span!"
+    },
+    {
+      "source_line": 1026,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "tracing::error!"
+    },
+    {
+      "source_line": 1029,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 1038,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 1040,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ],
+      "rust_name": "tracing::error!"
+    },
+    {
+      "source_line": 1059,
+      "status": "translated",
+      "v_symbols": [
+        "send_initial_client_update",
+        "initial_contacts",
+        "initial_pool_update",
+        "initial_incoming_call"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 1131,
+      "status": "translated",
+      "v_symbols": [
+        "broadcast"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ],
+      "rust_name": "tracing::error!"
+    },
+    {
+      "source_line": 1313,
+      "status": "translated",
+      "v_symbols": [
+        "handle_metrics"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "rust_name": "register_int_gauge!"
+    },
+    {
+      "source_line": 1325,
+      "status": "translated",
+      "v_symbols": [
+        "handle_metrics"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "rust_name": "register_int_gauge!"
+    },
+    {
+      "source_line": 1339,
+      "status": "translated",
+      "v_symbols": [
+        "handle_metrics"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "rust_name": "anyhow!"
+    },
+    {
+      "source_line": 1362,
+      "status": "translated",
+      "v_symbols": [
+        "connection_lost",
+        "finish_connection_lost",
+        "begin_connection_lost",
+        "poll_connection"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "rust_name": "futures::select_biased!"
+    },
+    {
+      "source_line": 1365,
+      "status": "translated",
+      "v_symbols": [
+        "connection_lost",
+        "finish_connection_lost",
+        "begin_connection_lost",
+        "poll_connection"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "rust_name": "log::info!"
+    },
+    {
+      "source_line": 1406,
+      "status": "translated",
+      "v_symbols": [
+        "create_room"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ],
+      "rust_name": "nanoid::nanoid!"
+    },
+    {
+      "source_line": 1408,
+      "status": "translated",
+      "v_symbols": [
+        "create_room"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ],
+      "rust_name": "util::maybe!"
+    },
+    {
+      "source_line": 1762,
+      "status": "translated",
+      "v_symbols": [
+        "call"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ],
+      "rust_name": "anyhow!"
+    },
+    {
+      "source_line": 1811,
+      "status": "translated",
+      "v_symbols": [
+        "call"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ],
+      "rust_name": "anyhow!"
+    },
+    {
+      "source_line": 1981,
+      "status": "translated",
+      "v_symbols": [
+        "join_project",
+        "join_project_database",
+        "stream_project_state",
+        "same_features"
+      ],
+      "v_files": [
+        "collabrpc/projects.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 1999,
+      "status": "translated",
+      "v_symbols": [
+        "join_project",
+        "join_project_database",
+        "stream_project_state",
+        "same_features"
+      ],
+      "v_files": [
+        "collabrpc/projects.v"
+      ],
+      "rust_name": "anyhow!"
+    },
+    {
+      "source_line": 2017,
+      "status": "translated",
+      "v_symbols": [
+        "join_project",
+        "join_project_database",
+        "stream_project_state",
+        "same_features"
+      ],
+      "v_files": [
+        "collabrpc/projects.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 2162,
+      "status": "translated",
+      "v_symbols": [
+        "leave_project"
+      ],
+      "v_files": [
+        "collabrpc/projects.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 2488,
+      "status": "translated",
+      "v_symbols": [
+        "lsp_query"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 2772,
+      "status": "translated",
+      "v_symbols": [
+        "fuzzy_search_users"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ],
+      "rust_name": "vec!"
+    },
+    {
+      "source_line": 2812,
+      "status": "translated",
+      "v_symbols": [
+        "request_contact"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ],
+      "rust_name": "anyhow!"
+    },
+    {
+      "source_line": 3013,
+      "status": "translated",
+      "v_symbols": [
+        "create_channel"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ],
+      "rust_name": "vec!"
+    },
+    {
+      "source_line": 3030,
+      "status": "translated",
+      "v_symbols": [
+        "create_channel"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ],
+      "rust_name": "vec!"
+    },
+    {
+      "source_line": 3089,
+      "status": "translated",
+      "v_symbols": [
+        "invite_channel_member"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ],
+      "rust_name": "vec!"
+    },
+    {
+      "source_line": 3173,
+      "status": "translated",
+      "v_symbols": [
+        "set_channel_visibility"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ],
+      "rust_name": "vec!"
+    },
+    {
+      "source_line": 3179,
+      "status": "translated",
+      "v_symbols": [
+        "set_channel_visibility"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ],
+      "rust_name": "vec!"
+    },
+    {
+      "source_line": 3223,
+      "status": "translated",
+      "v_symbols": [
+        "set_channel_member_role"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ],
+      "rust_name": "vec!"
+    },
+    {
+      "source_line": 3261,
+      "status": "translated",
+      "v_symbols": [
+        "rename_channel"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ],
+      "rust_name": "vec!"
+    },
+    {
+      "source_line": 3413,
+      "status": "translated",
+      "v_symbols": [
+        "respond_to_channel_invite"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ],
+      "rust_name": "vec!"
+    },
+    {
+      "source_line": 3464,
+      "status": "translated",
+      "v_symbols": [
+        "join_channel_internal"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ],
+      "rust_name": "tracing::info!"
+    },
+    {
+      "source_line": 3617,
+      "status": "translated",
+      "v_symbols": [
+        "update_channel_buffer"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ],
+      "rust_name": "vec!"
+    },
+    {
+      "source_line": 3717,
+      "status": "translated",
+      "v_symbols": [
+        "send_notifications"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ],
+      "rust_name": "tracing::error!"
+    },
+    {
+      "source_line": 3733,
+      "status": "translated",
+      "v_symbols": [
+        "send_channel_message"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ],
+      "rust_name": "anyhow!"
+    },
+    {
+      "source_line": 3742,
+      "status": "translated",
+      "v_symbols": [
+        "remove_channel_message"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ],
+      "rust_name": "anyhow!"
+    },
+    {
+      "source_line": 3750,
+      "status": "translated",
+      "v_symbols": [
+        "update_channel_message"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ],
+      "rust_name": "anyhow!"
+    },
+    {
+      "source_line": 3758,
+      "status": "translated",
+      "v_symbols": [
+        "acknowledge_channel_message"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ],
+      "rust_name": "anyhow!"
+    },
+    {
+      "source_line": 3786,
+      "status": "translated",
+      "v_symbols": [
+        "join_channel_chat"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ],
+      "rust_name": "anyhow!"
+    },
+    {
+      "source_line": 3794,
+      "status": "translated",
+      "v_symbols": [
+        "leave_channel_chat"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ],
+      "rust_name": "anyhow!"
+    },
+    {
+      "source_line": 3803,
+      "status": "translated",
+      "v_symbols": [
+        "get_channel_messages"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ],
+      "rust_name": "anyhow!"
+    },
+    {
+      "source_line": 3812,
+      "status": "translated",
+      "v_symbols": [
+        "get_channel_messages_by_id"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ],
+      "rust_name": "anyhow!"
+    },
+    {
+      "source_line": 3878,
+      "status": "translated",
+      "v_symbols": [
+        "to_axum_message"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "rust_name": "bail!"
+    },
+    {
+      "source_line": 3932,
+      "status": "translated",
+      "v_symbols": [
+        "notify_membership_updated"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ],
+      "rust_name": "vec!"
+    },
+    {
+      "source_line": 4053,
+      "status": "translated",
+      "v_symbols": [
+        "channel_updated"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ],
+      "rust_name": "vec!"
+    },
+    {
+      "source_line": 4084,
+      "status": "translated",
+      "v_symbols": [
+        "update_user_contacts"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ],
+      "rust_name": "vec!"
+    },
+    {
+      "source_line": 4239,
+      "status": "translated",
+      "v_symbols": [
+        "trace_err"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v"
+      ],
+      "rust_name": "tracing::error!"
+    }
+  ],
+  "closures": [
+    {
+      "source_line": 198,
+      "status": "translated",
+      "v_symbols": [
+        "forward_request",
+        "record_host_wait"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ],
+      "source_parameters": "|_|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 204,
+      "status": "translated",
+      "v_symbols": [
+        "forward_request",
+        "record_host_wait"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ],
+      "source_parameters": "|_|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 205,
+      "status": "translated",
+      "v_symbols": [
+        "forward_request",
+        "record_host_wait"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ],
+      "source_parameters": "|_|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 227,
+      "status": "translated",
+      "v_symbols": [
+        "forward_request_stream",
+        "stream_next",
+        "ResponseStream.drop"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v",
+        "collabrpc/ownership.v"
+      ],
+      "source_parameters": "|_|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 228,
+      "status": "translated",
+      "v_symbols": [
+        "forward_request_stream",
+        "stream_next",
+        "ResponseStream.drop"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v",
+        "collabrpc/ownership.v"
+      ],
+      "source_parameters": "|response|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 743,
+      "status": "translated",
+      "v_symbols": [
+        "add_handler",
+        "run_handler",
+        "run_job",
+        "record_handler_timing"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "source_parameters": "|envelope, session, span|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 785,
+      "status": "translated",
+      "v_symbols": [
+        "add_message_handler",
+        "dispatch_message"
+      ],
+      "v_files": [
+        "collabrpc/registrations.v",
+        "collabrpc/server.v"
+      ],
+      "source_parameters": "|envelope, session|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 796,
+      "status": "translated",
+      "v_symbols": [
+        "add_request_handler",
+        "run_handler",
+        "respond_handler_error"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "source_parameters": "|envelope, session|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 839,
+      "status": "translated",
+      "v_symbols": [
+        "add_request_stream_handler",
+        "run_handler",
+        "respond_handler_error"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "source_parameters": "|envelope, session|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 920,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ],
+      "source_parameters": "|duration|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 968,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ],
+      "source_parameters": "||",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1141,
+      "status": "translated",
+      "v_symbols": [
+        "protocol_version_name"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "||",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1153,
+      "status": "translated",
+      "v_symbols": [
+        "protocol_version_decode"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "|_|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1155,
+      "status": "translated",
+      "v_symbols": [
+        "protocol_version_decode"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "|_|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1168,
+      "status": "translated",
+      "v_symbols": [
+        "app_version_name"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "||",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1180,
+      "status": "translated",
+      "v_symbols": [
+        "app_version_decode",
+        "parse_version"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "|_|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1182,
+      "status": "translated",
+      "v_symbols": [
+        "app_version_decode",
+        "parse_version"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "|_|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1197,
+      "status": "translated",
+      "v_symbols": [
+        "release_channel_name"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "||",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1210,
+      "status": "translated",
+      "v_symbols": [
+        "release_channel_decode"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "|_|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1252,
+      "status": "translated",
+      "v_symbols": [
+        "handle_websocket_request"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "|header|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1260,
+      "status": "translated",
+      "v_symbols": [
+        "handle_websocket_request"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "|header|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1284,
+      "status": "translated",
+      "v_symbols": [
+        "handle_websocket_request"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "|socket|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1288,
+      "status": "translated",
+      "v_symbols": [
+        "handle_websocket_request"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "|message|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1298,
+      "status": "translated",
+      "v_symbols": [
+        "handle_websocket_request"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "|header|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1299,
+      "status": "translated",
+      "v_symbols": [
+        "handle_websocket_request"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "|header|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1300,
+      "status": "translated",
+      "v_symbols": [
+        "handle_websocket_request"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "|header|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1313,
+      "status": "translated",
+      "v_symbols": [
+        "handle_metrics"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "||",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1319,
+      "status": "translated",
+      "v_symbols": [
+        "handle_metrics"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "|connection|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1324,
+      "status": "translated",
+      "v_symbols": [
+        "handle_metrics"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "||",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1339,
+      "status": "translated",
+      "v_symbols": [
+        "handle_metrics"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "|err|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1486,
+      "status": "translated",
+      "v_symbols": [
+        "join_room"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ],
+      "source_parameters": "|token|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1525,
+      "status": "translated",
+      "v_symbols": [
+        "rejoin_room"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ],
+      "source_parameters": "|project|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1530,
+      "status": "translated",
+      "v_symbols": [
+        "rejoin_room"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ],
+      "source_parameters": "|collaborator|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1537,
+      "status": "translated",
+      "v_symbols": [
+        "rejoin_room"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ],
+      "source_parameters": "|rejoined_project|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1562,
+      "status": "translated",
+      "v_symbols": [
+        "rejoin_room"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ],
+      "source_parameters": "|collaborator|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1563,
+      "status": "translated",
+      "v_symbols": [
+        "rejoin_room"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ],
+      "source_parameters": "|connection_id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1786,
+      "status": "translated",
+      "v_symbols": [
+        "call"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ],
+      "source_parameters": "|connection_id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1956,
+      "status": "translated",
+      "v_symbols": [
+        "unshare_project_internal"
+      ],
+      "v_files": [
+        "collabrpc/projects.v"
+      ],
+      "source_parameters": "|conn_id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1994,
+      "status": "translated",
+      "v_symbols": [
+        "join_project",
+        "join_project_database",
+        "stream_project_state",
+        "same_features"
+      ],
+      "v_files": [
+        "collabrpc/projects.v"
+      ],
+      "source_parameters": "|c|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 1997,
+      "status": "translated",
+      "v_symbols": [
+        "join_project",
+        "join_project_database",
+        "stream_project_state",
+        "same_features"
+      ],
+      "v_files": [
+        "collabrpc/projects.v"
+      ],
+      "source_parameters": "|c|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 2021,
+      "status": "translated",
+      "v_symbols": [
+        "join_project",
+        "join_project_database",
+        "stream_project_state",
+        "same_features"
+      ],
+      "v_files": [
+        "collabrpc/projects.v"
+      ],
+      "source_parameters": "|collaborator|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 2022,
+      "status": "translated",
+      "v_symbols": [
+        "join_project",
+        "join_project_database",
+        "stream_project_state",
+        "same_features"
+      ],
+      "v_files": [
+        "collabrpc/projects.v"
+      ],
+      "source_parameters": "|collaborator|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 2030,
+      "status": "translated",
+      "v_symbols": [
+        "join_project",
+        "join_project_database",
+        "stream_project_state",
+        "same_features"
+      ],
+      "v_files": [
+        "collabrpc/projects.v"
+      ],
+      "source_parameters": "|(id, worktree)|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 2068,
+      "status": "translated",
+      "v_symbols": [
+        "join_project",
+        "join_project_database",
+        "stream_project_state",
+        "same_features"
+      ],
+      "v_files": [
+        "collabrpc/projects.v"
+      ],
+      "source_parameters": "|server|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 2190,
+      "status": "translated",
+      "v_symbols": [
+        "update_project"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ],
+      "source_parameters": "|connection_id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 2219,
+      "status": "translated",
+      "v_symbols": [
+        "update_worktree"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ],
+      "source_parameters": "|connection_id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 2243,
+      "status": "translated",
+      "v_symbols": [
+        "update_repository"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ],
+      "source_parameters": "|connection_id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 2267,
+      "status": "translated",
+      "v_symbols": [
+        "remove_repository"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ],
+      "source_parameters": "|connection_id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 2291,
+      "status": "translated",
+      "v_symbols": [
+        "update_diagnostic_summary"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ],
+      "source_parameters": "|connection_id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 2315,
+      "status": "translated",
+      "v_symbols": [
+        "update_worktree_settings"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ],
+      "source_parameters": "|connection_id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 2339,
+      "status": "translated",
+      "v_symbols": [
+        "start_language_server"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ],
+      "source_parameters": "|connection_id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 2369,
+      "status": "translated",
+      "v_symbols": [
+        "update_language_server"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ],
+      "source_parameters": "|connection_id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 2585,
+      "status": "translated",
+      "v_symbols": [
+        "update_buffer"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ],
+      "source_parameters": "|connection_id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 2632,
+      "status": "translated",
+      "v_symbols": [
+        "broadcast_project_message_from_host"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ],
+      "source_parameters": "|connection_id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 2719,
+      "status": "translated",
+      "v_symbols": [
+        "update_followers"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v"
+      ],
+      "source_parameters": "|variant|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 2752,
+      "status": "translated",
+      "v_symbols": [
+        "get_users"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ],
+      "source_parameters": "|user|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 2790,
+      "status": "translated",
+      "v_symbols": [
+        "fuzzy_search_users"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ],
+      "source_parameters": "|user|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 2791,
+      "status": "translated",
+      "v_symbols": [
+        "fuzzy_search_users"
+      ],
+      "v_files": [
+        "collabrpc/contacts.v"
+      ],
+      "source_parameters": "|user|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 3057,
+      "status": "translated",
+      "v_symbols": [
+        "delete_channel"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ],
+      "source_parameters": "|id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 3292,
+      "status": "translated",
+      "v_symbols": [
+        "move_channel"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ],
+      "source_parameters": "|channel|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 3330,
+      "status": "translated",
+      "v_symbols": [
+        "reorder_channel"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ],
+      "source_parameters": "|channel|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 3335,
+      "status": "translated",
+      "v_symbols": [
+        "reorder_channel"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ],
+      "source_parameters": "|channel|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 3482,
+      "status": "translated",
+      "v_symbols": [
+        "join_channel_internal"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ],
+      "source_parameters": "|live_kit|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 3517,
+      "status": "translated",
+      "v_symbols": [
+        "join_channel_internal"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ],
+      "source_parameters": "|channel|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 3571,
+      "status": "translated",
+      "v_symbols": [
+        "join_channel_buffer"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ],
+      "source_parameters": "|collaborator|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 3605,
+      "status": "translated",
+      "v_symbols": [
+        "update_channel_buffer"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ],
+      "source_parameters": "|(connection_id, _)|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 3613,
+      "status": "translated",
+      "v_symbols": [
+        "update_channel_buffer"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ],
+      "source_parameters": "|peer_id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 3646,
+      "status": "translated",
+      "v_symbols": [
+        "rejoin_channel_buffers"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ],
+      "source_parameters": "|c|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 3659,
+      "status": "translated",
+      "v_symbols": [
+        "rejoin_channel_buffers"
+      ],
+      "v_files": [
+        "collabrpc/channels.v"
+      ],
+      "source_parameters": "|b|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 3699,
+      "status": "translated",
+      "v_symbols": [
+        "channel_buffer_updated"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ],
+      "source_parameters": "|peer_id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 3865,
+      "status": "translated",
+      "v_symbols": [
+        "to_axum_message"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "|frame|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 3892,
+      "status": "translated",
+      "v_symbols": [
+        "to_tungstenite_message"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_parameters": "|frame|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 3918,
+      "status": "translated",
+      "v_symbols": [
+        "notify_membership_updated"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ],
+      "source_parameters": "|cm|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 3930,
+      "status": "translated",
+      "v_symbols": [
+        "notify_membership_updated"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ],
+      "source_parameters": "|id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 3946,
+      "status": "translated",
+      "v_symbols": [
+        "build_update_user_channels"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ],
+      "source_parameters": "|m|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 3969,
+      "status": "translated",
+      "v_symbols": [
+        "build_channels_update"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ],
+      "source_parameters": "|id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 4018,
+      "status": "translated",
+      "v_symbols": [
+        "room_updated"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ],
+      "source_parameters": "|participant|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 4019,
+      "status": "translated",
+      "v_symbols": [
+        "room_updated"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ],
+      "source_parameters": "|peer_id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 4039,
+      "status": "translated",
+      "v_symbols": [
+        "channel_updated"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ],
+      "source_parameters": "|p|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 4045,
+      "status": "translated",
+      "v_symbols": [
+        "channel_updated"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ],
+      "source_parameters": "|(channel_id, role)|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    },
+    {
+      "source_line": 4049,
+      "status": "translated",
+      "v_symbols": [
+        "channel_updated"
+      ],
+      "v_files": [
+        "collabrpc/notifications.v"
+      ],
+      "source_parameters": "|peer_id|",
+      "ownership": "Synchronous collection/log closures borrow lexical state; escaping server jobs and stream callbacks own retained Host/Session/service tokens. See ownership_adaptations and mapped functions."
+    }
+  ],
+  "derives": [
+    {
+      "source_line": 156,
+      "status": "translated",
+      "v_symbols": [
+        "new_server"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "rust_derive": "Clone, Debug"
+    },
+    {
+      "source_line": 173,
+      "status": "translated",
+      "v_symbols": [
+        "new_server"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "rust_derive": "Clone"
+    },
+    {
+      "source_line": 239,
+      "status": "translated",
+      "v_symbols": [
+        "new_server"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "rust_derive": "Clone"
+    },
+    {
+      "source_line": 1191,
+      "status": "translated",
+      "v_symbols": [
+        "new_server"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "rust_derive": "Debug"
+    }
+  ],
+  "async_blocks": [
+    {
+      "source_line": 217,
+      "status": "translated",
+      "v_symbols": [
+        "forward_request_stream",
+        "stream_next",
+        "ResponseStream.drop"
+      ],
+      "v_files": [
+        "collabrpc/forwarding.v",
+        "collabrpc/ownership.v"
+      ],
+      "source_prefix": "async move {",
+      "ownership": "The continuation/executor job owns its captures; ConnectionLoop polls transport readiness with source priority. External await leaves finish in worker jobs."
+    },
+    {
+      "source_line": 555,
+      "status": "translated",
+      "v_symbols": [
+        "server_start",
+        "cleanup_server",
+        "cleanup_query",
+        "cleanup_user_contacts"
+      ],
+      "v_files": [
+        "collabrpc/cleanup.v",
+        "collabrpc/server.v"
+      ],
+      "source_prefix": "async move {",
+      "ownership": "The continuation/executor job owns its captures; ConnectionLoop polls transport readiness with source priority. External await leaves finish in worker jobs."
+    },
+    {
+      "source_line": 755,
+      "status": "translated",
+      "v_symbols": [
+        "add_handler",
+        "run_handler",
+        "run_job",
+        "record_handler_timing"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "source_prefix": "async move {",
+      "ownership": "The continuation/executor job owns its captures; ConnectionLoop polls transport readiness with source priority. External await leaves finish in worker jobs."
+    },
+    {
+      "source_line": 799,
+      "status": "translated",
+      "v_symbols": [
+        "add_request_handler",
+        "run_handler",
+        "respond_handler_error"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "source_prefix": "async move {",
+      "ownership": "The continuation/executor job owns its captures; ConnectionLoop polls transport readiness with source priority. External await leaves finish in worker jobs."
+    },
+    {
+      "source_line": 842,
+      "status": "translated",
+      "v_symbols": [
+        "add_request_stream_handler",
+        "run_handler",
+        "respond_handler_error"
+      ],
+      "v_files": [
+        "collabrpc/server.v"
+      ],
+      "source_prefix": "async move {",
+      "ownership": "The continuation/executor job owns its captures; ConnectionLoop polls transport readiness with source priority. External await leaves finish in worker jobs."
+    },
+    {
+      "source_line": 911,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ],
+      "source_prefix": "async move {",
+      "ownership": "The continuation/executor job owns its captures; ConnectionLoop polls transport readiness with source priority. External await leaves finish in worker jobs."
+    },
+    {
+      "source_line": 971,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ],
+      "source_prefix": "async {",
+      "ownership": "The continuation/executor job owns its captures; ConnectionLoop polls transport readiness with source priority. External await leaves finish in worker jobs."
+    },
+    {
+      "source_line": 1016,
+      "status": "translated",
+      "v_symbols": [
+        "handle_connection",
+        "poll_connection",
+        "begin_connection_lost",
+        "cancel_foreground",
+        "ConnectionLoop.drop",
+        "Job.drop"
+      ],
+      "v_files": [
+        "collabrpc/ownership.v",
+        "collabrpc/server.v"
+      ],
+      "source_prefix": "async move {",
+      "ownership": "The continuation/executor job owns its captures; ConnectionLoop polls transport readiness with source priority. External await leaves finish in worker jobs."
+    },
+    {
+      "source_line": 1288,
+      "status": "translated",
+      "v_symbols": [
+        "handle_websocket_request"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_prefix": "async move {",
+      "ownership": "The continuation/executor job owns its captures; ConnectionLoop polls transport readiness with source priority. External await leaves finish in worker jobs."
+    },
+    {
+      "source_line": 1290,
+      "status": "translated",
+      "v_symbols": [
+        "handle_websocket_request"
+      ],
+      "v_files": [
+        "collabrpc/websocket.v"
+      ],
+      "source_prefix": "async move {",
+      "ownership": "The continuation/executor job owns its captures; ConnectionLoop polls transport readiness with source priority. External await leaves finish in worker jobs."
+    },
+    {
+      "source_line": 1408,
+      "status": "translated",
+      "v_symbols": [
+        "create_room"
+      ],
+      "v_files": [
+        "collabrpc/rooms.v"
+      ],
+      "source_prefix": "async {",
+      "ownership": "The continuation/executor job owns its captures; ConnectionLoop polls transport readiness with source priority. External await leaves finish in worker jobs."
+    }
+  ],
+  "ownership_adaptations": {
+    "ConnectionGuard": "Unique Drop owner; process-global seq-cst AtomicVal cap and rollback. Independent injected counter is available for focused verification.",
+    "Host/Server/Session": "sync.arc retains shared services/server/session storage. Cloning preserves allocation identity. Native callbacks are kept alive until their final owner drops.",
+    "Response": "Consumed response owns a peer lease and shared Atomic[bool]. send marks response before transport; stream end marks ended on both success and failure.",
+    "Database": "Session mutex guards and separate native transaction guard tokens are owning Drop values. Temporary lookups return independent replies before awaiting forwarded transport. Lock-bearing replies retain transactions through broadcasts.",
+    "Stream": "An owned ResponseStream retains the peer service and native stream token, validates each response type, propagates per-item errors, and closes on drop.",
+    "Connection": "Upgrade owns the pre-upgrade connection guard. ConnectionLoop owns socket/session/server and cancellable foreground tokens; detached jobs retain their own owners and shared semaphore count.",
+    "Callbacks": "Message jobs consume envelopes, carry cloned sessions, and release their permit on completion/cancellation. DB/network/LiveKit/executor callbacks are external leaves, not local policy implementations.",
+    "Value data": "Strings/collections/protocol snapshots are inferred owners; borrowed inputs use &Type and retained independent records clone explicit contents. Optional wire fields retain absence; native guards use owning arrays."
+  },
+  "support_symbols": {
+    "v_symbols": [
+      "ChannelRole.can_see_channel",
+      "ChannelRole.can_use_microphone",
+      "ConnectionGuard.drop",
+      "ConnectionLoop.drop",
+      "ConnectionPoolGuard.drop",
+      "ConnectionPoolGuard.snapshot",
+      "ConnectionPoolGuard.update",
+      "DbHandle.drop",
+      "DbHandle.query",
+      "Host.clone",
+      "Host.drop",
+      "Host.transmit",
+      "Job.drop",
+      "MessageContext.clone",
+      "MessageContext.drop",
+      "NativeConnection.drop",
+      "RequestGroup.drop",
+      "Response.drop",
+      "ResponseStream.drop",
+      "Router.drop",
+      "RpcError.code",
+      "RpcError.msg",
+      "Server.clone",
+      "Server.drop",
+      "Services.drop",
+      "Session.clone",
+      "Session.connection_id",
+      "Session.connection_pool",
+      "Session.db",
+      "Session.debug_string",
+      "Session.drop",
+      "Session.is_staff",
+      "Session.user_id",
+      "StreamResponse.drop",
+      "TransactionGuard.drop",
+      "Upgrade.drop",
+      "accept_upgrade",
+      "ack",
+      "acknowledge_buffer_version",
+      "acknowledge_channel_message",
+      "acquire_db",
+      "acquire_pool",
+      "add_handler",
+      "add_message_handler",
+      "add_request_handler",
+      "add_request_stream_handler",
+      "app_version_decode",
+      "app_version_encode",
+      "app_version_name",
+      "begin_call_database",
+      "begin_calls",
+      "begin_connection_lost",
+      "broadcast",
+      "broadcast_project_message_from_host",
+      "buffer_update_recipients",
+      "build_channels_update",
+      "build_initial_contacts_update",
+      "build_update_user_channels",
+      "call",
+      "can_collaborate",
+      "cancel_call",
+      "cancel_calls_for_user",
+      "cancel_foreground",
+      "cancel_request_group",
+      "channel_buffer_updated",
+      "channel_connection_ids",
+      "channel_order_database",
+      "channel_role_from_proto",
+      "channel_role_to_proto",
+      "channel_updated",
+      "channel_visibility_from_proto",
+      "channel_visibility_to_proto",
+      "check_follow_participants",
+      "cleanup_contact_query",
+      "cleanup_query",
+      "cleanup_server",
+      "cleanup_user_contacts",
+      "close_response_stream",
+      "connection_lost",
+      "connection_version",
+      "contact_for_user",
+      "context_session",
+      "create_buffer_for_peer",
+      "create_channel",
+      "create_image_for_peer",
+      "create_room",
+      "create_room_database",
+      "db_host",
+      "db_query",
+      "decline_call",
+      "default_channel_role",
+      "default_channel_visibility",
+      "default_now",
+      "delete_channel",
+      "disallow_guest_request",
+      "dispatch_message",
+      "dispatch_request",
+      "fail_call",
+      "finish_connection_lost",
+      "follow",
+      "forward_lsp_query_response",
+      "forward_mutating_project_request",
+      "forward_project_search_chunk",
+      "forward_read_only_project_request",
+      "forward_read_only_project_stream_request",
+      "forward_request",
+      "forward_request_stream",
+      "forward_send",
+      "forward_toggle_lsp_logs",
+      "fuzzy_search_users",
+      "get_channel_members",
+      "get_channel_messages",
+      "get_channel_messages_by_id",
+      "get_notifications",
+      "get_users",
+      "global_connection_count",
+      "handle_connection",
+      "handle_metrics",
+      "handle_websocket_request",
+      "header_text",
+      "host_transmit",
+      "initial_contacts",
+      "initial_incoming_call",
+      "initial_pool_update",
+      "invite_channel_member",
+      "join_channel",
+      "join_channel_buffer",
+      "join_channel_chat",
+      "join_channel_database",
+      "join_channel_internal",
+      "join_channel_response",
+      "join_project",
+      "join_project_database",
+      "join_room",
+      "join_room_database",
+      "join_room_response",
+      "leave_channel_buffer",
+      "leave_channel_buffers_for_session",
+      "leave_channel_chat",
+      "leave_project",
+      "leave_room",
+      "leave_room_database",
+      "leave_room_for_session",
+      "livekit_info",
+      "load_user_channels",
+      "lookup_project_host",
+      "lsp_query",
+      "mark_notification_as_read",
+      "missing_acquire",
+      "missing_connection_commit",
+      "missing_connection_poll",
+      "missing_database",
+      "missing_livekit",
+      "missing_metrics",
+      "missing_peer",
+      "missing_pool_read",
+      "missing_pool_write",
+      "missing_project_count",
+      "missing_random",
+      "missing_response_type",
+      "missing_schedule",
+      "missing_split_repository",
+      "missing_split_worktree",
+      "missing_stream_next",
+      "missing_users",
+      "move_channel",
+      "new_connection_counter",
+      "new_host",
+      "new_native_connection",
+      "new_response",
+      "new_server",
+      "new_session",
+      "new_stream_response",
+      "non_admin_connection_count",
+      "noop_cancel",
+      "noop_connection_id",
+      "noop_log",
+      "noop_release",
+      "noop_unlock",
+      "notify_membership_updated",
+      "notify_project_reconnection",
+      "notify_rejoined_projects",
+      "online_ids",
+      "packet",
+      "parse_unsigned",
+      "parse_version",
+      "peer_ids",
+      "ping",
+      "poll_connection",
+      "pool_host",
+      "pool_snapshot",
+      "pool_update",
+      "principal_update_span",
+      "project_left",
+      "protocol_version_decode",
+      "protocol_version_encode",
+      "protocol_version_name",
+      "record_handler_timing",
+      "record_host_wait",
+      "registrations",
+      "rejoin_channel_buffers",
+      "rejoin_room",
+      "rejoin_room_database",
+      "release_channel_decode",
+      "release_channel_encode",
+      "release_channel_name",
+      "release_connection_guard",
+      "release_connection_loop",
+      "release_transaction",
+      "remove_channel_member",
+      "remove_channel_message",
+      "remove_connection_from_pool",
+      "remove_contact",
+      "remove_repository",
+      "rename_channel",
+      "reorder_channel",
+      "request_contact",
+      "request_contact_database",
+      "reset_pool",
+      "respond_handler_error",
+      "respond_to_channel_invite",
+      "respond_to_contact_request",
+      "response_send",
+      "room_channel_id",
+      "room_updated",
+      "routes",
+      "run_handler",
+      "run_job",
+      "same_features",
+      "send",
+      "send_channel_message",
+      "send_initial_client_update",
+      "send_initial_client_update_with_sender",
+      "send_notifications",
+      "send_visible_channels",
+      "server_start",
+      "server_teardown",
+      "session_connection_pool",
+      "session_db",
+      "session_query",
+      "set_channel_member_role",
+      "set_channel_visibility",
+      "set_room_participant_role",
+      "set_room_role_database",
+      "share_project",
+      "stale_room_connection",
+      "start_language_server",
+      "stream_next",
+      "stream_project_state",
+      "stream_response_end",
+      "stream_response_send",
+      "subscribe_to_channels",
+      "subscribe_user_to_channels",
+      "to_axum_message",
+      "to_tungstenite_message",
+      "trace",
+      "trace_err",
+      "trace_error",
+      "try_acquire_connection",
+      "try_acquire_global_connection",
+      "unfollow",
+      "unshare_project",
+      "unshare_project_database",
+      "unshare_project_internal",
+      "update_buffer",
+      "update_channel_buffer",
+      "update_channel_message",
+      "update_diagnostic_summary",
+      "update_follow",
+      "update_followers",
+      "update_language_server",
+      "update_participant_location",
+      "update_project",
+      "update_project_message",
+      "update_project_records",
+      "update_repository",
+      "update_user_contacts",
+      "update_worktree",
+      "update_worktree_settings",
+      "user_connection_ids",
+      "user_is_online",
+      "user_online",
+      "user_to_proto",
+      "valid_identifiers"
+    ],
+    "v_files": [
+      "collabrpc/channels.v",
+      "collabrpc/cleanup.v",
+      "collabrpc/contacts.v",
+      "collabrpc/forwarding.v",
+      "collabrpc/models.v",
+      "collabrpc/notifications.v",
+      "collabrpc/ownership.v",
+      "collabrpc/projects.v",
+      "collabrpc/registrations.v",
+      "collabrpc/rooms.v",
+      "collabrpc/server.v",
+      "collabrpc/websocket.v"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+module main
+import gpuiplatform
+fn dispatch(mut _ gpuiplatform.CallbackCapture,_ gpuiplatform.Unit)gpuiplatform.Unit{return gpuiplatform.Unit{}}
+fn main(){
+ dispatch:=unsafe {gpuiplatform.static_dispatch[gpuiplatform.Unit,gpuiplatform.Unit](dispatch)}
+ callback:=gpuiplatform.once_callback(gpuiplatform.CallbackCapture{},dispatch)
+ borrowed:=&callback
+ gpuiplatform.run_once(callback) // rejected here
+ assert !isnil(borrowed)
+}

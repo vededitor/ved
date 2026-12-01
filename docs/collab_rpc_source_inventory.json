@@ -1,0 +1,1630 @@
+{
+  "file": "crates/collab/src/rpc.rs",
+  "production_last_line": 4256,
+  "functions": [
+    {
+      "rust_owner": "impl ConnectionGuard",
+      "rust_name": "try_acquire",
+      "source_line": 98,
+      "end_line": 109,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Drop for ConnectionGuard",
+      "rust_name": "drop",
+      "source_line": 113,
+      "end_line": 115,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<R: RequestMessage> Response<R>",
+      "rust_name": "send",
+      "source_line": 125,
+      "end_line": 129,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<R: RequestMessage> StreamResponse<R>",
+      "rust_name": "send",
+      "source_line": 139,
+      "end_line": 142,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<R: RequestMessage> StreamResponse<R>",
+      "rust_name": "end",
+      "source_line": 144,
+      "end_line": 153,
+      "test_only": false,
+      "body_comments": [
+        "// Always mark `ended` even if sending `EndStream` on the wire fails, so that",
+        "// `ended` reflects \"the handler intended to end the stream\". The caller still",
+        "// gets the underlying error and routes through the Err arm of the handler,",
+        "// which sends `respond_with_error` to terminate the client-side stream."
+      ]
+    },
+    {
+      "rust_owner": "impl Principal",
+      "rust_name": "update_span",
+      "source_line": 162,
+      "end_line": 170,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Deref for MessageContext",
+      "rust_name": "deref",
+      "source_line": 182,
+      "end_line": 184,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MessageContext",
+      "rust_name": "forward_request",
+      "source_line": 188,
+      "end_line": 206,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MessageContext",
+      "rust_name": "forward_request_stream",
+      "source_line": 208,
+      "end_line": 236,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "db",
+      "source_line": 256,
+      "end_line": 263,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "connection_pool",
+      "source_line": 265,
+      "end_line": 273,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "is_staff",
+      "source_line": 276,
+      "end_line": 280,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Session",
+      "rust_name": "user_id",
+      "source_line": 282,
+      "end_line": 286,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Debug for Session",
+      "rust_name": "fmt",
+      "source_line": 290,
+      "end_line": 298,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Deref for DbHandle",
+      "rust_name": "deref",
+      "source_line": 306,
+      "end_line": 308,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "new",
+      "source_line": 326,
+      "end_line": 543,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "start",
+      "source_line": 545,
+      "end_line": 714,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "teardown",
+      "source_line": 716,
+      "end_line": 720,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "reset",
+      "source_line": 723,
+      "end_line": 728,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "id",
+      "source_line": 731,
+      "end_line": 733,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "add_handler",
+      "source_line": 735,
+      "end_line": 777,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "add_message_handler",
+      "source_line": 779,
+      "end_line": 787,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "add_request_handler",
+      "source_line": 789,
+      "end_line": 830,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "add_request_stream_handler",
+      "source_line": 832,
+      "end_line": 873,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "handle_connection",
+      "source_line": 875,
+      "end_line": 1044,
+      "test_only": false,
+      "body_comments": [
+        "// Handlers for foreground messages are pushed into the following `FuturesUnordered`.",
+        "// This prevents deadlocks when e.g., client A performs a request to client B and",
+        "// client B performs a request to client A. If both clients stop processing further",
+        "// messages until their respective request completes, they won't have a chance to",
+        "// respond to the other client's request and cause a deadlock.",
+        "//",
+        "// This arrangement ensures we will attempt to process earlier messages first, but fall",
+        "// back to processing messages arrived later in the spirit of making progress.",
+        "// Cache the concurrent_handlers here, so that we know what the",
+        "// queue looks like as each handler starts",
+        "// note: we copy all the fields from the parent span so we can query them in the logs.",
+        "// (https://github.com/tokio-rs/tracing/issues/2670)."
+      ]
+    },
+    {
+      "rust_owner": "impl Server",
+      "rust_name": "send_initial_client_update",
+      "source_line": 1046,
+      "end_line": 1096,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Deref for ConnectionPoolGuard<'_>",
+      "rust_name": "deref",
+      "source_line": 1102,
+      "end_line": 1104,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DerefMut for ConnectionPoolGuard<'_>",
+      "rust_name": "deref_mut",
+      "source_line": 1108,
+      "end_line": 1110,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Drop for ConnectionPoolGuard<'_>",
+      "rust_name": "drop",
+      "source_line": 1114,
+      "end_line": 1117,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "broadcast",
+      "source_line": 1120,
+      "end_line": 1134,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Header for ProtocolVersion",
+      "rust_name": "name",
+      "source_line": 1139,
+      "end_line": 1142,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Header for ProtocolVersion",
+      "rust_name": "decode",
+      "source_line": 1144,
+      "end_line": 1157,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Header for ProtocolVersion",
+      "rust_name": "encode",
+      "source_line": 1159,
+      "end_line": 1161,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Header for AppVersionHeader",
+      "rust_name": "name",
+      "source_line": 1166,
+      "end_line": 1169,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Header for AppVersionHeader",
+      "rust_name": "decode",
+      "source_line": 1171,
+      "end_line": 1184,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Header for AppVersionHeader",
+      "rust_name": "encode",
+      "source_line": 1186,
+      "end_line": 1188,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Header for ReleaseChannelHeader",
+      "rust_name": "name",
+      "source_line": 1195,
+      "end_line": 1198,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Header for ReleaseChannelHeader",
+      "rust_name": "decode",
+      "source_line": 1200,
+      "end_line": 1213,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Header for ReleaseChannelHeader",
+      "rust_name": "encode",
+      "source_line": 1215,
+      "end_line": 1217,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "routes",
+      "source_line": 1220,
+      "end_line": 1230,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_websocket_request",
+      "source_line": 1232,
+      "end_line": 1308,
+      "test_only": false,
+      "body_comments": [
+        "// Acquire connection guard before WebSocket upgrade"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "handle_metrics",
+      "source_line": 1310,
+      "end_line": 1341,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "connection_lost",
+      "source_line": 1344,
+      "end_line": 1388,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "ping",
+      "source_line": 1390,
+      "end_line": 1398,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "create_room",
+      "source_line": 1400,
+      "end_line": 1436,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "join_room",
+      "source_line": 1438,
+      "end_line": 1503,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "rejoin_room",
+      "source_line": 1505,
+      "end_line": 1595,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "notify_rejoined_projects",
+      "source_line": 1597,
+      "end_line": 1684,
+      "test_only": false,
+      "body_comments": [
+        "// Stream this worktree's entries.",
+        "// todo(collab): Get this field from database",
+        "// Stream this worktree's diagnostics."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "leave_room",
+      "source_line": 1686,
+      "end_line": 1695,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "set_room_participant_role",
+      "source_line": 1697,
+      "end_line": 1743,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "call",
+      "source_line": 1745,
+      "end_line": 1812,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "cancel_call",
+      "source_line": 1814,
+      "end_line": 1850,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "decline_call",
+      "source_line": 1852,
+      "end_line": 1882,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_participant_location",
+      "source_line": 1884,
+      "end_line": 1901,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "share_project",
+      "source_line": 1903,
+      "end_line": 1927,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "unshare_project",
+      "source_line": 1929,
+      "end_line": 1933,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "unshare_project_internal",
+      "source_line": 1935,
+      "end_line": 1971,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "join_project",
+      "source_line": 1973,
+      "end_line": 2153,
+      "test_only": false,
+      "body_comments": [
+        "// todo(collab): Get this field from database",
+        "// First, we send the metadata associated with each worktree.",
+        "// Stream this worktree's entries.",
+        "// todo(collab): Get this field from database",
+        "// Stream this worktree's diagnostics."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "leave_project",
+      "source_line": 2155,
+      "end_line": 2173,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_project",
+      "source_line": 2175,
+      "end_line": 2202,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_worktree",
+      "source_line": 2204,
+      "end_line": 2227,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_repository",
+      "source_line": 2229,
+      "end_line": 2251,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove_repository",
+      "source_line": 2253,
+      "end_line": 2275,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_diagnostic_summary",
+      "source_line": 2277,
+      "end_line": 2299,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_worktree_settings",
+      "source_line": 2301,
+      "end_line": 2323,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "start_language_server",
+      "source_line": 2325,
+      "end_line": 2346,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_language_server",
+      "source_line": 2348,
+      "end_line": 2376,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "forward_read_only_project_request",
+      "source_line": 2378,
+      "end_line": 2397,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "forward_read_only_project_stream_request",
+      "source_line": 2399,
+      "end_line": 2423,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "forward_mutating_project_request",
+      "source_line": 2425,
+      "end_line": 2445,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "forward_toggle_lsp_logs",
+      "source_line": 2447,
+      "end_line": 2461,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "disallow_guest_request",
+      "source_line": 2463,
+      "end_line": 2479,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "lsp_query",
+      "source_line": 2481,
+      "end_line": 2494,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "forward_lsp_query_response",
+      "source_line": 2496,
+      "end_line": 2514,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "create_buffer_for_peer",
+      "source_line": 2516,
+      "end_line": 2534,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "create_image_for_peer",
+      "source_line": 2536,
+      "end_line": 2554,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_buffer",
+      "source_line": 2556,
+      "end_line": 2601,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "forward_project_search_chunk",
+      "source_line": 2603,
+      "end_line": 2615,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "broadcast_project_message_from_host",
+      "source_line": 2617,
+      "end_line": 2639,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "follow",
+      "source_line": 2641,
+      "end_line": 2671,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "unfollow",
+      "source_line": 2673,
+      "end_line": 2700,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_followers",
+      "source_line": 2702,
+      "end_line": 2732,
+      "test_only": false,
+      "body_comments": [
+        "// For now, don't send view update messages back to that view's current leader."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_users",
+      "source_line": 2734,
+      "end_line": 2762,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "fuzzy_search_users",
+      "source_line": 2764,
+      "end_line": 2801,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "request_contact",
+      "source_line": 2803,
+      "end_line": 2848,
+      "test_only": false,
+      "body_comments": [
+        "// Update outgoing contact requests of requester",
+        "// Update incoming contact requests of responder"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "respond_to_contact_request",
+      "source_line": 2850,
+      "end_line": 2906,
+      "test_only": false,
+      "body_comments": [
+        "// Update responder with new contact",
+        "// Update requester with new contact"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove_contact",
+      "source_line": 2908,
+      "end_line": 2957,
+      "test_only": false,
+      "body_comments": [
+        "// Update outgoing contact requests of requester",
+        "// Update incoming contact requests of responder"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "subscribe_to_channels",
+      "source_line": 2959,
+      "end_line": 2965,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "subscribe_user_to_channels",
+      "source_line": 2967,
+      "end_line": 2982,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "create_channel",
+      "source_line": 2984,
+      "end_line": 3037,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "delete_channel",
+      "source_line": 3039,
+      "end_line": 3065,
+      "test_only": false,
+      "body_comments": [
+        "// Notify members of removed channels"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "invite_channel_member",
+      "source_line": 3067,
+      "end_line": 3102,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove_channel_member",
+      "source_line": 3104,
+      "end_line": 3144,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "set_channel_visibility",
+      "source_line": 3146,
+      "end_line": 3191,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "set_channel_member_role",
+      "source_line": 3193,
+      "end_line": 3239,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "rename_channel",
+      "source_line": 3241,
+      "end_line": 3271,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "move_channel",
+      "source_line": 3273,
+      "end_line": 3314,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "reorder_channel",
+      "source_line": 3316,
+      "end_line": 3359,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_channel_members",
+      "source_line": 3361,
+      "end_line": 3386,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "respond_to_channel_invite",
+      "source_line": 3388,
+      "end_line": 3427,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "join_channel",
+      "source_line": 3429,
+      "end_line": 3437,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "trait JoinChannelInternalResponse",
+      "rust_name": "send",
+      "source_line": 3440,
+      "end_line": 3440,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl JoinChannelInternalResponse for Response<proto::JoinChannel>",
+      "rust_name": "send",
+      "source_line": 3443,
+      "end_line": 3445,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl JoinChannelInternalResponse for Response<proto::JoinRoom>",
+      "rust_name": "send",
+      "source_line": 3448,
+      "end_line": 3450,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "join_channel_internal",
+      "source_line": 3453,
+      "end_line": 3545,
+      "test_only": false,
+      "body_comments": [
+        "// If zed quits without leaving the room, and the user re-opens zed before the",
+        "// RECONNECT_TIMEOUT, we need to make sure that we kick the user out of the previous",
+        "// room they were in."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "join_channel_buffer",
+      "source_line": 3547,
+      "end_line": 3577,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_channel_buffer",
+      "source_line": 3579,
+      "end_line": 3628,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "rejoin_channel_buffers",
+      "source_line": 3630,
+      "end_line": 3663,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "leave_channel_buffer",
+      "source_line": 3665,
+      "end_line": 3691,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "channel_buffer_updated",
+      "source_line": 3693,
+      "end_line": 3702,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "send_notifications",
+      "source_line": 3704,
+      "end_line": 3725,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "send_channel_message",
+      "source_line": 3727,
+      "end_line": 3734,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "remove_channel_message",
+      "source_line": 3736,
+      "end_line": 3743,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_channel_message",
+      "source_line": 3745,
+      "end_line": 3751,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "acknowledge_channel_message",
+      "source_line": 3753,
+      "end_line": 3759,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "acknowledge_buffer_version",
+      "source_line": 3761,
+      "end_line": 3778,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "join_channel_chat",
+      "source_line": 3780,
+      "end_line": 3787,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "leave_channel_chat",
+      "source_line": 3789,
+      "end_line": 3795,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_channel_messages",
+      "source_line": 3797,
+      "end_line": 3804,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_channel_messages_by_id",
+      "source_line": 3806,
+      "end_line": 3813,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_notifications",
+      "source_line": 3815,
+      "end_line": 3835,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "mark_notification_as_read",
+      "source_line": 3837,
+      "end_line": 3857,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "to_axum_message",
+      "source_line": 3859,
+      "end_line": 3883,
+      "test_only": false,
+      "body_comments": [
+        "// We should never receive a frame while reading the message, according",
+        "// to the `tungstenite` maintainers:",
+        "//",
+        "// > It cannot occur when you read messages from the WebSocket, but it",
+        "// > can be used when you want to send the raw frames (e.g. you want to",
+        "// > send the frames to the WebSocket without composing the full message first).",
+        "// >",
+        "// > — https://github.com/snapview/tungstenite-rs/issues/268"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "to_tungstenite_message",
+      "source_line": 3885,
+      "end_line": 3898,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "notify_membership_updated",
+      "source_line": 3900,
+      "end_line": 3939,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_update_user_channels",
+      "source_line": 3941,
+      "end_line": 3953,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_channels_update",
+      "source_line": 3955,
+      "end_line": 3978,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_initial_contacts_update",
+      "source_line": 3980,
+      "end_line": 4003,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "contact_for_user",
+      "source_line": 4005,
+      "end_line": 4011,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "room_updated",
+      "source_line": 4013,
+      "end_line": 4028,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "channel_updated",
+      "source_line": 4030,
+      "end_line": 4062,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "update_user_contacts",
+      "source_line": 4064,
+      "end_line": 4097,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "leave_room_for_session",
+      "source_line": 4099,
+      "end_line": 4171,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "leave_channel_buffers_for_session",
+      "source_line": 4173,
+      "end_line": 4193,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "project_left",
+      "source_line": 4195,
+      "end_line": 4220,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "pub trait ResultExt",
+      "rust_name": "trace_err",
+      "source_line": 4225,
+      "end_line": 4225,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "impl<T, E> ResultExt for Result<T, E>\nwhere\n    E: std::fmt::Debug,",
+      "rust_name": "trace_err",
+      "source_line": 4235,
+      "end_line": 4243,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<User> for proto::User",
+      "rust_name": "from",
+      "source_line": 4247,
+      "end_line": 4255,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "// kubernetes gives terminated pods 10s to shutdown gracefully. After they're gone, we can clean up old resources.",
+      "line": 79
+    },
+    {
+      "text": "// Always mark `ended` even if sending `EndStream` on the wire fails, so that",
+      "line": 145
+    },
+    {
+      "text": "// `ended` reflects \"the handler intended to end the stream\". The caller still",
+      "line": 146
+    },
+    {
+      "text": "// gets the underlying error and routes through the Err arm of the handler,",
+      "line": 147
+    },
+    {
+      "text": "// which sends `respond_with_error` to terminate the client-side stream.",
+      "line": 148
+    },
+    {
+      "text": "/// The GeoIP country code for the user.",
+      "line": 247
+    },
+    {
+      "text": "// Handlers for foreground messages are pushed into the following `FuturesUnordered`.",
+      "line": 955
+    },
+    {
+      "text": "// This prevents deadlocks when e.g., client A performs a request to client B and",
+      "line": 956
+    },
+    {
+      "text": "// client B performs a request to client A. If both clients stop processing further",
+      "line": 957
+    },
+    {
+      "text": "// messages until their respective request completes, they won't have a chance to",
+      "line": 958
+    },
+    {
+      "text": "// respond to the other client's request and cause a deadlock.",
+      "line": 959
+    },
+    {
+      "text": "//",
+      "line": 960
+    },
+    {
+      "text": "// This arrangement ensures we will attempt to process earlier messages first, but fall",
+      "line": 961
+    },
+    {
+      "text": "// back to processing messages arrived later in the spirit of making progress.",
+      "line": 962
+    },
+    {
+      "text": "// Cache the concurrent_handlers here, so that we know what the",
+      "line": 974
+    },
+    {
+      "text": "// queue looks like as each handler starts",
+      "line": 975
+    },
+    {
+      "text": "// note: we copy all the fields from the parent span so we can query them in the logs.",
+      "line": 993
+    },
+    {
+      "text": "// (https://github.com/tokio-rs/tracing/issues/2670).",
+      "line": 994
+    },
+    {
+      "text": "// Acquire connection guard before WebSocket upgrade",
+      "line": 1272
+    },
+    {
+      "text": "/// Acknowledges a ping from a client, used to keep the connection alive.",
+      "line": 1390
+    },
+    {
+      "text": "/// Creates a new room for calling (outside of channels)",
+      "line": 1400
+    },
+    {
+      "text": "/// Join a room from an invitation. Equivalent to joining a channel if there is one.",
+      "line": 1438
+    },
+    {
+      "text": "/// Rejoin room is used to reconnect to a room after connection errors.",
+      "line": 1505
+    },
+    {
+      "text": "// Stream this worktree's entries.",
+      "line": 1619
+    },
+    {
+      "text": "// todo(collab): Get this field from database",
+      "line": 1626
+    },
+    {
+      "text": "// Stream this worktree's diagnostics.",
+      "line": 1639
+    },
+    {
+      "text": "/// leave room disconnects from the room.",
+      "line": 1686
+    },
+    {
+      "text": "/// Updates the permissions of someone else in the room.",
+      "line": 1697
+    },
+    {
+      "text": "/// Call someone else into the current room",
+      "line": 1745
+    },
+    {
+      "text": "/// Cancel an outgoing call.",
+      "line": 1814
+    },
+    {
+      "text": "/// Decline an incoming call.",
+      "line": 1852
+    },
+    {
+      "text": "/// Updates other participants in the room with your current location.",
+      "line": 1884
+    },
+    {
+      "text": "/// Share a project into the room.",
+      "line": 1903
+    },
+    {
+      "text": "/// Unshare a project from the room.",
+      "line": 1929
+    },
+    {
+      "text": "/// Join someone elses shared project.",
+      "line": 1973
+    },
+    {
+      "text": "// todo(collab): Get this field from database",
+      "line": 2036
+    },
+    {
+      "text": "// First, we send the metadata associated with each worktree.",
+      "line": 2063
+    },
+    {
+      "text": "// Stream this worktree's entries.",
+      "line": 2083
+    },
+    {
+      "text": "// todo(collab): Get this field from database",
+      "line": 2090
+    },
+    {
+      "text": "// Stream this worktree's diagnostics.",
+      "line": 2103
+    },
+    {
+      "text": "/// Leave someone elses shared project.",
+      "line": 2155
+    },
+    {
+      "text": "/// Updates other participants with changes to the project",
+      "line": 2175
+    },
+    {
+      "text": "/// Updates other participants with changes to the worktree",
+      "line": 2204
+    },
+    {
+      "text": "/// Updates other participants with changes to the diagnostics",
+      "line": 2277
+    },
+    {
+      "text": "/// Updates other participants with changes to the worktree settings",
+      "line": 2301
+    },
+    {
+      "text": "/// Notify other participants that a language server has started.",
+      "line": 2325
+    },
+    {
+      "text": "/// Notify other participants that a language server has changed.",
+      "line": 2348
+    },
+    {
+      "text": "/// forward a project request to the host. These requests should be read only",
+      "line": 2378
+    },
+    {
+      "text": "/// as guests are allowed to send them.",
+      "line": 2379
+    },
+    {
+      "text": "/// forward a project stream request to the host. These requests should be read only",
+      "line": 2399
+    },
+    {
+      "text": "/// as guests are allowed to send them.",
+      "line": 2400
+    },
+    {
+      "text": "/// forward a project request to the host. These requests are disallowed",
+      "line": 2425
+    },
+    {
+      "text": "/// for guests.",
+      "line": 2426
+    },
+    {
+      "text": "/// Notify other participants that a new buffer has been created",
+      "line": 2516
+    },
+    {
+      "text": "/// Notify other participants that a new image has been created",
+      "line": 2536
+    },
+    {
+      "text": "/// Notify other participants that a buffer has been updated. This is",
+      "line": 2556
+    },
+    {
+      "text": "/// allowed for guests as long as the update is limited to selections.",
+      "line": 2557
+    },
+    {
+      "text": "/// Notify other participants that a project has been updated.",
+      "line": 2617
+    },
+    {
+      "text": "/// Start following another user in a call.",
+      "line": 2641
+    },
+    {
+      "text": "/// Stop following another user in a call.",
+      "line": 2673
+    },
+    {
+      "text": "/// Notify everyone following you of your current location.",
+      "line": 2702
+    },
+    {
+      "text": "// For now, don't send view update messages back to that view's current leader.",
+      "line": 2718
+    },
+    {
+      "text": "/// Get public data about users.",
+      "line": 2734
+    },
+    {
+      "text": "/// Search for users (to invite) buy Github login",
+      "line": 2764
+    },
+    {
+      "text": "/// Send a contact request to another user.",
+      "line": 2803
+    },
+    {
+      "text": "// Update outgoing contact requests of requester",
+      "line": 2821
+    },
+    {
+      "text": "// Update incoming contact requests of responder",
+      "line": 2832
+    },
+    {
+      "text": "/// Accept or decline a contact request",
+      "line": 2850
+    },
+    {
+      "text": "// Update responder with new contact",
+      "line": 2872
+    },
+    {
+      "text": "// Update requester with new contact",
+      "line": 2886
+    },
+    {
+      "text": "/// Remove a contact.",
+      "line": 2908
+    },
+    {
+      "text": "// Update outgoing contact requests of requester",
+      "line": 2921
+    },
+    {
+      "text": "// Update incoming contact requests of responder",
+      "line": 2934
+    },
+    {
+      "text": "/// Creates a new channel.",
+      "line": 2984
+    },
+    {
+      "text": "/// Delete a channel",
+      "line": 3039
+    },
+    {
+      "text": "// Notify members of removed channels",
+      "line": 3053
+    },
+    {
+      "text": "/// Invite someone to join a channel.",
+      "line": 3067
+    },
+    {
+      "text": "/// remove someone from a channel",
+      "line": 3104
+    },
+    {
+      "text": "/// Toggle the channel between public and private.",
+      "line": 3146
+    },
+    {
+      "text": "/// Care is taken to maintain the invariant that public channels only descend from public channels,",
+      "line": 3147
+    },
+    {
+      "text": "/// (though members-only channels can appear at any point in the hierarchy).",
+      "line": 3148
+    },
+    {
+      "text": "/// Alter the role for a user in the channel.",
+      "line": 3193
+    },
+    {
+      "text": "/// Change the name of a channel",
+      "line": 3241
+    },
+    {
+      "text": "/// Move a channel to a new parent.",
+      "line": 3273
+    },
+    {
+      "text": "/// Get the list of channel members",
+      "line": 3361
+    },
+    {
+      "text": "/// Accept or decline a channel invitation.",
+      "line": 3388
+    },
+    {
+      "text": "/// Join the channels' room",
+      "line": 3429
+    },
+    {
+      "text": "// If zed quits without leaving the room, and the user re-opens zed before the",
+      "line": 3460
+    },
+    {
+      "text": "// RECONNECT_TIMEOUT, we need to make sure that we kick the user out of the previous",
+      "line": 3461
+    },
+    {
+      "text": "// room they were in.",
+      "line": 3462
+    },
+    {
+      "text": "/// Start editing the channel notes",
+      "line": 3547
+    },
+    {
+      "text": "/// Edit the channel notes",
+      "line": 3579
+    },
+    {
+      "text": "/// Rejoin the channel notes after a connection blip",
+      "line": 3630
+    },
+    {
+      "text": "/// Stop editing the channel notes",
+      "line": 3665
+    },
+    {
+      "text": "/// Send a message to the channel",
+      "line": 3727
+    },
+    {
+      "text": "/// Delete a channel message",
+      "line": 3736
+    },
+    {
+      "text": "/// Mark a channel message as read",
+      "line": 3753
+    },
+    {
+      "text": "/// Mark a buffer version as synced",
+      "line": 3761
+    },
+    {
+      "text": "/// Start receiving chat updates for a channel",
+      "line": 3780
+    },
+    {
+      "text": "/// Stop receiving chat updates for a channel",
+      "line": 3789
+    },
+    {
+      "text": "/// Retrieve the chat history for a channel",
+      "line": 3797
+    },
+    {
+      "text": "/// Retrieve specific chat messages",
+      "line": 3806
+    },
+    {
+      "text": "/// Retrieve the current users notifications",
+      "line": 3815
+    },
+    {
+      "text": "/// Mark notifications as read",
+      "line": 3837
+    },
+    {
+      "text": "// We should never receive a frame while reading the message, according",
+      "line": 3869
+    },
+    {
+      "text": "// to the `tungstenite` maintainers:",
+      "line": 3870
+    },
+    {
+      "text": "//",
+      "line": 3871
+    },
+    {
+      "text": "// > It cannot occur when you read messages from the WebSocket, but it",
+      "line": 3872
+    },
+    {
+      "text": "// > can be used when you want to send the raw frames (e.g. you want to",
+      "line": 3873
+    },
+    {
+      "text": "// > send the frames to the WebSocket without composing the full message first).",
+      "line": 3874
+    },
+    {
+      "text": "// >",
+      "line": 3875
+    },
+    {
+      "text": "// > — https://github.com/snapview/tungstenite-rs/issues/268",
+      "line": 3876
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 4256
+    }
+  ],
+  "production_lines": 4256,
+  "production_bytes": 146620,
+  "excluded_inline_test_modules": []
+}

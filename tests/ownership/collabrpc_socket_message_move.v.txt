@@ -1,0 +1,8 @@
+module main
+import collabrpc
+fn main() {
+ value:=collabrpc.SocketMessage{kind:.binary,bytes:[u8(1)]}
+ converted:=collabrpc.to_axum_message(value) or {panic(err)}
+ println(value.bytes.len) // rejected here
+ println(converted.bytes.len)
+}

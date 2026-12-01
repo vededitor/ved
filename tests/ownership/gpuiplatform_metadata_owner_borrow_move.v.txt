@@ -1,0 +1,9 @@
+module main
+import gpuiplatform
+fn main(){
+ item:=gpuiplatform.clipboard_string_with_metadata('text'.to_owned(),'meta'.to_owned())
+ borrowed:=&item
+ entries:=gpuiplatform.clipboard_into_entries(item) // rejected here
+ println(gpuiplatform.copy_clipboard_metadata(borrowed) or {''})
+ println(entries.len)
+}

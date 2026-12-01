@@ -1,0 +1,9 @@
+module main
+import gpuiplatform
+fn main() {
+ item:=gpuiplatform.clipboard_string('owned'.to_owned())
+ borrowed:=&item
+ entries:=gpuiplatform.clipboard_into_entries(item) // rejected here
+ println(borrowed.entries.len)
+ println(entries.len)
+}

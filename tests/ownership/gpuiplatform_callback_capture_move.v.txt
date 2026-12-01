@@ -1,0 +1,10 @@
+module main
+import gpuiplatform
+fn release_native(_ u64){}
+fn dispatch(mut capture gpuiplatform.CallbackCapture,_ gpuiplatform.Unit) gpuiplatform.Unit {return gpuiplatform.Unit{}}
+fn main(){
+ capture:=gpuiplatform.capture_native(gpuiplatform.native_lease(1,unsafe {gpuiplatform.static_native_release(release_native)}))
+ callback:=gpuiplatform.once_callback(capture,unsafe {gpuiplatform.static_dispatch[gpuiplatform.Unit,gpuiplatform.Unit](dispatch)})
+ println(capture.leases.len) // rejected here
+ gpuiplatform.run_once(callback)
+}

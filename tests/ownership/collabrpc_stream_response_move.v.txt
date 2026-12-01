@@ -1,0 +1,8 @@
+module main
+import collabrpc
+fn main() {
+ host:=collabrpc.new_host(collabrpc.Services{})
+ value:=collabrpc.new_stream_response(&host,1)
+ collabrpc.stream_response_end(value) or {}
+ println(value.receipt) // rejected here
+}

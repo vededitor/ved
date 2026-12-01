@@ -1,0 +1,16 @@
+module main
+import gpuiapp
+__global probe_releases = 0
+fn release(id u64) { if id == 9001 || id == 9002 { probe_releases++ } }
+fn make_resource(id u64) gpuiapp.Resource {
+ dispatch := unsafe { gpuiapp.static_resource_release(release) }
+ return gpuiapp.new_resource(id,dispatch)
+}
+fn make_cell() gpuiapp.AppCell { return gpuiapp.new_app(gpuiapp.new_platform(gpuiapp.PlatformSnapshot{}),make_resource(9001),make_resource(9002)) }
+fn make_app() gpuiapp.App { return gpuiapp.App{platform:gpuiapp.new_platform(gpuiapp.PlatformSnapshot{}),text_system_resource:make_resource(3),background:make_resource(4),foreground:make_resource(5),asset_source_resource:make_resource(6),svg_renderer_resource:make_resource(7),http_client_resource:make_resource(8),missing_glyph_callback:gpuiapp.new_missing_glyph_slot()} }
+fn main() {
+ owner := make_resource(1)
+ borrowed := &owner
+ drop_owned(owner) // rejected here
+ println(borrowed.id)
+}

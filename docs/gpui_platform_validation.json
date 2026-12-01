@@ -1,0 +1,96 @@
+{
+  "module": "gpuiplatform",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "source_sha256": "b5b96bdf1a6a8d9b0180de52ce2a495e7a5cf0beb9a8147321e3582a70e3f736",
+  "compiler_revision": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "source_audit": {
+    "production_bodies": 261,
+    "production_declarations": 136,
+    "production_comments": 897,
+    "production_macros": 21,
+    "excluded_macros": 2,
+    "closures": 32,
+    "derives": 57,
+    "async_blocks": 0,
+    "excluded_helpers": 4,
+    "map": "gpui_platform_translation_map.json"
+  },
+  "ownership_compile_gate": {
+    "positive_controls": 1,
+    "negative_probes": 13,
+    "api_type_gates": 2,
+    "all_passed": true,
+    "record": "gpui_platform_ownership_validation.json",
+    "every_negative_error_matches_expected_path_line_and_phrase": true
+  },
+  "native_address_sanitizer": {
+    "runner": "scripts/sanitize_ranks_57_59_61.sh gpuiplatform",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-g",
+      "-cflags",
+      "-fsanitize=address -fno-omit-frame-pointer -fno-pie",
+      "-ldflags",
+      "-fsanitize=address -no-pie"
+    ],
+    "asan_options": "detect_leaks=0:halt_on_error=1",
+    "suites": [
+      {
+        "file": "gpuiplatform/hash_contract_test.v",
+        "tests": 2,
+        "passed": true
+      },
+      {
+        "file": "gpuiplatform/platform_regression_test.v",
+        "tests": 19,
+        "passed": true
+      }
+    ],
+    "native_lifetime_assertions": [
+      "ActivityGuard and NativeLease final release",
+      "FnOnce invocation and cancellation",
+      "ignored default registration release",
+      "callback replacement and final shared release",
+      "input focus/legacy/error/chord rules",
+      "one strong context owner after all temporary query upgrades",
+      "weak expiration after prior successful queries",
+      "boxed input-handler final destruction"
+    ],
+    "scope": "Invalid accesses/frees plus explicit native lifetime counters; standard-library GC allocation leaks are excluded."
+  },
+  "additional_batch_validation": "See docs/ranks_57_59_61_ownership.md and the batch build/sanitizer scripts for full shared libraries, profiler and integrated executable validation.",
+  "observed_compiler_limits": [
+    "Raw captured fn values do not provide reliable capture destruction or escape checking; retained callbacks use closed owning capture payloads and unsafe static function markers.",
+    "Returned interior/lifetime views and direct addressed field returns can bypass live-loan checks; these getters are removed in favor of direct owner borrows, scoped readers and explicit copies.",
+    "Rebuilding a consumed input owner from partial fields prematurely dropped moved fields; with_focus moves the whole owner instead.",
+    "Weak-derived temporary strong slots did not receive implicit cleanup; all17 query/update sites defer explicit idempotent release and clear."
+  ],
+  "source_file_sha256": {
+    "gpuiplatform/atlas.v": "c67ed67d2bfcddae35e4b6f7d7e05ceeaa35e4509dba928005edd10359c5190d",
+    "gpuiplatform/clipboard.v": "5f5d5a76aca030a2f3720827fa4e3b851a11d288512f8e0d3940fa5e21636e79",
+    "gpuiplatform/core.v": "d220ac7d9585c3f5a7e1d43274a98122773274c2cb9e812ae9c762f6a4c18153",
+    "gpuiplatform/default_logic.v": "148abc62bc3ccbc03c66245f45bff5b5b4d97b90b5f53c4b949d5cf256b6987a",
+    "gpuiplatform/defaults.v": "341e848496ec8bfb3482281d280729a7b65c9800f48c1bc9997bb7118e34bb2d",
+    "gpuiplatform/enums.v": "4a475291ec04b8a0bd4680abf0b2867230d031c2f05fc4e0c88a47446ebbd6d1",
+    "gpuiplatform/environment.v": "947c6045a286d5be5bf8aabdc37ef3be936a632ac2907cde9152757a6498a6c4",
+    "gpuiplatform/environment_windows.c.v": "380501b5f45af0d9989355eb33b1f295fdefb4bb0b55e2a2db3dfa45a9d1e6dd",
+    "gpuiplatform/hash_contract_test.v": "79e878f0dc63f107ce1d10bb3919659ecc769a9c4b1f0143bc1c101b7f60bb12",
+    "gpuiplatform/hashes.v": "da3f90c6121dfa74c9065ba5053f670f810e3e33008ad30b21ba4f88d7549817",
+    "gpuiplatform/images.v": "fd78df16866aa14a221414db23ddb8cda1c12cdff1ba5e12128e0537eab4abb5",
+    "gpuiplatform/input.v": "ed2f63f2e2a2071d3c80fc845859d5e2a8e85afed70f7e4144e9b4ab78dbc526",
+    "gpuiplatform/native_contracts.v": "ed1d2fec540e88aa5c90e269522d183e464d6c0062c3ffa88de735fc5d7f0b8a",
+    "gpuiplatform/native_types.v": "29ccb6fba37b19eeacb9d58ec7aa00f5407b5497c8e0d2db399b0823c108a7d2",
+    "gpuiplatform/ownership.v": "0a80e962145f52bcd3c8ff70ae000079298710f5ef54b0cd21e8cc53ce1e80cb",
+    "gpuiplatform/platform_regression_test.v": "d456d9dc0da22492b4139f4a67432e351438c7bfda790dabf0a93f314c1f061d",
+    "gpuiplatform/source_comments.v": "e74f00e9bb679a67033a78e3a98a2197eda9a4ec4cfebf4bcdec4c8c0e9a8a85",
+    "gpuiplatform/text.v": "35147e6898eec55bf078623096386a0bbdf8ee6e4b08ab24e7b695fa606139d5",
+    "gpuiplatform/types.v": "47d24f030bf1a5b7bf2dbe528996c3e274dbf20fd63ce19ef819661c01e88145"
+  }
+}

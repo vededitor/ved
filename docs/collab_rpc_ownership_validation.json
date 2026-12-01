@@ -1,0 +1,146 @@
+{
+  "module": "collabrpc",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "cases": [
+    {
+      "case": "positive",
+      "status": "accepted",
+      "exit_code": 0
+    },
+    {
+      "case": "connection_guard_move",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "line": 7,
+          "message": "use of moved value: `value`; move occurs because `value` has type `collabrpc.ConnectionGuard`, which does not implement `Copy`; value moved into function `collabrpc.release_connection_guard`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "response_stream_move",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "line": 7,
+          "message": "use of moved value: `value`; move occurs because `value` has type `collabrpc.ResponseStream`, which does not implement `Copy`; value moved into function `collabrpc.close_response_stream`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "response_move",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "line": 7,
+          "message": "use of moved value: `value`; move occurs because `value` has type `collabrpc.Response`, which does not implement `Copy`; value moved into function `collabrpc.response_send`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "response_borrow",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 7,
+      "expected_diagnostic": "borrowed",
+      "diagnostics": [
+        {
+          "line": 7,
+          "message": "cannot move `value.host` because `value` is borrowed by `borrowed`"
+        },
+        {
+          "line": 7,
+          "message": "cannot move `value.responded` because `value` is borrowed by `borrowed`"
+        },
+        {
+          "line": 7,
+          "message": "cannot move `value` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "stream_response_move",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "line": 7,
+          "message": "use of moved value: `value`; move occurs because `value` has type `collabrpc.StreamResponse`, which does not implement `Copy`; value moved into function `collabrpc.stream_response_end`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "host_move",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "line": 6,
+          "message": "use of moved value: `value`; move occurs because `value` has type `collabrpc.Host`, which does not implement `Copy`; value moved into function `collabrpc.new_server`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "host_borrow",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 6,
+      "expected_diagnostic": "borrowed",
+      "diagnostics": [
+        {
+          "line": 6,
+          "message": "cannot move `value.services.inner.value` because `value` is borrowed by `borrowed`"
+        },
+        {
+          "line": 6,
+          "message": "cannot move `value` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "socket_message_move",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "line": 6,
+          "message": "use of moved value: `value`; move occurs because `value` has type `collabrpc.SocketMessage`, which does not implement `Copy`; value moved into function `collabrpc.to_axum_message`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "local_service_escape",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 5,
+      "expected_diagnostic": "local storage",
+      "diagnostics": [
+        {
+          "line": 5,
+          "message": "cannot return a reference to local storage `value`"
+        }
+      ]
+    }
+  ],
+  "all_passed": true
+}

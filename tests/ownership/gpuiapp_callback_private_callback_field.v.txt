@@ -1,0 +1,8 @@
+module main
+import gpuiapp
+fn release(_ u64) {}
+fn call(mut _ gpuiapp.CallbackCapture, mut _ gpuiapp.App) {}
+fn main() {
+ callback := gpuiapp.OwnedAppCallback{ owner: gpuiapp.new_callback_owner(gpuiapp.CallbackCapture{}), call: call } // rejected here
+ assert callback.owner.is_active()
+}

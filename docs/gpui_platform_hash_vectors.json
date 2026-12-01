@@ -1,0 +1,66 @@
+{
+  "scope": "64-bit little-endian source hash contracts; no cryptographic security claim",
+  "rustc_hash": {
+    "version": "2.1.3",
+    "archive_url": "https://static.crates.io/crates/rustc-hash/rustc-hash-2.1.3.crate",
+    "archive_sha256": "6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d",
+    "fixture_source": "src/lib.rs, tests::bytes",
+    "method": "Published raw-byte expected values are rotated back by 26 bits, increased by length*K*K modulo 2^64, then rotated left by 26; K=0xf1357aea2e62a9c5. This accounts for Rust Hash<Vec<u8>> length prefix. The pinned Zed dependency does not enable rustc-hash nightly."
+  },
+  "seahash": {
+    "version": "4.1.0",
+    "archive_url": "https://static.crates.io/crates/seahash/seahash-4.1.0.crate",
+    "archive_sha256": "1c107b6f4780854c8b126e228ea8869f4d7b71260f962fefb57b996b8959ba6b",
+    "method": "Independent evaluation of src/reference.rs and helper::diffuse, verified against the published shakespear fixture: raw bytes \"to be or not to be\" -> 1988685042348123509. Clipboard vectors append 0xff to UTF-8, as Rust Hash<str> does."
+  },
+  "source_sha256": {
+    "Cargo.toml": "f43494b8e9cb0e28402b0b641b13913184274ff96845d42ef674a4d2b7f1a484",
+    "crates/collections/Cargo.toml": "78ad646689787c49b45719f87021558284e8dabc300a8bc136edfec8e622e164",
+    "Cargo.lock": "cc92f0f922f30b1f0754f6e66d605f0e4d41f8deb1634c2c5e05b4094894f059",
+    "dependencies/rustc-hash-2.1.3/src/lib.rs": "bed094e995c07565d37f994a0021d6144d236359cf4cdac73e971195a680ebec",
+    "dependencies/seahash-4.1.0/src/reference.rs": "15898feb23b1241dd4dd80f0f53f5819715c6ba0a45e57a3f61b7acc099bdb84",
+    "dependencies/seahash-4.1.0/src/stream.rs": "72e765d1ef7ec098fb3303d5635a3d543515d80052ebb5ce8ce6e478c7a8e91f"
+  },
+  "test_source": "gpuiplatform/hash_contract_test.v",
+  "case_counts": {
+    "image_hash": 7,
+    "clipboard_hash": 7
+  },
+  "archive_checksums_match_pinned_cargo_lock": true,
+  "dependency_attribution": [
+    {
+      "name": "rustc-hash",
+      "version": "2.1.3",
+      "authors": "The Rust Project Developers",
+      "license": "Apache-2.0 OR MIT",
+      "selected_license": "Apache-2.0",
+      "license_file": "LICENSES/Apache-2.0.txt"
+    },
+    {
+      "name": "seahash",
+      "version": "4.1.0",
+      "authors": [
+        "ticki",
+        "Tom Almeida"
+      ],
+      "license": "MIT",
+      "license_file": "LICENSES/MIT.txt"
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "test_functions": 2,
+    "known_answer_cases": 14,
+    "compiler_record": "docs/ranks_57_59_61_toolchain.json",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel"
+    ],
+    "source_sha256": {
+      "gpuiplatform/hashes.v": "da3f90c6121dfa74c9065ba5053f670f810e3e33008ad30b21ba4f88d7549817",
+      "gpuiplatform/hash_contract_test.v": "79e878f0dc63f107ce1d10bb3919659ecc769a9c4b1f0143bc1c101b7f60bb12"
+    }
+  }
+}

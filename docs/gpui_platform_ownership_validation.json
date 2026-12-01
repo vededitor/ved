@@ -1,0 +1,243 @@
+{
+  "module": "gpuiplatform",
+  "compiler": "/workspace/scratch/9992f1ed5982/zed.v/build/v_serial",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-check",
+    "-path",
+    "/workspace/scratch/9992f1ed5982/zed.v|@vlib|@vmodules"
+  ],
+  "cases": [
+    {
+      "case": "positive",
+      "status": "accepted",
+      "exit_code": 0
+    },
+    {
+      "case": "guard_move",
+      "fixture": "tests/ownership/gpuiplatform_guard_move.v.txt",
+      "status": "rejected",
+      "source_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "line": 7,
+          "message": "use of moved value: `guard`; move occurs because `guard` has type `gpuiplatform.ActivityGuard`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "native_lease_move",
+      "fixture": "tests/ownership/gpuiplatform_native_lease_move.v.txt",
+      "status": "rejected",
+      "source_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "line": 8,
+          "message": "use of moved value: `owner`; move occurs because `owner` has type `gpuiplatform.NativeLease`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "clipboard_move",
+      "fixture": "tests/ownership/gpuiplatform_clipboard_move.v.txt",
+      "status": "rejected",
+      "source_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "line": 6,
+          "message": "use of moved value: `item`; move occurs because `item` has type `gpuiplatform.ClipboardItem`, which does not implement `Copy`; value moved into function `gpuiplatform.clipboard_into_entries`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "clipboard_borrow_move",
+      "fixture": "tests/ownership/gpuiplatform_clipboard_borrow_move.v.txt",
+      "status": "rejected",
+      "source_line": 6,
+      "expected_diagnostic": "borrowed",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "line": 6,
+          "message": "cannot move `item.entries[0]` because `item` is borrowed by `borrowed`"
+        },
+        {
+          "line": 6,
+          "message": "cannot move `item` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "image_move",
+      "fixture": "tests/ownership/gpuiplatform_image_move.v.txt",
+      "status": "rejected",
+      "source_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "line": 6,
+          "message": "use of moved value: `image`; move occurs because `image` has type `gpuiplatform.Image`, which does not implement `Copy`; value moved into function `gpuiplatform.share_image`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "image_borrow_move",
+      "fixture": "tests/ownership/gpuiplatform_image_borrow_move.v.txt",
+      "status": "rejected",
+      "source_line": 6,
+      "expected_diagnostic": "borrowed",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "line": 6,
+          "message": "cannot move `image.bytes` because `image` is borrowed by `borrowed`"
+        },
+        {
+          "line": 6,
+          "message": "cannot move `image` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "shared_image_borrow_move",
+      "fixture": "tests/ownership/gpuiplatform_shared_image_borrow_move.v.txt",
+      "status": "rejected",
+      "source_line": 6,
+      "expected_diagnostic": "borrowed",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "line": 6,
+          "message": "cannot move `image` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "metadata_owner_borrow_move",
+      "fixture": "tests/ownership/gpuiplatform_metadata_owner_borrow_move.v.txt",
+      "status": "rejected",
+      "source_line": 6,
+      "expected_diagnostic": "borrowed",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "line": 6,
+          "message": "cannot move `item.entries[0]` because `item` is borrowed by `borrowed`"
+        },
+        {
+          "line": 6,
+          "message": "cannot move `item` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "once_callback_move",
+      "fixture": "tests/ownership/gpuiplatform_once_callback_move.v.txt",
+      "status": "rejected",
+      "source_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "line": 7,
+          "message": "use of moved value: `callback`; move occurs because `callback` has type `gpuiplatform.OnceCallback`, which does not implement `Copy`; value moved into function `gpuiplatform.cancel_once`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "owned_callback_move",
+      "fixture": "tests/ownership/gpuiplatform_owned_callback_move.v.txt",
+      "status": "rejected",
+      "source_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "line": 7,
+          "message": "use of moved value: `callback`; move occurs because `callback` has type `gpuiplatform.OwnedCallback[gpuiplatform.Unit, gpuiplatform.Unit]`, which does not implement `Copy`; value moved into function `gpuiplatform.default_platform_on_memory_warning`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "callback_capture_move",
+      "fixture": "tests/ownership/gpuiplatform_callback_capture_move.v.txt",
+      "status": "rejected",
+      "source_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "line": 8,
+          "message": "use of moved value: `capture`; move occurs because `capture` has type `gpuiplatform.CallbackCapture`, which does not implement `Copy`; value moved into function `gpuiplatform.once_callback`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "callback_capture_borrow",
+      "fixture": "tests/ownership/gpuiplatform_callback_capture_borrow.v.txt",
+      "status": "rejected",
+      "source_line": 8,
+      "expected_diagnostic": "borrowed",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "line": 8,
+          "message": "cannot move `capture.leases[0].core` because `capture` is borrowed by `borrowed`"
+        },
+        {
+          "line": 8,
+          "message": "cannot move `capture` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "callback_owner_borrow_move",
+      "fixture": "tests/ownership/gpuiplatform_callback_owner_borrow_move.v.txt",
+      "status": "rejected",
+      "source_line": 8,
+      "expected_diagnostic": "borrowed",
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "line": 8,
+          "message": "cannot move `callback` because it is borrowed by `borrowed`"
+        }
+      ]
+    }
+  ],
+  "api_type_gates": [
+    {
+      "case": "raw_dispatch_type_gate",
+      "status": "rejected",
+      "source_line": 6,
+      "diagnostics": [
+        {
+          "line": 6,
+          "message": "cannot use `fn (mut gpuiplatform.CallbackCapture, gpuiplatform.Unit) gpuiplatform.Unit` as `gpuiplatform.StaticDispatch[gpuiplatform.Unit, gpuiplatform.Unit]` in argument 2 to `gpuiplatform.once_callback`"
+        }
+      ]
+    },
+    {
+      "case": "borrowed_capture_type_gate",
+      "status": "rejected",
+      "source_line": 9,
+      "diagnostics": [
+        {
+          "line": 9,
+          "message": "cannot use `BorrowedCapture` as `gpuiplatform.CallbackCapture` in argument 1 to `gpuiplatform.once_callback`"
+        }
+      ]
+    }
+  ],
+  "all_passed": true
+}

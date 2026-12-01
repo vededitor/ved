@@ -1,0 +1,9 @@
+module main
+import gpuiplatform
+fn main(){
+ image:=gpuiplatform.share_image(gpuiplatform.image_from_bytes(.png,[u8(1),2]))
+ borrowed:=&image
+ capture:=gpuiplatform.CallbackCapture{images:[image]} // rejected here
+ println(gpuiplatform.copy_shared_image(borrowed).id)
+ println(capture.images.len)
+}

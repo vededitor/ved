@@ -1,0 +1,8 @@
+module main
+import gpuiplatform
+fn dispatch(mut capture gpuiplatform.CallbackCapture,_ gpuiplatform.Unit) gpuiplatform.Unit {return gpuiplatform.Unit{}}
+fn main(){
+ callback:=gpuiplatform.once_callback(gpuiplatform.CallbackCapture{},unsafe {gpuiplatform.static_dispatch[gpuiplatform.Unit,gpuiplatform.Unit](dispatch)})
+ gpuiplatform.cancel_once(callback)
+ gpuiplatform.run_once(callback) // rejected here
+}

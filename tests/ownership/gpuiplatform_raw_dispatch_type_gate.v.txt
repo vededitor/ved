@@ -1,0 +1,8 @@
+module main
+import gpuiplatform
+fn escape() gpuiplatform.OnceCallback {
+ local:='borrowed'.to_owned()
+ borrowed:=&local
+ return gpuiplatform.once_callback(gpuiplatform.CallbackCapture{},fn [borrowed](mut _ gpuiplatform.CallbackCapture,_ gpuiplatform.Unit) gpuiplatform.Unit {println(borrowed);return gpuiplatform.Unit{}}) // rejected here
+}
+fn main(){gpuiplatform.run_once(escape())}

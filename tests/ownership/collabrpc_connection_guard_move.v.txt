@@ -1,0 +1,8 @@
+module main
+import collabrpc
+fn main() {
+ counter:=collabrpc.new_connection_counter()
+ value:=collabrpc.try_acquire_connection(&counter) or {panic(err)}
+ collabrpc.release_connection_guard(value)
+ println(value.global_count) // rejected here
+}

@@ -1,0 +1,8 @@
+module main
+import collabrpc
+fn main() {
+ host:=collabrpc.new_host(collabrpc.Services{})
+ value:=collabrpc.new_response(&host,1)
+ collabrpc.response_send(value,collabrpc.Packet{name:'Ack'}) or {}
+ println(value.receipt) // rejected here
+}

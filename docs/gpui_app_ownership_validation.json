@@ -1,0 +1,220 @@
+{
+  "module": "gpuiapp",
+  "compiler_record": "docs/ranks_57_59_61_toolchain.json",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "cases": [
+    {
+      "case": "positive_compile",
+      "category": "positive_control",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "case": "resource_move",
+      "category": "ownership",
+      "passed": true,
+      "exit_code": 1,
+      "fixture": "tests/ownership/gpuiapp_resource_move.v.txt",
+      "fixture_call_line": 14,
+      "expected_file": "build/gpuiapp/ownership/resource_move.v",
+      "expected_line": 14,
+      "expected_phrases": [
+        "use of moved value"
+      ],
+      "compilation_mode": "check",
+      "diagnostics": [
+        {
+          "file": "build/gpuiapp/ownership/resource_move.v",
+          "line": 14,
+          "message": "use of moved value: `owner`; move occurs because `owner` has type `gpuiapp.Resource`, which does not implement `Copy`; value moved into function `drop_owned`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "resource_borrow_move",
+      "category": "ownership",
+      "passed": true,
+      "exit_code": 1,
+      "fixture": "tests/ownership/gpuiapp_resource_borrow_move.v.txt",
+      "fixture_call_line": 14,
+      "expected_file": "build/gpuiapp/ownership/resource_borrow_move.v",
+      "expected_line": 14,
+      "expected_phrases": [
+        "borrow"
+      ],
+      "compilation_mode": "check",
+      "diagnostics": [
+        {
+          "file": "build/gpuiapp/ownership/resource_borrow_move.v",
+          "line": 14,
+          "message": "cannot move `owner` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "guard_move",
+      "category": "ownership",
+      "passed": true,
+      "exit_code": 1,
+      "fixture": "tests/ownership/gpuiapp_guard_move.v.txt",
+      "fixture_call_line": 15,
+      "expected_file": "build/gpuiapp/ownership/guard_move.v",
+      "expected_line": 15,
+      "expected_phrases": [
+        "use of moved value"
+      ],
+      "compilation_mode": "check",
+      "diagnostics": [
+        {
+          "file": "build/gpuiapp/ownership/guard_move.v",
+          "line": 15,
+          "message": "use of moved value: `guard`; move occurs because `guard` has type `gpuiapp.AppRef`, which does not implement `Copy`; value moved into function `drop_owned`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "app_direct_borrow_mutation",
+      "category": "ownership",
+      "passed": true,
+      "exit_code": 1,
+      "fixture": "tests/ownership/gpuiapp_app_direct_borrow_mutation.v.txt",
+      "fixture_call_line": 14,
+      "expected_file": "build/gpuiapp/ownership/app_direct_borrow_mutation.v",
+      "expected_line": 14,
+      "expected_phrases": [
+        "borrow"
+      ],
+      "compilation_mode": "check",
+      "diagnostics": [
+        {
+          "file": "build/gpuiapp/ownership/app_direct_borrow_mutation.v",
+          "line": 14,
+          "message": "cannot borrow `app` as mutable because it is also borrowed as immutable; previous borrow by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "scoped_read_pointer",
+      "category": "scoped_result",
+      "passed": true,
+      "exit_code": 1,
+      "fixture": "tests/ownership/gpuiapp_scoped_read_pointer.v.txt",
+      "fixture_call_line": 14,
+      "expected_file": "gpuiapp/scoped.v",
+      "expected_line": 9,
+      "expected_phrases": [
+        "scoped callback result must be a supported owned value"
+      ],
+      "compilation_mode": "native",
+      "diagnostics": [
+        {
+          "file": "gpuiapp/scoped.v",
+          "line": 9,
+          "message": "compile-time error: scoped callback result must be a supported owned value; borrowed references and unchecked aggregates cannot escape"
+        }
+      ]
+    },
+    {
+      "case": "scoped_global_pointer",
+      "category": "scoped_result",
+      "passed": true,
+      "exit_code": 1,
+      "fixture": "tests/ownership/gpuiapp_scoped_global_pointer.v.txt",
+      "fixture_call_line": 15,
+      "expected_file": "gpuiapp/scoped.v",
+      "expected_line": 9,
+      "expected_phrases": [
+        "scoped callback result must be a supported owned value"
+      ],
+      "compilation_mode": "native",
+      "diagnostics": [
+        {
+          "file": "gpuiapp/scoped.v",
+          "line": 9,
+          "message": "compile-time error: scoped callback result must be a supported owned value; borrowed references and unchecked aggregates cannot escape"
+        }
+      ]
+    },
+    {
+      "case": "scoped_borrowed_aggregate",
+      "category": "scoped_result",
+      "passed": true,
+      "exit_code": 1,
+      "fixture": "tests/ownership/gpuiapp_scoped_borrowed_aggregate.v.txt",
+      "fixture_call_line": 15,
+      "expected_file": "gpuiapp/scoped.v",
+      "expected_line": 9,
+      "expected_phrases": [
+        "scoped callback result must be a supported owned value"
+      ],
+      "compilation_mode": "native",
+      "diagnostics": [
+        {
+          "file": "gpuiapp/scoped.v",
+          "line": 9,
+          "message": "compile-time error: scoped callback result must be a supported owned value; borrowed references and unchecked aggregates cannot escape"
+        }
+      ]
+    },
+    {
+      "case": "global_borrowed_value",
+      "category": "retained_value_type",
+      "passed": true,
+      "exit_code": 1,
+      "fixture": "tests/ownership/gpuiapp_global_borrowed_value.v.txt",
+      "fixture_call_line": 15,
+      "expected_file": "build/gpuiapp/ownership/global_borrowed_value.v",
+      "expected_line": 15,
+      "expected_phrases": [
+        "cannot use",
+        "gpuiapp.Value"
+      ],
+      "compilation_mode": "check",
+      "diagnostics": [
+        {
+          "file": "build/gpuiapp/ownership/global_borrowed_value.v",
+          "line": 15,
+          "message": "cannot use `BorrowedGlobal` as `gpuiapp.Value` in argument 1 to `gpuiapp.App.set_global`"
+        }
+      ]
+    },
+    {
+      "case": "inspector_borrowed_result",
+      "category": "scoped_inspector_type",
+      "passed": true,
+      "exit_code": 1,
+      "fixture": "tests/ownership/gpuiapp_inspector_borrowed_result.v.txt",
+      "fixture_call_line": 13,
+      "expected_file": "build/gpuiapp/ownership/inspector_borrowed_result.v",
+      "expected_line": 13,
+      "expected_phrases": [
+        "cannot use",
+        "gpuiapp.Resource"
+      ],
+      "compilation_mode": "check",
+      "diagnostics": [
+        {
+          "file": "build/gpuiapp/ownership/inspector_borrowed_result.v",
+          "line": 13,
+          "message": "cannot use `fn (&gpuiapp.Resource) &gpuiapp.Resource` as `fn (&gpuiapp.Resource)` in argument 1 to `gpuiapp.App.text_system`"
+        }
+      ]
+    },
+    {
+      "case": "positive_owning_guard_runtime",
+      "category": "positive_control",
+      "passed": true,
+      "exit_code": 0,
+      "native_final_releases": 2
+    }
+  ],
+  "all_passed": true,
+  "ownership_rejection_cases": 4,
+  "api_boundary_rejection_cases": 5,
+  "positive_controls": 2
+}

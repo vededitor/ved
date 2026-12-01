@@ -1,0 +1,7 @@
+module main
+import collabrpc
+fn escape() &collabrpc.Services {
+ value:=collabrpc.new_host(collabrpc.Services{})
+ return value.services.get() // rejected here
+}
+fn main() {println(escape().callback_token)}

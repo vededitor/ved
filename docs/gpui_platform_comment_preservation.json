@@ -1,0 +1,5388 @@
+{
+  "source": "crates/gpui/src/platform.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 10,
+      "marker": "platform.rs:L10:C0001",
+      "text": "/// Types for configuring parent-anchored popup windows such as menus, dropdowns and tooltips.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 86,
+      "marker": "platform.rs:L86:C0002",
+      "text": "/// Whether the platform is presenting a window's frames.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 87,
+      "marker": "platform.rs:L87:C0003",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 88,
+      "marker": "platform.rs:L88:C0004",
+      "text": "/// This is about presentation, not the window's shown/hidden state: a shown",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 89,
+      "marker": "platform.rs:L89:C0005",
+      "text": "/// window that is fully covered by other windows, minimized, on another",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 90,
+      "marker": "platform.rs:L90:C0006",
+      "text": "/// Space or virtual desktop, or on a display that is asleep is `Hidden`. A",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 91,
+      "marker": "platform.rs:L91:C0007",
+      "text": "/// window only partly covered by other windows is `Visible`.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 92,
+      "marker": "platform.rs:L92:C0008",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 93,
+      "marker": "platform.rs:L93:C0009",
+      "text": "/// Each platform reports from a single source, and what that source can see",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 94,
+      "marker": "platform.rs:L94:C0010",
+      "text": "/// differs:",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 95,
+      "marker": "platform.rs:L95:C0011",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 96,
+      "marker": "platform.rs:L96:C0012",
+      "text": "/// * macOS: `NSWindow.occlusionState`. Covers all of the cases above.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 97,
+      "marker": "platform.rs:L97:C0013",
+      "text": "/// * Windows: `WS_VISIBLE` and the minimized state. Windows keeps compositing",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 98,
+      "marker": "platform.rs:L98:C0014",
+      "text": "///   covered windows for thumbnails and Alt-Tab and offers no occlusion",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 99,
+      "marker": "platform.rs:L99:C0015",
+      "text": "///   notification, so a fully covered window stays `Visible`. Display sleep is",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 100,
+      "marker": "platform.rs:L100:C0016",
+      "text": "///   not reported either.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 101,
+      "marker": "platform.rs:L101:C0017",
+      "text": "/// * Wayland: the `xdg_toplevel` `suspended` state (xdg-shell v6). Compositors",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 102,
+      "marker": "platform.rs:L102:C0018",
+      "text": "///   that don't support it never report `Hidden`.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 103,
+      "marker": "platform.rs:L103:C0019",
+      "text": "/// * X11: mapped state plus `VisibilityNotify`. Compositing window managers",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 104,
+      "marker": "platform.rs:L104:C0020",
+      "text": "///   generally never report a window as fully obscured, so covering is only",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 105,
+      "marker": "platform.rs:L105:C0021",
+      "text": "///   detected without compositing.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 108,
+      "marker": "platform.rs:L108:C0022",
+      "text": "/// At least part of the window is being presented; frames drawn for it",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 109,
+      "marker": "platform.rs:L109:C0023",
+      "text": "/// will be shown.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 111,
+      "marker": "platform.rs:L111:C0024",
+      "text": "/// No part of the window is being presented. The platform will not",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 112,
+      "marker": "platform.rs:L112:C0025",
+      "text": "/// request frames for it until it becomes visible again.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 117,
+      "marker": "platform.rs:L117:C0026",
+      "text": "/// Whether frames drawn for the window will be shown.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 123,
+      "marker": "platform.rs:L123:C0027",
+      "text": "/// A change to the connected displays, reported through",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 124,
+      "marker": "platform.rs:L124:C0028",
+      "text": "/// [`App::observe_displays`](crate::App::observe_displays).",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 128,
+      "marker": "platform.rs:L128:C0029",
+      "text": "/// A display was connected.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 130,
+      "marker": "platform.rs:L130:C0030",
+      "text": "/// A display was disconnected. Windows on it are moved to another",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 131,
+      "marker": "platform.rs:L131:C0031",
+      "text": "/// display by the platform.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 133,
+      "marker": "platform.rs:L133:C0032",
+      "text": "/// A connected display's properties changed.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 135,
+      "marker": "platform.rs:L135:C0033",
+      "text": "/// The display that changed.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 137,
+      "marker": "platform.rs:L137:C0034",
+      "text": "/// Which of its properties changed.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 143,
+      "marker": "platform.rs:L143:C0035",
+      "text": "/// The properties of a display that a [`DisplayEvent::Changed`] reports.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 146,
+      "marker": "platform.rs:L146:C0036",
+      "text": "/// [`PlatformDisplay::bounds`] changed.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 148,
+      "marker": "platform.rs:L148:C0037",
+      "text": "/// [`PlatformDisplay::refresh_interval`] changed.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 153,
+      "marker": "platform.rs:L153:C0038",
+      "text": "/// Converts a refresh rate in hertz to the time between refreshes, rejecting",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 154,
+      "marker": "platform.rs:L154:C0039",
+      "text": "/// the zero, negative, and non-finite rates platforms use to mean \"unknown\".",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 159,
+      "marker": "platform.rs:L159:C0040",
+      "text": "/// Controls whether the application participates in the system's foreground UI.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 160,
+      "marker": "platform.rs:L160:C0041",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 161,
+      "marker": "platform.rs:L161:C0042",
+      "text": "/// Only has an effect on macOS; other platforms ignore this setting. There,",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 162,
+      "marker": "platform.rs:L162:C0043",
+      "text": "/// [`App::request_windowing`] sets it: `Accessory` while headless and `Regular` while windowed.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 163,
+      "marker": "platform.rs:L163:C0044",
+      "text": "/// Set it directly with [`App::set_activation_policy`] for the one case that doesn't cover: an",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 164,
+      "marker": "platform.rs:L164:C0045",
+      "text": "/// accessory app that shows windows, such as a menu bar utility.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 167,
+      "marker": "platform.rs:L167:C0046",
+      "text": "/// Participate in foreground application UI, such as the Dock and menu bar on macOS.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 170,
+      "marker": "platform.rs:L170:C0047",
+      "text": "/// Run without foreground application UI while retaining the ability to open windows.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 186,
+      "marker": "platform.rs:L186:C0048",
+      "text": "/// Keeps an operating system activity, such as an idle sleep inhibitor, alive until dropped.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 192,
+      "marker": "platform.rs:L192:C0049",
+      "text": "/// Runs `release` when the guard is dropped.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 199,
+      "marker": "platform.rs:L199:C0050",
+      "text": "/// A guard for platforms without a corresponding activity.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 205,
+      "marker": "platform.rs:L205:C0051",
+      "text": "// TODO(jk): return an enum instead of a string",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 206,
+      "marker": "platform.rs:L206:C0052",
+      "text": "/// Return which compositor we're guessing we'll use.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 207,
+      "marker": "platform.rs:L207:C0053",
+      "text": "/// Does not attempt to connect to the given compositor.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 217,
+      "marker": "platform.rs:L217:C0054",
+      "text": "/// The graphical session to connect to: the variables that locate its display server, as some",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 218,
+      "marker": "platform.rs:L218:C0055",
+      "text": "/// process sees them.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 219,
+      "marker": "platform.rs:L219:C0056",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 220,
+      "marker": "platform.rs:L220:C0057",
+      "text": "/// A long-running process can outlive the graphical session it was started in, so a platform",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 221,
+      "marker": "platform.rs:L221:C0058",
+      "text": "/// that attaches to a display server later can be given a fresher environment than its own.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 222,
+      "marker": "platform.rs:L222:C0059",
+      "text": "/// While connected, programs the platform launches (for example to open a URL) get these",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 223,
+      "marker": "platform.rs:L223:C0060",
+      "text": "/// variables instead of the ones this process started with. Apply",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 224,
+      "marker": "platform.rs:L224:C0061",
+      "text": "/// [`App::graphical_environment`] to the programs an app launches, for the same reason.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 228,
+      "marker": "platform.rs:L228:C0062",
+      "text": "/// `WAYLAND_DISPLAY`: a socket name relative to `xdg_runtime_dir`, or an absolute path.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 230,
+      "marker": "platform.rs:L230:C0063",
+      "text": "/// `DISPLAY`: the X11 display name.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 232,
+      "marker": "platform.rs:L232:C0064",
+      "text": "/// `XDG_RUNTIME_DIR`: the directory containing Wayland sockets.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 234,
+      "marker": "platform.rs:L234:C0065",
+      "text": "/// `XDG_CURRENT_DESKTOP`: the session's desktop environment, such as `ubuntu:GNOME`.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 235,
+      "marker": "platform.rs:L235:C0066",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 236,
+      "marker": "platform.rs:L236:C0067",
+      "text": "/// Only reported by [`GraphicalEnvironment::desktop_environment`]; [`GraphicalEnvironment::apply_to`]",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 237,
+      "marker": "platform.rs:L237:C0068",
+      "text": "/// leaves it alone.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 239,
+      "marker": "platform.rs:L239:C0069",
+      "text": "/// `XDG_ACTIVATION_TOKEN`: lets the first window take focus on Wayland.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 240,
+      "marker": "platform.rs:L240:C0070",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 241,
+      "marker": "platform.rs:L241:C0071",
+      "text": "/// A platform takes this process's token from its environment when it's created, and uses",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 242,
+      "marker": "platform.rs:L242:C0072",
+      "text": "/// it if it starts windowed. Pass one here to switch to windowed mode later, for example",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 243,
+      "marker": "platform.rs:L243:C0073",
+      "text": "/// the token of the process that asked for a window.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 247,
+      "marker": "platform.rs:L247:C0074",
+      "text": "/// The graphical session to connect to: the Windows session whose desktop windows appear on.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 248,
+      "marker": "platform.rs:L248:C0075",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 249,
+      "marker": "platform.rs:L249:C0076",
+      "text": "/// A process can only show windows in its own session, so switching to windowed mode fails if",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 250,
+      "marker": "platform.rs:L250:C0077",
+      "text": "/// this names another one, for example when a process started over SSH is asked to show a",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 251,
+      "marker": "platform.rs:L251:C0078",
+      "text": "/// window on the desktop.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 255,
+      "marker": "platform.rs:L255:C0079",
+      "text": "/// The session ID, as `ProcessIdToSessionId` reports it. `None` means this process's own",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 256,
+      "marker": "platform.rs:L256:C0080",
+      "text": "/// session.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 262,
+      "marker": "platform.rs:L262:C0081",
+      "text": "/// Returns the environment of this process's session.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 265,
+      "marker": "platform.rs:L265:C0082",
+      "text": "// SAFETY: `session_id` is a valid pointer for the call's duration.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 277,
+      "marker": "platform.rs:L277:C0083",
+      "text": "/// Does nothing on this platform: programs inherit the session of the process that",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 278,
+      "marker": "platform.rs:L278:C0084",
+      "text": "/// starts them.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 281,
+      "marker": "platform.rs:L281:C0085",
+      "text": "/// Returns `None`: this platform has no desktop environments to tell apart.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 287,
+      "marker": "platform.rs:L287:C0086",
+      "text": "/// The graphical session to connect to. Carries nothing yet on this platform.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 294,
+      "marker": "platform.rs:L294:C0087",
+      "text": "/// Returns the environment of this process's graphical session.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 299,
+      "marker": "platform.rs:L299:C0088",
+      "text": "/// Does nothing on this platform.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 302,
+      "marker": "platform.rs:L302:C0089",
+      "text": "/// Returns `None`: this platform has no desktop environments to tell apart.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 308,
+      "marker": "platform.rs:L308:C0090",
+      "text": "/// A display mode for [`App::request_windowing`] to switch to.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 311,
+      "marker": "platform.rs:L311:C0091",
+      "text": "/// No display server. Windows lay out and handle input but draw nothing.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 313,
+      "marker": "platform.rs:L313:C0092",
+      "text": "/// Connected to the display server that the environment names.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 319,
+      "marker": "platform.rs:L319:C0093",
+      "text": "/// Reads the display variables from this process's environment.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 320,
+      "marker": "platform.rs:L320:C0094",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 321,
+      "marker": "platform.rs:L321:C0095",
+      "text": "/// This only reads environment variables: whether they name a reachable display server is",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 322,
+      "marker": "platform.rs:L322:C0096",
+      "text": "/// checked when a platform connects. Leaves `activation_token` unset: see its documentation.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 333,
+      "marker": "platform.rs:L333:C0097",
+      "text": "/// Sets this environment's display variables on `command`, and removes the ones it doesn't",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 334,
+      "marker": "platform.rs:L334:C0098",
+      "text": "/// set, so the program connects to this graphical session rather than the one this process",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 335,
+      "marker": "platform.rs:L335:C0099",
+      "text": "/// started in. Leaves `XDG_ACTIVATION_TOKEN` alone.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 349,
+      "marker": "platform.rs:L349:C0100",
+      "text": "/// Returns the session's desktop environment, if `XDG_CURRENT_DESKTOP` names one.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 350,
+      "marker": "platform.rs:L350:C0101",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 351,
+      "marker": "platform.rs:L351:C0102",
+      "text": "/// The value is a colon-separated list ordered from most to least specific,",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 352,
+      "marker": "platform.rs:L352:C0103",
+      "text": "/// such as `ubuntu:GNOME`.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 361,
+      "marker": "platform.rs:L361:C0104",
+      "text": "/// Returns the compositor this environment selects: Wayland, then X11, then headless.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 362,
+      "marker": "platform.rs:L362:C0105",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 363,
+      "marker": "platform.rs:L363:C0106",
+      "text": "/// Does not attempt to connect to the compositor.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 379,
+      "marker": "platform.rs:L379:C0107",
+      "text": "/// The windowing modes a platform may start in or switch to.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 382,
+      "marker": "platform.rs:L382:C0108",
+      "text": "/// Connected to a Wayland compositor.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 384,
+      "marker": "platform.rs:L384:C0109",
+      "text": "/// Connected to an X server.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 386,
+      "marker": "platform.rs:L386:C0110",
+      "text": "/// No display server. Windows lay out and handle input but draw nothing.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 395,
+      "marker": "platform.rs:L395:C0111",
+      "text": "/// Returns the host OS and application target reported by this backend.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 404,
+      "marker": "platform.rs:L404:C0112",
+      "text": "/// Switches a capable platform between headless and windowed modes. See",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 405,
+      "marker": "platform.rs:L405:C0113",
+      "text": "/// [`App::request_windowing`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 406,
+      "marker": "platform.rs:L406:C0114",
+      "text": "/// Sets the windowing mode the platform starts in. Called before `run`. See",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 407,
+      "marker": "platform.rs:L407:C0115",
+      "text": "/// [`Application::with_windowing`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 416,
+      "marker": "platform.rs:L416:C0116",
+      "text": "/// Sets the initial or current activation policy. Has no effect outside macOS.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 424,
+      "marker": "platform.rs:L424:C0117",
+      "text": "/// Registers the callback invoked when displays may have been added or",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 425,
+      "marker": "platform.rs:L425:C0118",
+      "text": "/// removed, or a display's properties may have changed. GPUI rereads",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 426,
+      "marker": "platform.rs:L426:C0119",
+      "text": "/// [`Self::displays`] to find out what changed, so calls may be spurious.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 427,
+      "marker": "platform.rs:L427:C0120",
+      "text": "/// The callback runs on the main thread outside of any window update.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 456,
+      "marker": "platform.rs:L456:C0121",
+      "text": "/// Returns the appearance of the application's windows.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 459,
+      "marker": "platform.rs:L459:C0122",
+      "text": "/// Overrides the appearance (light/dark) applied to the app's windows, independent",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 460,
+      "marker": "platform.rs:L460:C0123",
+      "text": "/// of the OS-wide setting. Pass `None` to clear the override and follow the system",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 461,
+      "marker": "platform.rs:L461:C0124",
+      "text": "/// again. The override is reflected by [`Platform::window_appearance`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 462,
+      "marker": "platform.rs:L462:C0125",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 463,
+      "marker": "platform.rs:L463:C0126",
+      "text": "/// Currently only implemented on macOS, where it sets `NSApplication.appearance` so",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 464,
+      "marker": "platform.rs:L464:C0127",
+      "text": "/// the native window chrome (the window border and titlebar) of every window matches",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 465,
+      "marker": "platform.rs:L465:C0128",
+      "text": "/// a dark app theme even when the system is in light mode (or vice versa). A no-op on",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 466,
+      "marker": "platform.rs:L466:C0129",
+      "text": "/// other platforms.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 469,
+      "marker": "platform.rs:L469:C0130",
+      "text": "/// Returns the window button layout configuration when supported.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 474,
+      "marker": "platform.rs:L474:C0131",
+      "text": "/// Returns the factor by which text should be scaled, on top of the window's scale factor.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 500,
+      "marker": "platform.rs:L500:C0132",
+      "text": "/// Registers the callback invoked when the system is about to sleep.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 502,
+      "marker": "platform.rs:L502:C0133",
+      "text": "/// Registers the callback invoked when the system resumes from sleep.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 505,
+      "marker": "platform.rs:L505:C0134",
+      "text": "// Mobile platform methods. On mobile the OS owns the application",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 506,
+      "marker": "platform.rs:L506:C0135",
+      "text": "// lifecycle: apps are backgrounded, foregrounded, and killed at the",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 507,
+      "marker": "platform.rs:L507:C0136",
+      "text": "// system's discretion, and must react rather than decide.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 509,
+      "marker": "platform.rs:L509:C0137",
+      "text": "/// Registers a callback invoked whenever the application's lifecycle",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 510,
+      "marker": "platform.rs:L510:C0138",
+      "text": "/// phase changes. See [`AppLifecyclePhase`] for the phase vocabulary and",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 511,
+      "marker": "platform.rs:L511:C0139",
+      "text": "/// its mapping onto iOS and Android.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 512,
+      "marker": "platform.rs:L512:C0140",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 513,
+      "marker": "platform.rs:L513:C0141",
+      "text": "/// Desktop platforms never invoke this.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 516,
+      "marker": "platform.rs:L516:C0142",
+      "text": "/// Registers a callback invoked when the OS signals memory pressure",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 517,
+      "marker": "platform.rs:L517:C0143",
+      "text": "/// (iOS `didReceiveMemoryWarning`, Android `onTrimMemory`).",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 518,
+      "marker": "platform.rs:L518:C0144",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 519,
+      "marker": "platform.rs:L519:C0145",
+      "text": "/// Desktop platforms never invoke this.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 522,
+      "marker": "platform.rs:L522:C0146",
+      "text": "/// The platform's gesture recognition services, if it provides any",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 523,
+      "marker": "platform.rs:L523:C0147",
+      "text": "/// beyond gpui's portable recognizers. See",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 524,
+      "marker": "platform.rs:L524:C0148",
+      "text": "/// [`PlatformGestures`](crate::PlatformGestures).",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 548,
+      "marker": "platform.rs:L548:C0149",
+      "text": "/// Platform-specific diagnostic state, for [`App::debug_state`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 557,
+      "marker": "platform.rs:L557:C0150",
+      "text": "/// Returns the operating system's power mode, or [`PowerMode::Unknown`]",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 558,
+      "marker": "platform.rs:L558:C0151",
+      "text": "/// when the platform cannot determine it.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 562,
+      "marker": "platform.rs:L562:C0152",
+      "text": "/// Registers a callback invoked when the reported power mode changes.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 565,
+      "marker": "platform.rs:L565:C0153",
+      "text": "/// Sets the application's process-wide identity and user-visible name.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 566,
+      "marker": "platform.rs:L566:C0154",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 567,
+      "marker": "platform.rs:L567:C0155",
+      "text": "/// The identifier is used for platform identity mechanisms such as the",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 568,
+      "marker": "platform.rs:L568:C0156",
+      "text": "/// Windows AppUserModelID. The name is used wherever the operating system",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 569,
+      "marker": "platform.rs:L569:C0157",
+      "text": "/// presents the application to the user. Call this once, early in startup,",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 570,
+      "marker": "platform.rs:L570:C0158",
+      "text": "/// before opening windows or posting notifications.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 575,
+      "marker": "platform.rs:L575:C0159",
+      "text": "/// Posts a notification to the operating system's notification center.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 576,
+      "marker": "platform.rs:L576:C0160",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 577,
+      "marker": "platform.rs:L577:C0161",
+      "text": "/// Posting a notification whose [`SystemNotification::tag`] matches an",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 578,
+      "marker": "platform.rs:L578:C0162",
+      "text": "/// earlier one replaces that notification where the platform supports it.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 579,
+      "marker": "platform.rs:L579:C0163",
+      "text": "/// No-op on platforms without notification support, or when delivery is",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 580,
+      "marker": "platform.rs:L580:C0164",
+      "text": "/// unavailable (e.g. authorization was denied).",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 585,
+      "marker": "platform.rs:L585:C0165",
+      "text": "/// Removes the delivered or pending notification with this tag.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 586,
+      "marker": "platform.rs:L586:C0166",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 587,
+      "marker": "platform.rs:L587:C0167",
+      "text": "/// Best-effort: some platforms cannot retract a notification once shown,",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 588,
+      "marker": "platform.rs:L588:C0168",
+      "text": "/// in which case it ages out of the notification center on its own.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 589,
+      "marker": "platform.rs:L589:C0169",
+      "text": "/// The task completes after the platform calls return, not after any",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 590,
+      "marker": "platform.rs:L590:C0170",
+      "text": "/// asynchronous work inside the operating system. Dropping it does not",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 591,
+      "marker": "platform.rs:L591:C0171",
+      "text": "/// cancel dismissal.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 597,
+      "marker": "platform.rs:L597:C0172",
+      "text": "/// Registers the callback invoked when the user activates a system",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 598,
+      "marker": "platform.rs:L598:C0173",
+      "text": "/// notification, either by clicking its body or one of its action",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 599,
+      "marker": "platform.rs:L599:C0174",
+      "text": "/// buttons.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 600,
+      "marker": "platform.rs:L600:C0175",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 601,
+      "marker": "platform.rs:L601:C0176",
+      "text": "/// Implementations must invoke the callback on the main thread.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 612,
+      "marker": "platform.rs:L612:C0177",
+      "text": "/// The environment of the display server a platform that can switch windowing modes is",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 613,
+      "marker": "platform.rs:L613:C0178",
+      "text": "/// connected to. See [`App::graphical_environment`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 622,
+      "marker": "platform.rs:L622:C0179",
+      "text": "/// Hides the mouse cursor until the user moves the mouse over one of",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 623,
+      "marker": "platform.rs:L623:C0180",
+      "text": "/// this application's windows.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 626,
+      "marker": "platform.rs:L626:C0181",
+      "text": "/// Returns whether the mouse cursor is currently visible.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 634,
+      "marker": "platform.rs:L634:C0182",
+      "text": "/// Reads the clipboard, resolving once its contents are available.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 635,
+      "marker": "platform.rs:L635:C0183",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 636,
+      "marker": "platform.rs:L636:C0184",
+      "text": "/// Most platforms read synchronously and return a ready task. Platforms",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 637,
+      "marker": "platform.rs:L637:C0185",
+      "text": "/// whose clipboard access is inherently asynchronous and permission-gated",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 638,
+      "marker": "platform.rs:L638:C0186",
+      "text": "/// (e.g. the browser's async clipboard API) override this method; on those",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 639,
+      "marker": "platform.rs:L639:C0187",
+      "text": "/// platforms [`Platform::read_from_clipboard`] cannot return the clipboard",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 640,
+      "marker": "platform.rs:L640:C0188",
+      "text": "/// contents, so callers that can await should prefer this method.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 657,
+      "marker": "platform.rs:L657:C0189",
+      "text": "/// Atomically writes credentials unless an item with this URL and username exists.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 658,
+      "marker": "platform.rs:L658:C0190",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 659,
+      "marker": "platform.rs:L659:C0191",
+      "text": "/// Returns `true` if written, or `false` if the existing item was left unchanged.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 680,
+      "marker": "platform.rs:L680:C0192",
+      "text": "/// A handle to a platform's display, e.g. a monitor or laptop screen.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 682,
+      "marker": "platform.rs:L682:C0193",
+      "text": "/// Get the ID for this display",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 685,
+      "marker": "platform.rs:L685:C0194",
+      "text": "/// Returns a stable identifier for this display that can be persisted and used",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 686,
+      "marker": "platform.rs:L686:C0195",
+      "text": "/// across system restarts.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 689,
+      "marker": "platform.rs:L689:C0196",
+      "text": "/// Get the bounds for this display",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 692,
+      "marker": "platform.rs:L692:C0197",
+      "text": "/// The time between the display's refreshes. Variable refresh rate",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 693,
+      "marker": "platform.rs:L693:C0198",
+      "text": "/// displays report their maximum rate. `None` when the platform doesn't",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 694,
+      "marker": "platform.rs:L694:C0199",
+      "text": "/// report it.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 695,
+      "marker": "platform.rs:L695:C0200",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 696,
+      "marker": "platform.rs:L696:C0201",
+      "text": "/// May query the operating system; GPUI caches it per display, see",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 697,
+      "marker": "platform.rs:L697:C0202",
+      "text": "/// [`Window::refresh_interval`](crate::Window::refresh_interval).",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 700,
+      "marker": "platform.rs:L700:C0203",
+      "text": "/// Get the visible bounds for this display, excluding taskbar/dock areas.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 701,
+      "marker": "platform.rs:L701:C0204",
+      "text": "/// This is the usable area where windows can be placed without being obscured.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 702,
+      "marker": "platform.rs:L702:C0205",
+      "text": "/// Defaults to the full display bounds if not overridden.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 707,
+      "marker": "platform.rs:L707:C0206",
+      "text": "/// Get the default bounds for this display to place a window",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 719,
+      "marker": "platform.rs:L719:C0207",
+      "text": "/// A notification posted to the operating system's notification center,",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 720,
+      "marker": "platform.rs:L720:C0208",
+      "text": "/// rather than rendered as in-app UI.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 723,
+      "marker": "platform.rs:L723:C0209",
+      "text": "/// Stable identity for the notification. Posting a new notification with",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 724,
+      "marker": "platform.rs:L724:C0210",
+      "text": "/// the same tag replaces the previous one where the platform supports it,",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 725,
+      "marker": "platform.rs:L725:C0211",
+      "text": "/// and responses carry the tag back to the application.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 727,
+      "marker": "platform.rs:L727:C0212",
+      "text": "/// The notification's headline.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 729,
+      "marker": "platform.rs:L729:C0213",
+      "text": "/// Additional text displayed below the title.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 731,
+      "marker": "platform.rs:L731:C0214",
+      "text": "/// Buttons offered on the notification. Platforms that cannot display",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 732,
+      "marker": "platform.rs:L732:C0215",
+      "text": "/// action buttons show the notification without them.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 736,
+      "marker": "platform.rs:L736:C0216",
+      "text": "/// A button offered on a [`SystemNotification`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 739,
+      "marker": "platform.rs:L739:C0217",
+      "text": "/// Identifies the action in [`SystemNotificationResponse::action_id`]",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 740,
+      "marker": "platform.rs:L740:C0218",
+      "text": "/// when the user presses this button.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 742,
+      "marker": "platform.rs:L742:C0219",
+      "text": "/// The button's user-visible label.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 746,
+      "marker": "platform.rs:L746:C0220",
+      "text": "/// The user's activation of a [`SystemNotification`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 749,
+      "marker": "platform.rs:L749:C0221",
+      "text": "/// The [`SystemNotification::tag`] of the activated notification.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 751,
+      "marker": "platform.rs:L751:C0222",
+      "text": "/// The pressed action button's [`SystemNotificationAction::id`], or",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 752,
+      "marker": "platform.rs:L752:C0223",
+      "text": "/// `None` when the user activated the notification body itself.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 756,
+      "marker": "platform.rs:L756:C0224",
+      "text": "/// The operating system's preference for energy use versus performance.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 759,
+      "marker": "platform.rs:L759:C0225",
+      "text": "/// The platform cannot determine the mode, or cannot distinguish the",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 760,
+      "marker": "platform.rs:L760:C0226",
+      "text": "/// active mode from other non-low-power modes.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 762,
+      "marker": "platform.rs:L762:C0227",
+      "text": "/// The system prioritizes reducing energy use.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 764,
+      "marker": "platform.rs:L764:C0228",
+      "text": "/// The system balances energy use and performance.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 766,
+      "marker": "platform.rs:L766:C0229",
+      "text": "/// The system prioritizes performance over energy use.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 770,
+      "marker": "platform.rs:L770:C0230",
+      "text": "/// Thermal state of the system",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 773,
+      "marker": "platform.rs:L773:C0231",
+      "text": "/// System has no thermal constraints",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 775,
+      "marker": "platform.rs:L775:C0232",
+      "text": "/// System is slightly constrained, reduce discretionary work",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 777,
+      "marker": "platform.rs:L777:C0233",
+      "text": "/// System is moderately constrained, reduce CPU/GPU intensive work",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 779,
+      "marker": "platform.rs:L779:C0234",
+      "text": "/// System is critically constrained, minimize all resource usage",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 783,
+      "marker": "platform.rs:L783:C0235",
+      "text": "/// Metadata for a given [ScreenCaptureSource]",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 786,
+      "marker": "platform.rs:L786:C0236",
+      "text": "/// Opaque identifier of this screen.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 788,
+      "marker": "platform.rs:L788:C0237",
+      "text": "/// Human-readable label for this source.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 790,
+      "marker": "platform.rs:L790:C0238",
+      "text": "/// Whether this source is the main display.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 792,
+      "marker": "platform.rs:L792:C0239",
+      "text": "/// Video resolution of this source.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 796,
+      "marker": "platform.rs:L796:C0240",
+      "text": "/// A source of on-screen video content that can be captured.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 798,
+      "marker": "platform.rs:L798:C0241",
+      "text": "/// Returns metadata for this source.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 801,
+      "marker": "platform.rs:L801:C0242",
+      "text": "/// Start capture video from this source, invoking the given callback",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 802,
+      "marker": "platform.rs:L802:C0243",
+      "text": "/// with each frame.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 810,
+      "marker": "platform.rs:L810:C0244",
+      "text": "/// A video stream captured from a screen.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 812,
+      "marker": "platform.rs:L812:C0245",
+      "text": "/// Returns metadata for this source.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 816,
+      "marker": "platform.rs:L816:C0246",
+      "text": "/// A frame of video captured from a screen.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 819,
+      "marker": "platform.rs:L819:C0247",
+      "text": "/// An opaque identifier for a hardware display",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 824,
+      "marker": "platform.rs:L824:C0248",
+      "text": "/// Create a new `DisplayId` from a raw platform display identifier.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 848,
+      "marker": "platform.rs:L848:C0249",
+      "text": "/// Which part of the window to resize",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 851,
+      "marker": "platform.rs:L851:C0250",
+      "text": "/// The top edge",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 853,
+      "marker": "platform.rs:L853:C0251",
+      "text": "/// The top right corner",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 855,
+      "marker": "platform.rs:L855:C0252",
+      "text": "/// The right edge",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 857,
+      "marker": "platform.rs:L857:C0253",
+      "text": "/// The bottom right corner",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 859,
+      "marker": "platform.rs:L859:C0254",
+      "text": "/// The bottom edge",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 861,
+      "marker": "platform.rs:L861:C0255",
+      "text": "/// The bottom left corner",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 863,
+      "marker": "platform.rs:L863:C0256",
+      "text": "/// The left edge",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 865,
+      "marker": "platform.rs:L865:C0257",
+      "text": "/// The top left corner",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 869,
+      "marker": "platform.rs:L869:C0258",
+      "text": "/// A type to describe the appearance of a window",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 873,
+      "marker": "platform.rs:L873:C0259",
+      "text": "/// Server side decorations",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 875,
+      "marker": "platform.rs:L875:C0260",
+      "text": "/// Client side decorations",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 879,
+      "marker": "platform.rs:L879:C0261",
+      "text": "/// A type to describe how this window is currently configured",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 882,
+      "marker": "platform.rs:L882:C0262",
+      "text": "/// The window is configured to use server side decorations",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 885,
+      "marker": "platform.rs:L885:C0263",
+      "text": "/// The window is configured to use client side decorations",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 887,
+      "marker": "platform.rs:L887:C0264",
+      "text": "/// The edge tiling state",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 892,
+      "marker": "platform.rs:L892:C0265",
+      "text": "/// What window controls this platform supports",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 895,
+      "marker": "platform.rs:L895:C0266",
+      "text": "/// Whether this platform supports fullscreen",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 897,
+      "marker": "platform.rs:L897:C0267",
+      "text": "/// Whether this platform supports maximize",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 899,
+      "marker": "platform.rs:L899:C0268",
+      "text": "/// Whether this platform supports minimize",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 901,
+      "marker": "platform.rs:L901:C0269",
+      "text": "/// Whether this platform supports a window menu",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 907,
+      "marker": "platform.rs:L907:C0270",
+      "text": "// Assume that we can do anything, unless told otherwise",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 917,
+      "marker": "platform.rs:L917:C0271",
+      "text": "/// A window control button type used in [`WindowButtonLayout`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 920,
+      "marker": "platform.rs:L920:C0272",
+      "text": "/// The minimize button",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 922,
+      "marker": "platform.rs:L922:C0273",
+      "text": "/// The maximize button",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 924,
+      "marker": "platform.rs:L924:C0274",
+      "text": "/// The close button",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 929,
+      "marker": "platform.rs:L929:C0275",
+      "text": "/// Returns a stable element ID for rendering this button.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 948,
+      "marker": "platform.rs:L948:C0276",
+      "text": "/// Maximum number of [`WindowButton`]s per side in the titlebar.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 951,
+      "marker": "platform.rs:L951:C0277",
+      "text": "/// Describes which [`WindowButton`]s appear on each side of the titlebar.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 952,
+      "marker": "platform.rs:L952:C0278",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 953,
+      "marker": "platform.rs:L953:C0279",
+      "text": "/// On Linux, this is read from the desktop environment's configuration",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 954,
+      "marker": "platform.rs:L954:C0280",
+      "text": "/// (e.g. GNOME's `gtk-decoration-layout` gsetting) via [`WindowButtonLayout::parse`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 957,
+      "marker": "platform.rs:L957:C0281",
+      "text": "/// Buttons on the left side of the titlebar.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 959,
+      "marker": "platform.rs:L959:C0282",
+      "text": "/// Buttons on the right side of the titlebar.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 965,
+      "marker": "platform.rs:L965:C0283",
+      "text": "/// Returns Zed's built-in fallback button layout for Linux titlebars.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 977,
+      "marker": "platform.rs:L977:C0284",
+      "text": "/// Parses a GNOME-style `button-layout` string (e.g. `\"close,minimize:maximize\"`).",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1036,
+      "marker": "platform.rs:L1036:C0285",
+      "text": "/// Formats the layout back into a GNOME-style `button-layout` string.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1056,
+      "marker": "platform.rs:L1056:C0286",
+      "text": "/// A type to describe which sides of the window are currently tiled in some way",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1059,
+      "marker": "platform.rs:L1059:C0287",
+      "text": "/// Whether the top edge is tiled",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1061,
+      "marker": "platform.rs:L1061:C0288",
+      "text": "/// Whether the left edge is tiled",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1063,
+      "marker": "platform.rs:L1063:C0289",
+      "text": "/// Whether the right edge is tiled",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1065,
+      "marker": "platform.rs:L1065:C0290",
+      "text": "/// Whether the bottom edge is tiled",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1070,
+      "marker": "platform.rs:L1070:C0291",
+      "text": "/// Initializes a [`Tiling`] type with all sides tiled",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1080,
+      "marker": "platform.rs:L1080:C0292",
+      "text": "/// Whether any edge is tiled",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1086,
+      "marker": "platform.rs:L1086:C0293",
+      "text": "/// Callbacks for the accessibility adapter.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1088,
+      "marker": "platform.rs:L1088:C0294",
+      "text": "/// Called when the adapter is activated (a screen reader connects).",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1090,
+      "marker": "platform.rs:L1090:C0295",
+      "text": "/// Called when an action is requested by the screen reader.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1092,
+      "marker": "platform.rs:L1092:C0296",
+      "text": "/// Called when the adapter is deactivated (screen reader disconnects).",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1096,
+      "marker": "platform.rs:L1096:C0297",
+      "text": "/// The source of a platform frame request's timestamp.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1099,
+      "marker": "platform.rs:L1099:C0298",
+      "text": "/// An OS callback or compositor-paced frame request.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1102,
+      "marker": "platform.rs:L1102:C0299",
+      "text": "/// A refresh timer, retry, queued wakeup, or fallback sleep paced by the app.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1109,
+      "marker": "platform.rs:L1109:C0300",
+      "text": "/// Whether a presentation is required.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1111,
+      "marker": "platform.rs:L1111:C0301",
+      "text": "/// Force refresh of all rendering states when true.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1113,
+      "marker": "platform.rs:L1113:C0302",
+      "text": "/// When the platform first requested this frame, before main-thread dispatch.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1114,
+      "marker": "platform.rs:L1114:C0303",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1115,
+      "marker": "platform.rs:L1115:C0304",
+      "text": "/// `None` means the captured request time is unavailable.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1116,
+      "marker": "platform.rs:L1116:C0305",
+      "text": "/// Coalesced requests carry their first request time, not their delivery time.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1117,
+      "marker": "platform.rs:L1117:C0306",
+      "text": "/// Built-in backends collect timestamps only with the `profiler` feature.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1119,
+      "marker": "platform.rs:L1119:C0307",
+      "text": "/// Distinguishes native callbacks from local scheduling requests.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1123,
+      "marker": "platform.rs:L1123:C0308",
+      "text": "/// Preserves the first platform frame request time across coalesced notifications.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1124,
+      "marker": "platform.rs:L1124:C0309",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1125,
+      "marker": "platform.rs:L1125:C0310",
+      "text": "/// Producers may record from a platform thread without waiting for the UI thread.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1126,
+      "marker": "platform.rs:L1126:C0311",
+      "text": "/// The consumer drains the timestamp before dispatching the request on the UI thread.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1127,
+      "marker": "platform.rs:L1127:C0312",
+      "text": "/// The timestamp offset and source share one atomic word so coalescing cannot",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1128,
+      "marker": "platform.rs:L1128:C0313",
+      "text": "/// mix a request's time with another request's source. The low bit encodes the",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1129,
+      "marker": "platform.rs:L1129:C0314",
+      "text": "/// source; the remaining bits encode nanoseconds from `origin`. `u64::MAX` is empty.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1130,
+      "marker": "platform.rs:L1130:C0315",
+      "text": "/// Without the `profiler` feature, this accumulator has no timestamp storage.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1145,
+      "marker": "platform.rs:L1145:C0316",
+      "text": "/// Creates an empty signal accumulator.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1155,
+      "marker": "platform.rs:L1155:C0317",
+      "text": "/// Captures a platform request timestamp only when profiling is enabled.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1156,
+      "marker": "platform.rs:L1156:C0318",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1157,
+      "marker": "platform.rs:L1157:C0319",
+      "text": "/// The closure is not invoked in profiler-disabled builds.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1167,
+      "marker": "platform.rs:L1167:C0320",
+      "text": "/// Records a platform frame request, retaining the first undrained timestamp.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1188,
+      "marker": "platform.rs:L1188:C0321",
+      "text": "/// Drains the first platform frame request time and source, leaving the accumulator empty.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1211,
+      "marker": "platform.rs:L1211:C0322",
+      "text": "/// The application's lifecycle phase, as owned and reported by a mobile OS.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1212,
+      "marker": "platform.rs:L1212:C0323",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1213,
+      "marker": "platform.rs:L1213:C0324",
+      "text": "/// `Inactive` means visible but not receiving input (a system dialog on",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1214,
+      "marker": "platform.rs:L1214:C0325",
+      "text": "/// top), while `Background` means not visible at all, with process death",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1215,
+      "marker": "platform.rs:L1215:C0326",
+      "text": "/// possible at any time thereafter.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1216,
+      "marker": "platform.rs:L1216:C0327",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1217,
+      "marker": "platform.rs:L1217:C0328",
+      "text": "/// | Phase        | iOS                          | Android      |",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1218,
+      "marker": "platform.rs:L1218:C0329",
+      "text": "/// |--------------|------------------------------|--------------|",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1219,
+      "marker": "platform.rs:L1219:C0330",
+      "text": "/// | `Active`     | `didBecomeActive`            | `onResume`   |",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1220,
+      "marker": "platform.rs:L1220:C0331",
+      "text": "/// | `Inactive`   | `willResignActive`           | `onPause`    |",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1221,
+      "marker": "platform.rs:L1221:C0332",
+      "text": "/// | `Background` | `didEnterBackground`         | `onStop`     |",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1222,
+      "marker": "platform.rs:L1222:C0333",
+      "text": "/// | `Foreground` | `willEnterForeground`        | `onStart`    |",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1225,
+      "marker": "platform.rs:L1225:C0334",
+      "text": "/// Foreground and receiving input.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1227,
+      "marker": "platform.rs:L1227:C0335",
+      "text": "/// Foreground (visible) but not receiving input.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1229,
+      "marker": "platform.rs:L1229:C0336",
+      "text": "/// Not visible. The GPU surface may be destroyed while backgrounded and",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1230,
+      "marker": "platform.rs:L1230:C0337",
+      "text": "/// the process may be killed without further notice.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1232,
+      "marker": "platform.rs:L1232:C0338",
+      "text": "/// Becoming visible again, before input is restored.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1234,
+      "marker": "platform.rs:L1234:C0339",
+      "text": "/// The native scene has disconnected. Its windows may reconnect later.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1235,
+      "marker": "platform.rs:L1235:C0340",
+      "text": "/// This is not a process-termination notification or a guaranteed final",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1236,
+      "marker": "platform.rs:L1236:C0341",
+      "text": "/// opportunity to save state.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1240,
+      "marker": "platform.rs:L1240:C0342",
+      "text": "/// Regions of a window that are obscured or reserved by the system.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1241,
+      "marker": "platform.rs:L1241:C0343",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1242,
+      "marker": "platform.rs:L1242:C0344",
+      "text": "/// Mobile applications often share space in their window with system-specific",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1243,
+      "marker": "platform.rs:L1243:C0345",
+      "text": "/// geometry, from keyboards to camera notches. In GPUI, all this is abstracted",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1244,
+      "marker": "platform.rs:L1244:C0346",
+      "text": "/// into a single \"inset\" which should be overlaid on the window's bounds.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1245,
+      "marker": "platform.rs:L1245:C0347",
+      "text": "/// It is up to the application develop to determine how to handle these cases.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1248,
+      "marker": "platform.rs:L1248:C0348",
+      "text": "/// Regions covered by system UI or hardware: status bar, display",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1249,
+      "marker": "platform.rs:L1249:C0349",
+      "text": "/// cutouts/notch, home indicator, navigation bars.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1250,
+      "marker": "platform.rs:L1250:C0350",
+      "text": "/// (iOS: `safeAreaInsets`. Android: `WindowInsets` of types",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1251,
+      "marker": "platform.rs:L1251:C0351",
+      "text": "/// `systemBars() | displayCutout()`.)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1253,
+      "marker": "platform.rs:L1253:C0352",
+      "text": "/// The region covered by the keyboard, when present.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1254,
+      "marker": "platform.rs:L1254:C0353",
+      "text": "/// (iOS: derived from `keyboardWillShow`/frame-change notifications.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1255,
+      "marker": "platform.rs:L1255:C0354",
+      "text": "/// Android: `WindowInsets.Type.ime()`.)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1257,
+      "marker": "platform.rs:L1257:C0355",
+      "text": "/// The radii of the window's visible corners where the display rounds",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1258,
+      "marker": "platform.rs:L1258:C0356",
+      "text": "/// them, and zero where corners are square or the platform can't say.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1259,
+      "marker": "platform.rs:L1259:C0357",
+      "text": "/// Content inset from an edge by `d` lines up with the display by using a",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1260,
+      "marker": "platform.rs:L1260:C0358",
+      "text": "/// radius of `radius - d`. (iOS 26+: a concentric `UICornerConfiguration`.)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1265,
+      "marker": "platform.rs:L1265:C0359",
+      "text": "/// The combined inset content should avoid.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1276,
+      "marker": "platform.rs:L1276:C0360",
+      "text": "/// A change in the state of the focused text input.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1279,
+      "marker": "platform.rs:L1279:C0361",
+      "text": "/// The window changed from having no active text input to having one.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1281,
+      "marker": "platform.rs:L1281:C0362",
+      "text": "/// The window no longer has an active text input.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1283,
+      "marker": "platform.rs:L1283:C0363",
+      "text": "/// The selection or caret moved",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1285,
+      "marker": "platform.rs:L1285:C0364",
+      "text": "/// The document content changed outside of platform-initiated edits.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1295,
+      "marker": "platform.rs:L1295:C0365",
+      "text": "/// Returns the visible viewport in logical pixels relative to the content origin.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1296,
+      "marker": "platform.rs:L1296:C0366",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1297,
+      "marker": "platform.rs:L1297:C0367",
+      "text": "/// This may be smaller or offset when a keyboard or zoom obscures content;",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1298,
+      "marker": "platform.rs:L1298:C0368",
+      "text": "/// it must not change the full layout size returned by `content_size`.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1299,
+      "marker": "platform.rs:L1299:C0369",
+      "text": "/// Implementations should return a frame snapshot, not query platform layout here.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1303,
+      "marker": "platform.rs:L1303:C0370",
+      "text": "/// Registers a callback when visible geometry may have changed.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1304,
+      "marker": "platform.rs:L1304:C0371",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1305,
+      "marker": "platform.rs:L1305:C0372",
+      "text": "/// This requests a frame; backends can sample the new viewport and safe-area",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1306,
+      "marker": "platform.rs:L1306:C0373",
+      "text": "/// geometry in `prepare_frame` rather than updating it inside the callback.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1308,
+      "marker": "platform.rs:L1308:C0374",
+      "text": "/// Samples platform geometry before a draw, returning whether view caches must be invalidated.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1309,
+      "marker": "platform.rs:L1309:C0375",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1310,
+      "marker": "platform.rs:L1310:C0376",
+      "text": "/// Geometry getters must remain consistent throughout the ensuing draw.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1311,
+      "marker": "platform.rs:L1311:C0377",
+      "text": "/// Do not invoke callbacks here: GPUI is already updating this window.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1324,
+      "marker": "platform.rs:L1324:C0378",
+      "text": "/// Apply the focused text region's [`TextInputConfiguration`] to the",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1325,
+      "marker": "platform.rs:L1325:C0379",
+      "text": "/// platform's text input session (e.g. attributes of the hidden editable",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1326,
+      "marker": "platform.rs:L1326:C0380",
+      "text": "/// element on web). Called only when the configuration changes, because",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1327,
+      "marker": "platform.rs:L1327:C0381",
+      "text": "/// reconfiguring a live input session can restart the IME connection.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1337,
+      "marker": "platform.rs:L1337:C0382",
+      "text": "/// Requests that the operating system draw attention to this window.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1340,
+      "marker": "platform.rs:L1340:C0383",
+      "text": "/// The current [`WindowVisibility`]. Read once when the window is created;",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1341,
+      "marker": "platform.rs:L1341:C0384",
+      "text": "/// afterwards changes arrive through [`Self::on_visibility_change`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1351,
+      "marker": "platform.rs:L1351:C0385",
+      "text": "/// Platform-specific diagnostic state, for [`App::debug_state`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1361,
+      "marker": "platform.rs:L1361:C0386",
+      "text": "/// Registers the callback invoked when [`Self::visibility`] changes. Only",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1362,
+      "marker": "platform.rs:L1362:C0387",
+      "text": "/// transitions are reported; the callback runs on the main thread outside",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1363,
+      "marker": "platform.rs:L1363:C0388",
+      "text": "/// of any window update.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1368,
+      "marker": "platform.rs:L1368:C0389",
+      "text": "/// Registers the callback invoked when the window moves to another",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1369,
+      "marker": "platform.rs:L1369:C0390",
+      "text": "/// display. Calls may be spurious. The callback runs on the main thread",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1370,
+      "marker": "platform.rs:L1370:C0391",
+      "text": "/// outside of any window update.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1376,
+      "marker": "platform.rs:L1376:C0392",
+      "text": "/// Adds a platform view beneath the window's rendered content, hidden",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1377,
+      "marker": "platform.rs:L1377:C0393",
+      "text": "/// until a drawn scene contains a [`PaintNativeView`](crate::PaintNativeView)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1378,
+      "marker": "platform.rs:L1378:C0394",
+      "text": "/// for it. Dropping the returned value removes the view from the window.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1379,
+      "marker": "platform.rs:L1379:C0395",
+      "text": "/// Returns `None` when the platform cannot composite native views.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1380,
+      "marker": "platform.rs:L1380:C0396",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1381,
+      "marker": "platform.rs:L1381:C0397",
+      "text": "/// # Safety",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1382,
+      "marker": "platform.rs:L1382:C0398",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1383,
+      "marker": "platform.rs:L1383:C0399",
+      "text": "/// `view` must point to a live view of the kind this platform embeds,",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1384,
+      "marker": "platform.rs:L1384:C0400",
+      "text": "/// which is not in another view hierarchy.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1392,
+      "marker": "platform.rs:L1392:C0401",
+      "text": "/// Gives keyboard input to the native view, or back to the window's own",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1393,
+      "marker": "platform.rs:L1393:C0402",
+      "text": "/// content for `None`.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1395,
+      "marker": "platform.rs:L1395:C0403",
+      "text": "/// Registers the callback that decides whether a mouse event at a",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1396,
+      "marker": "platform.rs:L1396:C0404",
+      "text": "/// position belongs to a native view instead of the window's content.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1402,
+      "marker": "platform.rs:L1402:C0405",
+      "text": "/// Registers the callback invoked when the user moves keyboard input to",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1403,
+      "marker": "platform.rs:L1403:C0406",
+      "text": "/// a native view through the platform, such as by clicking in it.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1405,
+      "marker": "platform.rs:L1405:C0407",
+      "text": "/// Registers the callback offered each key press before the native view",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1406,
+      "marker": "platform.rs:L1406:C0408",
+      "text": "/// that has keyboard input, which returns whether it used the key.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1407,
+      "marker": "platform.rs:L1407:C0409",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1408,
+      "marker": "platform.rs:L1408:C0410",
+      "text": "/// The native view receives the keys it doesn't use, and the ones the",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1409,
+      "marker": "platform.rs:L1409:C0411",
+      "text": "/// view doesn't use either arrive afterwards as ordinary input.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1422,
+      "marker": "platform.rs:L1422:C0412",
+      "text": "// macOS specific methods",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1462,
+      "marker": "platform.rs:L1462:C0413",
+      "text": "// Linux specific methods",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1496,
+      "marker": "platform.rs:L1496:C0414",
+      "text": "// Mobile platform methods.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1498,
+      "marker": "platform.rs:L1498:C0415",
+      "text": "/// The regions of this window currently obscured or reserved by the",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1499,
+      "marker": "platform.rs:L1499:C0416",
+      "text": "/// system. Zero on platforms without such regions.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1504,
+      "marker": "platform.rs:L1504:C0417",
+      "text": "/// Registers a callback invoked whenever [`Self::insets`] change.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1505,
+      "marker": "platform.rs:L1505:C0418",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1506,
+      "marker": "platform.rs:L1506:C0419",
+      "text": "/// Contract: fires continuously during animated transitions (Android",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1507,
+      "marker": "platform.rs:L1507:C0420",
+      "text": "/// `WindowInsetsAnimation` progress; on iOS the platform interpolates",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1508,
+      "marker": "platform.rs:L1508:C0421",
+      "text": "/// the keyboard animation curve on frame ticks) and is exact at rest.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1511,
+      "marker": "platform.rs:L1511:C0422",
+      "text": "/// Sets the handler for the system back action (Android back",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1512,
+      "marker": "platform.rs:L1512:C0423",
+      "text": "/// button/gesture; no source on iOS or desktop).",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1515,
+      "marker": "platform.rs:L1515:C0424",
+      "text": "/// Declares whether the application would currently handle the system",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1516,
+      "marker": "platform.rs:L1516:C0425",
+      "text": "/// back action (e.g. navigation depth > 0).",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1519,
+      "marker": "platform.rs:L1519:C0426",
+      "text": "/// Requests that the soft keyboard be shown.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1522,
+      "marker": "platform.rs:L1522:C0427",
+      "text": "/// Requests that the soft keyboard be hidden.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1525,
+      "marker": "platform.rs:L1525:C0428",
+      "text": "/// Inform the operating system that the text input state has changed",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1530,
+      "marker": "platform.rs:L1530:C0429",
+      "text": "/// Initialize the accessibility adapter with callbacks.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1533,
+      "marker": "platform.rs:L1533:C0430",
+      "text": "/// Provide a TreeUpdate to the accessibility adapter.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1536,
+      "marker": "platform.rs:L1536:C0431",
+      "text": "/// Inform the adapter of updated window bounds.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1544,
+      "marker": "platform.rs:L1544:C0432",
+      "text": "/// Renders the given scene to a texture and returns the pixel data as an RGBA image.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1545,
+      "marker": "platform.rs:L1545:C0433",
+      "text": "/// This does not present the frame to screen - useful for visual testing where we want",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1546,
+      "marker": "platform.rs:L1546:C0434",
+      "text": "/// to capture what would be rendered without displaying it or requiring the window to be visible.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1553,
+      "marker": "platform.rs:L1553:C0435",
+      "text": "/// A renderer for headless windows that can produce real rendered output.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1556,
+      "marker": "platform.rs:L1556:C0436",
+      "text": "/// Render a scene and return the result as an RGBA image.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1563,
+      "marker": "platform.rs:L1563:C0437",
+      "text": "/// Render a scene to an offscreen target without reading the result back.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1564,
+      "marker": "platform.rs:L1564:C0438",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1565,
+      "marker": "platform.rs:L1565:C0439",
+      "text": "/// This is the headless analogue of presenting a frame: it performs the",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1566,
+      "marker": "platform.rs:L1566:C0440",
+      "text": "/// same CPU-side scene encoding and GPU submission as drawing to a real",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1567,
+      "marker": "platform.rs:L1567:C0441",
+      "text": "/// window, but doesn't block on GPU completion or copy pixels back.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1570,
+      "marker": "platform.rs:L1570:C0442",
+      "text": "/// Returns the sprite atlas used by this renderer.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1574,
+      "marker": "platform.rs:L1574:C0443",
+      "text": "/// Type alias for runnables with metadata.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1575,
+      "marker": "platform.rs:L1575:C0444",
+      "text": "/// Previously an enum with a single variant, now simplified to a direct type alias.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1588,
+      "marker": "platform.rs:L1588:C0445",
+      "text": "/// This type is public so that our test macro can generate and use it, but it should not",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1589,
+      "marker": "platform.rs:L1589:C0446",
+      "text": "/// be considered part of our public API.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1629,
+      "marker": "platform.rs:L1629:C0447",
+      "text": "// This cfg must match the `threaded_dispatcher` module's, which implements",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1630,
+      "marker": "platform.rs:L1630:C0448",
+      "text": "// this method whenever it compiles.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1640,
+      "marker": "platform.rs:L1640:C0449",
+      "text": "/// Installs a nonblocking sink for unresolved grapheme clusters.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1642,
+      "marker": "platform.rs:L1642:C0450",
+      "text": "/// Get all available font names.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1644,
+      "marker": "platform.rs:L1644:C0451",
+      "text": "/// Get the font ID for a font descriptor.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1646,
+      "marker": "platform.rs:L1646:C0452",
+      "text": "/// Prewarm any system font caches needed to shape text.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1648,
+      "marker": "platform.rs:L1648:C0453",
+      "text": "/// Get metrics for a font.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1650,
+      "marker": "platform.rs:L1650:C0454",
+      "text": "/// Get typographic bounds for a glyph.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1652,
+      "marker": "platform.rs:L1652:C0455",
+      "text": "/// Get the advance width for a glyph.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1654,
+      "marker": "platform.rs:L1654:C0456",
+      "text": "/// Get the glyph ID for a character.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1656,
+      "marker": "platform.rs:L1656:C0457",
+      "text": "/// Get raster bounds for a glyph.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1658,
+      "marker": "platform.rs:L1658:C0458",
+      "text": "/// Rasterize a glyph.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1664,
+      "marker": "platform.rs:L1664:C0459",
+      "text": "/// Layout a line of text with the given font runs.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1666,
+      "marker": "platform.rs:L1666:C0460",
+      "text": "/// Returns the recommended text rendering mode for the given font and size.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1669,
+      "marker": "platform.rs:L1669:C0461",
+      "text": "/// Returns the dilation level to use for a glyph painted in the given color.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1805,
+      "marker": "platform.rs:L1805:C0462",
+      "text": "// Adapted from https://github.com/microsoft/terminal/blob/1283c0f5b99a2961673249fa77c6b986efb5086c/src/renderer/atlas/dwrite.cpp",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1806,
+      "marker": "platform.rs:L1806:C0463",
+      "text": "// Copyright (c) Microsoft Corporation.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1807,
+      "marker": "platform.rs:L1807:C0464",
+      "text": "// Licensed under the MIT license.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1808,
+      "marker": "platform.rs:L1808:C0465",
+      "text": "/// Compute gamma correction ratios for subpixel text rendering.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1812,
+      "marker": "platform.rs:L1812:C0466",
+      "text": "// gamma = 1.0",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1813,
+      "marker": "platform.rs:L1813:C0467",
+      "text": "// gamma = 1.1",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1814,
+      "marker": "platform.rs:L1814:C0468",
+      "text": "// gamma = 1.2",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1815,
+      "marker": "platform.rs:L1815:C0469",
+      "text": "// gamma = 1.3",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1816,
+      "marker": "platform.rs:L1816:C0470",
+      "text": "// gamma = 1.4",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1817,
+      "marker": "platform.rs:L1817:C0471",
+      "text": "// gamma = 1.5",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1818,
+      "marker": "platform.rs:L1818:C0472",
+      "text": "// gamma = 1.6",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1819,
+      "marker": "platform.rs:L1819:C0473",
+      "text": "// gamma = 1.7",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1820,
+      "marker": "platform.rs:L1820:C0474",
+      "text": "// gamma = 1.8",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1821,
+      "marker": "platform.rs:L1821:C0475",
+      "text": "// gamma = 1.9",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1822,
+      "marker": "platform.rs:L1822:C0476",
+      "text": "// gamma = 2.0",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1823,
+      "marker": "platform.rs:L1823:C0477",
+      "text": "// gamma = 2.1",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1824,
+      "marker": "platform.rs:L1824:C0478",
+      "text": "// gamma = 2.2",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1850,
+      "marker": "platform.rs:L1850:C0479",
+      "text": "/// Returns the texture kind for this atlas key.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1888,
+      "marker": "platform.rs:L1888:C0480",
+      "text": "/// The builder runs with the atlas locked and must not re-enter the same atlas.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1973,
+      "marker": "platform.rs:L1973:C0481",
+      "text": "/// A sprite atlas for windows without a GPU. It hands out uniquely identified",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1974,
+      "marker": "platform.rs:L1974:C0482",
+      "text": "/// tiles without uploading any pixels, so glyph, SVG, and image painting can",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 1975,
+      "marker": "platform.rs:L1975:C0483",
+      "text": "/// run to completion in tests and headless platforms.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2072,
+      "marker": "platform.rs:L2072:C0484",
+      "text": "/// The texture this tile belongs to.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2074,
+      "marker": "platform.rs:L2074:C0485",
+      "text": "/// The unique ID of this tile within its texture.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2076,
+      "marker": "platform.rs:L2076:C0486",
+      "text": "/// Padding around the tile content in pixels.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2078,
+      "marker": "platform.rs:L2078:C0487",
+      "text": "/// The bounds of this tile within the texture.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2086,
+      "marker": "platform.rs:L2086:C0488",
+      "text": "// We use u32 instead of usize for Metal Shader Language compatibility",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2087,
+      "marker": "platform.rs:L2087:C0489",
+      "text": "/// The index of this texture in the atlas.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2089,
+      "marker": "platform.rs:L2089:C0490",
+      "text": "/// The kind of content stored in this texture.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2155,
+      "marker": "platform.rs:L2155:C0491",
+      "text": "/// Identifies the input field registered through [`Window::handle_input`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2156,
+      "marker": "platform.rs:L2156:C0492",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2157,
+      "marker": "platform.rs:L2157:C0493",
+      "text": "/// This identity survives adapter replacement during repaint. Backends can",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2158,
+      "marker": "platform.rs:L2158:C0494",
+      "text": "/// use it to detect a field change without restarting the keyboard session.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2261,
+      "marker": "platform.rs:L2261:C0495",
+      "text": "/// Ends a composition from inside an update, where [`Self::unmark_text`]",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2262,
+      "marker": "platform.rs:L2262:C0496",
+      "text": "/// cannot borrow the app.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2277,
+      "marker": "platform.rs:L2277:C0497",
+      "text": "// Default to the start of the marked (composing) range.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2280,
+      "marker": "platform.rs:L2280:C0498",
+      "text": "// Walk backward from the caret looking for a line break. A change in",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2281,
+      "marker": "platform.rs:L2281:C0499",
+      "text": "// the Y coordinate means we crossed into the previous visual line, so",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2282,
+      "marker": "platform.rs:L2282:C0500",
+      "text": "// the line start is one position after the break point.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2296,
+      "marker": "platform.rs:L2296:C0501",
+      "text": "// No active composition — use the selection endpoint.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2330,
+      "marker": "platform.rs:L2330:C0502",
+      "text": "/// See [`InputHandler::set_selected_text_range`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2340,
+      "marker": "platform.rs:L2340:C0503",
+      "text": "/// See [`InputHandler::element_bounds`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2348,
+      "marker": "platform.rs:L2348:C0504",
+      "text": "/// See [`InputHandler::text_length_utf16`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2368,
+      "marker": "platform.rs:L2368:C0505",
+      "text": "/// Checks eligibility against the current focus, including before the next frame is drawn.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2369,
+      "marker": "platform.rs:L2369:C0506",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2370,
+      "marker": "platform.rs:L2370:C0507",
+      "text": "/// Unlike the legacy acceptance query, this fails closed when the window cannot",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2371,
+      "marker": "platform.rs:L2371:C0508",
+      "text": "/// be updated and requires registration through `Window::handle_input`.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2383,
+      "marker": "platform.rs:L2383:C0509",
+      "text": "/// See [`InputHandler::prefers_ime_for_printable_keys`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2384,
+      "marker": "platform.rs:L2384:C0510",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2385,
+      "marker": "platform.rs:L2385:C0511",
+      "text": "/// This is not a pure delegation to the handler: while a multi-stroke binding is pending this",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2386,
+      "marker": "platform.rs:L2386:C0512",
+      "text": "/// returns `false` regardless of the handler's preference, because the next printable key may",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2387,
+      "marker": "platform.rs:L2387:C0513",
+      "text": "/// complete a binding whose prefix already bypassed the IME.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2391,
+      "marker": "platform.rs:L2391:C0514",
+      "text": "// The next printable key may complete a chord whose prefix bypassed the IME.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2398,
+      "marker": "platform.rs:L2398:C0515",
+      "text": "/// See [`InputHandler::text_input_configuration`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2407,
+      "marker": "platform.rs:L2407:C0516",
+      "text": "/// See [`InputHandler::text_input_editable_range`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2416,
+      "marker": "platform.rs:L2416:C0517",
+      "text": "/// A struct representing a selection in a text buffer, in UTF16 characters.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2417,
+      "marker": "platform.rs:L2417:C0518",
+      "text": "/// This is different from a range because the head may be before the tail.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2420,
+      "marker": "platform.rs:L2420:C0519",
+      "text": "/// The range of text in the document this selection corresponds to",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2421,
+      "marker": "platform.rs:L2421:C0520",
+      "text": "/// in UTF16 characters.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2423,
+      "marker": "platform.rs:L2423:C0521",
+      "text": "/// Whether the head of this selection is at the start (true), or end (false)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2424,
+      "marker": "platform.rs:L2424:C0522",
+      "text": "/// of the range",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2428,
+      "marker": "platform.rs:L2428:C0523",
+      "text": "/// GPUI's interface for native text input, IME composition, and selection.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2429,
+      "marker": "platform.rs:L2429:C0524",
+      "text": "/// Platform backends translate their native text protocols into these operations.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2430,
+      "marker": "platform.rs:L2430:C0525",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2431,
+      "marker": "platform.rs:L2431:C0526",
+      "text": "/// Text offsets and ranges use UTF-16 code units unless stated otherwise.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2433,
+      "marker": "platform.rs:L2433:C0527",
+      "text": "/// Get the range of the user's currently selected text, if any",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2434,
+      "marker": "platform.rs:L2434:C0528",
+      "text": "/// Corresponds to [selectedRange()](https://developer.apple.com/documentation/appkit/nstextinputclient/1438242-selectedrange)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2435,
+      "marker": "platform.rs:L2435:C0529",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2436,
+      "marker": "platform.rs:L2436:C0530",
+      "text": "/// Return value is in terms of UTF-16 characters, from 0 to the length of the document",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2444,
+      "marker": "platform.rs:L2444:C0531",
+      "text": "/// Get the range of the currently marked text, if any",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2445,
+      "marker": "platform.rs:L2445:C0532",
+      "text": "/// Corresponds to [markedRange()](https://developer.apple.com/documentation/appkit/nstextinputclient/1438250-markedrange)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2446,
+      "marker": "platform.rs:L2446:C0533",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2447,
+      "marker": "platform.rs:L2447:C0534",
+      "text": "/// Return value is in terms of UTF-16 characters, from 0 to the length of the document",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2450,
+      "marker": "platform.rs:L2450:C0535",
+      "text": "/// Get the text for the given document range in UTF-16 characters",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2451,
+      "marker": "platform.rs:L2451:C0536",
+      "text": "/// Corresponds to [attributedSubstring(forProposedRange: actualRange:)](https://developer.apple.com/documentation/appkit/nstextinputclient/1438238-attributedsubstring)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2452,
+      "marker": "platform.rs:L2452:C0537",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2453,
+      "marker": "platform.rs:L2453:C0538",
+      "text": "/// range_utf16 is in terms of UTF-16 characters",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2462,
+      "marker": "platform.rs:L2462:C0539",
+      "text": "/// Replace the text in the given document range with the given text",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2463,
+      "marker": "platform.rs:L2463:C0540",
+      "text": "/// Corresponds to [insertText(_:replacementRange:)](https://developer.apple.com/documentation/appkit/nstextinputclient/1438258-inserttext)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2464,
+      "marker": "platform.rs:L2464:C0541",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2465,
+      "marker": "platform.rs:L2465:C0542",
+      "text": "/// replacement_range is in terms of UTF-16 characters",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2474,
+      "marker": "platform.rs:L2474:C0543",
+      "text": "/// Replace the text in the given document range with the given text,",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2475,
+      "marker": "platform.rs:L2475:C0544",
+      "text": "/// and mark the given text as part of an IME 'composing' state",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2476,
+      "marker": "platform.rs:L2476:C0545",
+      "text": "/// Corresponds to [setMarkedText(_:selectedRange:replacementRange:)](https://developer.apple.com/documentation/appkit/nstextinputclient/1438246-setmarkedtext)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2477,
+      "marker": "platform.rs:L2477:C0546",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2478,
+      "marker": "platform.rs:L2478:C0547",
+      "text": "/// range_utf16 is in terms of UTF-16 characters",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2479,
+      "marker": "platform.rs:L2479:C0548",
+      "text": "/// new_selected_range is in terms of UTF-16 characters",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2489,
+      "marker": "platform.rs:L2489:C0549",
+      "text": "/// Remove the IME 'composing' state from the document",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2490,
+      "marker": "platform.rs:L2490:C0550",
+      "text": "/// Corresponds to [unmarkText()](https://developer.apple.com/documentation/appkit/nstextinputclient/1438239-unmarktext)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2493,
+      "marker": "platform.rs:L2493:C0551",
+      "text": "/// Insert a platform-initiated paste at the current selection.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2494,
+      "marker": "platform.rs:L2494:C0552",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2495,
+      "marker": "platform.rs:L2495:C0553",
+      "text": "/// Platforms that deliver paste as an input event rather than through an",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2496,
+      "marker": "platform.rs:L2496:C0554",
+      "text": "/// application-defined action (e.g. the DOM `paste` event on web) call",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2497,
+      "marker": "platform.rs:L2497:C0555",
+      "text": "/// this with the full clipboard contents. The default implementation",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2498,
+      "marker": "platform.rs:L2498:C0556",
+      "text": "/// inserts only the plain-text portion of the item.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2505,
+      "marker": "platform.rs:L2505:C0557",
+      "text": "/// Get the bounds of the given document range in window coordinates.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2506,
+      "marker": "platform.rs:L2506:C0558",
+      "text": "/// Corresponds to [firstRect(forCharacterRange:actualRange:)](https://developer.apple.com/documentation/appkit/nstextinputclient/1438240-firstrect)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2507,
+      "marker": "platform.rs:L2507:C0559",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2508,
+      "marker": "platform.rs:L2508:C0560",
+      "text": "/// This is used for positioning the IME candidate window",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2516,
+      "marker": "platform.rs:L2516:C0561",
+      "text": "/// Returns selection rectangles in document order, in window coordinates.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2517,
+      "marker": "platform.rs:L2517:C0562",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2518,
+      "marker": "platform.rs:L2518:C0563",
+      "text": "/// Return line or shaped-run fragments, not one rectangle per character. The",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2519,
+      "marker": "platform.rs:L2519:C0564",
+      "text": "/// first and last rectangles contain the range's start and end respectively.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2520,
+      "marker": "platform.rs:L2520:C0565",
+      "text": "/// Empty means native selection geometry is unavailable; caret/IME geometry can",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2521,
+      "marker": "platform.rs:L2521:C0566",
+      "text": "/// still be supplied by `bounds_for_range`.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2531,
+      "marker": "platform.rs:L2531:C0567",
+      "text": "/// Get the character offset for the given point in terms of UTF16 characters",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2532,
+      "marker": "platform.rs:L2532:C0568",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2533,
+      "marker": "platform.rs:L2533:C0569",
+      "text": "/// Corresponds to [characterIndexForPoint:](https://developer.apple.com/documentation/appkit/nstextinputclient/characterindex(for:))",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2541,
+      "marker": "platform.rs:L2541:C0570",
+      "text": "/// Set the range of the user's currently selected text.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2542,
+      "marker": "platform.rs:L2542:C0571",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2543,
+      "marker": "platform.rs:L2543:C0572",
+      "text": "/// This is the reverse data-flow direction from [`Self::selected_text_range`]:",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2544,
+      "marker": "platform.rs:L2544:C0573",
+      "text": "/// platforms call it when the system text machinery moves the selection on the",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2545,
+      "marker": "platform.rs:L2545:C0574",
+      "text": "/// application's behalf — e.g. the user drags a system selection handle or",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2546,
+      "marker": "platform.rs:L2546:C0575",
+      "text": "/// invokes Select All from system UI (iOS `UITextInput setSelectedTextRange:`,",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2547,
+      "marker": "platform.rs:L2547:C0576",
+      "text": "/// Android `InputConnection.setSelection`).",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2548,
+      "marker": "platform.rs:L2548:C0577",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2549,
+      "marker": "platform.rs:L2549:C0578",
+      "text": "/// range_utf16 is in terms of UTF-16 characters, from 0 to the length of the document",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2558,
+      "marker": "platform.rs:L2558:C0579",
+      "text": "/// Get the bounds of the focused text element in window coordinates, if known.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2559,
+      "marker": "platform.rs:L2559:C0580",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2560,
+      "marker": "platform.rs:L2560:C0581",
+      "text": "/// This is the pull counterpart to the [`PlatformWindow::update_ime_position`]",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2561,
+      "marker": "platform.rs:L2561:C0582",
+      "text": "/// push: mobile platforms ask for the focused element's geometry when they",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2562,
+      "marker": "platform.rs:L2562:C0583",
+      "text": "/// need it (e.g. to frame system text-interaction UI overlaid on the focused",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2563,
+      "marker": "platform.rs:L2563:C0584",
+      "text": "/// element).",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2568,
+      "marker": "platform.rs:L2568:C0585",
+      "text": "/// Get the length of the document in UTF-16 characters, if known.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2573,
+      "marker": "platform.rs:L2573:C0586",
+      "text": "/// Allows a given input context to opt into getting raw key repeats instead of",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2574,
+      "marker": "platform.rs:L2574:C0587",
+      "text": "/// sending these to the platform.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2575,
+      "marker": "platform.rs:L2575:C0588",
+      "text": "/// TODO: Ideally we should be able to set ApplePressAndHoldEnabled in NSUserDefaults",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2576,
+      "marker": "platform.rs:L2576:C0589",
+      "text": "/// (which is how iTerm does it) but it doesn't seem to work for me.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2582,
+      "marker": "platform.rs:L2582:C0590",
+      "text": "/// Returns whether this handler is accepting text input to be inserted.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2587,
+      "marker": "platform.rs:L2587:C0591",
+      "text": "/// The contiguous range of text, in UTF-16 code units, that platform text",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2588,
+      "marker": "platform.rs:L2588:C0592",
+      "text": "/// input may read and edit around the current selection.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2589,
+      "marker": "platform.rs:L2589:C0593",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2590,
+      "marker": "platform.rs:L2590:C0594",
+      "text": "/// Platforms that mirror document text into an IME-editable buffer clamp",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2591,
+      "marker": "platform.rs:L2591:C0595",
+      "text": "/// the mirrored window to this range, so multi-step IME edit gestures",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2592,
+      "marker": "platform.rs:L2592:C0596",
+      "text": "/// (word deletion, autocorrect rewrites, suggestion picks) cannot reach",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2593,
+      "marker": "platform.rs:L2593:C0597",
+      "text": "/// content outside it. The range should contain the current selection;",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2594,
+      "marker": "platform.rs:L2594:C0598",
+      "text": "/// when it cannot (a selection spanning a region boundary), platforms",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2595,
+      "marker": "platform.rs:L2595:C0599",
+      "text": "/// degrade the mirrored IME context rather than widening the range.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2596,
+      "marker": "platform.rs:L2596:C0600",
+      "text": "/// `None` places no bound.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2605,
+      "marker": "platform.rs:L2605:C0601",
+      "text": "/// Returns whether printable keys should be routed to the IME before keybinding",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2606,
+      "marker": "platform.rs:L2606:C0602",
+      "text": "/// matching when a non-ASCII input source (e.g. Japanese, Korean, Chinese IME)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2607,
+      "marker": "platform.rs:L2607:C0603",
+      "text": "/// is active. This prevents multi-stroke keybindings like `jj` from intercepting",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2608,
+      "marker": "platform.rs:L2608:C0604",
+      "text": "/// keys that the IME should compose.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2609,
+      "marker": "platform.rs:L2609:C0605",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2610,
+      "marker": "platform.rs:L2610:C0606",
+      "text": "/// Defaults to `false`. The editor overrides this based on whether it expects",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2611,
+      "marker": "platform.rs:L2611:C0607",
+      "text": "/// character input (e.g. Vim insert mode returns `true`, normal mode returns `false`).",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2612,
+      "marker": "platform.rs:L2612:C0608",
+      "text": "/// The terminal keeps the default `false` so that raw keys reach the terminal process.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2617,
+      "marker": "platform.rs:L2617:C0609",
+      "text": "/// Get this handler's preferences for platform text assistance.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2618,
+      "marker": "platform.rs:L2618:C0610",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2619,
+      "marker": "platform.rs:L2619:C0611",
+      "text": "/// GPUI re-queries this every frame and forwards it to the platform window",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2620,
+      "marker": "platform.rs:L2620:C0612",
+      "text": "/// only when it changes, so implementations must be cheap and may vary the",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2621,
+      "marker": "platform.rs:L2621:C0613",
+      "text": "/// result with application state (e.g. with the cursor's position).",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2631,
+      "marker": "platform.rs:L2631:C0614",
+      "text": "/// Platform text-assistance preferences for the focused text region.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2632,
+      "marker": "platform.rs:L2632:C0615",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2633,
+      "marker": "platform.rs:L2633:C0616",
+      "text": "/// Returned by [`InputHandler::text_input_configuration`] and forwarded to the",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2634,
+      "marker": "platform.rs:L2634:C0617",
+      "text": "/// platform whenever it changes; the platform maps the fields onto its native",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2635,
+      "marker": "platform.rs:L2635:C0618",
+      "text": "/// input-session attributes (on web, DOM attributes of the hidden editable",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2636,
+      "marker": "platform.rs:L2636:C0619",
+      "text": "/// element such as `autocorrect` and `enterkeyhint`).",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2637,
+      "marker": "platform.rs:L2637:C0620",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2638,
+      "marker": "platform.rs:L2638:C0621",
+      "text": "/// The default disables all text assistance and requests no particular action",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2639,
+      "marker": "platform.rs:L2639:C0622",
+      "text": "/// key presentation.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2642,
+      "marker": "platform.rs:L2642:C0623",
+      "text": "/// Whether the platform may automatically correct entered text.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2644,
+      "marker": "platform.rs:L2644:C0624",
+      "text": "/// How software keyboards automatically capitalize entered text.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2646,
+      "marker": "platform.rs:L2646:C0625",
+      "text": "/// Whether software keyboards may offer word suggestions and spellcheck.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2648,
+      "marker": "platform.rs:L2648:C0626",
+      "text": "/// The action advertised on a software keyboard's confirm (\"enter\") key.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2652,
+      "marker": "platform.rs:L2652:C0627",
+      "text": "/// Automatic capitalization applied by software keyboards.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2655,
+      "marker": "platform.rs:L2655:C0628",
+      "text": "/// No automatic capitalization.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2658,
+      "marker": "platform.rs:L2658:C0629",
+      "text": "/// Capitalize the first letter of each word.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2660,
+      "marker": "platform.rs:L2660:C0630",
+      "text": "/// Capitalize the first letter of each sentence.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2662,
+      "marker": "platform.rs:L2662:C0631",
+      "text": "/// Capitalize every letter.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2666,
+      "marker": "platform.rs:L2666:C0632",
+      "text": "/// The action a software keyboard advertises on its confirm (\"enter\") key.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2667,
+      "marker": "platform.rs:L2667:C0633",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2668,
+      "marker": "platform.rs:L2668:C0634",
+      "text": "/// This affects only how the key is presented (icon or label); pressing it is",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2669,
+      "marker": "platform.rs:L2669:C0635",
+      "text": "/// still delivered as ordinary input.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2670,
+      "marker": "platform.rs:L2670:C0636",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2671,
+      "marker": "platform.rs:L2671:C0637",
+      "text": "/// The variants are the HTML `enterkeyhint` attribute's value set",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2672,
+      "marker": "platform.rs:L2672:C0638",
+      "text": "/// (<https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-enterkeyhint-attribute>),",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2673,
+      "marker": "platform.rs:L2673:C0639",
+      "text": "/// which also maps onto Android's `IME_ACTION_*` constants and iOS's",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2674,
+      "marker": "platform.rs:L2674:C0640",
+      "text": "/// `UIReturnKeyType`; [`TextInputAction::Unspecified`] means \"emit no hint\".",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2677,
+      "marker": "platform.rs:L2677:C0641",
+      "text": "/// Let the platform choose its default presentation.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2680,
+      "marker": "platform.rs:L2680:C0642",
+      "text": "/// Inserting a line break.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2682,
+      "marker": "platform.rs:L2682:C0643",
+      "text": "/// Committing the field's value.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2684,
+      "marker": "platform.rs:L2684:C0644",
+      "text": "/// Navigating to the typed target.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2686,
+      "marker": "platform.rs:L2686:C0645",
+      "text": "/// Moving to the next field.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2688,
+      "marker": "platform.rs:L2688:C0646",
+      "text": "/// Moving to the previous field.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2690,
+      "marker": "platform.rs:L2690:C0647",
+      "text": "/// Executing a search.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2692,
+      "marker": "platform.rs:L2692:C0648",
+      "text": "/// Sending a message.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2696,
+      "marker": "platform.rs:L2696:C0649",
+      "text": "/// The variables that can be configured when creating a new window",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2699,
+      "marker": "platform.rs:L2699:C0650",
+      "text": "/// Specifies the state and bounds of the window in screen coordinates.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2700,
+      "marker": "platform.rs:L2700:C0651",
+      "text": "/// - `None`: Inherit the bounds.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2701,
+      "marker": "platform.rs:L2701:C0652",
+      "text": "/// - `Some(WindowBounds)`: Open a window with corresponding state and its restore size.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2704,
+      "marker": "platform.rs:L2704:C0653",
+      "text": "/// The titlebar configuration of the window",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2707,
+      "marker": "platform.rs:L2707:C0654",
+      "text": "/// Whether the window should be focused when created",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2710,
+      "marker": "platform.rs:L2710:C0655",
+      "text": "/// Whether the window should be shown when created",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2713,
+      "marker": "platform.rs:L2713:C0656",
+      "text": "/// The kind of window to create",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2716,
+      "marker": "platform.rs:L2716:C0657",
+      "text": "/// Whether the window can be moved by the user. When `false`, the user cannot drag",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2717,
+      "marker": "platform.rs:L2717:C0658",
+      "text": "/// the window (on macOS this sets `NSWindow.isMovable`, which also disables the",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2718,
+      "marker": "platform.rs:L2718:C0659",
+      "text": "/// Window-menu tiling items); programmatic moves are still allowed.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2721,
+      "marker": "platform.rs:L2721:C0660",
+      "text": "/// Whether the application owns dragging of the (custom) titlebar, rather than",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2722,
+      "marker": "platform.rs:L2722:C0661",
+      "text": "/// AppKit. Only has an effect on macOS.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2723,
+      "marker": "platform.rs:L2723:C0662",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2724,
+      "marker": "platform.rs:L2724:C0663",
+      "text": "/// Set this to `true` for windows that draw their own titlebar and move the window",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2725,
+      "marker": "platform.rs:L2725:C0664",
+      "text": "/// themselves via [`Window::start_window_move`]. It marks the whole content view as",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2726,
+      "marker": "platform.rs:L2726:C0665",
+      "text": "/// app-owned titlebar content, so AppKit neither drags the window from the titlebar",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2727,
+      "marker": "platform.rs:L2727:C0666",
+      "text": "/// nor delays titlebar clicks while disambiguating double-clicks (a delay first",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2728,
+      "marker": "platform.rs:L2728:C0667",
+      "text": "/// observed on macOS 27). It is independent of `is_movable`, so such windows stay",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2729,
+      "marker": "platform.rs:L2729:C0668",
+      "text": "/// user-movable (via their own drag) and keep the Window-menu tiling items enabled.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2730,
+      "marker": "platform.rs:L2730:C0669",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2731,
+      "marker": "platform.rs:L2731:C0670",
+      "text": "/// Leave this `false` for windows that rely on AppKit's native titlebar dragging.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2734,
+      "marker": "platform.rs:L2734:C0671",
+      "text": "/// The minimum frame interval while inactive without sustained high-rate input.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2735,
+      "marker": "platform.rs:L2735:C0672",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2736,
+      "marker": "platform.rs:L2736:C0673",
+      "text": "/// Defaults to approximately 30 fps. Set to `None` to disable this limit.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2737,
+      "marker": "platform.rs:L2737:C0674",
+      "text": "/// The longest applicable interval wins; mandatory platform presentations bypass all limits.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2740,
+      "marker": "platform.rs:L2740:C0675",
+      "text": "/// The minimum frame interval while the platform reports Low Power Mode.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2741,
+      "marker": "platform.rs:L2741:C0676",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2742,
+      "marker": "platform.rs:L2742:C0677",
+      "text": "/// Defaults to approximately 30 fps. Set to `None` to disable this limit.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2743,
+      "marker": "platform.rs:L2743:C0678",
+      "text": "/// The longest applicable interval wins; mandatory platform presentations bypass all limits.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2746,
+      "marker": "platform.rs:L2746:C0679",
+      "text": "/// The minimum frame interval under serious or critical thermal pressure.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2747,
+      "marker": "platform.rs:L2747:C0680",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2748,
+      "marker": "platform.rs:L2748:C0681",
+      "text": "/// Defaults to approximately 60 fps. Set to `None` to disable this limit.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2749,
+      "marker": "platform.rs:L2749:C0682",
+      "text": "/// The longest applicable interval wins; mandatory platform presentations bypass all limits.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2752,
+      "marker": "platform.rs:L2752:C0683",
+      "text": "/// Whether the window should be resizable by the user",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2755,
+      "marker": "platform.rs:L2755:C0684",
+      "text": "/// Whether the window should be minimized by the user",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2758,
+      "marker": "platform.rs:L2758:C0685",
+      "text": "/// The display to create the window on. If neither this nor `window_bounds` is set, the window",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2759,
+      "marker": "platform.rs:L2759:C0686",
+      "text": "/// is created on the active window's display. Otherwise, it falls back to the primary display.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2762,
+      "marker": "platform.rs:L2762:C0687",
+      "text": "/// The appearance of the window background.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2765,
+      "marker": "platform.rs:L2765:C0688",
+      "text": "/// Application identifier of the window. Can by used by desktop environments to group applications together.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2768,
+      "marker": "platform.rs:L2768:C0689",
+      "text": "/// Window minimum size",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2771,
+      "marker": "platform.rs:L2771:C0690",
+      "text": "/// Whether to use client or server-side decorations on X11 and Wayland.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2772,
+      "marker": "platform.rs:L2772:C0691",
+      "text": "/// The platform may ignore requests it cannot satisfy.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2775,
+      "marker": "platform.rs:L2775:C0692",
+      "text": "/// Icon image (X11 only)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2778,
+      "marker": "platform.rs:L2778:C0693",
+      "text": "/// Tab group name, allows opening the window as a native tab on macOS 10.12+. Windows with the same tabbing identifier will be grouped together.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2781,
+      "marker": "platform.rs:L2781:C0694",
+      "text": "/// Whether to render the window using the Display P3 color space on macOS.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2785,
+      "marker": "platform.rs:L2785:C0695",
+      "text": "/// The variables that can be configured when creating a new window",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2798,
+      "marker": "platform.rs:L2798:C0696",
+      "text": "/// The titlebar configuration of the window",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2802,
+      "marker": "platform.rs:L2802:C0697",
+      "text": "/// The kind of window to create",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2806,
+      "marker": "platform.rs:L2806:C0698",
+      "text": "/// Whether the window should be movable by the user",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2810,
+      "marker": "platform.rs:L2810:C0699",
+      "text": "/// Whether the application owns dragging of the (custom) titlebar (macOS only)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2817,
+      "marker": "platform.rs:L2817:C0700",
+      "text": "/// Whether the window should be resizable by the user",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2821,
+      "marker": "platform.rs:L2821:C0701",
+      "text": "/// Whether the window should be minimized by the user",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2834,
+      "marker": "platform.rs:L2834:C0702",
+      "text": "/// An image to set as the window icon (x11 only)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2853,
+      "marker": "platform.rs:L2853:C0703",
+      "text": "/// Represents the status of how a window should be opened.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2856,
+      "marker": "platform.rs:L2856:C0704",
+      "text": "/// Indicates that the window should open in a windowed state with the given bounds.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2858,
+      "marker": "platform.rs:L2858:C0705",
+      "text": "/// Indicates that the window should open in a maximized state.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2859,
+      "marker": "platform.rs:L2859:C0706",
+      "text": "/// The bounds provided here represent the restore size of the window.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2861,
+      "marker": "platform.rs:L2861:C0707",
+      "text": "/// Indicates that the window should open in fullscreen mode.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2862,
+      "marker": "platform.rs:L2862:C0708",
+      "text": "/// The bounds provided here represent the restore size of the window.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2873,
+      "marker": "platform.rs:L2873:C0709",
+      "text": "/// Retrieve the inner bounds",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2882,
+      "marker": "platform.rs:L2882:C0710",
+      "text": "/// Creates window bounds centered on the given display, or the primary display if none is",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2883,
+      "marker": "platform.rs:L2883:C0711",
+      "text": "/// provided.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2920,
+      "marker": "platform.rs:L2920:C0712",
+      "text": "/// The options that can be configured for a window's titlebar",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2923,
+      "marker": "platform.rs:L2923:C0713",
+      "text": "/// The initial title of the window",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2926,
+      "marker": "platform.rs:L2926:C0714",
+      "text": "/// Should the default system titlebar be hidden to allow for a custom-drawn titlebar? (macOS and Windows only)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2927,
+      "marker": "platform.rs:L2927:C0715",
+      "text": "/// Refer to [`WindowOptions::window_decorations`] on Linux",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2930,
+      "marker": "platform.rs:L2930:C0716",
+      "text": "/// The position of the macOS traffic light buttons",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2934,
+      "marker": "platform.rs:L2934:C0717",
+      "text": "/// The kind of window to create",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2937,
+      "marker": "platform.rs:L2937:C0718",
+      "text": "/// A normal application window",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2940,
+      "marker": "platform.rs:L2940:C0719",
+      "text": "/// A window that appears above all other windows, usually used for alerts or popups",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2941,
+      "marker": "platform.rs:L2941:C0720",
+      "text": "/// use sparingly!",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2944,
+      "marker": "platform.rs:L2944:C0721",
+      "text": "/// A parent-anchored, platform-native popup window for menus, comboboxes, context menus and",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2945,
+      "marker": "platform.rs:L2945:C0722",
+      "text": "/// tooltips. Unlike [`WindowKind::PopUp`], it is positioned relative to a parent window.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2946,
+      "marker": "platform.rs:L2946:C0723",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2947,
+      "marker": "platform.rs:L2947:C0724",
+      "text": "/// The popup's size comes from [`WindowOptions::window_bounds`], whose origin is ignored.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2948,
+      "marker": "platform.rs:L2948:C0725",
+      "text": "/// See [`popup::PopupOptions`] for the placement options. Platforms without a native",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2949,
+      "marker": "platform.rs:L2949:C0726",
+      "text": "/// implementation reject it with [`popup::PopupNotSupportedError`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2952,
+      "marker": "platform.rs:L2952:C0727",
+      "text": "/// A floating window that appears on top of its parent window",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2955,
+      "marker": "platform.rs:L2955:C0728",
+      "text": "/// A Wayland LayerShell window, used to draw overlays or backgrounds for applications such as",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2956,
+      "marker": "platform.rs:L2956:C0729",
+      "text": "/// docks, notifications or wallpapers.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2960,
+      "marker": "platform.rs:L2960:C0730",
+      "text": "/// A window that appears on top of its parent window and blocks interaction with it",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2961,
+      "marker": "platform.rs:L2961:C0731",
+      "text": "/// until the modal window is closed",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2965,
+      "marker": "platform.rs:L2965:C0732",
+      "text": "/// The appearance of the window, as defined by the operating system.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2966,
+      "marker": "platform.rs:L2966:C0733",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2967,
+      "marker": "platform.rs:L2967:C0734",
+      "text": "/// On macOS, this corresponds to named [`NSAppearance`](https://developer.apple.com/documentation/appkit/nsappearance)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2968,
+      "marker": "platform.rs:L2968:C0735",
+      "text": "/// values.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2971,
+      "marker": "platform.rs:L2971:C0736",
+      "text": "/// A light appearance.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2972,
+      "marker": "platform.rs:L2972:C0737",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2973,
+      "marker": "platform.rs:L2973:C0738",
+      "text": "/// On macOS, this corresponds to the `aqua` appearance.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2977,
+      "marker": "platform.rs:L2977:C0739",
+      "text": "/// A light appearance with vibrant colors.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2978,
+      "marker": "platform.rs:L2978:C0740",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2979,
+      "marker": "platform.rs:L2979:C0741",
+      "text": "/// On macOS, this corresponds to the `NSAppearanceNameVibrantLight` appearance.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2982,
+      "marker": "platform.rs:L2982:C0742",
+      "text": "/// A dark appearance.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2983,
+      "marker": "platform.rs:L2983:C0743",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2984,
+      "marker": "platform.rs:L2984:C0744",
+      "text": "/// On macOS, this corresponds to the `darkAqua` appearance.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2987,
+      "marker": "platform.rs:L2987:C0745",
+      "text": "/// A dark appearance with vibrant colors.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2988,
+      "marker": "platform.rs:L2988:C0746",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2989,
+      "marker": "platform.rs:L2989:C0747",
+      "text": "/// On macOS, this corresponds to the `NSAppearanceNameVibrantDark` appearance.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2993,
+      "marker": "platform.rs:L2993:C0748",
+      "text": "/// The appearance of the background of the window itself, when there is",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2994,
+      "marker": "platform.rs:L2994:C0749",
+      "text": "/// no content or the content is transparent.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2997,
+      "marker": "platform.rs:L2997:C0750",
+      "text": "/// Opaque.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2998,
+      "marker": "platform.rs:L2998:C0751",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 2999,
+      "marker": "platform.rs:L2999:C0752",
+      "text": "/// This lets the window manager know that content behind this",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3000,
+      "marker": "platform.rs:L3000:C0753",
+      "text": "/// window does not need to be drawn.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3001,
+      "marker": "platform.rs:L3001:C0754",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3002,
+      "marker": "platform.rs:L3002:C0755",
+      "text": "/// Actual color depends on the system and themes should define a fully",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3003,
+      "marker": "platform.rs:L3003:C0756",
+      "text": "/// opaque background color instead.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3006,
+      "marker": "platform.rs:L3006:C0757",
+      "text": "/// Plain alpha transparency.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3008,
+      "marker": "platform.rs:L3008:C0758",
+      "text": "/// Transparency, but the contents behind the window are blurred.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3009,
+      "marker": "platform.rs:L3009:C0759",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3010,
+      "marker": "platform.rs:L3010:C0760",
+      "text": "/// Not always supported.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3012,
+      "marker": "platform.rs:L3012:C0761",
+      "text": "/// The Mica backdrop material, supported on Windows 11.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3014,
+      "marker": "platform.rs:L3014:C0762",
+      "text": "/// The Mica Alt backdrop material, supported on Windows 11.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3018,
+      "marker": "platform.rs:L3018:C0763",
+      "text": "/// The text rendering mode to use for drawing glyphs.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3021,
+      "marker": "platform.rs:L3021:C0764",
+      "text": "/// Use the platform's default text rendering mode.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3024,
+      "marker": "platform.rs:L3024:C0765",
+      "text": "/// Use subpixel (ClearType-style) text rendering.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3026,
+      "marker": "platform.rs:L3026:C0766",
+      "text": "/// Use grayscale text rendering.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3030,
+      "marker": "platform.rs:L3030:C0767",
+      "text": "/// The options that can be configured for a file dialog prompt",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3033,
+      "marker": "platform.rs:L3033:C0768",
+      "text": "/// Should the prompt allow files to be selected?",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3035,
+      "marker": "platform.rs:L3035:C0769",
+      "text": "/// Should the prompt allow directories to be selected?",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3037,
+      "marker": "platform.rs:L3037:C0770",
+      "text": "/// Should the prompt allow multiple files to be selected?",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3039,
+      "marker": "platform.rs:L3039:C0771",
+      "text": "/// The prompt to show to a user when selecting a path",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3043,
+      "marker": "platform.rs:L3043:C0772",
+      "text": "/// What kind of prompt styling to show",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3046,
+      "marker": "platform.rs:L3046:C0773",
+      "text": "/// A prompt that is shown when the user should be notified of something",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3049,
+      "marker": "platform.rs:L3049:C0774",
+      "text": "/// A prompt that is shown when the user needs to be warned of a potential problem",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3052,
+      "marker": "platform.rs:L3052:C0775",
+      "text": "/// A prompt that is shown when a critical problem has occurred",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3056,
+      "marker": "platform.rs:L3056:C0776",
+      "text": "/// Prompt Button",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3059,
+      "marker": "platform.rs:L3059:C0777",
+      "text": "/// Ok button",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3061,
+      "marker": "platform.rs:L3061:C0778",
+      "text": "/// Cancel button",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3063,
+      "marker": "platform.rs:L3063:C0779",
+      "text": "/// Other button",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3068,
+      "marker": "platform.rs:L3068:C0780",
+      "text": "/// Create a button with label",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3073,
+      "marker": "platform.rs:L3073:C0781",
+      "text": "/// Create an Ok button",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3078,
+      "marker": "platform.rs:L3078:C0782",
+      "text": "/// Create a Cancel button",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3083,
+      "marker": "platform.rs:L3083:C0783",
+      "text": "/// Returns true if this button is a cancel button.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3089,
+      "marker": "platform.rs:L3089:C0784",
+      "text": "/// Returns the label of the button",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3109,
+      "marker": "platform.rs:L3109:C0785",
+      "text": "/// The style of the cursor (pointer)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3114,
+      "marker": "platform.rs:L3114:C0786",
+      "text": "/// The default cursor",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3118,
+      "marker": "platform.rs:L3118:C0787",
+      "text": "/// A text input cursor",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3119,
+      "marker": "platform.rs:L3119:C0788",
+      "text": "/// corresponds to the CSS cursor value `text`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3122,
+      "marker": "platform.rs:L3122:C0789",
+      "text": "/// A crosshair cursor",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3123,
+      "marker": "platform.rs:L3123:C0790",
+      "text": "/// corresponds to the CSS cursor value `crosshair`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3126,
+      "marker": "platform.rs:L3126:C0791",
+      "text": "/// A closed hand cursor",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3127,
+      "marker": "platform.rs:L3127:C0792",
+      "text": "/// corresponds to the CSS cursor value `grabbing`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3130,
+      "marker": "platform.rs:L3130:C0793",
+      "text": "/// An open hand cursor",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3131,
+      "marker": "platform.rs:L3131:C0794",
+      "text": "/// corresponds to the CSS cursor value `grab`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3134,
+      "marker": "platform.rs:L3134:C0795",
+      "text": "/// A pointing hand cursor",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3135,
+      "marker": "platform.rs:L3135:C0796",
+      "text": "/// corresponds to the CSS cursor value `pointer`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3138,
+      "marker": "platform.rs:L3138:C0797",
+      "text": "/// A resize left cursor",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3139,
+      "marker": "platform.rs:L3139:C0798",
+      "text": "/// corresponds to the CSS cursor value `w-resize`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3142,
+      "marker": "platform.rs:L3142:C0799",
+      "text": "/// A resize right cursor",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3143,
+      "marker": "platform.rs:L3143:C0800",
+      "text": "/// corresponds to the CSS cursor value `e-resize`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3146,
+      "marker": "platform.rs:L3146:C0801",
+      "text": "/// A resize cursor to the left and right",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3147,
+      "marker": "platform.rs:L3147:C0802",
+      "text": "/// corresponds to the CSS cursor value `ew-resize`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3150,
+      "marker": "platform.rs:L3150:C0803",
+      "text": "/// A resize up cursor",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3151,
+      "marker": "platform.rs:L3151:C0804",
+      "text": "/// corresponds to the CSS cursor value `n-resize`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3154,
+      "marker": "platform.rs:L3154:C0805",
+      "text": "/// A resize down cursor",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3155,
+      "marker": "platform.rs:L3155:C0806",
+      "text": "/// corresponds to the CSS cursor value `s-resize`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3158,
+      "marker": "platform.rs:L3158:C0807",
+      "text": "/// A resize cursor directing up and down",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3159,
+      "marker": "platform.rs:L3159:C0808",
+      "text": "/// corresponds to the CSS cursor value `ns-resize`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3162,
+      "marker": "platform.rs:L3162:C0809",
+      "text": "/// A resize cursor directing up-left and down-right",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3163,
+      "marker": "platform.rs:L3163:C0810",
+      "text": "/// corresponds to the CSS cursor value `nesw-resize`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3166,
+      "marker": "platform.rs:L3166:C0811",
+      "text": "/// A resize cursor directing up-right and down-left",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3167,
+      "marker": "platform.rs:L3167:C0812",
+      "text": "/// corresponds to the CSS cursor value `nwse-resize`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3170,
+      "marker": "platform.rs:L3170:C0813",
+      "text": "/// A cursor indicating that the item/column can be resized horizontally.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3171,
+      "marker": "platform.rs:L3171:C0814",
+      "text": "/// corresponds to the CSS cursor value `col-resize`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3174,
+      "marker": "platform.rs:L3174:C0815",
+      "text": "/// A cursor indicating that the item/row can be resized vertically.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3175,
+      "marker": "platform.rs:L3175:C0816",
+      "text": "/// corresponds to the CSS cursor value `row-resize`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3178,
+      "marker": "platform.rs:L3178:C0817",
+      "text": "/// A text input cursor for vertical layout",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3179,
+      "marker": "platform.rs:L3179:C0818",
+      "text": "/// corresponds to the CSS cursor value `vertical-text`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3182,
+      "marker": "platform.rs:L3182:C0819",
+      "text": "/// A cursor indicating that the operation is not allowed",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3183,
+      "marker": "platform.rs:L3183:C0820",
+      "text": "/// corresponds to the CSS cursor value `not-allowed`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3186,
+      "marker": "platform.rs:L3186:C0821",
+      "text": "/// A cursor indicating that the operation will result in a link",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3187,
+      "marker": "platform.rs:L3187:C0822",
+      "text": "/// corresponds to the CSS cursor value `alias`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3190,
+      "marker": "platform.rs:L3190:C0823",
+      "text": "/// A cursor indicating that the operation will result in a copy",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3191,
+      "marker": "platform.rs:L3191:C0824",
+      "text": "/// corresponds to the CSS cursor value `copy`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3194,
+      "marker": "platform.rs:L3194:C0825",
+      "text": "/// A cursor indicating that the operation will result in a context menu",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3195,
+      "marker": "platform.rs:L3195:C0826",
+      "text": "/// corresponds to the CSS cursor value `context-menu`",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3199,
+      "marker": "platform.rs:L3199:C0827",
+      "text": "/// A clipboard item that should be copied to the clipboard",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3202,
+      "marker": "platform.rs:L3202:C0828",
+      "text": "/// The entries in this clipboard item.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3206,
+      "marker": "platform.rs:L3206:C0829",
+      "text": "/// An error produced by [`Platform::read_from_clipboard_async`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3207,
+      "marker": "platform.rs:L3207:C0830",
+      "text": "///",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3208,
+      "marker": "platform.rs:L3208:C0831",
+      "text": "/// Callers surface these failures to users, so the variants distinguish",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3209,
+      "marker": "platform.rs:L3209:C0832",
+      "text": "/// conditions that call for different user-facing guidance.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3212,
+      "marker": "platform.rs:L3212:C0833",
+      "text": "/// The platform clipboard is not available in this context, e.g. the",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3213,
+      "marker": "platform.rs:L3213:C0834",
+      "text": "/// browser does not expose the async clipboard API or the page is not a",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3214,
+      "marker": "platform.rs:L3214:C0835",
+      "text": "/// secure context.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3216,
+      "marker": "platform.rs:L3216:C0836",
+      "text": "/// The platform refused access, e.g. the user declined the browser's",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3217,
+      "marker": "platform.rs:L3217:C0837",
+      "text": "/// clipboard permission prompt or paste confirmation.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3219,
+      "marker": "platform.rs:L3219:C0838",
+      "text": "/// The clipboard contents could not be converted into a",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3220,
+      "marker": "platform.rs:L3220:C0839",
+      "text": "/// [`ClipboardItem`].",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3240,
+      "marker": "platform.rs:L3240:C0840",
+      "text": "/// Either a ClipboardString or a ClipboardImage",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3243,
+      "marker": "platform.rs:L3243:C0841",
+      "text": "/// A string entry",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3245,
+      "marker": "platform.rs:L3245:C0842",
+      "text": "/// An image entry",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3247,
+      "marker": "platform.rs:L3247:C0843",
+      "text": "/// A file entry",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3252,
+      "marker": "platform.rs:L3252:C0844",
+      "text": "/// Create a new ClipboardItem::String with no associated metadata",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3259,
+      "marker": "platform.rs:L3259:C0845",
+      "text": "/// Create a new ClipboardItem::String with the given text and associated metadata",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3269,
+      "marker": "platform.rs:L3269:C0846",
+      "text": "/// Create a new ClipboardItem::String with the given text and associated metadata",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3278,
+      "marker": "platform.rs:L3278:C0847",
+      "text": "/// Create a new ClipboardItem::Image with the given image with no associated metadata",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3285,
+      "marker": "platform.rs:L3285:C0848",
+      "text": "/// Concatenates together all the ClipboardString entries in the item.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3286,
+      "marker": "platform.rs:L3286:C0849",
+      "text": "/// Returns None if there were no ClipboardString entries.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3314,
+      "marker": "platform.rs:L3314:C0850",
+      "text": "/// If this item is one ClipboardEntry::String, returns its metadata.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3325,
+      "marker": "platform.rs:L3325:C0851",
+      "text": "/// Get the item's entries",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3330,
+      "marker": "platform.rs:L3330:C0852",
+      "text": "/// Get owned versions of the item's entries",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3374,
+      "marker": "platform.rs:L3374:C0853",
+      "text": "/// One of the editor's supported image formats (e.g. PNG, JPEG) - used when dealing with images in the clipboard",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3377,
+      "marker": "platform.rs:L3377:C0854",
+      "text": "// Sorted from most to least likely to be pasted into an editor,",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3378,
+      "marker": "platform.rs:L3378:C0855",
+      "text": "// which matters when we iterate through them trying to see if",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3379,
+      "marker": "platform.rs:L3379:C0856",
+      "text": "// clipboard content matches them.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3380,
+      "marker": "platform.rs:L3380:C0857",
+      "text": "/// .png",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3382,
+      "marker": "platform.rs:L3382:C0858",
+      "text": "/// .jpeg or .jpg",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3384,
+      "marker": "platform.rs:L3384:C0859",
+      "text": "/// .webp",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3386,
+      "marker": "platform.rs:L3386:C0860",
+      "text": "/// .gif",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3388,
+      "marker": "platform.rs:L3388:C0861",
+      "text": "/// .svg",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3390,
+      "marker": "platform.rs:L3390:C0862",
+      "text": "/// .bmp",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3392,
+      "marker": "platform.rs:L3392:C0863",
+      "text": "/// .tif or .tiff",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3394,
+      "marker": "platform.rs:L3394:C0864",
+      "text": "/// .ico",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3396,
+      "marker": "platform.rs:L3396:C0865",
+      "text": "/// Netpbm image formats (.pbm, .ppm, .pgm).",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3401,
+      "marker": "platform.rs:L3401:C0866",
+      "text": "/// Returns the mime type for the ImageFormat",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3416,
+      "marker": "platform.rs:L3416:C0867",
+      "text": "/// Returns the file extension for this image format (without leading dot).",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3431,
+      "marker": "platform.rs:L3431:C0868",
+      "text": "/// Returns the ImageFormat for the given mime type, including known aliases.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3439,
+      "marker": "platform.rs:L3439:C0869",
+      "text": "/// Non-canonical mime types that some producers use in the wild.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3440,
+      "marker": "platform.rs:L3440:C0870",
+      "text": "/// Unlike `mime_type()` which returns the single canonical form,",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3441,
+      "marker": "platform.rs:L3441:C0871",
+      "text": "/// these are legacy or shortened variants we still need to recognize.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3451,
+      "marker": "platform.rs:L3451:C0872",
+      "text": "/// An image, with a format and certain bytes",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3454,
+      "marker": "platform.rs:L3454:C0873",
+      "text": "/// The image format the bytes represent (e.g. PNG)",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3456,
+      "marker": "platform.rs:L3456:C0874",
+      "text": "/// The raw image bytes",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3458,
+      "marker": "platform.rs:L3458:C0875",
+      "text": "/// The unique ID for the image",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3498,
+      "marker": "platform.rs:L3498:C0876",
+      "text": "// Convert from RGBA to BGRA.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3540,
+      "marker": "platform.rs:L3540:C0877",
+      "text": "/// An empty image containing no data",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3545,
+      "marker": "platform.rs:L3545:C0878",
+      "text": "/// Create an image from a format and bytes",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3554,
+      "marker": "platform.rs:L3554:C0879",
+      "text": "/// Get this image's ID",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3559,
+      "marker": "platform.rs:L3559:C0880",
+      "text": "/// Use the GPUI `use_asset` API to make this image renderable",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3570,
+      "marker": "platform.rs:L3570:C0881",
+      "text": "/// Use the GPUI `get_asset` API to make this image renderable",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3581,
+      "marker": "platform.rs:L3581:C0882",
+      "text": "/// Use the GPUI `remove_asset` API to drop this image, if possible.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3586,
+      "marker": "platform.rs:L3586:C0883",
+      "text": "/// Check whether this image is present in GPUI's asset cache (loading or",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3587,
+      "marker": "platform.rs:L3587:C0884",
+      "text": "/// loaded), without fetching it.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3593,
+      "marker": "platform.rs:L3593:C0885",
+      "text": "/// Convert the clipboard image to an `ImageData` object.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3614,
+      "marker": "platform.rs:L3614:C0886",
+      "text": "/// Get the format of the clipboard image",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3619,
+      "marker": "platform.rs:L3619:C0887",
+      "text": "/// Get the raw bytes of the clipboard image",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3625,
+      "marker": "platform.rs:L3625:C0888",
+      "text": "/// A clipboard item that should be copied to the clipboard",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3628,
+      "marker": "platform.rs:L3628:C0889",
+      "text": "/// The text content.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3630,
+      "marker": "platform.rs:L3630:C0890",
+      "text": "/// Optional metadata associated with this clipboard string.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3635,
+      "marker": "platform.rs:L3635:C0891",
+      "text": "/// Create a new clipboard string with the given text",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3643,
+      "marker": "platform.rs:L3643:C0892",
+      "text": "/// Return a new clipboard item with the metadata replaced by the given metadata,",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3644,
+      "marker": "platform.rs:L3644:C0893",
+      "text": "/// after serializing it as JSON.",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3650,
+      "marker": "platform.rs:L3650:C0894",
+      "text": "/// Get the text of the clipboard string",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3655,
+      "marker": "platform.rs:L3655:C0895",
+      "text": "/// Get the owned text of the clipboard string",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3660,
+      "marker": "platform.rs:L3660:C0896",
+      "text": "/// Get the metadata of the clipboard string, formatted as JSON",
+      "v_file": "gpuiplatform/source_comments.v"
+    },
+    {
+      "source_line": 3671,
+      "marker": "platform.rs:L3671:C0897",
+      "text": "/// Compute a hash of the given text for clipboard change detection.",
+      "v_file": "gpuiplatform/source_comments.v"
+    }
+  ]
+}

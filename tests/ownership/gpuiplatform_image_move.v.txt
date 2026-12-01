@@ -1,0 +1,8 @@
+module main
+import gpuiplatform
+fn main() {
+ image:=gpuiplatform.image_from_bytes(.png,[u8(1),2])
+ shared_image:=gpuiplatform.share_image(image)
+ println(image.bytes.len) // rejected here
+ println(gpuiplatform.copy_shared_image(&shared_image).id)
+}

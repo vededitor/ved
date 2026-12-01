@@ -1,0 +1,10 @@
+module main
+import gpuiapp
+fn release(_ u64) {}
+fn call(mut _ gpuiapp.CallbackCapture, mut _ gpuiapp.App) {}
+fn main() {
+ capture := gpuiapp.CallbackCapture{ resources: [gpuiapp.new_resource(99, unsafe { gpuiapp.static_resource_release(release) })] }
+ callback := gpuiapp.new_owned_app_callback(capture, unsafe { gpuiapp.static_app_dispatch(call) })
+ println(capture.resources.len) // rejected here
+ assert callback.owner.is_active()
+}

@@ -1,0 +1,9 @@
+module main
+import gpuiplatform
+fn release(_ u64) {}
+fn consume(value gpuiplatform.NativeLease) {println(value.id)}
+fn main() {
+ owner:=gpuiplatform.native_lease(7,unsafe {gpuiplatform.static_native_release(release)})
+ consume(owner)
+ println(owner.id) // rejected here
+}

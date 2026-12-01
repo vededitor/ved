@@ -1,0 +1,902 @@
+{
+  "source": "crates/collab/src/rpc.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 79,
+      "text": "// kubernetes gives terminated pods 10s to shutdown gracefully. After they're gone, we can clean up old resources.",
+      "marker": "rpc.rs:L79:C001",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 145,
+      "text": "// Always mark `ended` even if sending `EndStream` on the wire fails, so that",
+      "marker": "rpc.rs:L145:C002",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 146,
+      "text": "// `ended` reflects \"the handler intended to end the stream\". The caller still",
+      "marker": "rpc.rs:L146:C003",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 147,
+      "text": "// gets the underlying error and routes through the Err arm of the handler,",
+      "marker": "rpc.rs:L147:C004",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 148,
+      "text": "// which sends `respond_with_error` to terminate the client-side stream.",
+      "marker": "rpc.rs:L148:C005",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 247,
+      "text": "/// The GeoIP country code for the user.",
+      "marker": "rpc.rs:L247:C006",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 955,
+      "text": "// Handlers for foreground messages are pushed into the following `FuturesUnordered`.",
+      "marker": "rpc.rs:L955:C007",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 956,
+      "text": "// This prevents deadlocks when e.g., client A performs a request to client B and",
+      "marker": "rpc.rs:L956:C008",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 957,
+      "text": "// client B performs a request to client A. If both clients stop processing further",
+      "marker": "rpc.rs:L957:C009",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 958,
+      "text": "// messages until their respective request completes, they won't have a chance to",
+      "marker": "rpc.rs:L958:C010",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 959,
+      "text": "// respond to the other client's request and cause a deadlock.",
+      "marker": "rpc.rs:L959:C011",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 960,
+      "text": "//",
+      "marker": "rpc.rs:L960:C012",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 961,
+      "text": "// This arrangement ensures we will attempt to process earlier messages first, but fall",
+      "marker": "rpc.rs:L961:C013",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 962,
+      "text": "// back to processing messages arrived later in the spirit of making progress.",
+      "marker": "rpc.rs:L962:C014",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 974,
+      "text": "// Cache the concurrent_handlers here, so that we know what the",
+      "marker": "rpc.rs:L974:C015",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 975,
+      "text": "// queue looks like as each handler starts",
+      "marker": "rpc.rs:L975:C016",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 993,
+      "text": "// note: we copy all the fields from the parent span so we can query them in the logs.",
+      "marker": "rpc.rs:L993:C017",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 994,
+      "text": "// (https://github.com/tokio-rs/tracing/issues/2670).",
+      "marker": "rpc.rs:L994:C018",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1272,
+      "text": "// Acquire connection guard before WebSocket upgrade",
+      "marker": "rpc.rs:L1272:C019",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1390,
+      "text": "/// Acknowledges a ping from a client, used to keep the connection alive.",
+      "marker": "rpc.rs:L1390:C020",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1400,
+      "text": "/// Creates a new room for calling (outside of channels)",
+      "marker": "rpc.rs:L1400:C021",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1438,
+      "text": "/// Join a room from an invitation. Equivalent to joining a channel if there is one.",
+      "marker": "rpc.rs:L1438:C022",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1505,
+      "text": "/// Rejoin room is used to reconnect to a room after connection errors.",
+      "marker": "rpc.rs:L1505:C023",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1619,
+      "text": "// Stream this worktree's entries.",
+      "marker": "rpc.rs:L1619:C024",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1626,
+      "text": "// todo(collab): Get this field from database",
+      "marker": "rpc.rs:L1626:C025",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1639,
+      "text": "// Stream this worktree's diagnostics.",
+      "marker": "rpc.rs:L1639:C026",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1686,
+      "text": "/// leave room disconnects from the room.",
+      "marker": "rpc.rs:L1686:C027",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1697,
+      "text": "/// Updates the permissions of someone else in the room.",
+      "marker": "rpc.rs:L1697:C028",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1745,
+      "text": "/// Call someone else into the current room",
+      "marker": "rpc.rs:L1745:C029",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1814,
+      "text": "/// Cancel an outgoing call.",
+      "marker": "rpc.rs:L1814:C030",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1852,
+      "text": "/// Decline an incoming call.",
+      "marker": "rpc.rs:L1852:C031",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1884,
+      "text": "/// Updates other participants in the room with your current location.",
+      "marker": "rpc.rs:L1884:C032",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1903,
+      "text": "/// Share a project into the room.",
+      "marker": "rpc.rs:L1903:C033",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1929,
+      "text": "/// Unshare a project from the room.",
+      "marker": "rpc.rs:L1929:C034",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1973,
+      "text": "/// Join someone elses shared project.",
+      "marker": "rpc.rs:L1973:C035",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2036,
+      "text": "// todo(collab): Get this field from database",
+      "marker": "rpc.rs:L2036:C036",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2063,
+      "text": "// First, we send the metadata associated with each worktree.",
+      "marker": "rpc.rs:L2063:C037",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2083,
+      "text": "// Stream this worktree's entries.",
+      "marker": "rpc.rs:L2083:C038",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2090,
+      "text": "// todo(collab): Get this field from database",
+      "marker": "rpc.rs:L2090:C039",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2103,
+      "text": "// Stream this worktree's diagnostics.",
+      "marker": "rpc.rs:L2103:C040",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2155,
+      "text": "/// Leave someone elses shared project.",
+      "marker": "rpc.rs:L2155:C041",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2175,
+      "text": "/// Updates other participants with changes to the project",
+      "marker": "rpc.rs:L2175:C042",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2204,
+      "text": "/// Updates other participants with changes to the worktree",
+      "marker": "rpc.rs:L2204:C043",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2277,
+      "text": "/// Updates other participants with changes to the diagnostics",
+      "marker": "rpc.rs:L2277:C044",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2301,
+      "text": "/// Updates other participants with changes to the worktree settings",
+      "marker": "rpc.rs:L2301:C045",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2325,
+      "text": "/// Notify other participants that a language server has started.",
+      "marker": "rpc.rs:L2325:C046",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2348,
+      "text": "/// Notify other participants that a language server has changed.",
+      "marker": "rpc.rs:L2348:C047",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2378,
+      "text": "/// forward a project request to the host. These requests should be read only",
+      "marker": "rpc.rs:L2378:C048",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2379,
+      "text": "/// as guests are allowed to send them.",
+      "marker": "rpc.rs:L2379:C049",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2399,
+      "text": "/// forward a project stream request to the host. These requests should be read only",
+      "marker": "rpc.rs:L2399:C050",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2400,
+      "text": "/// as guests are allowed to send them.",
+      "marker": "rpc.rs:L2400:C051",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2425,
+      "text": "/// forward a project request to the host. These requests are disallowed",
+      "marker": "rpc.rs:L2425:C052",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2426,
+      "text": "/// for guests.",
+      "marker": "rpc.rs:L2426:C053",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2516,
+      "text": "/// Notify other participants that a new buffer has been created",
+      "marker": "rpc.rs:L2516:C054",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2536,
+      "text": "/// Notify other participants that a new image has been created",
+      "marker": "rpc.rs:L2536:C055",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2556,
+      "text": "/// Notify other participants that a buffer has been updated. This is",
+      "marker": "rpc.rs:L2556:C056",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2557,
+      "text": "/// allowed for guests as long as the update is limited to selections.",
+      "marker": "rpc.rs:L2557:C057",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2617,
+      "text": "/// Notify other participants that a project has been updated.",
+      "marker": "rpc.rs:L2617:C058",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2641,
+      "text": "/// Start following another user in a call.",
+      "marker": "rpc.rs:L2641:C059",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2673,
+      "text": "/// Stop following another user in a call.",
+      "marker": "rpc.rs:L2673:C060",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2702,
+      "text": "/// Notify everyone following you of your current location.",
+      "marker": "rpc.rs:L2702:C061",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2718,
+      "text": "// For now, don't send view update messages back to that view's current leader.",
+      "marker": "rpc.rs:L2718:C062",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2734,
+      "text": "/// Get public data about users.",
+      "marker": "rpc.rs:L2734:C063",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2764,
+      "text": "/// Search for users (to invite) buy Github login",
+      "marker": "rpc.rs:L2764:C064",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2803,
+      "text": "/// Send a contact request to another user.",
+      "marker": "rpc.rs:L2803:C065",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2821,
+      "text": "// Update outgoing contact requests of requester",
+      "marker": "rpc.rs:L2821:C066",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2832,
+      "text": "// Update incoming contact requests of responder",
+      "marker": "rpc.rs:L2832:C067",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2850,
+      "text": "/// Accept or decline a contact request",
+      "marker": "rpc.rs:L2850:C068",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2872,
+      "text": "// Update responder with new contact",
+      "marker": "rpc.rs:L2872:C069",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2886,
+      "text": "// Update requester with new contact",
+      "marker": "rpc.rs:L2886:C070",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2908,
+      "text": "/// Remove a contact.",
+      "marker": "rpc.rs:L2908:C071",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2921,
+      "text": "// Update outgoing contact requests of requester",
+      "marker": "rpc.rs:L2921:C072",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2934,
+      "text": "// Update incoming contact requests of responder",
+      "marker": "rpc.rs:L2934:C073",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2984,
+      "text": "/// Creates a new channel.",
+      "marker": "rpc.rs:L2984:C074",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3039,
+      "text": "/// Delete a channel",
+      "marker": "rpc.rs:L3039:C075",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3053,
+      "text": "// Notify members of removed channels",
+      "marker": "rpc.rs:L3053:C076",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3067,
+      "text": "/// Invite someone to join a channel.",
+      "marker": "rpc.rs:L3067:C077",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3104,
+      "text": "/// remove someone from a channel",
+      "marker": "rpc.rs:L3104:C078",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3146,
+      "text": "/// Toggle the channel between public and private.",
+      "marker": "rpc.rs:L3146:C079",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3147,
+      "text": "/// Care is taken to maintain the invariant that public channels only descend from public channels,",
+      "marker": "rpc.rs:L3147:C080",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3148,
+      "text": "/// (though members-only channels can appear at any point in the hierarchy).",
+      "marker": "rpc.rs:L3148:C081",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3193,
+      "text": "/// Alter the role for a user in the channel.",
+      "marker": "rpc.rs:L3193:C082",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3241,
+      "text": "/// Change the name of a channel",
+      "marker": "rpc.rs:L3241:C083",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3273,
+      "text": "/// Move a channel to a new parent.",
+      "marker": "rpc.rs:L3273:C084",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3361,
+      "text": "/// Get the list of channel members",
+      "marker": "rpc.rs:L3361:C085",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3388,
+      "text": "/// Accept or decline a channel invitation.",
+      "marker": "rpc.rs:L3388:C086",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3429,
+      "text": "/// Join the channels' room",
+      "marker": "rpc.rs:L3429:C087",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3460,
+      "text": "// If zed quits without leaving the room, and the user re-opens zed before the",
+      "marker": "rpc.rs:L3460:C088",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3461,
+      "text": "// RECONNECT_TIMEOUT, we need to make sure that we kick the user out of the previous",
+      "marker": "rpc.rs:L3461:C089",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3462,
+      "text": "// room they were in.",
+      "marker": "rpc.rs:L3462:C090",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3547,
+      "text": "/// Start editing the channel notes",
+      "marker": "rpc.rs:L3547:C091",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3579,
+      "text": "/// Edit the channel notes",
+      "marker": "rpc.rs:L3579:C092",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3630,
+      "text": "/// Rejoin the channel notes after a connection blip",
+      "marker": "rpc.rs:L3630:C093",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3665,
+      "text": "/// Stop editing the channel notes",
+      "marker": "rpc.rs:L3665:C094",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3727,
+      "text": "/// Send a message to the channel",
+      "marker": "rpc.rs:L3727:C095",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3736,
+      "text": "/// Delete a channel message",
+      "marker": "rpc.rs:L3736:C096",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3753,
+      "text": "/// Mark a channel message as read",
+      "marker": "rpc.rs:L3753:C097",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3761,
+      "text": "/// Mark a buffer version as synced",
+      "marker": "rpc.rs:L3761:C098",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3780,
+      "text": "/// Start receiving chat updates for a channel",
+      "marker": "rpc.rs:L3780:C099",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3789,
+      "text": "/// Stop receiving chat updates for a channel",
+      "marker": "rpc.rs:L3789:C100",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3797,
+      "text": "/// Retrieve the chat history for a channel",
+      "marker": "rpc.rs:L3797:C101",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3806,
+      "text": "/// Retrieve specific chat messages",
+      "marker": "rpc.rs:L3806:C102",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3815,
+      "text": "/// Retrieve the current users notifications",
+      "marker": "rpc.rs:L3815:C103",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3837,
+      "text": "/// Mark notifications as read",
+      "marker": "rpc.rs:L3837:C104",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3869,
+      "text": "// We should never receive a frame while reading the message, according",
+      "marker": "rpc.rs:L3869:C105",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3870,
+      "text": "// to the `tungstenite` maintainers:",
+      "marker": "rpc.rs:L3870:C106",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3871,
+      "text": "//",
+      "marker": "rpc.rs:L3871:C107",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3872,
+      "text": "// > It cannot occur when you read messages from the WebSocket, but it",
+      "marker": "rpc.rs:L3872:C108",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3873,
+      "text": "// > can be used when you want to send the raw frames (e.g. you want to",
+      "marker": "rpc.rs:L3873:C109",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3874,
+      "text": "// > send the frames to the WebSocket without composing the full message first).",
+      "marker": "rpc.rs:L3874:C110",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3875,
+      "text": "// >",
+      "marker": "rpc.rs:L3875:C111",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 3876,
+      "text": "// > — https://github.com/snapview/tungstenite-rs/issues/268",
+      "marker": "rpc.rs:L3876:C112",
+      "v_files": [
+        "collabrpc/source_comments.v"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+module main
+import gpuiplatform
+fn consume(value gpuiplatform.ActivityGuard) { _ = &value }
+fn main() {
+ guard:=gpuiplatform.activity_guard_noop()
+ consume(guard)
+ consume(guard) // rejected here
+}

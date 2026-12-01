@@ -1,0 +1,4551 @@
+{
+  "file": "crates/gpui/src/app.rs",
+  "production_last_line": 4044,
+  "functions": [
+    {
+      "rust_owner": "impl std::fmt::Display for AppBorrowError",
+      "rust_name": "fmt",
+      "source_line": 97,
+      "end_line": 114,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for AppBorrowError",
+      "rust_name": "fmt",
+      "source_line": 118,
+      "end_line": 120,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AppCell",
+      "rust_name": "borrow",
+      "source_line": 128,
+      "end_line": 151,
+      "test_only": false,
+      "body_comments": [
+        "// Keep the first origin across overlapping shared borrows. The old",
+        "// origin may remain after release; the next group replaces it."
+      ]
+    },
+    {
+      "rust_owner": "impl AppCell",
+      "rust_name": "borrow_mut",
+      "source_line": 155,
+      "end_line": 157,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AppCell",
+      "rust_name": "try_borrow_mut",
+      "source_line": 161,
+      "end_line": 180,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Drop for AppRef<'_>",
+      "rust_name": "drop",
+      "source_line": 188,
+      "end_line": 193,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Drop for AppRefMut<'_>",
+      "rust_name": "drop",
+      "source_line": 201,
+      "end_line": 206,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ApplicationHandle",
+      "rust_name": "update",
+      "source_line": 223,
+      "end_line": 229,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ApplicationHandle",
+      "rust_name": "to_async",
+      "source_line": 231,
+      "end_line": 235,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Application",
+      "rust_name": "with_platform",
+      "source_line": 241,
+      "end_line": 248,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Application",
+      "rust_name": "new_inaccessible",
+      "source_line": 250,
+      "end_line": 263,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Application",
+      "rust_name": "with_assets",
+      "source_line": 265,
+      "end_line": 273,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Application",
+      "rust_name": "with_restart_arguments",
+      "source_line": 275,
+      "end_line": 279,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Application",
+      "rust_name": "with_http_client",
+      "source_line": 281,
+      "end_line": 287,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Application",
+      "rust_name": "with_quit_mode",
+      "source_line": 289,
+      "end_line": 294,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Application",
+      "rust_name": "with_windowing",
+      "source_line": 296,
+      "end_line": 305,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Application",
+      "rust_name": "run",
+      "source_line": 307,
+      "end_line": 329,
+      "test_only": false,
+      "body_comments": [
+        "// Some platforms only connect to their display server in `run`."
+      ]
+    },
+    {
+      "rust_owner": "impl Application",
+      "rust_name": "run_embedded",
+      "source_line": 331,
+      "end_line": 355,
+      "test_only": false,
+      "body_comments": [
+        "// Some platforms only connect to their display server in `run`."
+      ]
+    },
+    {
+      "rust_owner": "impl Application",
+      "rust_name": "on_open_urls",
+      "source_line": 357,
+      "end_line": 365,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Application",
+      "rust_name": "on_reopen",
+      "source_line": 367,
+      "end_line": 380,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Application",
+      "rust_name": "background_executor",
+      "source_line": 382,
+      "end_line": 385,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Application",
+      "rust_name": "foreground_executor",
+      "source_line": 387,
+      "end_line": 390,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Application",
+      "rust_name": "text_system",
+      "source_line": 392,
+      "end_line": 395,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Application",
+      "rust_name": "path_for_auxiliary_executable",
+      "source_line": 397,
+      "end_line": 400,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DisplayState",
+      "rust_name": "changes_from",
+      "source_line": 415,
+      "end_line": 423,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_displays",
+      "source_line": 426,
+      "end_line": 438,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "display_events",
+      "source_line": 440,
+      "end_line": 457,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MissingGlyphCallbackSlot",
+      "rust_name": "replace",
+      "source_line": 478,
+      "end_line": 485,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MissingGlyphCallbackSlot",
+      "rust_name": "invoke",
+      "source_line": 487,
+      "end_line": 510,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl MissingGlyphCallbackSlot",
+      "rust_name": "remove",
+      "source_line": 512,
+      "end_line": 521,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SystemWindowTab",
+      "rust_name": "new",
+      "source_line": 562,
+      "end_line": 570,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SystemWindowTabController",
+      "rust_name": "new",
+      "source_line": 583,
+      "end_line": 589,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SystemWindowTabController",
+      "rust_name": "init",
+      "source_line": 591,
+      "end_line": 594,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SystemWindowTabController",
+      "rust_name": "tab_groups",
+      "source_line": 596,
+      "end_line": 599,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SystemWindowTabController",
+      "rust_name": "get_next_tab_group_window",
+      "source_line": 601,
+      "end_line": 624,
+      "test_only": false,
+      "body_comments": [
+        "// TODO: `.keys()` returns arbitrary order, what does \"next\" mean?"
+      ]
+    },
+    {
+      "rust_owner": "impl SystemWindowTabController",
+      "rust_name": "get_prev_tab_group_window",
+      "source_line": 626,
+      "end_line": 653,
+      "test_only": false,
+      "body_comments": [
+        "// TODO: `.keys()` returns arbitrary order, what does \"previous\" mean?"
+      ]
+    },
+    {
+      "rust_owner": "impl SystemWindowTabController",
+      "rust_name": "tabs",
+      "source_line": 655,
+      "end_line": 660,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SystemWindowTabController",
+      "rust_name": "init_visible",
+      "source_line": 662,
+      "end_line": 668,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SystemWindowTabController",
+      "rust_name": "is_visible",
+      "source_line": 670,
+      "end_line": 673,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SystemWindowTabController",
+      "rust_name": "set_visible",
+      "source_line": 675,
+      "end_line": 679,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SystemWindowTabController",
+      "rust_name": "update_last_active",
+      "source_line": 681,
+      "end_line": 691,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SystemWindowTabController",
+      "rust_name": "update_tab_position",
+      "source_line": 693,
+      "end_line": 705,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SystemWindowTabController",
+      "rust_name": "update_tab_title",
+      "source_line": 707,
+      "end_line": 729,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SystemWindowTabController",
+      "rust_name": "add_tab",
+      "source_line": 731,
+      "end_line": 762,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SystemWindowTabController",
+      "rust_name": "remove_tab",
+      "source_line": 764,
+      "end_line": 777,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SystemWindowTabController",
+      "rust_name": "move_tab_to_new_window",
+      "source_line": 779,
+      "end_line": 788,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SystemWindowTabController",
+      "rust_name": "merge_all_windows",
+      "source_line": 790,
+      "end_line": 806,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SystemWindowTabController",
+      "rust_name": "select_next_tab",
+      "source_line": 808,
+      "end_line": 821,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SystemWindowTabController",
+      "rust_name": "select_previous_tab",
+      "source_line": 823,
+      "end_line": 840,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GpuiMode",
+      "rust_name": "test",
+      "source_line": 853,
+      "end_line": 857,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl GpuiMode",
+      "rust_name": "skip_drawing",
+      "source_line": 860,
+      "end_line": 866,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "new_app",
+      "source_line": 1003,
+      "end_line": 1245,
+      "test_only": false,
+      "body_comments": [
+        "// Quit was requested while the AppCell was borrowed, so we can't shut down synchronously.",
+        "// The platform decides how to proceed."
+      ]
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "ref_counts_drop_handle",
+      "source_line": 1248,
+      "end_line": 1250,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "leak_detector_snapshot",
+      "source_line": 1258,
+      "end_line": 1260,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "assert_no_new_leaks",
+      "source_line": 1274,
+      "end_line": 1276,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "leak_detector_snapshot",
+      "source_line": 1280,
+      "end_line": 1282,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "assert_no_new_leaks",
+      "source_line": 1287,
+      "end_line": 1287,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "shutdown",
+      "source_line": 1289,
+      "end_line": 1339,
+      "test_only": false,
+      "body_comments": [
+        "// Requested first so the final hang poll overlaps with the quit",
+        "// handlers. It's awaited alongside them, within `SHUTDOWN_TIMEOUT`."
+      ]
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "keyboard_layout",
+      "source_line": 1341,
+      "end_line": 1344,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "keyboard_mapper",
+      "source_line": 1346,
+      "end_line": 1349,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "on_keyboard_layout_change",
+      "source_line": 1351,
+      "end_line": 1360,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "on_text_scale_factor_change",
+      "source_line": 1362,
+      "end_line": 1371,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "quit",
+      "source_line": 1373,
+      "end_line": 1376,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "request_windowing",
+      "source_line": 1378,
+      "end_line": 1398,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "graphical_environment",
+      "source_line": 1400,
+      "end_line": 1411,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "cursor_hide_mode",
+      "source_line": 1413,
+      "end_line": 1417,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "set_cursor_hide_mode",
+      "source_line": 1419,
+      "end_line": 1423,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "is_cursor_visible",
+      "source_line": 1425,
+      "end_line": 1432,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "reduce_motion",
+      "source_line": 1434,
+      "end_line": 1438,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "set_reduce_motion",
+      "source_line": 1440,
+      "end_line": 1447,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "refresh_windows",
+      "source_line": 1449,
+      "end_line": 1453,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "is_read_without_view",
+      "source_line": 1455,
+      "end_line": 1473,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "update",
+      "source_line": 1476,
+      "end_line": 1481,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "start_update",
+      "source_line": 1483,
+      "end_line": 1485,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "finish_update",
+      "source_line": 1488,
+      "end_line": 1493,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "observe",
+      "source_line": 1495,
+      "end_line": 1508,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "detect_accessed_entities",
+      "source_line": 1510,
+      "end_line": 1517,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "record_entities_accessed",
+      "source_line": 1519,
+      "end_line": 1546,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "new_observer",
+      "source_line": 1548,
+      "end_line": 1552,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "observe_internal",
+      "source_line": 1554,
+      "end_line": 1574,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "subscribe",
+      "source_line": 1576,
+      "end_line": 1591,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "new_subscription",
+      "source_line": 1593,
+      "end_line": 1601,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "subscribe_internal",
+      "source_line": 1602,
+      "end_line": 1627,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "windows",
+      "source_line": 1629,
+      "end_line": 1637,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "window_stack",
+      "source_line": 1639,
+      "end_line": 1646,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "active_window",
+      "source_line": 1648,
+      "end_line": 1651,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "active_display",
+      "source_line": 1653,
+      "end_line": 1657,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "active_window_placement",
+      "source_line": 1659,
+      "end_line": 1673,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "sync_window_update_entry",
+      "source_line": 1675,
+      "end_line": 1685,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "open_window",
+      "source_line": 1687,
+      "end_line": 1727,
+      "test_only": false,
+      "body_comments": [
+        "// allow a window to draw at least once before returning",
+        "// this didn't cause any issues on non windows platforms as it seems we always won the race to on_request_frame",
+        "// on windows we quite frequently lose the race and return a window that has never rendered, which leads to a crash",
+        "// where DispatchTree::root_node_id asserts on empty nodes"
+      ]
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "activate",
+      "source_line": 1729,
+      "end_line": 1732,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "hide",
+      "source_line": 1734,
+      "end_line": 1737,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "hide_other_apps",
+      "source_line": 1739,
+      "end_line": 1742,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "unhide_other_apps",
+      "source_line": 1744,
+      "end_line": 1747,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "displays",
+      "source_line": 1749,
+      "end_line": 1752,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "primary_display",
+      "source_line": 1754,
+      "end_line": 1757,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "is_screen_capture_supported",
+      "source_line": 1759,
+      "end_line": 1762,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "screen_capture_sources",
+      "source_line": 1764,
+      "end_line": 1769,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "find_display",
+      "source_line": 1771,
+      "end_line": 1777,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "debug_state",
+      "source_line": 1779,
+      "end_line": 1837,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "thermal_state",
+      "source_line": 1839,
+      "end_line": 1842,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "prevent_idle_sleep",
+      "source_line": 1844,
+      "end_line": 1847,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "on_thermal_state_change",
+      "source_line": 1849,
+      "end_line": 1858,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "on_system_sleep",
+      "source_line": 1860,
+      "end_line": 1872,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "displays_changed",
+      "source_line": 1874,
+      "end_line": 1896,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "knows_display",
+      "source_line": 1898,
+      "end_line": 1900,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "display_refresh_interval",
+      "source_line": 1902,
+      "end_line": 1906,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "observe_displays",
+      "source_line": 1908,
+      "end_line": 1918,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "on_system_wake",
+      "source_line": 1920,
+      "end_line": 1929,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "on_app_lifecycle",
+      "source_line": 1931,
+      "end_line": 1947,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "on_memory_warning",
+      "source_line": 1949,
+      "end_line": 1956,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "window_appearance",
+      "source_line": 1958,
+      "end_line": 1961,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "set_window_appearance",
+      "source_line": 1963,
+      "end_line": 1975,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "button_layout",
+      "source_line": 1977,
+      "end_line": 1980,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "text_scale_factor",
+      "source_line": 1982,
+      "end_line": 1985,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "read_from_clipboard",
+      "source_line": 1987,
+      "end_line": 1990,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "read_from_clipboard_async",
+      "source_line": 1992,
+      "end_line": 2003,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "set_text_rendering_mode",
+      "source_line": 2005,
+      "end_line": 2008,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "text_rendering_mode",
+      "source_line": 2010,
+      "end_line": 2013,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "power_mode",
+      "source_line": 2015,
+      "end_line": 2019,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "write_to_clipboard",
+      "source_line": 2021,
+      "end_line": 2024,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "read_from_primary",
+      "source_line": 2029,
+      "end_line": 2031,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "write_to_primary",
+      "source_line": 2036,
+      "end_line": 2038,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "read_from_find_pasteboard",
+      "source_line": 2046,
+      "end_line": 2048,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "write_to_find_pasteboard",
+      "source_line": 2056,
+      "end_line": 2058,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "write_credentials",
+      "source_line": 2060,
+      "end_line": 2068,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "write_credentials_if_not_exists",
+      "source_line": 2078,
+      "end_line": 2086,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "read_credentials",
+      "source_line": 2088,
+      "end_line": 2091,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "delete_credentials",
+      "source_line": 2093,
+      "end_line": 2096,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "open_url",
+      "source_line": 2098,
+      "end_line": 2101,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "register_url_scheme",
+      "source_line": 2103,
+      "end_line": 2111,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "set_app_identity",
+      "source_line": 2113,
+      "end_line": 2121,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "show_system_notification",
+      "source_line": 2123,
+      "end_line": 2131,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "dismiss_system_notification",
+      "source_line": 2133,
+      "end_line": 2142,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "on_system_notification_response",
+      "source_line": 2144,
+      "end_line": 2158,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "app_path",
+      "source_line": 2160,
+      "end_line": 2165,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "compositor_name",
+      "source_line": 2167,
+      "end_line": 2172,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "platform_info",
+      "source_line": 2174,
+      "end_line": 2177,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "path_for_auxiliary_executable",
+      "source_line": 2179,
+      "end_line": 2182,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "prompt_for_paths",
+      "source_line": 2184,
+      "end_line": 2194,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "prompt_for_new_path",
+      "source_line": 2196,
+      "end_line": 2208,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "reveal_path",
+      "source_line": 2210,
+      "end_line": 2213,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "open_with_system",
+      "source_line": 2215,
+      "end_line": 2218,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "should_auto_hide_scrollbars",
+      "source_line": 2220,
+      "end_line": 2223,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "restart",
+      "source_line": 2225,
+      "end_line": 2234,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "set_restart_path",
+      "source_line": 2236,
+      "end_line": 2239,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "http_client",
+      "source_line": 2241,
+      "end_line": 2244,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "set_http_client",
+      "source_line": 2246,
+      "end_line": 2249,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "set_quit_mode",
+      "source_line": 2251,
+      "end_line": 2255,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "set_activation_policy",
+      "source_line": 2257,
+      "end_line": 2267,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "svg_renderer",
+      "source_line": 2269,
+      "end_line": 2272,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "push_effect",
+      "source_line": 2274,
+      "end_line": 2290,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "flush_effects",
+      "source_line": 2292,
+      "end_line": 2362,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "release_dropped_entities",
+      "source_line": 2364,
+      "end_line": 2384,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "release_dropped_focus_handles",
+      "source_line": 2386,
+      "end_line": 2418,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "apply_notify_effect",
+      "source_line": 2420,
+      "end_line": 2426,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "apply_emit_effect",
+      "source_line": 2428,
+      "end_line": 2438,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "apply_refresh_effect",
+      "source_line": 2440,
+      "end_line": 2447,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "apply_notify_global_observers_effect",
+      "source_line": 2449,
+      "end_line": 2454,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "apply_defer_effect",
+      "source_line": 2456,
+      "end_line": 2458,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "apply_entity_created_effect",
+      "source_line": 2460,
+      "end_line": 2485,
+      "test_only": false,
+      "body_comments": [
+        "// Seed the entity's current window from its creation context so",
+        "// `with_window` resolves correctly before the entity has ever been",
+        "// rendered."
+      ]
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "with_window",
+      "source_line": 2493,
+      "end_line": 2501,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "ensure_window",
+      "source_line": 2503,
+      "end_line": 2507,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "update_window_id",
+      "source_line": 2510,
+      "end_line": 2525,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "to_async",
+      "source_line": 2527,
+      "end_line": 2535,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "background_executor",
+      "source_line": 2537,
+      "end_line": 2540,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "is_test",
+      "source_line": 2542,
+      "end_line": 2546,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "foreground_executor",
+      "source_line": 2548,
+      "end_line": 2554,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "foreground_journal",
+      "source_line": 2559,
+      "end_line": 2561,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "start_hang_monitor",
+      "source_line": 2580,
+      "end_line": 2600,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "spawn",
+      "source_line": 2606,
+      "end_line": 2615,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "spawn_with_priority",
+      "source_line": 2617,
+      "end_line": 2633,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "defer",
+      "source_line": 2635,
+      "end_line": 2641,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "asset_source",
+      "source_line": 2643,
+      "end_line": 2646,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "text_system",
+      "source_line": 2648,
+      "end_line": 2651,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "on_missing_glyphs",
+      "source_line": 2653,
+      "end_line": 2687,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "has_global",
+      "source_line": 2689,
+      "end_line": 2692,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "global",
+      "source_line": 2696,
+      "end_line": 2701,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "try_global",
+      "source_line": 2703,
+      "end_line": 2708,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "global_mut",
+      "source_line": 2712,
+      "end_line": 2719,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "default_global",
+      "source_line": 2721,
+      "end_line": 2731,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "set_global",
+      "source_line": 2733,
+      "end_line": 2738,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "clear_globals",
+      "source_line": 2742,
+      "end_line": 2744,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "remove_global",
+      "source_line": 2746,
+      "end_line": 2756,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "observe_global",
+      "source_line": 2758,
+      "end_line": 2772,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "lease_global",
+      "source_line": 2776,
+      "end_line": 2783,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "end_global_lease",
+      "source_line": 2785,
+      "end_line": 2791,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "new_entity_observer",
+      "source_line": 2793,
+      "end_line": 2799,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "observe_new",
+      "source_line": 2801,
+      "end_line": 2820,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "observe_release",
+      "source_line": 2822,
+      "end_line": 2839,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "observe_release_in",
+      "source_line": 2841,
+      "end_line": 2856,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "observe_keystrokes",
+      "source_line": 2858,
+      "end_line": 2871,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "intercept_keystrokes",
+      "source_line": 2873,
+      "end_line": 2886,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "bind_keys",
+      "source_line": 2888,
+      "end_line": 2892,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "clear_key_bindings",
+      "source_line": 2894,
+      "end_line": 2898,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "key_bindings",
+      "source_line": 2900,
+      "end_line": 2903,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "on_action",
+      "source_line": 2905,
+      "end_line": 2922,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "stop_propagation",
+      "source_line": 2924,
+      "end_line": 2930,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "propagate",
+      "source_line": 2932,
+      "end_line": 2938,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "build_action",
+      "source_line": 2940,
+      "end_line": 2947,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "all_action_names",
+      "source_line": 2949,
+      "end_line": 2953,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "all_bindings_for_input",
+      "source_line": 2955,
+      "end_line": 2960,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "action_schemas",
+      "source_line": 2962,
+      "end_line": 2968,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "action_schema_by_name",
+      "source_line": 2970,
+      "end_line": 2980,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "deprecated_actions_to_preferred_actions",
+      "source_line": 2982,
+      "end_line": 2985,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "action_deprecation_messages",
+      "source_line": 2987,
+      "end_line": 2990,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "action_documentation",
+      "source_line": 2992,
+      "end_line": 2995,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "on_app_quit",
+      "source_line": 2997,
+      "end_line": 3010,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "on_app_restart",
+      "source_line": 3012,
+      "end_line": 3020,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "on_window_closed",
+      "source_line": 3022,
+      "end_line": 3029,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "clear_pending_keystrokes",
+      "source_line": 3031,
+      "end_line": 3039,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "is_action_available",
+      "source_line": 3041,
+      "end_line": 3056,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "set_menus",
+      "source_line": 3058,
+      "end_line": 3062,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "get_menus",
+      "source_line": 3064,
+      "end_line": 3067,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "set_dock_menu",
+      "source_line": 3069,
+      "end_line": 3072,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "perform_dock_menu_action",
+      "source_line": 3074,
+      "end_line": 3077,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "add_recent_document",
+      "source_line": 3079,
+      "end_line": 3085,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "update_jump_list",
+      "source_line": 3087,
+      "end_line": 3095,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "dispatch_action",
+      "source_line": 3097,
+      "end_line": 3109,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "dispatch_global_action",
+      "source_line": 3111,
+      "end_line": 3156,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "has_active_drag",
+      "source_line": 3158,
+      "end_line": 3161,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "active_drag_cursor_style",
+      "source_line": 3163,
+      "end_line": 3166,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "stop_active_drag",
+      "source_line": 3168,
+      "end_line": 3183,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "hand_active_drag_to_platform",
+      "source_line": 3185,
+      "end_line": 3194,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "restore_platform_drag",
+      "source_line": 3196,
+      "end_line": 3213,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "hand_restored_drag_to_platform",
+      "source_line": 3215,
+      "end_line": 3227,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "end_platform_drag",
+      "source_line": 3229,
+      "end_line": 3240,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "set_active_drag_cursor_style",
+      "source_line": 3242,
+      "end_line": 3255,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "set_prompt_builder",
+      "source_line": 3257,
+      "end_line": 3273,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "reset_prompt_builder",
+      "source_line": 3275,
+      "end_line": 3278,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "remove_asset",
+      "source_line": 3280,
+      "end_line": 3284,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "has_asset",
+      "source_line": 3289,
+      "end_line": 3292,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "fetch_asset",
+      "source_line": 3294,
+      "end_line": 3300,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "asset_entry",
+      "source_line": 3302,
+      "end_line": 3313,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "focus_handle",
+      "source_line": 3318,
+      "end_line": 3320,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "notify",
+      "source_line": 3322,
+      "end_line": 3357,
+      "test_only": false,
+      "body_comments": [
+        "// `window_invalidators_by_entity` is monotonic, so an entry alone",
+        "// doesn't mean the window is currently rendering the entity. Filter",
+        "// through `tracked_entities` to keep invalidation tight to windows",
+        "// that actually display this entity right now."
+      ]
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "get_name",
+      "source_line": 3361,
+      "end_line": 3363,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "can_select_mixed_files_and_dirs",
+      "source_line": 3365,
+      "end_line": 3368,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "drop_image",
+      "source_line": 3370,
+      "end_line": 3384,
+      "test_only": false,
+      "body_comments": [
+        "// remove the texture from all other windows",
+        "// remove the texture from the current window"
+      ]
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "set_inspector_renderer",
+      "source_line": 3388,
+      "end_line": 3390,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "register_inspector_element",
+      "source_line": 3394,
+      "end_line": 3401,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "init_colors",
+      "source_line": 3403,
+      "end_line": 3408,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "update_window_erased",
+      "source_line": 3411,
+      "end_line": 3473,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "trail",
+      "source_line": 3430,
+      "end_line": 3468,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "update_entity_erased",
+      "source_line": 3476,
+      "end_line": 3487,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl App",
+      "rust_name": "prepare_spawn",
+      "source_line": 3491,
+      "end_line": 3496,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AppContext for App",
+      "rust_name": "new",
+      "source_line": 3500,
+      "end_line": 3518,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AppContext for App",
+      "rust_name": "reserve_entity",
+      "source_line": 3520,
+      "end_line": 3522,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AppContext for App",
+      "rust_name": "insert_entity",
+      "source_line": 3524,
+      "end_line": 3534,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AppContext for App",
+      "rust_name": "update_entity",
+      "source_line": 3539,
+      "end_line": 3554,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AppContext for App",
+      "rust_name": "as_mut",
+      "source_line": 3556,
+      "end_line": 3561,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AppContext for App",
+      "rust_name": "read_entity",
+      "source_line": 3564,
+      "end_line": 3570,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AppContext for App",
+      "rust_name": "update_window",
+      "source_line": 3572,
+      "end_line": 3577,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AppContext for App",
+      "rust_name": "with_window",
+      "source_line": 3579,
+      "end_line": 3585,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AppContext for App",
+      "rust_name": "read_window",
+      "source_line": 3587,
+      "end_line": 3608,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AppContext for App",
+      "rust_name": "background_spawn",
+      "source_line": 3610,
+      "end_line": 3615,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AppContext for App",
+      "rust_name": "read_global",
+      "source_line": 3617,
+      "end_line": 3623,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl std::fmt::Debug for Effect",
+      "rust_name": "fmt",
+      "source_line": 3651,
+      "end_line": 3662,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<G: Global> GlobalLease<G>",
+      "rust_name": "new",
+      "source_line": 3672,
+      "end_line": 3677,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<G: Global> Deref for GlobalLease<G>",
+      "rust_name": "deref",
+      "source_line": 3683,
+      "end_line": 3685,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<G: Global> DerefMut for GlobalLease<G>",
+      "rust_name": "deref_mut",
+      "source_line": 3689,
+      "end_line": 3691,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HttpClient for NullHttpClient",
+      "rust_name": "send",
+      "source_line": 3770,
+      "end_line": 3781,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HttpClient for NullHttpClient",
+      "rust_name": "user_agent",
+      "source_line": 3783,
+      "end_line": 3785,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl HttpClient for NullHttpClient",
+      "rust_name": "proxy",
+      "source_line": 3787,
+      "end_line": 3789,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a, T: 'static> GpuiBorrow<'a, T>",
+      "rust_name": "new",
+      "source_line": 3798,
+      "end_line": 3808,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a, T: 'static> std::borrow::Borrow<T> for GpuiBorrow<'a, T>",
+      "rust_name": "borrow",
+      "source_line": 3812,
+      "end_line": 3814,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a, T: 'static> std::borrow::BorrowMut<T> for GpuiBorrow<'a, T>",
+      "rust_name": "borrow_mut",
+      "source_line": 3818,
+      "end_line": 3820,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a, T: 'static> std::ops::Deref for GpuiBorrow<'a, T>",
+      "rust_name": "deref",
+      "source_line": 3826,
+      "end_line": 3828,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a, T: 'static> std::ops::DerefMut for GpuiBorrow<'a, T>",
+      "rust_name": "deref_mut",
+      "source_line": 3832,
+      "end_line": 3834,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// The duration for which native applications wait for futures returned from",
+      "line": 78
+    },
+    {
+      "text": "/// [Context::on_app_quit] before fully quitting.",
+      "line": 79
+    },
+    {
+      "text": "/// Temporary(?) wrapper around [`RefCell<App>`] to help us debug any double borrows.",
+      "line": 82
+    },
+    {
+      "text": "/// Strongly consider removing after stabilization.",
+      "line": 83
+    },
+    {
+      "text": "// Keep the first origin across overlapping shared borrows. The old",
+      "line": 133
+    },
+    {
+      "text": "// origin may remain after release; the next group replaces it.",
+      "line": 134
+    },
+    {
+      "text": "/// A reference to a GPUI application, typically constructed in the `main` function of your app.",
+      "line": 209
+    },
+    {
+      "text": "/// You won't interact with this type much outside of initial configuration and startup.",
+      "line": 210
+    },
+    {
+      "text": "/// A strong handle to an [`Application`] started with [`Application::run_embedded`].",
+      "line": 213
+    },
+    {
+      "text": "///",
+      "line": 214
+    },
+    {
+      "text": "/// Dropping this handle releases the app, so an embedder must hold it for as long as the",
+      "line": 215
+    },
+    {
+      "text": "/// app should run. While held, it is the embedder's entry point back into GPUI each time",
+      "line": 216
+    },
+    {
+      "text": "/// the external run loop gives it control.",
+      "line": 217
+    },
+    {
+      "text": "/// Invoke `f` with the app context. Must not be called re-entrantly from code that",
+      "line": 223
+    },
+    {
+      "text": "/// is already inside an update; the app state is a `RefCell` and will panic on a",
+      "line": 224
+    },
+    {
+      "text": "/// double borrow.",
+      "line": 225
+    },
+    {
+      "text": "/// An [`AsyncApp`] for use across await points. It holds the app weakly; keeping the",
+      "line": 231
+    },
+    {
+      "text": "/// app alive remains this handle's job.",
+      "line": 232
+    },
+    {
+      "text": "/// Represents an application before it is fully launched. Once your app is",
+      "line": 238
+    },
+    {
+      "text": "/// configured, you'll start the app with `App::run`.",
+      "line": 239
+    },
+    {
+      "text": "/// Builds an app with a caller-provided platform implementation.",
+      "line": 241
+    },
+    {
+      "text": "/// Builds an app with accessibility (AccessKit) integration forcibly",
+      "line": 250
+    },
+    {
+      "text": "/// disabled.",
+      "line": 251
+    },
+    {
+      "text": "///",
+      "line": 252
+    },
+    {
+      "text": "/// In this mode, accessibility APIs (e.g.",
+      "line": 253
+    },
+    {
+      "text": "/// [`div().role()`][crate::StatefulInteractiveElement::role]) silently",
+      "line": 254
+    },
+    {
+      "text": "/// no-op.",
+      "line": 255
+    },
+    {
+      "text": "///",
+      "line": 256
+    },
+    {
+      "text": "/// See the [accessibility guide](crate::_accessibility) for an overview of",
+      "line": 257
+    },
+    {
+      "text": "/// the features this disables.",
+      "line": 258
+    },
+    {
+      "text": "/// Assigns the source of assets for the application.",
+      "line": 265
+    },
+    {
+      "text": "/// Configures arguments to pass when restarting the application.",
+      "line": 275
+    },
+    {
+      "text": "/// Sets the HTTP client for the application.",
+      "line": 281
+    },
+    {
+      "text": "/// Configures when the application should automatically quit.",
+      "line": 289
+    },
+    {
+      "text": "/// By default, [`QuitMode::Default`] is used.",
+      "line": 290
+    },
+    {
+      "text": "/// Sets the windowing mode the app starts in. See [`App::request_windowing`].",
+      "line": 296
+    },
+    {
+      "text": "///",
+      "line": 297
+    },
+    {
+      "text": "/// Defaults to windowed. On Linux, the default environment is the process's own, and the app",
+      "line": 298
+    },
+    {
+      "text": "/// starts headless if that names no allowed display server. On macOS, headless means the app",
+      "line": 299
+    },
+    {
+      "text": "/// starts without a Dock icon or menu bar ([`ActivationPolicy::Accessory`]). Has no effect on",
+      "line": 300
+    },
+    {
+      "text": "/// other platforms.",
+      "line": 301
+    },
+    {
+      "text": "/// Start the application. The provided callback will be called once the",
+      "line": 307
+    },
+    {
+      "text": "/// app is fully launched.",
+      "line": 308
+    },
+    {
+      "text": "///",
+      "line": 309
+    },
+    {
+      "text": "/// On WebAssembly, this returns immediately and retains the app for the lifetime",
+      "line": 310
+    },
+    {
+      "text": "/// of the Wasm instance. Use [`Self::run_embedded`] to control its lifetime explicitly.",
+      "line": 311
+    },
+    {
+      "text": "// Some platforms only connect to their display server in `run`.",
+      "line": 320
+    },
+    {
+      "text": "/// Start the application for an embedder that drives the run loop itself.",
+      "line": 331
+    },
+    {
+      "text": "///",
+      "line": 332
+    },
+    {
+      "text": "/// On ordinary platforms `Platform::run` blocks for the lifetime of the app, and the",
+      "line": 333
+    },
+    {
+      "text": "/// app state is kept alive by [`Application::run`]'s stack frame. Embedded platforms —",
+      "line": 334
+    },
+    {
+      "text": "/// where the run loop belongs to someone else, e.g. GPUI compiled into a Wasm guest,",
+      "line": 335
+    },
+    {
+      "text": "/// or a GPUI view hosted inside a foreign native application — implement",
+      "line": 336
+    },
+    {
+      "text": "/// `Platform::run` to invoke the launch callback and return immediately. This method",
+      "line": 337
+    },
+    {
+      "text": "/// supports that shape: it returns an [`ApplicationHandle`] that keeps the app alive",
+      "line": 338
+    },
+    {
+      "text": "/// and lets the embedder re-enter it whenever the external run loop yields control.",
+      "line": 339
+    },
+    {
+      "text": "// Some platforms only connect to their display server in `run`.",
+      "line": 348
+    },
+    {
+      "text": "/// Register a handler to be invoked when the platform instructs the application",
+      "line": 357
+    },
+    {
+      "text": "/// to open one or more URLs.",
+      "line": 358
+    },
+    {
+      "text": "/// Invokes a handler when an already-running application is launched.",
+      "line": 367
+    },
+    {
+      "text": "/// On macOS, this can occur when the application icon is double-clicked or the app is launched via the dock.",
+      "line": 368
+    },
+    {
+      "text": "/// Returns a handle to the [`BackgroundExecutor`] associated with this app, which can be used to spawn futures in the background.",
+      "line": 382
+    },
+    {
+      "text": "/// Returns a handle to the [`ForegroundExecutor`] associated with this app, which can be used to spawn futures in the foreground.",
+      "line": 387
+    },
+    {
+      "text": "/// Returns a reference to the [`TextSystem`] associated with this app.",
+      "line": 392
+    },
+    {
+      "text": "/// Returns the file URL of the executable with the specified name in the application bundle",
+      "line": 397
+    },
+    {
+      "text": "/// The properties of a display that GPUI reports changes to.",
+      "line": 407
+    },
+    {
+      "text": "/// The events that turn one snapshot of the connected displays into the next.",
+      "line": 440
+    },
+    {
+      "text": "/// Defines when the application should automatically quit.",
+      "line": 524
+    },
+    {
+      "text": "/// Use [`QuitMode::Explicit`] on macOS and [`QuitMode::LastWindowClosed`] on other platforms.",
+      "line": 527
+    },
+    {
+      "text": "/// Quit automatically when the last window is closed.",
+      "line": 530
+    },
+    {
+      "text": "/// Quit only when requested via [`App::quit`].",
+      "line": 532
+    },
+    {
+      "text": "/// Controls when GPUI hides the mouse cursor in response to keyboard input.",
+      "line": 536
+    },
+    {
+      "text": "///",
+      "line": 537
+    },
+    {
+      "text": "/// Restoration on mouse motion is handled by the platform layer; this enum",
+      "line": 538
+    },
+    {
+      "text": "/// only describes the policy for *triggering* a hide.",
+      "line": 539
+    },
+    {
+      "text": "/// Never hide the cursor automatically.",
+      "line": 542
+    },
+    {
+      "text": "/// Hide on character-producing key presses (typing).",
+      "line": 544
+    },
+    {
+      "text": "/// Hide on character-producing key presses, *and* when a key binding",
+      "line": 546
+    },
+    {
+      "text": "/// resolves to an action that consumes the keystroke.",
+      "line": 547
+    },
+    {
+      "text": "/// Create a new instance of the window tab.",
+      "line": 562
+    },
+    {
+      "text": "/// A controller for managing window tabs.",
+      "line": 573
+    },
+    {
+      "text": "/// Create a new instance of the window tab controller.",
+      "line": 583
+    },
+    {
+      "text": "/// Initialize the global window tab controller.",
+      "line": 591
+    },
+    {
+      "text": "/// Get all tab groups.",
+      "line": 596
+    },
+    {
+      "text": "/// Get the next tab group window handle.",
+      "line": 601
+    },
+    {
+      "text": "// TODO: `.keys()` returns arbitrary order, what does \"next\" mean?",
+      "line": 610
+    },
+    {
+      "text": "/// Get the previous tab group window handle.",
+      "line": 626
+    },
+    {
+      "text": "// TODO: `.keys()` returns arbitrary order, what does \"previous\" mean?",
+      "line": 635
+    },
+    {
+      "text": "/// Get all tabs in the same window.",
+      "line": 655
+    },
+    {
+      "text": "/// Initialize the visibility of the system window tab controller.",
+      "line": 662
+    },
+    {
+      "text": "/// Get the visibility of the system window tab controller.",
+      "line": 670
+    },
+    {
+      "text": "/// Set the visibility of the system window tab controller.",
+      "line": 675
+    },
+    {
+      "text": "/// Update the last active of a window.",
+      "line": 681
+    },
+    {
+      "text": "/// Update the position of a tab within its group.",
+      "line": 693
+    },
+    {
+      "text": "/// Update the title of a tab.",
+      "line": 707
+    },
+    {
+      "text": "/// Insert a tab into a tab group.",
+      "line": 731
+    },
+    {
+      "text": "/// Remove a tab from a tab group.",
+      "line": 764
+    },
+    {
+      "text": "/// Move a tab to a new tab group.",
+      "line": 779
+    },
+    {
+      "text": "/// Merge all tab groups into a single group.",
+      "line": 790
+    },
+    {
+      "text": "/// Selects the next tab in the tab group in the trailing direction.",
+      "line": 808
+    },
+    {
+      "text": "/// Selects the previous tab in the tab group in the leading direction.",
+      "line": 823
+    },
+    {
+      "text": "// A source-window drop consumes `active_drag` before AppKit ends the dragging session, so this",
+      "line": 876
+    },
+    {
+      "text": "// marker can outlive the active drag and is cleaned up by `FileDropEvent::Ended`.",
+      "line": 877
+    },
+    {
+      "text": "/// Contains the state of the full application, and passed as a reference to a variety of callbacks.",
+      "line": 881
+    },
+    {
+      "text": "/// Other [Context] derefs to this type.",
+      "line": 882
+    },
+    {
+      "text": "/// You need a reference to an `App` to access the state of a [Entity].",
+      "line": 883
+    },
+    {
+      "text": "/// The connected displays, as of the platform's last display change",
+      "line": 919
+    },
+    {
+      "text": "/// notification.",
+      "line": 920
+    },
+    {
+      "text": "/// Per-App element arena. This isolates element allocations between different",
+      "line": 932
+    },
+    {
+      "text": "/// App instances (important for tests where multiple Apps run concurrently).",
+      "line": 933
+    },
+    {
+      "text": "///",
+      "line": 934
+    },
+    {
+      "text": "/// Kept in its own allocation because draws reach it through a raw pointer",
+      "line": 935
+    },
+    {
+      "text": "/// (`CURRENT_ELEMENT_ARENA`) while a `&mut App` is live. If it were stored",
+      "line": 936
+    },
+    {
+      "text": "/// inline, those accesses would alias memory the `&mut App` claims",
+      "line": 937
+    },
+    {
+      "text": "/// exclusively, which is undefined behavior.",
+      "line": 938
+    },
+    {
+      "text": "/// Per-App event arena.",
+      "line": 940
+    },
+    {
+      "text": "// Drop globals last. We need to ensure all tasks owned by entities and",
+      "line": 943
+    },
+    {
+      "text": "// callbacks are marked cancelled at this point as this will also shutdown",
+      "line": 944
+    },
+    {
+      "text": "// the tokio runtime. As any task attempting to spawn a blocking tokio task,",
+      "line": 945
+    },
+    {
+      "text": "// might panic.",
+      "line": 946
+    },
+    {
+      "text": "// assets",
+      "line": 949
+    },
+    {
+      "text": "// below is plain data, the drop order is insignificant here",
+      "line": 955
+    },
+    {
+      "text": "// We recycle this memory across layout requests.",
+      "line": 960
+    },
+    {
+      "text": "/// Origin of the shared clock that phase-locks synced repeating animations.",
+      "line": 979
+    },
+    {
+      "text": "/// Whether the app was created by [`Application::new_inaccessible`]. No",
+      "line": 982
+    },
+    {
+      "text": "/// accesskit APIs will be called when this flag is set.",
+      "line": 983
+    },
+    {
+      "text": "// We need to ensure the leak detector drops last, after all tasks, callbacks and things have been dropped.",
+      "line": 989
+    },
+    {
+      "text": "// Otherwise it may report false positives.",
+      "line": 990
+    },
+    {
+      "text": "// Quit was requested while the AppCell was borrowed, so we can't shut down synchronously.",
+      "line": 1236
+    },
+    {
+      "text": "// The platform decides how to proceed.",
+      "line": 1237
+    },
+    {
+      "text": "/// Captures a snapshot of all entities that currently have alive handles.",
+      "line": 1252
+    },
+    {
+      "text": "///",
+      "line": 1253
+    },
+    {
+      "text": "/// The returned [`LeakDetectorSnapshot`] can later be passed to",
+      "line": 1254
+    },
+    {
+      "text": "/// [`assert_no_new_leaks`](Self::assert_no_new_leaks) to verify that no",
+      "line": 1255
+    },
+    {
+      "text": "/// entities created after the snapshot are still alive.",
+      "line": 1256
+    },
+    {
+      "text": "/// Asserts that no entities created after `snapshot` still have alive handles.",
+      "line": 1262
+    },
+    {
+      "text": "///",
+      "line": 1263
+    },
+    {
+      "text": "/// Entities that were already tracked at the time of the snapshot are ignored,",
+      "line": 1264
+    },
+    {
+      "text": "/// even if they still have handles. Only *new* entities (those whose",
+      "line": 1265
+    },
+    {
+      "text": "/// `EntityId` was not present in the snapshot) are considered leaks.",
+      "line": 1266
+    },
+    {
+      "text": "///",
+      "line": 1267
+    },
+    {
+      "text": "/// # Panics",
+      "line": 1268
+    },
+    {
+      "text": "///",
+      "line": 1269
+    },
+    {
+      "text": "/// Panics if any new entity handles exist. The panic message lists every",
+      "line": 1270
+    },
+    {
+      "text": "/// leaked entity with its type name, and includes allocation-site backtraces",
+      "line": 1271
+    },
+    {
+      "text": "/// when `LEAK_BACKTRACE` is set.",
+      "line": 1272
+    },
+    {
+      "text": "/// Without leak detection compiled in, this records nothing.",
+      "line": 1278
+    },
+    {
+      "text": "/// Without leak detection compiled in, this checks nothing. Set",
+      "line": 1284
+    },
+    {
+      "text": "/// `GPUI_LEAK_DETECTION` when building to enable it.",
+      "line": 1285
+    },
+    {
+      "text": "/// Quit the application gracefully.",
+      "line": 1289
+    },
+    {
+      "text": "///",
+      "line": 1290
+    },
+    {
+      "text": "/// Native applications give handlers registered with [`Context::on_app_quit`]",
+      "line": 1291
+    },
+    {
+      "text": "/// [`SHUTDOWN_TIMEOUT`] to complete. WebAssembly runs them asynchronously as best-effort cleanup",
+      "line": 1292
+    },
+    {
+      "text": "/// because its event-loop thread cannot block.",
+      "line": 1293
+    },
+    {
+      "text": "// Requested first so the final hang poll overlaps with the quit",
+      "line": 1295
+    },
+    {
+      "text": "// handlers. It's awaited alongside them, within `SHUTDOWN_TIMEOUT`.",
+      "line": 1296
+    },
+    {
+      "text": "/// Get the id of the current keyboard layout",
+      "line": 1341
+    },
+    {
+      "text": "/// Get the current keyboard mapper.",
+      "line": 1346
+    },
+    {
+      "text": "/// Invokes a handler when the current keyboard layout changes",
+      "line": 1351
+    },
+    {
+      "text": "/// Invokes a handler when the text scale factor changes",
+      "line": 1362
+    },
+    {
+      "text": "/// Gracefully quit the application via the platform's standard routine.",
+      "line": 1373
+    },
+    {
+      "text": "/// Switches the platform between headless and windowed modes.",
+      "line": 1378
+    },
+    {
+      "text": "///",
+      "line": 1379
+    },
+    {
+      "text": "/// On Linux, headless means no display server: windows opened afterwards lay out and handle",
+      "line": 1380
+    },
+    {
+      "text": "/// input but draw nothing. Windowed, the platform connects to the display server the",
+      "line": 1381
+    },
+    {
+      "text": "/// environment names. On macOS, the modes set the [`ActivationPolicy`]: headless is",
+      "line": 1382
+    },
+    {
+      "text": "/// `Accessory` (no Dock icon or menu bar) and windowed is `Regular`. Switching to windowed",
+      "line": 1383
+    },
+    {
+      "text": "/// doesn't activate the app: call [`App::activate`] for that.",
+      "line": 1384
+    },
+    {
+      "text": "///",
+      "line": 1385
+    },
+    {
+      "text": "/// The returned task resolves once the switch has been applied. It fails if the platform is",
+      "line": 1386
+    },
+    {
+      "text": "/// already in the requested mode (switching to another display server means going headless",
+      "line": 1387
+    },
+    {
+      "text": "/// first), if the platform doesn't allow the mode or can't switch at all, if any window is",
+      "line": 1388
+    },
+    {
+      "text": "/// open (a window belongs to the display server that opened it), or if the display server",
+      "line": 1389
+    },
+    {
+      "text": "/// can't be reached.",
+      "line": 1390
+    },
+    {
+      "text": "/// The environment of the display server the platform is connected to, or `None` while",
+      "line": 1400
+    },
+    {
+      "text": "/// headless. Its activation token is always unset, since the connection has used it.",
+      "line": 1401
+    },
+    {
+      "text": "///",
+      "line": 1402
+    },
+    {
+      "text": "/// Programs an app launches inherit this process's environment, which may name another",
+      "line": 1403
+    },
+    {
+      "text": "/// graphical session, or none if the app started headless. Pass them this one with",
+      "line": 1404
+    },
+    {
+      "text": "/// [`GraphicalEnvironment::apply_to`](crate::GraphicalEnvironment::apply_to).",
+      "line": 1405
+    },
+    {
+      "text": "///",
+      "line": 1406
+    },
+    {
+      "text": "/// On macOS, the environment carries nothing, and this is `None` while the activation",
+      "line": 1407
+    },
+    {
+      "text": "/// policy is `Accessory`. Always `None` on platforms that can't switch windowing modes.",
+      "line": 1408
+    },
+    {
+      "text": "/// Returns the current policy for hiding the cursor in response to",
+      "line": 1413
+    },
+    {
+      "text": "/// keyboard input.",
+      "line": 1414
+    },
+    {
+      "text": "/// Sets the policy controlling when GPUI hides the cursor in response",
+      "line": 1419
+    },
+    {
+      "text": "/// to keyboard input.",
+      "line": 1420
+    },
+    {
+      "text": "/// Returns whether the cursor is currently visible according to the",
+      "line": 1425
+    },
+    {
+      "text": "/// platform. This will report `false` after a keyboard input has hidden",
+      "line": 1426
+    },
+    {
+      "text": "/// the cursor and the user has not yet moved the mouse to restore it.",
+      "line": 1427
+    },
+    {
+      "text": "///",
+      "line": 1428
+    },
+    {
+      "text": "/// See [`App::set_cursor_hide_mode`].",
+      "line": 1429
+    },
+    {
+      "text": "/// Returns whether non-essential animations (e.g. loading spinners) should",
+      "line": 1434
+    },
+    {
+      "text": "/// be rendered in a static state instead of animating.",
+      "line": 1435
+    },
+    {
+      "text": "/// Sets whether non-essential animations (e.g. loading spinners) should be",
+      "line": 1440
+    },
+    {
+      "text": "/// rendered in a static state instead of animating.",
+      "line": 1441
+    },
+    {
+      "text": "/// Schedules all windows in the application to be redrawn. This can be called",
+      "line": 1449
+    },
+    {
+      "text": "/// multiple times in an update cycle and still result in a single redraw.",
+      "line": 1450
+    },
+    {
+      "text": "/// Returns whether a window's last frame read this entity without drawing it as a view.",
+      "line": 1455
+    },
+    {
+      "text": "/// Notifying such an entity doesn't redraw the views that read it.",
+      "line": 1456
+    },
+    {
+      "text": "///",
+      "line": 1457
+    },
+    {
+      "text": "/// A window that is being updated counts as such a read. `false` covers only the views",
+      "line": 1458
+    },
+    {
+      "text": "/// on the path from the entity's view node to the window root. A frame keeps one view",
+      "line": 1459
+    },
+    {
+      "text": "/// node per entity, so notifying doesn't redraw other cached views that read the entity",
+      "line": 1460
+    },
+    {
+      "text": "/// or draw it a second time.",
+      "line": 1461
+    },
+    {
+      "text": "/// Arrange a callback to be invoked when the given entity calls `notify` on its respective context.",
+      "line": 1495
+    },
+    {
+      "text": "/// Arrange for the given callback to be invoked whenever the given entity emits an event of a given type.",
+      "line": 1576
+    },
+    {
+      "text": "/// The callback is provided a handle to the emitting entity and a reference to the emitted event.",
+      "line": 1577
+    },
+    {
+      "text": "/// Returns handles to all open windows in the application.",
+      "line": 1629
+    },
+    {
+      "text": "/// Each handle could be downcast to a handle typed for the root view of that window.",
+      "line": 1630
+    },
+    {
+      "text": "/// To find all windows of a given type, you could filter on",
+      "line": 1631
+    },
+    {
+      "text": "/// Returns the window handles ordered by their appearance on screen, front to back.",
+      "line": 1639
+    },
+    {
+      "text": "///",
+      "line": 1640
+    },
+    {
+      "text": "/// The first window in the returned list is the active/topmost window of the application.",
+      "line": 1641
+    },
+    {
+      "text": "///",
+      "line": 1642
+    },
+    {
+      "text": "/// This method returns None if the platform doesn't implement the method yet.",
+      "line": 1643
+    },
+    {
+      "text": "/// Returns a handle to the window that is currently focused at the platform level, if one exists.",
+      "line": 1648
+    },
+    {
+      "text": "/// Returns the display containing the window that is currently focused at the platform level.",
+      "line": 1653
+    },
+    {
+      "text": "/// Opens a new window with the given option and the root view returned by the given function.",
+      "line": 1687
+    },
+    {
+      "text": "/// The function is invoked with a `Window`, which can be used to interact with window-specific",
+      "line": 1688
+    },
+    {
+      "text": "/// functionality.",
+      "line": 1689
+    },
+    {
+      "text": "// allow a window to draw at least once before returning",
+      "line": 1710
+    },
+    {
+      "text": "// this didn't cause any issues on non windows platforms as it seems we always won the race to on_request_frame",
+      "line": 1711
+    },
+    {
+      "text": "// on windows we quite frequently lose the race and return a window that has never rendered, which leads to a crash",
+      "line": 1712
+    },
+    {
+      "text": "// where DispatchTree::root_node_id asserts on empty nodes",
+      "line": 1713
+    },
+    {
+      "text": "/// Instructs the platform to activate the application by bringing it to the foreground.",
+      "line": 1729
+    },
+    {
+      "text": "/// Hide the application at the platform level.",
+      "line": 1734
+    },
+    {
+      "text": "/// Hide other applications at the platform level.",
+      "line": 1739
+    },
+    {
+      "text": "/// Unhide other applications at the platform level.",
+      "line": 1744
+    },
+    {
+      "text": "/// Returns the list of currently active displays.",
+      "line": 1749
+    },
+    {
+      "text": "/// Returns the primary display that will be used for new windows.",
+      "line": 1754
+    },
+    {
+      "text": "/// Returns whether `screen_capture_sources` may work.",
+      "line": 1759
+    },
+    {
+      "text": "/// Returns a list of available screen capture sources.",
+      "line": 1764
+    },
+    {
+      "text": "/// Returns the display with the given ID, if one exists.",
+      "line": 1771
+    },
+    {
+      "text": "/// Returns a diagnostic snapshot of app, display, and window state.",
+      "line": 1779
+    },
+    {
+      "text": "///",
+      "line": 1780
+    },
+    {
+      "text": "/// This is for inspecting a running app that is misbehaving in a way that",
+      "line": 1781
+    },
+    {
+      "text": "/// is hard to reproduce. The layout is not stable and varies by platform;",
+      "line": 1782
+    },
+    {
+      "text": "/// do not parse it for program logic. A window that is being updated when",
+      "line": 1783
+    },
+    {
+      "text": "/// this is called is listed by ID only.",
+      "line": 1784
+    },
+    {
+      "text": "/// Returns the current thermal state of the system.",
+      "line": 1839
+    },
+    {
+      "text": "/// Prevents idle sleep while the returned guard is held.",
+      "line": 1844
+    },
+    {
+      "text": "/// Invokes a handler when the thermal state changes",
+      "line": 1849
+    },
+    {
+      "text": "/// Invokes a handler when the system is about to sleep.",
+      "line": 1860
+    },
+    {
+      "text": "///",
+      "line": 1861
+    },
+    {
+      "text": "/// The platform gives the process only a short time before suspending, so",
+      "line": 1862
+    },
+    {
+      "text": "/// handlers should record state or cancel work rather than start it.",
+      "line": 1863
+    },
+    {
+      "text": "/// The refresh interval of a connected display, as of the platform's last",
+      "line": 1902
+    },
+    {
+      "text": "/// display change notification.",
+      "line": 1903
+    },
+    {
+      "text": "/// Invokes a handler when a display is connected, disconnected, or its",
+      "line": 1908
+    },
+    {
+      "text": "/// properties change.",
+      "line": 1909
+    },
+    {
+      "text": "/// Invokes a handler when the system wakes from sleep.",
+      "line": 1920
+    },
+    {
+      "text": "/// Observes mobile application lifecycle changes. Desktop platforms do not",
+      "line": 1931
+    },
+    {
+      "text": "/// emit these events. On iOS these currently describe the single connected",
+      "line": 1932
+    },
+    {
+      "text": "/// scene, not individual windows.",
+      "line": 1933
+    },
+    {
+      "text": "///",
+      "line": 1934
+    },
+    {
+      "text": "/// Save important changes incrementally: neither disconnection nor quit is",
+      "line": 1935
+    },
+    {
+      "text": "/// guaranteed before the system terminates a backgrounded application.",
+      "line": 1936
+    },
+    {
+      "text": "/// Dropping the returned subscription removes the observer.",
+      "line": 1937
+    },
+    {
+      "text": "/// Observes mobile memory-pressure warnings so applications can release",
+      "line": 1949
+    },
+    {
+      "text": "/// expendable caches. Dropping the subscription removes the observer.",
+      "line": 1950
+    },
+    {
+      "text": "/// Returns the appearance of the application's windows.",
+      "line": 1958
+    },
+    {
+      "text": "/// Overrides the appearance (light/dark) applied to the app's windows, independent of",
+      "line": 1963
+    },
+    {
+      "text": "/// the OS-wide setting. Pass `None` to clear the override and follow the system again.",
+      "line": 1964
+    },
+    {
+      "text": "/// The current value is reported by [`App::window_appearance`].",
+      "line": 1965
+    },
+    {
+      "text": "///",
+      "line": 1966
+    },
+    {
+      "text": "/// On macOS this sets the underlying `NSApplication.appearance`, which controls the",
+      "line": 1967
+    },
+    {
+      "text": "/// native window chrome (the window border and titlebar) of every window. Use this",
+      "line": 1968
+    },
+    {
+      "text": "/// when the app uses a dark theme while the system is in light mode (or vice versa)",
+      "line": 1969
+    },
+    {
+      "text": "/// so the window edges render to match the theme. While an appearance is forced,",
+      "line": 1970
+    },
+    {
+      "text": "/// windows stop tracking system light/dark changes; pass `None` to resume following",
+      "line": 1971
+    },
+    {
+      "text": "/// the system. On other platforms this is a no-op.",
+      "line": 1972
+    },
+    {
+      "text": "/// Returns the window button layout configuration when supported.",
+      "line": 1977
+    },
+    {
+      "text": "/// Returns the factor by which text should be scaled, on top of the window's scale factor.",
+      "line": 1982
+    },
+    {
+      "text": "/// Reads data from the platform clipboard.",
+      "line": 1987
+    },
+    {
+      "text": "/// Reads data from the platform clipboard, resolving once the contents",
+      "line": 1992
+    },
+    {
+      "text": "/// are available.",
+      "line": 1993
+    },
+    {
+      "text": "///",
+      "line": 1994
+    },
+    {
+      "text": "/// Prefer this over [`App::read_from_clipboard`] in code that can await:",
+      "line": 1995
+    },
+    {
+      "text": "/// on platforms where clipboard access is asynchronous and",
+      "line": 1996
+    },
+    {
+      "text": "/// permission-gated (e.g. web), the synchronous read always returns",
+      "line": 1997
+    },
+    {
+      "text": "/// `None` while this method performs a real read.",
+      "line": 1998
+    },
+    {
+      "text": "/// Sets the text rendering mode for the application.",
+      "line": 2005
+    },
+    {
+      "text": "/// Returns the current text rendering mode for the application.",
+      "line": 2010
+    },
+    {
+      "text": "/// Returns the operating system's power mode, or [`PowerMode::Unknown`]",
+      "line": 2015
+    },
+    {
+      "text": "/// when the platform cannot determine it.",
+      "line": 2016
+    },
+    {
+      "text": "/// Writes data to the platform clipboard.",
+      "line": 2021
+    },
+    {
+      "text": "/// Reads data from the primary selection buffer.",
+      "line": 2026
+    },
+    {
+      "text": "/// Only available on Linux.",
+      "line": 2027
+    },
+    {
+      "text": "/// Writes data to the primary selection buffer.",
+      "line": 2033
+    },
+    {
+      "text": "/// Only available on Linux.",
+      "line": 2034
+    },
+    {
+      "text": "/// Reads data from macOS's \"Find\" pasteboard.",
+      "line": 2040
+    },
+    {
+      "text": "///",
+      "line": 2041
+    },
+    {
+      "text": "/// Used to share the current search string between apps.",
+      "line": 2042
+    },
+    {
+      "text": "///",
+      "line": 2043
+    },
+    {
+      "text": "/// https://developer.apple.com/documentation/appkit/nspasteboard/name-swift.struct/find",
+      "line": 2044
+    },
+    {
+      "text": "/// Writes data to macOS's \"Find\" pasteboard.",
+      "line": 2050
+    },
+    {
+      "text": "///",
+      "line": 2051
+    },
+    {
+      "text": "/// Used to share the current search string between apps.",
+      "line": 2052
+    },
+    {
+      "text": "///",
+      "line": 2053
+    },
+    {
+      "text": "/// https://developer.apple.com/documentation/appkit/nspasteboard/name-swift.struct/find",
+      "line": 2054
+    },
+    {
+      "text": "/// Writes credentials to the platform keychain.",
+      "line": 2060
+    },
+    {
+      "text": "/// Atomically writes credentials unless an item with this URL and username exists.",
+      "line": 2070
+    },
+    {
+      "text": "///",
+      "line": 2071
+    },
+    {
+      "text": "/// Returns `true` if written, or `false` if the existing item was left unchanged.",
+      "line": 2072
+    },
+    {
+      "text": "///",
+      "line": 2073
+    },
+    {
+      "text": "/// # Errors",
+      "line": 2074
+    },
+    {
+      "text": "///",
+      "line": 2075
+    },
+    {
+      "text": "/// Returns an error if Keychain access fails or the platform lacks support.",
+      "line": 2076
+    },
+    {
+      "text": "/// Reads credentials from the platform keychain.",
+      "line": 2088
+    },
+    {
+      "text": "/// Deletes credentials from the platform keychain.",
+      "line": 2093
+    },
+    {
+      "text": "/// Directs the platform's default browser to open the given URL.",
+      "line": 2098
+    },
+    {
+      "text": "/// Registers the given URL scheme (e.g. `zed` for `zed://` urls) to be",
+      "line": 2103
+    },
+    {
+      "text": "/// opened by the current app.",
+      "line": 2104
+    },
+    {
+      "text": "///",
+      "line": 2105
+    },
+    {
+      "text": "/// On some platforms (e.g. macOS) you may be able to register URL schemes",
+      "line": 2106
+    },
+    {
+      "text": "/// as part of app distribution, but this method exists to let you register",
+      "line": 2107
+    },
+    {
+      "text": "/// schemes at runtime.",
+      "line": 2108
+    },
+    {
+      "text": "/// Sets the application's process-wide identity and user-visible name.",
+      "line": 2113
+    },
+    {
+      "text": "///",
+      "line": 2114
+    },
+    {
+      "text": "/// The identifier is used for platform identity mechanisms such as the",
+      "line": 2115
+    },
+    {
+      "text": "/// Windows AppUserModelID. The name is used wherever the operating system",
+      "line": 2116
+    },
+    {
+      "text": "/// presents the application to the user. Call this once, early in startup,",
+      "line": 2117
+    },
+    {
+      "text": "/// before opening windows or posting notifications.",
+      "line": 2118
+    },
+    {
+      "text": "/// Posts a notification to the operating system's notification center.",
+      "line": 2123
+    },
+    {
+      "text": "///",
+      "line": 2124
+    },
+    {
+      "text": "/// Posting a notification whose [`SystemNotification::tag`] matches an",
+      "line": 2125
+    },
+    {
+      "text": "/// earlier one replaces that notification where the platform supports it.",
+      "line": 2126
+    },
+    {
+      "text": "/// No-op on platforms without notification support, or when delivery is",
+      "line": 2127
+    },
+    {
+      "text": "/// unavailable (e.g. authorization was denied).",
+      "line": 2128
+    },
+    {
+      "text": "/// Removes the delivered or pending notification with this tag.",
+      "line": 2133
+    },
+    {
+      "text": "///",
+      "line": 2134
+    },
+    {
+      "text": "/// Best-effort: some platforms cannot retract a notification once shown,",
+      "line": 2135
+    },
+    {
+      "text": "/// in which case it ages out of the notification center on its own.",
+      "line": 2136
+    },
+    {
+      "text": "/// The task completes after the platform calls return, not after any",
+      "line": 2137
+    },
+    {
+      "text": "/// asynchronous work inside the operating system. Dropping it does not",
+      "line": 2138
+    },
+    {
+      "text": "/// cancel dismissal.",
+      "line": 2139
+    },
+    {
+      "text": "/// Registers the handler invoked when the user activates a system",
+      "line": 2144
+    },
+    {
+      "text": "/// notification, either by clicking its body or one of its action",
+      "line": 2145
+    },
+    {
+      "text": "/// buttons. Subsequent registrations replace the handler.",
+      "line": 2146
+    },
+    {
+      "text": "/// Returns the full pathname of the current app bundle.",
+      "line": 2160
+    },
+    {
+      "text": "///",
+      "line": 2161
+    },
+    {
+      "text": "/// Returns an error if the app is not being run from a bundle.",
+      "line": 2162
+    },
+    {
+      "text": "/// On Linux, returns the name of the compositor in use.",
+      "line": 2167
+    },
+    {
+      "text": "///",
+      "line": 2168
+    },
+    {
+      "text": "/// Returns an empty string on other platforms.",
+      "line": 2169
+    },
+    {
+      "text": "/// Returns the host OS and application target reported by the backend.",
+      "line": 2174
+    },
+    {
+      "text": "/// Returns the file URL of the executable with the specified name in the application bundle",
+      "line": 2179
+    },
+    {
+      "text": "/// Displays a platform modal for selecting paths.",
+      "line": 2184
+    },
+    {
+      "text": "///",
+      "line": 2185
+    },
+    {
+      "text": "/// When one or more paths are selected, they'll be relayed asynchronously via the returned oneshot channel.",
+      "line": 2186
+    },
+    {
+      "text": "/// If cancelled, a `None` will be relayed instead.",
+      "line": 2187
+    },
+    {
+      "text": "/// May return an error on Linux if the file picker couldn't be opened.",
+      "line": 2188
+    },
+    {
+      "text": "/// Displays a platform modal for selecting a new path where a file can be saved.",
+      "line": 2196
+    },
+    {
+      "text": "///",
+      "line": 2197
+    },
+    {
+      "text": "/// The provided directory will be used to set the initial location.",
+      "line": 2198
+    },
+    {
+      "text": "/// When a path is selected, it is relayed asynchronously via the returned oneshot channel.",
+      "line": 2199
+    },
+    {
+      "text": "/// If cancelled, a `None` will be relayed instead.",
+      "line": 2200
+    },
+    {
+      "text": "/// May return an error on Linux if the file picker couldn't be opened.",
+      "line": 2201
+    },
+    {
+      "text": "/// Reveals the specified path at the platform level, such as in Finder on macOS.",
+      "line": 2210
+    },
+    {
+      "text": "/// Opens the specified path with the system's default application.",
+      "line": 2215
+    },
+    {
+      "text": "/// Returns whether the user has configured scrollbars to auto-hide at the platform level.",
+      "line": 2220
+    },
+    {
+      "text": "/// Restarts the application.",
+      "line": 2225
+    },
+    {
+      "text": "/// Sets the path to use when restarting the application.",
+      "line": 2236
+    },
+    {
+      "text": "/// Returns the HTTP client for the application.",
+      "line": 2241
+    },
+    {
+      "text": "/// Sets the HTTP client for the application.",
+      "line": 2246
+    },
+    {
+      "text": "/// Configures when the application should automatically quit.",
+      "line": 2251
+    },
+    {
+      "text": "/// By default, [`QuitMode::Default`] is used.",
+      "line": 2252
+    },
+    {
+      "text": "/// Sets whether the application participates in the system's foreground UI.",
+      "line": 2257
+    },
+    {
+      "text": "///",
+      "line": 2258
+    },
+    {
+      "text": "/// Only has an effect on macOS, where [`Self::request_windowing`] normally sets it. Use this",
+      "line": 2259
+    },
+    {
+      "text": "/// for an accessory app that shows windows, such as a menu bar utility. It overrides the",
+      "line": 2260
+    },
+    {
+      "text": "/// policy until the next [`Self::request_windowing`], and the app counts as headless while",
+      "line": 2261
+    },
+    {
+      "text": "/// `Accessory`. After switching to [`ActivationPolicy::Regular`], activate the app yourself",
+      "line": 2262
+    },
+    {
+      "text": "/// with [`Self::activate`]; otherwise its menu bar may not appear until the app is",
+      "line": 2263
+    },
+    {
+      "text": "/// reactivated.",
+      "line": 2264
+    },
+    {
+      "text": "/// Returns the SVG renderer used by the application.",
+      "line": 2269
+    },
+    {
+      "text": "/// Called at the end of [`App::update`] to complete any side effects",
+      "line": 2292
+    },
+    {
+      "text": "/// such as notifying observers, emitting events, etc. Effects can themselves",
+      "line": 2293
+    },
+    {
+      "text": "/// cause effects, so we continue looping until all effects are processed.",
+      "line": 2294
+    },
+    {
+      "text": "/// Repeatedly called during `flush_effects` to release any entities whose",
+      "line": 2364
+    },
+    {
+      "text": "/// reference count has become zero. We invoke any release observers before dropping",
+      "line": 2365
+    },
+    {
+      "text": "/// each entity.",
+      "line": 2366
+    },
+    {
+      "text": "/// Repeatedly called during `flush_effects` to handle a focused handle being dropped.",
+      "line": 2386
+    },
+    {
+      "text": "// Seed the entity's current window from its creation context so",
+      "line": 2466
+    },
+    {
+      "text": "// `with_window` resolves correctly before the entity has ever been",
+      "line": 2467
+    },
+    {
+      "text": "// rendered.",
+      "line": 2468
+    },
+    {
+      "text": "/// Run `f` against the entity's *current* window — the most recently",
+      "line": 2487
+    },
+    {
+      "text": "/// rendered window that referenced the entity, or its creation window if",
+      "line": 2488
+    },
+    {
+      "text": "/// it has yet to be rendered. Returns `None` if the entity has no",
+      "line": 2489
+    },
+    {
+      "text": "/// current window, or if that window has been closed, or if it is",
+      "line": 2490
+    },
+    {
+      "text": "/// already on the update stack.",
+      "line": 2491
+    },
+    {
+      "text": "/// Creates an `AsyncApp`, which can be cloned and has a static lifetime",
+      "line": 2527
+    },
+    {
+      "text": "/// so it can be held across `await` points.",
+      "line": 2528
+    },
+    {
+      "text": "/// Obtains a reference to the executor, which can be used to spawn futures.",
+      "line": 2537
+    },
+    {
+      "text": "/// Whether this app runs on the deterministic test scheduler. See",
+      "line": 2542
+    },
+    {
+      "text": "/// [`BackgroundExecutor::is_test`].",
+      "line": 2543
+    },
+    {
+      "text": "/// Obtains a reference to the executor, which can be used to spawn futures.",
+      "line": 2548
+    },
+    {
+      "text": "/// Returns the foreground work journal for this app's foreground thread.",
+      "line": 2556
+    },
+    {
+      "text": "/// Apps constructed on the same thread share the stream.",
+      "line": 2557
+    },
+    {
+      "text": "/// Starts detecting foreground hangs on a dedicated thread.",
+      "line": 2563
+    },
+    {
+      "text": "///",
+      "line": 2564
+    },
+    {
+      "text": "/// Nothing is spawned unless the app calls this. The thread polls a",
+      "line": 2565
+    },
+    {
+      "text": "/// detector over this app's foreground journal every `config.interval`",
+      "line": 2566
+    },
+    {
+      "text": "/// and passes each poll's incidents, including empty polls, to `on_poll`",
+      "line": 2567
+    },
+    {
+      "text": "/// on that thread. When the app quits, a final poll with",
+      "line": 2568
+    },
+    {
+      "text": "/// [`HangMonitorPollReason::Flush`] runs during shutdown, concurrently",
+      "line": 2569
+    },
+    {
+      "text": "/// with quit handlers and within [`SHUTDOWN_TIMEOUT`], so `on_poll` can",
+      "line": 2570
+    },
+    {
+      "text": "/// deliver batched results.",
+      "line": 2571
+    },
+    {
+      "text": "///",
+      "line": 2572
+    },
+    {
+      "text": "/// # Errors",
+      "line": 2573
+    },
+    {
+      "text": "///",
+      "line": 2574
+    },
+    {
+      "text": "/// Fails if the monitor was already started or its thread can't be",
+      "line": 2575
+    },
+    {
+      "text": "/// spawned.",
+      "line": 2576
+    },
+    {
+      "text": "///",
+      "line": 2577
+    },
+    {
+      "text": "/// [`HangMonitorPollReason::Flush`]: crate::profiler::hang::HangMonitorPollReason::Flush",
+      "line": 2578
+    },
+    {
+      "text": "/// Spawns the future returned by the given function on the main thread. The closure will be invoked",
+      "line": 2602
+    },
+    {
+      "text": "/// with [AsyncApp], which allows the application state to be accessed across await points.",
+      "line": 2603
+    },
+    {
+      "text": "/// Spawns the future returned by the given function on the main thread with",
+      "line": 2617
+    },
+    {
+      "text": "/// the given priority. The closure will be invoked with [AsyncApp], which",
+      "line": 2618
+    },
+    {
+      "text": "/// allows the application state to be accessed across await points.",
+      "line": 2619
+    },
+    {
+      "text": "/// Schedules the given function to be run at the end of the current effect cycle, allowing entities",
+      "line": 2635
+    },
+    {
+      "text": "/// that are currently on the stack to be returned to the app.",
+      "line": 2636
+    },
+    {
+      "text": "/// Accessor for the application's asset source, which is provided when constructing the `App`.",
+      "line": 2643
+    },
+    {
+      "text": "/// Accessor for the text system.",
+      "line": 2648
+    },
+    {
+      "text": "/// Invokes a callback with grapheme clusters that exhausted font fallback.",
+      "line": 2653
+    },
+    {
+      "text": "///",
+      "line": 2654
+    },
+    {
+      "text": "/// Registering a callback replaces the previous callback and enables missing-glyph",
+      "line": 2655
+    },
+    {
+      "text": "/// detection. The callback runs on the foreground executor after shaping has",
+      "line": 2656
+    },
+    {
+      "text": "/// released its internal locks. Dropping its subscription disables detection until",
+      "line": 2657
+    },
+    {
+      "text": "/// another callback is registered.",
+      "line": 2658
+    },
+    {
+      "text": "///",
+      "line": 2659
+    },
+    {
+      "text": "/// Reports are queued without blocking shaping, then deduplicated before delivery.",
+      "line": 2660
+    },
+    {
+      "text": "/// The bounded queue can drop reports on overflow. Dropped reports may be reported",
+      "line": 2661
+    },
+    {
+      "text": "/// again when the text is reshaped; no retry is scheduled automatically.",
+      "line": 2662
+    },
+    {
+      "text": "/// Check whether a global of the given type has been assigned.",
+      "line": 2689
+    },
+    {
+      "text": "/// Access the global of the given type. Panics if a global for that type has not been assigned.",
+      "line": 2694
+    },
+    {
+      "text": "/// Access the global of the given type if a value has been assigned.",
+      "line": 2703
+    },
+    {
+      "text": "/// Access the global of the given type mutably. Panics if a global for that type has not been assigned.",
+      "line": 2710
+    },
+    {
+      "text": "/// Access the global of the given type mutably. A default value is assigned if a global of this type has not",
+      "line": 2721
+    },
+    {
+      "text": "/// yet been assigned.",
+      "line": 2722
+    },
+    {
+      "text": "/// Sets the value of the global of the given type.",
+      "line": 2733
+    },
+    {
+      "text": "/// Clear all stored globals. Does not notify global observers.",
+      "line": 2740
+    },
+    {
+      "text": "/// Remove the global of the given type from the app context. Does not notify global observers.",
+      "line": 2746
+    },
+    {
+      "text": "/// Register a callback to be invoked when a global of the given type is updated.",
+      "line": 2758
+    },
+    {
+      "text": "/// Move the global of the given type to the stack.",
+      "line": 2774
+    },
+    {
+      "text": "/// Restore the global of the given type after it is moved to the stack.",
+      "line": 2785
+    },
+    {
+      "text": "/// Arrange for the given function to be invoked whenever a view of the specified type is created.",
+      "line": 2801
+    },
+    {
+      "text": "/// The function will be passed a mutable reference to the view along with an appropriate context.",
+      "line": 2802
+    },
+    {
+      "text": "/// Observe the release of a entity. The callback is invoked after the entity",
+      "line": 2822
+    },
+    {
+      "text": "/// has no more strong references but before it has been dropped.",
+      "line": 2823
+    },
+    {
+      "text": "/// Observe the release of a entity. The callback is invoked after the entity",
+      "line": 2841
+    },
+    {
+      "text": "/// has no more strong references but before it has been dropped.",
+      "line": 2842
+    },
+    {
+      "text": "/// Register a callback to be invoked after a keystroke is resolved in any window,",
+      "line": 2858
+    },
+    {
+      "text": "/// including the action that handled it, if any. Keystrokes consumed by an",
+      "line": 2859
+    },
+    {
+      "text": "/// interceptor or raw keyboard event handler are not observed.",
+      "line": 2860
+    },
+    {
+      "text": "/// Standalone modifiers are observed on release.",
+      "line": 2861
+    },
+    {
+      "text": "/// Register a callback to be invoked when a keystroke is received by the application",
+      "line": 2873
+    },
+    {
+      "text": "/// in any window. Note that this fires _before_ all other action and event mechanisms have resolved",
+      "line": 2874
+    },
+    {
+      "text": "/// unlike [`App::observe_keystrokes`] which fires after. This means that `cx.stop_propagation` calls",
+      "line": 2875
+    },
+    {
+      "text": "/// within interceptors will prevent action dispatch",
+      "line": 2876
+    },
+    {
+      "text": "/// Register key bindings.",
+      "line": 2888
+    },
+    {
+      "text": "/// Clear all key bindings in the app.",
+      "line": 2894
+    },
+    {
+      "text": "/// Get all key bindings in the app.",
+      "line": 2900
+    },
+    {
+      "text": "/// Register a global handler for actions invoked via the keyboard. These handlers are run at",
+      "line": 2905
+    },
+    {
+      "text": "/// the end of the bubble phase for actions, and so will only be invoked if there are no other",
+      "line": 2906
+    },
+    {
+      "text": "/// handlers or if they called `cx.propagate()`.",
+      "line": 2907
+    },
+    {
+      "text": "/// Event handlers propagate events by default. Call this method to stop dispatching to",
+      "line": 2924
+    },
+    {
+      "text": "/// event handlers with a lower z-index (mouse) or higher in the tree (keyboard). This is",
+      "line": 2925
+    },
+    {
+      "text": "/// the opposite of [`Self::propagate`]. It's also possible to cancel a call to [`Self::propagate`] by",
+      "line": 2926
+    },
+    {
+      "text": "/// calling this method before effects are flushed.",
+      "line": 2927
+    },
+    {
+      "text": "/// Action handlers stop propagation by default during the bubble phase of action dispatch",
+      "line": 2932
+    },
+    {
+      "text": "/// dispatching to action handlers higher in the element tree. This is the opposite of",
+      "line": 2933
+    },
+    {
+      "text": "/// [`Self::stop_propagation`]. It's also possible to cancel a call to [`Self::stop_propagation`] by calling",
+      "line": 2934
+    },
+    {
+      "text": "/// this method before effects are flushed.",
+      "line": 2935
+    },
+    {
+      "text": "/// Build an action from some arbitrary data, typically a keymap entry.",
+      "line": 2940
+    },
+    {
+      "text": "/// Get all action names that have been registered. Note that registration only allows for",
+      "line": 2949
+    },
+    {
+      "text": "/// actions to be built dynamically, and is unrelated to binding actions in the element tree.",
+      "line": 2950
+    },
+    {
+      "text": "/// Returns key bindings that invoke the given action on the currently focused element, without",
+      "line": 2955
+    },
+    {
+      "text": "/// checking context. Bindings are returned in the order they were added. For display, the last",
+      "line": 2956
+    },
+    {
+      "text": "/// binding should take precedence.",
+      "line": 2957
+    },
+    {
+      "text": "/// Get all non-internal actions that have been registered, along with their schemas.",
+      "line": 2962
+    },
+    {
+      "text": "/// Get the schema for a specific action by name.",
+      "line": 2970
+    },
+    {
+      "text": "/// Returns `None` if the action is not found.",
+      "line": 2971
+    },
+    {
+      "text": "/// Returns `Some(None)` if the action exists but has no schema.",
+      "line": 2972
+    },
+    {
+      "text": "/// Returns `Some(Some(schema))` if the action exists and has a schema.",
+      "line": 2973
+    },
+    {
+      "text": "/// Get a map from a deprecated action name to the canonical name.",
+      "line": 2982
+    },
+    {
+      "text": "/// Get a map from an action name to the deprecation messages.",
+      "line": 2987
+    },
+    {
+      "text": "/// Get a map from an action name to the documentation.",
+      "line": 2992
+    },
+    {
+      "text": "/// Register a callback to be invoked when the application is about to quit.",
+      "line": 2997
+    },
+    {
+      "text": "/// It is not possible to cancel the quit event at this point.",
+      "line": 2998
+    },
+    {
+      "text": "/// Register a callback to be invoked when the application is about to restart.",
+      "line": 3012
+    },
+    {
+      "text": "///",
+      "line": 3013
+    },
+    {
+      "text": "/// These callbacks are called before any `on_app_quit` callbacks.",
+      "line": 3014
+    },
+    {
+      "text": "/// Register a callback to be invoked when a window is closed",
+      "line": 3022
+    },
+    {
+      "text": "/// The window is no longer accessible at the point this callback is invoked.",
+      "line": 3023
+    },
+    {
+      "text": "/// Checks if the given action is bound in the current context, as defined by the app's current focus,",
+      "line": 3041
+    },
+    {
+      "text": "/// the bindings in the element tree, and any global action listeners.",
+      "line": 3042
+    },
+    {
+      "text": "/// Sets the menu bar for this application. This will replace any existing menu bar.",
+      "line": 3058
+    },
+    {
+      "text": "/// Gets the menu bar for this application.",
+      "line": 3064
+    },
+    {
+      "text": "/// Sets the right click menu for the app icon in the dock",
+      "line": 3069
+    },
+    {
+      "text": "/// Performs the action associated with the given dock menu item, only used on Windows for now.",
+      "line": 3074
+    },
+    {
+      "text": "/// Adds given path to the bottom of the list of recent paths for the application.",
+      "line": 3079
+    },
+    {
+      "text": "/// The list is usually shown on the application icon's context menu in the dock,",
+      "line": 3080
+    },
+    {
+      "text": "/// and allows to open the recent files via that context menu.",
+      "line": 3081
+    },
+    {
+      "text": "/// If the path is already in the list, it will be moved to the bottom of the list.",
+      "line": 3082
+    },
+    {
+      "text": "/// Updates the jump list with the updated list of recent paths for the application, only used on Windows for now.",
+      "line": 3087
+    },
+    {
+      "text": "/// Note that this also sets the dock menu on Windows.",
+      "line": 3088
+    },
+    {
+      "text": "/// Dispatch an action to the currently active window or global action handler",
+      "line": 3097
+    },
+    {
+      "text": "/// See [`crate::Action`] for more information on how actions work",
+      "line": 3098
+    },
+    {
+      "text": "/// Is there currently something being dragged?",
+      "line": 3158
+    },
+    {
+      "text": "/// Gets the cursor style of the currently active drag operation.",
+      "line": 3163
+    },
+    {
+      "text": "/// Stops active drag and clears any related effects.",
+      "line": 3168
+    },
+    {
+      "text": "/// Sets the cursor style for the currently active drag operation.",
+      "line": 3242
+    },
+    {
+      "text": "/// Set the prompt renderer for GPUI. This will replace the default or platform specific",
+      "line": 3257
+    },
+    {
+      "text": "/// prompts with this custom implementation.",
+      "line": 3258
+    },
+    {
+      "text": "/// Reset the prompt builder to the default implementation.",
+      "line": 3275
+    },
+    {
+      "text": "/// Remove an asset from GPUI's cache",
+      "line": 3280
+    },
+    {
+      "text": "/// Check whether an asset is present in GPUI's cache (loading or loaded),",
+      "line": 3286
+    },
+    {
+      "text": "/// without fetching it.",
+      "line": 3287
+    },
+    {
+      "text": "/// Starts loading an uncached asset and returns its result once available.",
+      "line": 3294
+    },
+    {
+      "text": "///",
+      "line": 3295
+    },
+    {
+      "text": "/// Pending loads and completed results are cached until [`Self::remove_asset`].",
+      "line": 3296
+    },
+    {
+      "text": "/// This method does not subscribe a view to completion notifications.",
+      "line": 3297
+    },
+    {
+      "text": "/// Obtain a new [`FocusHandle`], which allows you to track and manipulate the keyboard focus",
+      "line": 3315
+    },
+    {
+      "text": "/// for elements rendered within this window.",
+      "line": 3316
+    },
+    {
+      "text": "/// Tell GPUI that an entity has changed and observers of it should be notified.",
+      "line": 3322
+    },
+    {
+      "text": "// `window_invalidators_by_entity` is monotonic, so an entry alone",
+      "line": 3330
+    },
+    {
+      "text": "// doesn't mean the window is currently rendering the entity. Filter",
+      "line": 3331
+    },
+    {
+      "text": "// through `tracked_entities` to keep invalidation tight to windows",
+      "line": 3332
+    },
+    {
+      "text": "// that actually display this entity right now.",
+      "line": 3333
+    },
+    {
+      "text": "/// Returns the name for this [`App`].",
+      "line": 3359
+    },
+    {
+      "text": "/// Returns `true` if the platform file picker supports selecting a mix of files and directories.",
+      "line": 3365
+    },
+    {
+      "text": "/// Removes an image from the sprite atlas on all windows.",
+      "line": 3370
+    },
+    {
+      "text": "///",
+      "line": 3371
+    },
+    {
+      "text": "/// If the current window is being updated, it will be removed from `App.windows`, you can use `current_window` to specify the current window.",
+      "line": 3372
+    },
+    {
+      "text": "/// This is a no-op if the image is not in the sprite atlas.",
+      "line": 3373
+    },
+    {
+      "text": "// remove the texture from all other windows",
+      "line": 3375
+    },
+    {
+      "text": "// remove the texture from the current window",
+      "line": 3380
+    },
+    {
+      "text": "/// Sets the renderer for the inspector.",
+      "line": 3386
+    },
+    {
+      "text": "/// Registers a renderer specific to an inspector state.",
+      "line": 3392
+    },
+    {
+      "text": "/// Initializes gpui's default colors for the application.",
+      "line": 3403
+    },
+    {
+      "text": "///",
+      "line": 3404
+    },
+    {
+      "text": "/// These colors can be accessed through `cx.default_colors()`.",
+      "line": 3405
+    },
+    {
+      "text": "/// Builds an entity that is owned by the application.",
+      "line": 3500
+    },
+    {
+      "text": "///",
+      "line": 3501
+    },
+    {
+      "text": "/// The given function will be invoked with a [`Context`] and must return an object representing the entity. An",
+      "line": 3502
+    },
+    {
+      "text": "/// [`Entity`] handle will be returned, which can be used to access the entity in a context.",
+      "line": 3503
+    },
+    {
+      "text": "/// Updates the entity referenced by the given handle. The function is passed a mutable reference to the",
+      "line": 3536
+    },
+    {
+      "text": "/// entity along with a `Context` for the entity.",
+      "line": 3537
+    },
+    {
+      "text": "/// These effects are processed at the end of each application update cycle.",
+      "line": 3626
+    },
+    {
+      "text": "/// Wraps a global variable value during `update_global` while the value has been moved to the stack.",
+      "line": 3665
+    },
+    {
+      "text": "/// Contains state associated with an active drag operation, started by dragging an element",
+      "line": 3694
+    },
+    {
+      "text": "/// within the window or by dragging into the app from the underlying platform.",
+      "line": 3695
+    },
+    {
+      "text": "/// The view used to render this drag",
+      "line": 3697
+    },
+    {
+      "text": "/// The value of the dragged item, to be dropped",
+      "line": 3700
+    },
+    {
+      "text": "/// This is used to render the dragged item in the same place",
+      "line": 3703
+    },
+    {
+      "text": "/// on the original element that the drag was initiated",
+      "line": 3704
+    },
+    {
+      "text": "/// The cursor style to use while dragging",
+      "line": 3707
+    },
+    {
+      "text": "/// Resolves the payload to offer the platform if the drag leaves the window.",
+      "line": 3710
+    },
+    {
+      "text": "/// Invoked at most once per drag gesture, at promotion time.",
+      "line": 3711
+    },
+    {
+      "text": "/// Lazily resolves the payload handed to the platform when an internal drag is",
+      "line": 3715
+    },
+    {
+      "text": "/// promoted to a native drag session.",
+      "line": 3716
+    },
+    {
+      "text": "/// Contains state associated with a tooltip. You'll only need this struct if you're implementing",
+      "line": 3720
+    },
+    {
+      "text": "/// tooltip behavior on a custom element. Otherwise, use [Div::tooltip](crate::Interactivity::tooltip).",
+      "line": 3721
+    },
+    {
+      "text": "/// The view used to display the tooltip",
+      "line": 3724
+    },
+    {
+      "text": "/// The absolute position of the mouse when the tooltip was deployed.",
+      "line": 3727
+    },
+    {
+      "text": "/// Given the bounds of the tooltip, checks whether the tooltip should still be visible and",
+      "line": 3730
+    },
+    {
+      "text": "/// updates its state accordingly. This is needed atop the hovered element's mouse move handler",
+      "line": 3731
+    },
+    {
+      "text": "/// to handle the case where the element is not painted (e.g. via use of `visible_on_hover`).",
+      "line": 3732
+    },
+    {
+      "text": "/// Whether a keystroke should prefer character input or key bindings.",
+      "line": 3736
+    },
+    {
+      "text": "/// Prefer typing text over triggering key bindings.",
+      "line": 3739
+    },
+    {
+      "text": "/// Dispatch key bindings normally, if any match.",
+      "line": 3741
+    },
+    {
+      "text": "/// A keystroke event, and potentially the associated action",
+      "line": 3745
+    },
+    {
+      "text": "/// The keystroke that occurred",
+      "line": 3748
+    },
+    {
+      "text": "/// Whether this keystroke should prefer character input or key bindings.",
+      "line": 3751
+    },
+    {
+      "text": "/// This is [`InputPreference::CharacterInput`] when the platform prefers text for the key",
+      "line": 3752
+    },
+    {
+      "text": "/// (e.g. AltGr on Windows) and the focused input accepts text. Interceptors still receive",
+      "line": 3753
+    },
+    {
+      "text": "/// these keystrokes and can consume them.",
+      "line": 3754
+    },
+    {
+      "text": "///",
+      "line": 3755
+    },
+    {
+      "text": "/// If the keystroke is part of a multi-stroke binding, it still waits as pending input",
+      "line": 3756
+    },
+    {
+      "text": "/// even when this is [`InputPreference::CharacterInput`].",
+      "line": 3757
+    },
+    {
+      "text": "/// The action that was resolved for the keystroke, if any",
+      "line": 3760
+    },
+    {
+      "text": "/// The context stack at the time",
+      "line": 3763
+    },
+    {
+      "text": "/// A mutable reference to an entity owned by GPUI",
+      "line": 3792
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 3836
+    }
+  ],
+  "production_lines": 3836,
+  "production_bytes": 143371,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 3837,
+      "end_line": 4044
+    }
+  ]
+}

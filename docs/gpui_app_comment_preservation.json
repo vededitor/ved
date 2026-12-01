@@ -1,0 +1,3516 @@
+{
+  "source": "crates/gpui/src/app.rs",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "comments": [
+    {
+      "source_line": 78,
+      "text": "/// The duration for which native applications wait for futures returned from",
+      "marker": "app.rs:L78:C0001",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 79,
+      "text": "/// [Context::on_app_quit] before fully quitting.",
+      "marker": "app.rs:L79:C0002",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 82,
+      "text": "/// Temporary(?) wrapper around [`RefCell<App>`] to help us debug any double borrows.",
+      "marker": "app.rs:L82:C0003",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 83,
+      "text": "/// Strongly consider removing after stabilization.",
+      "marker": "app.rs:L83:C0004",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 133,
+      "text": "// Keep the first origin across overlapping shared borrows. The old",
+      "marker": "app.rs:L133:C0005",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 134,
+      "text": "// origin may remain after release; the next group replaces it.",
+      "marker": "app.rs:L134:C0006",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 209,
+      "text": "/// A reference to a GPUI application, typically constructed in the `main` function of your app.",
+      "marker": "app.rs:L209:C0007",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 210,
+      "text": "/// You won't interact with this type much outside of initial configuration and startup.",
+      "marker": "app.rs:L210:C0008",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 213,
+      "text": "/// A strong handle to an [`Application`] started with [`Application::run_embedded`].",
+      "marker": "app.rs:L213:C0009",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 214,
+      "text": "///",
+      "marker": "app.rs:L214:C0010",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 215,
+      "text": "/// Dropping this handle releases the app, so an embedder must hold it for as long as the",
+      "marker": "app.rs:L215:C0011",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 216,
+      "text": "/// app should run. While held, it is the embedder's entry point back into GPUI each time",
+      "marker": "app.rs:L216:C0012",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 217,
+      "text": "/// the external run loop gives it control.",
+      "marker": "app.rs:L217:C0013",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 223,
+      "text": "/// Invoke `f` with the app context. Must not be called re-entrantly from code that",
+      "marker": "app.rs:L223:C0014",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 224,
+      "text": "/// is already inside an update; the app state is a `RefCell` and will panic on a",
+      "marker": "app.rs:L224:C0015",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 225,
+      "text": "/// double borrow.",
+      "marker": "app.rs:L225:C0016",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 231,
+      "text": "/// An [`AsyncApp`] for use across await points. It holds the app weakly; keeping the",
+      "marker": "app.rs:L231:C0017",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 232,
+      "text": "/// app alive remains this handle's job.",
+      "marker": "app.rs:L232:C0018",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 238,
+      "text": "/// Represents an application before it is fully launched. Once your app is",
+      "marker": "app.rs:L238:C0019",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 239,
+      "text": "/// configured, you'll start the app with `App::run`.",
+      "marker": "app.rs:L239:C0020",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 241,
+      "text": "/// Builds an app with a caller-provided platform implementation.",
+      "marker": "app.rs:L241:C0021",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 250,
+      "text": "/// Builds an app with accessibility (AccessKit) integration forcibly",
+      "marker": "app.rs:L250:C0022",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 251,
+      "text": "/// disabled.",
+      "marker": "app.rs:L251:C0023",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 252,
+      "text": "///",
+      "marker": "app.rs:L252:C0024",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 253,
+      "text": "/// In this mode, accessibility APIs (e.g.",
+      "marker": "app.rs:L253:C0025",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 254,
+      "text": "/// [`div().role()`][crate::StatefulInteractiveElement::role]) silently",
+      "marker": "app.rs:L254:C0026",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 255,
+      "text": "/// no-op.",
+      "marker": "app.rs:L255:C0027",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 256,
+      "text": "///",
+      "marker": "app.rs:L256:C0028",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 257,
+      "text": "/// See the [accessibility guide](crate::_accessibility) for an overview of",
+      "marker": "app.rs:L257:C0029",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 258,
+      "text": "/// the features this disables.",
+      "marker": "app.rs:L258:C0030",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 265,
+      "text": "/// Assigns the source of assets for the application.",
+      "marker": "app.rs:L265:C0031",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 275,
+      "text": "/// Configures arguments to pass when restarting the application.",
+      "marker": "app.rs:L275:C0032",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 281,
+      "text": "/// Sets the HTTP client for the application.",
+      "marker": "app.rs:L281:C0033",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 289,
+      "text": "/// Configures when the application should automatically quit.",
+      "marker": "app.rs:L289:C0034",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 290,
+      "text": "/// By default, [`QuitMode::Default`] is used.",
+      "marker": "app.rs:L290:C0035",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 296,
+      "text": "/// Sets the windowing mode the app starts in. See [`App::request_windowing`].",
+      "marker": "app.rs:L296:C0036",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 297,
+      "text": "///",
+      "marker": "app.rs:L297:C0037",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 298,
+      "text": "/// Defaults to windowed. On Linux, the default environment is the process's own, and the app",
+      "marker": "app.rs:L298:C0038",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 299,
+      "text": "/// starts headless if that names no allowed display server. On macOS, headless means the app",
+      "marker": "app.rs:L299:C0039",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 300,
+      "text": "/// starts without a Dock icon or menu bar ([`ActivationPolicy::Accessory`]). Has no effect on",
+      "marker": "app.rs:L300:C0040",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 301,
+      "text": "/// other platforms.",
+      "marker": "app.rs:L301:C0041",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 307,
+      "text": "/// Start the application. The provided callback will be called once the",
+      "marker": "app.rs:L307:C0042",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 308,
+      "text": "/// app is fully launched.",
+      "marker": "app.rs:L308:C0043",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 309,
+      "text": "///",
+      "marker": "app.rs:L309:C0044",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 310,
+      "text": "/// On WebAssembly, this returns immediately and retains the app for the lifetime",
+      "marker": "app.rs:L310:C0045",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 311,
+      "text": "/// of the Wasm instance. Use [`Self::run_embedded`] to control its lifetime explicitly.",
+      "marker": "app.rs:L311:C0046",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 320,
+      "text": "// Some platforms only connect to their display server in `run`.",
+      "marker": "app.rs:L320:C0047",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 331,
+      "text": "/// Start the application for an embedder that drives the run loop itself.",
+      "marker": "app.rs:L331:C0048",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 332,
+      "text": "///",
+      "marker": "app.rs:L332:C0049",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 333,
+      "text": "/// On ordinary platforms `Platform::run` blocks for the lifetime of the app, and the",
+      "marker": "app.rs:L333:C0050",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 334,
+      "text": "/// app state is kept alive by [`Application::run`]'s stack frame. Embedded platforms —",
+      "marker": "app.rs:L334:C0051",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 335,
+      "text": "/// where the run loop belongs to someone else, e.g. GPUI compiled into a Wasm guest,",
+      "marker": "app.rs:L335:C0052",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 336,
+      "text": "/// or a GPUI view hosted inside a foreign native application — implement",
+      "marker": "app.rs:L336:C0053",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 337,
+      "text": "/// `Platform::run` to invoke the launch callback and return immediately. This method",
+      "marker": "app.rs:L337:C0054",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 338,
+      "text": "/// supports that shape: it returns an [`ApplicationHandle`] that keeps the app alive",
+      "marker": "app.rs:L338:C0055",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 339,
+      "text": "/// and lets the embedder re-enter it whenever the external run loop yields control.",
+      "marker": "app.rs:L339:C0056",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 348,
+      "text": "// Some platforms only connect to their display server in `run`.",
+      "marker": "app.rs:L348:C0057",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 357,
+      "text": "/// Register a handler to be invoked when the platform instructs the application",
+      "marker": "app.rs:L357:C0058",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 358,
+      "text": "/// to open one or more URLs.",
+      "marker": "app.rs:L358:C0059",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 367,
+      "text": "/// Invokes a handler when an already-running application is launched.",
+      "marker": "app.rs:L367:C0060",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 368,
+      "text": "/// On macOS, this can occur when the application icon is double-clicked or the app is launched via the dock.",
+      "marker": "app.rs:L368:C0061",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 382,
+      "text": "/// Returns a handle to the [`BackgroundExecutor`] associated with this app, which can be used to spawn futures in the background.",
+      "marker": "app.rs:L382:C0062",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 387,
+      "text": "/// Returns a handle to the [`ForegroundExecutor`] associated with this app, which can be used to spawn futures in the foreground.",
+      "marker": "app.rs:L387:C0063",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 392,
+      "text": "/// Returns a reference to the [`TextSystem`] associated with this app.",
+      "marker": "app.rs:L392:C0064",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 397,
+      "text": "/// Returns the file URL of the executable with the specified name in the application bundle",
+      "marker": "app.rs:L397:C0065",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 407,
+      "text": "/// The properties of a display that GPUI reports changes to.",
+      "marker": "app.rs:L407:C0066",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 440,
+      "text": "/// The events that turn one snapshot of the connected displays into the next.",
+      "marker": "app.rs:L440:C0067",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 524,
+      "text": "/// Defines when the application should automatically quit.",
+      "marker": "app.rs:L524:C0068",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 527,
+      "text": "/// Use [`QuitMode::Explicit`] on macOS and [`QuitMode::LastWindowClosed`] on other platforms.",
+      "marker": "app.rs:L527:C0069",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 530,
+      "text": "/// Quit automatically when the last window is closed.",
+      "marker": "app.rs:L530:C0070",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 532,
+      "text": "/// Quit only when requested via [`App::quit`].",
+      "marker": "app.rs:L532:C0071",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 536,
+      "text": "/// Controls when GPUI hides the mouse cursor in response to keyboard input.",
+      "marker": "app.rs:L536:C0072",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 537,
+      "text": "///",
+      "marker": "app.rs:L537:C0073",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 538,
+      "text": "/// Restoration on mouse motion is handled by the platform layer; this enum",
+      "marker": "app.rs:L538:C0074",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 539,
+      "text": "/// only describes the policy for *triggering* a hide.",
+      "marker": "app.rs:L539:C0075",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 542,
+      "text": "/// Never hide the cursor automatically.",
+      "marker": "app.rs:L542:C0076",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 544,
+      "text": "/// Hide on character-producing key presses (typing).",
+      "marker": "app.rs:L544:C0077",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 546,
+      "text": "/// Hide on character-producing key presses, *and* when a key binding",
+      "marker": "app.rs:L546:C0078",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 547,
+      "text": "/// resolves to an action that consumes the keystroke.",
+      "marker": "app.rs:L547:C0079",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 562,
+      "text": "/// Create a new instance of the window tab.",
+      "marker": "app.rs:L562:C0080",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 573,
+      "text": "/// A controller for managing window tabs.",
+      "marker": "app.rs:L573:C0081",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 583,
+      "text": "/// Create a new instance of the window tab controller.",
+      "marker": "app.rs:L583:C0082",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 591,
+      "text": "/// Initialize the global window tab controller.",
+      "marker": "app.rs:L591:C0083",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 596,
+      "text": "/// Get all tab groups.",
+      "marker": "app.rs:L596:C0084",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 601,
+      "text": "/// Get the next tab group window handle.",
+      "marker": "app.rs:L601:C0085",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 610,
+      "text": "// TODO: `.keys()` returns arbitrary order, what does \"next\" mean?",
+      "marker": "app.rs:L610:C0086",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 626,
+      "text": "/// Get the previous tab group window handle.",
+      "marker": "app.rs:L626:C0087",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 635,
+      "text": "// TODO: `.keys()` returns arbitrary order, what does \"previous\" mean?",
+      "marker": "app.rs:L635:C0088",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 655,
+      "text": "/// Get all tabs in the same window.",
+      "marker": "app.rs:L655:C0089",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 662,
+      "text": "/// Initialize the visibility of the system window tab controller.",
+      "marker": "app.rs:L662:C0090",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 670,
+      "text": "/// Get the visibility of the system window tab controller.",
+      "marker": "app.rs:L670:C0091",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 675,
+      "text": "/// Set the visibility of the system window tab controller.",
+      "marker": "app.rs:L675:C0092",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 681,
+      "text": "/// Update the last active of a window.",
+      "marker": "app.rs:L681:C0093",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 693,
+      "text": "/// Update the position of a tab within its group.",
+      "marker": "app.rs:L693:C0094",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 707,
+      "text": "/// Update the title of a tab.",
+      "marker": "app.rs:L707:C0095",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 731,
+      "text": "/// Insert a tab into a tab group.",
+      "marker": "app.rs:L731:C0096",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 764,
+      "text": "/// Remove a tab from a tab group.",
+      "marker": "app.rs:L764:C0097",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 779,
+      "text": "/// Move a tab to a new tab group.",
+      "marker": "app.rs:L779:C0098",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 790,
+      "text": "/// Merge all tab groups into a single group.",
+      "marker": "app.rs:L790:C0099",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 808,
+      "text": "/// Selects the next tab in the tab group in the trailing direction.",
+      "marker": "app.rs:L808:C0100",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 823,
+      "text": "/// Selects the previous tab in the tab group in the leading direction.",
+      "marker": "app.rs:L823:C0101",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 876,
+      "text": "// A source-window drop consumes `active_drag` before AppKit ends the dragging session, so this",
+      "marker": "app.rs:L876:C0102",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 877,
+      "text": "// marker can outlive the active drag and is cleaned up by `FileDropEvent::Ended`.",
+      "marker": "app.rs:L877:C0103",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 881,
+      "text": "/// Contains the state of the full application, and passed as a reference to a variety of callbacks.",
+      "marker": "app.rs:L881:C0104",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 882,
+      "text": "/// Other [Context] derefs to this type.",
+      "marker": "app.rs:L882:C0105",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 883,
+      "text": "/// You need a reference to an `App` to access the state of a [Entity].",
+      "marker": "app.rs:L883:C0106",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 919,
+      "text": "/// The connected displays, as of the platform's last display change",
+      "marker": "app.rs:L919:C0107",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 920,
+      "text": "/// notification.",
+      "marker": "app.rs:L920:C0108",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 932,
+      "text": "/// Per-App element arena. This isolates element allocations between different",
+      "marker": "app.rs:L932:C0109",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 933,
+      "text": "/// App instances (important for tests where multiple Apps run concurrently).",
+      "marker": "app.rs:L933:C0110",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 934,
+      "text": "///",
+      "marker": "app.rs:L934:C0111",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 935,
+      "text": "/// Kept in its own allocation because draws reach it through a raw pointer",
+      "marker": "app.rs:L935:C0112",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 936,
+      "text": "/// (`CURRENT_ELEMENT_ARENA`) while a `&mut App` is live. If it were stored",
+      "marker": "app.rs:L936:C0113",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 937,
+      "text": "/// inline, those accesses would alias memory the `&mut App` claims",
+      "marker": "app.rs:L937:C0114",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 938,
+      "text": "/// exclusively, which is undefined behavior.",
+      "marker": "app.rs:L938:C0115",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 940,
+      "text": "/// Per-App event arena.",
+      "marker": "app.rs:L940:C0116",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 943,
+      "text": "// Drop globals last. We need to ensure all tasks owned by entities and",
+      "marker": "app.rs:L943:C0117",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 944,
+      "text": "// callbacks are marked cancelled at this point as this will also shutdown",
+      "marker": "app.rs:L944:C0118",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 945,
+      "text": "// the tokio runtime. As any task attempting to spawn a blocking tokio task,",
+      "marker": "app.rs:L945:C0119",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 946,
+      "text": "// might panic.",
+      "marker": "app.rs:L946:C0120",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 949,
+      "text": "// assets",
+      "marker": "app.rs:L949:C0121",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 955,
+      "text": "// below is plain data, the drop order is insignificant here",
+      "marker": "app.rs:L955:C0122",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 960,
+      "text": "// We recycle this memory across layout requests.",
+      "marker": "app.rs:L960:C0123",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 979,
+      "text": "/// Origin of the shared clock that phase-locks synced repeating animations.",
+      "marker": "app.rs:L979:C0124",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 982,
+      "text": "/// Whether the app was created by [`Application::new_inaccessible`]. No",
+      "marker": "app.rs:L982:C0125",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 983,
+      "text": "/// accesskit APIs will be called when this flag is set.",
+      "marker": "app.rs:L983:C0126",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 989,
+      "text": "// We need to ensure the leak detector drops last, after all tasks, callbacks and things have been dropped.",
+      "marker": "app.rs:L989:C0127",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 990,
+      "text": "// Otherwise it may report false positives.",
+      "marker": "app.rs:L990:C0128",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1236,
+      "text": "// Quit was requested while the AppCell was borrowed, so we can't shut down synchronously.",
+      "marker": "app.rs:L1236:C0129",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1237,
+      "text": "// The platform decides how to proceed.",
+      "marker": "app.rs:L1237:C0130",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1252,
+      "text": "/// Captures a snapshot of all entities that currently have alive handles.",
+      "marker": "app.rs:L1252:C0131",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1253,
+      "text": "///",
+      "marker": "app.rs:L1253:C0132",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1254,
+      "text": "/// The returned [`LeakDetectorSnapshot`] can later be passed to",
+      "marker": "app.rs:L1254:C0133",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1255,
+      "text": "/// [`assert_no_new_leaks`](Self::assert_no_new_leaks) to verify that no",
+      "marker": "app.rs:L1255:C0134",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1256,
+      "text": "/// entities created after the snapshot are still alive.",
+      "marker": "app.rs:L1256:C0135",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1262,
+      "text": "/// Asserts that no entities created after `snapshot` still have alive handles.",
+      "marker": "app.rs:L1262:C0136",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1263,
+      "text": "///",
+      "marker": "app.rs:L1263:C0137",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1264,
+      "text": "/// Entities that were already tracked at the time of the snapshot are ignored,",
+      "marker": "app.rs:L1264:C0138",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1265,
+      "text": "/// even if they still have handles. Only *new* entities (those whose",
+      "marker": "app.rs:L1265:C0139",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1266,
+      "text": "/// `EntityId` was not present in the snapshot) are considered leaks.",
+      "marker": "app.rs:L1266:C0140",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1267,
+      "text": "///",
+      "marker": "app.rs:L1267:C0141",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1268,
+      "text": "/// # Panics",
+      "marker": "app.rs:L1268:C0142",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1269,
+      "text": "///",
+      "marker": "app.rs:L1269:C0143",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1270,
+      "text": "/// Panics if any new entity handles exist. The panic message lists every",
+      "marker": "app.rs:L1270:C0144",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1271,
+      "text": "/// leaked entity with its type name, and includes allocation-site backtraces",
+      "marker": "app.rs:L1271:C0145",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1272,
+      "text": "/// when `LEAK_BACKTRACE` is set.",
+      "marker": "app.rs:L1272:C0146",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1278,
+      "text": "/// Without leak detection compiled in, this records nothing.",
+      "marker": "app.rs:L1278:C0147",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1284,
+      "text": "/// Without leak detection compiled in, this checks nothing. Set",
+      "marker": "app.rs:L1284:C0148",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1285,
+      "text": "/// `GPUI_LEAK_DETECTION` when building to enable it.",
+      "marker": "app.rs:L1285:C0149",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1289,
+      "text": "/// Quit the application gracefully.",
+      "marker": "app.rs:L1289:C0150",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1290,
+      "text": "///",
+      "marker": "app.rs:L1290:C0151",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1291,
+      "text": "/// Native applications give handlers registered with [`Context::on_app_quit`]",
+      "marker": "app.rs:L1291:C0152",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1292,
+      "text": "/// [`SHUTDOWN_TIMEOUT`] to complete. WebAssembly runs them asynchronously as best-effort cleanup",
+      "marker": "app.rs:L1292:C0153",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1293,
+      "text": "/// because its event-loop thread cannot block.",
+      "marker": "app.rs:L1293:C0154",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1295,
+      "text": "// Requested first so the final hang poll overlaps with the quit",
+      "marker": "app.rs:L1295:C0155",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1296,
+      "text": "// handlers. It's awaited alongside them, within `SHUTDOWN_TIMEOUT`.",
+      "marker": "app.rs:L1296:C0156",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1341,
+      "text": "/// Get the id of the current keyboard layout",
+      "marker": "app.rs:L1341:C0157",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1346,
+      "text": "/// Get the current keyboard mapper.",
+      "marker": "app.rs:L1346:C0158",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1351,
+      "text": "/// Invokes a handler when the current keyboard layout changes",
+      "marker": "app.rs:L1351:C0159",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1362,
+      "text": "/// Invokes a handler when the text scale factor changes",
+      "marker": "app.rs:L1362:C0160",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1373,
+      "text": "/// Gracefully quit the application via the platform's standard routine.",
+      "marker": "app.rs:L1373:C0161",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1378,
+      "text": "/// Switches the platform between headless and windowed modes.",
+      "marker": "app.rs:L1378:C0162",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1379,
+      "text": "///",
+      "marker": "app.rs:L1379:C0163",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1380,
+      "text": "/// On Linux, headless means no display server: windows opened afterwards lay out and handle",
+      "marker": "app.rs:L1380:C0164",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1381,
+      "text": "/// input but draw nothing. Windowed, the platform connects to the display server the",
+      "marker": "app.rs:L1381:C0165",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1382,
+      "text": "/// environment names. On macOS, the modes set the [`ActivationPolicy`]: headless is",
+      "marker": "app.rs:L1382:C0166",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1383,
+      "text": "/// `Accessory` (no Dock icon or menu bar) and windowed is `Regular`. Switching to windowed",
+      "marker": "app.rs:L1383:C0167",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1384,
+      "text": "/// doesn't activate the app: call [`App::activate`] for that.",
+      "marker": "app.rs:L1384:C0168",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1385,
+      "text": "///",
+      "marker": "app.rs:L1385:C0169",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1386,
+      "text": "/// The returned task resolves once the switch has been applied. It fails if the platform is",
+      "marker": "app.rs:L1386:C0170",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1387,
+      "text": "/// already in the requested mode (switching to another display server means going headless",
+      "marker": "app.rs:L1387:C0171",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1388,
+      "text": "/// first), if the platform doesn't allow the mode or can't switch at all, if any window is",
+      "marker": "app.rs:L1388:C0172",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1389,
+      "text": "/// open (a window belongs to the display server that opened it), or if the display server",
+      "marker": "app.rs:L1389:C0173",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1390,
+      "text": "/// can't be reached.",
+      "marker": "app.rs:L1390:C0174",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1400,
+      "text": "/// The environment of the display server the platform is connected to, or `None` while",
+      "marker": "app.rs:L1400:C0175",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1401,
+      "text": "/// headless. Its activation token is always unset, since the connection has used it.",
+      "marker": "app.rs:L1401:C0176",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1402,
+      "text": "///",
+      "marker": "app.rs:L1402:C0177",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1403,
+      "text": "/// Programs an app launches inherit this process's environment, which may name another",
+      "marker": "app.rs:L1403:C0178",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1404,
+      "text": "/// graphical session, or none if the app started headless. Pass them this one with",
+      "marker": "app.rs:L1404:C0179",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1405,
+      "text": "/// [`GraphicalEnvironment::apply_to`](crate::GraphicalEnvironment::apply_to).",
+      "marker": "app.rs:L1405:C0180",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1406,
+      "text": "///",
+      "marker": "app.rs:L1406:C0181",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1407,
+      "text": "/// On macOS, the environment carries nothing, and this is `None` while the activation",
+      "marker": "app.rs:L1407:C0182",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1408,
+      "text": "/// policy is `Accessory`. Always `None` on platforms that can't switch windowing modes.",
+      "marker": "app.rs:L1408:C0183",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1413,
+      "text": "/// Returns the current policy for hiding the cursor in response to",
+      "marker": "app.rs:L1413:C0184",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1414,
+      "text": "/// keyboard input.",
+      "marker": "app.rs:L1414:C0185",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1419,
+      "text": "/// Sets the policy controlling when GPUI hides the cursor in response",
+      "marker": "app.rs:L1419:C0186",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1420,
+      "text": "/// to keyboard input.",
+      "marker": "app.rs:L1420:C0187",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1425,
+      "text": "/// Returns whether the cursor is currently visible according to the",
+      "marker": "app.rs:L1425:C0188",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1426,
+      "text": "/// platform. This will report `false` after a keyboard input has hidden",
+      "marker": "app.rs:L1426:C0189",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1427,
+      "text": "/// the cursor and the user has not yet moved the mouse to restore it.",
+      "marker": "app.rs:L1427:C0190",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1428,
+      "text": "///",
+      "marker": "app.rs:L1428:C0191",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1429,
+      "text": "/// See [`App::set_cursor_hide_mode`].",
+      "marker": "app.rs:L1429:C0192",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1434,
+      "text": "/// Returns whether non-essential animations (e.g. loading spinners) should",
+      "marker": "app.rs:L1434:C0193",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1435,
+      "text": "/// be rendered in a static state instead of animating.",
+      "marker": "app.rs:L1435:C0194",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1440,
+      "text": "/// Sets whether non-essential animations (e.g. loading spinners) should be",
+      "marker": "app.rs:L1440:C0195",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1441,
+      "text": "/// rendered in a static state instead of animating.",
+      "marker": "app.rs:L1441:C0196",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1449,
+      "text": "/// Schedules all windows in the application to be redrawn. This can be called",
+      "marker": "app.rs:L1449:C0197",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1450,
+      "text": "/// multiple times in an update cycle and still result in a single redraw.",
+      "marker": "app.rs:L1450:C0198",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1455,
+      "text": "/// Returns whether a window's last frame read this entity without drawing it as a view.",
+      "marker": "app.rs:L1455:C0199",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1456,
+      "text": "/// Notifying such an entity doesn't redraw the views that read it.",
+      "marker": "app.rs:L1456:C0200",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1457,
+      "text": "///",
+      "marker": "app.rs:L1457:C0201",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1458,
+      "text": "/// A window that is being updated counts as such a read. `false` covers only the views",
+      "marker": "app.rs:L1458:C0202",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1459,
+      "text": "/// on the path from the entity's view node to the window root. A frame keeps one view",
+      "marker": "app.rs:L1459:C0203",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1460,
+      "text": "/// node per entity, so notifying doesn't redraw other cached views that read the entity",
+      "marker": "app.rs:L1460:C0204",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1461,
+      "text": "/// or draw it a second time.",
+      "marker": "app.rs:L1461:C0205",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1495,
+      "text": "/// Arrange a callback to be invoked when the given entity calls `notify` on its respective context.",
+      "marker": "app.rs:L1495:C0206",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1576,
+      "text": "/// Arrange for the given callback to be invoked whenever the given entity emits an event of a given type.",
+      "marker": "app.rs:L1576:C0207",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1577,
+      "text": "/// The callback is provided a handle to the emitting entity and a reference to the emitted event.",
+      "marker": "app.rs:L1577:C0208",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1629,
+      "text": "/// Returns handles to all open windows in the application.",
+      "marker": "app.rs:L1629:C0209",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1630,
+      "text": "/// Each handle could be downcast to a handle typed for the root view of that window.",
+      "marker": "app.rs:L1630:C0210",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1631,
+      "text": "/// To find all windows of a given type, you could filter on",
+      "marker": "app.rs:L1631:C0211",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1639,
+      "text": "/// Returns the window handles ordered by their appearance on screen, front to back.",
+      "marker": "app.rs:L1639:C0212",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1640,
+      "text": "///",
+      "marker": "app.rs:L1640:C0213",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1641,
+      "text": "/// The first window in the returned list is the active/topmost window of the application.",
+      "marker": "app.rs:L1641:C0214",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1642,
+      "text": "///",
+      "marker": "app.rs:L1642:C0215",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1643,
+      "text": "/// This method returns None if the platform doesn't implement the method yet.",
+      "marker": "app.rs:L1643:C0216",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1648,
+      "text": "/// Returns a handle to the window that is currently focused at the platform level, if one exists.",
+      "marker": "app.rs:L1648:C0217",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1653,
+      "text": "/// Returns the display containing the window that is currently focused at the platform level.",
+      "marker": "app.rs:L1653:C0218",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1687,
+      "text": "/// Opens a new window with the given option and the root view returned by the given function.",
+      "marker": "app.rs:L1687:C0219",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1688,
+      "text": "/// The function is invoked with a `Window`, which can be used to interact with window-specific",
+      "marker": "app.rs:L1688:C0220",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1689,
+      "text": "/// functionality.",
+      "marker": "app.rs:L1689:C0221",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1710,
+      "text": "// allow a window to draw at least once before returning",
+      "marker": "app.rs:L1710:C0222",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1711,
+      "text": "// this didn't cause any issues on non windows platforms as it seems we always won the race to on_request_frame",
+      "marker": "app.rs:L1711:C0223",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1712,
+      "text": "// on windows we quite frequently lose the race and return a window that has never rendered, which leads to a crash",
+      "marker": "app.rs:L1712:C0224",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1713,
+      "text": "// where DispatchTree::root_node_id asserts on empty nodes",
+      "marker": "app.rs:L1713:C0225",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1729,
+      "text": "/// Instructs the platform to activate the application by bringing it to the foreground.",
+      "marker": "app.rs:L1729:C0226",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1734,
+      "text": "/// Hide the application at the platform level.",
+      "marker": "app.rs:L1734:C0227",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1739,
+      "text": "/// Hide other applications at the platform level.",
+      "marker": "app.rs:L1739:C0228",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1744,
+      "text": "/// Unhide other applications at the platform level.",
+      "marker": "app.rs:L1744:C0229",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1749,
+      "text": "/// Returns the list of currently active displays.",
+      "marker": "app.rs:L1749:C0230",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1754,
+      "text": "/// Returns the primary display that will be used for new windows.",
+      "marker": "app.rs:L1754:C0231",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1759,
+      "text": "/// Returns whether `screen_capture_sources` may work.",
+      "marker": "app.rs:L1759:C0232",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1764,
+      "text": "/// Returns a list of available screen capture sources.",
+      "marker": "app.rs:L1764:C0233",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1771,
+      "text": "/// Returns the display with the given ID, if one exists.",
+      "marker": "app.rs:L1771:C0234",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1779,
+      "text": "/// Returns a diagnostic snapshot of app, display, and window state.",
+      "marker": "app.rs:L1779:C0235",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1780,
+      "text": "///",
+      "marker": "app.rs:L1780:C0236",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1781,
+      "text": "/// This is for inspecting a running app that is misbehaving in a way that",
+      "marker": "app.rs:L1781:C0237",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1782,
+      "text": "/// is hard to reproduce. The layout is not stable and varies by platform;",
+      "marker": "app.rs:L1782:C0238",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1783,
+      "text": "/// do not parse it for program logic. A window that is being updated when",
+      "marker": "app.rs:L1783:C0239",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1784,
+      "text": "/// this is called is listed by ID only.",
+      "marker": "app.rs:L1784:C0240",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1839,
+      "text": "/// Returns the current thermal state of the system.",
+      "marker": "app.rs:L1839:C0241",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1844,
+      "text": "/// Prevents idle sleep while the returned guard is held.",
+      "marker": "app.rs:L1844:C0242",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1849,
+      "text": "/// Invokes a handler when the thermal state changes",
+      "marker": "app.rs:L1849:C0243",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1860,
+      "text": "/// Invokes a handler when the system is about to sleep.",
+      "marker": "app.rs:L1860:C0244",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1861,
+      "text": "///",
+      "marker": "app.rs:L1861:C0245",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1862,
+      "text": "/// The platform gives the process only a short time before suspending, so",
+      "marker": "app.rs:L1862:C0246",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1863,
+      "text": "/// handlers should record state or cancel work rather than start it.",
+      "marker": "app.rs:L1863:C0247",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1902,
+      "text": "/// The refresh interval of a connected display, as of the platform's last",
+      "marker": "app.rs:L1902:C0248",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1903,
+      "text": "/// display change notification.",
+      "marker": "app.rs:L1903:C0249",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1908,
+      "text": "/// Invokes a handler when a display is connected, disconnected, or its",
+      "marker": "app.rs:L1908:C0250",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1909,
+      "text": "/// properties change.",
+      "marker": "app.rs:L1909:C0251",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1920,
+      "text": "/// Invokes a handler when the system wakes from sleep.",
+      "marker": "app.rs:L1920:C0252",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1931,
+      "text": "/// Observes mobile application lifecycle changes. Desktop platforms do not",
+      "marker": "app.rs:L1931:C0253",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1932,
+      "text": "/// emit these events. On iOS these currently describe the single connected",
+      "marker": "app.rs:L1932:C0254",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1933,
+      "text": "/// scene, not individual windows.",
+      "marker": "app.rs:L1933:C0255",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1934,
+      "text": "///",
+      "marker": "app.rs:L1934:C0256",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1935,
+      "text": "/// Save important changes incrementally: neither disconnection nor quit is",
+      "marker": "app.rs:L1935:C0257",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1936,
+      "text": "/// guaranteed before the system terminates a backgrounded application.",
+      "marker": "app.rs:L1936:C0258",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1937,
+      "text": "/// Dropping the returned subscription removes the observer.",
+      "marker": "app.rs:L1937:C0259",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1949,
+      "text": "/// Observes mobile memory-pressure warnings so applications can release",
+      "marker": "app.rs:L1949:C0260",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1950,
+      "text": "/// expendable caches. Dropping the subscription removes the observer.",
+      "marker": "app.rs:L1950:C0261",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1958,
+      "text": "/// Returns the appearance of the application's windows.",
+      "marker": "app.rs:L1958:C0262",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1963,
+      "text": "/// Overrides the appearance (light/dark) applied to the app's windows, independent of",
+      "marker": "app.rs:L1963:C0263",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1964,
+      "text": "/// the OS-wide setting. Pass `None` to clear the override and follow the system again.",
+      "marker": "app.rs:L1964:C0264",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1965,
+      "text": "/// The current value is reported by [`App::window_appearance`].",
+      "marker": "app.rs:L1965:C0265",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1966,
+      "text": "///",
+      "marker": "app.rs:L1966:C0266",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1967,
+      "text": "/// On macOS this sets the underlying `NSApplication.appearance`, which controls the",
+      "marker": "app.rs:L1967:C0267",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1968,
+      "text": "/// native window chrome (the window border and titlebar) of every window. Use this",
+      "marker": "app.rs:L1968:C0268",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1969,
+      "text": "/// when the app uses a dark theme while the system is in light mode (or vice versa)",
+      "marker": "app.rs:L1969:C0269",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1970,
+      "text": "/// so the window edges render to match the theme. While an appearance is forced,",
+      "marker": "app.rs:L1970:C0270",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1971,
+      "text": "/// windows stop tracking system light/dark changes; pass `None` to resume following",
+      "marker": "app.rs:L1971:C0271",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1972,
+      "text": "/// the system. On other platforms this is a no-op.",
+      "marker": "app.rs:L1972:C0272",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1977,
+      "text": "/// Returns the window button layout configuration when supported.",
+      "marker": "app.rs:L1977:C0273",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1982,
+      "text": "/// Returns the factor by which text should be scaled, on top of the window's scale factor.",
+      "marker": "app.rs:L1982:C0274",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1987,
+      "text": "/// Reads data from the platform clipboard.",
+      "marker": "app.rs:L1987:C0275",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1992,
+      "text": "/// Reads data from the platform clipboard, resolving once the contents",
+      "marker": "app.rs:L1992:C0276",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1993,
+      "text": "/// are available.",
+      "marker": "app.rs:L1993:C0277",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1994,
+      "text": "///",
+      "marker": "app.rs:L1994:C0278",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1995,
+      "text": "/// Prefer this over [`App::read_from_clipboard`] in code that can await:",
+      "marker": "app.rs:L1995:C0279",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1996,
+      "text": "/// on platforms where clipboard access is asynchronous and",
+      "marker": "app.rs:L1996:C0280",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1997,
+      "text": "/// permission-gated (e.g. web), the synchronous read always returns",
+      "marker": "app.rs:L1997:C0281",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 1998,
+      "text": "/// `None` while this method performs a real read.",
+      "marker": "app.rs:L1998:C0282",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2005,
+      "text": "/// Sets the text rendering mode for the application.",
+      "marker": "app.rs:L2005:C0283",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2010,
+      "text": "/// Returns the current text rendering mode for the application.",
+      "marker": "app.rs:L2010:C0284",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2015,
+      "text": "/// Returns the operating system's power mode, or [`PowerMode::Unknown`]",
+      "marker": "app.rs:L2015:C0285",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2016,
+      "text": "/// when the platform cannot determine it.",
+      "marker": "app.rs:L2016:C0286",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2021,
+      "text": "/// Writes data to the platform clipboard.",
+      "marker": "app.rs:L2021:C0287",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2026,
+      "text": "/// Reads data from the primary selection buffer.",
+      "marker": "app.rs:L2026:C0288",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2027,
+      "text": "/// Only available on Linux.",
+      "marker": "app.rs:L2027:C0289",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2033,
+      "text": "/// Writes data to the primary selection buffer.",
+      "marker": "app.rs:L2033:C0290",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2034,
+      "text": "/// Only available on Linux.",
+      "marker": "app.rs:L2034:C0291",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2040,
+      "text": "/// Reads data from macOS's \"Find\" pasteboard.",
+      "marker": "app.rs:L2040:C0292",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2041,
+      "text": "///",
+      "marker": "app.rs:L2041:C0293",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2042,
+      "text": "/// Used to share the current search string between apps.",
+      "marker": "app.rs:L2042:C0294",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2043,
+      "text": "///",
+      "marker": "app.rs:L2043:C0295",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2044,
+      "text": "/// https://developer.apple.com/documentation/appkit/nspasteboard/name-swift.struct/find",
+      "marker": "app.rs:L2044:C0296",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2050,
+      "text": "/// Writes data to macOS's \"Find\" pasteboard.",
+      "marker": "app.rs:L2050:C0297",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2051,
+      "text": "///",
+      "marker": "app.rs:L2051:C0298",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2052,
+      "text": "/// Used to share the current search string between apps.",
+      "marker": "app.rs:L2052:C0299",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2053,
+      "text": "///",
+      "marker": "app.rs:L2053:C0300",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2054,
+      "text": "/// https://developer.apple.com/documentation/appkit/nspasteboard/name-swift.struct/find",
+      "marker": "app.rs:L2054:C0301",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2060,
+      "text": "/// Writes credentials to the platform keychain.",
+      "marker": "app.rs:L2060:C0302",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2070,
+      "text": "/// Atomically writes credentials unless an item with this URL and username exists.",
+      "marker": "app.rs:L2070:C0303",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2071,
+      "text": "///",
+      "marker": "app.rs:L2071:C0304",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2072,
+      "text": "/// Returns `true` if written, or `false` if the existing item was left unchanged.",
+      "marker": "app.rs:L2072:C0305",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2073,
+      "text": "///",
+      "marker": "app.rs:L2073:C0306",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2074,
+      "text": "/// # Errors",
+      "marker": "app.rs:L2074:C0307",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2075,
+      "text": "///",
+      "marker": "app.rs:L2075:C0308",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2076,
+      "text": "/// Returns an error if Keychain access fails or the platform lacks support.",
+      "marker": "app.rs:L2076:C0309",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2088,
+      "text": "/// Reads credentials from the platform keychain.",
+      "marker": "app.rs:L2088:C0310",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2093,
+      "text": "/// Deletes credentials from the platform keychain.",
+      "marker": "app.rs:L2093:C0311",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2098,
+      "text": "/// Directs the platform's default browser to open the given URL.",
+      "marker": "app.rs:L2098:C0312",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2103,
+      "text": "/// Registers the given URL scheme (e.g. `zed` for `zed://` urls) to be",
+      "marker": "app.rs:L2103:C0313",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2104,
+      "text": "/// opened by the current app.",
+      "marker": "app.rs:L2104:C0314",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2105,
+      "text": "///",
+      "marker": "app.rs:L2105:C0315",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2106,
+      "text": "/// On some platforms (e.g. macOS) you may be able to register URL schemes",
+      "marker": "app.rs:L2106:C0316",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2107,
+      "text": "/// as part of app distribution, but this method exists to let you register",
+      "marker": "app.rs:L2107:C0317",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2108,
+      "text": "/// schemes at runtime.",
+      "marker": "app.rs:L2108:C0318",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2113,
+      "text": "/// Sets the application's process-wide identity and user-visible name.",
+      "marker": "app.rs:L2113:C0319",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2114,
+      "text": "///",
+      "marker": "app.rs:L2114:C0320",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2115,
+      "text": "/// The identifier is used for platform identity mechanisms such as the",
+      "marker": "app.rs:L2115:C0321",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2116,
+      "text": "/// Windows AppUserModelID. The name is used wherever the operating system",
+      "marker": "app.rs:L2116:C0322",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2117,
+      "text": "/// presents the application to the user. Call this once, early in startup,",
+      "marker": "app.rs:L2117:C0323",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2118,
+      "text": "/// before opening windows or posting notifications.",
+      "marker": "app.rs:L2118:C0324",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2123,
+      "text": "/// Posts a notification to the operating system's notification center.",
+      "marker": "app.rs:L2123:C0325",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2124,
+      "text": "///",
+      "marker": "app.rs:L2124:C0326",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2125,
+      "text": "/// Posting a notification whose [`SystemNotification::tag`] matches an",
+      "marker": "app.rs:L2125:C0327",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2126,
+      "text": "/// earlier one replaces that notification where the platform supports it.",
+      "marker": "app.rs:L2126:C0328",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2127,
+      "text": "/// No-op on platforms without notification support, or when delivery is",
+      "marker": "app.rs:L2127:C0329",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2128,
+      "text": "/// unavailable (e.g. authorization was denied).",
+      "marker": "app.rs:L2128:C0330",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2133,
+      "text": "/// Removes the delivered or pending notification with this tag.",
+      "marker": "app.rs:L2133:C0331",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2134,
+      "text": "///",
+      "marker": "app.rs:L2134:C0332",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2135,
+      "text": "/// Best-effort: some platforms cannot retract a notification once shown,",
+      "marker": "app.rs:L2135:C0333",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2136,
+      "text": "/// in which case it ages out of the notification center on its own.",
+      "marker": "app.rs:L2136:C0334",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2137,
+      "text": "/// The task completes after the platform calls return, not after any",
+      "marker": "app.rs:L2137:C0335",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2138,
+      "text": "/// asynchronous work inside the operating system. Dropping it does not",
+      "marker": "app.rs:L2138:C0336",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2139,
+      "text": "/// cancel dismissal.",
+      "marker": "app.rs:L2139:C0337",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2144,
+      "text": "/// Registers the handler invoked when the user activates a system",
+      "marker": "app.rs:L2144:C0338",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2145,
+      "text": "/// notification, either by clicking its body or one of its action",
+      "marker": "app.rs:L2145:C0339",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2146,
+      "text": "/// buttons. Subsequent registrations replace the handler.",
+      "marker": "app.rs:L2146:C0340",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2160,
+      "text": "/// Returns the full pathname of the current app bundle.",
+      "marker": "app.rs:L2160:C0341",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2161,
+      "text": "///",
+      "marker": "app.rs:L2161:C0342",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2162,
+      "text": "/// Returns an error if the app is not being run from a bundle.",
+      "marker": "app.rs:L2162:C0343",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2167,
+      "text": "/// On Linux, returns the name of the compositor in use.",
+      "marker": "app.rs:L2167:C0344",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2168,
+      "text": "///",
+      "marker": "app.rs:L2168:C0345",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2169,
+      "text": "/// Returns an empty string on other platforms.",
+      "marker": "app.rs:L2169:C0346",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2174,
+      "text": "/// Returns the host OS and application target reported by the backend.",
+      "marker": "app.rs:L2174:C0347",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2179,
+      "text": "/// Returns the file URL of the executable with the specified name in the application bundle",
+      "marker": "app.rs:L2179:C0348",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2184,
+      "text": "/// Displays a platform modal for selecting paths.",
+      "marker": "app.rs:L2184:C0349",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2185,
+      "text": "///",
+      "marker": "app.rs:L2185:C0350",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2186,
+      "text": "/// When one or more paths are selected, they'll be relayed asynchronously via the returned oneshot channel.",
+      "marker": "app.rs:L2186:C0351",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2187,
+      "text": "/// If cancelled, a `None` will be relayed instead.",
+      "marker": "app.rs:L2187:C0352",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2188,
+      "text": "/// May return an error on Linux if the file picker couldn't be opened.",
+      "marker": "app.rs:L2188:C0353",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2196,
+      "text": "/// Displays a platform modal for selecting a new path where a file can be saved.",
+      "marker": "app.rs:L2196:C0354",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2197,
+      "text": "///",
+      "marker": "app.rs:L2197:C0355",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2198,
+      "text": "/// The provided directory will be used to set the initial location.",
+      "marker": "app.rs:L2198:C0356",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2199,
+      "text": "/// When a path is selected, it is relayed asynchronously via the returned oneshot channel.",
+      "marker": "app.rs:L2199:C0357",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2200,
+      "text": "/// If cancelled, a `None` will be relayed instead.",
+      "marker": "app.rs:L2200:C0358",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2201,
+      "text": "/// May return an error on Linux if the file picker couldn't be opened.",
+      "marker": "app.rs:L2201:C0359",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2210,
+      "text": "/// Reveals the specified path at the platform level, such as in Finder on macOS.",
+      "marker": "app.rs:L2210:C0360",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2215,
+      "text": "/// Opens the specified path with the system's default application.",
+      "marker": "app.rs:L2215:C0361",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2220,
+      "text": "/// Returns whether the user has configured scrollbars to auto-hide at the platform level.",
+      "marker": "app.rs:L2220:C0362",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2225,
+      "text": "/// Restarts the application.",
+      "marker": "app.rs:L2225:C0363",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2236,
+      "text": "/// Sets the path to use when restarting the application.",
+      "marker": "app.rs:L2236:C0364",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2241,
+      "text": "/// Returns the HTTP client for the application.",
+      "marker": "app.rs:L2241:C0365",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2246,
+      "text": "/// Sets the HTTP client for the application.",
+      "marker": "app.rs:L2246:C0366",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2251,
+      "text": "/// Configures when the application should automatically quit.",
+      "marker": "app.rs:L2251:C0367",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2252,
+      "text": "/// By default, [`QuitMode::Default`] is used.",
+      "marker": "app.rs:L2252:C0368",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2257,
+      "text": "/// Sets whether the application participates in the system's foreground UI.",
+      "marker": "app.rs:L2257:C0369",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2258,
+      "text": "///",
+      "marker": "app.rs:L2258:C0370",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2259,
+      "text": "/// Only has an effect on macOS, where [`Self::request_windowing`] normally sets it. Use this",
+      "marker": "app.rs:L2259:C0371",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2260,
+      "text": "/// for an accessory app that shows windows, such as a menu bar utility. It overrides the",
+      "marker": "app.rs:L2260:C0372",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2261,
+      "text": "/// policy until the next [`Self::request_windowing`], and the app counts as headless while",
+      "marker": "app.rs:L2261:C0373",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2262,
+      "text": "/// `Accessory`. After switching to [`ActivationPolicy::Regular`], activate the app yourself",
+      "marker": "app.rs:L2262:C0374",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2263,
+      "text": "/// with [`Self::activate`]; otherwise its menu bar may not appear until the app is",
+      "marker": "app.rs:L2263:C0375",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2264,
+      "text": "/// reactivated.",
+      "marker": "app.rs:L2264:C0376",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2269,
+      "text": "/// Returns the SVG renderer used by the application.",
+      "marker": "app.rs:L2269:C0377",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2292,
+      "text": "/// Called at the end of [`App::update`] to complete any side effects",
+      "marker": "app.rs:L2292:C0378",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2293,
+      "text": "/// such as notifying observers, emitting events, etc. Effects can themselves",
+      "marker": "app.rs:L2293:C0379",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2294,
+      "text": "/// cause effects, so we continue looping until all effects are processed.",
+      "marker": "app.rs:L2294:C0380",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2364,
+      "text": "/// Repeatedly called during `flush_effects` to release any entities whose",
+      "marker": "app.rs:L2364:C0381",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2365,
+      "text": "/// reference count has become zero. We invoke any release observers before dropping",
+      "marker": "app.rs:L2365:C0382",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2366,
+      "text": "/// each entity.",
+      "marker": "app.rs:L2366:C0383",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2386,
+      "text": "/// Repeatedly called during `flush_effects` to handle a focused handle being dropped.",
+      "marker": "app.rs:L2386:C0384",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2466,
+      "text": "// Seed the entity's current window from its creation context so",
+      "marker": "app.rs:L2466:C0385",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2467,
+      "text": "// `with_window` resolves correctly before the entity has ever been",
+      "marker": "app.rs:L2467:C0386",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2468,
+      "text": "// rendered.",
+      "marker": "app.rs:L2468:C0387",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2487,
+      "text": "/// Run `f` against the entity's *current* window — the most recently",
+      "marker": "app.rs:L2487:C0388",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2488,
+      "text": "/// rendered window that referenced the entity, or its creation window if",
+      "marker": "app.rs:L2488:C0389",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2489,
+      "text": "/// it has yet to be rendered. Returns `None` if the entity has no",
+      "marker": "app.rs:L2489:C0390",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2490,
+      "text": "/// current window, or if that window has been closed, or if it is",
+      "marker": "app.rs:L2490:C0391",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2491,
+      "text": "/// already on the update stack.",
+      "marker": "app.rs:L2491:C0392",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2527,
+      "text": "/// Creates an `AsyncApp`, which can be cloned and has a static lifetime",
+      "marker": "app.rs:L2527:C0393",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2528,
+      "text": "/// so it can be held across `await` points.",
+      "marker": "app.rs:L2528:C0394",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2537,
+      "text": "/// Obtains a reference to the executor, which can be used to spawn futures.",
+      "marker": "app.rs:L2537:C0395",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2542,
+      "text": "/// Whether this app runs on the deterministic test scheduler. See",
+      "marker": "app.rs:L2542:C0396",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2543,
+      "text": "/// [`BackgroundExecutor::is_test`].",
+      "marker": "app.rs:L2543:C0397",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2548,
+      "text": "/// Obtains a reference to the executor, which can be used to spawn futures.",
+      "marker": "app.rs:L2548:C0398",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2556,
+      "text": "/// Returns the foreground work journal for this app's foreground thread.",
+      "marker": "app.rs:L2556:C0399",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2557,
+      "text": "/// Apps constructed on the same thread share the stream.",
+      "marker": "app.rs:L2557:C0400",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2563,
+      "text": "/// Starts detecting foreground hangs on a dedicated thread.",
+      "marker": "app.rs:L2563:C0401",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2564,
+      "text": "///",
+      "marker": "app.rs:L2564:C0402",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2565,
+      "text": "/// Nothing is spawned unless the app calls this. The thread polls a",
+      "marker": "app.rs:L2565:C0403",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2566,
+      "text": "/// detector over this app's foreground journal every `config.interval`",
+      "marker": "app.rs:L2566:C0404",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2567,
+      "text": "/// and passes each poll's incidents, including empty polls, to `on_poll`",
+      "marker": "app.rs:L2567:C0405",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2568,
+      "text": "/// on that thread. When the app quits, a final poll with",
+      "marker": "app.rs:L2568:C0406",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2569,
+      "text": "/// [`HangMonitorPollReason::Flush`] runs during shutdown, concurrently",
+      "marker": "app.rs:L2569:C0407",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2570,
+      "text": "/// with quit handlers and within [`SHUTDOWN_TIMEOUT`], so `on_poll` can",
+      "marker": "app.rs:L2570:C0408",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2571,
+      "text": "/// deliver batched results.",
+      "marker": "app.rs:L2571:C0409",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2572,
+      "text": "///",
+      "marker": "app.rs:L2572:C0410",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2573,
+      "text": "/// # Errors",
+      "marker": "app.rs:L2573:C0411",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2574,
+      "text": "///",
+      "marker": "app.rs:L2574:C0412",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2575,
+      "text": "/// Fails if the monitor was already started or its thread can't be",
+      "marker": "app.rs:L2575:C0413",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2576,
+      "text": "/// spawned.",
+      "marker": "app.rs:L2576:C0414",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2577,
+      "text": "///",
+      "marker": "app.rs:L2577:C0415",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2578,
+      "text": "/// [`HangMonitorPollReason::Flush`]: crate::profiler::hang::HangMonitorPollReason::Flush",
+      "marker": "app.rs:L2578:C0416",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2602,
+      "text": "/// Spawns the future returned by the given function on the main thread. The closure will be invoked",
+      "marker": "app.rs:L2602:C0417",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2603,
+      "text": "/// with [AsyncApp], which allows the application state to be accessed across await points.",
+      "marker": "app.rs:L2603:C0418",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2617,
+      "text": "/// Spawns the future returned by the given function on the main thread with",
+      "marker": "app.rs:L2617:C0419",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2618,
+      "text": "/// the given priority. The closure will be invoked with [AsyncApp], which",
+      "marker": "app.rs:L2618:C0420",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2619,
+      "text": "/// allows the application state to be accessed across await points.",
+      "marker": "app.rs:L2619:C0421",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2635,
+      "text": "/// Schedules the given function to be run at the end of the current effect cycle, allowing entities",
+      "marker": "app.rs:L2635:C0422",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2636,
+      "text": "/// that are currently on the stack to be returned to the app.",
+      "marker": "app.rs:L2636:C0423",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2643,
+      "text": "/// Accessor for the application's asset source, which is provided when constructing the `App`.",
+      "marker": "app.rs:L2643:C0424",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2648,
+      "text": "/// Accessor for the text system.",
+      "marker": "app.rs:L2648:C0425",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2653,
+      "text": "/// Invokes a callback with grapheme clusters that exhausted font fallback.",
+      "marker": "app.rs:L2653:C0426",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2654,
+      "text": "///",
+      "marker": "app.rs:L2654:C0427",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2655,
+      "text": "/// Registering a callback replaces the previous callback and enables missing-glyph",
+      "marker": "app.rs:L2655:C0428",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2656,
+      "text": "/// detection. The callback runs on the foreground executor after shaping has",
+      "marker": "app.rs:L2656:C0429",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2657,
+      "text": "/// released its internal locks. Dropping its subscription disables detection until",
+      "marker": "app.rs:L2657:C0430",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2658,
+      "text": "/// another callback is registered.",
+      "marker": "app.rs:L2658:C0431",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2659,
+      "text": "///",
+      "marker": "app.rs:L2659:C0432",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2660,
+      "text": "/// Reports are queued without blocking shaping, then deduplicated before delivery.",
+      "marker": "app.rs:L2660:C0433",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2661,
+      "text": "/// The bounded queue can drop reports on overflow. Dropped reports may be reported",
+      "marker": "app.rs:L2661:C0434",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2662,
+      "text": "/// again when the text is reshaped; no retry is scheduled automatically.",
+      "marker": "app.rs:L2662:C0435",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2689,
+      "text": "/// Check whether a global of the given type has been assigned.",
+      "marker": "app.rs:L2689:C0436",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2694,
+      "text": "/// Access the global of the given type. Panics if a global for that type has not been assigned.",
+      "marker": "app.rs:L2694:C0437",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2703,
+      "text": "/// Access the global of the given type if a value has been assigned.",
+      "marker": "app.rs:L2703:C0438",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2710,
+      "text": "/// Access the global of the given type mutably. Panics if a global for that type has not been assigned.",
+      "marker": "app.rs:L2710:C0439",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2721,
+      "text": "/// Access the global of the given type mutably. A default value is assigned if a global of this type has not",
+      "marker": "app.rs:L2721:C0440",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2722,
+      "text": "/// yet been assigned.",
+      "marker": "app.rs:L2722:C0441",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2733,
+      "text": "/// Sets the value of the global of the given type.",
+      "marker": "app.rs:L2733:C0442",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2740,
+      "text": "/// Clear all stored globals. Does not notify global observers.",
+      "marker": "app.rs:L2740:C0443",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2746,
+      "text": "/// Remove the global of the given type from the app context. Does not notify global observers.",
+      "marker": "app.rs:L2746:C0444",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2758,
+      "text": "/// Register a callback to be invoked when a global of the given type is updated.",
+      "marker": "app.rs:L2758:C0445",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2774,
+      "text": "/// Move the global of the given type to the stack.",
+      "marker": "app.rs:L2774:C0446",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2785,
+      "text": "/// Restore the global of the given type after it is moved to the stack.",
+      "marker": "app.rs:L2785:C0447",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2801,
+      "text": "/// Arrange for the given function to be invoked whenever a view of the specified type is created.",
+      "marker": "app.rs:L2801:C0448",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2802,
+      "text": "/// The function will be passed a mutable reference to the view along with an appropriate context.",
+      "marker": "app.rs:L2802:C0449",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2822,
+      "text": "/// Observe the release of a entity. The callback is invoked after the entity",
+      "marker": "app.rs:L2822:C0450",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2823,
+      "text": "/// has no more strong references but before it has been dropped.",
+      "marker": "app.rs:L2823:C0451",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2841,
+      "text": "/// Observe the release of a entity. The callback is invoked after the entity",
+      "marker": "app.rs:L2841:C0452",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2842,
+      "text": "/// has no more strong references but before it has been dropped.",
+      "marker": "app.rs:L2842:C0453",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2858,
+      "text": "/// Register a callback to be invoked after a keystroke is resolved in any window,",
+      "marker": "app.rs:L2858:C0454",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2859,
+      "text": "/// including the action that handled it, if any. Keystrokes consumed by an",
+      "marker": "app.rs:L2859:C0455",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2860,
+      "text": "/// interceptor or raw keyboard event handler are not observed.",
+      "marker": "app.rs:L2860:C0456",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2861,
+      "text": "/// Standalone modifiers are observed on release.",
+      "marker": "app.rs:L2861:C0457",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2873,
+      "text": "/// Register a callback to be invoked when a keystroke is received by the application",
+      "marker": "app.rs:L2873:C0458",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2874,
+      "text": "/// in any window. Note that this fires _before_ all other action and event mechanisms have resolved",
+      "marker": "app.rs:L2874:C0459",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2875,
+      "text": "/// unlike [`App::observe_keystrokes`] which fires after. This means that `cx.stop_propagation` calls",
+      "marker": "app.rs:L2875:C0460",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2876,
+      "text": "/// within interceptors will prevent action dispatch",
+      "marker": "app.rs:L2876:C0461",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2888,
+      "text": "/// Register key bindings.",
+      "marker": "app.rs:L2888:C0462",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2894,
+      "text": "/// Clear all key bindings in the app.",
+      "marker": "app.rs:L2894:C0463",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2900,
+      "text": "/// Get all key bindings in the app.",
+      "marker": "app.rs:L2900:C0464",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2905,
+      "text": "/// Register a global handler for actions invoked via the keyboard. These handlers are run at",
+      "marker": "app.rs:L2905:C0465",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2906,
+      "text": "/// the end of the bubble phase for actions, and so will only be invoked if there are no other",
+      "marker": "app.rs:L2906:C0466",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2907,
+      "text": "/// handlers or if they called `cx.propagate()`.",
+      "marker": "app.rs:L2907:C0467",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2924,
+      "text": "/// Event handlers propagate events by default. Call this method to stop dispatching to",
+      "marker": "app.rs:L2924:C0468",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2925,
+      "text": "/// event handlers with a lower z-index (mouse) or higher in the tree (keyboard). This is",
+      "marker": "app.rs:L2925:C0469",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2926,
+      "text": "/// the opposite of [`Self::propagate`]. It's also possible to cancel a call to [`Self::propagate`] by",
+      "marker": "app.rs:L2926:C0470",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2927,
+      "text": "/// calling this method before effects are flushed.",
+      "marker": "app.rs:L2927:C0471",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2932,
+      "text": "/// Action handlers stop propagation by default during the bubble phase of action dispatch",
+      "marker": "app.rs:L2932:C0472",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2933,
+      "text": "/// dispatching to action handlers higher in the element tree. This is the opposite of",
+      "marker": "app.rs:L2933:C0473",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2934,
+      "text": "/// [`Self::stop_propagation`]. It's also possible to cancel a call to [`Self::stop_propagation`] by calling",
+      "marker": "app.rs:L2934:C0474",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2935,
+      "text": "/// this method before effects are flushed.",
+      "marker": "app.rs:L2935:C0475",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2940,
+      "text": "/// Build an action from some arbitrary data, typically a keymap entry.",
+      "marker": "app.rs:L2940:C0476",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2949,
+      "text": "/// Get all action names that have been registered. Note that registration only allows for",
+      "marker": "app.rs:L2949:C0477",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2950,
+      "text": "/// actions to be built dynamically, and is unrelated to binding actions in the element tree.",
+      "marker": "app.rs:L2950:C0478",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2955,
+      "text": "/// Returns key bindings that invoke the given action on the currently focused element, without",
+      "marker": "app.rs:L2955:C0479",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2956,
+      "text": "/// checking context. Bindings are returned in the order they were added. For display, the last",
+      "marker": "app.rs:L2956:C0480",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2957,
+      "text": "/// binding should take precedence.",
+      "marker": "app.rs:L2957:C0481",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2962,
+      "text": "/// Get all non-internal actions that have been registered, along with their schemas.",
+      "marker": "app.rs:L2962:C0482",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2970,
+      "text": "/// Get the schema for a specific action by name.",
+      "marker": "app.rs:L2970:C0483",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2971,
+      "text": "/// Returns `None` if the action is not found.",
+      "marker": "app.rs:L2971:C0484",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2972,
+      "text": "/// Returns `Some(None)` if the action exists but has no schema.",
+      "marker": "app.rs:L2972:C0485",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2973,
+      "text": "/// Returns `Some(Some(schema))` if the action exists and has a schema.",
+      "marker": "app.rs:L2973:C0486",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2982,
+      "text": "/// Get a map from a deprecated action name to the canonical name.",
+      "marker": "app.rs:L2982:C0487",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2987,
+      "text": "/// Get a map from an action name to the deprecation messages.",
+      "marker": "app.rs:L2987:C0488",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2992,
+      "text": "/// Get a map from an action name to the documentation.",
+      "marker": "app.rs:L2992:C0489",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2997,
+      "text": "/// Register a callback to be invoked when the application is about to quit.",
+      "marker": "app.rs:L2997:C0490",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 2998,
+      "text": "/// It is not possible to cancel the quit event at this point.",
+      "marker": "app.rs:L2998:C0491",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3012,
+      "text": "/// Register a callback to be invoked when the application is about to restart.",
+      "marker": "app.rs:L3012:C0492",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3013,
+      "text": "///",
+      "marker": "app.rs:L3013:C0493",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3014,
+      "text": "/// These callbacks are called before any `on_app_quit` callbacks.",
+      "marker": "app.rs:L3014:C0494",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3022,
+      "text": "/// Register a callback to be invoked when a window is closed",
+      "marker": "app.rs:L3022:C0495",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3023,
+      "text": "/// The window is no longer accessible at the point this callback is invoked.",
+      "marker": "app.rs:L3023:C0496",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3041,
+      "text": "/// Checks if the given action is bound in the current context, as defined by the app's current focus,",
+      "marker": "app.rs:L3041:C0497",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3042,
+      "text": "/// the bindings in the element tree, and any global action listeners.",
+      "marker": "app.rs:L3042:C0498",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3058,
+      "text": "/// Sets the menu bar for this application. This will replace any existing menu bar.",
+      "marker": "app.rs:L3058:C0499",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3064,
+      "text": "/// Gets the menu bar for this application.",
+      "marker": "app.rs:L3064:C0500",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3069,
+      "text": "/// Sets the right click menu for the app icon in the dock",
+      "marker": "app.rs:L3069:C0501",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3074,
+      "text": "/// Performs the action associated with the given dock menu item, only used on Windows for now.",
+      "marker": "app.rs:L3074:C0502",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3079,
+      "text": "/// Adds given path to the bottom of the list of recent paths for the application.",
+      "marker": "app.rs:L3079:C0503",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3080,
+      "text": "/// The list is usually shown on the application icon's context menu in the dock,",
+      "marker": "app.rs:L3080:C0504",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3081,
+      "text": "/// and allows to open the recent files via that context menu.",
+      "marker": "app.rs:L3081:C0505",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3082,
+      "text": "/// If the path is already in the list, it will be moved to the bottom of the list.",
+      "marker": "app.rs:L3082:C0506",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3087,
+      "text": "/// Updates the jump list with the updated list of recent paths for the application, only used on Windows for now.",
+      "marker": "app.rs:L3087:C0507",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3088,
+      "text": "/// Note that this also sets the dock menu on Windows.",
+      "marker": "app.rs:L3088:C0508",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3097,
+      "text": "/// Dispatch an action to the currently active window or global action handler",
+      "marker": "app.rs:L3097:C0509",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3098,
+      "text": "/// See [`crate::Action`] for more information on how actions work",
+      "marker": "app.rs:L3098:C0510",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3158,
+      "text": "/// Is there currently something being dragged?",
+      "marker": "app.rs:L3158:C0511",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3163,
+      "text": "/// Gets the cursor style of the currently active drag operation.",
+      "marker": "app.rs:L3163:C0512",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3168,
+      "text": "/// Stops active drag and clears any related effects.",
+      "marker": "app.rs:L3168:C0513",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3242,
+      "text": "/// Sets the cursor style for the currently active drag operation.",
+      "marker": "app.rs:L3242:C0514",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3257,
+      "text": "/// Set the prompt renderer for GPUI. This will replace the default or platform specific",
+      "marker": "app.rs:L3257:C0515",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3258,
+      "text": "/// prompts with this custom implementation.",
+      "marker": "app.rs:L3258:C0516",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3275,
+      "text": "/// Reset the prompt builder to the default implementation.",
+      "marker": "app.rs:L3275:C0517",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3280,
+      "text": "/// Remove an asset from GPUI's cache",
+      "marker": "app.rs:L3280:C0518",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3286,
+      "text": "/// Check whether an asset is present in GPUI's cache (loading or loaded),",
+      "marker": "app.rs:L3286:C0519",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3287,
+      "text": "/// without fetching it.",
+      "marker": "app.rs:L3287:C0520",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3294,
+      "text": "/// Starts loading an uncached asset and returns its result once available.",
+      "marker": "app.rs:L3294:C0521",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3295,
+      "text": "///",
+      "marker": "app.rs:L3295:C0522",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3296,
+      "text": "/// Pending loads and completed results are cached until [`Self::remove_asset`].",
+      "marker": "app.rs:L3296:C0523",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3297,
+      "text": "/// This method does not subscribe a view to completion notifications.",
+      "marker": "app.rs:L3297:C0524",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3315,
+      "text": "/// Obtain a new [`FocusHandle`], which allows you to track and manipulate the keyboard focus",
+      "marker": "app.rs:L3315:C0525",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3316,
+      "text": "/// for elements rendered within this window.",
+      "marker": "app.rs:L3316:C0526",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3322,
+      "text": "/// Tell GPUI that an entity has changed and observers of it should be notified.",
+      "marker": "app.rs:L3322:C0527",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3330,
+      "text": "// `window_invalidators_by_entity` is monotonic, so an entry alone",
+      "marker": "app.rs:L3330:C0528",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3331,
+      "text": "// doesn't mean the window is currently rendering the entity. Filter",
+      "marker": "app.rs:L3331:C0529",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3332,
+      "text": "// through `tracked_entities` to keep invalidation tight to windows",
+      "marker": "app.rs:L3332:C0530",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3333,
+      "text": "// that actually display this entity right now.",
+      "marker": "app.rs:L3333:C0531",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3359,
+      "text": "/// Returns the name for this [`App`].",
+      "marker": "app.rs:L3359:C0532",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3365,
+      "text": "/// Returns `true` if the platform file picker supports selecting a mix of files and directories.",
+      "marker": "app.rs:L3365:C0533",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3370,
+      "text": "/// Removes an image from the sprite atlas on all windows.",
+      "marker": "app.rs:L3370:C0534",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3371,
+      "text": "///",
+      "marker": "app.rs:L3371:C0535",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3372,
+      "text": "/// If the current window is being updated, it will be removed from `App.windows`, you can use `current_window` to specify the current window.",
+      "marker": "app.rs:L3372:C0536",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3373,
+      "text": "/// This is a no-op if the image is not in the sprite atlas.",
+      "marker": "app.rs:L3373:C0537",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3375,
+      "text": "// remove the texture from all other windows",
+      "marker": "app.rs:L3375:C0538",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3380,
+      "text": "// remove the texture from the current window",
+      "marker": "app.rs:L3380:C0539",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3386,
+      "text": "/// Sets the renderer for the inspector.",
+      "marker": "app.rs:L3386:C0540",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3392,
+      "text": "/// Registers a renderer specific to an inspector state.",
+      "marker": "app.rs:L3392:C0541",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3403,
+      "text": "/// Initializes gpui's default colors for the application.",
+      "marker": "app.rs:L3403:C0542",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3404,
+      "text": "///",
+      "marker": "app.rs:L3404:C0543",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3405,
+      "text": "/// These colors can be accessed through `cx.default_colors()`.",
+      "marker": "app.rs:L3405:C0544",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3500,
+      "text": "/// Builds an entity that is owned by the application.",
+      "marker": "app.rs:L3500:C0545",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3501,
+      "text": "///",
+      "marker": "app.rs:L3501:C0546",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3502,
+      "text": "/// The given function will be invoked with a [`Context`] and must return an object representing the entity. An",
+      "marker": "app.rs:L3502:C0547",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3503,
+      "text": "/// [`Entity`] handle will be returned, which can be used to access the entity in a context.",
+      "marker": "app.rs:L3503:C0548",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3536,
+      "text": "/// Updates the entity referenced by the given handle. The function is passed a mutable reference to the",
+      "marker": "app.rs:L3536:C0549",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3537,
+      "text": "/// entity along with a `Context` for the entity.",
+      "marker": "app.rs:L3537:C0550",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3626,
+      "text": "/// These effects are processed at the end of each application update cycle.",
+      "marker": "app.rs:L3626:C0551",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3665,
+      "text": "/// Wraps a global variable value during `update_global` while the value has been moved to the stack.",
+      "marker": "app.rs:L3665:C0552",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3694,
+      "text": "/// Contains state associated with an active drag operation, started by dragging an element",
+      "marker": "app.rs:L3694:C0553",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3695,
+      "text": "/// within the window or by dragging into the app from the underlying platform.",
+      "marker": "app.rs:L3695:C0554",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3697,
+      "text": "/// The view used to render this drag",
+      "marker": "app.rs:L3697:C0555",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3700,
+      "text": "/// The value of the dragged item, to be dropped",
+      "marker": "app.rs:L3700:C0556",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3703,
+      "text": "/// This is used to render the dragged item in the same place",
+      "marker": "app.rs:L3703:C0557",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3704,
+      "text": "/// on the original element that the drag was initiated",
+      "marker": "app.rs:L3704:C0558",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3707,
+      "text": "/// The cursor style to use while dragging",
+      "marker": "app.rs:L3707:C0559",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3710,
+      "text": "/// Resolves the payload to offer the platform if the drag leaves the window.",
+      "marker": "app.rs:L3710:C0560",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3711,
+      "text": "/// Invoked at most once per drag gesture, at promotion time.",
+      "marker": "app.rs:L3711:C0561",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3715,
+      "text": "/// Lazily resolves the payload handed to the platform when an internal drag is",
+      "marker": "app.rs:L3715:C0562",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3716,
+      "text": "/// promoted to a native drag session.",
+      "marker": "app.rs:L3716:C0563",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3720,
+      "text": "/// Contains state associated with a tooltip. You'll only need this struct if you're implementing",
+      "marker": "app.rs:L3720:C0564",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3721,
+      "text": "/// tooltip behavior on a custom element. Otherwise, use [Div::tooltip](crate::Interactivity::tooltip).",
+      "marker": "app.rs:L3721:C0565",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3724,
+      "text": "/// The view used to display the tooltip",
+      "marker": "app.rs:L3724:C0566",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3727,
+      "text": "/// The absolute position of the mouse when the tooltip was deployed.",
+      "marker": "app.rs:L3727:C0567",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3730,
+      "text": "/// Given the bounds of the tooltip, checks whether the tooltip should still be visible and",
+      "marker": "app.rs:L3730:C0568",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3731,
+      "text": "/// updates its state accordingly. This is needed atop the hovered element's mouse move handler",
+      "marker": "app.rs:L3731:C0569",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3732,
+      "text": "/// to handle the case where the element is not painted (e.g. via use of `visible_on_hover`).",
+      "marker": "app.rs:L3732:C0570",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3736,
+      "text": "/// Whether a keystroke should prefer character input or key bindings.",
+      "marker": "app.rs:L3736:C0571",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3739,
+      "text": "/// Prefer typing text over triggering key bindings.",
+      "marker": "app.rs:L3739:C0572",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3741,
+      "text": "/// Dispatch key bindings normally, if any match.",
+      "marker": "app.rs:L3741:C0573",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3745,
+      "text": "/// A keystroke event, and potentially the associated action",
+      "marker": "app.rs:L3745:C0574",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3748,
+      "text": "/// The keystroke that occurred",
+      "marker": "app.rs:L3748:C0575",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3751,
+      "text": "/// Whether this keystroke should prefer character input or key bindings.",
+      "marker": "app.rs:L3751:C0576",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3752,
+      "text": "/// This is [`InputPreference::CharacterInput`] when the platform prefers text for the key",
+      "marker": "app.rs:L3752:C0577",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3753,
+      "text": "/// (e.g. AltGr on Windows) and the focused input accepts text. Interceptors still receive",
+      "marker": "app.rs:L3753:C0578",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3754,
+      "text": "/// these keystrokes and can consume them.",
+      "marker": "app.rs:L3754:C0579",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3755,
+      "text": "///",
+      "marker": "app.rs:L3755:C0580",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3756,
+      "text": "/// If the keystroke is part of a multi-stroke binding, it still waits as pending input",
+      "marker": "app.rs:L3756:C0581",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3757,
+      "text": "/// even when this is [`InputPreference::CharacterInput`].",
+      "marker": "app.rs:L3757:C0582",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3760,
+      "text": "/// The action that was resolved for the keystroke, if any",
+      "marker": "app.rs:L3760:C0583",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3763,
+      "text": "/// The context stack at the time",
+      "marker": "app.rs:L3763:C0584",
+      "v_file": "gpuiapp/source_comments.v"
+    },
+    {
+      "source_line": 3792,
+      "text": "/// A mutable reference to an entity owned by GPUI",
+      "marker": "app.rs:L3792:C0585",
+      "v_file": "gpuiapp/source_comments.v"
+    }
+  ]
+}

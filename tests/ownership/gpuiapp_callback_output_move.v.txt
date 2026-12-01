@@ -1,0 +1,10 @@
+module main
+import gpuiapp
+fn release(_ u64) {}
+fn call(mut _ gpuiapp.CallbackCapture, mut _ gpuiapp.App) {}
+fn take(output gpuiapp.CallbackOutput) { assert output.values.len == 1 }
+fn main() {
+ output := gpuiapp.new_callback_output(gpuiapp.IntValue{ value: 3 })
+ take(output)
+ println(output.values.len) // rejected here
+}

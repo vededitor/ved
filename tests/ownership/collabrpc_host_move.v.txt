@@ -1,0 +1,8 @@
+module main
+import collabrpc
+fn main() {
+ value:=collabrpc.new_host(collabrpc.Services{})
+ server:=collabrpc.new_server(1,value)
+ println(value.services.strong_count()) // rejected here
+ println(server.core.get().id)
+}

@@ -1,0 +1,161 @@
+{
+  "module": "gpuiapp",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-W"
+  ],
+  "cases": [
+    {
+      "case": "positive",
+      "status": "accepted",
+      "exit_code": 0
+    },
+    {
+      "case": "callback_move",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 9,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "line": 9,
+          "message": "use of moved value: `callback.owner`; move occurs because `callback.owner` has type `gpuiapp.CallbackOwner`, which does not implement `Copy`; value moved into function `take`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "output_move",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 9,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "line": 9,
+          "message": "use of moved value: `output`; move occurs because `output` has type `gpuiapp.CallbackOutput`, which does not implement `Copy`; value moved into function `take`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "capture_move",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "diagnostics": [
+        {
+          "line": 8,
+          "message": "use of moved value: `capture`; move occurs because `capture` has type `gpuiapp.CallbackCapture`, which does not implement `Copy`; value moved into function `gpuiapp.new_owned_app_callback`; consider cloning the value"
+        }
+      ]
+    },
+    {
+      "case": "borrowed_resource_move",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "borrowed",
+      "diagnostics": [
+        {
+          "line": 8,
+          "message": "cannot move `resource` because it is borrowed by `borrowed`"
+        }
+      ]
+    },
+    {
+      "case": "local_reference_capture",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 8,
+      "expected_diagnostic": "cast",
+      "diagnostics": [
+        {
+          "line": 8,
+          "message": "cannot cast `BorrowedCapture` to `gpuiapp.CallbackValue`"
+        }
+      ]
+    },
+    {
+      "case": "raw_function_argument",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 6,
+      "expected_diagnostic": "StaticAppDispatch",
+      "diagnostics": [
+        {
+          "line": 6,
+          "message": "cannot use `fn (mut gpuiapp.CallbackCapture, mut gpuiapp.App)` as `gpuiapp.StaticAppDispatch` in argument 2 to `gpuiapp.new_owned_app_callback`"
+        }
+      ]
+    },
+    {
+      "case": "dispatch_requires_unsafe",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 6,
+      "expected_diagnostic": "unsafe",
+      "diagnostics": [
+        {
+          "line": 6,
+          "message": "function `gpuiapp.static_app_dispatch` must be called from an `unsafe` block"
+        }
+      ]
+    },
+    {
+      "case": "private_dispatch_field",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 6,
+      "expected_diagnostic": "private",
+      "diagnostics": [
+        {
+          "line": 6,
+          "message": "cannot access private field `call` on `gpuiapp.StaticAppDispatch`"
+        }
+      ]
+    },
+    {
+      "case": "resource_requires_static_release",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 6,
+      "expected_diagnostic": "StaticResourceRelease",
+      "diagnostics": [
+        {
+          "line": 6,
+          "message": "cannot use `fn (u64)` as `gpuiapp.StaticResourceRelease` in argument 2 to `gpuiapp.new_resource`"
+        }
+      ]
+    },
+    {
+      "case": "release_requires_unsafe",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 6,
+      "expected_diagnostic": "unsafe",
+      "diagnostics": [
+        {
+          "line": 6,
+          "message": "function `gpuiapp.static_resource_release` must be called from an `unsafe` block"
+        }
+      ]
+    },
+    {
+      "case": "private_callback_field",
+      "status": "rejected",
+      "exit_code": 1,
+      "expected_line": 6,
+      "expected_diagnostic": "private",
+      "diagnostics": [
+        {
+          "line": 6,
+          "message": "cannot access private field `call` on `gpuiapp.OwnedAppCallback`"
+        }
+      ]
+    }
+  ],
+  "all_passed": true
+}

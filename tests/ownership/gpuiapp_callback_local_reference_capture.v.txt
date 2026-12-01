@@ -1,0 +1,11 @@
+module main
+import gpuiapp
+fn release(_ u64) {}
+fn call(mut _ gpuiapp.CallbackCapture, mut _ gpuiapp.App) {}
+struct BorrowedCapture['a] { value &'a gpuiapp.Resource }
+fn escape() gpuiapp.OwnedAppCallback {
+ local := gpuiapp.new_resource(99, unsafe { gpuiapp.static_resource_release(release) })
+ capture := gpuiapp.CallbackCapture{ values: [gpuiapp.CallbackValue(BorrowedCapture{ value: &local })] } // rejected here
+ return gpuiapp.new_owned_app_callback(capture, unsafe { gpuiapp.static_app_dispatch(call) })
+}
+fn main() { callback := escape(); assert callback.owner.is_active() }

@@ -1,0 +1,2855 @@
+{
+  "source_repository": "https://github.com/zed-industries/zed",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "target_repository": "https://github.com/vlang/zed.v",
+  "base_commit": "03153be22f64c96b4c461b56af874e8ee8b5efa0",
+  "validated_utc": "2026-12-01T00:52:45.489962+00:00",
+  "compiler_record": "docs/ranks_57_59_61_toolchain.json",
+  "compiler_record_sha256": "c01e6f85e8f69f762cf8a7fdffefb0b43262d748910b93409e206611de891eeb",
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "9c87c8061888a43757fcd8d3632dcc1c207e960c6b8b27628f1fe2031f788736",
+  "compiler_source_patches": [],
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "full_module_flags": [
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "native_host": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "scope": "native Linux only"
+  },
+  "totals": {
+    "production_function_bodies": 661,
+    "interface_declarations": 138,
+    "production_function_entries": 799,
+    "production_comments": 1594,
+    "production_macro_invocations": 144,
+    "closure_mappings": 269,
+    "derive_sites": 73,
+    "async_blocks": 15,
+    "unique_native_test_functions": 65,
+    "native_regression_suites": 5,
+    "profiler_test_functions_repeated": 19,
+    "sanitized_unique_test_functions": 65,
+    "native_examples_executed": 5,
+    "ownership_rejection_fixtures": 30,
+    "api_boundary_rejection_fixtures": 14,
+    "total_negative_fixtures": 44,
+    "positive_control_checks": 5,
+    "distinct_positive_control_sources": 4
+  },
+  "modules": [
+    {
+      "rank": 57,
+      "module": "gpuiapp",
+      "rust_source": "crates/gpui/src/app.rs",
+      "rust_sha256": "93b8e684ba0bd64dfeaa090667d72805d1aa3b29f9f6c03ad3fff842b4aa5af5",
+      "rust_blob_sha": "e017195ef58410717baeb25f6d8719e32678d1d3",
+      "production_sections": [
+        {
+          "start_line": 1,
+          "end_line": 3836
+        }
+      ],
+      "production_function_bodies": 266,
+      "interface_declarations": 0,
+      "production_comments": 585,
+      "production_macro_invocations": 43,
+      "closure_mappings": 156,
+      "derive_sites": 12,
+      "async_blocks": 4,
+      "excluded_test_helpers": 3,
+      "license": "Apache-2.0",
+      "source_inventory": "docs/gpui_app_source_inventory.json",
+      "translation_map": "docs/gpui_app_translation_map.json",
+      "adapter_guide": "docs/gpui_app_adapters.md",
+      "full_module_native_build": {
+        "passed": true,
+        "gate": "full_native_build",
+        "original_wrapper_exit_code": 1,
+        "completion_basis": "original checked native libraries plus separately compiled/executed combined example; original ENOSPC exit retained in final_gate_commands",
+        "flags": [
+          "-ownership",
+          "-enable-globals",
+          "-nocache",
+          "-no-parallel",
+          "-no-skip-unused",
+          "-shared"
+        ],
+        "artifact": {
+          "path": "build/ranks_57_59_61/libgpuiapp.so",
+          "sha256": "640fb509c1dadb7de4e7127c2623c4a4ff6c0338191045208147040f50ead01b",
+          "bytes": 2791488,
+          "defined_module_symbols": 591
+        },
+        "scope": "Concrete production code selected for native Linux; generic bodies are instantiated only by uses. No claim that every possible generic specialization or non-Linux conditional body was compiled."
+      },
+      "v_source_sha256": {
+        "gpuiapp/actions.v": "1a7f3d52810d5841d7b786238c0b4936fbc00bc55b61250899c1cf0b4a4e8707",
+        "gpuiapp/application.v": "7dc30279eb7b39ac5daa19c869628d787eee7f07f0fd07e78204e88505af1dad",
+        "gpuiapp/assets.v": "6d929f59b7f38397e19dca01b8ad20fb029e41caae50a376a3757ac4051d4680",
+        "gpuiapp/behavior_test.v": "65585c913e0c123ee0dcc0e6e6743ab9352bcda3b6adec7a69004c100e092d7f",
+        "gpuiapp/callback_ownership.v": "1b668d47b6aa54f6d1ee978f4486f75bcf4193fe8583bf37e91340384bc69908",
+        "gpuiapp/callback_ownership_test.v": "628b4c0cfaaa00b1913a9ed0f84f1d35afd67e723bbe904282ad19eb2fd1e245",
+        "gpuiapp/callbacks.v": "c891d803080aaa272e2308ae3f7b2da26489ebbebb60050cf2b78d8d18254665",
+        "gpuiapp/derived.v": "2d3a6e8a5a86d1309e9a8ed1301d449e9ff00518cabbf548e85f326f1d22a416",
+        "gpuiapp/displays.v": "d9833e5a9fb2b3bb6347ab8a89fe1169de73f588705a40e26e3351e3e4cf2994",
+        "gpuiapp/drag.v": "23e2883e5c52848154ccdebf14d20348be40d9c5730127ba18027066d3dd0b7f",
+        "gpuiapp/effects.v": "72cf63fdcb5a1c5fd92bfc293a8e0191adb0a12943846860fea95e529a39763a",
+        "gpuiapp/entities.v": "debb00ac4103630e2fd9d3006fe0cd31ed94a7e347a688c933ce29e38b02c569",
+        "gpuiapp/globals.v": "259c5f3800a0ce35869b927ec15e35064d9ac12a31c4af576328f3e7916bcd53",
+        "gpuiapp/missing_glyphs.v": "3c4a3d1cfcc3773fda0d892688c343564ef5bb4bc59640abcc6b1b2d72cd0d40",
+        "gpuiapp/native_adapters.v": "ba47c406cd251d1d551d49c34c76c9efaa7518f3d32f96540dd4a6df6bec049f",
+        "gpuiapp/ownership.v": "61a94143b391903ea6eaff8fa749364a63a0b7adeefbf0bfae947aed25791e97",
+        "gpuiapp/platform_host.v": "8d0e88a4093fb0fd2ba3e85907cc5d63dad057a1082e29c0b5e1a44df9fb4a89",
+        "gpuiapp/scoped.v": "a415c7ce9563e75eb48d1f4239c7163be5247d93f82e3fed41b9911bf234aef5",
+        "gpuiapp/source_comments.v": "8532567ed6706ffb01c73636d48862402ee514a9ace4777f1c99699241334cfd",
+        "gpuiapp/tabs.v": "e3ec6e803a6f820684e680f26284088df9ce9ff66f02a415405b6f24c69fa257",
+        "gpuiapp/tasks.v": "796fe2be3a3d0f788ced0422f5b57c7ba7caa43fd94a3c3fd1cbd543f3da1259",
+        "gpuiapp/types.v": "01c31d907cc3a1de02127afbbad67c91fc9f3aeb687d62f684e424d0885b9884",
+        "gpuiapp/windows.v": "2570baf048f1350e09dafa2cbd26bbefd901275047deac1c451e04d8cbee4db1"
+      },
+      "focused_behavior": [
+        {
+          "module": "gpuiapp",
+          "source": "gpuiapp/behavior_test.v",
+          "source_sha256": "65585c913e0c123ee0dcc0e6e6743ab9352bcda3b6adec7a69004c100e092d7f",
+          "passed": true,
+          "exit_code": 0,
+          "test_functions": 18,
+          "tests": [
+            "test_display_changes_and_event_order",
+            "test_tabs_position_groups_and_visibility",
+            "test_shared_exclusive_borrow_groups",
+            "test_effect_coalescing_and_reentrant_notification",
+            "test_missing_glyph_replacement_and_subscription_identity",
+            "test_global_lease_and_restore",
+            "test_window_constructor_failure_draw_stack_and_cleanup",
+            "test_drag_handoff_restoration_and_end",
+            "test_global_action_capture_bubble_and_registered_during_dispatch",
+            "test_native_payloads_and_delayed_task_completion",
+            "test_launch_waits_for_native_callback",
+            "test_resource_final_release_and_weak_upgrade",
+            "test_completed_task_releases_payload_with_platform_alive",
+            "test_cancelled_task_releases_callback_while_host_holds_request",
+            "test_owning_borrow_guard_keeps_app_alive_after_original_cell_drops",
+            "test_flush_releases_entities_between_queued_effects",
+            "test_observer_subscription_drops_capture_before_app",
+            "test_removed_global_output_owns_and_drops_value"
+          ],
+          "binary": {
+            "path": "build/ranks_57_59_61/tests/gpuiapp_behavior_test",
+            "sha256": "268e32156909b586f2bc2aebe5b19198e7a7d33c98a9b25a8bae28f85ba1d979",
+            "bytes": 2624777,
+            "defined_module_symbols": 351,
+            "verified_test_symbols": [
+              "gpuiapp__test_cancelled_task_releases_callback_while_host_holds_request",
+              "gpuiapp__test_completed_task_releases_payload_with_platform_alive",
+              "gpuiapp__test_display_changes_and_event_order",
+              "gpuiapp__test_drag_handoff_restoration_and_end",
+              "gpuiapp__test_effect_coalescing_and_reentrant_notification",
+              "gpuiapp__test_flush_releases_entities_between_queued_effects",
+              "gpuiapp__test_global_action_capture_bubble_and_registered_during_dispatch",
+              "gpuiapp__test_global_lease_and_restore",
+              "gpuiapp__test_launch_waits_for_native_callback",
+              "gpuiapp__test_missing_glyph_replacement_and_subscription_identity",
+              "gpuiapp__test_native_payloads_and_delayed_task_completion",
+              "gpuiapp__test_observer_subscription_drops_capture_before_app",
+              "gpuiapp__test_owning_borrow_guard_keeps_app_alive_after_original_cell_drops",
+              "gpuiapp__test_removed_global_output_owns_and_drops_value",
+              "gpuiapp__test_resource_final_release_and_weak_upgrade",
+              "gpuiapp__test_shared_exclusive_borrow_groups",
+              "gpuiapp__test_tabs_position_groups_and_visibility",
+              "gpuiapp__test_window_constructor_failure_draw_stack_and_cleanup"
+            ]
+          },
+          "log_evidence": {
+            "path": "build/ranks_57_59_61/tests/gpuiapp_behavior_test.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "output": "",
+          "gate": "native_regressions"
+        },
+        {
+          "module": "gpuiapp",
+          "source": "gpuiapp/callback_ownership_test.v",
+          "source_sha256": "628b4c0cfaaa00b1913a9ed0f84f1d35afd67e723bbe904282ad19eb2fd1e245",
+          "passed": true,
+          "exit_code": 0,
+          "test_functions": 14,
+          "tests": [
+            "test_callback_container_drop_cancels_even_with_external_owner",
+            "test_callback_cancellation_releases_capture_before_app_or_record_drop",
+            "test_observer_return_false_drops_mutated_capture_once",
+            "test_cancellation_during_invocation_releases_on_return",
+            "test_consuming_callback_drops_capture_before_return_to_caller",
+            "test_callback_output_transfers_owned_value_without_retaining_environment",
+            "test_callback_cancelled_while_taken_is_never_restored",
+            "test_closed_capture_values_release_owned_resource_on_cancellation",
+            "test_registered_subscription_releases_capture_before_registry_cleanup",
+            "test_deferred_registration_runs_and_releases_environment",
+            "test_glyph_replacement_cancels_old_capture_while_old_subscription_lives",
+            "test_dropped_task_cancels_capture_and_retires_queued_request",
+            "test_scheduled_owned_callback_moves_result_into_task_slot_once",
+            "test_cloned_tooltip_keeps_shared_callback_until_last_tooltip_drops"
+          ],
+          "binary": {
+            "path": "build/ranks_57_59_61/tests/gpuiapp_callback_ownership_test",
+            "sha256": "aab4ff1d0c254156b2c71d711ac342c58ab2e30444e971fcb414d3affe12cd4c",
+            "bytes": 2131056,
+            "defined_module_symbols": 278,
+            "verified_test_symbols": [
+              "gpuiapp__test_callback_cancellation_releases_capture_before_app_or_record_drop",
+              "gpuiapp__test_callback_cancelled_while_taken_is_never_restored",
+              "gpuiapp__test_callback_container_drop_cancels_even_with_external_owner",
+              "gpuiapp__test_callback_output_transfers_owned_value_without_retaining_environment",
+              "gpuiapp__test_cancellation_during_invocation_releases_on_return",
+              "gpuiapp__test_cloned_tooltip_keeps_shared_callback_until_last_tooltip_drops",
+              "gpuiapp__test_closed_capture_values_release_owned_resource_on_cancellation",
+              "gpuiapp__test_consuming_callback_drops_capture_before_return_to_caller",
+              "gpuiapp__test_deferred_registration_runs_and_releases_environment",
+              "gpuiapp__test_dropped_task_cancels_capture_and_retires_queued_request",
+              "gpuiapp__test_glyph_replacement_cancels_old_capture_while_old_subscription_lives",
+              "gpuiapp__test_observer_return_false_drops_mutated_capture_once",
+              "gpuiapp__test_registered_subscription_releases_capture_before_registry_cleanup",
+              "gpuiapp__test_scheduled_owned_callback_moves_result_into_task_slot_once"
+            ]
+          },
+          "log_evidence": {
+            "path": "build/ranks_57_59_61/tests/gpuiapp_callback_ownership_test.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "output": "",
+          "gate": "native_regressions"
+        }
+      ],
+      "address_sanitizer": [
+        {
+          "module": "gpuiapp",
+          "source": "gpuiapp/behavior_test.v",
+          "passed": true,
+          "exit_code": 0,
+          "test_functions": 18,
+          "command": [
+            "bash",
+            "scripts/sanitize_ranks_57_59_61.sh",
+            "gpuiapp"
+          ],
+          "command_log": {
+            "path": "build/ranks_57_59_61/app_asan.log",
+            "sha256": "83b2934e91cb41c2213d399697d58eb90bab7163324716cac3a4feb5b7e54afb",
+            "bytes": 6238
+          },
+          "binary": {
+            "path": "build/sanitizers/ranks_57_59_61/gpuiapp_behavior_test",
+            "sha256": "bbe4506113af4e8b38fd9c16b507a8fb29670c7a055bff0c079e649b420912d8",
+            "bytes": 4190048,
+            "defined_module_symbols": 351,
+            "verified_test_symbols": [
+              "gpuiapp__test_cancelled_task_releases_callback_while_host_holds_request",
+              "gpuiapp__test_completed_task_releases_payload_with_platform_alive",
+              "gpuiapp__test_display_changes_and_event_order",
+              "gpuiapp__test_drag_handoff_restoration_and_end",
+              "gpuiapp__test_effect_coalescing_and_reentrant_notification",
+              "gpuiapp__test_flush_releases_entities_between_queued_effects",
+              "gpuiapp__test_global_action_capture_bubble_and_registered_during_dispatch",
+              "gpuiapp__test_global_lease_and_restore",
+              "gpuiapp__test_launch_waits_for_native_callback",
+              "gpuiapp__test_missing_glyph_replacement_and_subscription_identity",
+              "gpuiapp__test_native_payloads_and_delayed_task_completion",
+              "gpuiapp__test_observer_subscription_drops_capture_before_app",
+              "gpuiapp__test_owning_borrow_guard_keeps_app_alive_after_original_cell_drops",
+              "gpuiapp__test_removed_global_output_owns_and_drops_value",
+              "gpuiapp__test_resource_final_release_and_weak_upgrade",
+              "gpuiapp__test_shared_exclusive_borrow_groups",
+              "gpuiapp__test_tabs_position_groups_and_visibility",
+              "gpuiapp__test_window_constructor_failure_draw_stack_and_cleanup"
+            ],
+            "address_sanitizer_instrumentation_symbol": "__asan_init"
+          },
+          "runtime_log": {
+            "path": "build/sanitizers/ranks_57_59_61/gpuiapp_behavior_test.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "output": "",
+          "leak_detection": false
+        },
+        {
+          "module": "gpuiapp",
+          "source": "gpuiapp/callback_ownership_test.v",
+          "passed": true,
+          "exit_code": 0,
+          "test_functions": 14,
+          "command": [
+            "bash",
+            "scripts/sanitize_ranks_57_59_61.sh",
+            "gpuiapp"
+          ],
+          "command_log": {
+            "path": "build/ranks_57_59_61/app_asan.log",
+            "sha256": "83b2934e91cb41c2213d399697d58eb90bab7163324716cac3a4feb5b7e54afb",
+            "bytes": 6238
+          },
+          "binary": {
+            "path": "build/sanitizers/ranks_57_59_61/gpuiapp_callback_ownership_test",
+            "sha256": "d6a692d5ace22c5171a86bfd74b3b87f3294f16e90200148968986603b2dac51",
+            "bytes": 3312328,
+            "defined_module_symbols": 278,
+            "verified_test_symbols": [
+              "gpuiapp__test_callback_cancellation_releases_capture_before_app_or_record_drop",
+              "gpuiapp__test_callback_cancelled_while_taken_is_never_restored",
+              "gpuiapp__test_callback_container_drop_cancels_even_with_external_owner",
+              "gpuiapp__test_callback_output_transfers_owned_value_without_retaining_environment",
+              "gpuiapp__test_cancellation_during_invocation_releases_on_return",
+              "gpuiapp__test_cloned_tooltip_keeps_shared_callback_until_last_tooltip_drops",
+              "gpuiapp__test_closed_capture_values_release_owned_resource_on_cancellation",
+              "gpuiapp__test_consuming_callback_drops_capture_before_return_to_caller",
+              "gpuiapp__test_deferred_registration_runs_and_releases_environment",
+              "gpuiapp__test_dropped_task_cancels_capture_and_retires_queued_request",
+              "gpuiapp__test_glyph_replacement_cancels_old_capture_while_old_subscription_lives",
+              "gpuiapp__test_observer_return_false_drops_mutated_capture_once",
+              "gpuiapp__test_registered_subscription_releases_capture_before_registry_cleanup",
+              "gpuiapp__test_scheduled_owned_callback_moves_result_into_task_slot_once"
+            ],
+            "address_sanitizer_instrumentation_symbol": "__asan_init"
+          },
+          "runtime_log": {
+            "path": "build/sanitizers/ranks_57_59_61/gpuiapp_callback_ownership_test.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "output": "",
+          "leak_detection": false
+        }
+      ],
+      "ownership_gates": [
+        {
+          "group": "app",
+          "module": "gpuiapp",
+          "passed": true,
+          "record": "docs/gpui_app_ownership_validation.json",
+          "record_sha256": "e56d4d8cf10c8f18da21a1c415839759c5d6bb77165ba3d5ad768f27e72c927e",
+          "runner": "scripts/check_gpuiapp_ownership.py",
+          "flags": [
+            "-ownership",
+            "-enable-globals",
+            "-nocache",
+            "-no-parallel"
+          ],
+          "negative_cases": [
+            {
+              "case": "resource_move",
+              "category": "ownership",
+              "passed": true,
+              "exit_code": 1,
+              "fixture": "tests/ownership/gpuiapp_resource_move.v.txt",
+              "fixture_call_line": 14,
+              "expected_file": "build/gpuiapp/ownership/resource_move.v",
+              "expected_line": 14,
+              "expected_phrases": [
+                "use of moved value"
+              ],
+              "compilation_mode": "check",
+              "diagnostics": [
+                {
+                  "file": "build/gpuiapp/ownership/resource_move.v",
+                  "line": 14,
+                  "message": "use of moved value: `owner`; move occurs because `owner` has type `gpuiapp.Resource`, which does not implement `Copy`; value moved into function `drop_owned`; consider cloning the value"
+                }
+              ],
+              "fixture_sha256": "adbc3e5689a91486a905c288537aab7499fb5e434541c0391782acc00396dc7a",
+              "compiler_input": "build/gpuiapp/ownership/resource_move.v",
+              "log_evidence": {
+                "path": "build/gpuiapp/ownership/resource_move.log",
+                "sha256": "fd6176b96c8491dfb78cb1f313a575e1cb8ff22a52fcdafc7d0861b8e0e385cc",
+                "bytes": 2236
+              }
+            },
+            {
+              "case": "resource_borrow_move",
+              "category": "ownership",
+              "passed": true,
+              "exit_code": 1,
+              "fixture": "tests/ownership/gpuiapp_resource_borrow_move.v.txt",
+              "fixture_call_line": 14,
+              "expected_file": "build/gpuiapp/ownership/resource_borrow_move.v",
+              "expected_line": 14,
+              "expected_phrases": [
+                "borrow"
+              ],
+              "compilation_mode": "check",
+              "diagnostics": [
+                {
+                  "file": "build/gpuiapp/ownership/resource_borrow_move.v",
+                  "line": 14,
+                  "message": "cannot move `owner` because it is borrowed by `borrowed`"
+                }
+              ],
+              "fixture_sha256": "901a27788e7f48d9353985a1fcd97a899d0a20ee10b7da9596d7303d737cb477",
+              "compiler_input": "build/gpuiapp/ownership/resource_borrow_move.v",
+              "log_evidence": {
+                "path": "build/gpuiapp/ownership/resource_borrow_move.log",
+                "sha256": "9feaec02e815154b9c3daa708a305ece0fe5b2ffa94481beb082758fd980b889",
+                "bytes": 2159
+              }
+            },
+            {
+              "case": "guard_move",
+              "category": "ownership",
+              "passed": true,
+              "exit_code": 1,
+              "fixture": "tests/ownership/gpuiapp_guard_move.v.txt",
+              "fixture_call_line": 15,
+              "expected_file": "build/gpuiapp/ownership/guard_move.v",
+              "expected_line": 15,
+              "expected_phrases": [
+                "use of moved value"
+              ],
+              "compilation_mode": "check",
+              "diagnostics": [
+                {
+                  "file": "build/gpuiapp/ownership/guard_move.v",
+                  "line": 15,
+                  "message": "use of moved value: `guard`; move occurs because `guard` has type `gpuiapp.AppRef`, which does not implement `Copy`; value moved into function `drop_owned`; consider cloning the value"
+                }
+              ],
+              "fixture_sha256": "06601a629c9c681d312d72a5d94d5900b05d74511ac3c509e60b28d7fd239400",
+              "compiler_input": "build/gpuiapp/ownership/guard_move.v",
+              "log_evidence": {
+                "path": "build/gpuiapp/ownership/guard_move.log",
+                "sha256": "e6cd066bf2a8da601586251d1ac564a123a8d60a3b2617a4e083c1933751b0eb",
+                "bytes": 1581
+              }
+            },
+            {
+              "case": "app_direct_borrow_mutation",
+              "category": "ownership",
+              "passed": true,
+              "exit_code": 1,
+              "fixture": "tests/ownership/gpuiapp_app_direct_borrow_mutation.v.txt",
+              "fixture_call_line": 14,
+              "expected_file": "build/gpuiapp/ownership/app_direct_borrow_mutation.v",
+              "expected_line": 14,
+              "expected_phrases": [
+                "borrow"
+              ],
+              "compilation_mode": "check",
+              "diagnostics": [
+                {
+                  "file": "build/gpuiapp/ownership/app_direct_borrow_mutation.v",
+                  "line": 14,
+                  "message": "cannot borrow `app` as mutable because it is also borrowed as immutable; previous borrow by `borrowed`"
+                }
+              ],
+              "fixture_sha256": "ba7bfe17ee73f44a84532a2459e3335b238e986a7cb3faf069615475365ecda0",
+              "compiler_input": "build/gpuiapp/ownership/app_direct_borrow_mutation.v",
+              "log_evidence": {
+                "path": "build/gpuiapp/ownership/app_direct_borrow_mutation.log",
+                "sha256": "6a8c8deb7df7fea5a132a0069fe6135f8532cea3c9777e60c464b7a136a5d8e3",
+                "bytes": 1560
+              }
+            },
+            {
+              "case": "scoped_read_pointer",
+              "category": "api_boundary",
+              "passed": true,
+              "exit_code": 1,
+              "fixture": "tests/ownership/gpuiapp_scoped_read_pointer.v.txt",
+              "fixture_call_line": 14,
+              "expected_file": "gpuiapp/scoped.v",
+              "expected_line": 9,
+              "expected_phrases": [
+                "scoped callback result must be a supported owned value"
+              ],
+              "compilation_mode": "native",
+              "diagnostics": [
+                {
+                  "file": "gpuiapp/scoped.v",
+                  "line": 9,
+                  "message": "compile-time error: scoped callback result must be a supported owned value; borrowed references and unchecked aggregates cannot escape"
+                }
+              ],
+              "fixture_sha256": "244891153c100dd135fee05ab2b8e4f0b1918278692fe134bed7d5487e0863e8",
+              "compiler_input": "build/gpuiapp/ownership/scoped_read_pointer.v",
+              "log_evidence": {
+                "path": "build/gpuiapp/ownership/scoped_read_pointer.log",
+                "sha256": "1ac47d85414418e3330fb77dde27d3b39fb7434af1b8bdd3680d45c228803bb9",
+                "bytes": 1954
+              }
+            },
+            {
+              "case": "scoped_global_pointer",
+              "category": "api_boundary",
+              "passed": true,
+              "exit_code": 1,
+              "fixture": "tests/ownership/gpuiapp_scoped_global_pointer.v.txt",
+              "fixture_call_line": 15,
+              "expected_file": "gpuiapp/scoped.v",
+              "expected_line": 9,
+              "expected_phrases": [
+                "scoped callback result must be a supported owned value"
+              ],
+              "compilation_mode": "native",
+              "diagnostics": [
+                {
+                  "file": "gpuiapp/scoped.v",
+                  "line": 9,
+                  "message": "compile-time error: scoped callback result must be a supported owned value; borrowed references and unchecked aggregates cannot escape"
+                }
+              ],
+              "fixture_sha256": "3cf5e6778bd4389d7cd12f22669de8c43e4ad1a754332e01934d5d9a481c9905",
+              "compiler_input": "build/gpuiapp/ownership/scoped_global_pointer.v",
+              "log_evidence": {
+                "path": "build/gpuiapp/ownership/scoped_global_pointer.log",
+                "sha256": "a05962ab496d0bf336e993a418c6863b7b25cb47e284cd1ea15cdf1fc5d72f33",
+                "bytes": 1978
+              }
+            },
+            {
+              "case": "scoped_borrowed_aggregate",
+              "category": "api_boundary",
+              "passed": true,
+              "exit_code": 1,
+              "fixture": "tests/ownership/gpuiapp_scoped_borrowed_aggregate.v.txt",
+              "fixture_call_line": 15,
+              "expected_file": "gpuiapp/scoped.v",
+              "expected_line": 9,
+              "expected_phrases": [
+                "scoped callback result must be a supported owned value"
+              ],
+              "compilation_mode": "native",
+              "diagnostics": [
+                {
+                  "file": "gpuiapp/scoped.v",
+                  "line": 9,
+                  "message": "compile-time error: scoped callback result must be a supported owned value; borrowed references and unchecked aggregates cannot escape"
+                }
+              ],
+              "fixture_sha256": "2558298b3f6395c86c2228583aff339b81974ad00fb1f3295537a3aa1e074b8a",
+              "compiler_input": "build/gpuiapp/ownership/scoped_borrowed_aggregate.v",
+              "log_evidence": {
+                "path": "build/gpuiapp/ownership/scoped_borrowed_aggregate.log",
+                "sha256": "b63448ac4a12e707a61c89f27633f4fe96fe1cedf4a627d9f1faf6a7218369e2",
+                "bytes": 1979
+              }
+            },
+            {
+              "case": "global_borrowed_value",
+              "category": "api_boundary",
+              "passed": true,
+              "exit_code": 1,
+              "fixture": "tests/ownership/gpuiapp_global_borrowed_value.v.txt",
+              "fixture_call_line": 15,
+              "expected_file": "build/gpuiapp/ownership/global_borrowed_value.v",
+              "expected_line": 15,
+              "expected_phrases": [
+                "cannot use",
+                "gpuiapp.Value"
+              ],
+              "compilation_mode": "check",
+              "diagnostics": [
+                {
+                  "file": "build/gpuiapp/ownership/global_borrowed_value.v",
+                  "line": 15,
+                  "message": "cannot use `BorrowedGlobal` as `gpuiapp.Value` in argument 1 to `gpuiapp.App.set_global`"
+                }
+              ],
+              "fixture_sha256": "3936f392a45204ceb85b7478b13373a6f5827bb5a710a3d44e673c0d32f11494",
+              "compiler_input": "build/gpuiapp/ownership/global_borrowed_value.v",
+              "log_evidence": {
+                "path": "build/gpuiapp/ownership/global_borrowed_value.log",
+                "sha256": "c85a295c7f40d8c58463cac626620dbbb7f0e1a8b661efb194e7347027c71032",
+                "bytes": 1564
+              }
+            },
+            {
+              "case": "inspector_borrowed_result",
+              "category": "api_boundary",
+              "passed": true,
+              "exit_code": 1,
+              "fixture": "tests/ownership/gpuiapp_inspector_borrowed_result.v.txt",
+              "fixture_call_line": 13,
+              "expected_file": "build/gpuiapp/ownership/inspector_borrowed_result.v",
+              "expected_line": 13,
+              "expected_phrases": [
+                "cannot use",
+                "gpuiapp.Resource"
+              ],
+              "compilation_mode": "check",
+              "diagnostics": [
+                {
+                  "file": "build/gpuiapp/ownership/inspector_borrowed_result.v",
+                  "line": 13,
+                  "message": "cannot use `fn (&gpuiapp.Resource) &gpuiapp.Resource` as `fn (&gpuiapp.Resource)` in argument 1 to `gpuiapp.App.text_system`"
+                }
+              ],
+              "fixture_sha256": "92f6ebdbb644c27d5bcf7f2f3c9ccf5d04657c365bf7ada7123a139eebc77e21",
+              "compiler_input": "build/gpuiapp/ownership/inspector_borrowed_result.v",
+              "log_evidence": {
+                "path": "build/gpuiapp/ownership/inspector_borrowed_result.log",
+                "sha256": "e0aed00a7e731388ffe485bb104e103c989d2872bbd8338a7c2a11123aea3604",
+                "bytes": 1617
+              }
+            }
+          ],
+          "ownership_rejections": 4,
+          "api_boundary_rejections": 5,
+          "positive_controls": [
+            {
+              "case": "positive_compile",
+              "category": "positive_control",
+              "passed": true,
+              "exit_code": 0,
+              "source": "build/gpuiapp/ownership/positive_owning_guard.v",
+              "source_sha256": "76ec90ada4a50ff4c8e7a15ac2d1c7dbebb7a91f5407aedea704fd1f064d8821",
+              "log_evidence": {
+                "path": "build/gpuiapp/ownership/positive_owning_guard.log",
+                "sha256": "db621bbc737ddba0d346e800daffee3570bbcabf87084e00d3acc2d6dbebbc9f",
+                "bytes": 428
+              }
+            },
+            {
+              "case": "positive_owning_guard_runtime",
+              "category": "positive_control",
+              "passed": true,
+              "exit_code": 0,
+              "native_final_releases": 2,
+              "source": "build/gpuiapp/ownership/positive_owning_guard.v",
+              "source_sha256": "76ec90ada4a50ff4c8e7a15ac2d1c7dbebb7a91f5407aedea704fd1f064d8821",
+              "log_evidence": {
+                "path": "build/gpuiapp/ownership/positive_owning_guard_runtime.log",
+                "sha256": "7f77e2aa5e24bdca638b7b02d55077925954c6a9ec526de722968bb6d348e752",
+                "bytes": 81
+              },
+              "binary": {
+                "path": "build/gpuiapp/ownership/positive_owning_guard",
+                "sha256": "e46b6cc926aebe024a78d078c08bf88ebbc9c2f17307cbde03bac971701378b7",
+                "bytes": 1680982
+              }
+            }
+          ]
+        },
+        {
+          "group": "callbacks",
+          "module": "gpuiapp",
+          "passed": true,
+          "record": "docs/gpui_app_callback_ownership_validation.json",
+          "record_sha256": "d81deaa0dd1b3dd955c51817699f8ef6ca70d57de70dd9421e7ff29cba8b3372",
+          "runner": "scripts/check_gpuiapp_callback_ownership.py",
+          "flags": [
+            "-ownership",
+            "-enable-globals",
+            "-nocache",
+            "-no-parallel",
+            "-W"
+          ],
+          "negative_cases": [
+            {
+              "case": "callback_move",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 9,
+              "expected_diagnostic": "use of moved value",
+              "diagnostics": [
+                {
+                  "file": "build/gpuiapp_callbacks/ownership/callback_move.v",
+                  "line": 9,
+                  "message": "use of moved value: `callback.owner`; move occurs because `callback.owner` has type `gpuiapp.CallbackOwner`, which does not implement `Copy`; value moved into function `take`; consider cloning the value"
+                }
+              ],
+              "category": "ownership",
+              "fixture": "tests/ownership/gpuiapp_callback_callback_move.v.txt",
+              "fixture_sha256": "2d9f5ae84c5c9f1c614bffcafcc89abcddae6ed6eab25fca8f7b01bcfa5869f1",
+              "compiler_input": "build/gpuiapp_callbacks/ownership/callback_move.v",
+              "log_evidence": {
+                "path": "build/gpuiapp_callbacks/ownership/callback_move.log",
+                "sha256": "e6a4ef8bd3f38ad6100f11b9ad6095ec0011346a2ad69b4573bc3ea3a581c6f3",
+                "bytes": 943
+              }
+            },
+            {
+              "case": "output_move",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 9,
+              "expected_diagnostic": "use of moved value",
+              "diagnostics": [
+                {
+                  "file": "build/gpuiapp_callbacks/ownership/output_move.v",
+                  "line": 9,
+                  "message": "use of moved value: `output`; move occurs because `output` has type `gpuiapp.CallbackOutput`, which does not implement `Copy`; value moved into function `take`; consider cloning the value"
+                }
+              ],
+              "category": "ownership",
+              "fixture": "tests/ownership/gpuiapp_callback_output_move.v.txt",
+              "fixture_sha256": "7ba0f5e9264b514884c65193e14b2e16266c6882f996f8073ae819539e4d24a4",
+              "compiler_input": "build/gpuiapp_callbacks/ownership/output_move.v",
+              "log_evidence": {
+                "path": "build/gpuiapp_callbacks/ownership/output_move.log",
+                "sha256": "dc23f48ea811e19e24adada3b190000cb1aa5d141b7e95a42671ba3c5b2dcfbc",
+                "bytes": 874
+              }
+            },
+            {
+              "case": "capture_move",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 8,
+              "expected_diagnostic": "use of moved value",
+              "diagnostics": [
+                {
+                  "file": "build/gpuiapp_callbacks/ownership/capture_move.v",
+                  "line": 8,
+                  "message": "use of moved value: `capture`; move occurs because `capture` has type `gpuiapp.CallbackCapture`, which does not implement `Copy`; value moved into function `gpuiapp.new_owned_app_callback`; consider cloning the value"
+                }
+              ],
+              "category": "ownership",
+              "fixture": "tests/ownership/gpuiapp_callback_capture_move.v.txt",
+              "fixture_sha256": "9f17a5f814bb9b504014c0760519a7247ed9ceebb0b2f207036184143288617f",
+              "compiler_input": "build/gpuiapp_callbacks/ownership/capture_move.v",
+              "log_evidence": {
+                "path": "build/gpuiapp_callbacks/ownership/capture_move.log",
+                "sha256": "1989f7a57776e5a71f420a52cf2649aab45e83162bf7f967712a9690b149dcae",
+                "bytes": 1101
+              }
+            },
+            {
+              "case": "borrowed_resource_move",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 8,
+              "expected_diagnostic": "borrowed",
+              "diagnostics": [
+                {
+                  "file": "build/gpuiapp_callbacks/ownership/borrowed_resource_move.v",
+                  "line": 8,
+                  "message": "cannot move `resource` because it is borrowed by `borrowed`"
+                }
+              ],
+              "category": "ownership",
+              "fixture": "tests/ownership/gpuiapp_callback_borrowed_resource_move.v.txt",
+              "fixture_sha256": "c909eff9dd6f0311c84e4c91b3b515f3e1a663db17f8751d37594bb813384f98",
+              "compiler_input": "build/gpuiapp_callbacks/ownership/borrowed_resource_move.v",
+              "log_evidence": {
+                "path": "build/gpuiapp_callbacks/ownership/borrowed_resource_move.log",
+                "sha256": "05dc0f8a172f781329948a5b5a1b6093089401753477a8fc35ecf030603ddb3e",
+                "bytes": 1029
+              }
+            },
+            {
+              "case": "local_reference_capture",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 8,
+              "expected_diagnostic": "cast",
+              "diagnostics": [
+                {
+                  "file": "build/gpuiapp_callbacks/ownership/local_reference_capture.v",
+                  "line": 8,
+                  "message": "cannot cast `BorrowedCapture` to `gpuiapp.CallbackValue`"
+                }
+              ],
+              "category": "api_boundary",
+              "fixture": "tests/ownership/gpuiapp_callback_local_reference_capture.v.txt",
+              "fixture_sha256": "824b6b1543cc4c3a717e3d899d2335418974c3d40f02daa21091d3232271beb5",
+              "compiler_input": "build/gpuiapp_callbacks/ownership/local_reference_capture.v",
+              "log_evidence": {
+                "path": "build/gpuiapp_callbacks/ownership/local_reference_capture.log",
+                "sha256": "b088dd2ad48954453677df7968d3d4df761873f278068c80d7f19983817d9c81",
+                "bytes": 1053
+              }
+            },
+            {
+              "case": "raw_function_argument",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 6,
+              "expected_diagnostic": "StaticAppDispatch",
+              "diagnostics": [
+                {
+                  "file": "build/gpuiapp_callbacks/ownership/raw_function_argument.v",
+                  "line": 6,
+                  "message": "cannot use `fn (mut gpuiapp.CallbackCapture, mut gpuiapp.App)` as `gpuiapp.StaticAppDispatch` in argument 2 to `gpuiapp.new_owned_app_callback`"
+                }
+              ],
+              "category": "api_boundary",
+              "fixture": "tests/ownership/gpuiapp_callback_raw_function_argument.v.txt",
+              "fixture_sha256": "61603cf4058c6d3902cea7d34b69e95dc53be6bb1bdf843539f9de1b40fa47a8",
+              "compiler_input": "build/gpuiapp_callbacks/ownership/raw_function_argument.v",
+              "log_evidence": {
+                "path": "build/gpuiapp_callbacks/ownership/raw_function_argument.log",
+                "sha256": "335156ac2c60975200c816ab8a8dd15ae558d999b11fcce3098c7d7288f1d6ff",
+                "bytes": 971
+              }
+            },
+            {
+              "case": "dispatch_requires_unsafe",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 6,
+              "expected_diagnostic": "unsafe",
+              "diagnostics": [
+                {
+                  "file": "build/gpuiapp_callbacks/ownership/dispatch_requires_unsafe.v",
+                  "line": 6,
+                  "message": "function `gpuiapp.static_app_dispatch` must be called from an `unsafe` block"
+                }
+              ],
+              "category": "api_boundary",
+              "fixture": "tests/ownership/gpuiapp_callback_dispatch_requires_unsafe.v.txt",
+              "fixture_sha256": "09b5f7c6fb5db2ddc1db68f3c31d589cef50b9b878549d36247c8c4818f9e122",
+              "compiler_input": "build/gpuiapp_callbacks/ownership/dispatch_requires_unsafe.v",
+              "log_evidence": {
+                "path": "build/gpuiapp_callbacks/ownership/dispatch_requires_unsafe.log",
+                "sha256": "8fa4c398f6c63d8d8a4ff4de41fcdfffcef0db4349978c5d5b34166d5c18e6e6",
+                "bytes": 927
+              }
+            },
+            {
+              "case": "private_dispatch_field",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 6,
+              "expected_diagnostic": "private",
+              "diagnostics": [
+                {
+                  "file": "build/gpuiapp_callbacks/ownership/private_dispatch_field.v",
+                  "line": 6,
+                  "message": "cannot access private field `call` on `gpuiapp.StaticAppDispatch`"
+                }
+              ],
+              "category": "api_boundary",
+              "fixture": "tests/ownership/gpuiapp_callback_private_dispatch_field.v.txt",
+              "fixture_sha256": "090398a5ac3f21bdbf8fd02d46bbd62564fe3a733c80e6b7cd8a764cd55b8c94",
+              "compiler_input": "build/gpuiapp_callbacks/ownership/private_dispatch_field.v",
+              "log_evidence": {
+                "path": "build/gpuiapp_callbacks/ownership/private_dispatch_field.log",
+                "sha256": "be085bec9bd38e179cda1a4e8e22e5126548e9e30bdf9f0ce553284faa4c16f4",
+                "bytes": 943
+              }
+            },
+            {
+              "case": "resource_requires_static_release",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 6,
+              "expected_diagnostic": "StaticResourceRelease",
+              "diagnostics": [
+                {
+                  "file": "build/gpuiapp_callbacks/ownership/resource_requires_static_release.v",
+                  "line": 6,
+                  "message": "cannot use `fn (u64)` as `gpuiapp.StaticResourceRelease` in argument 2 to `gpuiapp.new_resource`"
+                }
+              ],
+              "category": "api_boundary",
+              "fixture": "tests/ownership/gpuiapp_callback_resource_requires_static_release.v.txt",
+              "fixture_sha256": "fd73a63b1d0b24539f7c7c2947088a29d1b56cb40b445081d24b6d59bd5a6309",
+              "compiler_input": "build/gpuiapp_callbacks/ownership/resource_requires_static_release.v",
+              "log_evidence": {
+                "path": "build/gpuiapp_callbacks/ownership/resource_requires_static_release.log",
+                "sha256": "2465c06ef2e94ba8e54a2dfbe6ee255a6c7de4d978356b1fe15afbbe53c7007c",
+                "bytes": 860
+              }
+            },
+            {
+              "case": "release_requires_unsafe",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 6,
+              "expected_diagnostic": "unsafe",
+              "diagnostics": [
+                {
+                  "file": "build/gpuiapp_callbacks/ownership/release_requires_unsafe.v",
+                  "line": 6,
+                  "message": "function `gpuiapp.static_resource_release` must be called from an `unsafe` block"
+                }
+              ],
+              "category": "api_boundary",
+              "fixture": "tests/ownership/gpuiapp_callback_release_requires_unsafe.v.txt",
+              "fixture_sha256": "d3d0115aaa5f71d02dad0dd7778171dd6ab6cd1013bb2b3e9d7a46f2ba605560",
+              "compiler_input": "build/gpuiapp_callbacks/ownership/release_requires_unsafe.v",
+              "log_evidence": {
+                "path": "build/gpuiapp_callbacks/ownership/release_requires_unsafe.log",
+                "sha256": "0fec67b1d5629a657026195ceb4c8e464030b4b5673953ca8bd987d787623c26",
+                "bytes": 897
+              }
+            },
+            {
+              "case": "private_callback_field",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 6,
+              "expected_diagnostic": "private",
+              "diagnostics": [
+                {
+                  "file": "build/gpuiapp_callbacks/ownership/private_callback_field.v",
+                  "line": 6,
+                  "message": "cannot access private field `call` on `gpuiapp.OwnedAppCallback`"
+                }
+              ],
+              "category": "api_boundary",
+              "fixture": "tests/ownership/gpuiapp_callback_private_callback_field.v.txt",
+              "fixture_sha256": "325e9249e454300575bd89d9815ce41c4fd7cc8e4af440e41b86c9ddd5aceddf",
+              "compiler_input": "build/gpuiapp_callbacks/ownership/private_callback_field.v",
+              "log_evidence": {
+                "path": "build/gpuiapp_callbacks/ownership/private_callback_field.log",
+                "sha256": "f8f76fd0fe2819eed4f67719d608cf0870d1c95c0f3d7f7ebd483a6d8532eca0",
+                "bytes": 984
+              }
+            }
+          ],
+          "ownership_rejections": 4,
+          "api_boundary_rejections": 7,
+          "positive_controls": [
+            {
+              "case": "positive",
+              "status": "accepted",
+              "exit_code": 0,
+              "source": "build/gpuiapp_callbacks/ownership/positive.v",
+              "source_sha256": "0a27c28015ff2da4cbb590366942f268ce64517cda217051e5e391ed99d15e96",
+              "log_evidence": {
+                "path": "build/gpuiapp_callbacks/ownership/positive.log",
+                "sha256": "db621bbc737ddba0d346e800daffee3570bbcabf87084e00d3acc2d6dbebbc9f",
+                "bytes": 428
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 59,
+      "module": "collabrpc",
+      "rust_source": "crates/collab/src/rpc.rs",
+      "rust_sha256": "54087c8bd2502a815d9879445bfb36840ff123296d10998af2921af4a4111a5c",
+      "rust_blob_sha": "80f364f2b909d3ba1fd1868cb5b2c348c61fd23a",
+      "production_sections": [
+        {
+          "start_line": 1,
+          "end_line": 4256
+        }
+      ],
+      "production_function_bodies": 134,
+      "interface_declarations": 2,
+      "production_comments": 112,
+      "production_macro_invocations": 80,
+      "closure_mappings": 81,
+      "derive_sites": 4,
+      "async_blocks": 11,
+      "excluded_test_helpers": 2,
+      "license": "GPL-3.0-or-later",
+      "source_inventory": "docs/collab_rpc_source_inventory.json",
+      "translation_map": "docs/collab_rpc_translation_map.json",
+      "adapter_guide": "docs/collab_rpc_adapters.md",
+      "full_module_native_build": {
+        "passed": true,
+        "gate": "full_native_build",
+        "original_wrapper_exit_code": 1,
+        "completion_basis": "original checked native libraries plus separately compiled/executed combined example; original ENOSPC exit retained in final_gate_commands",
+        "flags": [
+          "-ownership",
+          "-enable-globals",
+          "-nocache",
+          "-no-parallel",
+          "-no-skip-unused",
+          "-shared"
+        ],
+        "artifact": {
+          "path": "build/ranks_57_59_61/libcollabrpc.so",
+          "sha256": "8ef8f8f6efaa0745289b43616b68faa72765acecaed5d5150ce54227134f9658",
+          "bytes": 5292056,
+          "defined_module_symbols": 287
+        },
+        "scope": "Concrete production code selected for native Linux; generic bodies are instantiated only by uses. No claim that every possible generic specialization or non-Linux conditional body was compiled."
+      },
+      "v_source_sha256": {
+        "collabrpc/channels.v": "4d9bfefdb704b9bd26ac93a93364b70d731ce881c6a5ce0b3aea53bdf4cab1a6",
+        "collabrpc/cleanup.v": "0cc4268d3018d9eb91780f1b537f74480c002b0ab9a5a2bb30ea0c74d197ed3a",
+        "collabrpc/contacts.v": "fa89b21eca7cc3650dacdd86f01219408b0dd7188f52a7343c28842b73db6f8f",
+        "collabrpc/forwarding.v": "7338e1f74b66a2b6fb275140627d74745db46cbd1f7ddcfb8acd5a016bfe538c",
+        "collabrpc/models.v": "2db850288470839fb3481b98d9946a9893a879c82c252482d5b54ac72dfb26df",
+        "collabrpc/notifications.v": "54f62ace7a1c41def644ec37bacc847a54cc01f2295085fe14fdaa996b049adb",
+        "collabrpc/ownership.v": "87b0d6ef526cbee680100ce562dd1dfe365e3cc78220e17e5e0424c3b2aaf2e0",
+        "collabrpc/projects.v": "b9ec612b1734b706faa5f27954c71bf3c305d96d32c83d69e5574b33616d269a",
+        "collabrpc/registrations.v": "269b5e1d94b82f470252e7030be8c9545f4baa1639b980329690810a4320386c",
+        "collabrpc/regression_test.v": "4368d36e5874c700c0ac740486483d5aa98d33333a5ea68c45597aa47fbd99bf",
+        "collabrpc/rooms.v": "6f4dec5ff3c6feff59c3f32e4bd937b4b7588d34e2cfb2ef2e2d520fbd014030",
+        "collabrpc/server.v": "60f12913e4d5f8c3b7e851a499ae1bd57ac3601f862e001d7dedf51c9c1bc383",
+        "collabrpc/source_comments.v": "6160e81c53c75117a90e1ff243384720260df61107eb19771cfb5033b24321c5",
+        "collabrpc/websocket.v": "6a39515243509d987835cb0812ffe4d8e6c6a7b039ddd9715adecac9fb0abb83"
+      },
+      "focused_behavior": [
+        {
+          "module": "collabrpc",
+          "source": "collabrpc/regression_test.v",
+          "source_sha256": "4368d36e5874c700c0ac740486483d5aa98d33333a5ea68c45597aa47fbd99bf",
+          "passed": true,
+          "exit_code": 0,
+          "test_functions": 12,
+          "tests": [
+            "test_arc_native_final_release_and_borrows",
+            "test_headers_semver_and_registration_catalogue",
+            "test_guard_cap_rollback_and_upgrade_rejections",
+            "test_response_flags_and_stream_errors",
+            "test_read_write_policy_sender_exclusion_and_released_temporary_lock",
+            "test_join_project_metadata_stream_order_and_transaction_lifetime",
+            "test_contact_discriminants_pagination_and_call_concurrency",
+            "test_metrics_releases_pool_before_db_and_chat_errors",
+            "test_connection_biased_selection_and_reconnect_timeout",
+            "test_stream_downcast_and_successful_end_are_incremental",
+            "test_channel_role_permissions_and_proto_mapping",
+            "test_leave_room_takes_livekit_name_before_room_notification"
+          ],
+          "binary": {
+            "path": "build/ranks_57_59_61/tests/collabrpc_regression_test",
+            "sha256": "c0f553278bf6e7216809aae7c1418c5a4b1bfed227cb22c9bda0c12140582951",
+            "bytes": 6209266,
+            "defined_module_symbols": 318,
+            "verified_test_symbols": [
+              "collabrpc__test_arc_native_final_release_and_borrows",
+              "collabrpc__test_channel_role_permissions_and_proto_mapping",
+              "collabrpc__test_connection_biased_selection_and_reconnect_timeout",
+              "collabrpc__test_contact_discriminants_pagination_and_call_concurrency",
+              "collabrpc__test_guard_cap_rollback_and_upgrade_rejections",
+              "collabrpc__test_headers_semver_and_registration_catalogue",
+              "collabrpc__test_join_project_metadata_stream_order_and_transaction_lifetime",
+              "collabrpc__test_leave_room_takes_livekit_name_before_room_notification",
+              "collabrpc__test_metrics_releases_pool_before_db_and_chat_errors",
+              "collabrpc__test_read_write_policy_sender_exclusion_and_released_temporary_lock",
+              "collabrpc__test_response_flags_and_stream_errors",
+              "collabrpc__test_stream_downcast_and_successful_end_are_incremental"
+            ]
+          },
+          "log_evidence": {
+            "path": "build/ranks_57_59_61/tests/collabrpc_regression_test.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "output": "",
+          "gate": "native_regressions"
+        }
+      ],
+      "address_sanitizer": [
+        {
+          "module": "collabrpc",
+          "source": "collabrpc/regression_test.v",
+          "passed": true,
+          "exit_code": 0,
+          "test_functions": 12,
+          "command": "V_COMPILER=/path/to/v ./scripts/sanitize_ranks_57_59_61.sh collabrpc",
+          "command_log": {
+            "path": "build/collabrpc/root_asan.log",
+            "sha256": "811fd4894ddddafad58201103666dd1e96ea5198fc721fea286f0fa79a5125a4",
+            "bytes": 51
+          },
+          "binary": {
+            "path": "build/sanitizers/ranks_57_59_61/collabrpc_regression_test",
+            "sha256": "c5eed990f44686d33c3139580fe154d9c2e71a84af5acc85f1037e912a8d3074",
+            "bytes": 13817624,
+            "defined_module_symbols": 318,
+            "verified_test_symbols": [
+              "collabrpc__test_arc_native_final_release_and_borrows",
+              "collabrpc__test_channel_role_permissions_and_proto_mapping",
+              "collabrpc__test_connection_biased_selection_and_reconnect_timeout",
+              "collabrpc__test_contact_discriminants_pagination_and_call_concurrency",
+              "collabrpc__test_guard_cap_rollback_and_upgrade_rejections",
+              "collabrpc__test_headers_semver_and_registration_catalogue",
+              "collabrpc__test_join_project_metadata_stream_order_and_transaction_lifetime",
+              "collabrpc__test_leave_room_takes_livekit_name_before_room_notification",
+              "collabrpc__test_metrics_releases_pool_before_db_and_chat_errors",
+              "collabrpc__test_read_write_policy_sender_exclusion_and_released_temporary_lock",
+              "collabrpc__test_response_flags_and_stream_errors",
+              "collabrpc__test_stream_downcast_and_successful_end_are_incremental"
+            ],
+            "address_sanitizer_instrumentation_symbol": "__asan_init"
+          },
+          "runtime_log": {
+            "path": "build/sanitizers/ranks_57_59_61/collabrpc_regression_test.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "output": "",
+          "leak_detection": false
+        }
+      ],
+      "ownership_gates": [
+        {
+          "group": "rpc",
+          "module": "collabrpc",
+          "passed": true,
+          "record": "docs/collab_rpc_ownership_validation.json",
+          "record_sha256": "3dbb2e507b322afe021691c6e0be6d562bc4ebaf7edf3ad93d7ecbbeed91a670",
+          "runner": "scripts/check_collabrpc_ownership.py",
+          "flags": [
+            "-ownership",
+            "-enable-globals",
+            "-nocache",
+            "-no-parallel"
+          ],
+          "negative_cases": [
+            {
+              "case": "connection_guard_move",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 7,
+              "expected_diagnostic": "use of moved value",
+              "diagnostics": [
+                {
+                  "file": "build/collabrpc/ownership/connection_guard_move.v",
+                  "line": 7,
+                  "message": "use of moved value: `value`; move occurs because `value` has type `collabrpc.ConnectionGuard`, which does not implement `Copy`; value moved into function `collabrpc.release_connection_guard`; consider cloning the value"
+                }
+              ],
+              "category": "ownership",
+              "fixture": "tests/ownership/collabrpc_connection_guard_move.v.txt",
+              "fixture_sha256": "ac30b3e8f39c4c6ecf6d5f7b0c62c6533d1860f123c3b41530e1eefce4f12fff",
+              "compiler_input": "build/collabrpc/ownership/connection_guard_move.v",
+              "log_evidence": {
+                "path": "build/collabrpc/ownership/connection_guard_move.log",
+                "sha256": "a6262c017150a462c5b530fafd7da0ed2ae8297fe7bb8f8ee54c5d96cd11d9b3",
+                "bytes": 508
+              }
+            },
+            {
+              "case": "response_stream_move",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 7,
+              "expected_diagnostic": "use of moved value",
+              "diagnostics": [
+                {
+                  "file": "build/collabrpc/ownership/response_stream_move.v",
+                  "line": 7,
+                  "message": "use of moved value: `value`; move occurs because `value` has type `collabrpc.ResponseStream`, which does not implement `Copy`; value moved into function `collabrpc.close_response_stream`; consider cloning the value"
+                }
+              ],
+              "category": "ownership",
+              "fixture": "tests/ownership/collabrpc_response_stream_move.v.txt",
+              "fixture_sha256": "195fcf088ae185f9dda6bb259e86bf684f1a16420903eccc42e55baadc459162",
+              "compiler_input": "build/collabrpc/ownership/response_stream_move.v",
+              "log_evidence": {
+                "path": "build/collabrpc/ownership/response_stream_move.log",
+                "sha256": "ac01689941c42f3378c3625de5298200da1fad2fe829eb94629ef78713b2fb00",
+                "bytes": 499
+              }
+            },
+            {
+              "case": "response_move",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 7,
+              "expected_diagnostic": "use of moved value",
+              "diagnostics": [
+                {
+                  "file": "build/collabrpc/ownership/response_move.v",
+                  "line": 7,
+                  "message": "use of moved value: `value`; move occurs because `value` has type `collabrpc.Response`, which does not implement `Copy`; value moved into function `collabrpc.response_send`; consider cloning the value"
+                }
+              ],
+              "category": "ownership",
+              "fixture": "tests/ownership/collabrpc_response_move.v.txt",
+              "fixture_sha256": "8c5650358e191511e7d6db4f063936351c7a4a93fdb7251c3df8e4a7edcce8e7",
+              "compiler_input": "build/collabrpc/ownership/response_move.v",
+              "log_evidence": {
+                "path": "build/collabrpc/ownership/response_move.log",
+                "sha256": "3a61090c66e3e4b862e2f3bc0d7bdb291a03a8f3a2d43ab8354b92637b249e22",
+                "bytes": 469
+              }
+            },
+            {
+              "case": "response_borrow",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 7,
+              "expected_diagnostic": "borrowed",
+              "diagnostics": [
+                {
+                  "file": "build/collabrpc/ownership/response_borrow.v",
+                  "line": 7,
+                  "message": "cannot move `value.host` because `value` is borrowed by `borrowed`"
+                },
+                {
+                  "file": "build/collabrpc/ownership/response_borrow.v",
+                  "line": 7,
+                  "message": "cannot move `value.responded` because `value` is borrowed by `borrowed`"
+                },
+                {
+                  "file": "build/collabrpc/ownership/response_borrow.v",
+                  "line": 7,
+                  "message": "cannot move `value` because it is borrowed by `borrowed`"
+                }
+              ],
+              "category": "ownership",
+              "fixture": "tests/ownership/collabrpc_response_borrow.v.txt",
+              "fixture_sha256": "e605613b61d30d0345acc08ff5a583f50c9119f1d8d6c86e16c4f39a1f65ee39",
+              "compiler_input": "build/collabrpc/ownership/response_borrow.v",
+              "log_evidence": {
+                "path": "build/collabrpc/ownership/response_borrow.log",
+                "sha256": "a97c08db0d6ccba2ff2c6024fcc978aed7d2ba97862b7e0a3d4ca0675e3be79d",
+                "bytes": 1117
+              }
+            },
+            {
+              "case": "stream_response_move",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 7,
+              "expected_diagnostic": "use of moved value",
+              "diagnostics": [
+                {
+                  "file": "build/collabrpc/ownership/stream_response_move.v",
+                  "line": 7,
+                  "message": "use of moved value: `value`; move occurs because `value` has type `collabrpc.StreamResponse`, which does not implement `Copy`; value moved into function `collabrpc.stream_response_end`; consider cloning the value"
+                }
+              ],
+              "category": "ownership",
+              "fixture": "tests/ownership/collabrpc_stream_response_move.v.txt",
+              "fixture_sha256": "487e9b5470848d1d5ed2281d735e209a7e146d9745b83cec414a9d8428cd801e",
+              "compiler_input": "build/collabrpc/ownership/stream_response_move.v",
+              "log_evidence": {
+                "path": "build/collabrpc/ownership/stream_response_move.log",
+                "sha256": "c58b7786448cd2af183922b9a6abdf6ad35d85fa64c2ef2f668b9d2094a1cf6a",
+                "bytes": 472
+              }
+            },
+            {
+              "case": "host_move",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 6,
+              "expected_diagnostic": "use of moved value",
+              "diagnostics": [
+                {
+                  "file": "build/collabrpc/ownership/host_move.v",
+                  "line": 6,
+                  "message": "use of moved value: `value`; move occurs because `value` has type `collabrpc.Host`, which does not implement `Copy`; value moved into function `collabrpc.new_server`; consider cloning the value"
+                }
+              ],
+              "category": "ownership",
+              "fixture": "tests/ownership/collabrpc_host_move.v.txt",
+              "fixture_sha256": "3ab96649dda4ce0230e0dee624cd0230f97c77b880a997084a010c7aebfb54d8",
+              "compiler_input": "build/collabrpc/ownership/host_move.v",
+              "log_evidence": {
+                "path": "build/collabrpc/ownership/host_move.log",
+                "sha256": "e90d0d28c98872bf71352fa22bda2a397d56b64aad254f7750fa5f4ae57faf60",
+                "bytes": 495
+              }
+            },
+            {
+              "case": "host_borrow",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 6,
+              "expected_diagnostic": "borrowed",
+              "diagnostics": [
+                {
+                  "file": "build/collabrpc/ownership/host_borrow.v",
+                  "line": 6,
+                  "message": "cannot move `value.services.inner.value` because `value` is borrowed by `borrowed`"
+                },
+                {
+                  "file": "build/collabrpc/ownership/host_borrow.v",
+                  "line": 6,
+                  "message": "cannot move `value` because it is borrowed by `borrowed`"
+                }
+              ],
+              "category": "ownership",
+              "fixture": "tests/ownership/collabrpc_host_borrow.v.txt",
+              "fixture_sha256": "1161db92a1315fb73ba44c0212ff0ed8c3bbaa3c6e6dde1dd6fab449eb70503a",
+              "compiler_input": "build/collabrpc/ownership/host_borrow.v",
+              "log_evidence": {
+                "path": "build/collabrpc/ownership/host_borrow.log",
+                "sha256": "f059d23cc0840bcb81584880115ad3579b2d3ae4454b86d51e3248c7c3d9c8b7",
+                "bytes": 812
+              }
+            },
+            {
+              "case": "socket_message_move",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 6,
+              "expected_diagnostic": "use of moved value",
+              "diagnostics": [
+                {
+                  "file": "build/collabrpc/ownership/socket_message_move.v",
+                  "line": 6,
+                  "message": "use of moved value: `value`; move occurs because `value` has type `collabrpc.SocketMessage`, which does not implement `Copy`; value moved into function `collabrpc.to_axum_message`; consider cloning the value"
+                }
+              ],
+              "category": "ownership",
+              "fixture": "tests/ownership/collabrpc_socket_message_move.v.txt",
+              "fixture_sha256": "539d95577cd4cb044072412a295f9bca77350c749c3c7a1e90108ddd9d42aa97",
+              "compiler_input": "build/collabrpc/ownership/socket_message_move.v",
+              "log_evidence": {
+                "path": "build/collabrpc/ownership/socket_message_move.log",
+                "sha256": "06e1d0679292aa10bbfa1bdd5c89298fe8c3fcdf38b36ab10e1542041c16c6c3",
+                "bytes": 538
+              }
+            },
+            {
+              "case": "local_service_escape",
+              "status": "rejected",
+              "exit_code": 1,
+              "expected_line": 5,
+              "expected_diagnostic": "local storage",
+              "diagnostics": [
+                {
+                  "file": "build/collabrpc/ownership/local_service_escape.v",
+                  "line": 5,
+                  "message": "cannot return a reference to local storage `value`"
+                }
+              ],
+              "category": "ownership",
+              "fixture": "tests/ownership/collabrpc_local_service_escape.v.txt",
+              "fixture_sha256": "f9af87d5f087375217afed5ed66b7e7b33a9e8aa2c6b12e6a386b1d9ba1d79c0",
+              "compiler_input": "build/collabrpc/ownership/local_service_escape.v",
+              "log_evidence": {
+                "path": "build/collabrpc/ownership/local_service_escape.log",
+                "sha256": "ac2d99f63e48bbbc782d16caaab756dbbc6ccf6664d742929b65da70d48fd46b",
+                "bytes": 365
+              }
+            }
+          ],
+          "ownership_rejections": 9,
+          "api_boundary_rejections": 0,
+          "positive_controls": [
+            {
+              "case": "positive",
+              "status": "accepted",
+              "exit_code": 0,
+              "source": "build/collabrpc/ownership/positive.v",
+              "source_sha256": "44e497d17329bd8faa6a8290d5560f0ed2c66b53091e00e25572b80f85f11aa1",
+              "log_evidence": {
+                "path": "build/collabrpc/ownership/positive.log",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "bytes": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 61,
+      "module": "gpuiplatform",
+      "rust_source": "crates/gpui/src/platform.rs",
+      "rust_sha256": "b5b96bdf1a6a8d9b0180de52ce2a495e7a5cf0beb9a8147321e3582a70e3f736",
+      "rust_blob_sha": "ae10f6da44709b66f152f6892b28e904be5af81c",
+      "production_sections": [
+        {
+          "start_line": 1,
+          "end_line": 3687
+        },
+        {
+          "start_line": 3757,
+          "end_line": 3757
+        },
+        {
+          "start_line": 3875,
+          "end_line": 3875
+        },
+        {
+          "start_line": 3920,
+          "end_line": 3920
+        }
+      ],
+      "production_function_bodies": 261,
+      "interface_declarations": 136,
+      "production_comments": 897,
+      "production_macro_invocations": 21,
+      "closure_mappings": 32,
+      "derive_sites": 57,
+      "async_blocks": 0,
+      "excluded_test_helpers": 4,
+      "license": "Apache-2.0",
+      "source_inventory": "docs/gpui_platform_source_inventory.json",
+      "translation_map": "docs/gpui_platform_translation_map.json",
+      "adapter_guide": "docs/gpui_platform_adapters.md",
+      "full_module_native_build": {
+        "passed": true,
+        "gate": "full_native_build",
+        "original_wrapper_exit_code": 1,
+        "completion_basis": "original checked native libraries plus separately compiled/executed combined example; original ENOSPC exit retained in final_gate_commands",
+        "flags": [
+          "-ownership",
+          "-enable-globals",
+          "-nocache",
+          "-no-parallel",
+          "-no-skip-unused",
+          "-shared"
+        ],
+        "artifact": {
+          "path": "build/ranks_57_59_61/libgpuiplatform.so",
+          "sha256": "5cf523b7efbcb06d11207373ffa2453dd61f92e3f7d3b7af34456f1505691354",
+          "bytes": 2146616,
+          "defined_module_symbols": 403
+        },
+        "scope": "Concrete production code selected for native Linux; generic bodies are instantiated only by uses. No claim that every possible generic specialization or non-Linux conditional body was compiled."
+      },
+      "v_source_sha256": {
+        "gpuiplatform/atlas.v": "c67ed67d2bfcddae35e4b6f7d7e05ceeaa35e4509dba928005edd10359c5190d",
+        "gpuiplatform/clipboard.v": "5f5d5a76aca030a2f3720827fa4e3b851a11d288512f8e0d3940fa5e21636e79",
+        "gpuiplatform/core.v": "d220ac7d9585c3f5a7e1d43274a98122773274c2cb9e812ae9c762f6a4c18153",
+        "gpuiplatform/default_logic.v": "148abc62bc3ccbc03c66245f45bff5b5b4d97b90b5f53c4b949d5cf256b6987a",
+        "gpuiplatform/defaults.v": "341e848496ec8bfb3482281d280729a7b65c9800f48c1bc9997bb7118e34bb2d",
+        "gpuiplatform/enums.v": "4a475291ec04b8a0bd4680abf0b2867230d031c2f05fc4e0c88a47446ebbd6d1",
+        "gpuiplatform/environment.v": "947c6045a286d5be5bf8aabdc37ef3be936a632ac2907cde9152757a6498a6c4",
+        "gpuiplatform/environment_windows.c.v": "380501b5f45af0d9989355eb33b1f295fdefb4bb0b55e2a2db3dfa45a9d1e6dd",
+        "gpuiplatform/hash_contract_test.v": "79e878f0dc63f107ce1d10bb3919659ecc769a9c4b1f0143bc1c101b7f60bb12",
+        "gpuiplatform/hashes.v": "da3f90c6121dfa74c9065ba5053f670f810e3e33008ad30b21ba4f88d7549817",
+        "gpuiplatform/images.v": "fd78df16866aa14a221414db23ddb8cda1c12cdff1ba5e12128e0537eab4abb5",
+        "gpuiplatform/input.v": "ed2f63f2e2a2071d3c80fc845859d5e2a8e85afed70f7e4144e9b4ab78dbc526",
+        "gpuiplatform/native_contracts.v": "ed1d2fec540e88aa5c90e269522d183e464d6c0062c3ffa88de735fc5d7f0b8a",
+        "gpuiplatform/native_types.v": "29ccb6fba37b19eeacb9d58ec7aa00f5407b5497c8e0d2db399b0823c108a7d2",
+        "gpuiplatform/ownership.v": "0a80e962145f52bcd3c8ff70ae000079298710f5ef54b0cd21e8cc53ce1e80cb",
+        "gpuiplatform/platform_regression_test.v": "d456d9dc0da22492b4139f4a67432e351438c7bfda790dabf0a93f314c1f061d",
+        "gpuiplatform/source_comments.v": "e74f00e9bb679a67033a78e3a98a2197eda9a4ec4cfebf4bcdec4c8c0e9a8a85",
+        "gpuiplatform/text.v": "35147e6898eec55bf078623096386a0bbdf8ee6e4b08ab24e7b695fa606139d5",
+        "gpuiplatform/types.v": "47d24f030bf1a5b7bf2dbe528996c3e274dbf20fd63ce19ef819661c01e88145"
+      },
+      "focused_behavior": [
+        {
+          "module": "gpuiplatform",
+          "source": "gpuiplatform/hash_contract_test.v",
+          "source_sha256": "79e878f0dc63f107ce1d10bb3919659ecc769a9c4b1f0143bc1c101b7f60bb12",
+          "passed": true,
+          "exit_code": 0,
+          "test_functions": 2,
+          "tests": [
+            "test_image_hash_matches_rustc_hash_vec_length_prefix",
+            "test_clipboard_hash_matches_seahash_with_rust_string_terminator"
+          ],
+          "binary": {
+            "path": "build/ranks_57_59_61/tests/gpuiplatform_hash_contract_test",
+            "sha256": "9c23a415bbc5132c6d0b9a4108b1bbc39411bc7926b2e735607a133643fa0b38",
+            "bytes": 1554851,
+            "defined_module_symbols": 66,
+            "verified_test_symbols": [
+              "gpuiplatform__test_clipboard_hash_matches_seahash_with_rust_string_terminator",
+              "gpuiplatform__test_image_hash_matches_rustc_hash_vec_length_prefix"
+            ]
+          },
+          "log_evidence": {
+            "path": "build/ranks_57_59_61/tests/gpuiplatform_hash_contract_test.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "output": "",
+          "gate": "native_regressions"
+        },
+        {
+          "module": "gpuiplatform",
+          "source": "gpuiplatform/platform_regression_test.v",
+          "source_sha256": "d456d9dc0da22492b4139f4a67432e351438c7bfda790dabf0a93f314c1f061d",
+          "passed": true,
+          "exit_code": 0,
+          "test_functions": 19,
+          "tests": [
+            "test_activity_guards_and_native_leases_release_exactly_once",
+            "test_refresh_interval_rejects_unknown_and_retains_large_durations",
+            "test_window_layout_deduplicates_across_sides_and_preserves_empty_layouts",
+            "test_environment_removes_old_display_values_without_touching_activation",
+            "test_clipboard_metadata_and_paths_keep_source_semantics",
+            "test_mime_aliases_cursor_wire_names_and_gamma",
+            "test_noop_text_tracks_utf8_offsets_and_utf16_glyph_widths",
+            "test_atlas_only_caches_success_and_removes_once",
+            "test_headless_atlas_clones_share_state_and_allocate_distinct_ids",
+            "test_image_orientation_bgra_and_skipped_animation_errors",
+            "test_frame_signal_feature_gates_and_earliest_packed_time",
+            "test_input_weak_lifecycle_focus_chord_policy_and_composition_geometry",
+            "test_once_callback_releases_its_owned_capture",
+            "test_image_dispatcher_uses_typed_codecs_and_preserves_webp_and_svg_policy",
+            "test_callback_cancellation_default_replacement_and_shared_final_release",
+            "test_borrowed_action_callback_and_optional_result_callbacks",
+            "test_profile_capture_drops_without_evaluation_when_disabled",
+            "test_dropping_uninvoked_callback_releases_capture",
+            "test_scoped_shared_reads_and_texture_iteration_keep_owners_local"
+          ],
+          "binary": {
+            "path": "build/ranks_57_59_61/tests/gpuiplatform_platform_regression_test",
+            "sha256": "7164cabb0df6e6e1b85c73895d23166ff375b951327859e5ae59b4036461321a",
+            "bytes": 2164088,
+            "defined_module_symbols": 322,
+            "verified_test_symbols": [
+              "gpuiplatform__test_activity_guards_and_native_leases_release_exactly_once",
+              "gpuiplatform__test_atlas_only_caches_success_and_removes_once",
+              "gpuiplatform__test_borrowed_action_callback_and_optional_result_callbacks",
+              "gpuiplatform__test_callback_cancellation_default_replacement_and_shared_final_release",
+              "gpuiplatform__test_clipboard_metadata_and_paths_keep_source_semantics",
+              "gpuiplatform__test_dropping_uninvoked_callback_releases_capture",
+              "gpuiplatform__test_environment_removes_old_display_values_without_touching_activation",
+              "gpuiplatform__test_frame_signal_feature_gates_and_earliest_packed_time",
+              "gpuiplatform__test_headless_atlas_clones_share_state_and_allocate_distinct_ids",
+              "gpuiplatform__test_image_dispatcher_uses_typed_codecs_and_preserves_webp_and_svg_policy",
+              "gpuiplatform__test_image_orientation_bgra_and_skipped_animation_errors",
+              "gpuiplatform__test_input_weak_lifecycle_focus_chord_policy_and_composition_geometry",
+              "gpuiplatform__test_mime_aliases_cursor_wire_names_and_gamma",
+              "gpuiplatform__test_noop_text_tracks_utf8_offsets_and_utf16_glyph_widths",
+              "gpuiplatform__test_once_callback_releases_its_owned_capture",
+              "gpuiplatform__test_profile_capture_drops_without_evaluation_when_disabled",
+              "gpuiplatform__test_refresh_interval_rejects_unknown_and_retains_large_durations",
+              "gpuiplatform__test_scoped_shared_reads_and_texture_iteration_keep_owners_local",
+              "gpuiplatform__test_window_layout_deduplicates_across_sides_and_preserves_empty_layouts"
+            ]
+          },
+          "log_evidence": {
+            "path": "build/ranks_57_59_61/tests/gpuiplatform_platform_regression_test.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "output": "",
+          "gate": "native_regressions"
+        }
+      ],
+      "address_sanitizer": [
+        {
+          "module": "gpuiplatform",
+          "source": "gpuiplatform/hash_contract_test.v",
+          "passed": true,
+          "exit_code": 0,
+          "test_functions": 2,
+          "command": "V_COMPILER=/path/to/v ./scripts/sanitize_ranks_57_59_61.sh gpuiplatform",
+          "command_log": {
+            "path": "build/ranks_57_59_61/gpuiplatform_asan.log",
+            "sha256": "2d7f7e0c0f080ced597ca761d4b28cfe2d2724ba4c86cf441a4a5c1b7ff5f588",
+            "bytes": 11170
+          },
+          "binary": {
+            "path": "build/sanitizers/ranks_57_59_61/gpuiplatform_hash_contract_test",
+            "sha256": "41307440732d83e48654ef051f06ab373ca79144a770c9fd22ac1f7b33bf9648",
+            "bytes": 2300936,
+            "defined_module_symbols": 66,
+            "verified_test_symbols": [
+              "gpuiplatform__test_clipboard_hash_matches_seahash_with_rust_string_terminator",
+              "gpuiplatform__test_image_hash_matches_rustc_hash_vec_length_prefix"
+            ],
+            "address_sanitizer_instrumentation_symbol": "__asan_init"
+          },
+          "runtime_log": {
+            "path": "build/sanitizers/ranks_57_59_61/gpuiplatform_hash_contract_test.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "output": "",
+          "leak_detection": false
+        },
+        {
+          "module": "gpuiplatform",
+          "source": "gpuiplatform/platform_regression_test.v",
+          "passed": true,
+          "exit_code": 0,
+          "test_functions": 19,
+          "command": "V_COMPILER=/path/to/v ./scripts/sanitize_ranks_57_59_61.sh gpuiplatform",
+          "command_log": {
+            "path": "build/ranks_57_59_61/gpuiplatform_asan.log",
+            "sha256": "2d7f7e0c0f080ced597ca761d4b28cfe2d2724ba4c86cf441a4a5c1b7ff5f588",
+            "bytes": 11170
+          },
+          "binary": {
+            "path": "build/sanitizers/ranks_57_59_61/gpuiplatform_platform_regression_test",
+            "sha256": "bcd7680b4ddf4fca8034f4acd877219703941ea15d5534677025b8946233d81e",
+            "bytes": 3364368,
+            "defined_module_symbols": 322,
+            "verified_test_symbols": [
+              "gpuiplatform__test_activity_guards_and_native_leases_release_exactly_once",
+              "gpuiplatform__test_atlas_only_caches_success_and_removes_once",
+              "gpuiplatform__test_borrowed_action_callback_and_optional_result_callbacks",
+              "gpuiplatform__test_callback_cancellation_default_replacement_and_shared_final_release",
+              "gpuiplatform__test_clipboard_metadata_and_paths_keep_source_semantics",
+              "gpuiplatform__test_dropping_uninvoked_callback_releases_capture",
+              "gpuiplatform__test_environment_removes_old_display_values_without_touching_activation",
+              "gpuiplatform__test_frame_signal_feature_gates_and_earliest_packed_time",
+              "gpuiplatform__test_headless_atlas_clones_share_state_and_allocate_distinct_ids",
+              "gpuiplatform__test_image_dispatcher_uses_typed_codecs_and_preserves_webp_and_svg_policy",
+              "gpuiplatform__test_image_orientation_bgra_and_skipped_animation_errors",
+              "gpuiplatform__test_input_weak_lifecycle_focus_chord_policy_and_composition_geometry",
+              "gpuiplatform__test_mime_aliases_cursor_wire_names_and_gamma",
+              "gpuiplatform__test_noop_text_tracks_utf8_offsets_and_utf16_glyph_widths",
+              "gpuiplatform__test_once_callback_releases_its_owned_capture",
+              "gpuiplatform__test_profile_capture_drops_without_evaluation_when_disabled",
+              "gpuiplatform__test_refresh_interval_rejects_unknown_and_retains_large_durations",
+              "gpuiplatform__test_scoped_shared_reads_and_texture_iteration_keep_owners_local",
+              "gpuiplatform__test_window_layout_deduplicates_across_sides_and_preserves_empty_layouts"
+            ],
+            "address_sanitizer_instrumentation_symbol": "__asan_init"
+          },
+          "runtime_log": {
+            "path": "build/sanitizers/ranks_57_59_61/gpuiplatform_platform_regression_test.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "bytes": 0
+          },
+          "output": "",
+          "leak_detection": false
+        }
+      ],
+      "ownership_gates": [
+        {
+          "group": "platform",
+          "module": "gpuiplatform",
+          "passed": true,
+          "record": "docs/gpui_platform_ownership_validation.json",
+          "record_sha256": "a96e1c4755db4f0c1c004b0554c4100b63c4d8d259a4e7b2daecfb90237b5031",
+          "runner": "scripts/check_gpuiplatform_ownership.py",
+          "flags": [
+            "-ownership",
+            "-enable-globals",
+            "-nocache",
+            "-no-parallel",
+            "-check",
+            "-path",
+            "/workspace/scratch/9992f1ed5982/zed.v|@vlib|@vmodules"
+          ],
+          "negative_cases": [
+            {
+              "case": "guard_move",
+              "fixture": "tests/ownership/gpuiplatform_guard_move.v.txt",
+              "status": "rejected",
+              "source_line": 7,
+              "expected_diagnostic": "use of moved value",
+              "exit_code": 1,
+              "diagnostics": [
+                {
+                  "file": "build/gpuiplatform/ownership/guard_move.v",
+                  "line": 7,
+                  "message": "use of moved value: `guard`; move occurs because `guard` has type `gpuiplatform.ActivityGuard`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+                }
+              ],
+              "category": "ownership",
+              "fixture_sha256": "09d271bd9f9793c6f5e7d66d0702200388fc78afdfa0b988f093a56512bac010",
+              "compiler_input": "build/gpuiplatform/ownership/guard_move.v",
+              "log_evidence": {
+                "path": "build/gpuiplatform/ownership/guard_move.log",
+                "sha256": "2a9eb5e3d39aa870e843c89f4162f880f1095f4f586cdfb89732127b982323b8",
+                "bytes": 397
+              }
+            },
+            {
+              "case": "native_lease_move",
+              "fixture": "tests/ownership/gpuiplatform_native_lease_move.v.txt",
+              "status": "rejected",
+              "source_line": 8,
+              "expected_diagnostic": "use of moved value",
+              "exit_code": 1,
+              "diagnostics": [
+                {
+                  "file": "build/gpuiplatform/ownership/native_lease_move.v",
+                  "line": 8,
+                  "message": "use of moved value: `owner`; move occurs because `owner` has type `gpuiplatform.NativeLease`, which does not implement `Copy`; value moved into function `consume`; consider cloning the value"
+                }
+              ],
+              "category": "ownership",
+              "fixture_sha256": "ec4eb56e071321cccefb56fc6ec5c6c5c077a8f4e6d1ed176fd39fcb194ae808",
+              "compiler_input": "build/gpuiplatform/ownership/native_lease_move.v",
+              "log_evidence": {
+                "path": "build/gpuiplatform/ownership/native_lease_move.log",
+                "sha256": "79362b8f5c59b455e3310d2ce630bfbc868e94604ea428f0eeb1fec7f0261ac6",
+                "bytes": 455
+              }
+            },
+            {
+              "case": "clipboard_move",
+              "fixture": "tests/ownership/gpuiplatform_clipboard_move.v.txt",
+              "status": "rejected",
+              "source_line": 6,
+              "expected_diagnostic": "use of moved value",
+              "exit_code": 1,
+              "diagnostics": [
+                {
+                  "file": "build/gpuiplatform/ownership/clipboard_move.v",
+                  "line": 6,
+                  "message": "use of moved value: `item`; move occurs because `item` has type `gpuiplatform.ClipboardItem`, which does not implement `Copy`; value moved into function `gpuiplatform.clipboard_into_entries`; consider cloning the value"
+                }
+              ],
+              "category": "ownership",
+              "fixture_sha256": "a504ca742feeddd042bdd5e3a8022cf292358fad0cd3e9e0878f1a5f78ae1920",
+              "compiler_input": "build/gpuiplatform/ownership/clipboard_move.v",
+              "log_evidence": {
+                "path": "build/gpuiplatform/ownership/clipboard_move.log",
+                "sha256": "d914ac53d4ac11446d834bf647f3d21b264384e42b58b656523140fb2379ffb6",
+                "bytes": 529
+              }
+            },
+            {
+              "case": "clipboard_borrow_move",
+              "fixture": "tests/ownership/gpuiplatform_clipboard_borrow_move.v.txt",
+              "status": "rejected",
+              "source_line": 6,
+              "expected_diagnostic": "borrowed",
+              "exit_code": 1,
+              "diagnostics": [
+                {
+                  "file": "build/gpuiplatform/ownership/clipboard_borrow_move.v",
+                  "line": 6,
+                  "message": "cannot move `item.entries[0]` because `item` is borrowed by `borrowed`"
+                },
+                {
+                  "file": "build/gpuiplatform/ownership/clipboard_borrow_move.v",
+                  "line": 6,
+                  "message": "cannot move `item` because it is borrowed by `borrowed`"
+                }
+              ],
+              "category": "ownership",
+              "fixture_sha256": "3d93c132e9bab7a17de26b5a100a74f155b7f5079230f33df3ba62af9d700b0c",
+              "compiler_input": "build/gpuiplatform/ownership/clipboard_borrow_move.v",
+              "log_evidence": {
+                "path": "build/gpuiplatform/ownership/clipboard_borrow_move.log",
+                "sha256": "2f9f9f8104531f5ec2809c1e472169fa54e6c2e05ec68698e23a72dd6fdf0957",
+                "bytes": 849
+              }
+            },
+            {
+              "case": "image_move",
+              "fixture": "tests/ownership/gpuiplatform_image_move.v.txt",
+              "status": "rejected",
+              "source_line": 6,
+              "expected_diagnostic": "use of moved value",
+              "exit_code": 1,
+              "diagnostics": [
+                {
+                  "file": "build/gpuiplatform/ownership/image_move.v",
+                  "line": 6,
+                  "message": "use of moved value: `image`; move occurs because `image` has type `gpuiplatform.Image`, which does not implement `Copy`; value moved into function `gpuiplatform.share_image`; consider cloning the value"
+                }
+              ],
+              "category": "ownership",
+              "fixture_sha256": "97a44131f1b24ca07b9077fe572c15dd48836c1567fec18ada0dfdcd4b083153",
+              "compiler_input": "build/gpuiplatform/ownership/image_move.v",
+              "log_evidence": {
+                "path": "build/gpuiplatform/ownership/image_move.log",
+                "sha256": "99616b14b6585d8d4c950f1f24de8de613f9354f4d94f411fc252c4d127478bf",
+                "bytes": 535
+              }
+            },
+            {
+              "case": "image_borrow_move",
+              "fixture": "tests/ownership/gpuiplatform_image_borrow_move.v.txt",
+              "status": "rejected",
+              "source_line": 6,
+              "expected_diagnostic": "borrowed",
+              "exit_code": 1,
+              "diagnostics": [
+                {
+                  "file": "build/gpuiplatform/ownership/image_borrow_move.v",
+                  "line": 6,
+                  "message": "cannot move `image.bytes` because `image` is borrowed by `borrowed`"
+                },
+                {
+                  "file": "build/gpuiplatform/ownership/image_borrow_move.v",
+                  "line": 6,
+                  "message": "cannot move `image` because it is borrowed by `borrowed`"
+                }
+              ],
+              "category": "ownership",
+              "fixture_sha256": "aa4bcd60432e77b8ade45528052de6b5ef7cb3edc002a5aa43978d8354228c1a",
+              "compiler_input": "build/gpuiplatform/ownership/image_borrow_move.v",
+              "log_evidence": {
+                "path": "build/gpuiplatform/ownership/image_borrow_move.log",
+                "sha256": "858ccd77b306ddf1ef9ca1097e27d0bd1726fa21e871f4b440e1ab73e8f30c7c",
+                "bytes": 843
+              }
+            },
+            {
+              "case": "shared_image_borrow_move",
+              "fixture": "tests/ownership/gpuiplatform_shared_image_borrow_move.v.txt",
+              "status": "rejected",
+              "source_line": 6,
+              "expected_diagnostic": "borrowed",
+              "exit_code": 1,
+              "diagnostics": [
+                {
+                  "file": "build/gpuiplatform/ownership/shared_image_borrow_move.v",
+                  "line": 6,
+                  "message": "cannot move `image` because it is borrowed by `borrowed`"
+                }
+              ],
+              "category": "ownership",
+              "fixture_sha256": "761201329fa8e9a745f1295f7b3ebc30f2a55d5dce0245cbbbf08b991c7dc998",
+              "compiler_input": "build/gpuiplatform/ownership/shared_image_borrow_move.v",
+              "log_evidence": {
+                "path": "build/gpuiplatform/ownership/shared_image_borrow_move.log",
+                "sha256": "ee3d4466d5ffaf3f771a1db1034dcc95f04f2ec851ad3f281a58bb1b251a59f6",
+                "bytes": 500
+              }
+            },
+            {
+              "case": "metadata_owner_borrow_move",
+              "fixture": "tests/ownership/gpuiplatform_metadata_owner_borrow_move.v.txt",
+              "status": "rejected",
+              "source_line": 6,
+              "expected_diagnostic": "borrowed",
+              "exit_code": 1,
+              "diagnostics": [
+                {
+                  "file": "build/gpuiplatform/ownership/metadata_owner_borrow_move.v",
+                  "line": 6,
+                  "message": "cannot move `item.entries[0]` because `item` is borrowed by `borrowed`"
+                },
+                {
+                  "file": "build/gpuiplatform/ownership/metadata_owner_borrow_move.v",
+                  "line": 6,
+                  "message": "cannot move `item` because it is borrowed by `borrowed`"
+                }
+              ],
+              "category": "ownership",
+              "fixture_sha256": "0c298cfb6901f5243d95030d7370a4490ae65641a481d19119a17b69e88ac219",
+              "compiler_input": "build/gpuiplatform/ownership/metadata_owner_borrow_move.v",
+              "log_evidence": {
+                "path": "build/gpuiplatform/ownership/metadata_owner_borrow_move.log",
+                "sha256": "ee66b30f51a28ed20adae6a382c66e1e72ad00d18f970fb75d16be961dad7172",
+                "bytes": 989
+              }
+            },
+            {
+              "case": "once_callback_move",
+              "fixture": "tests/ownership/gpuiplatform_once_callback_move.v.txt",
+              "status": "rejected",
+              "source_line": 7,
+              "expected_diagnostic": "use of moved value",
+              "exit_code": 1,
+              "diagnostics": [
+                {
+                  "file": "build/gpuiplatform/ownership/once_callback_move.v",
+                  "line": 7,
+                  "message": "use of moved value: `callback`; move occurs because `callback` has type `gpuiplatform.OnceCallback`, which does not implement `Copy`; value moved into function `gpuiplatform.cancel_once`; consider cloning the value"
+                }
+              ],
+              "category": "ownership",
+              "fixture_sha256": "ff93dd62af4d9ca1ee162c30338315fa87aa5d1256d6508518b58d4ea6e6cf56",
+              "compiler_input": "build/gpuiplatform/ownership/once_callback_move.v",
+              "log_evidence": {
+                "path": "build/gpuiplatform/ownership/once_callback_move.log",
+                "sha256": "e1e2694f175dbf7e5f4375c09c703ae40954fa4bb8cfe5fc9c92403e81048ee3",
+                "bytes": 1076
+              }
+            },
+            {
+              "case": "owned_callback_move",
+              "fixture": "tests/ownership/gpuiplatform_owned_callback_move.v.txt",
+              "status": "rejected",
+              "source_line": 7,
+              "expected_diagnostic": "use of moved value",
+              "exit_code": 1,
+              "diagnostics": [
+                {
+                  "file": "build/gpuiplatform/ownership/owned_callback_move.v",
+                  "line": 7,
+                  "message": "use of moved value: `callback`; move occurs because `callback` has type `gpuiplatform.OwnedCallback[gpuiplatform.Unit, gpuiplatform.Unit]`, which does not implement `Copy`; value moved into function `gpuiplatform.default_platform_on_memory_warning`; consider cloning the value"
+                }
+              ],
+              "category": "ownership",
+              "fixture_sha256": "bc64f8d47760b70295d06584de8f362d9eeb41d5d03d21a444d0081161dbdfbd",
+              "compiler_input": "build/gpuiplatform/ownership/owned_callback_move.v",
+              "log_evidence": {
+                "path": "build/gpuiplatform/ownership/owned_callback_move.log",
+                "sha256": "29638af2867877a219b2ee8279359435b53a6649e732b7340e620d86b13af63d",
+                "bytes": 1253
+              }
+            },
+            {
+              "case": "callback_capture_move",
+              "fixture": "tests/ownership/gpuiplatform_callback_capture_move.v.txt",
+              "status": "rejected",
+              "source_line": 8,
+              "expected_diagnostic": "use of moved value",
+              "exit_code": 1,
+              "diagnostics": [
+                {
+                  "file": "build/gpuiplatform/ownership/callback_capture_move.v",
+                  "line": 8,
+                  "message": "use of moved value: `capture`; move occurs because `capture` has type `gpuiplatform.CallbackCapture`, which does not implement `Copy`; value moved into function `gpuiplatform.once_callback`; consider cloning the value"
+                }
+              ],
+              "category": "ownership",
+              "fixture_sha256": "76efb754cbb0b944592c20d88210c45b043bbe90ce02df4747e35f7cc071506d",
+              "compiler_input": "build/gpuiplatform/ownership/callback_capture_move.v",
+              "log_evidence": {
+                "path": "build/gpuiplatform/ownership/callback_capture_move.log",
+                "sha256": "967051a8064a1531bc63f42d2c5b19751ddc605cfc456f667c4b8ea7d0301f7a",
+                "bytes": 1175
+              }
+            },
+            {
+              "case": "callback_capture_borrow",
+              "fixture": "tests/ownership/gpuiplatform_callback_capture_borrow.v.txt",
+              "status": "rejected",
+              "source_line": 8,
+              "expected_diagnostic": "borrowed",
+              "exit_code": 1,
+              "diagnostics": [
+                {
+                  "file": "build/gpuiplatform/ownership/callback_capture_borrow.v",
+                  "line": 8,
+                  "message": "cannot move `capture.leases[0].core` because `capture` is borrowed by `borrowed`"
+                },
+                {
+                  "file": "build/gpuiplatform/ownership/callback_capture_borrow.v",
+                  "line": 8,
+                  "message": "cannot move `capture` because it is borrowed by `borrowed`"
+                }
+              ],
+              "category": "ownership",
+              "fixture_sha256": "92df5b7ad34a26a621a007cd9b49775502700b849cfb1293804b5de7b9c3f8c9",
+              "compiler_input": "build/gpuiplatform/ownership/callback_capture_borrow.v",
+              "log_evidence": {
+                "path": "build/gpuiplatform/ownership/callback_capture_borrow.log",
+                "sha256": "c6e67360142af00d5a8a212630c3d5194eb7538d0a1ce342a73841452611f7f5",
+                "bytes": 1660
+              }
+            },
+            {
+              "case": "callback_owner_borrow_move",
+              "fixture": "tests/ownership/gpuiplatform_callback_owner_borrow_move.v.txt",
+              "status": "rejected",
+              "source_line": 8,
+              "expected_diagnostic": "borrowed",
+              "exit_code": 1,
+              "diagnostics": [
+                {
+                  "file": "build/gpuiplatform/ownership/callback_owner_borrow_move.v",
+                  "line": 8,
+                  "message": "cannot move `callback` because it is borrowed by `borrowed`"
+                }
+              ],
+              "category": "ownership",
+              "fixture_sha256": "4bf50f7aeeca76a04500c55692e11aacd24514cba17a1384515022cdc90b6a72",
+              "compiler_input": "build/gpuiplatform/ownership/callback_owner_borrow_move.v",
+              "log_evidence": {
+                "path": "build/gpuiplatform/ownership/callback_owner_borrow_move.log",
+                "sha256": "cc1d18f83b80ec54d3bea8cb73f6611d7c548fda44ae0b38202def73959a26a4",
+                "bytes": 888
+              }
+            },
+            {
+              "case": "raw_dispatch_type_gate",
+              "status": "rejected",
+              "source_line": 6,
+              "diagnostics": [
+                {
+                  "file": "build/gpuiplatform/ownership/raw_dispatch_type_gate.v",
+                  "line": 6,
+                  "message": "cannot use `fn (mut gpuiplatform.CallbackCapture, gpuiplatform.Unit) gpuiplatform.Unit` as `gpuiplatform.StaticDispatch[gpuiplatform.Unit, gpuiplatform.Unit]` in argument 2 to `gpuiplatform.once_callback`"
+                }
+              ],
+              "category": "api_boundary",
+              "fixture": "tests/ownership/gpuiplatform_raw_dispatch_type_gate.v.txt",
+              "fixture_sha256": "7a704f403dcd8f4ada80f1c8569eb277fec8bda98f71d6cdfec980a562f17e5a",
+              "compiler_input": "build/gpuiplatform/ownership/raw_dispatch_type_gate.v",
+              "log_evidence": {
+                "path": "build/gpuiplatform/ownership/raw_dispatch_type_gate.log",
+                "sha256": "44419b0cafd07a21a3bdda34e365d01b4120ad62a0b6e79864ef886b51369121",
+                "bytes": 833
+              }
+            },
+            {
+              "case": "borrowed_capture_type_gate",
+              "status": "rejected",
+              "source_line": 9,
+              "diagnostics": [
+                {
+                  "file": "build/gpuiplatform/ownership/borrowed_capture_type_gate.v",
+                  "line": 9,
+                  "message": "cannot use `BorrowedCapture` as `gpuiplatform.CallbackCapture` in argument 1 to `gpuiplatform.once_callback`"
+                }
+              ],
+              "category": "api_boundary",
+              "fixture": "tests/ownership/gpuiplatform_borrowed_capture_type_gate.v.txt",
+              "fixture_sha256": "e4023f7aaaa0eac84bac0dbfd2a8be0aa5391f45e0bbf3b7a5499daa28addaba",
+              "compiler_input": "build/gpuiplatform/ownership/borrowed_capture_type_gate.v",
+              "log_evidence": {
+                "path": "build/gpuiplatform/ownership/borrowed_capture_type_gate.log",
+                "sha256": "6aa8f686c4c83555623d9a01021a86337a0ba53ec520afd9b4c16e710f700a07",
+                "bytes": 940
+              }
+            }
+          ],
+          "ownership_rejections": 13,
+          "api_boundary_rejections": 2,
+          "positive_controls": [
+            {
+              "case": "positive",
+              "status": "accepted",
+              "exit_code": 0,
+              "source": "build/gpuiplatform/ownership/positive.v",
+              "source_sha256": "4a129b2c7f2a24b3b7e105b69c18e6530f00ab3bbfa0e815f75cebdcaa28aec4",
+              "log_evidence": {
+                "path": "build/gpuiplatform/ownership/positive.log",
+                "sha256": "02a53f185552d62a0112015874a61d23d7f55ec0a774031e166cee118e3018d4",
+                "bytes": 461
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "profiler_feature_repeat": {
+    "passed": true,
+    "exit_code": 0,
+    "additional_flags": [
+      "-d",
+      "profiler"
+    ],
+    "test_functions_repeated": 19,
+    "counted_as_additional_unique_tests": false,
+    "tests": [
+      "test_activity_guards_and_native_leases_release_exactly_once",
+      "test_refresh_interval_rejects_unknown_and_retains_large_durations",
+      "test_window_layout_deduplicates_across_sides_and_preserves_empty_layouts",
+      "test_environment_removes_old_display_values_without_touching_activation",
+      "test_clipboard_metadata_and_paths_keep_source_semantics",
+      "test_mime_aliases_cursor_wire_names_and_gamma",
+      "test_noop_text_tracks_utf8_offsets_and_utf16_glyph_widths",
+      "test_atlas_only_caches_success_and_removes_once",
+      "test_headless_atlas_clones_share_state_and_allocate_distinct_ids",
+      "test_image_orientation_bgra_and_skipped_animation_errors",
+      "test_frame_signal_feature_gates_and_earliest_packed_time",
+      "test_input_weak_lifecycle_focus_chord_policy_and_composition_geometry",
+      "test_once_callback_releases_its_owned_capture",
+      "test_image_dispatcher_uses_typed_codecs_and_preserves_webp_and_svg_policy",
+      "test_callback_cancellation_default_replacement_and_shared_final_release",
+      "test_borrowed_action_callback_and_optional_result_callbacks",
+      "test_profile_capture_drops_without_evaluation_when_disabled",
+      "test_dropping_uninvoked_callback_releases_capture",
+      "test_scoped_shared_reads_and_texture_iteration_keep_owners_local"
+    ],
+    "binary": {
+      "path": "build/ranks_57_59_61/tests/gpuiplatform_profiler",
+      "sha256": "c604cf47eed80cf6900870e4ca9548d39a5086a87814abde46f17694ef94473f",
+      "bytes": 2169607,
+      "defined_module_symbols": 322,
+      "verified_test_symbols": [
+        "gpuiplatform__test_activity_guards_and_native_leases_release_exactly_once",
+        "gpuiplatform__test_atlas_only_caches_success_and_removes_once",
+        "gpuiplatform__test_borrowed_action_callback_and_optional_result_callbacks",
+        "gpuiplatform__test_callback_cancellation_default_replacement_and_shared_final_release",
+        "gpuiplatform__test_clipboard_metadata_and_paths_keep_source_semantics",
+        "gpuiplatform__test_dropping_uninvoked_callback_releases_capture",
+        "gpuiplatform__test_environment_removes_old_display_values_without_touching_activation",
+        "gpuiplatform__test_frame_signal_feature_gates_and_earliest_packed_time",
+        "gpuiplatform__test_headless_atlas_clones_share_state_and_allocate_distinct_ids",
+        "gpuiplatform__test_image_dispatcher_uses_typed_codecs_and_preserves_webp_and_svg_policy",
+        "gpuiplatform__test_image_orientation_bgra_and_skipped_animation_errors",
+        "gpuiplatform__test_input_weak_lifecycle_focus_chord_policy_and_composition_geometry",
+        "gpuiplatform__test_mime_aliases_cursor_wire_names_and_gamma",
+        "gpuiplatform__test_noop_text_tracks_utf8_offsets_and_utf16_glyph_widths",
+        "gpuiplatform__test_once_callback_releases_its_owned_capture",
+        "gpuiplatform__test_profile_capture_drops_without_evaluation_when_disabled",
+        "gpuiplatform__test_refresh_interval_rejects_unknown_and_retains_large_durations",
+        "gpuiplatform__test_scoped_shared_reads_and_texture_iteration_keep_owners_local",
+        "gpuiplatform__test_window_layout_deduplicates_across_sides_and_preserves_empty_layouts"
+      ]
+    },
+    "log_evidence": {
+      "path": "build/ranks_57_59_61/tests/gpuiplatform_profiler.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "output": ""
+  },
+  "examples": [
+    {
+      "name": "ranks_57_59_61",
+      "passed": true,
+      "exit_code": 0,
+      "gate": "full_native_build",
+      "source_sha256": {
+        "examples/ranks_57_59_61/main.v": "c004a89aaf1d58e05cbf16ad968a53fdd8880e2938434c19ee7a15389ee6ad00"
+      },
+      "binary": {
+        "path": "build/ranks_57_59_61/example",
+        "sha256": "c7f0e64e0d3a34348e37954b33a4ea6723056ec09fb245b540ea1c8e5ab03f94",
+        "bytes": 2075564
+      },
+      "log_evidence": {
+        "path": "build/ranks_57_59_61/combined_recovery.log",
+        "sha256": "e7e0ed829d4748b796f46ac50d95285e5dac6dda97ba78bb8e064561ec745577",
+        "bytes": 1983
+      },
+      "sanitized": false
+    },
+    {
+      "name": "gpuiapp",
+      "passed": true,
+      "exit_code": 0,
+      "gate": "native_regressions",
+      "source_sha256": {
+        "examples/gpuiapp/main.v": "09841d6287917fe0464fbd1900f26d78206ced55d90bc009de8869c22917ee5f"
+      },
+      "binary": {
+        "path": "build/ranks_57_59_61/tests/gpuiapp_imported",
+        "sha256": "2081305907c216c888cfae95f8a612f46c7649bc13c244edafc0133c5777f03b",
+        "bytes": 1824217
+      },
+      "log_evidence": {
+        "path": "build/ranks_57_59_61/tests/gpuiapp_imported.log",
+        "sha256": "fe430a470526139e7c6c8058efab9b226b5c54b05029eddb7649e7ecb9cf5f25",
+        "bytes": 97
+      },
+      "sanitized": false
+    },
+    {
+      "name": "gpuiapp_callbacks",
+      "passed": true,
+      "exit_code": 0,
+      "gate": "native_regressions",
+      "source_sha256": {
+        "examples/gpuiapp_callbacks/main.v": "61275f4b41d9bd93033adfae5ace5bef6a62a01627f104ffa3c11fb97bac35dc"
+      },
+      "binary": {
+        "path": "build/ranks_57_59_61/tests/gpuiapp_callbacks_imported",
+        "sha256": "70b00f52e0dc4d80b5e8556a602fe79f3ac7cdf18188af21dd973fb8add26261",
+        "bytes": 1808360
+      },
+      "log_evidence": {
+        "path": "build/ranks_57_59_61/tests/gpuiapp_callbacks_imported.log",
+        "sha256": "339f42c162d48ee96e30d51095899686b6bb5ac922b33e19f862d23846b7c492",
+        "bytes": 104
+      },
+      "sanitized": false
+    },
+    {
+      "name": "collabrpc",
+      "passed": true,
+      "exit_code": 0,
+      "gate": "native_regressions",
+      "source_sha256": {
+        "examples/collabrpc/main.v": "ec494090112dd026cdd2f0622aee00223b3b34932f60cdc301d973e3cdee11c8"
+      },
+      "binary": {
+        "path": "build/ranks_57_59_61/tests/collabrpc_imported",
+        "sha256": "b21527ed12b753c03545b4132abcc028cf1bb874de0f3f69338b040c86728b56",
+        "bytes": 1468362
+      },
+      "log_evidence": {
+        "path": "build/ranks_57_59_61/tests/collabrpc_imported.log",
+        "sha256": "08883bcb89b0be5798ea2972052ff0cdc3851c8b64db4a39f47ee53c82053776",
+        "bytes": 101
+      },
+      "sanitized": false
+    },
+    {
+      "name": "gpuiplatform",
+      "passed": true,
+      "exit_code": 0,
+      "gate": "native_regressions",
+      "source_sha256": {
+        "examples/gpuiplatform/main.v": "d2aeb4373c822b01c9dcfdff68bd0a6755a5d31b0f66697e7c89c9c6f1521fa7"
+      },
+      "binary": {
+        "path": "build/ranks_57_59_61/tests/gpuiplatform_imported",
+        "sha256": "537c1907a6bbd6ea7d14d3f0dec02b1dcef4b068e84460e5fd969428132e3251",
+        "bytes": 1403672
+      },
+      "log_evidence": {
+        "path": "build/ranks_57_59_61/tests/gpuiplatform_imported.log",
+        "sha256": "0a2e2b936ab1672d30b890bb1731456c88ae3bf32548d271fbc3263893379422",
+        "bytes": 111
+      },
+      "sanitized": false
+    }
+  ],
+  "final_gate_commands": [
+    {
+      "name": "full_native_build",
+      "command": [
+        "bash",
+        "scripts/build_ranks_57_59_61.sh"
+      ],
+      "exit_code": 1,
+      "seconds": 123.89,
+      "log": "build/ranks_57_59_61/full_native_build.log",
+      "log_sha256": "a144a75fff4c165956ba4430a09749cdb16d68326f84083812fd8f1baa2271d2",
+      "source_sha256": {
+        "gpuiapp/actions.v": "1a7f3d52810d5841d7b786238c0b4936fbc00bc55b61250899c1cf0b4a4e8707",
+        "gpuiapp/application.v": "7dc30279eb7b39ac5daa19c869628d787eee7f07f0fd07e78204e88505af1dad",
+        "gpuiapp/assets.v": "6d929f59b7f38397e19dca01b8ad20fb029e41caae50a376a3757ac4051d4680",
+        "gpuiapp/behavior_test.v": "65585c913e0c123ee0dcc0e6e6743ab9352bcda3b6adec7a69004c100e092d7f",
+        "gpuiapp/callback_ownership.v": "1b668d47b6aa54f6d1ee978f4486f75bcf4193fe8583bf37e91340384bc69908",
+        "gpuiapp/callback_ownership_test.v": "628b4c0cfaaa00b1913a9ed0f84f1d35afd67e723bbe904282ad19eb2fd1e245",
+        "gpuiapp/callbacks.v": "c891d803080aaa272e2308ae3f7b2da26489ebbebb60050cf2b78d8d18254665",
+        "gpuiapp/derived.v": "2d3a6e8a5a86d1309e9a8ed1301d449e9ff00518cabbf548e85f326f1d22a416",
+        "gpuiapp/displays.v": "d9833e5a9fb2b3bb6347ab8a89fe1169de73f588705a40e26e3351e3e4cf2994",
+        "gpuiapp/drag.v": "23e2883e5c52848154ccdebf14d20348be40d9c5730127ba18027066d3dd0b7f",
+        "gpuiapp/effects.v": "72cf63fdcb5a1c5fd92bfc293a8e0191adb0a12943846860fea95e529a39763a",
+        "gpuiapp/entities.v": "debb00ac4103630e2fd9d3006fe0cd31ed94a7e347a688c933ce29e38b02c569",
+        "gpuiapp/globals.v": "259c5f3800a0ce35869b927ec15e35064d9ac12a31c4af576328f3e7916bcd53",
+        "gpuiapp/missing_glyphs.v": "3c4a3d1cfcc3773fda0d892688c343564ef5bb4bc59640abcc6b1b2d72cd0d40",
+        "gpuiapp/native_adapters.v": "ba47c406cd251d1d551d49c34c76c9efaa7518f3d32f96540dd4a6df6bec049f",
+        "gpuiapp/ownership.v": "61a94143b391903ea6eaff8fa749364a63a0b7adeefbf0bfae947aed25791e97",
+        "gpuiapp/platform_host.v": "8d0e88a4093fb0fd2ba3e85907cc5d63dad057a1082e29c0b5e1a44df9fb4a89",
+        "gpuiapp/scoped.v": "a415c7ce9563e75eb48d1f4239c7163be5247d93f82e3fed41b9911bf234aef5",
+        "gpuiapp/source_comments.v": "8532567ed6706ffb01c73636d48862402ee514a9ace4777f1c99699241334cfd",
+        "gpuiapp/tabs.v": "e3ec6e803a6f820684e680f26284088df9ce9ff66f02a415405b6f24c69fa257",
+        "gpuiapp/tasks.v": "796fe2be3a3d0f788ced0422f5b57c7ba7caa43fd94a3c3fd1cbd543f3da1259",
+        "gpuiapp/types.v": "01c31d907cc3a1de02127afbbad67c91fc9f3aeb687d62f684e424d0885b9884",
+        "gpuiapp/windows.v": "2570baf048f1350e09dafa2cbd26bbefd901275047deac1c451e04d8cbee4db1",
+        "collabrpc/channels.v": "4d9bfefdb704b9bd26ac93a93364b70d731ce881c6a5ce0b3aea53bdf4cab1a6",
+        "collabrpc/cleanup.v": "0cc4268d3018d9eb91780f1b537f74480c002b0ab9a5a2bb30ea0c74d197ed3a",
+        "collabrpc/contacts.v": "fa89b21eca7cc3650dacdd86f01219408b0dd7188f52a7343c28842b73db6f8f",
+        "collabrpc/forwarding.v": "7338e1f74b66a2b6fb275140627d74745db46cbd1f7ddcfb8acd5a016bfe538c",
+        "collabrpc/models.v": "2db850288470839fb3481b98d9946a9893a879c82c252482d5b54ac72dfb26df",
+        "collabrpc/notifications.v": "54f62ace7a1c41def644ec37bacc847a54cc01f2295085fe14fdaa996b049adb",
+        "collabrpc/ownership.v": "87b0d6ef526cbee680100ce562dd1dfe365e3cc78220e17e5e0424c3b2aaf2e0",
+        "collabrpc/projects.v": "b9ec612b1734b706faa5f27954c71bf3c305d96d32c83d69e5574b33616d269a",
+        "collabrpc/registrations.v": "269b5e1d94b82f470252e7030be8c9545f4baa1639b980329690810a4320386c",
+        "collabrpc/regression_test.v": "4368d36e5874c700c0ac740486483d5aa98d33333a5ea68c45597aa47fbd99bf",
+        "collabrpc/rooms.v": "6f4dec5ff3c6feff59c3f32e4bd937b4b7588d34e2cfb2ef2e2d520fbd014030",
+        "collabrpc/server.v": "60f12913e4d5f8c3b7e851a499ae1bd57ac3601f862e001d7dedf51c9c1bc383",
+        "collabrpc/source_comments.v": "6160e81c53c75117a90e1ff243384720260df61107eb19771cfb5033b24321c5",
+        "collabrpc/websocket.v": "6a39515243509d987835cb0812ffe4d8e6c6a7b039ddd9715adecac9fb0abb83",
+        "gpuiplatform/atlas.v": "c67ed67d2bfcddae35e4b6f7d7e05ceeaa35e4509dba928005edd10359c5190d",
+        "gpuiplatform/clipboard.v": "5f5d5a76aca030a2f3720827fa4e3b851a11d288512f8e0d3940fa5e21636e79",
+        "gpuiplatform/core.v": "d220ac7d9585c3f5a7e1d43274a98122773274c2cb9e812ae9c762f6a4c18153",
+        "gpuiplatform/default_logic.v": "148abc62bc3ccbc03c66245f45bff5b5b4d97b90b5f53c4b949d5cf256b6987a",
+        "gpuiplatform/defaults.v": "341e848496ec8bfb3482281d280729a7b65c9800f48c1bc9997bb7118e34bb2d",
+        "gpuiplatform/enums.v": "4a475291ec04b8a0bd4680abf0b2867230d031c2f05fc4e0c88a47446ebbd6d1",
+        "gpuiplatform/environment.v": "947c6045a286d5be5bf8aabdc37ef3be936a632ac2907cde9152757a6498a6c4",
+        "gpuiplatform/environment_windows.c.v": "380501b5f45af0d9989355eb33b1f295fdefb4bb0b55e2a2db3dfa45a9d1e6dd",
+        "gpuiplatform/hash_contract_test.v": "79e878f0dc63f107ce1d10bb3919659ecc769a9c4b1f0143bc1c101b7f60bb12",
+        "gpuiplatform/hashes.v": "da3f90c6121dfa74c9065ba5053f670f810e3e33008ad30b21ba4f88d7549817",
+        "gpuiplatform/images.v": "fd78df16866aa14a221414db23ddb8cda1c12cdff1ba5e12128e0537eab4abb5",
+        "gpuiplatform/input.v": "ed2f63f2e2a2071d3c80fc845859d5e2a8e85afed70f7e4144e9b4ab78dbc526",
+        "gpuiplatform/native_contracts.v": "ed1d2fec540e88aa5c90e269522d183e464d6c0062c3ffa88de735fc5d7f0b8a",
+        "gpuiplatform/native_types.v": "29ccb6fba37b19eeacb9d58ec7aa00f5407b5497c8e0d2db399b0823c108a7d2",
+        "gpuiplatform/ownership.v": "0a80e962145f52bcd3c8ff70ae000079298710f5ef54b0cd21e8cc53ce1e80cb",
+        "gpuiplatform/platform_regression_test.v": "d456d9dc0da22492b4139f4a67432e351438c7bfda790dabf0a93f314c1f061d",
+        "gpuiplatform/source_comments.v": "e74f00e9bb679a67033a78e3a98a2197eda9a4ec4cfebf4bcdec4c8c0e9a8a85",
+        "gpuiplatform/text.v": "35147e6898eec55bf078623096386a0bbdf8ee6e4b08ab24e7b695fa606139d5",
+        "gpuiplatform/types.v": "47d24f030bf1a5b7bf2dbe528996c3e274dbf20fd63ce19ef819661c01e88145"
+      },
+      "completed_utc": "2026-12-01T00:37:43.171765+00:00",
+      "log_evidence": {
+        "path": "build/ranks_57_59_61/full_native_build.log",
+        "sha256": "a144a75fff4c165956ba4430a09749cdb16d68326f84083812fd8f1baa2271d2",
+        "bytes": 2842
+      },
+      "component_completion": {
+        "status": "satisfied_by_executed_components",
+        "original_wrapper_passed": false,
+        "original_wrapper_exit_code": 1,
+        "environment_failure": {
+          "kind": "ENOSPC",
+          "stage": "combined_example_c_build_directory",
+          "diagnostic": "failed to create C build directory /workspace/scratch/9992f1ed5982/zed.v/build/ranks_57_59_61/.example.v3cc.226.27385657008701.140198834023136: folder: /workspace/scratch/9992f1ed5982/zed.v/build/ranks_57_59_61/.example.v3cc.226.27385657008701.140198834023136/, error: No space left on device; code: 28",
+          "original_log": "build/ranks_57_59_61/full_native_build.log",
+          "original_log_sha256": "a144a75fff4c165956ba4430a09749cdb16d68326f84083812fd8f1baa2271d2"
+        },
+        "original_attempt_interval": {
+          "started_utc_inferred_from_duration": "2026-12-01T00:35:39.281765+00:00",
+          "completed_utc": "2026-12-01T00:37:43.171765+00:00"
+        },
+        "native_libraries": [
+          {
+            "module": "gpuiapp",
+            "passed": true,
+            "artifact": {
+              "path": "build/ranks_57_59_61/libgpuiapp.so",
+              "sha256": "640fb509c1dadb7de4e7127c2623c4a4ff6c0338191045208147040f50ead01b",
+              "bytes": 2791488,
+              "defined_module_symbols": 591,
+              "mtime_ns": 1796085385161492144
+            }
+          },
+          {
+            "module": "collabrpc",
+            "passed": true,
+            "artifact": {
+              "path": "build/ranks_57_59_61/libcollabrpc.so",
+              "sha256": "8ef8f8f6efaa0745289b43616b68faa72765acecaed5d5150ce54227134f9658",
+              "bytes": 5292056,
+              "defined_module_symbols": 287,
+              "mtime_ns": 1796085428194419965
+            }
+          },
+          {
+            "module": "gpuiplatform",
+            "passed": true,
+            "artifact": {
+              "path": "build/ranks_57_59_61/libgpuiplatform.so",
+              "sha256": "5cf523b7efbcb06d11207373ffa2453dd61f92e3f7d3b7af34456f1505691354",
+              "bytes": 2146616,
+              "defined_module_symbols": 403,
+              "mtime_ns": 1796085452249934889
+            }
+          }
+        ],
+        "library_completion_basis": "The unchanged set-e script reached the combined example after all three checks and shared-library commands; every library is a native ELF with an mtime inside that attempt and the exact module source snapshot is unchanged.",
+        "example_recovery": {
+          "compile_command": [
+            "/workspace/scratch/9992f1ed5982/zed.v/build/v_serial",
+            "-ownership",
+            "-enable-globals",
+            "-nocache",
+            "-no-parallel",
+            "-path",
+            "/workspace/scratch/9992f1ed5982/zed.v|@vlib|@vmodules",
+            "-o",
+            "build/ranks_57_59_61/example",
+            "examples/ranks_57_59_61"
+          ],
+          "run_command": [
+            "./build/ranks_57_59_61/example"
+          ],
+          "source_sha256": {
+            "gpuiapp/actions.v": "1a7f3d52810d5841d7b786238c0b4936fbc00bc55b61250899c1cf0b4a4e8707",
+            "gpuiapp/application.v": "7dc30279eb7b39ac5daa19c869628d787eee7f07f0fd07e78204e88505af1dad",
+            "gpuiapp/assets.v": "6d929f59b7f38397e19dca01b8ad20fb029e41caae50a376a3757ac4051d4680",
+            "gpuiapp/behavior_test.v": "65585c913e0c123ee0dcc0e6e6743ab9352bcda3b6adec7a69004c100e092d7f",
+            "gpuiapp/callback_ownership.v": "1b668d47b6aa54f6d1ee978f4486f75bcf4193fe8583bf37e91340384bc69908",
+            "gpuiapp/callback_ownership_test.v": "628b4c0cfaaa00b1913a9ed0f84f1d35afd67e723bbe904282ad19eb2fd1e245",
+            "gpuiapp/callbacks.v": "c891d803080aaa272e2308ae3f7b2da26489ebbebb60050cf2b78d8d18254665",
+            "gpuiapp/derived.v": "2d3a6e8a5a86d1309e9a8ed1301d449e9ff00518cabbf548e85f326f1d22a416",
+            "gpuiapp/displays.v": "d9833e5a9fb2b3bb6347ab8a89fe1169de73f588705a40e26e3351e3e4cf2994",
+            "gpuiapp/drag.v": "23e2883e5c52848154ccdebf14d20348be40d9c5730127ba18027066d3dd0b7f",
+            "gpuiapp/effects.v": "72cf63fdcb5a1c5fd92bfc293a8e0191adb0a12943846860fea95e529a39763a",
+            "gpuiapp/entities.v": "debb00ac4103630e2fd9d3006fe0cd31ed94a7e347a688c933ce29e38b02c569",
+            "gpuiapp/globals.v": "259c5f3800a0ce35869b927ec15e35064d9ac12a31c4af576328f3e7916bcd53",
+            "gpuiapp/missing_glyphs.v": "3c4a3d1cfcc3773fda0d892688c343564ef5bb4bc59640abcc6b1b2d72cd0d40",
+            "gpuiapp/native_adapters.v": "ba47c406cd251d1d551d49c34c76c9efaa7518f3d32f96540dd4a6df6bec049f",
+            "gpuiapp/ownership.v": "61a94143b391903ea6eaff8fa749364a63a0b7adeefbf0bfae947aed25791e97",
+            "gpuiapp/platform_host.v": "8d0e88a4093fb0fd2ba3e85907cc5d63dad057a1082e29c0b5e1a44df9fb4a89",
+            "gpuiapp/scoped.v": "a415c7ce9563e75eb48d1f4239c7163be5247d93f82e3fed41b9911bf234aef5",
+            "gpuiapp/source_comments.v": "8532567ed6706ffb01c73636d48862402ee514a9ace4777f1c99699241334cfd",
+            "gpuiapp/tabs.v": "e3ec6e803a6f820684e680f26284088df9ce9ff66f02a415405b6f24c69fa257",
+            "gpuiapp/tasks.v": "796fe2be3a3d0f788ced0422f5b57c7ba7caa43fd94a3c3fd1cbd543f3da1259",
+            "gpuiapp/types.v": "01c31d907cc3a1de02127afbbad67c91fc9f3aeb687d62f684e424d0885b9884",
+            "gpuiapp/windows.v": "2570baf048f1350e09dafa2cbd26bbefd901275047deac1c451e04d8cbee4db1",
+            "collabrpc/channels.v": "4d9bfefdb704b9bd26ac93a93364b70d731ce881c6a5ce0b3aea53bdf4cab1a6",
+            "collabrpc/cleanup.v": "0cc4268d3018d9eb91780f1b537f74480c002b0ab9a5a2bb30ea0c74d197ed3a",
+            "collabrpc/contacts.v": "fa89b21eca7cc3650dacdd86f01219408b0dd7188f52a7343c28842b73db6f8f",
+            "collabrpc/forwarding.v": "7338e1f74b66a2b6fb275140627d74745db46cbd1f7ddcfb8acd5a016bfe538c",
+            "collabrpc/models.v": "2db850288470839fb3481b98d9946a9893a879c82c252482d5b54ac72dfb26df",
+            "collabrpc/notifications.v": "54f62ace7a1c41def644ec37bacc847a54cc01f2295085fe14fdaa996b049adb",
+            "collabrpc/ownership.v": "87b0d6ef526cbee680100ce562dd1dfe365e3cc78220e17e5e0424c3b2aaf2e0",
+            "collabrpc/projects.v": "b9ec612b1734b706faa5f27954c71bf3c305d96d32c83d69e5574b33616d269a",
+            "collabrpc/registrations.v": "269b5e1d94b82f470252e7030be8c9545f4baa1639b980329690810a4320386c",
+            "collabrpc/regression_test.v": "4368d36e5874c700c0ac740486483d5aa98d33333a5ea68c45597aa47fbd99bf",
+            "collabrpc/rooms.v": "6f4dec5ff3c6feff59c3f32e4bd937b4b7588d34e2cfb2ef2e2d520fbd014030",
+            "collabrpc/server.v": "60f12913e4d5f8c3b7e851a499ae1bd57ac3601f862e001d7dedf51c9c1bc383",
+            "collabrpc/source_comments.v": "6160e81c53c75117a90e1ff243384720260df61107eb19771cfb5033b24321c5",
+            "collabrpc/websocket.v": "6a39515243509d987835cb0812ffe4d8e6c6a7b039ddd9715adecac9fb0abb83",
+            "gpuiplatform/atlas.v": "c67ed67d2bfcddae35e4b6f7d7e05ceeaa35e4509dba928005edd10359c5190d",
+            "gpuiplatform/clipboard.v": "5f5d5a76aca030a2f3720827fa4e3b851a11d288512f8e0d3940fa5e21636e79",
+            "gpuiplatform/core.v": "d220ac7d9585c3f5a7e1d43274a98122773274c2cb9e812ae9c762f6a4c18153",
+            "gpuiplatform/default_logic.v": "148abc62bc3ccbc03c66245f45bff5b5b4d97b90b5f53c4b949d5cf256b6987a",
+            "gpuiplatform/defaults.v": "341e848496ec8bfb3482281d280729a7b65c9800f48c1bc9997bb7118e34bb2d",
+            "gpuiplatform/enums.v": "4a475291ec04b8a0bd4680abf0b2867230d031c2f05fc4e0c88a47446ebbd6d1",
+            "gpuiplatform/environment.v": "947c6045a286d5be5bf8aabdc37ef3be936a632ac2907cde9152757a6498a6c4",
+            "gpuiplatform/environment_windows.c.v": "380501b5f45af0d9989355eb33b1f295fdefb4bb0b55e2a2db3dfa45a9d1e6dd",
+            "gpuiplatform/hash_contract_test.v": "79e878f0dc63f107ce1d10bb3919659ecc769a9c4b1f0143bc1c101b7f60bb12",
+            "gpuiplatform/hashes.v": "da3f90c6121dfa74c9065ba5053f670f810e3e33008ad30b21ba4f88d7549817",
+            "gpuiplatform/images.v": "fd78df16866aa14a221414db23ddb8cda1c12cdff1ba5e12128e0537eab4abb5",
+            "gpuiplatform/input.v": "ed2f63f2e2a2071d3c80fc845859d5e2a8e85afed70f7e4144e9b4ab78dbc526",
+            "gpuiplatform/native_contracts.v": "ed1d2fec540e88aa5c90e269522d183e464d6c0062c3ffa88de735fc5d7f0b8a",
+            "gpuiplatform/native_types.v": "29ccb6fba37b19eeacb9d58ec7aa00f5407b5497c8e0d2db399b0823c108a7d2",
+            "gpuiplatform/ownership.v": "0a80e962145f52bcd3c8ff70ae000079298710f5ef54b0cd21e8cc53ce1e80cb",
+            "gpuiplatform/platform_regression_test.v": "d456d9dc0da22492b4139f4a67432e351438c7bfda790dabf0a93f314c1f061d",
+            "gpuiplatform/source_comments.v": "e74f00e9bb679a67033a78e3a98a2197eda9a4ec4cfebf4bcdec4c8c0e9a8a85",
+            "gpuiplatform/text.v": "35147e6898eec55bf078623096386a0bbdf8ee6e4b08ab24e7b695fa606139d5",
+            "gpuiplatform/types.v": "47d24f030bf1a5b7bf2dbe528996c3e274dbf20fd63ce19ef819661c01e88145"
+          },
+          "started_utc": "2026-12-01T00:41:01.932788+00:00",
+          "compile_exit_code": 0,
+          "run_exit_code": 0,
+          "completed_utc": "2026-12-01T00:41:21.903774+00:00",
+          "log": "build/ranks_57_59_61/combined_recovery.log",
+          "log_sha256": "e7e0ed829d4748b796f46ac50d95285e5dac6dda97ba78bb8e064561ec745577",
+          "binary_sha256": "c7f0e64e0d3a34348e37954b33a4ea6723056ec09fb245b540ea1c8e5ab03f94",
+          "record": "build/ranks_57_59_61/combined_recovery.json",
+          "record_sha256": "e54584793b51ff5316d98e81050969e87d68bbc55a8cead2f00ec28e1d401220",
+          "log_evidence": {
+            "path": "build/ranks_57_59_61/combined_recovery.log",
+            "sha256": "e7e0ed829d4748b796f46ac50d95285e5dac6dda97ba78bb8e064561ec745577",
+            "bytes": 1983
+          },
+          "binary": {
+            "path": "build/ranks_57_59_61/example",
+            "sha256": "c7f0e64e0d3a34348e37954b33a4ea6723056ec09fb245b540ea1c8e5ab03f94",
+            "bytes": 2075564
+          }
+        }
+      }
+    },
+    {
+      "name": "native_regressions",
+      "command": [
+        "bash",
+        "scripts/test_ranks_57_59_61.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 75.67,
+      "log": "build/ranks_57_59_61/native_regressions.log",
+      "log_sha256": "be7ca2174835e34ab5814a128a14293959c04727d98b7de8a2c57e86068e056e",
+      "source_sha256": {
+        "gpuiapp/actions.v": "1a7f3d52810d5841d7b786238c0b4936fbc00bc55b61250899c1cf0b4a4e8707",
+        "gpuiapp/application.v": "7dc30279eb7b39ac5daa19c869628d787eee7f07f0fd07e78204e88505af1dad",
+        "gpuiapp/assets.v": "6d929f59b7f38397e19dca01b8ad20fb029e41caae50a376a3757ac4051d4680",
+        "gpuiapp/behavior_test.v": "65585c913e0c123ee0dcc0e6e6743ab9352bcda3b6adec7a69004c100e092d7f",
+        "gpuiapp/callback_ownership.v": "1b668d47b6aa54f6d1ee978f4486f75bcf4193fe8583bf37e91340384bc69908",
+        "gpuiapp/callback_ownership_test.v": "628b4c0cfaaa00b1913a9ed0f84f1d35afd67e723bbe904282ad19eb2fd1e245",
+        "gpuiapp/callbacks.v": "c891d803080aaa272e2308ae3f7b2da26489ebbebb60050cf2b78d8d18254665",
+        "gpuiapp/derived.v": "2d3a6e8a5a86d1309e9a8ed1301d449e9ff00518cabbf548e85f326f1d22a416",
+        "gpuiapp/displays.v": "d9833e5a9fb2b3bb6347ab8a89fe1169de73f588705a40e26e3351e3e4cf2994",
+        "gpuiapp/drag.v": "23e2883e5c52848154ccdebf14d20348be40d9c5730127ba18027066d3dd0b7f",
+        "gpuiapp/effects.v": "72cf63fdcb5a1c5fd92bfc293a8e0191adb0a12943846860fea95e529a39763a",
+        "gpuiapp/entities.v": "debb00ac4103630e2fd9d3006fe0cd31ed94a7e347a688c933ce29e38b02c569",
+        "gpuiapp/globals.v": "259c5f3800a0ce35869b927ec15e35064d9ac12a31c4af576328f3e7916bcd53",
+        "gpuiapp/missing_glyphs.v": "3c4a3d1cfcc3773fda0d892688c343564ef5bb4bc59640abcc6b1b2d72cd0d40",
+        "gpuiapp/native_adapters.v": "ba47c406cd251d1d551d49c34c76c9efaa7518f3d32f96540dd4a6df6bec049f",
+        "gpuiapp/ownership.v": "61a94143b391903ea6eaff8fa749364a63a0b7adeefbf0bfae947aed25791e97",
+        "gpuiapp/platform_host.v": "8d0e88a4093fb0fd2ba3e85907cc5d63dad057a1082e29c0b5e1a44df9fb4a89",
+        "gpuiapp/scoped.v": "a415c7ce9563e75eb48d1f4239c7163be5247d93f82e3fed41b9911bf234aef5",
+        "gpuiapp/source_comments.v": "8532567ed6706ffb01c73636d48862402ee514a9ace4777f1c99699241334cfd",
+        "gpuiapp/tabs.v": "e3ec6e803a6f820684e680f26284088df9ce9ff66f02a415405b6f24c69fa257",
+        "gpuiapp/tasks.v": "796fe2be3a3d0f788ced0422f5b57c7ba7caa43fd94a3c3fd1cbd543f3da1259",
+        "gpuiapp/types.v": "01c31d907cc3a1de02127afbbad67c91fc9f3aeb687d62f684e424d0885b9884",
+        "gpuiapp/windows.v": "2570baf048f1350e09dafa2cbd26bbefd901275047deac1c451e04d8cbee4db1",
+        "collabrpc/channels.v": "4d9bfefdb704b9bd26ac93a93364b70d731ce881c6a5ce0b3aea53bdf4cab1a6",
+        "collabrpc/cleanup.v": "0cc4268d3018d9eb91780f1b537f74480c002b0ab9a5a2bb30ea0c74d197ed3a",
+        "collabrpc/contacts.v": "fa89b21eca7cc3650dacdd86f01219408b0dd7188f52a7343c28842b73db6f8f",
+        "collabrpc/forwarding.v": "7338e1f74b66a2b6fb275140627d74745db46cbd1f7ddcfb8acd5a016bfe538c",
+        "collabrpc/models.v": "2db850288470839fb3481b98d9946a9893a879c82c252482d5b54ac72dfb26df",
+        "collabrpc/notifications.v": "54f62ace7a1c41def644ec37bacc847a54cc01f2295085fe14fdaa996b049adb",
+        "collabrpc/ownership.v": "87b0d6ef526cbee680100ce562dd1dfe365e3cc78220e17e5e0424c3b2aaf2e0",
+        "collabrpc/projects.v": "b9ec612b1734b706faa5f27954c71bf3c305d96d32c83d69e5574b33616d269a",
+        "collabrpc/registrations.v": "269b5e1d94b82f470252e7030be8c9545f4baa1639b980329690810a4320386c",
+        "collabrpc/regression_test.v": "4368d36e5874c700c0ac740486483d5aa98d33333a5ea68c45597aa47fbd99bf",
+        "collabrpc/rooms.v": "6f4dec5ff3c6feff59c3f32e4bd937b4b7588d34e2cfb2ef2e2d520fbd014030",
+        "collabrpc/server.v": "60f12913e4d5f8c3b7e851a499ae1bd57ac3601f862e001d7dedf51c9c1bc383",
+        "collabrpc/source_comments.v": "6160e81c53c75117a90e1ff243384720260df61107eb19771cfb5033b24321c5",
+        "collabrpc/websocket.v": "6a39515243509d987835cb0812ffe4d8e6c6a7b039ddd9715adecac9fb0abb83",
+        "gpuiplatform/atlas.v": "c67ed67d2bfcddae35e4b6f7d7e05ceeaa35e4509dba928005edd10359c5190d",
+        "gpuiplatform/clipboard.v": "5f5d5a76aca030a2f3720827fa4e3b851a11d288512f8e0d3940fa5e21636e79",
+        "gpuiplatform/core.v": "d220ac7d9585c3f5a7e1d43274a98122773274c2cb9e812ae9c762f6a4c18153",
+        "gpuiplatform/default_logic.v": "148abc62bc3ccbc03c66245f45bff5b5b4d97b90b5f53c4b949d5cf256b6987a",
+        "gpuiplatform/defaults.v": "341e848496ec8bfb3482281d280729a7b65c9800f48c1bc9997bb7118e34bb2d",
+        "gpuiplatform/enums.v": "4a475291ec04b8a0bd4680abf0b2867230d031c2f05fc4e0c88a47446ebbd6d1",
+        "gpuiplatform/environment.v": "947c6045a286d5be5bf8aabdc37ef3be936a632ac2907cde9152757a6498a6c4",
+        "gpuiplatform/environment_windows.c.v": "380501b5f45af0d9989355eb33b1f295fdefb4bb0b55e2a2db3dfa45a9d1e6dd",
+        "gpuiplatform/hash_contract_test.v": "79e878f0dc63f107ce1d10bb3919659ecc769a9c4b1f0143bc1c101b7f60bb12",
+        "gpuiplatform/hashes.v": "da3f90c6121dfa74c9065ba5053f670f810e3e33008ad30b21ba4f88d7549817",
+        "gpuiplatform/images.v": "fd78df16866aa14a221414db23ddb8cda1c12cdff1ba5e12128e0537eab4abb5",
+        "gpuiplatform/input.v": "ed2f63f2e2a2071d3c80fc845859d5e2a8e85afed70f7e4144e9b4ab78dbc526",
+        "gpuiplatform/native_contracts.v": "ed1d2fec540e88aa5c90e269522d183e464d6c0062c3ffa88de735fc5d7f0b8a",
+        "gpuiplatform/native_types.v": "29ccb6fba37b19eeacb9d58ec7aa00f5407b5497c8e0d2db399b0823c108a7d2",
+        "gpuiplatform/ownership.v": "0a80e962145f52bcd3c8ff70ae000079298710f5ef54b0cd21e8cc53ce1e80cb",
+        "gpuiplatform/platform_regression_test.v": "d456d9dc0da22492b4139f4a67432e351438c7bfda790dabf0a93f314c1f061d",
+        "gpuiplatform/source_comments.v": "e74f00e9bb679a67033a78e3a98a2197eda9a4ec4cfebf4bcdec4c8c0e9a8a85",
+        "gpuiplatform/text.v": "35147e6898eec55bf078623096386a0bbdf8ee6e4b08ab24e7b695fa606139d5",
+        "gpuiplatform/types.v": "47d24f030bf1a5b7bf2dbe528996c3e274dbf20fd63ce19ef819661c01e88145"
+      },
+      "completed_utc": "2026-12-01T00:46:28.287893+00:00",
+      "log_evidence": {
+        "path": "build/ranks_57_59_61/native_regressions.log",
+        "sha256": "be7ca2174835e34ab5814a128a14293959c04727d98b7de8a2c57e86068e056e",
+        "bytes": 30110
+      }
+    },
+    {
+      "name": "app_ownership",
+      "command": [
+        "python3",
+        "scripts/check_gpuiapp_ownership.py"
+      ],
+      "exit_code": 0,
+      "seconds": 84.094,
+      "log": "build/ranks_57_59_61/app_ownership.log",
+      "log_sha256": "99f31fad1bd9c5f4ee2a255850a2f1b6e25e1d46e3fed20459eca6f8eb26304c",
+      "source_sha256": {
+        "gpuiapp/actions.v": "1a7f3d52810d5841d7b786238c0b4936fbc00bc55b61250899c1cf0b4a4e8707",
+        "gpuiapp/application.v": "7dc30279eb7b39ac5daa19c869628d787eee7f07f0fd07e78204e88505af1dad",
+        "gpuiapp/assets.v": "6d929f59b7f38397e19dca01b8ad20fb029e41caae50a376a3757ac4051d4680",
+        "gpuiapp/behavior_test.v": "65585c913e0c123ee0dcc0e6e6743ab9352bcda3b6adec7a69004c100e092d7f",
+        "gpuiapp/callback_ownership.v": "1b668d47b6aa54f6d1ee978f4486f75bcf4193fe8583bf37e91340384bc69908",
+        "gpuiapp/callback_ownership_test.v": "628b4c0cfaaa00b1913a9ed0f84f1d35afd67e723bbe904282ad19eb2fd1e245",
+        "gpuiapp/callbacks.v": "c891d803080aaa272e2308ae3f7b2da26489ebbebb60050cf2b78d8d18254665",
+        "gpuiapp/derived.v": "2d3a6e8a5a86d1309e9a8ed1301d449e9ff00518cabbf548e85f326f1d22a416",
+        "gpuiapp/displays.v": "d9833e5a9fb2b3bb6347ab8a89fe1169de73f588705a40e26e3351e3e4cf2994",
+        "gpuiapp/drag.v": "23e2883e5c52848154ccdebf14d20348be40d9c5730127ba18027066d3dd0b7f",
+        "gpuiapp/effects.v": "72cf63fdcb5a1c5fd92bfc293a8e0191adb0a12943846860fea95e529a39763a",
+        "gpuiapp/entities.v": "debb00ac4103630e2fd9d3006fe0cd31ed94a7e347a688c933ce29e38b02c569",
+        "gpuiapp/globals.v": "259c5f3800a0ce35869b927ec15e35064d9ac12a31c4af576328f3e7916bcd53",
+        "gpuiapp/missing_glyphs.v": "3c4a3d1cfcc3773fda0d892688c343564ef5bb4bc59640abcc6b1b2d72cd0d40",
+        "gpuiapp/native_adapters.v": "ba47c406cd251d1d551d49c34c76c9efaa7518f3d32f96540dd4a6df6bec049f",
+        "gpuiapp/ownership.v": "61a94143b391903ea6eaff8fa749364a63a0b7adeefbf0bfae947aed25791e97",
+        "gpuiapp/platform_host.v": "8d0e88a4093fb0fd2ba3e85907cc5d63dad057a1082e29c0b5e1a44df9fb4a89",
+        "gpuiapp/scoped.v": "a415c7ce9563e75eb48d1f4239c7163be5247d93f82e3fed41b9911bf234aef5",
+        "gpuiapp/source_comments.v": "8532567ed6706ffb01c73636d48862402ee514a9ace4777f1c99699241334cfd",
+        "gpuiapp/tabs.v": "e3ec6e803a6f820684e680f26284088df9ce9ff66f02a415405b6f24c69fa257",
+        "gpuiapp/tasks.v": "796fe2be3a3d0f788ced0422f5b57c7ba7caa43fd94a3c3fd1cbd543f3da1259",
+        "gpuiapp/types.v": "01c31d907cc3a1de02127afbbad67c91fc9f3aeb687d62f684e424d0885b9884",
+        "gpuiapp/windows.v": "2570baf048f1350e09dafa2cbd26bbefd901275047deac1c451e04d8cbee4db1",
+        "collabrpc/channels.v": "4d9bfefdb704b9bd26ac93a93364b70d731ce881c6a5ce0b3aea53bdf4cab1a6",
+        "collabrpc/cleanup.v": "0cc4268d3018d9eb91780f1b537f74480c002b0ab9a5a2bb30ea0c74d197ed3a",
+        "collabrpc/contacts.v": "fa89b21eca7cc3650dacdd86f01219408b0dd7188f52a7343c28842b73db6f8f",
+        "collabrpc/forwarding.v": "7338e1f74b66a2b6fb275140627d74745db46cbd1f7ddcfb8acd5a016bfe538c",
+        "collabrpc/models.v": "2db850288470839fb3481b98d9946a9893a879c82c252482d5b54ac72dfb26df",
+        "collabrpc/notifications.v": "54f62ace7a1c41def644ec37bacc847a54cc01f2295085fe14fdaa996b049adb",
+        "collabrpc/ownership.v": "87b0d6ef526cbee680100ce562dd1dfe365e3cc78220e17e5e0424c3b2aaf2e0",
+        "collabrpc/projects.v": "b9ec612b1734b706faa5f27954c71bf3c305d96d32c83d69e5574b33616d269a",
+        "collabrpc/registrations.v": "269b5e1d94b82f470252e7030be8c9545f4baa1639b980329690810a4320386c",
+        "collabrpc/regression_test.v": "4368d36e5874c700c0ac740486483d5aa98d33333a5ea68c45597aa47fbd99bf",
+        "collabrpc/rooms.v": "6f4dec5ff3c6feff59c3f32e4bd937b4b7588d34e2cfb2ef2e2d520fbd014030",
+        "collabrpc/server.v": "60f12913e4d5f8c3b7e851a499ae1bd57ac3601f862e001d7dedf51c9c1bc383",
+        "collabrpc/source_comments.v": "6160e81c53c75117a90e1ff243384720260df61107eb19771cfb5033b24321c5",
+        "collabrpc/websocket.v": "6a39515243509d987835cb0812ffe4d8e6c6a7b039ddd9715adecac9fb0abb83",
+        "gpuiplatform/atlas.v": "c67ed67d2bfcddae35e4b6f7d7e05ceeaa35e4509dba928005edd10359c5190d",
+        "gpuiplatform/clipboard.v": "5f5d5a76aca030a2f3720827fa4e3b851a11d288512f8e0d3940fa5e21636e79",
+        "gpuiplatform/core.v": "d220ac7d9585c3f5a7e1d43274a98122773274c2cb9e812ae9c762f6a4c18153",
+        "gpuiplatform/default_logic.v": "148abc62bc3ccbc03c66245f45bff5b5b4d97b90b5f53c4b949d5cf256b6987a",
+        "gpuiplatform/defaults.v": "341e848496ec8bfb3482281d280729a7b65c9800f48c1bc9997bb7118e34bb2d",
+        "gpuiplatform/enums.v": "4a475291ec04b8a0bd4680abf0b2867230d031c2f05fc4e0c88a47446ebbd6d1",
+        "gpuiplatform/environment.v": "947c6045a286d5be5bf8aabdc37ef3be936a632ac2907cde9152757a6498a6c4",
+        "gpuiplatform/environment_windows.c.v": "380501b5f45af0d9989355eb33b1f295fdefb4bb0b55e2a2db3dfa45a9d1e6dd",
+        "gpuiplatform/hash_contract_test.v": "79e878f0dc63f107ce1d10bb3919659ecc769a9c4b1f0143bc1c101b7f60bb12",
+        "gpuiplatform/hashes.v": "da3f90c6121dfa74c9065ba5053f670f810e3e33008ad30b21ba4f88d7549817",
+        "gpuiplatform/images.v": "fd78df16866aa14a221414db23ddb8cda1c12cdff1ba5e12128e0537eab4abb5",
+        "gpuiplatform/input.v": "ed2f63f2e2a2071d3c80fc845859d5e2a8e85afed70f7e4144e9b4ab78dbc526",
+        "gpuiplatform/native_contracts.v": "ed1d2fec540e88aa5c90e269522d183e464d6c0062c3ffa88de735fc5d7f0b8a",
+        "gpuiplatform/native_types.v": "29ccb6fba37b19eeacb9d58ec7aa00f5407b5497c8e0d2db399b0823c108a7d2",
+        "gpuiplatform/ownership.v": "0a80e962145f52bcd3c8ff70ae000079298710f5ef54b0cd21e8cc53ce1e80cb",
+        "gpuiplatform/platform_regression_test.v": "d456d9dc0da22492b4139f4a67432e351438c7bfda790dabf0a93f314c1f061d",
+        "gpuiplatform/source_comments.v": "e74f00e9bb679a67033a78e3a98a2197eda9a4ec4cfebf4bcdec4c8c0e9a8a85",
+        "gpuiplatform/text.v": "35147e6898eec55bf078623096386a0bbdf8ee6e4b08ab24e7b695fa606139d5",
+        "gpuiplatform/types.v": "47d24f030bf1a5b7bf2dbe528996c3e274dbf20fd63ce19ef819661c01e88145"
+      },
+      "completed_utc": "2026-12-01T00:48:18.599259+00:00",
+      "log_evidence": {
+        "path": "build/ranks_57_59_61/app_ownership.log",
+        "sha256": "99f31fad1bd9c5f4ee2a255850a2f1b6e25e1d46e3fed20459eca6f8eb26304c",
+        "bytes": 506
+      }
+    },
+    {
+      "name": "callback_ownership",
+      "command": [
+        "python3",
+        "scripts/check_gpuiapp_callback_ownership.py"
+      ],
+      "exit_code": 0,
+      "seconds": 61.012,
+      "log": "build/ranks_57_59_61/callback_ownership.log",
+      "log_sha256": "a583bbb4aaacf6a262828383d0f750116c20e1bc561e0567100acc94d0254110",
+      "source_sha256": {
+        "gpuiapp/actions.v": "1a7f3d52810d5841d7b786238c0b4936fbc00bc55b61250899c1cf0b4a4e8707",
+        "gpuiapp/application.v": "7dc30279eb7b39ac5daa19c869628d787eee7f07f0fd07e78204e88505af1dad",
+        "gpuiapp/assets.v": "6d929f59b7f38397e19dca01b8ad20fb029e41caae50a376a3757ac4051d4680",
+        "gpuiapp/behavior_test.v": "65585c913e0c123ee0dcc0e6e6743ab9352bcda3b6adec7a69004c100e092d7f",
+        "gpuiapp/callback_ownership.v": "1b668d47b6aa54f6d1ee978f4486f75bcf4193fe8583bf37e91340384bc69908",
+        "gpuiapp/callback_ownership_test.v": "628b4c0cfaaa00b1913a9ed0f84f1d35afd67e723bbe904282ad19eb2fd1e245",
+        "gpuiapp/callbacks.v": "c891d803080aaa272e2308ae3f7b2da26489ebbebb60050cf2b78d8d18254665",
+        "gpuiapp/derived.v": "2d3a6e8a5a86d1309e9a8ed1301d449e9ff00518cabbf548e85f326f1d22a416",
+        "gpuiapp/displays.v": "d9833e5a9fb2b3bb6347ab8a89fe1169de73f588705a40e26e3351e3e4cf2994",
+        "gpuiapp/drag.v": "23e2883e5c52848154ccdebf14d20348be40d9c5730127ba18027066d3dd0b7f",
+        "gpuiapp/effects.v": "72cf63fdcb5a1c5fd92bfc293a8e0191adb0a12943846860fea95e529a39763a",
+        "gpuiapp/entities.v": "debb00ac4103630e2fd9d3006fe0cd31ed94a7e347a688c933ce29e38b02c569",
+        "gpuiapp/globals.v": "259c5f3800a0ce35869b927ec15e35064d9ac12a31c4af576328f3e7916bcd53",
+        "gpuiapp/missing_glyphs.v": "3c4a3d1cfcc3773fda0d892688c343564ef5bb4bc59640abcc6b1b2d72cd0d40",
+        "gpuiapp/native_adapters.v": "ba47c406cd251d1d551d49c34c76c9efaa7518f3d32f96540dd4a6df6bec049f",
+        "gpuiapp/ownership.v": "61a94143b391903ea6eaff8fa749364a63a0b7adeefbf0bfae947aed25791e97",
+        "gpuiapp/platform_host.v": "8d0e88a4093fb0fd2ba3e85907cc5d63dad057a1082e29c0b5e1a44df9fb4a89",
+        "gpuiapp/scoped.v": "a415c7ce9563e75eb48d1f4239c7163be5247d93f82e3fed41b9911bf234aef5",
+        "gpuiapp/source_comments.v": "8532567ed6706ffb01c73636d48862402ee514a9ace4777f1c99699241334cfd",
+        "gpuiapp/tabs.v": "e3ec6e803a6f820684e680f26284088df9ce9ff66f02a415405b6f24c69fa257",
+        "gpuiapp/tasks.v": "796fe2be3a3d0f788ced0422f5b57c7ba7caa43fd94a3c3fd1cbd543f3da1259",
+        "gpuiapp/types.v": "01c31d907cc3a1de02127afbbad67c91fc9f3aeb687d62f684e424d0885b9884",
+        "gpuiapp/windows.v": "2570baf048f1350e09dafa2cbd26bbefd901275047deac1c451e04d8cbee4db1",
+        "collabrpc/channels.v": "4d9bfefdb704b9bd26ac93a93364b70d731ce881c6a5ce0b3aea53bdf4cab1a6",
+        "collabrpc/cleanup.v": "0cc4268d3018d9eb91780f1b537f74480c002b0ab9a5a2bb30ea0c74d197ed3a",
+        "collabrpc/contacts.v": "fa89b21eca7cc3650dacdd86f01219408b0dd7188f52a7343c28842b73db6f8f",
+        "collabrpc/forwarding.v": "7338e1f74b66a2b6fb275140627d74745db46cbd1f7ddcfb8acd5a016bfe538c",
+        "collabrpc/models.v": "2db850288470839fb3481b98d9946a9893a879c82c252482d5b54ac72dfb26df",
+        "collabrpc/notifications.v": "54f62ace7a1c41def644ec37bacc847a54cc01f2295085fe14fdaa996b049adb",
+        "collabrpc/ownership.v": "87b0d6ef526cbee680100ce562dd1dfe365e3cc78220e17e5e0424c3b2aaf2e0",
+        "collabrpc/projects.v": "b9ec612b1734b706faa5f27954c71bf3c305d96d32c83d69e5574b33616d269a",
+        "collabrpc/registrations.v": "269b5e1d94b82f470252e7030be8c9545f4baa1639b980329690810a4320386c",
+        "collabrpc/regression_test.v": "4368d36e5874c700c0ac740486483d5aa98d33333a5ea68c45597aa47fbd99bf",
+        "collabrpc/rooms.v": "6f4dec5ff3c6feff59c3f32e4bd937b4b7588d34e2cfb2ef2e2d520fbd014030",
+        "collabrpc/server.v": "60f12913e4d5f8c3b7e851a499ae1bd57ac3601f862e001d7dedf51c9c1bc383",
+        "collabrpc/source_comments.v": "6160e81c53c75117a90e1ff243384720260df61107eb19771cfb5033b24321c5",
+        "collabrpc/websocket.v": "6a39515243509d987835cb0812ffe4d8e6c6a7b039ddd9715adecac9fb0abb83",
+        "gpuiplatform/atlas.v": "c67ed67d2bfcddae35e4b6f7d7e05ceeaa35e4509dba928005edd10359c5190d",
+        "gpuiplatform/clipboard.v": "5f5d5a76aca030a2f3720827fa4e3b851a11d288512f8e0d3940fa5e21636e79",
+        "gpuiplatform/core.v": "d220ac7d9585c3f5a7e1d43274a98122773274c2cb9e812ae9c762f6a4c18153",
+        "gpuiplatform/default_logic.v": "148abc62bc3ccbc03c66245f45bff5b5b4d97b90b5f53c4b949d5cf256b6987a",
+        "gpuiplatform/defaults.v": "341e848496ec8bfb3482281d280729a7b65c9800f48c1bc9997bb7118e34bb2d",
+        "gpuiplatform/enums.v": "4a475291ec04b8a0bd4680abf0b2867230d031c2f05fc4e0c88a47446ebbd6d1",
+        "gpuiplatform/environment.v": "947c6045a286d5be5bf8aabdc37ef3be936a632ac2907cde9152757a6498a6c4",
+        "gpuiplatform/environment_windows.c.v": "380501b5f45af0d9989355eb33b1f295fdefb4bb0b55e2a2db3dfa45a9d1e6dd",
+        "gpuiplatform/hash_contract_test.v": "79e878f0dc63f107ce1d10bb3919659ecc769a9c4b1f0143bc1c101b7f60bb12",
+        "gpuiplatform/hashes.v": "da3f90c6121dfa74c9065ba5053f670f810e3e33008ad30b21ba4f88d7549817",
+        "gpuiplatform/images.v": "fd78df16866aa14a221414db23ddb8cda1c12cdff1ba5e12128e0537eab4abb5",
+        "gpuiplatform/input.v": "ed2f63f2e2a2071d3c80fc845859d5e2a8e85afed70f7e4144e9b4ab78dbc526",
+        "gpuiplatform/native_contracts.v": "ed1d2fec540e88aa5c90e269522d183e464d6c0062c3ffa88de735fc5d7f0b8a",
+        "gpuiplatform/native_types.v": "29ccb6fba37b19eeacb9d58ec7aa00f5407b5497c8e0d2db399b0823c108a7d2",
+        "gpuiplatform/ownership.v": "0a80e962145f52bcd3c8ff70ae000079298710f5ef54b0cd21e8cc53ce1e80cb",
+        "gpuiplatform/platform_regression_test.v": "d456d9dc0da22492b4139f4a67432e351438c7bfda790dabf0a93f314c1f061d",
+        "gpuiplatform/source_comments.v": "e74f00e9bb679a67033a78e3a98a2197eda9a4ec4cfebf4bcdec4c8c0e9a8a85",
+        "gpuiplatform/text.v": "35147e6898eec55bf078623096386a0bbdf8ee6e4b08ab24e7b695fa606139d5",
+        "gpuiplatform/types.v": "47d24f030bf1a5b7bf2dbe528996c3e274dbf20fd63ce19ef819661c01e88145"
+      },
+      "completed_utc": "2026-12-01T00:49:49.757699+00:00",
+      "log_evidence": {
+        "path": "build/ranks_57_59_61/callback_ownership.log",
+        "sha256": "a583bbb4aaacf6a262828383d0f750116c20e1bc561e0567100acc94d0254110",
+        "bytes": 602
+      }
+    },
+    {
+      "name": "app_asan",
+      "command": [
+        "bash",
+        "scripts/sanitize_ranks_57_59_61.sh",
+        "gpuiapp"
+      ],
+      "exit_code": 0,
+      "seconds": 38.309,
+      "log": "build/ranks_57_59_61/app_asan.log",
+      "log_sha256": "83b2934e91cb41c2213d399697d58eb90bab7163324716cac3a4feb5b7e54afb",
+      "source_sha256": {
+        "gpuiapp/actions.v": "1a7f3d52810d5841d7b786238c0b4936fbc00bc55b61250899c1cf0b4a4e8707",
+        "gpuiapp/application.v": "7dc30279eb7b39ac5daa19c869628d787eee7f07f0fd07e78204e88505af1dad",
+        "gpuiapp/assets.v": "6d929f59b7f38397e19dca01b8ad20fb029e41caae50a376a3757ac4051d4680",
+        "gpuiapp/behavior_test.v": "65585c913e0c123ee0dcc0e6e6743ab9352bcda3b6adec7a69004c100e092d7f",
+        "gpuiapp/callback_ownership.v": "1b668d47b6aa54f6d1ee978f4486f75bcf4193fe8583bf37e91340384bc69908",
+        "gpuiapp/callback_ownership_test.v": "628b4c0cfaaa00b1913a9ed0f84f1d35afd67e723bbe904282ad19eb2fd1e245",
+        "gpuiapp/callbacks.v": "c891d803080aaa272e2308ae3f7b2da26489ebbebb60050cf2b78d8d18254665",
+        "gpuiapp/derived.v": "2d3a6e8a5a86d1309e9a8ed1301d449e9ff00518cabbf548e85f326f1d22a416",
+        "gpuiapp/displays.v": "d9833e5a9fb2b3bb6347ab8a89fe1169de73f588705a40e26e3351e3e4cf2994",
+        "gpuiapp/drag.v": "23e2883e5c52848154ccdebf14d20348be40d9c5730127ba18027066d3dd0b7f",
+        "gpuiapp/effects.v": "72cf63fdcb5a1c5fd92bfc293a8e0191adb0a12943846860fea95e529a39763a",
+        "gpuiapp/entities.v": "debb00ac4103630e2fd9d3006fe0cd31ed94a7e347a688c933ce29e38b02c569",
+        "gpuiapp/globals.v": "259c5f3800a0ce35869b927ec15e35064d9ac12a31c4af576328f3e7916bcd53",
+        "gpuiapp/missing_glyphs.v": "3c4a3d1cfcc3773fda0d892688c343564ef5bb4bc59640abcc6b1b2d72cd0d40",
+        "gpuiapp/native_adapters.v": "ba47c406cd251d1d551d49c34c76c9efaa7518f3d32f96540dd4a6df6bec049f",
+        "gpuiapp/ownership.v": "61a94143b391903ea6eaff8fa749364a63a0b7adeefbf0bfae947aed25791e97",
+        "gpuiapp/platform_host.v": "8d0e88a4093fb0fd2ba3e85907cc5d63dad057a1082e29c0b5e1a44df9fb4a89",
+        "gpuiapp/scoped.v": "a415c7ce9563e75eb48d1f4239c7163be5247d93f82e3fed41b9911bf234aef5",
+        "gpuiapp/source_comments.v": "8532567ed6706ffb01c73636d48862402ee514a9ace4777f1c99699241334cfd",
+        "gpuiapp/tabs.v": "e3ec6e803a6f820684e680f26284088df9ce9ff66f02a415405b6f24c69fa257",
+        "gpuiapp/tasks.v": "796fe2be3a3d0f788ced0422f5b57c7ba7caa43fd94a3c3fd1cbd543f3da1259",
+        "gpuiapp/types.v": "01c31d907cc3a1de02127afbbad67c91fc9f3aeb687d62f684e424d0885b9884",
+        "gpuiapp/windows.v": "2570baf048f1350e09dafa2cbd26bbefd901275047deac1c451e04d8cbee4db1",
+        "collabrpc/channels.v": "4d9bfefdb704b9bd26ac93a93364b70d731ce881c6a5ce0b3aea53bdf4cab1a6",
+        "collabrpc/cleanup.v": "0cc4268d3018d9eb91780f1b537f74480c002b0ab9a5a2bb30ea0c74d197ed3a",
+        "collabrpc/contacts.v": "fa89b21eca7cc3650dacdd86f01219408b0dd7188f52a7343c28842b73db6f8f",
+        "collabrpc/forwarding.v": "7338e1f74b66a2b6fb275140627d74745db46cbd1f7ddcfb8acd5a016bfe538c",
+        "collabrpc/models.v": "2db850288470839fb3481b98d9946a9893a879c82c252482d5b54ac72dfb26df",
+        "collabrpc/notifications.v": "54f62ace7a1c41def644ec37bacc847a54cc01f2295085fe14fdaa996b049adb",
+        "collabrpc/ownership.v": "87b0d6ef526cbee680100ce562dd1dfe365e3cc78220e17e5e0424c3b2aaf2e0",
+        "collabrpc/projects.v": "b9ec612b1734b706faa5f27954c71bf3c305d96d32c83d69e5574b33616d269a",
+        "collabrpc/registrations.v": "269b5e1d94b82f470252e7030be8c9545f4baa1639b980329690810a4320386c",
+        "collabrpc/regression_test.v": "4368d36e5874c700c0ac740486483d5aa98d33333a5ea68c45597aa47fbd99bf",
+        "collabrpc/rooms.v": "6f4dec5ff3c6feff59c3f32e4bd937b4b7588d34e2cfb2ef2e2d520fbd014030",
+        "collabrpc/server.v": "60f12913e4d5f8c3b7e851a499ae1bd57ac3601f862e001d7dedf51c9c1bc383",
+        "collabrpc/source_comments.v": "6160e81c53c75117a90e1ff243384720260df61107eb19771cfb5033b24321c5",
+        "collabrpc/websocket.v": "6a39515243509d987835cb0812ffe4d8e6c6a7b039ddd9715adecac9fb0abb83",
+        "gpuiplatform/atlas.v": "c67ed67d2bfcddae35e4b6f7d7e05ceeaa35e4509dba928005edd10359c5190d",
+        "gpuiplatform/clipboard.v": "5f5d5a76aca030a2f3720827fa4e3b851a11d288512f8e0d3940fa5e21636e79",
+        "gpuiplatform/core.v": "d220ac7d9585c3f5a7e1d43274a98122773274c2cb9e812ae9c762f6a4c18153",
+        "gpuiplatform/default_logic.v": "148abc62bc3ccbc03c66245f45bff5b5b4d97b90b5f53c4b949d5cf256b6987a",
+        "gpuiplatform/defaults.v": "341e848496ec8bfb3482281d280729a7b65c9800f48c1bc9997bb7118e34bb2d",
+        "gpuiplatform/enums.v": "4a475291ec04b8a0bd4680abf0b2867230d031c2f05fc4e0c88a47446ebbd6d1",
+        "gpuiplatform/environment.v": "947c6045a286d5be5bf8aabdc37ef3be936a632ac2907cde9152757a6498a6c4",
+        "gpuiplatform/environment_windows.c.v": "380501b5f45af0d9989355eb33b1f295fdefb4bb0b55e2a2db3dfa45a9d1e6dd",
+        "gpuiplatform/hash_contract_test.v": "79e878f0dc63f107ce1d10bb3919659ecc769a9c4b1f0143bc1c101b7f60bb12",
+        "gpuiplatform/hashes.v": "da3f90c6121dfa74c9065ba5053f670f810e3e33008ad30b21ba4f88d7549817",
+        "gpuiplatform/images.v": "fd78df16866aa14a221414db23ddb8cda1c12cdff1ba5e12128e0537eab4abb5",
+        "gpuiplatform/input.v": "ed2f63f2e2a2071d3c80fc845859d5e2a8e85afed70f7e4144e9b4ab78dbc526",
+        "gpuiplatform/native_contracts.v": "ed1d2fec540e88aa5c90e269522d183e464d6c0062c3ffa88de735fc5d7f0b8a",
+        "gpuiplatform/native_types.v": "29ccb6fba37b19eeacb9d58ec7aa00f5407b5497c8e0d2db399b0823c108a7d2",
+        "gpuiplatform/ownership.v": "0a80e962145f52bcd3c8ff70ae000079298710f5ef54b0cd21e8cc53ce1e80cb",
+        "gpuiplatform/platform_regression_test.v": "d456d9dc0da22492b4139f4a67432e351438c7bfda790dabf0a93f314c1f061d",
+        "gpuiplatform/source_comments.v": "e74f00e9bb679a67033a78e3a98a2197eda9a4ec4cfebf4bcdec4c8c0e9a8a85",
+        "gpuiplatform/text.v": "35147e6898eec55bf078623096386a0bbdf8ee6e4b08ab24e7b695fa606139d5",
+        "gpuiplatform/types.v": "47d24f030bf1a5b7bf2dbe528996c3e274dbf20fd63ce19ef819661c01e88145"
+      },
+      "completed_utc": "2026-12-01T00:51:09.374104+00:00",
+      "log_evidence": {
+        "path": "build/ranks_57_59_61/app_asan.log",
+        "sha256": "83b2934e91cb41c2213d399697d58eb90bab7163324716cac3a4feb5b7e54afb",
+        "bytes": 6238
+      }
+    }
+  ],
+  "source_audits": {
+    "exact_source": {
+      "passed": true,
+      "command": "python3 scripts/audit_ranks_57_59_61.py ../upstream",
+      "rechecked_by_writer": "audit.audit(upstream)",
+      "log_evidence": {
+        "path": "build/ranks_57_59_61/source_audit.log",
+        "sha256": "87eb35249e0afb27c5c8d92a335e4c603fe0e0e0eb188d5f02afd343f05a52a0",
+        "bytes": 1092
+      },
+      "output": "rank 57: 43 macros, 156 closures, 12 derives and 4 async blocks mapped\ngpuiapp: 266 production function mappings present; 3 test helpers excluded.\ngpuiapp: all 585 source comments, test exclusions and 43 macro mappings preserved.\nrank 57: exact source, 266 bodies, 0 declarations and 585 comments agree\nrank 59: 80 macros, 81 closures, 4 derives and 11 async blocks mapped\nrank 59: all 176 ordered RPC registrations and dispatch targets agree (141 requests, 33 messages, 2 streams)\ncollabrpc: 134 production function mappings and 2 interface declarations present; 2 test helpers excluded.\ncollabrpc: all 112 source comments, test exclusions and 80 macro mappings preserved.\nrank 59: exact source, 134 bodies, 2 declarations and 112 comments agree\nrank 61: 21 macros, 32 closures, 57 derives and 0 async blocks mapped\ngpuiplatform: 261 production function mappings and 136 interface declarations present; 4 test helpers excluded.\ngpuiplatform: all 897 source comments, test exclusions and 21 macro mappings preserved.\nrank 61: exact source, 261 bodies, 136 declarations and 897 comments agree\n"
+    },
+    "translation_inventory": {
+      "passed": true,
+      "command": "python3 scripts/check_translation.py",
+      "exit_code": 0,
+      "rechecked_by_writer": true,
+      "log_evidence": {
+        "path": "build/ranks_57_59_61/translation_check.log",
+        "sha256": "4f1524fe94aed3e72022874185dca211902e47757d6f112cb6d495b4b852aabe",
+        "bytes": 10194
+      },
+      "scope": "Repository mapping/comment consistency only; no whole-repository native build claim."
+    },
+    "limit": "Source inventories and mapped symbols establish recorded coverage, not proof of behavioral equivalence."
+  },
+  "sanitizer": {
+    "passed": true,
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-g",
+      "-cflags",
+      "-fsanitize=address -fno-omit-frame-pointer -fno-pie",
+      "-ldflags",
+      "-fsanitize=address -no-pie"
+    ],
+    "runtime_options": "detect_leaks=0:halt_on_error=1",
+    "leak_detection": false,
+    "scope": "Focused default-feature native test suites; invalid accesses/frees and runtime ownership diagnostics. Examples and the profiler repeat were not sanitized. This is not a whole-program leak audit."
+  },
+  "script_sha256": {
+    "scripts/audit_ranks_57_59_61.py": "cccafe232c9e8c94b06ade6da9dd60003381dcc18f2e05d05d5710fd2b24257f",
+    "scripts/build_ranks_57_59_61.sh": "732033be9d6d94c80a280cbf7d62001195ee097de4c8356b14888df66559dcea",
+    "scripts/check_collabrpc_ownership.py": "b8dd4266ae25ad81655ff99984540fe597c70ae8098c14c6d1fb36511e59b3ed",
+    "scripts/check_gpuiapp_callback_ownership.py": "530a07349a38ad7137023a254d672f5d5abc65ca6338a31fbc93dc91e13e83f0",
+    "scripts/check_gpuiapp_ownership.py": "f980e3f601c25adf1ff960ef5be70747fab02a3a08d56bba35073f266e888f90",
+    "scripts/check_gpuiplatform_ownership.py": "ac6e2f3c05c50c0a35fe8280ed3026bd824ed723ac387daddb874c58cc6447c0",
+    "scripts/check_translation.py": "203c7a8800b700f27ff682d9be29bb498c4066836b000aef2914ab4b1d71b5c6",
+    "scripts/record_collab_rpc_translation.py": "e720f52bafc2eadc435e67f74bb1422c3534b347d7547e10d2b67983373deb81",
+    "scripts/record_gpui_app_translation.py": "a248a8de319f14b0446e1553f64dc33a30b99230590485c762bafc27a037113f",
+    "scripts/record_gpui_platform_translation.py": "7d28af5deec87842e8c67abfcef9332149bb71eab160b0ca8e8abf96d40b3f90",
+    "scripts/sanitize_ranks_57_59_61.sh": "b865e974d685885d89e081e53198ffe83136ef29cd94eea48ee48f6eb682f18b",
+    "scripts/source_inventory.py": "6197e0c9683c6448f624bd48378a3b8b1d832e676723da8aa87f99887e872798",
+    "scripts/test_collabrpc.sh": "a4a70a8c079e039c51b3706c0e3fce5b57ef7fec0b741a91e2679d3f9d054e22",
+    "scripts/test_gpuiapp.sh": "e0614f35061a22b3e846dd2eff7817e385e5c52be5952f0bd2ff93bbd5b21dd6",
+    "scripts/test_gpuiapp_callbacks.sh": "a60e5949897e2b89a38fa184eb98637c7819180af55a632fd1a681db1b913c2c",
+    "scripts/test_gpuiplatform.sh": "87354be37cd4e30a02bdfa46b3436c867275894cd798719b0cf01590fe6317b3",
+    "scripts/test_ranks_57_59_61.sh": "5250b3c20cfd73e3adf00979cd609ff165e18ae2f5f8b1d771267b634c13bbdd"
+  },
+  "prepared_inputs_sha256": {
+    "build/ranks_57_59_61/run_final.py": "9fc9921a5a268d55b56256f661deef8399ce03d8d050757de21c261d3671c952",
+    "build/v_serial": "0c3bf6688f85997872587b560c13cbb429b4ed8e2bf6d53cc4a6bd7f94857e27",
+    "docs/collab_rpc_comment_preservation.json": "5a893927ed65824fe8b93418b971487927566428d1f9a58ce0c07f08c0051ce8",
+    "docs/collab_rpc_source_inventory.json": "1dddfd4279e5353cec5bfe17c8d33069943f06ae1ea7c53b87e8badf28dc8316",
+    "docs/collab_rpc_translation_map.json": "aaf1d3d208dd88d37d3d5dfaa68e2aa702a82306f08116ec9fdc12bf2eecf929",
+    "docs/collab_rpc_upstream.json": "78c92a7e55f9f309ccb6a1eeff1deb96060f9f18770ec1d113d5058ebf41b45f",
+    "docs/gpui_app_comment_preservation.json": "40162d5a426d7c2f7d8bfa19bf34c70c4ceccb5954f456529c6f151048ab8736",
+    "docs/gpui_app_source_inventory.json": "da6058517580e982df33c0f37d007fb74bc21e74972e6553522a789057ba0312",
+    "docs/gpui_app_translation_map.json": "a4b048078d35508c2e3db7cf257601a9d4b8d8ee73cafa995516ba4f1c052ba0",
+    "docs/gpui_app_upstream.json": "88c378c3006f72b5a0daaf55dea6a0d2c718f9529a65007b60cf58950596d380",
+    "docs/gpui_platform_comment_preservation.json": "856597ee8f8c95dd21728fe5d6677d8878439ccd6c485fd960f4dae0acfaa4c4",
+    "docs/gpui_platform_source_inventory.json": "4bfee6d4d632da935c1745211cb366874e4643daea6f830f6538eb6677ab7946",
+    "docs/gpui_platform_translation_map.json": "127b7a2580a55800b582fd880c5952df42c9d951edbdac02bc2cb67fcc23c0ff",
+    "docs/gpui_platform_upstream.json": "871d13deece705df134693040d75a7f9608d634bafd3959afe9cc3e5010da638",
+    "docs/ranks_57_59_61_toolchain.json": "c01e6f85e8f69f762cf8a7fdffefb0b43262d748910b93409e206611de891eeb",
+    "examples/collabrpc/main.v": "ec494090112dd026cdd2f0622aee00223b3b34932f60cdc301d973e3cdee11c8",
+    "examples/gpuiapp/main.v": "09841d6287917fe0464fbd1900f26d78206ced55d90bc009de8869c22917ee5f",
+    "examples/gpuiapp_callbacks/main.v": "61275f4b41d9bd93033adfae5ace5bef6a62a01627f104ffa3c11fb97bac35dc",
+    "examples/gpuiplatform/main.v": "d2aeb4373c822b01c9dcfdff68bd0a6755a5d31b0f66697e7c89c9c6f1521fa7",
+    "examples/ranks_57_59_61/main.v": "c004a89aaf1d58e05cbf16ad968a53fdd8880e2938434c19ee7a15389ee6ad00",
+    "scripts/audit_ranks_57_59_61.py": "cccafe232c9e8c94b06ade6da9dd60003381dcc18f2e05d05d5710fd2b24257f",
+    "scripts/build_ranks_57_59_61.sh": "732033be9d6d94c80a280cbf7d62001195ee097de4c8356b14888df66559dcea",
+    "scripts/check_collabrpc_ownership.py": "b8dd4266ae25ad81655ff99984540fe597c70ae8098c14c6d1fb36511e59b3ed",
+    "scripts/check_gpuiapp_callback_ownership.py": "530a07349a38ad7137023a254d672f5d5abc65ca6338a31fbc93dc91e13e83f0",
+    "scripts/check_gpuiapp_ownership.py": "f980e3f601c25adf1ff960ef5be70747fab02a3a08d56bba35073f266e888f90",
+    "scripts/check_gpuiplatform_ownership.py": "ac6e2f3c05c50c0a35fe8280ed3026bd824ed723ac387daddb874c58cc6447c0",
+    "scripts/check_translation.py": "203c7a8800b700f27ff682d9be29bb498c4066836b000aef2914ab4b1d71b5c6",
+    "scripts/record_collab_rpc_translation.py": "e720f52bafc2eadc435e67f74bb1422c3534b347d7547e10d2b67983373deb81",
+    "scripts/record_gpui_app_translation.py": "a248a8de319f14b0446e1553f64dc33a30b99230590485c762bafc27a037113f",
+    "scripts/record_gpui_platform_translation.py": "7d28af5deec87842e8c67abfcef9332149bb71eab160b0ca8e8abf96d40b3f90",
+    "scripts/sanitize_ranks_57_59_61.sh": "b865e974d685885d89e081e53198ffe83136ef29cd94eea48ee48f6eb682f18b",
+    "scripts/source_inventory.py": "6197e0c9683c6448f624bd48378a3b8b1d832e676723da8aa87f99887e872798",
+    "scripts/test_collabrpc.sh": "a4a70a8c079e039c51b3706c0e3fce5b57ef7fec0b741a91e2679d3f9d054e22",
+    "scripts/test_gpuiapp.sh": "e0614f35061a22b3e846dd2eff7817e385e5c52be5952f0bd2ff93bbd5b21dd6",
+    "scripts/test_gpuiapp_callbacks.sh": "a60e5949897e2b89a38fa184eb98637c7819180af55a632fd1a681db1b913c2c",
+    "scripts/test_gpuiplatform.sh": "87354be37cd4e30a02bdfa46b3436c867275894cd798719b0cf01590fe6317b3",
+    "scripts/test_ranks_57_59_61.sh": "5250b3c20cfd73e3adf00979cd609ff165e18ae2f5f8b1d771267b634c13bbdd",
+    "v.mod": "038d16a5b2f9a0eb62bd6446b3aa6200d3f6fe66dfbcb9dc8bfe068d1eaecac7"
+  },
+  "root_evidence_sha256": {
+    "build/ranks_57_59_61/final_gate_results.json": "60a7b9202c86a20b99f473b64c230a62f90f2adc56800ad945f1c5f69623a141",
+    "build/ranks_57_59_61/root_results.json": "a0ada1e4451d395d163abd662c9520101dc0e5750d604822dcc45c366ac7343b",
+    "build/ranks_57_59_61/combined_recovery.json": "e54584793b51ff5316d98e81050969e87d68bbc55a8cead2f00ec28e1d401220"
+  },
+  "validation_writer": {
+    "path": "build/ranks_57_59_61/write_validation.py",
+    "sha256": "b123cc2f411cbf5f3623860132a0b2fec48c0225b13b77c2adb30dadf8a8136f",
+    "compilers_invoked": false,
+    "source_audits_rechecked": true
+  },
+  "limits": [
+    "The final native build checks the three requested modules and their selected Linux code. Generic bodies compile when instantiated by actual uses; uninstantiated generic cases and other OS/feature configurations are not claimed.",
+    "The exact-source audit proves inventory/comment/site coverage and resolved mapping targets, not semantic equivalence by itself.",
+    "Native GUI/rendering, operating-system services, database/network transports, codecs, external assets and sibling modules remain documented typed adapters. Deterministic fixtures do not establish a running complete Zed editor.",
+    "The pinned ownership compiler accepts some escaping interior references and hides borrowed provenance inside arbitrary closure/interface environments. Scoped inspectors, closed result/capture types and named owning copies replace those unsupported boundaries.",
+    "Static dispatch and native release conversion use a narrow explicit unsafe contract requiring noncapturing function pointers. Ownership moves of captures and resources occur outside those blocks. Unsafe-call API negatives use -W where the compiler otherwise reports only a warning.",
+    "Owning AppRef/AppRefMut guards deliberately retain the allocation after the original AppCell moves or drops. Native lifetime assertions exercise cleanup, but no general Rust Send/Sync or complete lifetime-checker equivalence is claimed.",
+    "Ordinary helper functions and explicit owning slots work around demonstrated method, partial-move and conditional cleanup gaps without patching the compiler. Release-count assertions are targeted and are not a complete program allocation total.",
+    "AddressSanitizer leak detection is disabled. Its native Linux default-feature suites check invalid access/free behavior; other platforms, external hosts, and the profiler repeat have no sanitizer claim here."
+  ],
+  "integration_reconciliation": {
+    "validated_base_commit": "03153be22f64c96b4c461b56af874e8ee8b5efa0",
+    "publication_parent_commit": "7a64b3f420e0a46250caa002dfcd46f695371490",
+    "reconciled_utc": "2026-12-01T01:03:57.116926+00:00",
+    "reason": "Preserve the independently published rank 82, 84 and 86 translations before publishing this batch.",
+    "validated_module_test_example_files_compared": 61,
+    "changed_validated_source_files": [],
+    "changed_batch_dependencies": [],
+    "integration_files": [
+      "README.md",
+      "v.mod",
+      "scripts/check_translation.py"
+    ],
+    "integration_file_sha256": {
+      "README.md": "7056c9c68a303abac84baafb4ea83ba9aad32222d88fdabe592a9977a518fa69",
+      "v.mod": "91f3cf9e05b6c62aab2cdc195c3bbb6d54eb5293f80ab0bf6c56a6cd5904d167",
+      "scripts/check_translation.py": "026917afb7c4c8b9ed13eba3d17cf5bc3b682443019c9f3b8887394a7734d5f0"
+    },
+    "merged_source_inventory_count": 65,
+    "merged_module_count": 64,
+    "project_version": "0.86.0",
+    "checks": [
+      {
+        "command": [
+          "python3",
+          "scripts/check_translation.py"
+        ],
+        "exit_code": 0,
+        "log": "build/ranks_57_59_61/merged_translation_check.log",
+        "log_sha256": "fa073ee4028b27565f5702d56e46b798bcf54785b4249b8619758200414a2b5b"
+      },
+      {
+        "command": [
+          "python3",
+          "scripts/audit_ranks_57_59_61.py",
+          "../upstream"
+        ],
+        "exit_code": 0,
+        "log": "build/ranks_57_59_61/merged_source_audit.log",
+        "log_sha256": "87eb35249e0afb27c5c8d92a335e4c603fe0e0e0eb188d5f02afd343f05a52a0"
+      }
+    ],
+    "native_evidence_scope": "The recorded native runs retain their original validated base and input hashes. All 61 module, test and example sources and their dependencies are unchanged by this reconciliation; only repository metadata and the inventory-check registrations changed."
+  }
+}

@@ -1,0 +1,11 @@
+module main
+import gpuiplatform
+struct BorrowedCapture {value &string}
+fn dispatch(mut _ gpuiplatform.CallbackCapture,_ gpuiplatform.Unit)gpuiplatform.Unit{return gpuiplatform.Unit{}}
+fn escape() gpuiplatform.OnceCallback {
+ local:='borrowed'.to_owned()
+ capture:=BorrowedCapture{value:&local}
+ dispatch:=unsafe {gpuiplatform.static_dispatch[gpuiplatform.Unit,gpuiplatform.Unit](dispatch)}
+ return gpuiplatform.once_callback(capture,dispatch) // rejected here
+}
+fn main(){gpuiplatform.run_once(escape())}

@@ -1,0 +1,8 @@
+module main
+import collabrpc
+fn main() {
+ host:=collabrpc.new_host(collabrpc.Services{})
+ value:=collabrpc.ResponseStream{host:host.clone(),token:9,response_type:'Ack'}
+ collabrpc.close_response_stream(value)
+ println(value.token) // rejected here
+}
