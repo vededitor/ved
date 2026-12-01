@@ -1,0 +1,138 @@
+{
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "fff6f55ff3f2ce6a2741ebe0ee297431eea21d4531e699a9faa193c0e73f92be",
+  "production_scope": {
+    "functions": 108,
+    "comments": 77,
+    "macros": 137,
+    "closures": 110,
+    "derives": 2,
+    "async_blocks": 13,
+    "last_line": 3023
+  },
+  "all_production_compile": {
+    "exit_code": 0,
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "binary": "build/libpythonlang.so",
+    "sha256": "ca51cd7fa1bca07d949e454046c1f9f0ff4e792c67e573831d16d885467bb2ef"
+  },
+  "behavior": {
+    "test_functions": 18,
+    "exit_code": 0,
+    "binary": "build/pythonlang/behavior",
+    "sha256": "453f43a9fc9f92efc983b853129f5cf9df0ebef7de2a0df6ba66e7d3729ca8c0",
+    "runtime_diagnostics": false
+  },
+  "address_sanitizer": {
+    "exit_code": 0,
+    "binary": "build/sanitizers/pythonlang_behavior_test",
+    "sha256": "a9f6684ba83c50f417d8fbc7611f3325186c078a9407ea97bc46c1df69407245",
+    "flags": [
+      "-ownership",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-g",
+      "-fsanitize=address",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-no-pie"
+    ],
+    "detect_leaks": false,
+    "runtime_diagnostics": false
+  },
+  "ownership_controls": {
+    "record": "docs/python_ownership_validation.json",
+    "negative_fixtures": 7,
+    "positive_control": true,
+    "positive_binary_sha256": "48a7442d2e6bad201c065e86fd3fc2f7d4caf677844310ca93bdf4d250b47d2d"
+  },
+  "source_files": [
+    {
+      "path": "pythonlang/behavior_test.v",
+      "sha256": "d8b129bcc4abb07afee9da673ca3b249720d9f56da63f4c875f3e5e1f107299b"
+    },
+    {
+      "path": "pythonlang/completions.v",
+      "sha256": "4bca286be32ec1cee0fb699a0285f3f60c859008695f2d74982190dd87318d8e"
+    },
+    {
+      "path": "pythonlang/environment_api.v",
+      "sha256": "7a99ba40afbe63227de0649316983d319963b3f3c3f62ae616c46ddb35d9dd50"
+    },
+    {
+      "path": "pythonlang/environments.v",
+      "sha256": "a8cff077a60cc9e311177c0f2407b3f7633eef7e4284983bb0c2e616e23bc75a"
+    },
+    {
+      "path": "pythonlang/installers.v",
+      "sha256": "6c1f61f7c0c619c9b8cdac72626046fe615773cfeae658434f78c0c1ff417cc2"
+    },
+    {
+      "path": "pythonlang/json.v",
+      "sha256": "716c599022b46868cd30d245cdeea7c00e604d8e22cfc990f76ad5f9ae0ae6ab"
+    },
+    {
+      "path": "pythonlang/ownership.v",
+      "sha256": "eb2dc892d583834eb51130317a7c8b57e3e8e6832e0bf585f6a3803bc0b30a12"
+    },
+    {
+      "path": "pythonlang/paths.v",
+      "sha256": "221a45538ee01a6b3ceb5a59350d3675b156cbcab649c3c6226e5b3046a63ebe"
+    },
+    {
+      "path": "pythonlang/pylsp.v",
+      "sha256": "f2a5ad398fd725bd86eb636b97daba9131d83fe1b52d62d32de5b2107113de99"
+    },
+    {
+      "path": "pythonlang/source_comments.v",
+      "sha256": "4929db8016c3d33330f2f2e75d855f090feee4da090173285c2d29cff4dda66c"
+    },
+    {
+      "path": "pythonlang/tasks.v",
+      "sha256": "a4e524061b575f346092ebc5ab13c407b663c98c983829e0914156e8791bf61e"
+    },
+    {
+      "path": "pythonlang/types.v",
+      "sha256": "bf1fb5dd442bac2d7b3cdd1b33f6c1d9b00c83b4ad6b7432effb621e9dbf2eef"
+    }
+  ],
+  "logs": [
+    {
+      "path": "build/pythonlang_compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/pythonlang/behavior.log",
+      "sha256": "2415380a7ea9fa9e012ac8ab988c99df28c7e0791714f401b9792c9c9c8ea9da"
+    },
+    {
+      "path": "build/sanitizers/pythonlang_behavior_test.log",
+      "sha256": "2415380a7ea9fa9e012ac8ab988c99df28c7e0791714f401b9792c9c9c8ea9da"
+    }
+  ],
+  "limitations": "Native process, network, filesystem, PET, NodeRuntime, GPUI and shell services require the typed Host contracts. Sequential awaits use synchronous native results. EnvironmentApi uses scoped method parameters instead of retained returned aggregate borrows; no unsafe/checker suppression. See python_adapters.md and python_compiler_limitations.md.",
+  "validation_scripts": [
+    {
+      "path": "scripts/test_pythonlang.sh",
+      "sha256": "75d524ec813f1b7676ad394d55a47ee606c3c7c867b6fdf8d28e8b1f01cc3dd3"
+    },
+    {
+      "path": "scripts/check_pythonlang_ownership.sh",
+      "sha256": "a4f1ad499705f64623fddf7107cd35561e3edaea786d884aac85e79f492eee5d"
+    },
+    {
+      "path": "scripts/record_python_translation.py",
+      "sha256": "45bd4798452224d30b2f41e64672b54e0d0813ab25a3056be668a4286e26d96a"
+    }
+  ]
+}

@@ -1,0 +1,817 @@
+{
+  "file": "crates/vim/src/object.rs",
+  "production_last_line": 1944,
+  "functions": [
+    {
+      "rust_owner": "free",
+      "rust_name": "cover_or_next",
+      "source_line": 126,
+      "end_line": 182,
+      "test_only": false,
+      "body_comments": [
+        "// 1) covering -> smallest width",
+        "// 2) next -> closest by start"
+      ]
+    },
+    {
+      "rust_owner": "impl DelimiterRange",
+      "rust_name": "to_display_range",
+      "source_line": 192,
+      "end_line": 202,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "innermost_surrounding_pair",
+      "source_line": 205,
+      "end_line": 214,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "innermost_surrounding_pair_for_text_object",
+      "source_line": 216,
+      "end_line": 222,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "innermost_surrounding_pair_impl",
+      "source_line": 230,
+      "end_line": 273,
+      "test_only": false,
+      "body_comments": [
+        "// `mam` after `mim` changes the form of the current pair;",
+        "// every other exact match expands to the enclosing pair."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_surround_pair_delimiter",
+      "source_line": 275,
+      "end_line": 294,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_mini_delimiters",
+      "source_line": 296,
+      "end_line": 366,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_line_range",
+      "source_line": 368,
+      "end_line": 379,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "get_visible_line_range",
+      "source_line": 381,
+      "end_line": 384,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_quote_delimiter",
+      "source_line": 386,
+      "end_line": 388,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_bracket_delimiter",
+      "source_line": 390,
+      "end_line": 395,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_mini_quotes",
+      "source_line": 397,
+      "end_line": 403,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_mini_brackets",
+      "source_line": 405,
+      "end_line": 411,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "register",
+      "source_line": 455,
+      "end_line": 546,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "object",
+      "source_line": 549,
+      "end_line": 551,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Vim",
+      "rust_name": "object_impl",
+      "source_line": 553,
+      "end_line": 573,
+      "test_only": false,
+      "body_comments": [
+        "// Shouldn't execute a text object in insert mode. Ignoring"
+      ]
+    },
+    {
+      "rust_owner": "impl Object",
+      "rust_name": "is_multiline",
+      "source_line": 577,
+      "end_line": 604,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Object",
+      "rust_name": "always_expands_both_ways",
+      "source_line": 606,
+      "end_line": 633,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Object",
+      "rust_name": "target_visual_mode",
+      "source_line": 635,
+      "end_line": 672,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Object",
+      "rust_name": "range",
+      "source_line": 674,
+      "end_line": 893,
+      "test_only": false,
+      "body_comments": [
+        "// For iw with count > 1, vim includes trailing whitespace",
+        "//change others later",
+        "// Find innermost range directly without collecting all ranges",
+        "// First pass: find innermost enclosing range",
+        "// Fallback: find nearest pair if not inside any quotes",
+        "// Find innermost enclosing bracket range",
+        "// Fallback: find nearest bracket pair if not inside any"
+      ]
+    },
+    {
+      "rust_owner": "impl Object",
+      "rust_name": "expand_selection",
+      "source_line": 895,
+      "end_line": 909,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "in_word",
+      "source_line": 912,
+      "end_line": 970,
+      "test_only": false,
+      "body_comments": [
+        "// Use motion::right so that we consider the character under the cursor when looking for the start",
+        "// Skip whitespace but not punctuation (punctuation is its own word unit)."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "in_subword",
+      "source_line": 972,
+      "end_line": 1025,
+      "test_only": false,
+      "body_comments": [
+        "// Use motion::right so that we consider the character under the cursor when looking for the start"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "surrounding_html_tag",
+      "source_line": 1027,
+      "end_line": 1110,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_tag",
+      "source_line": 1033,
+      "end_line": 1037,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "open_tag",
+      "source_line": 1038,
+      "end_line": 1043,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "close_tag",
+      "source_line": 1044,
+      "end_line": 1049,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "around_word",
+      "source_line": 1112,
+      "end_line": 1148,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "around_subword",
+      "source_line": 1150,
+      "end_line": 1185,
+      "test_only": false,
+      "body_comments": [
+        "// Use motion::right so that we consider the character under the cursor when looking for the start"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "around_containing_word",
+      "source_line": 1187,
+      "end_line": 1215,
+      "test_only": false,
+      "body_comments": [
+        "// For first word on line, trim indentation"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "around_next_word",
+      "source_line": 1217,
+      "end_line": 1269,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "entire_file",
+      "source_line": 1271,
+      "end_line": 1273,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "text_object",
+      "source_line": 1275,
+      "end_line": 1332,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "argument",
+      "source_line": 1334,
+      "end_line": 1465,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "comma_delimited_range_at",
+      "source_line": 1342,
+      "end_line": 1452,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "indent",
+      "source_line": 1467,
+      "end_line": 1517,
+      "test_only": false,
+      "body_comments": [
+        "// Loop backwards until we find a non-blank line with less indent",
+        "// When around is true, include the first line with less indent",
+        "// Loop forwards until we find a non-blank line with less indent",
+        "// When around is true and including below, include this line"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "sentence",
+      "source_line": 1519,
+      "end_line": 1576,
+      "test_only": false,
+      "body_comments": [
+        "// Search backwards for the previous sentence end or current sentence start. Include the character under relative_to",
+        "// Search forward for the end of the current sentence or if we are between sentences, the start of the next one"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_possible_sentence_start",
+      "source_line": 1578,
+      "end_line": 1580,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "is_sentence_end",
+      "source_line": 1585,
+      "end_line": 1610,
+      "test_only": false,
+      "body_comments": [
+        "// We are at a double newline. This position is a sentence end.",
+        "// The next text is not a valid whitespace. This is not a sentence end"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "expand_to_include_whitespace",
+      "source_line": 1612,
+      "end_line": 1654,
+      "test_only": false,
+      "body_comments": [
+        "// Found non whitespace. Quit out."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "paragraph",
+      "source_line": 1656,
+      "end_line": 1714,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "start_of_paragraph",
+      "source_line": 1716,
+      "end_line": 1736,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "end_of_paragraph",
+      "source_line": 1738,
+      "end_line": 1764,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "surrounding_markers",
+      "source_line": 1766,
+      "end_line": 1943,
+      "test_only": false,
+      "body_comments": [
+        "// Adjust selection to remove leading and trailing whitespace for multiline inner brackets"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Selects a word text object.",
+      "line": 51
+    },
+    {
+      "text": "/// Selects a subword text object.",
+      "line": 60
+    },
+    {
+      "text": "/// Selects text at the same indentation level.",
+      "line": 68
+    },
+    {
+      "text": "/// Operates on text within or around parentheses `()`.",
+      "line": 90
+    },
+    {
+      "text": "/// Operates on text within or around square brackets `[]`.",
+      "line": 99
+    },
+    {
+      "text": "/// Operates on text within or around angle brackets `<>`.",
+      "line": 108
+    },
+    {
+      "text": "/// Operates on text within or around curly brackets `{}`.",
+      "line": 117
+    },
+    {
+      "text": "// 1) covering -> smallest width",
+      "line": 165
+    },
+    {
+      "text": "// 2) next -> closest by start",
+      "line": 173
+    },
+    {
+      "text": "/// The innermost pair from the language's bracket queries that surrounds",
+      "line": 205
+    },
+    {
+      "text": "/// `relative_to` and whose delimiters form a known single-character surround",
+      "line": 206
+    },
+    {
+      "text": "/// pair, like Helix's tree-sitter based closest-pair matching. Returns None",
+      "line": 207
+    },
+    {
+      "text": "/// in buffers without bracket queries.",
+      "line": 208
+    },
+    {
+      "text": "// `mam` after `mim` changes the form of the current pair;",
+      "line": 245
+    },
+    {
+      "text": "// every other exact match expands to the enclosing pair.",
+      "line": 246
+    },
+    {
+      "text": "/// Bracket queries can also match multi-character delimiters (e.g. HTML",
+      "line": 275
+    },
+    {
+      "text": "/// element tags), which Helix's pair matching rejects.",
+      "line": 276
+    },
+    {
+      "text": "/// Selects a sentence text object.",
+      "line": 416
+    },
+    {
+      "text": "/// Selects a paragraph text object.",
+      "line": 418
+    },
+    {
+      "text": "/// Selects text within single quotes.",
+      "line": 420
+    },
+    {
+      "text": "/// Selects text within backticks.",
+      "line": 422
+    },
+    {
+      "text": "/// Selects text within the nearest quotes (single or double).",
+      "line": 424
+    },
+    {
+      "text": "/// Selects text within any type of quotes.",
+      "line": 426
+    },
+    {
+      "text": "/// Selects text within double quotes.",
+      "line": 428
+    },
+    {
+      "text": "/// Selects text within vertical bars (pipes).",
+      "line": 430
+    },
+    {
+      "text": "/// Selects text within the nearest brackets.",
+      "line": 432
+    },
+    {
+      "text": "/// Selects text within any type of brackets.",
+      "line": 434
+    },
+    {
+      "text": "/// Selects text within the closest surrounding pair of any type",
+      "line": 436
+    },
+    {
+      "text": "/// (brackets, quotes, backticks, or vertical bars), based on the",
+      "line": 437
+    },
+    {
+      "text": "/// language's bracket queries, like Helix's `m` text object.",
+      "line": 438
+    },
+    {
+      "text": "/// Selects a function argument.",
+      "line": 440
+    },
+    {
+      "text": "/// Selects an HTML/XML tag.",
+      "line": 442
+    },
+    {
+      "text": "/// Selects a method or function.",
+      "line": 444
+    },
+    {
+      "text": "/// Selects a class definition.",
+      "line": 446
+    },
+    {
+      "text": "/// Selects a comment block.",
+      "line": 448
+    },
+    {
+      "text": "/// Selects the entire file.",
+      "line": 450
+    },
+    {
+      "text": "// Shouldn't execute a text object in insert mode. Ignoring",
+      "line": 570
+    },
+    {
+      "text": "// For iw with count > 1, vim includes trailing whitespace",
+      "line": 689
+    },
+    {
+      "text": "//change others later",
+      "line": 707
+    },
+    {
+      "text": "// Find innermost range directly without collecting all ranges",
+      "line": 718
+    },
+    {
+      "text": "// First pass: find innermost enclosing range",
+      "line": 722
+    },
+    {
+      "text": "// Fallback: find nearest pair if not inside any quotes",
+      "line": 749
+    },
+    {
+      "text": "// Find innermost enclosing bracket range",
+      "line": 792
+    },
+    {
+      "text": "// Fallback: find nearest bracket pair if not inside any",
+      "line": 822
+    },
+    {
+      "text": "/// Returns a range that surrounds the word `relative_to` is in.",
+      "line": 912
+    },
+    {
+      "text": "///",
+      "line": 913
+    },
+    {
+      "text": "/// If `relative_to` is at the start of a word, return the word.",
+      "line": 914
+    },
+    {
+      "text": "/// If `relative_to` is between words, return the space between.",
+      "line": 915
+    },
+    {
+      "text": "/// If `times` > 1, extend to include additional words.",
+      "line": 916
+    },
+    {
+      "text": "// Use motion::right so that we consider the character under the cursor when looking for the start",
+      "line": 923
+    },
+    {
+      "text": "// Skip whitespace but not punctuation (punctuation is its own word unit).",
+      "line": 950
+    },
+    {
+      "text": "// Use motion::right so that we consider the character under the cursor when looking for the start",
+      "line": 978
+    },
+    {
+      "text": "/// Returns a range that surrounds the word and following whitespace",
+      "line": 1112
+    },
+    {
+      "text": "/// relative_to is in.",
+      "line": 1113
+    },
+    {
+      "text": "///",
+      "line": 1114
+    },
+    {
+      "text": "/// If `relative_to` is at the start of a word, return the word and following whitespace.",
+      "line": 1115
+    },
+    {
+      "text": "/// If `relative_to` is between words, return the whitespace back and the following word.",
+      "line": 1116
+    },
+    {
+      "text": "///",
+      "line": 1117
+    },
+    {
+      "text": "/// if in word",
+      "line": 1118
+    },
+    {
+      "text": "///   delete that word",
+      "line": 1119
+    },
+    {
+      "text": "///   if there is whitespace following the word, delete that as well",
+      "line": 1120
+    },
+    {
+      "text": "///   otherwise, delete any preceding whitespace",
+      "line": 1121
+    },
+    {
+      "text": "/// otherwise",
+      "line": 1122
+    },
+    {
+      "text": "///   delete whitespace around cursor",
+      "line": 1123
+    },
+    {
+      "text": "///   delete word following the cursor",
+      "line": 1124
+    },
+    {
+      "text": "/// If `times` > 1, extend to include additional words.",
+      "line": 1125
+    },
+    {
+      "text": "// Use motion::right so that we consider the character under the cursor when looking for the start",
+      "line": 1155
+    },
+    {
+      "text": "// For first word on line, trim indentation",
+      "line": 1207
+    },
+    {
+      "text": "// Loop backwards until we find a non-blank line with less indent",
+      "line": 1478
+    },
+    {
+      "text": "// When around is true, include the first line with less indent",
+      "line": 1487
+    },
+    {
+      "text": "// Loop forwards until we find a non-blank line with less indent",
+      "line": 1495
+    },
+    {
+      "text": "// When around is true and including below, include this line",
+      "line": 1505
+    },
+    {
+      "text": "// Search backwards for the previous sentence end or current sentence start. Include the character under relative_to",
+      "line": 1530
+    },
+    {
+      "text": "// Search forward for the end of the current sentence or if we are between sentences, the start of the next one",
+      "line": 1548
+    },
+    {
+      "text": "// We are at a double newline. This position is a sentence end.",
+      "line": 1588
+    },
+    {
+      "text": "// The next text is not a valid whitespace. This is not a sentence end",
+      "line": 1593
+    },
+    {
+      "text": "/// Expands the passed range to include whitespace on one side or the other in a line. Attempts to add the",
+      "line": 1612
+    },
+    {
+      "text": "/// whitespace to the end first and falls back to the start if there was none.",
+      "line": 1613
+    },
+    {
+      "text": "// Found non whitespace. Quit out.",
+      "line": 1634
+    },
+    {
+      "text": "/// If not `around` (i.e. inner), returns a range that surrounds the paragraph",
+      "line": 1656
+    },
+    {
+      "text": "/// where `relative_to` is in. If `around`, principally returns the range ending",
+      "line": 1657
+    },
+    {
+      "text": "/// at the end of the next paragraph.",
+      "line": 1658
+    },
+    {
+      "text": "///",
+      "line": 1659
+    },
+    {
+      "text": "/// Here, the \"paragraph\" is defined as a block of non-blank lines or a block of",
+      "line": 1660
+    },
+    {
+      "text": "/// blank lines. If the paragraph ends with a trailing newline (i.e. not with",
+      "line": 1661
+    },
+    {
+      "text": "/// EOF), the returned range ends at the trailing newline of the paragraph (i.e.",
+      "line": 1662
+    },
+    {
+      "text": "/// the trailing newline is not subject to subsequent operations).",
+      "line": 1663
+    },
+    {
+      "text": "///",
+      "line": 1664
+    },
+    {
+      "text": "/// Edge cases:",
+      "line": 1665
+    },
+    {
+      "text": "/// - If `around` and if the current paragraph is the last paragraph of the",
+      "line": 1666
+    },
+    {
+      "text": "///   file and is blank, then the selection results in an error.",
+      "line": 1667
+    },
+    {
+      "text": "/// - If `around` and if the current paragraph is the last paragraph of the",
+      "line": 1668
+    },
+    {
+      "text": "///   file and is not blank, then the returned range starts at the start of the",
+      "line": 1669
+    },
+    {
+      "text": "///   previous paragraph, if it exists.",
+      "line": 1670
+    },
+    {
+      "text": "/// Returns a position of the start of the current paragraph, where a paragraph",
+      "line": 1716
+    },
+    {
+      "text": "/// is defined as a run of non-blank lines or a run of blank lines.",
+      "line": 1717
+    },
+    {
+      "text": "/// Returns a position of the end of the current paragraph, where a paragraph",
+      "line": 1738
+    },
+    {
+      "text": "/// is defined as a run of non-blank lines or a run of blank lines.",
+      "line": 1739
+    },
+    {
+      "text": "/// The trailing newline is excluded from the paragraph.",
+      "line": 1740
+    },
+    {
+      "text": "// Adjust selection to remove leading and trailing whitespace for multiline inner brackets",
+      "line": 1897
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1944
+    }
+  ],
+  "production_lines": 1944,
+  "production_bytes": 65856,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1945,
+      "end_line": 4113
+    }
+  ]
+}

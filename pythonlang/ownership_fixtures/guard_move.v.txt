@@ -1,0 +1,7 @@
+import pythonlang
+fn release(_ u64) {}
+fn main() {
+ guard := pythonlang.new_cached_binary_guard(pythonlang.new_native(3, release))
+ pythonlang.consume_cached_binary_guard(guard)
+ pythonlang.consume_cached_binary_guard(guard) // expected ownership error
+}

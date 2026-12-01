@@ -1,0 +1,125 @@
+{
+  "compiler_source_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "fff6f55ff3f2ce6a2741ebe0ee297431eea21d4531e699a9faa193c0e73f92be",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/30d844687af5/zed.v|@vlib|@vmodules"
+  ],
+  "production_build": {
+    "flags": [
+      "-no-skip-unused",
+      "-shared",
+      "-cflags",
+      "-pipe"
+    ],
+    "exit_code": 0,
+    "artifact": "build/vim_object/libvimobject.so",
+    "sha256": "015e899e6d4b00f878f665ae703eac17bfb97e71743e741e8f678a25fba2bfd0",
+    "source_function_symbols": 44,
+    "missing_symbols": []
+  },
+  "behavior": {
+    "script": "scripts/test_vim_object.sh",
+    "test_functions": [
+      "test_word_utf8_and_punctuation_units",
+      "test_word_counts_and_whitespace_cross_lines",
+      "test_subword_unicode_case_and_separators",
+      "test_classifier_is_frozen_at_initial_cursor",
+      "test_markers_nesting_multiline_trim_and_empty_body",
+      "test_quotes_escaping_nearest_and_around_whitespace",
+      "test_any_brackets_prefers_smallest_enclosing_range",
+      "test_query_pair_expansion_forms_and_no_query_fallback",
+      "test_mini_brackets_cover_then_next_then_outer",
+      "test_sentence_fillers_spaces_and_double_newlines",
+      "test_paragraph_blank_blocks_and_eof",
+      "test_indent_blank_lines_and_include_below",
+      "test_text_object_inside_falls_back_to_outer_or_first_inner",
+      "test_html_traversal_and_selection_expansion",
+      "test_argument_cursor_siblings_and_comma_ownership",
+      "test_selection_metadata_and_modes",
+      "test_action_registration_modes_comment_and_count",
+      "test_missing_adapter_is_not_success",
+      "test_owned_clone_and_derived_contracts",
+      "test_excerpt_mapping_and_utf8_query_boundary"
+    ],
+    "count": 20,
+    "exit_code": 0,
+    "artifact": "build/vim_object/behavior",
+    "sha256": "e8d03944c3ced84e8d9981fe5cb5f5b54e97b3ccf1fb8cdf7e4140edd098caba",
+    "runtime_log": "build/vim_object/behavior.log",
+    "runtime_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime_diagnostics_rejected": true,
+    "script_sha256": "c90ebec4985d9b4047479760214ed3f793e5e2f805c32490a43620c71a6b3a35"
+  },
+  "ownership": {
+    "negative_cases": 6,
+    "verified": true,
+    "positive_control": {
+      "fixture": "vimobject/ownership_fixtures/positive.v.txt",
+      "compiled": true,
+      "executed": true,
+      "exit_code": 0,
+      "output": "vimobject ownership control: moves, borrows, clones and Copy values verified",
+      "binary_sha256": "48c97188ff0a5fad76944b989667ded5cc53799cecb65fbf652571c4438ff588"
+    },
+    "details": "docs/vim_object_ownership_validation.json",
+    "compiler_resolution": "shutil.which; verified using PATH-only V_COMPILER=v_ownership",
+    "script_sha256": "213d13b552ed91f6b69c5b362c5b9717706c17edbda0da85be6ba6bf76bcb2c3"
+  },
+  "coverage": {
+    "production_bodies": 44,
+    "production_comments": 100,
+    "macro_sites": 19,
+    "closure_sites": 76,
+    "derive_sites": 11,
+    "async_blocks": 0,
+    "action_registrations": 25
+  },
+  "source_sha256": {
+    "vimobject/actions.v": "cbd9a56587915d09f0f4257d13fb72564e5f88875255815bb4bb4d4057725c7b",
+    "vimobject/behavior_test.v": "6fb1d19e28db3f5142980c4193c2b15c8c7997cc0ee9023801c9db2e4df6842e",
+    "vimobject/blocks.v": "c794520ecaa27472f8338a60586f98d3925aa5c32f8a686e96677fac44adb1fc",
+    "vimobject/delimiters.v": "1fba9088df0d7f2e9002a7ceb90997cdded318212334da4f7e4480840e007428",
+    "vimobject/derived.v": "39b499d0ed78374dbd9b5be807b9c5de551fce833441c872e1f71faab1f6f0ed",
+    "vimobject/object.v": "348e6d159d95d6a381ae6c5abf4ebdb7b03a5a65e7cb7ddbe04c7af81bbafbd9",
+    "vimobject/serialization.v": "8b11e205bf348d3e3a896e0592f7c8d6152c139161f87bdf783776b78c127035",
+    "vimobject/source_comments.v": "c1893c753e0ea5ff95fcddb3cdf6a1bab7e3088779d9f08bf8d6bf396d4d25bd",
+    "vimobject/syntax.v": "3961dec38891c4b846a932b0074eda84c3dacc26dc397cb2c2bdd3407e60491f",
+    "vimobject/types.v": "29bc3b3f2a42ac8713464ecb1d234c11a6fe3a7b11c1d2c1b91edae6d99272c1",
+    "vimobject/words.v": "e59f0dec970c886ded504466a23caca3549db192c20c71241c2c2d1e75676508"
+  },
+  "scope": "Production source coverage, compile-time moves and live-borrow rejection, focused semantic runtime checks, and complete native symbol emission; not a full Zed GUI integration test.",
+  "sanitizer": {
+    "script": "scripts/sanitize_ranks_63_65_67.sh",
+    "module": "vimobject",
+    "compiler_sha256": "fff6f55ff3f2ce6a2741ebe0ee297431eea21d4531e699a9faa193c0e73f92be",
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-g",
+      "-cflags",
+      "-pipe -fsanitize=address -fno-omit-frame-pointer -fno-pie",
+      "-ldflags",
+      "-fsanitize=address -no-pie"
+    ],
+    "asan_options": "detect_leaks=0:halt_on_error=1",
+    "test_functions": 20,
+    "exit_code": 0,
+    "artifact": "build/sanitizers/vimobject_behavior_test",
+    "artifact_sha256": "9e20092f96d6d095716b5ba132c66ecb903b4e1a0a63058468fa27bd032a64e8",
+    "runtime_log": "build/sanitizers/vimobject_behavior_test.log",
+    "runtime_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "invalid_access_or_duplicate_free_diagnostics": false,
+    "scope": "The focused behavior suite checks invalid accesses and frees with GCC AddressSanitizer. Leak detection is disabled for V standard-library allocation policy; this is not a full native Zed integration run."
+  }
+}

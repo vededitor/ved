@@ -1,0 +1,8 @@
+module main
+import vimobject
+fn consume(registry vimobject.ActionRegistry) int { return registry.descriptors.len }
+fn main() {
+    registry := vimobject.action_registry()
+    assert consume(registry) == 25
+    println(registry.descriptors.len) // expected ownership error
+}

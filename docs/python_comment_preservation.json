@@ -1,0 +1,621 @@
+{
+  "source": "crates/languages/src/python.rs",
+  "comments": [
+    {
+      "source_line": 132,
+      "text": "/// Pyright assigns each completion item a `sortText` of the form `XX.YYYY.name`.",
+      "marker": "python.rs:L132:C001",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 133,
+      "text": "/// Where `XX` is the sorting category, `YYYY` is based on most recent usage,",
+      "marker": "python.rs:L133:C002",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 134,
+      "text": "/// and `name` is the symbol name itself.",
+      "marker": "python.rs:L134:C003",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 135,
+      "text": "///",
+      "marker": "python.rs:L135:C004",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 136,
+      "text": "/// The problem with it is that Pyright adjusts the sort text based on previous resolutions (items for which we've issued `completion/resolve` call have their sortText adjusted),",
+      "marker": "python.rs:L136:C005",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 137,
+      "text": "/// which - long story short - makes completion items list non-stable. Pyright probably relies on VSCode's implementation detail.",
+      "marker": "python.rs:L137:C006",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 138,
+      "text": "/// see https://github.com/microsoft/pyright/blob/95ef4e103b9b2f129c9320427e51b73ea7cf78bd/packages/pyright-internal/src/languageService/completionProvider.ts#LL2873",
+      "marker": "python.rs:L138:C007",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 139,
+      "text": "///",
+      "marker": "python.rs:L139:C008",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 140,
+      "text": "/// upd 02.12.25:",
+      "marker": "python.rs:L140:C009",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 141,
+      "text": "/// Decided to ignore Pyright's sortText() completely and to manually sort all entries",
+      "marker": "python.rs:L141:C010",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 151,
+      "text": "// private non-dunder",
+      "marker": "python.rs:L151:C011",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 153,
+      "text": "// protected",
+      "marker": "python.rs:L153:C012",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 155,
+      "text": "// public",
+      "marker": "python.rs:L155:C013",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 165,
+      "text": "// Kind priority within same visibility level",
+      "marker": "python.rs:L165:C014",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 181,
+      "text": "// Named arguments get higher priority",
+      "marker": "python.rs:L181:C015",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 254,
+      "text": "/// Returns the highlight ID for the given completion item kind, if it is supported.",
+      "marker": "python.rs:L254:C016",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 255,
+      "text": "///",
+      "marker": "python.rs:L255:C017",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 256,
+      "text": "/// The outer `Option` is `None` if the item kind returned by the language server is not covered.",
+      "marker": "python.rs:L256:C018",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 257,
+      "text": "/// The inner `Option` is `None` if the item kind is covered, but the highlight name is not present in the grammar.",
+      "marker": "python.rs:L257:C019",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 272,
+      "text": "/// Older pyright-derived servers request a literal `<configuration section>.analysis` section,",
+      "marker": "python.rs:L272:C020",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 273,
+      "text": "/// while new versions request `<configuration section>` and read its nested `analysis` object.",
+      "marker": "python.rs:L273:C021",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 274,
+      "text": "///",
+      "marker": "python.rs:L274:C022",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 275,
+      "text": "/// Basedpyright changed this behavior in v1.39.10, context: https://github.com/DetachHead/basedpyright/pull/1847",
+      "marker": "python.rs:L275:C023",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 276,
+      "text": "/// Pyright itself changed this behavior in v1.1.411 context: https://github.com/microsoft/pyright/pull/11480",
+      "marker": "python.rs:L276:C024",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 686,
+      "text": "// Provide minimal initialization options",
+      "marker": "python.rs:L686:C025",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 687,
+      "text": "// Virtual environment configuration will be handled through workspace configuration",
+      "marker": "python.rs:L687:C026",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 737,
+      "text": "// If we have a detected toolchain, configure Pyright to use it - unless the user sets it themselves.",
+      "marker": "python.rs:L737:C027",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 955,
+      "text": "// Execute a selection",
+      "marker": "python.rs:L955:C028",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 966,
+      "text": "// Execute an entire file",
+      "marker": "python.rs:L966:C029",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 974,
+      "text": "// Execute a file as module",
+      "marker": "python.rs:L974:C030",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 991,
+      "text": "// Run tests for an entire file",
+      "marker": "python.rs:L991:C031",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1003,
+      "text": "// Run test(s) for a specific target within a file",
+      "marker": "python.rs:L1003:C032",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1023,
+      "text": "// Run tests for an entire file",
+      "marker": "python.rs:L1023:C033",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1035,
+      "text": "// Run test(s) for a specific target within a file",
+      "marker": "python.rs:L1035:C034",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1092,
+      "text": "// should never happen, a TestCase class is the unit of testing",
+      "marker": "python.rs:L1092:C035",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1203,
+      "text": "// Prioritize non-Conda environments.",
+      "marker": "python.rs:L1203:C036",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1226,
+      "text": "// Unknown toolchains are less useful than non-blessed ones.",
+      "marker": "python.rs:L1226:C037",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1231,
+      "text": "/// Return the name of environment declared in <worktree-root/.venv.",
+      "marker": "python.rs:L1231:C038",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1232,
+      "text": "///",
+      "marker": "python.rs:L1232:C039",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1233,
+      "text": "/// https://virtualfish.readthedocs.io/en/latest/plugins.html#auto-activation-auto-activation",
+      "marker": "python.rs:L1233:C040",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1247,
+      "text": "// If global, we aren't a virtual environment",
+      "marker": "python.rs:L1247:C041",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1254,
+      "text": "// Check to be sure we are a virtual environment using pet's most generic",
+      "marker": "python.rs:L1254:C042",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1255,
+      "text": "// virtual environment type, VirtualEnv",
+      "marker": "python.rs:L1255:C043",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1266,
+      "text": "// How far is this venv from the root of our current project?",
+      "marker": "python.rs:L1266:C044",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1303,
+      "text": "// default / catch-all:",
+      "marker": "python.rs:L1303:C045",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1326,
+      "text": "// `.ancestors()` will yield at least one path, so in case of empty `subroot_relative_path`, we'll just use",
+      "marker": "python.rs:L1326:C046",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1327,
+      "text": "// worktree root as the workspace directory.",
+      "marker": "python.rs:L1327:C047",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1332,
+      "text": "// remove trailing separator as it alters the environment name hash used by Poetry.",
+      "marker": "python.rs:L1332:C048",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1357,
+      "text": "// Sort detected environments by:",
+      "marker": "python.rs:L1357:C049",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1358,
+      "text": "//     environment name matching activation file (<workdir>/.venv)",
+      "marker": "python.rs:L1358:C050",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1359,
+      "text": "//     environment project dir matching worktree_root",
+      "marker": "python.rs:L1359:C051",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1360,
+      "text": "//     general env priority",
+      "marker": "python.rs:L1360:C052",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1361,
+      "text": "//     environment path matching the CONDA_PREFIX env var",
+      "marker": "python.rs:L1361:C053",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1362,
+      "text": "//     executable path",
+      "marker": "python.rs:L1362:C054",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1364,
+      "text": "// Compare venv names against worktree .venv file",
+      "marker": "python.rs:L1364:C055",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1375,
+      "text": "// Compare project paths against worktree root",
+      "marker": "python.rs:L1375:C056",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1385,
+      "text": "// Compare environment priorities",
+      "marker": "python.rs:L1385:C057",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1388,
+      "text": "// Compare conda prefixes",
+      "marker": "python.rs:L1388:C058",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1409,
+      "text": "// Compare Python executables",
+      "marker": "python.rs:L1409:C059",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1506,
+      "text": "// Activate micromamba shell in the child shell",
+      "marker": "python.rs:L1506:C060",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1507,
+      "text": "// [required for micromamba]",
+      "marker": "python.rs:L1507:C061",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1522,
+      "text": "// Only inject `{manager} activate <name>` when we have a",
+      "marker": "python.rs:L1522:C062",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1523,
+      "text": "// safely-quotable name. Never silently fall back to",
+      "marker": "python.rs:L1523:C063",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1524,
+      "text": "// `activate base`: a user with miniforge installed but a",
+      "marker": "python.rs:L1524:C064",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1525,
+      "text": "// local uv/venv project should not have their terminal",
+      "marker": "python.rs:L1525:C065",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1526,
+      "text": "// hijacked just because we couldn't resolve a name.",
+      "marker": "python.rs:L1526:C066",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1775,
+      "text": "// Find \"baseline\", user python version from which we'll create our own venv.",
+      "marker": "python.rs:L1775:C067",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1781,
+      "text": "// Try to detect situations where `python3` exists but is not a real Python interpreter.",
+      "marker": "python.rs:L1781:C068",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1782,
+      "text": "// Notably, on fresh Windows installs, `python3` is a shim that opens the Microsoft Store app",
+      "marker": "python.rs:L1782:C069",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1783,
+      "text": "// when run with no arguments, and just fails otherwise.",
+      "marker": "python.rs:L1783:C070",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1886,
+      "text": "// If user did not explicitly modify their python venv, use one from picker.",
+      "marker": "python.rs:L1886:C071",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2096,
+      "text": "// Provide minimal initialization options",
+      "marker": "python.rs:L2096:C072",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2097,
+      "text": "// Virtual environment configuration will be handled through workspace configuration",
+      "marker": "python.rs:L2097:C073",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2146,
+      "text": "// Basedpyright by default uses `strict` type checking, we tone it down as to not surpris users",
+      "marker": "python.rs:L2146:C074",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2159,
+      "text": "// Disable basedpyright's organizeImports so ruff handles it instead",
+      "marker": "python.rs:L2159:C075",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2173,
+      "text": "// If we have a detected toolchain, configure BasedPyright to use it - unless the user sets it themselves.",
+      "marker": "python.rs:L2173:C076",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 2236,
+      "text": "// TODO shouldn't this be self.node.binary_path()?",
+      "marker": "python.rs:L2236:C077",
+      "v_files": [
+        "pythonlang/source_comments.v"
+      ]
+    }
+  ]
+}

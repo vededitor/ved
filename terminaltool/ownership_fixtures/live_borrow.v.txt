@@ -1,0 +1,9 @@
+module main
+import terminaltool
+fn release(_ u64) {}
+fn main() {
+	owner := terminaltool.new_native(1, .project, release)
+	borrow := &owner
+	terminaltool.consume_native(owner) // expected ownership error
+	println(borrow.id)
+}

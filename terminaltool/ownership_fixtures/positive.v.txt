@@ -1,0 +1,55 @@
+module main
+import terminaltool
+__global releases [16]int
+fn release(id u64) {
+	assert releases[id] == 0
+	if id != 1 { assert releases[1] == 0 }
+	releases[id]++
+}
+fn request(_ u64, call &terminaltool.Call) !terminaltool.Reply {
+	assert call.op == .receive_input
+	return terminaltool.Reply{ state: .pending, handles: [terminaltool.new_native(6, .receiver, release)] }
+}
+fn escaped_task() terminaltool.Task {
+	service := terminaltool.new_native(1, .service, release)
+	host := terminaltool.Host{ owners: [service.clone()], context_id: 1, request: request }
+	project := terminaltool.new_native(2, .project, release)
+	environment := terminaltool.new_native(3, .environment, release)
+	tool := terminaltool.new_terminal_tool(project, environment, host) or { panic(err) }
+	copy := tool.clone()
+	assert terminaltool.tool_count(&tool) == 2
+	terminaltool.consume_tool(copy)
+	assert terminaltool.tool_count(&tool) == 1
+	input := terminaltool.new_native(4, .input_stream, release)
+	events := terminaltool.new_native(5, .event_stream, release)
+	mut task := terminaltool.run(tool, input, events) or { panic(err) }
+	assert !terminaltool.poll_run(mut task).ready
+	return task
+}
+fn consume_natives(owners terminaltool.Natives) { _ = owners.values.len }
+fn control() {
+	task := escaped_task()
+	for id in 1 .. 7 { assert releases[id] == 0 }
+	owner := terminaltool.new_native(7, .project, release)
+	weak := terminaltool.downgrade_native(&owner)
+	copy := owner.clone()
+	assert terminaltool.native_count(&owner) == 2
+	terminaltool.consume_native(owner)
+	upgraded := terminaltool.upgrade_native(&weak)
+	assert upgraded.values.len == 1
+	assert terminaltool.native_count(&copy) == 2
+	terminaltool.consume_native(copy)
+	consume_natives(upgraded)
+	assert terminaltool.upgrade_native(&weak).values.len == 0
+	input := terminaltool.Input{ command: 'echo'.to_owned(), cd: '.'.to_owned() }
+	converted := terminaltool.input_to_request(input.clone())
+	assert input.command == converted.command
+	borrow := &input
+	assert borrow.cd == '.'
+	terminaltool.consume_task(task)
+}
+fn main() {
+	control()
+	for id in 1 .. 8 { assert releases[id] == 1 }
+	println('terminaltool positive ownership control: seven acquisitions, seven final releases; escaped pending Task retained its callback service')
+}

@@ -1,0 +1,19 @@
+import pythonlang
+__global ( released int )
+fn release(_ u64) { released++ }
+fn main() {
+ {
+  native := pythonlang.new_native(5, release)
+  pythonlang.consume_native(native.clone())
+  assert pythonlang.native_count(&native) == 1
+  host := pythonlang.Host{ owners: [native.clone()] }
+  adapter := pythonlang.new_ty(host.clone())!
+  assert adapter.name() == 'ty'
+  values := {'K': 'value'.to_owned()}
+  api := pythonlang.environment_from_env(&values, &host)!
+  assert api.get_env_var(&values, &host, 'K')!.value == 'value'
+  assert values['K'] == 'value'
+ }
+ assert released == 1
+ println('pythonlang ownership positive control passed')
+}

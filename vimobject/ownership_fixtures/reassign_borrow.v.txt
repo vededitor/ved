@@ -1,0 +1,8 @@
+module main
+import vimobject
+fn main() {
+    mut snapshot := vimobject.new_snapshot('owned'.to_owned(), vimobject.SnapshotOptions{})
+    view := &snapshot
+    snapshot = vimobject.new_snapshot('replacement'.to_owned(), vimobject.SnapshotOptions{}) // expected ownership error
+    println(view.display.text)
+}

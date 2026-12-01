@@ -1,0 +1,7 @@
+import pythonlang
+fn release(_ u64) {}
+fn main() {
+ value := pythonlang.new_native(1, release)
+ pythonlang.consume_native(value)
+ pythonlang.consume_native(value) // expected ownership error
+}

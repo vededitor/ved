@@ -1,0 +1,70 @@
+{
+  "compiler_source_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "fff6f55ff3f2ce6a2741ebe0ee297431eea21d4531e699a9faa193c0e73f92be",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/30d844687af5/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "vimobject/ownership_fixtures/snapshot_move.v.txt",
+      "line": 7,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "diagnostic_sha256": "6bfded80c70857ae8b831c9c0441056774b3f71bce68d4898c4b57e068b8ee7b"
+    },
+    {
+      "fixture": "vimobject/ownership_fixtures/syntax_move.v.txt",
+      "line": 7,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "diagnostic_sha256": "85986d9b4ad3cbd0a0a6c3e639675768f0db48179f9676e0e8da5226976514b1"
+    },
+    {
+      "fixture": "vimobject/ownership_fixtures/descriptors_move.v.txt",
+      "line": 7,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "diagnostic_sha256": "e43a9023a59442f14bc14d3dfbf8f0c29d6390ae2ebb33cfa46a0961183c359d"
+    },
+    {
+      "fixture": "vimobject/ownership_fixtures/vim_move.v.txt",
+      "line": 7,
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "diagnostic_sha256": "9821331b57c0b707511a88fb3a890805792df6a3bf8221a2976c0bff3853fc36"
+    },
+    {
+      "fixture": "vimobject/ownership_fixtures/live_borrow.v.txt",
+      "line": 7,
+      "expected": "cannot move .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "diagnostic_sha256": "78850f5c645ddb1b119998f379ed87fb8388b05b24cc06345ca1d3f8806d2a25"
+    },
+    {
+      "fixture": "vimobject/ownership_fixtures/reassign_borrow.v.txt",
+      "line": 6,
+      "expected": "cannot assign .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "diagnostic_sha256": "e5b59d0dd2ed6ecc4d62c9f00d3f4a509883cb19ff47db97a9494c7a9a59e098"
+    }
+  ],
+  "positive_control": {
+    "fixture": "vimobject/ownership_fixtures/positive.v.txt",
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "vimobject ownership control: moves, borrows, clones and Copy values verified",
+    "binary_sha256": "48c97188ff0a5fad76944b989667ded5cc53799cecb65fbf652571c4438ff588"
+  }
+}

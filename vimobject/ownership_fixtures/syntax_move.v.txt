@@ -1,0 +1,8 @@
+module main
+import vimobject
+fn consume(buffer vimobject.SyntaxBuffer) int { return buffer.text.text.len }
+fn main() {
+    buffer := vimobject.new_syntax_buffer('syntax'.to_owned(), vimobject.BufferOptions{})
+    assert consume(buffer) == 6
+    println(buffer.text.text) // expected ownership error
+}

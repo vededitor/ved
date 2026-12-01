@@ -1,6 +1,6 @@
 # Zed source files in V
 
-Ownership-checked V translations of the production code in **sixty-eight Zed Rust source files: ranks 1–28, 30, 32, 34, 36, 38, 40, 42, 44–62, 64, 66, 68, 70, 72, 74, 76, 80, 82, 84, 86, 88, 90 and 92 by on-disk byte size**. The sixty-eight source files are split into sixty-seven modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, and `semantictokens`. The sixth file, `ThreadView`, extends the existing `conversation` module.
+Ownership-checked V translations of the production code in **seventy-one Zed Rust source files: ranks 1–28, 30, 32, 34, 36, 38, 40, 42, 44–68, 70, 72, 74, 76, 80, 82, 84, 86, 88, 90 and 92 by on-disk byte size**. The seventy-one source files are split into seventy modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, `semantictokens`, `terminaltool`, `pythonlang`, and `vimobject`. The sixth file, `ThreadView`, extends the existing `conversation` module.
 
 [top50.txt](top50.txt) records the ranked Rust sources, including byte sizes, line counts, and the pinned source revision. The list has been extended to **100 entries** while retaining its original filename. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed --limit 100 > top50.txt`.
 
@@ -141,9 +141,15 @@ See [provenance](docs/gpui_platform_upstream.json),
 
 Rank 62 is [`crates/fs/src/fs.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/fs/src/fs.rs): **144,177 bytes and 4,124 lines**. The `zedfs` module covers **85 production function bodies, 42 interface declarations and 212 comments** through line **4,037**, explicitly excluding 125 test/test-support helpers. It includes filesystem contracts, real filesystem operation sequencing, file locks and ownership, job tracking, trash restoration, metadata and platform decisions, watchers, Git operations, and recursive copy/read helpers. Native operating-system and sibling services have typed boundaries. See [provenance](docs/fs_upstream.json), [function map](docs/fs_translation_map.json), and [adapter guide](docs/fs_adapters.md).
 
+Rank 63 is [`crates/agent/src/tools/terminal_tool.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/agent/src/tools/terminal_tool.rs): **139,881 bytes and 3,527 lines**. The `terminaltool` module covers **23 production function bodies and 206 comments** through line **1,108**. It translates input normalization, command authorization, sandbox setup and retries, terminal execution and cancellation, output truncation and completion messages. Native project, terminal, permission and sandbox services have typed owning contracts. See [provenance](docs/terminal_tool_upstream.json), [function map](docs/terminal_tool_translation_map.json), and [adapter guide](docs/terminal_tool_adapters.md).
+
 Rank 64 is [`crates/edit_prediction/src/edit_prediction.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/edit_prediction/src/edit_prediction.rs): **137,054 bytes and 3,640 lines**. The `editprediction` module covers **100 production function bodies and 66 comments** throughout the file, excluding one test-only helper. It includes edit/event history, project and buffer registration, provider selection, prediction refresh and cancellation, request/response handling, feedback and settled-prediction batching, consent/settings decisions, and upsell state. External model, HTTP, editor, account and GPUI services have typed adapters. See [provenance](docs/edit_prediction_upstream.json), [function map](docs/edit_prediction_translation_map.json), and [adapter guide](docs/edit_prediction_adapters.md).
 
+Rank 65 is [`crates/languages/src/python.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/languages/src/python.rs): **137,043 bytes and 3,810 lines**. The `pythonlang` module covers **108 production function bodies and 77 comments** through line **3,023**. It translates Python server installation and launch decisions, configuration, completion and symbol labels, task templates, toolchain discovery and resolution, environment activation and error propagation. Filesystem, process, Node, PET discovery and syntax-highlighting services have typed contracts. See [provenance](docs/python_upstream.json), [function map](docs/python_translation_map.json), and [adapter guide](docs/python_adapters.md).
+
 Rank 66 is [`crates/terminal_view/src/terminal_view.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/terminal_view/src/terminal_view.rs): **136,680 bytes and 3,771 lines**. The `terminalview` module covers **107 production function bodies and 84 comments** through line **2,302**. It includes terminal actions and input, selection and search, embedded sizing and scroll behavior, focus/cursor/rename handling, menus and rendering decisions, terminal event routing, workspace integration, splitting, persistence and working-directory selection. Native terminal, project, editor, database and GPUI operations have typed adapters. See [provenance](docs/terminal_view_upstream.json), [function map](docs/terminal_view_translation_map.json), and [adapter guide](docs/terminal_view_adapters.md).
+
+Rank 67 is [`crates/vim/src/object.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/vim/src/object.rs): **136,366 bytes and 4,113 lines**. The `vimobject` module covers **44 production function bodies and 100 comments** through line **1,944**. It translates object actions and selection updates, word and sentence boundaries, paragraphs and indentation, surrounding delimiters, HTML tags and syntax-aware argument objects. It reuses the existing Vim motion UTF-8 and Unicode primitives; editor and syntax snapshots remain typed integration boundaries. See [provenance](docs/vim_object_upstream.json), [function map](docs/vim_object_translation_map.json), and [adapter guide](docs/vim_object_adapters.md).
 
 Rank 68 is [`crates/util/src/paths.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/util/src/paths.rs): **135,488 bytes and 3,716 lines**. The `utilpaths` module covers **68 production function bodies, six interface declarations and 294 comments** through line **1,604**. Its scope includes path normalization and subtree grants, sanitized and shared paths, line/column parsing and canonicalization, glob matching decisions, natural and hierarchical sorting, WSL paths and URL conversions. External filesystem, glob, Unicode and platform primitives have typed adapters. This source and its translation are **Apache-2.0** licensed. See [provenance](docs/util_paths_upstream.json), [function map](docs/util_paths_translation_map.json), and [adapter guide](docs/util_paths_adapters.md).
 
@@ -169,10 +175,46 @@ Rank 90 is [`crates/editor/src/git.rs` at the pinned revision](https://github.co
 
 Rank 92 is [`crates/editor/src/semantic_tokens.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/semantic_tokens.rs): **115,615 bytes and 2,942 lines**. The `semantictokens` module covers **13 production function bodies and three comments** through line **507**, excluding one test-only task accessor and the inline test module. It translates refresh scheduling/cancellation, buffer/version filtering, highlight invalidation, server precedence, visible-anchor conversion, style rules, interning and stable highlight ordering. Missing LSP, buffer, theme and GPUI operations have typed owning contracts. See [provenance](docs/semantic_tokens_upstream.json), [function map](docs/semantic_tokens_translation_map.json), and [adapter guide](docs/semantic_tokens_adapters.md).
 
-Run `python3 scripts/check_translation.py` to verify all sixty-eight complete function inventories against the V declarations and check the indexed comment ledgers, including all **736 comments** from ranks 26, 28 and 30 and **696 comments** from ranks 23, 25 and 27. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. The opt-in qualified-function inventory also covers native unsafe/ABI callbacks without changing earlier source inventories. Test-only interface declarations do not contribute to production counts. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
+Run `python3 scripts/check_translation.py` to verify all seventy-one complete function inventories against the V declarations and check the indexed comment ledgers, including all **736 comments** from ranks 26, 28 and 30 and **696 comments** from ranks 23, 25 and 27. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. The opt-in qualified-function inventory also covers native unsafe/ABI callbacks without changing earlier source inventories. Test-only interface declarations do not contribute to production counts. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
 
 
 ## Build
+
+### Ranks 63, 65 and 67
+
+These modules use the unmodified ownership compiler from V commit
+[`bcc7f9b`](https://github.com/vlang/v/commit/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4)
+and its pinned [`-ownership` rules](https://github.com/vlang/v/blob/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4/doc/ownership.md).
+Compile every production body, run the combined example, and audit the exact sources:
+
+```sh
+V_COMPILER=/absolute/path/to/v_ownership ./scripts/build_ranks_63_65_67.sh
+python3 scripts/check_translation.py
+python3 scripts/audit_ranks_63_65_67.py /path/to/pinned/zed
+```
+
+The exact-source audit covers **175 function bodies, 383 comments and 188 macro
+invocations**, plus **218 closure sites, 17 derive sites and 15 separate async
+blocks**. Inline test modules are excluded under `top50.txt`'s scope policy.
+The source inventories and comment ledgers check coverage; focused regressions
+exercise translated behavior and ownership lifetime rules.
+
+```sh
+export V_COMPILER=/absolute/path/to/v_ownership
+./scripts/test_terminal_tool.sh
+./scripts/test_pythonlang.sh
+./scripts/test_vim_object.sh
+./scripts/check_terminal_tool_ownership.sh
+./scripts/check_pythonlang_ownership.sh
+./scripts/check_vim_object_ownership.sh
+./scripts/sanitize_ranks_63_65_67.sh
+```
+
+The [batch validation record](docs/ranks_63_65_67_validation.json) records exact
+source and compiler hashes, compilation results, behavior and ownership gates.
+The [compiler record](docs/ranks_63_65_67_toolchain.json) pins the ownership
+reference. Per-module adapter guides describe the missing native services and
+how the V ownership boundaries represent the original Rust values.
 
 ### Ranks 88, 90 and 92
 
@@ -1118,7 +1160,7 @@ See [validation results](docs/validation.md) for current editor build/regression
 
 ## Attribution
 
-Except for the Apache-2.0 modules described below, these translations derive from Zed, copyright its contributors, under **GPL-3.0-or-later**, as specified by `crates/acp_thread/Cargo.toml`, `crates/agent_ui/Cargo.toml`, `crates/workspace/Cargo.toml`, `crates/worktree/Cargo.toml`, `crates/project/Cargo.toml`, `crates/git_ui/Cargo.toml`, `crates/editor/Cargo.toml`, `crates/settings_ui/Cargo.toml`, `crates/outline_panel/Cargo.toml`, `crates/agent/Cargo.toml`, `crates/agent_servers/Cargo.toml`, `crates/zed/Cargo.toml`, `crates/markdown/Cargo.toml`, `crates/markdown_preview/Cargo.toml`, `crates/keymap_editor/Cargo.toml`, `crates/migrator/Cargo.toml`, `crates/collab_ui/Cargo.toml`, `crates/search/Cargo.toml`, `crates/vim/Cargo.toml`, `crates/open_ai/Cargo.toml`, `crates/fs/Cargo.toml`, `crates/edit_prediction/Cargo.toml`, `crates/terminal_view/Cargo.toml`, `crates/recent_projects/Cargo.toml`, and `crates/collab/Cargo.toml`. This modified V derivative is not an upstream Zed release. See [LICENSE](LICENSE).
+Except for the Apache-2.0 modules described below, these translations derive from Zed, copyright its contributors, under **GPL-3.0-or-later**, as specified by `crates/acp_thread/Cargo.toml`, `crates/agent_ui/Cargo.toml`, `crates/workspace/Cargo.toml`, `crates/worktree/Cargo.toml`, `crates/project/Cargo.toml`, `crates/git_ui/Cargo.toml`, `crates/editor/Cargo.toml`, `crates/settings_ui/Cargo.toml`, `crates/outline_panel/Cargo.toml`, `crates/agent/Cargo.toml`, `crates/agent_servers/Cargo.toml`, `crates/zed/Cargo.toml`, `crates/markdown/Cargo.toml`, `crates/markdown_preview/Cargo.toml`, `crates/keymap_editor/Cargo.toml`, `crates/migrator/Cargo.toml`, `crates/collab_ui/Cargo.toml`, `crates/search/Cargo.toml`, `crates/vim/Cargo.toml`, `crates/open_ai/Cargo.toml`, `crates/fs/Cargo.toml`, `crates/edit_prediction/Cargo.toml`, `crates/terminal_view/Cargo.toml`, `crates/recent_projects/Cargo.toml`, `crates/collab/Cargo.toml`, and `crates/languages/Cargo.toml`. This modified V derivative is not an upstream Zed release. See [LICENSE](LICENSE).
 
 The dev-container source has no crate-specific license override and follows the upstream README’s GPL-3.0-or-later default. The adapted shlex helper retains its MIT notice, and generated Unicode tables retain Rust/Unicode attribution in their source and provenance record.
 

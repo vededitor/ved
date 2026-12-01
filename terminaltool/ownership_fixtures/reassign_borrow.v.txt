@@ -1,0 +1,8 @@
+module main
+import terminaltool
+fn main() {
+	mut input := terminaltool.Input{ command: 'echo'.to_owned() }
+	borrow := &input
+	input = terminaltool.Input{ command: 'next'.to_owned() } // expected ownership error
+	println(borrow.command)
+}

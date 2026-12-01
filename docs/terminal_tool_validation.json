@@ -1,0 +1,124 @@
+{
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "fff6f55ff3f2ce6a2741ebe0ee297431eea21d4531e699a9faa193c0e73f92be",
+  "production_scope": {
+    "functions": 23,
+    "comments": 206,
+    "macros": 32,
+    "closures": 32,
+    "derives": 4,
+    "async_blocks": 2,
+    "last_line": 1108
+  },
+  "all_production_compile": {
+    "exit_code": 0,
+    "flags": [
+      "-ownership",
+      "-enable-globals",
+      "-nocache",
+      "-no-parallel",
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "binary": "build/libterminaltool.so",
+    "sha256": "1374ac204f3839f1c1da534d17e7fc845098f93eac85e40bdd14237ba79b6246"
+  },
+  "behavior": {
+    "test_functions": 10,
+    "exit_code": 0,
+    "binary": "build/terminal_tool/behavior",
+    "sha256": "27fd2e679e25b1132d0dd06724db6aa2d025dfe5126ffb6baf995a0abcc2d762",
+    "runtime_diagnostics": false
+  },
+  "address_sanitizer": {
+    "exit_code": 0,
+    "binary": "build/sanitizers/terminaltool_behavior_test",
+    "sha256": "99ef64e331b75391fe93b14e6633710cd0e39a0e99c8b074f448004ea4b569f0",
+    "flags": [
+      "-ownership",
+      "-gc",
+      "none",
+      "-cc",
+      "gcc",
+      "-g",
+      "-fsanitize=address",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-no-pie"
+    ],
+    "detect_leaks": false,
+    "runtime_diagnostics": false
+  },
+  "ownership_controls": {
+    "record": "docs/terminal_tool_ownership_validation.json",
+    "negative_fixtures": 5,
+    "positive_control": true,
+    "native_acquisitions": 7,
+    "native_final_releases": 7
+  },
+  "source_files": [
+    {
+      "path": "terminaltool/behavior_test.v",
+      "sha256": "27ba37491d12575193f931b69588cba31dc824a88ed51b4061abfeb4036b002c"
+    },
+    {
+      "path": "terminaltool/helpers.v",
+      "sha256": "cd7a2c8f91593bc030fb4609aff2f14e9dc61f609271441a3f2f6d56584dd19a"
+    },
+    {
+      "path": "terminaltool/ownership.v",
+      "sha256": "65e29ea5962337928cf2936ceb30d5c1a9d813b73094b52139b11b9737e144d8"
+    },
+    {
+      "path": "terminaltool/runtime.v",
+      "sha256": "c720cda4c419e948bcf557b5888be53644f849f6eab1ce6dfb12e32fd86d9b56"
+    },
+    {
+      "path": "terminaltool/schema.v",
+      "sha256": "e8fa90fdecbcdfb7910956959aa027c961ac9ae67f87144844d9e57b8fb31a3f"
+    },
+    {
+      "path": "terminaltool/serialization.v",
+      "sha256": "b8ae95aabee040c4b7bcdc3b2cbb2ad65c028cf819e095f1b71ea88eda9cc404"
+    },
+    {
+      "path": "terminaltool/source_comments.v",
+      "sha256": "2eb09053087570878f56673f9a912781e3929e747c0c3d512cb73730c4d4f37c"
+    },
+    {
+      "path": "terminaltool/types.v",
+      "sha256": "c638c5df1a6ce946acf35fdeb46a42a8f3b00c02d39bdca5c01d9f39796eeda4"
+    }
+  ],
+  "logs": [
+    {
+      "path": "build/terminal_tool/behavior.log",
+      "sha256": "cb83c20b9f5b907c5d65adbeee2366e41145e4360933dd79ed863128fce970c7"
+    },
+    {
+      "path": "build/sanitizers/terminaltool_behavior_test.log",
+      "sha256": "cb83c20b9f5b907c5d65adbeee2366e41145e4360933dd79ed863128fce970c7"
+    },
+    {
+      "path": "build/terminal_tool/ownership/positive.log",
+      "sha256": "7cd9fee4efc872b1142768a09d0fd08a0e64f65e346e8f7dae12bbe298b6a200"
+    }
+  ],
+  "scope": "Focused V behavior, imported lifetime/ownership misuse controls and ASan; native process/sandbox services remain typed missing-module boundaries.",
+  "validation_runners": [
+    {
+      "path": "scripts/test_terminal_tool.sh",
+      "sha256": "8d1845a5c22b4d9d70790554489c6a4f4c6695ce60c3b7ce53412795f792a351"
+    },
+    {
+      "path": "scripts/check_terminal_tool_ownership.sh",
+      "sha256": "e37e88e93f796e2de11c14b8e94d27babe20005beb3cafca1aab6b8bf5fb1a7c"
+    }
+  ],
+  "runner_portability_check": {
+    "compiler_name": "v_ownership",
+    "resolved_from_path": true,
+    "note": "After the recorded builds, ownership runner compiler resolution was changed to resolve PATH names before execution and hashing; the same absolute compiler path remains supported. Production and test sources were unchanged."
+  }
+}

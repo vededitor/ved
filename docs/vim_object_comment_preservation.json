@@ -1,0 +1,805 @@
+{
+  "source": "crates/vim/src/object.rs",
+  "comments": [
+    {
+      "source_line": 51,
+      "text": "/// Selects a word text object.",
+      "marker": "object.rs:L51:C001",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 60,
+      "text": "/// Selects a subword text object.",
+      "marker": "object.rs:L60:C002",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 68,
+      "text": "/// Selects text at the same indentation level.",
+      "marker": "object.rs:L68:C003",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 90,
+      "text": "/// Operates on text within or around parentheses `()`.",
+      "marker": "object.rs:L90:C004",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 99,
+      "text": "/// Operates on text within or around square brackets `[]`.",
+      "marker": "object.rs:L99:C005",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 108,
+      "text": "/// Operates on text within or around angle brackets `<>`.",
+      "marker": "object.rs:L108:C006",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 117,
+      "text": "/// Operates on text within or around curly brackets `{}`.",
+      "marker": "object.rs:L117:C007",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 165,
+      "text": "// 1) covering -> smallest width",
+      "marker": "object.rs:L165:C008",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 173,
+      "text": "// 2) next -> closest by start",
+      "marker": "object.rs:L173:C009",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 205,
+      "text": "/// The innermost pair from the language's bracket queries that surrounds",
+      "marker": "object.rs:L205:C010",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 206,
+      "text": "/// `relative_to` and whose delimiters form a known single-character surround",
+      "marker": "object.rs:L206:C011",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 207,
+      "text": "/// pair, like Helix's tree-sitter based closest-pair matching. Returns None",
+      "marker": "object.rs:L207:C012",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 208,
+      "text": "/// in buffers without bracket queries.",
+      "marker": "object.rs:L208:C013",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 245,
+      "text": "// `mam` after `mim` changes the form of the current pair;",
+      "marker": "object.rs:L245:C014",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 246,
+      "text": "// every other exact match expands to the enclosing pair.",
+      "marker": "object.rs:L246:C015",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 275,
+      "text": "/// Bracket queries can also match multi-character delimiters (e.g. HTML",
+      "marker": "object.rs:L275:C016",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 276,
+      "text": "/// element tags), which Helix's pair matching rejects.",
+      "marker": "object.rs:L276:C017",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 416,
+      "text": "/// Selects a sentence text object.",
+      "marker": "object.rs:L416:C018",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 418,
+      "text": "/// Selects a paragraph text object.",
+      "marker": "object.rs:L418:C019",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 420,
+      "text": "/// Selects text within single quotes.",
+      "marker": "object.rs:L420:C020",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 422,
+      "text": "/// Selects text within backticks.",
+      "marker": "object.rs:L422:C021",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 424,
+      "text": "/// Selects text within the nearest quotes (single or double).",
+      "marker": "object.rs:L424:C022",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 426,
+      "text": "/// Selects text within any type of quotes.",
+      "marker": "object.rs:L426:C023",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 428,
+      "text": "/// Selects text within double quotes.",
+      "marker": "object.rs:L428:C024",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 430,
+      "text": "/// Selects text within vertical bars (pipes).",
+      "marker": "object.rs:L430:C025",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 432,
+      "text": "/// Selects text within the nearest brackets.",
+      "marker": "object.rs:L432:C026",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 434,
+      "text": "/// Selects text within any type of brackets.",
+      "marker": "object.rs:L434:C027",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 436,
+      "text": "/// Selects text within the closest surrounding pair of any type",
+      "marker": "object.rs:L436:C028",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 437,
+      "text": "/// (brackets, quotes, backticks, or vertical bars), based on the",
+      "marker": "object.rs:L437:C029",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 438,
+      "text": "/// language's bracket queries, like Helix's `m` text object.",
+      "marker": "object.rs:L438:C030",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 440,
+      "text": "/// Selects a function argument.",
+      "marker": "object.rs:L440:C031",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 442,
+      "text": "/// Selects an HTML/XML tag.",
+      "marker": "object.rs:L442:C032",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 444,
+      "text": "/// Selects a method or function.",
+      "marker": "object.rs:L444:C033",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 446,
+      "text": "/// Selects a class definition.",
+      "marker": "object.rs:L446:C034",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 448,
+      "text": "/// Selects a comment block.",
+      "marker": "object.rs:L448:C035",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 450,
+      "text": "/// Selects the entire file.",
+      "marker": "object.rs:L450:C036",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 570,
+      "text": "// Shouldn't execute a text object in insert mode. Ignoring",
+      "marker": "object.rs:L570:C037",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 689,
+      "text": "// For iw with count > 1, vim includes trailing whitespace",
+      "marker": "object.rs:L689:C038",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 707,
+      "text": "//change others later",
+      "marker": "object.rs:L707:C039",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 718,
+      "text": "// Find innermost range directly without collecting all ranges",
+      "marker": "object.rs:L718:C040",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 722,
+      "text": "// First pass: find innermost enclosing range",
+      "marker": "object.rs:L722:C041",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 749,
+      "text": "// Fallback: find nearest pair if not inside any quotes",
+      "marker": "object.rs:L749:C042",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 792,
+      "text": "// Find innermost enclosing bracket range",
+      "marker": "object.rs:L792:C043",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 822,
+      "text": "// Fallback: find nearest bracket pair if not inside any",
+      "marker": "object.rs:L822:C044",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 912,
+      "text": "/// Returns a range that surrounds the word `relative_to` is in.",
+      "marker": "object.rs:L912:C045",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 913,
+      "text": "///",
+      "marker": "object.rs:L913:C046",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 914,
+      "text": "/// If `relative_to` is at the start of a word, return the word.",
+      "marker": "object.rs:L914:C047",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 915,
+      "text": "/// If `relative_to` is between words, return the space between.",
+      "marker": "object.rs:L915:C048",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 916,
+      "text": "/// If `times` > 1, extend to include additional words.",
+      "marker": "object.rs:L916:C049",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 923,
+      "text": "// Use motion::right so that we consider the character under the cursor when looking for the start",
+      "marker": "object.rs:L923:C050",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 950,
+      "text": "// Skip whitespace but not punctuation (punctuation is its own word unit).",
+      "marker": "object.rs:L950:C051",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 978,
+      "text": "// Use motion::right so that we consider the character under the cursor when looking for the start",
+      "marker": "object.rs:L978:C052",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1112,
+      "text": "/// Returns a range that surrounds the word and following whitespace",
+      "marker": "object.rs:L1112:C053",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1113,
+      "text": "/// relative_to is in.",
+      "marker": "object.rs:L1113:C054",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1114,
+      "text": "///",
+      "marker": "object.rs:L1114:C055",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1115,
+      "text": "/// If `relative_to` is at the start of a word, return the word and following whitespace.",
+      "marker": "object.rs:L1115:C056",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1116,
+      "text": "/// If `relative_to` is between words, return the whitespace back and the following word.",
+      "marker": "object.rs:L1116:C057",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1117,
+      "text": "///",
+      "marker": "object.rs:L1117:C058",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1118,
+      "text": "/// if in word",
+      "marker": "object.rs:L1118:C059",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1119,
+      "text": "///   delete that word",
+      "marker": "object.rs:L1119:C060",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1120,
+      "text": "///   if there is whitespace following the word, delete that as well",
+      "marker": "object.rs:L1120:C061",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1121,
+      "text": "///   otherwise, delete any preceding whitespace",
+      "marker": "object.rs:L1121:C062",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1122,
+      "text": "/// otherwise",
+      "marker": "object.rs:L1122:C063",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1123,
+      "text": "///   delete whitespace around cursor",
+      "marker": "object.rs:L1123:C064",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1124,
+      "text": "///   delete word following the cursor",
+      "marker": "object.rs:L1124:C065",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1125,
+      "text": "/// If `times` > 1, extend to include additional words.",
+      "marker": "object.rs:L1125:C066",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1155,
+      "text": "// Use motion::right so that we consider the character under the cursor when looking for the start",
+      "marker": "object.rs:L1155:C067",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1207,
+      "text": "// For first word on line, trim indentation",
+      "marker": "object.rs:L1207:C068",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1478,
+      "text": "// Loop backwards until we find a non-blank line with less indent",
+      "marker": "object.rs:L1478:C069",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1487,
+      "text": "// When around is true, include the first line with less indent",
+      "marker": "object.rs:L1487:C070",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1495,
+      "text": "// Loop forwards until we find a non-blank line with less indent",
+      "marker": "object.rs:L1495:C071",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1505,
+      "text": "// When around is true and including below, include this line",
+      "marker": "object.rs:L1505:C072",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1530,
+      "text": "// Search backwards for the previous sentence end or current sentence start. Include the character under relative_to",
+      "marker": "object.rs:L1530:C073",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1548,
+      "text": "// Search forward for the end of the current sentence or if we are between sentences, the start of the next one",
+      "marker": "object.rs:L1548:C074",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1588,
+      "text": "// We are at a double newline. This position is a sentence end.",
+      "marker": "object.rs:L1588:C075",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1593,
+      "text": "// The next text is not a valid whitespace. This is not a sentence end",
+      "marker": "object.rs:L1593:C076",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1612,
+      "text": "/// Expands the passed range to include whitespace on one side or the other in a line. Attempts to add the",
+      "marker": "object.rs:L1612:C077",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1613,
+      "text": "/// whitespace to the end first and falls back to the start if there was none.",
+      "marker": "object.rs:L1613:C078",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1634,
+      "text": "// Found non whitespace. Quit out.",
+      "marker": "object.rs:L1634:C079",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1656,
+      "text": "/// If not `around` (i.e. inner), returns a range that surrounds the paragraph",
+      "marker": "object.rs:L1656:C080",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1657,
+      "text": "/// where `relative_to` is in. If `around`, principally returns the range ending",
+      "marker": "object.rs:L1657:C081",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1658,
+      "text": "/// at the end of the next paragraph.",
+      "marker": "object.rs:L1658:C082",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1659,
+      "text": "///",
+      "marker": "object.rs:L1659:C083",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1660,
+      "text": "/// Here, the \"paragraph\" is defined as a block of non-blank lines or a block of",
+      "marker": "object.rs:L1660:C084",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1661,
+      "text": "/// blank lines. If the paragraph ends with a trailing newline (i.e. not with",
+      "marker": "object.rs:L1661:C085",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1662,
+      "text": "/// EOF), the returned range ends at the trailing newline of the paragraph (i.e.",
+      "marker": "object.rs:L1662:C086",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1663,
+      "text": "/// the trailing newline is not subject to subsequent operations).",
+      "marker": "object.rs:L1663:C087",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1664,
+      "text": "///",
+      "marker": "object.rs:L1664:C088",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1665,
+      "text": "/// Edge cases:",
+      "marker": "object.rs:L1665:C089",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1666,
+      "text": "/// - If `around` and if the current paragraph is the last paragraph of the",
+      "marker": "object.rs:L1666:C090",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1667,
+      "text": "///   file and is blank, then the selection results in an error.",
+      "marker": "object.rs:L1667:C091",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1668,
+      "text": "/// - If `around` and if the current paragraph is the last paragraph of the",
+      "marker": "object.rs:L1668:C092",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1669,
+      "text": "///   file and is not blank, then the returned range starts at the start of the",
+      "marker": "object.rs:L1669:C093",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1670,
+      "text": "///   previous paragraph, if it exists.",
+      "marker": "object.rs:L1670:C094",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1716,
+      "text": "/// Returns a position of the start of the current paragraph, where a paragraph",
+      "marker": "object.rs:L1716:C095",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1717,
+      "text": "/// is defined as a run of non-blank lines or a run of blank lines.",
+      "marker": "object.rs:L1717:C096",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1738,
+      "text": "/// Returns a position of the end of the current paragraph, where a paragraph",
+      "marker": "object.rs:L1738:C097",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1739,
+      "text": "/// is defined as a run of non-blank lines or a run of blank lines.",
+      "marker": "object.rs:L1739:C098",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1740,
+      "text": "/// The trailing newline is excluded from the paragraph.",
+      "marker": "object.rs:L1740:C099",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1897,
+      "text": "// Adjust selection to remove leading and trailing whitespace for multiline inner brackets",
+      "marker": "object.rs:L1897:C100",
+      "v_files": [
+        "vimobject/source_comments.v"
+      ]
+    }
+  ]
+}

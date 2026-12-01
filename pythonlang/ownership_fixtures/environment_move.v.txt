@@ -1,0 +1,8 @@
+import pythonlang
+fn main() {
+ host := pythonlang.Host{ static_context: true }
+ values := {'K': 'V'.to_owned()}
+ api := pythonlang.environment_from_env(&values, &host)!
+ pythonlang.consume_environment(api)
+ pythonlang.consume_environment(api) // expected ownership error
+}

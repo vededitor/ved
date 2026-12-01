@@ -1,0 +1,1099 @@
+{
+  "file": "crates/agent/src/tools/terminal_tool.rs",
+  "production_last_line": 3527,
+  "functions": [
+    {
+      "rust_owner": "impl From<TerminalToolInput> for TerminalToolRequest",
+      "rust_name": "from",
+      "source_line": 213,
+      "end_line": 224,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl From<SandboxedTerminalToolInput> for TerminalToolRequest",
+      "rust_name": "from",
+      "source_line": 228,
+      "end_line": 246,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalTool",
+      "rust_name": "new",
+      "source_line": 255,
+      "end_line": 260,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl SandboxedTerminalTool",
+      "rust_name": "new",
+      "source_line": 269,
+      "end_line": 274,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentTool for TerminalTool",
+      "rust_name": "kind",
+      "source_line": 283,
+      "end_line": 285,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentTool for TerminalTool",
+      "rust_name": "allow_in_restricted_mode",
+      "source_line": 287,
+      "end_line": 289,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentTool for TerminalTool",
+      "rust_name": "initial_title",
+      "source_line": 291,
+      "end_line": 297,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentTool for TerminalTool",
+      "rust_name": "run",
+      "source_line": 299,
+      "end_line": 316,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentTool for SandboxedTerminalTool",
+      "rust_name": "kind",
+      "source_line": 325,
+      "end_line": 327,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentTool for SandboxedTerminalTool",
+      "rust_name": "allow_in_restricted_mode",
+      "source_line": 329,
+      "end_line": 331,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentTool for SandboxedTerminalTool",
+      "rust_name": "initial_title",
+      "source_line": 333,
+      "end_line": 339,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl AgentTool for SandboxedTerminalTool",
+      "rust_name": "run",
+      "source_line": 341,
+      "end_line": 358,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "terminal_initial_title",
+      "source_line": 361,
+      "end_line": 367,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "run_terminal_tool",
+      "source_line": 369,
+      "end_line": 811,
+      "test_only": false,
+      "body_comments": [
+        "// Standing permissions the user already approved — in settings or \"for this",
+        "// thread\" — that every command in the thread inherits and that the model",
+        "// cannot narrow. The actually-enforced policy is always at least this",
+        "// permissive, so a request asking for something *more* restrictive would be",
+        "// silently widened to the floor and mislead the model about its real access.",
+        "// Reject such requests with an explanation instead of running them.",
+        "// The user turned the sandbox off for this thread, so every command",
+        "// runs without one and no sandbox-scoping field can take effect.",
+        "// Name exactly which ones the model set so it can drop them.",
+        "// Validate the model-supplied host patterns up front. Malformed input is",
+        "// the model's responsibility, so surface it back as a tool-call error",
+        "// (the model retries) rather than letting the user approve a request that",
+        "// then fails.",
+        "// Host-specific network access is enforced by a loopback proxy that",
+        "// confines the sandbox to its port. A non-local project's terminal can't",
+        "// reach the proxy. Reject the narrower request rather than silently",
+        "// widening it to all-host access.",
+        "// On Linux the sandbox (bwrap) can only bind a path that already exists,",
+        "// and granting a not-yet-existing path would silently widen the grant to",
+        "// its nearest existing ancestor directory. Reject anything that",
+        "// isn't an already-existing directory so the user is only ever asked to",
+        "// approve — and only ever grants — exactly the paths shown to them.",
+        "// Resolve each requested path to its canonical target now, at approval",
+        "// intake, and carry the pair forward. Persisting the resolved canonical is",
+        "// what lets enforcement rebuild the grant via a verifying reopen rather than",
+        "// re-resolving the requested path by string (closing a symlink TOCTOU). A",
+        "// path that can't be resolved is dropped — fail-closed.",
+        "// Build the sandbox request, then decide whether we can actually sandbox.",
+        "// The sandbox itself never silently runs a command unsandboxed: if it can't",
+        "// create the sandbox it aborts. As the consumer we may still run the command",
+        "// without a sandbox (when the user has opted into that), but we record",
+        "// *why* in `sandbox_not_applied` so we can warn the user and tell the agent.",
+        "// A standing \"run unsandboxed for this thread\" grant (any platform) and the",
+        "// Linux/Windows sandbox-creation fallbacks reassign this; on platforms",
+        "// without a sandbox integration the binding stays `None` and wouldn't need",
+        "// `mut`.",
+        "// Every command in this thread runs unsandboxed because the user",
+        "// approved it — a model-requested \"run unsandboxed\" escape granted",
+        "// for the thread, or the sandbox-creation fallback after a failure.",
+        "// Record why so the model is told it ran without isolation.",
+        "// The viability check runs a brief probe subprocess, so do it off",
+        "// the main thread. On Linux and Windows the sandbox can genuinely be",
+        "// unavailable (missing `bwrap`, disabled user namespaces, a Windows",
+        "// build without Process Security Environment support, …); rather",
+        "// than silently failing open, we ask the user how to proceed and let",
+        "// them retry after fixing their environment. (On macOS the probe",
+        "// never fails, so this prompt isn't offered there.)",
+        "// Each retry re-probes from scratch, so the failure reason shown to",
+        "// the user reflects the *current* environment (e.g. it can change",
+        "// from \"no bwrap\" to \"bwrap is setuid\" after they install one).",
+        "// Distinct from the intentional skips above (settings / thread",
+        "// grant): the sandbox was requested but couldn't be created.",
+        "// On macOS the probe only fails when the policy itself",
+        "// can't be built (e.g. a required write grant or `.git`",
+        "// protection no longer exists or fails its verifying",
+        "// reopen). Running the command anyway would silently",
+        "// drop access the user approved — or a safety-critical",
+        "// protection — so fail closed with the reason instead.",
+        "// When sandboxing was active but the command ran without a sandbox (a",
+        "// settings opt-out, a thread grant, or a sandbox-creation failure the user",
+        "// chose to run through), tell the agent so it can account for the weaker",
+        "// isolation. Computed here — after the Windows fallback above may have set",
+        "// the reason — so every affected command communicates the state."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_write_paths",
+      "source_line": 813,
+      "end_line": 837,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "join_write_paths",
+      "source_line": 839,
+      "end_line": 859,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "network_request_to_sandbox_network_access",
+      "source_line": 861,
+      "end_line": 883,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "build_network_request",
+      "source_line": 885,
+      "end_line": 909,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TerminalOutputSelection",
+      "rust_name": "is_enabled",
+      "source_line": 918,
+      "end_line": 920,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "select_terminal_output_lines",
+      "source_line": 923,
+      "end_line": 949,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "process_content",
+      "source_line": 951,
+      "end_line": 1027,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "working_dir",
+      "source_line": 1029,
+      "end_line": 1063,
+      "test_only": false,
+      "body_comments": [
+        "// Skip single-file worktrees: a file can't be a working directory."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "resolve_cd_in_worktrees",
+      "source_line": 1065,
+      "end_line": 1107,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Executes a shell one-liner and returns the combined output.",
+      "line": 27
+    },
+    {
+      "text": "///",
+      "line": 28
+    },
+    {
+      "text": "/// This tool spawns a process using the user's shell, reads from stdout and stderr (preserving the order of writes), and returns a string with the combined output result.",
+      "line": 29
+    },
+    {
+      "text": "///",
+      "line": 30
+    },
+    {
+      "text": "/// The output results will be shown to the user already, only list it again if necessary, avoid being redundant.",
+      "line": 31
+    },
+    {
+      "text": "///",
+      "line": 32
+    },
+    {
+      "text": "/// Always set the working directory with the `cd` parameter, never with `cd` inside `command`; otherwise it will error.",
+      "line": 33
+    },
+    {
+      "text": "///",
+      "line": 34
+    },
+    {
+      "text": "/// Do not generate terminal commands that use shell substitutions or interpolations such as `$VAR`, `${VAR}`, `$(...)`, backticks, `$((...))`, `<(...)`, or `>(...)`. Resolve those values yourself before calling this tool, or ask the user for the literal value to use.",
+      "line": 35
+    },
+    {
+      "text": "///",
+      "line": 36
+    },
+    {
+      "text": "/// Do not pipe output to `head`, `tail`, or similar output-filtering commands just to reduce what you receive. Instead, use `head_lines` and/or `tail_lines`; this keeps the terminal output visible to the user in real time while limiting only the final output sent back to you. When both are specified, the first `head_lines` lines are returned, then a blank line, then the last `tail_lines` lines. Avoid requesting too many lines, or the response may waste tokens or exceed the context window.",
+      "line": 37
+    },
+    {
+      "text": "///",
+      "line": 38
+    },
+    {
+      "text": "/// Do not use this tool for commands that run indefinitely, such as servers (like `npm run start`, `npm run dev`, `python -m http.server`, etc) or file watchers that don't terminate on their own.",
+      "line": 39
+    },
+    {
+      "text": "///",
+      "line": 40
+    },
+    {
+      "text": "/// For potentially long-running commands, prefer specifying `timeout_ms` to bound runtime and prevent indefinite hangs.",
+      "line": 41
+    },
+    {
+      "text": "///",
+      "line": 42
+    },
+    {
+      "text": "/// Remember that each invocation of this tool will spawn a new shell process, so you can't rely on any state from previous invocations.",
+      "line": 43
+    },
+    {
+      "text": "///",
+      "line": 44
+    },
+    {
+      "text": "/// The terminal is an interactive pty, so any command that blocks waiting for input will hang the tool until it times out. To avoid this:",
+      "line": 45
+    },
+    {
+      "text": "///",
+      "line": 46
+    },
+    {
+      "text": "/// - Always insert `--no-pager` immediately after `git` for any read-only git command, including `git log`, `git diff`, `git show`, `git blame`, and `git stash show`. Example: `git --no-pager log -n 5` (NOT `git log -n 5`).",
+      "line": 47
+    },
+    {
+      "text": "/// - Prefer Git flags that avoid optional metadata writes when possible, such as `git --no-optional-locks status` instead of `git status`.",
+      "line": 48
+    },
+    {
+      "text": "/// - Always prepend `GIT_EDITOR=true ` to any git command that may invoke an editor, including `git rebase`, `git commit`, `git merge`, and `git tag`. Example: `GIT_EDITOR=true git rebase origin/main` (NOT `git rebase origin/main`).",
+      "line": 49
+    },
+    {
+      "text": "/// - For other commands that may open a pager or editor, set `PAGER=cat` and/or `EDITOR=true` similarly.",
+      "line": 50
+    },
+    {
+      "text": "/// The one-liner command to execute. Do not include shell substitutions or interpolations such as `$VAR`, `${VAR}`, `$(...)`, backticks, `$((...))`, `<(...)`, or `>(...)`; resolve those values first or ask the user for the literal value to use.",
+      "line": 53
+    },
+    {
+      "text": "///",
+      "line": 54
+    },
+    {
+      "text": "/// REMINDER: read-only git commands (`git log`, `git diff`, `git show`, `git blame`) MUST include `--no-pager` (e.g. `git --no-pager log`). Prefer `git --no-optional-locks status` over `git status` to avoid optional metadata writes. Git commands that may open an editor (`git rebase`, `git commit`, `git merge`, `git tag`) MUST be prefixed with `GIT_EDITOR=true ` (e.g. `GIT_EDITOR=true git rebase origin/main`). Otherwise the terminal will hang.",
+      "line": 55
+    },
+    {
+      "text": "/// Working directory: a project root directory or any subdirectory of one, given by name or absolute path. E.g. `my-project/src`, `/home/user/my-project`, or on Windows `my-project\\src` or `C:\\Users\\me\\my-project`.",
+      "line": 57
+    },
+    {
+      "text": "/// Optional maximum runtime (in milliseconds). If exceeded, the running terminal task is killed.",
+      "line": 59
+    },
+    {
+      "text": "/// Return only the first N lines of terminal output to the model after the command finishes. Do not pipe output to `head`; use this parameter instead so the user can still see live output. Avoid requesting too many lines, or the response may waste tokens or exceed the context window.",
+      "line": 61
+    },
+    {
+      "text": "/// Return only the last N lines of terminal output to the model after the command finishes. Do not pipe output to `tail`; use this parameter instead so the user can still see live output. Avoid requesting too many lines, or the response may waste tokens or exceed the context window.",
+      "line": 64
+    },
+    {
+      "text": "/// Executes a shell one-liner and returns the combined output.",
+      "line": 69
+    },
+    {
+      "text": "///",
+      "line": 70
+    },
+    {
+      "text": "/// This tool spawns a process using the user's shell, reads from stdout and stderr (preserving the order of writes), and returns a string with the combined output result.",
+      "line": 71
+    },
+    {
+      "text": "///",
+      "line": 72
+    },
+    {
+      "text": "/// The output results will be shown to the user already, only list it again if necessary, avoid being redundant.",
+      "line": 73
+    },
+    {
+      "text": "///",
+      "line": 74
+    },
+    {
+      "text": "/// Always set the working directory with the `cd` parameter, never with `cd` inside `command`; otherwise it will error.",
+      "line": 75
+    },
+    {
+      "text": "///",
+      "line": 76
+    },
+    {
+      "text": "/// Do not generate terminal commands that use shell substitutions or interpolations such as `$VAR`, `${VAR}`, `$(...)`, backticks, `$((...))`, `<(...)`, or `>(...)`. Resolve those values first or ask the user for the literal value to use.",
+      "line": 77
+    },
+    {
+      "text": "///",
+      "line": 78
+    },
+    {
+      "text": "/// Do not pipe output to `head`, `tail`, or similar output-filtering commands just to reduce what you receive. Instead, use `head_lines` and/or `tail_lines`; this keeps the terminal output visible to the user in real time while limiting only the final output sent back to you. When both are specified, the first `head_lines` lines are returned, then a blank line, then the last `tail_lines` lines. Avoid requesting too many lines, or the response may waste tokens or exceed the context window.",
+      "line": 79
+    },
+    {
+      "text": "///",
+      "line": 80
+    },
+    {
+      "text": "/// Do not use this tool for commands that run indefinitely, such as servers (like `npm run start`, `npm run dev`, `python -m http.server`, etc) or file watchers that don't terminate on their own.",
+      "line": 81
+    },
+    {
+      "text": "///",
+      "line": 82
+    },
+    {
+      "text": "/// For potentially long-running commands, prefer specifying `timeout_ms` to bound runtime and prevent indefinite hangs.",
+      "line": 83
+    },
+    {
+      "text": "///",
+      "line": 84
+    },
+    {
+      "text": "/// Remember that each invocation of this tool will spawn a new shell process, so you can't rely on any state from previous invocations.",
+      "line": 85
+    },
+    {
+      "text": "///",
+      "line": 86
+    },
+    {
+      "text": "/// The terminal is an interactive pty, so any command that blocks waiting for input will hang the tool until it times out. To avoid this:",
+      "line": 87
+    },
+    {
+      "text": "///",
+      "line": 88
+    },
+    {
+      "text": "/// - Always insert `--no-pager` immediately after `git` for any read-only git command, including `git log`, `git diff`, `git show`, `git blame`, and `git stash show`. Example: `git --no-pager log -n 5` (NOT `git log -n 5`).",
+      "line": 89
+    },
+    {
+      "text": "/// - Prefer Git flags that avoid optional metadata writes when possible, such as `git --no-optional-locks status` instead of `git status`.",
+      "line": 90
+    },
+    {
+      "text": "/// - Always prepend `GIT_EDITOR=true ` to any git command that may invoke an editor, including `git rebase`, `git commit`, `git merge`, and `git tag`. Example: `GIT_EDITOR=true git rebase origin/main` (NOT `git rebase origin/main`).",
+      "line": 91
+    },
+    {
+      "text": "/// - For other commands that may open a pager or editor, set `PAGER=cat` and/or `EDITOR=true` similarly.",
+      "line": 92
+    },
+    {
+      "text": "/// The one-liner command to execute. Do not include shell substitutions or interpolations such as `$VAR`, `${VAR}`, `$(...)`, backticks, `$((...))`, `<(...)`, or `>(...)`; resolve those values first or ask the user for the literal value to use.",
+      "line": 95
+    },
+    {
+      "text": "///",
+      "line": 96
+    },
+    {
+      "text": "/// REMINDER: read-only git commands (`git log`, `git diff`, `git show`, `git blame`) MUST include `--no-pager` (e.g. `git --no-pager log`). Prefer `git --no-optional-locks status` over `git status` to avoid optional metadata writes. Git commands that may open an editor (`git rebase`, `git commit`, `git merge`, `git tag`) MUST be prefixed with `GIT_EDITOR=true ` (e.g. `GIT_EDITOR=true git rebase origin/main`). Otherwise the terminal will hang.",
+      "line": 97
+    },
+    {
+      "text": "/// Working directory: a project root directory or any subdirectory of one, given by name or absolute path. E.g. `my-project/src`, `/home/user/my-project`, or on Windows `my-project\\src` or `C:\\Users\\me\\my-project`.",
+      "line": 99
+    },
+    {
+      "text": "/// Optional maximum runtime (in milliseconds). If exceeded, the running terminal task is killed.",
+      "line": 101
+    },
+    {
+      "text": "/// Return only the first N lines of terminal output to the model after the command finishes. Do not pipe output to `head`; use this parameter instead so the user can still see live output. Avoid requesting too many lines, or the response may waste tokens or exceed the context window.",
+      "line": 103
+    },
+    {
+      "text": "/// Return only the last N lines of terminal output to the model after the command finishes. Do not pipe output to `tail`; use this parameter instead so the user can still see live output. Avoid requesting too many lines, or the response may waste tokens or exceed the context window.",
+      "line": 106
+    },
+    {
+      "text": "/// Hosts the command needs outbound network access to.",
+      "line": 109
+    },
+    {
+      "text": "///",
+      "line": 110
+    },
+    {
+      "text": "/// Sandboxed commands cannot reach the network by default. List the hosts",
+      "line": 111
+    },
+    {
+      "text": "/// the command needs (e.g. `[\"github.com\", \"*.npmjs.org\"]`) when running",
+      "line": 112
+    },
+    {
+      "text": "/// commands that fetch or upload (installing dependencies, cloning,",
+      "line": 113
+    },
+    {
+      "text": "/// pushing, downloading, etc.). Each entry must be a hostname or a",
+      "line": 114
+    },
+    {
+      "text": "/// leading-`*.` subdomain wildcard; IP literals and other wildcards are",
+      "line": 115
+    },
+    {
+      "text": "/// rejected. Requesting network access triggers a user approval prompt, so",
+      "line": 116
+    },
+    {
+      "text": "/// only list hosts you expect the command to need.",
+      "line": 117
+    },
+    {
+      "text": "/// Set to `true` only if the command needs outbound network access to",
+      "line": 125
+    },
+    {
+      "text": "/// hosts you can't enumerate up front.",
+      "line": 126
+    },
+    {
+      "text": "///",
+      "line": 127
+    },
+    {
+      "text": "/// This grants unrestricted outbound network access. On platforms that",
+      "line": 128
+    },
+    {
+      "text": "/// support host-specific grants, prefer `allow_hosts` with specific",
+      "line": 129
+    },
+    {
+      "text": "/// hostnames whenever possible, so the user knows what's being approved.",
+      "line": 130
+    },
+    {
+      "text": "/// Requesting it triggers a user approval prompt.",
+      "line": 131
+    },
+    {
+      "text": "/// Paths the command needs to write to outside the default-writable",
+      "line": 134
+    },
+    {
+      "text": "/// locations.",
+      "line": 135
+    },
+    {
+      "text": "///",
+      "line": 136
+    },
+    {
+      "text": "/// Provide absolute or worktree-relative paths; each",
+      "line": 143
+    },
+    {
+      "text": "/// directory grants write access to its whole subtree. Prefer this over",
+      "line": 144
+    },
+    {
+      "text": "/// `allow_fs_write_all` whenever you can enumerate the paths. Requesting",
+      "line": 145
+    },
+    {
+      "text": "/// paths triggers a user approval prompt. Git metadata paths cannot be",
+      "line": 146
+    },
+    {
+      "text": "/// requested and will never be made writable while sandboxed.",
+      "line": 147
+    },
+    {
+      "text": "/// Set to `true` only when the command needs to write outside the",
+      "line": 162
+    },
+    {
+      "text": "/// default-writable locations but the specific paths cannot be",
+      "line": 163
+    },
+    {
+      "text": "/// enumerated up front.",
+      "line": 164
+    },
+    {
+      "text": "///",
+      "line": 165
+    },
+    {
+      "text": "/// This is a broad escape hatch — prefer `fs_write_paths` whenever the",
+      "line": 166
+    },
+    {
+      "text": "/// set of paths is known. Protected Git metadata remains read-only.",
+      "line": 167
+    },
+    {
+      "text": "/// Requesting it triggers a user approval prompt.",
+      "line": 168
+    },
+    {
+      "text": "/// Set to `true` only as a last resort, to run the command fully outside",
+      "line": 172
+    },
+    {
+      "text": "/// the sandbox.",
+      "line": 173
+    },
+    {
+      "text": "///",
+      "line": 174
+    },
+    {
+      "text": "/// First try the narrower options (`allow_hosts`, `fs_write_paths`, or",
+      "line": 175
+    },
+    {
+      "text": "/// `allow_fs_write_all`); use this only when the command",
+      "line": 176
+    },
+    {
+      "text": "/// needs behavior the sandbox can't grant on a per-permission basis,",
+      "line": 177
+    },
+    {
+      "text": "/// including commands that must write Git metadata.",
+      "line": 178
+    },
+    {
+      "text": "/// Requesting it triggers a user approval prompt.",
+      "line": 179
+    },
+    {
+      "text": "/// A short justification for why this command needs the sandbox",
+      "line": 182
+    },
+    {
+      "text": "/// permission(s) it requests (`allow_hosts`, `allow_all_hosts`,",
+      "line": 183
+    },
+    {
+      "text": "/// `fs_write_paths`, `allow_fs_write_all`, or `unsandboxed`).",
+      "line": 184
+    },
+    {
+      "text": "///",
+      "line": 185
+    },
+    {
+      "text": "/// Required whenever you request any of those permissions; omit it for",
+      "line": 186
+    },
+    {
+      "text": "/// ordinary commands that request none. Write it in your own voice — it",
+      "line": 187
+    },
+    {
+      "text": "/// is shown to the user, attributed to you, when they're asked to approve",
+      "line": 188
+    },
+    {
+      "text": "/// the request.",
+      "line": 189
+    },
+    {
+      "text": "// Standing permissions the user already approved — in settings or \"for this",
+      "line": 403
+    },
+    {
+      "text": "// thread\" — that every command in the thread inherits and that the model",
+      "line": 404
+    },
+    {
+      "text": "// cannot narrow. The actually-enforced policy is always at least this",
+      "line": 405
+    },
+    {
+      "text": "// permissive, so a request asking for something *more* restrictive would be",
+      "line": 406
+    },
+    {
+      "text": "// silently widened to the floor and mislead the model about its real access.",
+      "line": 407
+    },
+    {
+      "text": "// Reject such requests with an explanation instead of running them.",
+      "line": 408
+    },
+    {
+      "text": "// The user turned the sandbox off for this thread, so every command",
+      "line": 419
+    },
+    {
+      "text": "// runs without one and no sandbox-scoping field can take effect.",
+      "line": 420
+    },
+    {
+      "text": "// Name exactly which ones the model set so it can drop them.",
+      "line": 421
+    },
+    {
+      "text": "// Validate the model-supplied host patterns up front. Malformed input is",
+      "line": 466
+    },
+    {
+      "text": "// the model's responsibility, so surface it back as a tool-call error",
+      "line": 467
+    },
+    {
+      "text": "// (the model retries) rather than letting the user approve a request that",
+      "line": 468
+    },
+    {
+      "text": "// then fails.",
+      "line": 469
+    },
+    {
+      "text": "// Host-specific network access is enforced by a loopback proxy that",
+      "line": 476
+    },
+    {
+      "text": "// confines the sandbox to its port. A non-local project's terminal can't",
+      "line": 477
+    },
+    {
+      "text": "// reach the proxy. Reject the narrower request rather than silently",
+      "line": 478
+    },
+    {
+      "text": "// widening it to all-host access.",
+      "line": 479
+    },
+    {
+      "text": "// On Linux the sandbox (bwrap) can only bind a path that already exists,",
+      "line": 505
+    },
+    {
+      "text": "// and granting a not-yet-existing path would silently widen the grant to",
+      "line": 506
+    },
+    {
+      "text": "// its nearest existing ancestor directory. Reject anything that",
+      "line": 507
+    },
+    {
+      "text": "// isn't an already-existing directory so the user is only ever asked to",
+      "line": 508
+    },
+    {
+      "text": "// approve — and only ever grants — exactly the paths shown to them.",
+      "line": 509
+    },
+    {
+      "text": "// Resolve each requested path to its canonical target now, at approval",
+      "line": 525
+    },
+    {
+      "text": "// intake, and carry the pair forward. Persisting the resolved canonical is",
+      "line": 526
+    },
+    {
+      "text": "// what lets enforcement rebuild the grant via a verifying reopen rather than",
+      "line": 527
+    },
+    {
+      "text": "// re-resolving the requested path by string (closing a symlink TOCTOU). A",
+      "line": 528
+    },
+    {
+      "text": "// path that can't be resolved is dropped — fail-closed.",
+      "line": 529
+    },
+    {
+      "text": "// Build the sandbox request, then decide whether we can actually sandbox.",
+      "line": 580
+    },
+    {
+      "text": "// The sandbox itself never silently runs a command unsandboxed: if it can't",
+      "line": 581
+    },
+    {
+      "text": "// create the sandbox it aborts. As the consumer we may still run the command",
+      "line": 582
+    },
+    {
+      "text": "// without a sandbox (when the user has opted into that), but we record",
+      "line": 583
+    },
+    {
+      "text": "// *why* in `sandbox_not_applied` so we can warn the user and tell the agent.",
+      "line": 584
+    },
+    {
+      "text": "// A standing \"run unsandboxed for this thread\" grant (any platform) and the",
+      "line": 585
+    },
+    {
+      "text": "// Linux/Windows sandbox-creation fallbacks reassign this; on platforms",
+      "line": 586
+    },
+    {
+      "text": "// without a sandbox integration the binding stays `None` and wouldn't need",
+      "line": 587
+    },
+    {
+      "text": "// `mut`.",
+      "line": 588
+    },
+    {
+      "text": "// Every command in this thread runs unsandboxed because the user",
+      "line": 597
+    },
+    {
+      "text": "// approved it — a model-requested \"run unsandboxed\" escape granted",
+      "line": 598
+    },
+    {
+      "text": "// for the thread, or the sandbox-creation fallback after a failure.",
+      "line": 599
+    },
+    {
+      "text": "// Record why so the model is told it ran without isolation.",
+      "line": 600
+    },
+    {
+      "text": "// The viability check runs a brief probe subprocess, so do it off",
+      "line": 625
+    },
+    {
+      "text": "// the main thread. On Linux and Windows the sandbox can genuinely be",
+      "line": 626
+    },
+    {
+      "text": "// unavailable (missing `bwrap`, disabled user namespaces, a Windows",
+      "line": 627
+    },
+    {
+      "text": "// build without Process Security Environment support, …); rather",
+      "line": 628
+    },
+    {
+      "text": "// than silently failing open, we ask the user how to proceed and let",
+      "line": 629
+    },
+    {
+      "text": "// them retry after fixing their environment. (On macOS the probe",
+      "line": 630
+    },
+    {
+      "text": "// never fails, so this prompt isn't offered there.)",
+      "line": 631
+    },
+    {
+      "text": "// Each retry re-probes from scratch, so the failure reason shown to",
+      "line": 632
+    },
+    {
+      "text": "// the user reflects the *current* environment (e.g. it can change",
+      "line": 633
+    },
+    {
+      "text": "// from \"no bwrap\" to \"bwrap is setuid\" after they install one).",
+      "line": 634
+    },
+    {
+      "text": "// Distinct from the intentional skips above (settings / thread",
+      "line": 649
+    },
+    {
+      "text": "// grant): the sandbox was requested but couldn't be created.",
+      "line": 650
+    },
+    {
+      "text": "// On macOS the probe only fails when the policy itself",
+      "line": 696
+    },
+    {
+      "text": "// can't be built (e.g. a required write grant or `.git`",
+      "line": 697
+    },
+    {
+      "text": "// protection no longer exists or fails its verifying",
+      "line": 698
+    },
+    {
+      "text": "// reopen). Running the command anyway would silently",
+      "line": 699
+    },
+    {
+      "text": "// drop access the user approved — or a safety-critical",
+      "line": 700
+    },
+    {
+      "text": "// protection — so fail closed with the reason instead.",
+      "line": 701
+    },
+    {
+      "text": "// When sandboxing was active but the command ran without a sandbox (a",
+      "line": 735
+    },
+    {
+      "text": "// settings opt-out, a thread grant, or a sandbox-creation failure the user",
+      "line": 736
+    },
+    {
+      "text": "// chose to run through), tell the agent so it can account for the weaker",
+      "line": 737
+    },
+    {
+      "text": "// isolation. Computed here — after the Windows fallback above may have set",
+      "line": 738
+    },
+    {
+      "text": "// the reason — so every affected command communicates the state.",
+      "line": 739
+    },
+    {
+      "text": "/// Resolve model-requested write paths into absolute paths.",
+      "line": 813
+    },
+    {
+      "text": "///",
+      "line": 814
+    },
+    {
+      "text": "/// Relative paths are resolved against the command's working directory when",
+      "line": 815
+    },
+    {
+      "text": "/// known, otherwise against the project's first worktree root. Paths that",
+      "line": 816
+    },
+    {
+      "text": "/// can't be made absolute (relative paths with no base) are dropped. The",
+      "line": 817
+    },
+    {
+      "text": "/// resulting paths are shown to the user for approval, so resolving against",
+      "line": 818
+    },
+    {
+      "text": "/// model-controlled inputs is safe — nothing is granted without that prompt.",
+      "line": 819
+    },
+    {
+      "text": "/// Pure path-joining step of [`resolve_write_paths`], split out so it can be",
+      "line": 839
+    },
+    {
+      "text": "/// unit-tested without a `Project`/`App`.",
+      "line": 840
+    },
+    {
+      "text": "///",
+      "line": 841
+    },
+    {
+      "text": "/// Each path is lexically normalized (resolving `.`/`..`) so that later",
+      "line": 842
+    },
+    {
+      "text": "/// subtree-containment checks and the user-facing approval prompt operate on",
+      "line": 843
+    },
+    {
+      "text": "/// the same path the sandbox will ultimately enforce. Relative paths with no",
+      "line": 844
+    },
+    {
+      "text": "/// base, and paths that traverse above the filesystem root, are dropped.",
+      "line": 845
+    },
+    {
+      "text": "/// Convert a (validated) network request into the access mode enforced by the",
+      "line": 861
+    },
+    {
+      "text": "/// terminal sandbox.",
+      "line": 862
+    },
+    {
+      "text": "/// Parse and validate the model's network escalation request. `allow_all_hosts`",
+      "line": 885
+    },
+    {
+      "text": "/// subsumes any specific `allow_hosts` list. Returns an error string suitable",
+      "line": 886
+    },
+    {
+      "text": "/// for showing back to the model when a host pattern is malformed.",
+      "line": 887
+    },
+    {
+      "text": "// Skip single-file worktrees: a file can't be a working directory.",
+      "line": 1051
+    },
+    {
+      "text": "/// Resolves a `cd` argument to an absolute worktree directory. `cd` may be a",
+      "line": 1065
+    },
+    {
+      "text": "/// worktree's root name or an absolute path to a worktree or a subdirectory",
+      "line": 1066
+    },
+    {
+      "text": "/// therein.",
+      "line": 1067
+    },
+    {
+      "text": "///",
+      "line": 1068
+    },
+    {
+      "text": "/// Absolute paths are classified with the project's [`PathStyle`] rather than",
+      "line": 1069
+    },
+    {
+      "text": "/// the host's, so an absolute POSIX path resolves correctly on a Windows host",
+      "line": 1070
+    },
+    {
+      "text": "/// driving a WSL/SSH project (#60040).",
+      "line": 1071
+    },
+    {
+      "text": "///",
+      "line": 1072
+    },
+    {
+      "text": "/// Both `cd` and the worktree roots are lexically normalized before prefix",
+      "line": 1073
+    },
+    {
+      "text": "/// matching. This resolves `.` and `..` components up front, so a path that",
+      "line": 1074
+    },
+    {
+      "text": "/// escapes a worktree does not have that worktree's root as a prefix and is",
+      "line": 1075
+    },
+    {
+      "text": "/// rejected (#60014). On Windows-style projects it also unifies `/` and `\\`",
+      "line": 1076
+    },
+    {
+      "text": "/// separators, since models frequently write `C:/foo/bar` for a root stored",
+      "line": 1077
+    },
+    {
+      "text": "/// as `C:\\foo\\bar`.",
+      "line": 1078
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1108
+    }
+  ],
+  "production_lines": 1108,
+  "production_bytes": 49378,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1109,
+      "end_line": 3527
+    }
+  ]
+}

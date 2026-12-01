@@ -1,0 +1,1653 @@
+{
+  "source": "crates/agent/src/tools/terminal_tool.rs",
+  "comments": [
+    {
+      "source_line": 27,
+      "text": "/// Executes a shell one-liner and returns the combined output.",
+      "marker": "terminal_tool.rs:L27:C001",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 28,
+      "text": "///",
+      "marker": "terminal_tool.rs:L28:C002",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 29,
+      "text": "/// This tool spawns a process using the user's shell, reads from stdout and stderr (preserving the order of writes), and returns a string with the combined output result.",
+      "marker": "terminal_tool.rs:L29:C003",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 30,
+      "text": "///",
+      "marker": "terminal_tool.rs:L30:C004",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 31,
+      "text": "/// The output results will be shown to the user already, only list it again if necessary, avoid being redundant.",
+      "marker": "terminal_tool.rs:L31:C005",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 32,
+      "text": "///",
+      "marker": "terminal_tool.rs:L32:C006",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 33,
+      "text": "/// Always set the working directory with the `cd` parameter, never with `cd` inside `command`; otherwise it will error.",
+      "marker": "terminal_tool.rs:L33:C007",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 34,
+      "text": "///",
+      "marker": "terminal_tool.rs:L34:C008",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 35,
+      "text": "/// Do not generate terminal commands that use shell substitutions or interpolations such as `$VAR`, `${VAR}`, `$(...)`, backticks, `$((...))`, `<(...)`, or `>(...)`. Resolve those values yourself before calling this tool, or ask the user for the literal value to use.",
+      "marker": "terminal_tool.rs:L35:C009",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 36,
+      "text": "///",
+      "marker": "terminal_tool.rs:L36:C010",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 37,
+      "text": "/// Do not pipe output to `head`, `tail`, or similar output-filtering commands just to reduce what you receive. Instead, use `head_lines` and/or `tail_lines`; this keeps the terminal output visible to the user in real time while limiting only the final output sent back to you. When both are specified, the first `head_lines` lines are returned, then a blank line, then the last `tail_lines` lines. Avoid requesting too many lines, or the response may waste tokens or exceed the context window.",
+      "marker": "terminal_tool.rs:L37:C011",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 38,
+      "text": "///",
+      "marker": "terminal_tool.rs:L38:C012",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 39,
+      "text": "/// Do not use this tool for commands that run indefinitely, such as servers (like `npm run start`, `npm run dev`, `python -m http.server`, etc) or file watchers that don't terminate on their own.",
+      "marker": "terminal_tool.rs:L39:C013",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 40,
+      "text": "///",
+      "marker": "terminal_tool.rs:L40:C014",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 41,
+      "text": "/// For potentially long-running commands, prefer specifying `timeout_ms` to bound runtime and prevent indefinite hangs.",
+      "marker": "terminal_tool.rs:L41:C015",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 42,
+      "text": "///",
+      "marker": "terminal_tool.rs:L42:C016",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 43,
+      "text": "/// Remember that each invocation of this tool will spawn a new shell process, so you can't rely on any state from previous invocations.",
+      "marker": "terminal_tool.rs:L43:C017",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 44,
+      "text": "///",
+      "marker": "terminal_tool.rs:L44:C018",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 45,
+      "text": "/// The terminal is an interactive pty, so any command that blocks waiting for input will hang the tool until it times out. To avoid this:",
+      "marker": "terminal_tool.rs:L45:C019",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 46,
+      "text": "///",
+      "marker": "terminal_tool.rs:L46:C020",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 47,
+      "text": "/// - Always insert `--no-pager` immediately after `git` for any read-only git command, including `git log`, `git diff`, `git show`, `git blame`, and `git stash show`. Example: `git --no-pager log -n 5` (NOT `git log -n 5`).",
+      "marker": "terminal_tool.rs:L47:C021",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 48,
+      "text": "/// - Prefer Git flags that avoid optional metadata writes when possible, such as `git --no-optional-locks status` instead of `git status`.",
+      "marker": "terminal_tool.rs:L48:C022",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 49,
+      "text": "/// - Always prepend `GIT_EDITOR=true ` to any git command that may invoke an editor, including `git rebase`, `git commit`, `git merge`, and `git tag`. Example: `GIT_EDITOR=true git rebase origin/main` (NOT `git rebase origin/main`).",
+      "marker": "terminal_tool.rs:L49:C023",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 50,
+      "text": "/// - For other commands that may open a pager or editor, set `PAGER=cat` and/or `EDITOR=true` similarly.",
+      "marker": "terminal_tool.rs:L50:C024",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 53,
+      "text": "/// The one-liner command to execute. Do not include shell substitutions or interpolations such as `$VAR`, `${VAR}`, `$(...)`, backticks, `$((...))`, `<(...)`, or `>(...)`; resolve those values first or ask the user for the literal value to use.",
+      "marker": "terminal_tool.rs:L53:C025",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 54,
+      "text": "///",
+      "marker": "terminal_tool.rs:L54:C026",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 55,
+      "text": "/// REMINDER: read-only git commands (`git log`, `git diff`, `git show`, `git blame`) MUST include `--no-pager` (e.g. `git --no-pager log`). Prefer `git --no-optional-locks status` over `git status` to avoid optional metadata writes. Git commands that may open an editor (`git rebase`, `git commit`, `git merge`, `git tag`) MUST be prefixed with `GIT_EDITOR=true ` (e.g. `GIT_EDITOR=true git rebase origin/main`). Otherwise the terminal will hang.",
+      "marker": "terminal_tool.rs:L55:C027",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 57,
+      "text": "/// Working directory: a project root directory or any subdirectory of one, given by name or absolute path. E.g. `my-project/src`, `/home/user/my-project`, or on Windows `my-project\\src` or `C:\\Users\\me\\my-project`.",
+      "marker": "terminal_tool.rs:L57:C028",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 59,
+      "text": "/// Optional maximum runtime (in milliseconds). If exceeded, the running terminal task is killed.",
+      "marker": "terminal_tool.rs:L59:C029",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 61,
+      "text": "/// Return only the first N lines of terminal output to the model after the command finishes. Do not pipe output to `head`; use this parameter instead so the user can still see live output. Avoid requesting too many lines, or the response may waste tokens or exceed the context window.",
+      "marker": "terminal_tool.rs:L61:C030",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 64,
+      "text": "/// Return only the last N lines of terminal output to the model after the command finishes. Do not pipe output to `tail`; use this parameter instead so the user can still see live output. Avoid requesting too many lines, or the response may waste tokens or exceed the context window.",
+      "marker": "terminal_tool.rs:L64:C031",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 69,
+      "text": "/// Executes a shell one-liner and returns the combined output.",
+      "marker": "terminal_tool.rs:L69:C032",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 70,
+      "text": "///",
+      "marker": "terminal_tool.rs:L70:C033",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 71,
+      "text": "/// This tool spawns a process using the user's shell, reads from stdout and stderr (preserving the order of writes), and returns a string with the combined output result.",
+      "marker": "terminal_tool.rs:L71:C034",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 72,
+      "text": "///",
+      "marker": "terminal_tool.rs:L72:C035",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 73,
+      "text": "/// The output results will be shown to the user already, only list it again if necessary, avoid being redundant.",
+      "marker": "terminal_tool.rs:L73:C036",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 74,
+      "text": "///",
+      "marker": "terminal_tool.rs:L74:C037",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 75,
+      "text": "/// Always set the working directory with the `cd` parameter, never with `cd` inside `command`; otherwise it will error.",
+      "marker": "terminal_tool.rs:L75:C038",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 76,
+      "text": "///",
+      "marker": "terminal_tool.rs:L76:C039",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 77,
+      "text": "/// Do not generate terminal commands that use shell substitutions or interpolations such as `$VAR`, `${VAR}`, `$(...)`, backticks, `$((...))`, `<(...)`, or `>(...)`. Resolve those values first or ask the user for the literal value to use.",
+      "marker": "terminal_tool.rs:L77:C040",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 78,
+      "text": "///",
+      "marker": "terminal_tool.rs:L78:C041",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 79,
+      "text": "/// Do not pipe output to `head`, `tail`, or similar output-filtering commands just to reduce what you receive. Instead, use `head_lines` and/or `tail_lines`; this keeps the terminal output visible to the user in real time while limiting only the final output sent back to you. When both are specified, the first `head_lines` lines are returned, then a blank line, then the last `tail_lines` lines. Avoid requesting too many lines, or the response may waste tokens or exceed the context window.",
+      "marker": "terminal_tool.rs:L79:C042",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 80,
+      "text": "///",
+      "marker": "terminal_tool.rs:L80:C043",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 81,
+      "text": "/// Do not use this tool for commands that run indefinitely, such as servers (like `npm run start`, `npm run dev`, `python -m http.server`, etc) or file watchers that don't terminate on their own.",
+      "marker": "terminal_tool.rs:L81:C044",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 82,
+      "text": "///",
+      "marker": "terminal_tool.rs:L82:C045",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 83,
+      "text": "/// For potentially long-running commands, prefer specifying `timeout_ms` to bound runtime and prevent indefinite hangs.",
+      "marker": "terminal_tool.rs:L83:C046",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 84,
+      "text": "///",
+      "marker": "terminal_tool.rs:L84:C047",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 85,
+      "text": "/// Remember that each invocation of this tool will spawn a new shell process, so you can't rely on any state from previous invocations.",
+      "marker": "terminal_tool.rs:L85:C048",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 86,
+      "text": "///",
+      "marker": "terminal_tool.rs:L86:C049",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 87,
+      "text": "/// The terminal is an interactive pty, so any command that blocks waiting for input will hang the tool until it times out. To avoid this:",
+      "marker": "terminal_tool.rs:L87:C050",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 88,
+      "text": "///",
+      "marker": "terminal_tool.rs:L88:C051",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 89,
+      "text": "/// - Always insert `--no-pager` immediately after `git` for any read-only git command, including `git log`, `git diff`, `git show`, `git blame`, and `git stash show`. Example: `git --no-pager log -n 5` (NOT `git log -n 5`).",
+      "marker": "terminal_tool.rs:L89:C052",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 90,
+      "text": "/// - Prefer Git flags that avoid optional metadata writes when possible, such as `git --no-optional-locks status` instead of `git status`.",
+      "marker": "terminal_tool.rs:L90:C053",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 91,
+      "text": "/// - Always prepend `GIT_EDITOR=true ` to any git command that may invoke an editor, including `git rebase`, `git commit`, `git merge`, and `git tag`. Example: `GIT_EDITOR=true git rebase origin/main` (NOT `git rebase origin/main`).",
+      "marker": "terminal_tool.rs:L91:C054",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 92,
+      "text": "/// - For other commands that may open a pager or editor, set `PAGER=cat` and/or `EDITOR=true` similarly.",
+      "marker": "terminal_tool.rs:L92:C055",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 95,
+      "text": "/// The one-liner command to execute. Do not include shell substitutions or interpolations such as `$VAR`, `${VAR}`, `$(...)`, backticks, `$((...))`, `<(...)`, or `>(...)`; resolve those values first or ask the user for the literal value to use.",
+      "marker": "terminal_tool.rs:L95:C056",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 96,
+      "text": "///",
+      "marker": "terminal_tool.rs:L96:C057",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 97,
+      "text": "/// REMINDER: read-only git commands (`git log`, `git diff`, `git show`, `git blame`) MUST include `--no-pager` (e.g. `git --no-pager log`). Prefer `git --no-optional-locks status` over `git status` to avoid optional metadata writes. Git commands that may open an editor (`git rebase`, `git commit`, `git merge`, `git tag`) MUST be prefixed with `GIT_EDITOR=true ` (e.g. `GIT_EDITOR=true git rebase origin/main`). Otherwise the terminal will hang.",
+      "marker": "terminal_tool.rs:L97:C058",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 99,
+      "text": "/// Working directory: a project root directory or any subdirectory of one, given by name or absolute path. E.g. `my-project/src`, `/home/user/my-project`, or on Windows `my-project\\src` or `C:\\Users\\me\\my-project`.",
+      "marker": "terminal_tool.rs:L99:C059",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 101,
+      "text": "/// Optional maximum runtime (in milliseconds). If exceeded, the running terminal task is killed.",
+      "marker": "terminal_tool.rs:L101:C060",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 103,
+      "text": "/// Return only the first N lines of terminal output to the model after the command finishes. Do not pipe output to `head`; use this parameter instead so the user can still see live output. Avoid requesting too many lines, or the response may waste tokens or exceed the context window.",
+      "marker": "terminal_tool.rs:L103:C061",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 106,
+      "text": "/// Return only the last N lines of terminal output to the model after the command finishes. Do not pipe output to `tail`; use this parameter instead so the user can still see live output. Avoid requesting too many lines, or the response may waste tokens or exceed the context window.",
+      "marker": "terminal_tool.rs:L106:C062",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 109,
+      "text": "/// Hosts the command needs outbound network access to.",
+      "marker": "terminal_tool.rs:L109:C063",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 110,
+      "text": "///",
+      "marker": "terminal_tool.rs:L110:C064",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 111,
+      "text": "/// Sandboxed commands cannot reach the network by default. List the hosts",
+      "marker": "terminal_tool.rs:L111:C065",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 112,
+      "text": "/// the command needs (e.g. `[\"github.com\", \"*.npmjs.org\"]`) when running",
+      "marker": "terminal_tool.rs:L112:C066",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 113,
+      "text": "/// commands that fetch or upload (installing dependencies, cloning,",
+      "marker": "terminal_tool.rs:L113:C067",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 114,
+      "text": "/// pushing, downloading, etc.). Each entry must be a hostname or a",
+      "marker": "terminal_tool.rs:L114:C068",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 115,
+      "text": "/// leading-`*.` subdomain wildcard; IP literals and other wildcards are",
+      "marker": "terminal_tool.rs:L115:C069",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 116,
+      "text": "/// rejected. Requesting network access triggers a user approval prompt, so",
+      "marker": "terminal_tool.rs:L116:C070",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 117,
+      "text": "/// only list hosts you expect the command to need.",
+      "marker": "terminal_tool.rs:L117:C071",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 125,
+      "text": "/// Set to `true` only if the command needs outbound network access to",
+      "marker": "terminal_tool.rs:L125:C072",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 126,
+      "text": "/// hosts you can't enumerate up front.",
+      "marker": "terminal_tool.rs:L126:C073",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 127,
+      "text": "///",
+      "marker": "terminal_tool.rs:L127:C074",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 128,
+      "text": "/// This grants unrestricted outbound network access. On platforms that",
+      "marker": "terminal_tool.rs:L128:C075",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 129,
+      "text": "/// support host-specific grants, prefer `allow_hosts` with specific",
+      "marker": "terminal_tool.rs:L129:C076",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 130,
+      "text": "/// hostnames whenever possible, so the user knows what's being approved.",
+      "marker": "terminal_tool.rs:L130:C077",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 131,
+      "text": "/// Requesting it triggers a user approval prompt.",
+      "marker": "terminal_tool.rs:L131:C078",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 134,
+      "text": "/// Paths the command needs to write to outside the default-writable",
+      "marker": "terminal_tool.rs:L134:C079",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 135,
+      "text": "/// locations.",
+      "marker": "terminal_tool.rs:L135:C080",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 136,
+      "text": "///",
+      "marker": "terminal_tool.rs:L136:C081",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 143,
+      "text": "/// Provide absolute or worktree-relative paths; each",
+      "marker": "terminal_tool.rs:L143:C082",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 144,
+      "text": "/// directory grants write access to its whole subtree. Prefer this over",
+      "marker": "terminal_tool.rs:L144:C083",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 145,
+      "text": "/// `allow_fs_write_all` whenever you can enumerate the paths. Requesting",
+      "marker": "terminal_tool.rs:L145:C084",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 146,
+      "text": "/// paths triggers a user approval prompt. Git metadata paths cannot be",
+      "marker": "terminal_tool.rs:L146:C085",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 147,
+      "text": "/// requested and will never be made writable while sandboxed.",
+      "marker": "terminal_tool.rs:L147:C086",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 162,
+      "text": "/// Set to `true` only when the command needs to write outside the",
+      "marker": "terminal_tool.rs:L162:C087",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 163,
+      "text": "/// default-writable locations but the specific paths cannot be",
+      "marker": "terminal_tool.rs:L163:C088",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 164,
+      "text": "/// enumerated up front.",
+      "marker": "terminal_tool.rs:L164:C089",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 165,
+      "text": "///",
+      "marker": "terminal_tool.rs:L165:C090",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 166,
+      "text": "/// This is a broad escape hatch — prefer `fs_write_paths` whenever the",
+      "marker": "terminal_tool.rs:L166:C091",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 167,
+      "text": "/// set of paths is known. Protected Git metadata remains read-only.",
+      "marker": "terminal_tool.rs:L167:C092",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 168,
+      "text": "/// Requesting it triggers a user approval prompt.",
+      "marker": "terminal_tool.rs:L168:C093",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 172,
+      "text": "/// Set to `true` only as a last resort, to run the command fully outside",
+      "marker": "terminal_tool.rs:L172:C094",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 173,
+      "text": "/// the sandbox.",
+      "marker": "terminal_tool.rs:L173:C095",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 174,
+      "text": "///",
+      "marker": "terminal_tool.rs:L174:C096",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 175,
+      "text": "/// First try the narrower options (`allow_hosts`, `fs_write_paths`, or",
+      "marker": "terminal_tool.rs:L175:C097",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 176,
+      "text": "/// `allow_fs_write_all`); use this only when the command",
+      "marker": "terminal_tool.rs:L176:C098",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 177,
+      "text": "/// needs behavior the sandbox can't grant on a per-permission basis,",
+      "marker": "terminal_tool.rs:L177:C099",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 178,
+      "text": "/// including commands that must write Git metadata.",
+      "marker": "terminal_tool.rs:L178:C100",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 179,
+      "text": "/// Requesting it triggers a user approval prompt.",
+      "marker": "terminal_tool.rs:L179:C101",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 182,
+      "text": "/// A short justification for why this command needs the sandbox",
+      "marker": "terminal_tool.rs:L182:C102",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 183,
+      "text": "/// permission(s) it requests (`allow_hosts`, `allow_all_hosts`,",
+      "marker": "terminal_tool.rs:L183:C103",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 184,
+      "text": "/// `fs_write_paths`, `allow_fs_write_all`, or `unsandboxed`).",
+      "marker": "terminal_tool.rs:L184:C104",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 185,
+      "text": "///",
+      "marker": "terminal_tool.rs:L185:C105",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 186,
+      "text": "/// Required whenever you request any of those permissions; omit it for",
+      "marker": "terminal_tool.rs:L186:C106",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 187,
+      "text": "/// ordinary commands that request none. Write it in your own voice — it",
+      "marker": "terminal_tool.rs:L187:C107",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 188,
+      "text": "/// is shown to the user, attributed to you, when they're asked to approve",
+      "marker": "terminal_tool.rs:L188:C108",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 189,
+      "text": "/// the request.",
+      "marker": "terminal_tool.rs:L189:C109",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 403,
+      "text": "// Standing permissions the user already approved — in settings or \"for this",
+      "marker": "terminal_tool.rs:L403:C110",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 404,
+      "text": "// thread\" — that every command in the thread inherits and that the model",
+      "marker": "terminal_tool.rs:L404:C111",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 405,
+      "text": "// cannot narrow. The actually-enforced policy is always at least this",
+      "marker": "terminal_tool.rs:L405:C112",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 406,
+      "text": "// permissive, so a request asking for something *more* restrictive would be",
+      "marker": "terminal_tool.rs:L406:C113",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 407,
+      "text": "// silently widened to the floor and mislead the model about its real access.",
+      "marker": "terminal_tool.rs:L407:C114",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 408,
+      "text": "// Reject such requests with an explanation instead of running them.",
+      "marker": "terminal_tool.rs:L408:C115",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 419,
+      "text": "// The user turned the sandbox off for this thread, so every command",
+      "marker": "terminal_tool.rs:L419:C116",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 420,
+      "text": "// runs without one and no sandbox-scoping field can take effect.",
+      "marker": "terminal_tool.rs:L420:C117",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 421,
+      "text": "// Name exactly which ones the model set so it can drop them.",
+      "marker": "terminal_tool.rs:L421:C118",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 466,
+      "text": "// Validate the model-supplied host patterns up front. Malformed input is",
+      "marker": "terminal_tool.rs:L466:C119",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 467,
+      "text": "// the model's responsibility, so surface it back as a tool-call error",
+      "marker": "terminal_tool.rs:L467:C120",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 468,
+      "text": "// (the model retries) rather than letting the user approve a request that",
+      "marker": "terminal_tool.rs:L468:C121",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 469,
+      "text": "// then fails.",
+      "marker": "terminal_tool.rs:L469:C122",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 476,
+      "text": "// Host-specific network access is enforced by a loopback proxy that",
+      "marker": "terminal_tool.rs:L476:C123",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 477,
+      "text": "// confines the sandbox to its port. A non-local project's terminal can't",
+      "marker": "terminal_tool.rs:L477:C124",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 478,
+      "text": "// reach the proxy. Reject the narrower request rather than silently",
+      "marker": "terminal_tool.rs:L478:C125",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 479,
+      "text": "// widening it to all-host access.",
+      "marker": "terminal_tool.rs:L479:C126",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 505,
+      "text": "// On Linux the sandbox (bwrap) can only bind a path that already exists,",
+      "marker": "terminal_tool.rs:L505:C127",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 506,
+      "text": "// and granting a not-yet-existing path would silently widen the grant to",
+      "marker": "terminal_tool.rs:L506:C128",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 507,
+      "text": "// its nearest existing ancestor directory. Reject anything that",
+      "marker": "terminal_tool.rs:L507:C129",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 508,
+      "text": "// isn't an already-existing directory so the user is only ever asked to",
+      "marker": "terminal_tool.rs:L508:C130",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 509,
+      "text": "// approve — and only ever grants — exactly the paths shown to them.",
+      "marker": "terminal_tool.rs:L509:C131",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 525,
+      "text": "// Resolve each requested path to its canonical target now, at approval",
+      "marker": "terminal_tool.rs:L525:C132",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 526,
+      "text": "// intake, and carry the pair forward. Persisting the resolved canonical is",
+      "marker": "terminal_tool.rs:L526:C133",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 527,
+      "text": "// what lets enforcement rebuild the grant via a verifying reopen rather than",
+      "marker": "terminal_tool.rs:L527:C134",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 528,
+      "text": "// re-resolving the requested path by string (closing a symlink TOCTOU). A",
+      "marker": "terminal_tool.rs:L528:C135",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 529,
+      "text": "// path that can't be resolved is dropped — fail-closed.",
+      "marker": "terminal_tool.rs:L529:C136",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 580,
+      "text": "// Build the sandbox request, then decide whether we can actually sandbox.",
+      "marker": "terminal_tool.rs:L580:C137",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 581,
+      "text": "// The sandbox itself never silently runs a command unsandboxed: if it can't",
+      "marker": "terminal_tool.rs:L581:C138",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 582,
+      "text": "// create the sandbox it aborts. As the consumer we may still run the command",
+      "marker": "terminal_tool.rs:L582:C139",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 583,
+      "text": "// without a sandbox (when the user has opted into that), but we record",
+      "marker": "terminal_tool.rs:L583:C140",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 584,
+      "text": "// *why* in `sandbox_not_applied` so we can warn the user and tell the agent.",
+      "marker": "terminal_tool.rs:L584:C141",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 585,
+      "text": "// A standing \"run unsandboxed for this thread\" grant (any platform) and the",
+      "marker": "terminal_tool.rs:L585:C142",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 586,
+      "text": "// Linux/Windows sandbox-creation fallbacks reassign this; on platforms",
+      "marker": "terminal_tool.rs:L586:C143",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 587,
+      "text": "// without a sandbox integration the binding stays `None` and wouldn't need",
+      "marker": "terminal_tool.rs:L587:C144",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 588,
+      "text": "// `mut`.",
+      "marker": "terminal_tool.rs:L588:C145",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 597,
+      "text": "// Every command in this thread runs unsandboxed because the user",
+      "marker": "terminal_tool.rs:L597:C146",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 598,
+      "text": "// approved it — a model-requested \"run unsandboxed\" escape granted",
+      "marker": "terminal_tool.rs:L598:C147",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 599,
+      "text": "// for the thread, or the sandbox-creation fallback after a failure.",
+      "marker": "terminal_tool.rs:L599:C148",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 600,
+      "text": "// Record why so the model is told it ran without isolation.",
+      "marker": "terminal_tool.rs:L600:C149",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 625,
+      "text": "// The viability check runs a brief probe subprocess, so do it off",
+      "marker": "terminal_tool.rs:L625:C150",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 626,
+      "text": "// the main thread. On Linux and Windows the sandbox can genuinely be",
+      "marker": "terminal_tool.rs:L626:C151",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 627,
+      "text": "// unavailable (missing `bwrap`, disabled user namespaces, a Windows",
+      "marker": "terminal_tool.rs:L627:C152",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 628,
+      "text": "// build without Process Security Environment support, …); rather",
+      "marker": "terminal_tool.rs:L628:C153",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 629,
+      "text": "// than silently failing open, we ask the user how to proceed and let",
+      "marker": "terminal_tool.rs:L629:C154",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 630,
+      "text": "// them retry after fixing their environment. (On macOS the probe",
+      "marker": "terminal_tool.rs:L630:C155",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 631,
+      "text": "// never fails, so this prompt isn't offered there.)",
+      "marker": "terminal_tool.rs:L631:C156",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 632,
+      "text": "// Each retry re-probes from scratch, so the failure reason shown to",
+      "marker": "terminal_tool.rs:L632:C157",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 633,
+      "text": "// the user reflects the *current* environment (e.g. it can change",
+      "marker": "terminal_tool.rs:L633:C158",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 634,
+      "text": "// from \"no bwrap\" to \"bwrap is setuid\" after they install one).",
+      "marker": "terminal_tool.rs:L634:C159",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 649,
+      "text": "// Distinct from the intentional skips above (settings / thread",
+      "marker": "terminal_tool.rs:L649:C160",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 650,
+      "text": "// grant): the sandbox was requested but couldn't be created.",
+      "marker": "terminal_tool.rs:L650:C161",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 696,
+      "text": "// On macOS the probe only fails when the policy itself",
+      "marker": "terminal_tool.rs:L696:C162",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 697,
+      "text": "// can't be built (e.g. a required write grant or `.git`",
+      "marker": "terminal_tool.rs:L697:C163",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 698,
+      "text": "// protection no longer exists or fails its verifying",
+      "marker": "terminal_tool.rs:L698:C164",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 699,
+      "text": "// reopen). Running the command anyway would silently",
+      "marker": "terminal_tool.rs:L699:C165",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 700,
+      "text": "// drop access the user approved — or a safety-critical",
+      "marker": "terminal_tool.rs:L700:C166",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 701,
+      "text": "// protection — so fail closed with the reason instead.",
+      "marker": "terminal_tool.rs:L701:C167",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 735,
+      "text": "// When sandboxing was active but the command ran without a sandbox (a",
+      "marker": "terminal_tool.rs:L735:C168",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 736,
+      "text": "// settings opt-out, a thread grant, or a sandbox-creation failure the user",
+      "marker": "terminal_tool.rs:L736:C169",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 737,
+      "text": "// chose to run through), tell the agent so it can account for the weaker",
+      "marker": "terminal_tool.rs:L737:C170",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 738,
+      "text": "// isolation. Computed here — after the Windows fallback above may have set",
+      "marker": "terminal_tool.rs:L738:C171",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 739,
+      "text": "// the reason — so every affected command communicates the state.",
+      "marker": "terminal_tool.rs:L739:C172",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 813,
+      "text": "/// Resolve model-requested write paths into absolute paths.",
+      "marker": "terminal_tool.rs:L813:C173",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 814,
+      "text": "///",
+      "marker": "terminal_tool.rs:L814:C174",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 815,
+      "text": "/// Relative paths are resolved against the command's working directory when",
+      "marker": "terminal_tool.rs:L815:C175",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 816,
+      "text": "/// known, otherwise against the project's first worktree root. Paths that",
+      "marker": "terminal_tool.rs:L816:C176",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 817,
+      "text": "/// can't be made absolute (relative paths with no base) are dropped. The",
+      "marker": "terminal_tool.rs:L817:C177",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 818,
+      "text": "/// resulting paths are shown to the user for approval, so resolving against",
+      "marker": "terminal_tool.rs:L818:C178",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 819,
+      "text": "/// model-controlled inputs is safe — nothing is granted without that prompt.",
+      "marker": "terminal_tool.rs:L819:C179",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 839,
+      "text": "/// Pure path-joining step of [`resolve_write_paths`], split out so it can be",
+      "marker": "terminal_tool.rs:L839:C180",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 840,
+      "text": "/// unit-tested without a `Project`/`App`.",
+      "marker": "terminal_tool.rs:L840:C181",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 841,
+      "text": "///",
+      "marker": "terminal_tool.rs:L841:C182",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 842,
+      "text": "/// Each path is lexically normalized (resolving `.`/`..`) so that later",
+      "marker": "terminal_tool.rs:L842:C183",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 843,
+      "text": "/// subtree-containment checks and the user-facing approval prompt operate on",
+      "marker": "terminal_tool.rs:L843:C184",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 844,
+      "text": "/// the same path the sandbox will ultimately enforce. Relative paths with no",
+      "marker": "terminal_tool.rs:L844:C185",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 845,
+      "text": "/// base, and paths that traverse above the filesystem root, are dropped.",
+      "marker": "terminal_tool.rs:L845:C186",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 861,
+      "text": "/// Convert a (validated) network request into the access mode enforced by the",
+      "marker": "terminal_tool.rs:L861:C187",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 862,
+      "text": "/// terminal sandbox.",
+      "marker": "terminal_tool.rs:L862:C188",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 885,
+      "text": "/// Parse and validate the model's network escalation request. `allow_all_hosts`",
+      "marker": "terminal_tool.rs:L885:C189",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 886,
+      "text": "/// subsumes any specific `allow_hosts` list. Returns an error string suitable",
+      "marker": "terminal_tool.rs:L886:C190",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 887,
+      "text": "/// for showing back to the model when a host pattern is malformed.",
+      "marker": "terminal_tool.rs:L887:C191",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1051,
+      "text": "// Skip single-file worktrees: a file can't be a working directory.",
+      "marker": "terminal_tool.rs:L1051:C192",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1065,
+      "text": "/// Resolves a `cd` argument to an absolute worktree directory. `cd` may be a",
+      "marker": "terminal_tool.rs:L1065:C193",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1066,
+      "text": "/// worktree's root name or an absolute path to a worktree or a subdirectory",
+      "marker": "terminal_tool.rs:L1066:C194",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1067,
+      "text": "/// therein.",
+      "marker": "terminal_tool.rs:L1067:C195",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1068,
+      "text": "///",
+      "marker": "terminal_tool.rs:L1068:C196",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1069,
+      "text": "/// Absolute paths are classified with the project's [`PathStyle`] rather than",
+      "marker": "terminal_tool.rs:L1069:C197",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1070,
+      "text": "/// the host's, so an absolute POSIX path resolves correctly on a Windows host",
+      "marker": "terminal_tool.rs:L1070:C198",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1071,
+      "text": "/// driving a WSL/SSH project (#60040).",
+      "marker": "terminal_tool.rs:L1071:C199",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1072,
+      "text": "///",
+      "marker": "terminal_tool.rs:L1072:C200",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1073,
+      "text": "/// Both `cd` and the worktree roots are lexically normalized before prefix",
+      "marker": "terminal_tool.rs:L1073:C201",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1074,
+      "text": "/// matching. This resolves `.` and `..` components up front, so a path that",
+      "marker": "terminal_tool.rs:L1074:C202",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1075,
+      "text": "/// escapes a worktree does not have that worktree's root as a prefix and is",
+      "marker": "terminal_tool.rs:L1075:C203",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1076,
+      "text": "/// rejected (#60014). On Windows-style projects it also unifies `/` and `\\`",
+      "marker": "terminal_tool.rs:L1076:C204",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1077,
+      "text": "/// separators, since models frequently write `C:/foo/bar` for a root stored",
+      "marker": "terminal_tool.rs:L1077:C205",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    },
+    {
+      "source_line": 1078,
+      "text": "/// as `C:\\foo\\bar`.",
+      "marker": "terminal_tool.rs:L1078:C206",
+      "v_files": [
+        "terminaltool/source_comments.v"
+      ]
+    }
+  ]
+}

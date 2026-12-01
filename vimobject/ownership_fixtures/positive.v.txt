@@ -1,0 +1,19 @@
+module main
+import vimobject
+fn length(snapshot &vimobject.Snapshot) int { return snapshot.display.text.len }
+fn consume(snapshot vimobject.Snapshot) int { return snapshot.display.text.len }
+fn clone_outlives_source() vimobject.Snapshot {
+    snapshot := vimobject.new_snapshot('retained'.to_owned(), vimobject.SnapshotOptions{})
+    return snapshot.clone()
+}
+fn main() {
+    snapshot := clone_outlives_source()
+    assert length(&snapshot) == 8
+    assert consume(snapshot.clone()) == 8
+    assert length(&snapshot) == 8
+    object := vimobject.Object{kind: .word}
+    assert !object.is_multiline()
+    assert !object.is_multiline()
+    assert vimobject.action_descriptors().len == 25
+    println('vimobject ownership control: moves, borrows, clones and Copy values verified')
+}

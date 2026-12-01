@@ -1,0 +1,90 @@
+{
+  "compiler_source_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "fff6f55ff3f2ce6a2741ebe0ee297431eea21d4531e699a9faa193c0e73f92be",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/30d844687af5/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "terminaltool/ownership_fixtures/native_move.v.txt",
+      "diagnostic_file": "build/terminal_tool/ownership/native_move.v",
+      "line": 7,
+      "columns": [
+        10
+      ],
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "657d3e4665fc2ca2f97bbd9b060504546e5859c5a8f75facf03e61cd58a7a499",
+      "log_sha256": "9454878d543619af3e7193c6bd07b5ff0ed9a6c818229b81852d28cc93a630df"
+    },
+    {
+      "fixture": "terminaltool/ownership_fixtures/input_move.v.txt",
+      "diagnostic_file": "build/terminal_tool/ownership/input_move.v",
+      "line": 6,
+      "columns": [
+        10
+      ],
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "3bdc3c7a6ea34fbf058af9fe8d282611d8f4dd6b948353e0ebc023d0f163625b",
+      "log_sha256": "fd981a27e4ba45a9cf542c599cfa9573f903015d88864a02bd7d7537dc10287c"
+    },
+    {
+      "fixture": "terminaltool/ownership_fixtures/task_move.v.txt",
+      "diagnostic_file": "build/terminal_tool/ownership/task_move.v",
+      "line": 6,
+      "columns": [
+        32
+      ],
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "e56406cfee1e718b131f21b37e452c04100fc9d66aeecb752f5461e128e889f5",
+      "log_sha256": "aa876e0b0108e2ced302244745abfa381fa677227d5f250ed8b3db9f039e8168"
+    },
+    {
+      "fixture": "terminaltool/ownership_fixtures/live_borrow.v.txt",
+      "diagnostic_file": "build/terminal_tool/ownership/live_borrow.v",
+      "line": 7,
+      "columns": [
+        30
+      ],
+      "expected": "cannot move .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "65fce6a32f145fda713b111859f3a5bc633cbf8dc67049538ef205343eb38b23",
+      "log_sha256": "e1318e2c0c7b02ae264b19429ac6714af258800afc5b86f4991de4d337bedb91"
+    },
+    {
+      "fixture": "terminaltool/ownership_fixtures/reassign_borrow.v.txt",
+      "diagnostic_file": "build/terminal_tool/ownership/reassign_borrow.v",
+      "line": 6,
+      "columns": [
+        86
+      ],
+      "expected": "cannot assign .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "9f934f15a39476efb634d9a882d7dc4bbe74370f7b07cfa794311ca85b08309b",
+      "log_sha256": "fbef8055f7ece9d6a71973ef56cfc9bc787f7fae0eda289a2b71888e2f87cb9e"
+    }
+  ],
+  "positive_control": {
+    "fixture": "terminaltool/ownership_fixtures/positive.v.txt",
+    "binary": "build/terminal_tool/ownership/positive",
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "terminaltool positive ownership control: seven acquisitions, seven final releases; escaped pending Task retained its callback service",
+    "binary_sha256": "7970e1e3c867963a61f1ff2b042759448cf9b18f57cf636d88c2ad20e07af76f",
+    "source_sha256": "aa83a2aba6dcb26079eb08ef3d5bcfead88bbde53f3b6946038560596a24faac"
+  },
+  "scope": "Actual ownership move/borrow rejection at intended source lines with no unrelated diagnostics; imported module clone/borrow/Arc-Weak/pending Task callback lifetime control."
+}

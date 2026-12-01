@@ -1,0 +1,109 @@
+{
+  "compiler_source_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "fff6f55ff3f2ce6a2741ebe0ee297431eea21d4531e699a9faa193c0e73f92be",
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/30d844687af5/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "pythonlang/ownership_fixtures/guard_move.v.txt",
+      "line": 6,
+      "columns": [
+        41
+      ],
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "9da58d3565e142fda14f4f9752d7ec25d344a2cd512d13c2ed38d429014764e4",
+      "log_sha256": "d0e03f26e03dce648c8c3d2c5bc9bb9ffa21e2f71b1ab60fb230947d92120f23"
+    },
+    {
+      "fixture": "pythonlang/ownership_fixtures/native_move.v.txt",
+      "line": 6,
+      "columns": [
+        28
+      ],
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "af431613179a5684919557e86c0014bc7a13ddf3deb6e7a038256e9304b7355b",
+      "log_sha256": "5fd5bec089f1625753255450c4d0447c33477186c9aefb122aa0ec2c71e479a0"
+    },
+    {
+      "fixture": "pythonlang/ownership_fixtures/adapter_move.v.txt",
+      "line": 5,
+      "columns": [
+        29
+      ],
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "45dfdabbb931145b3a81adc78ee72c035c9b804730fcad1b3f3ecca0643bc4f8",
+      "log_sha256": "b0377afdb8d5e4b95306967ac8b71f0c2d80135bc25b5f1d2373523e01634671"
+    },
+    {
+      "fixture": "pythonlang/ownership_fixtures/toolchain_move.v.txt",
+      "line": 5,
+      "columns": [
+        31
+      ],
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "d82b4bfc61673af2953919ec7b1899a5404506e8c8a48dd68fc01617d02591fb",
+      "log_sha256": "34b667cf1db61bd650025c1c1db55aa7fedbeee1b2debd172f86bc65256b2649"
+    },
+    {
+      "fixture": "pythonlang/ownership_fixtures/native_borrow.v.txt",
+      "line": 6,
+      "columns": [
+        28
+      ],
+      "expected": "cannot move .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "c4a071cf407295aa959627579cda483b8c13b9a84ccf87c65be3ef829a5f31f4",
+      "log_sha256": "e97bac9d24e1d330167918cb0c1d2a3e3eb7bc6bfa73440bd67b59c1c5430cce"
+    },
+    {
+      "fixture": "pythonlang/ownership_fixtures/environment_move.v.txt",
+      "line": 7,
+      "columns": [
+        33
+      ],
+      "expected": "use of moved value",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "823193da33421acdc9e93d9a2b7775070231536c79820fc3d09f6aced8abcb6e",
+      "log_sha256": "d00e5409c6a70c655199ff8c0c41dec30389449b822fa69e2bf282c2a6a8ed73"
+    },
+    {
+      "fixture": "pythonlang/ownership_fixtures/environment_reassign.v.txt",
+      "line": 7,
+      "columns": [
+        84
+      ],
+      "expected": "cannot assign .*borrowed",
+      "exit_code": 1,
+      "verified": true,
+      "source_sha256": "2e8c7b680c4511c78c7c6af7618d848bf532ee72cfda1f3e7dae172cce5fb19e",
+      "log_sha256": "22342f349e4efbf19ff3137e9baf9fd56a0aa2ff5726efc5f0a7d3ee2b98b7c7"
+    }
+  ],
+  "positive_control": {
+    "fixture": "pythonlang/ownership_fixtures/positive.v.txt",
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "pythonlang ownership positive control passed",
+    "binary_sha256": "48a7442d2e6bad201c065e86fd3fc2f7d4caf677844310ca93bdf4d250b47d2d",
+    "source_sha256": "bc09c60f2eb7d9b33c6d14ed70370d8172b0122dd35fe1e2e5a57fc21dd107e1",
+    "log_sha256": "cd0b99e3eec5297955d0ed9492590902211f234e279cf646e8126829694160fb"
+  },
+  "scope": "Actual ownership mode move and borrow rejection, with diagnostic matched to exact intended source line and no unrelated errors. Positive clone/borrow/Arc lifetime control."
+}

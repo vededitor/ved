@@ -1,0 +1,8 @@
+module main
+import vimobject
+fn consume(vim vimobject.Vim) int { return vim.operators.len }
+fn main() {
+    vim := vimobject.Vim{}
+    assert consume(vim) == 0
+    println(vim.operators.len) // expected ownership error
+}

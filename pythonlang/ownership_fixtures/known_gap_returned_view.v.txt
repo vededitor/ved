@@ -1,0 +1,11 @@
+@[heap]
+struct Vars implements Owned { values map[string]string }
+struct View['a] { variables &'a Vars }
+fn capture['a](values &'a Vars) View['a] { return View['a]{variables: values} }
+fn consume(values Vars) { println(values.values.len) }
+fn main() {
+ variables := Vars{values: {'K': 'V'.to_owned()}}
+ view := capture(&variables)
+ consume(variables)
+ println(view.variables.values.len)
+}

@@ -1,0 +1,686 @@
+{
+  "source_repository": "https://github.com/zed-industries/zed",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "target_repository": "https://github.com/vlang/zed.v",
+  "base_commit": "cfce32db54c5d2bab76008f4b216b59efe92b729",
+  "full_build_base_commit": "7ec13b468aaaa2f751091743de27e119ff982eaa",
+  "rebase_verification": {
+    "upstream_changes_preserved": true,
+    "translated_production_and_test_snapshots_unchanged": true,
+    "imported_repository_module_trees": {
+      "utilpaths": {
+        "at_full_build_base": "c2dfc12634390910903738637b9617fb5404d5ee",
+        "at_final_base": "c2dfc12634390910903738637b9617fb5404d5ee",
+        "unchanged": true
+      },
+      "vimmotion": {
+        "at_full_build_base": "1fb511335ea22b27a9e05180cb0daa00f78e138f",
+        "at_final_base": "1fb511335ea22b27a9e05180cb0daa00f78e138f",
+        "unchanged": true
+      }
+    },
+    "repository_wide_source_check_repeated": true,
+    "scope": "The incoming commit changes ranks 88, 90 and 92 and their documentation. The requested modules, combined example, ownership compiler and all imported repository dependencies retain the exact source used by the full build."
+  },
+  "validated_utc": "2026-12-01T07:31:52.787026+00:00",
+  "compiler_record": "docs/ranks_63_65_67_toolchain.json",
+  "compiler_commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "compiler_sha256": "fff6f55ff3f2ce6a2741ebe0ee297431eea21d4531e699a9faa193c0e73f92be",
+  "compiler_source_patches": [],
+  "flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-cflags",
+    "-pipe"
+  ],
+  "full_module_flags": [
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "full_build_driver": "Unmodified regular v invoked with -ownership, dispatching to the pinned ownership compiler.",
+  "totals": {
+    "production_function_bodies": 175,
+    "interface_declarations": 0,
+    "production_comments": 383,
+    "production_macro_invocations": 188,
+    "closure_mappings": 218,
+    "derive_sites": 17,
+    "async_blocks": 15,
+    "behavior_test_functions": 48,
+    "rejected_ownership_misuse_fixtures": 18,
+    "positive_ownership_controls": 3,
+    "mapped_native_symbols_verified": 192
+  },
+  "modules": [
+    {
+      "rank": 63,
+      "module": "terminaltool",
+      "rust_source": "crates/agent/src/tools/terminal_tool.rs",
+      "rust_sha256": "049669c949269d6f300f3764285702867813c5e7ffcca96cb67c0692e0f14e94",
+      "rust_blob_sha": "0f0fc8279825feac317e5db28819077303a2669b",
+      "production_sections": [
+        {
+          "start_line": 1,
+          "end_line": 1108
+        }
+      ],
+      "production_function_bodies": 23,
+      "interface_declarations": 0,
+      "production_comments": 206,
+      "production_macro_invocations": 32,
+      "closure_mappings": 32,
+      "derive_sites": 4,
+      "async_blocks": 2,
+      "license": "GPL-3.0-or-later",
+      "license_evidence_blob_sha": "89b61be668c3d757124c147003104a53bb361ece",
+      "source_inventory": "docs/terminal_tool_source_inventory.json",
+      "translation_map": "docs/terminal_tool_translation_map.json",
+      "adapter_guide": "docs/terminal_tool_adapters.md",
+      "module_validation_record": "docs/terminal_tool_validation.json",
+      "module_validation_record_sha256": "3cba91a4bf8fcae4f78df13711e86d0a05c2c70b02d0018761f2ba4f0217a700",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/integration_63_65_67/libterminaltool.so",
+        "sha256": "1374ac204f3839f1c1da534d17e7fc845098f93eac85e40bdd14237ba79b6246",
+        "mapped_v_symbols": 51,
+        "missing_mapped_symbols": [],
+        "defined_module_symbols": 115,
+        "symbol_scope": "All unique concrete V symbols recursively named by source function, macro, closure, derive and async-block mappings. Multiple Rust implementations may share a kind-dispatched V function."
+      },
+      "focused_behavior": {
+        "passed": true,
+        "binary": "build/terminal_tool/behavior",
+        "binary_sha256": "27fd2e679e25b1132d0dd06724db6aa2d025dfe5126ffb6baf995a0abcc2d762",
+        "exit_code": 0,
+        "output": "test_output_selection_and_status_precedence\ntest_worktree_paths_and_strict_write_grants\ntest_normal_and_pending_terminal_lifecycle\ntest_timeout_cancellation_and_terminal_stop\ntest_authorization_and_scope_floor_rejections\ntest_sandbox_validation_and_canonical_grants\ntest_remote_specific_hosts_and_saved_grants\ntest_escalation_denial_and_unsandboxed_notes\ntest_probe_retry_fallback_and_fail_closed_platform\ntest_wire_defaults_aliases_sequences_and_bounds\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_63_65_67/terminaltool_behavior_run.log",
+        "log_sha256": "cb83c20b9f5b907c5d65adbeee2366e41145e4360933dd79ed863128fce970c7",
+        "runner": "scripts/test_terminal_tool.sh",
+        "test_functions": 10,
+        "tests": [
+          "test_output_selection_and_status_precedence",
+          "test_worktree_paths_and_strict_write_grants",
+          "test_normal_and_pending_terminal_lifecycle",
+          "test_timeout_cancellation_and_terminal_stop",
+          "test_authorization_and_scope_floor_rejections",
+          "test_sandbox_validation_and_canonical_grants",
+          "test_remote_specific_hosts_and_saved_grants",
+          "test_escalation_denial_and_unsandboxed_notes",
+          "test_probe_retry_fallback_and_fail_closed_platform",
+          "test_wire_defaults_aliases_sequences_and_bounds"
+        ]
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_fixtures": 5,
+        "negative_cases": [
+          {
+            "fixture": "terminaltool/ownership_fixtures/native_move.v.txt",
+            "diagnostic_file": "build/terminal_tool/ownership/native_move.v",
+            "line": 7,
+            "columns": [
+              10
+            ],
+            "expected": "use of moved value",
+            "exit_code": 1,
+            "verified": true,
+            "source_sha256": "657d3e4665fc2ca2f97bbd9b060504546e5859c5a8f75facf03e61cd58a7a499",
+            "log_sha256": "9454878d543619af3e7193c6bd07b5ff0ed9a6c818229b81852d28cc93a630df"
+          },
+          {
+            "fixture": "terminaltool/ownership_fixtures/input_move.v.txt",
+            "diagnostic_file": "build/terminal_tool/ownership/input_move.v",
+            "line": 6,
+            "columns": [
+              10
+            ],
+            "expected": "use of moved value",
+            "exit_code": 1,
+            "verified": true,
+            "source_sha256": "3bdc3c7a6ea34fbf058af9fe8d282611d8f4dd6b948353e0ebc023d0f163625b",
+            "log_sha256": "fd981a27e4ba45a9cf542c599cfa9573f903015d88864a02bd7d7537dc10287c"
+          },
+          {
+            "fixture": "terminaltool/ownership_fixtures/task_move.v.txt",
+            "diagnostic_file": "build/terminal_tool/ownership/task_move.v",
+            "line": 6,
+            "columns": [
+              32
+            ],
+            "expected": "use of moved value",
+            "exit_code": 1,
+            "verified": true,
+            "source_sha256": "e56406cfee1e718b131f21b37e452c04100fc9d66aeecb752f5461e128e889f5",
+            "log_sha256": "aa876e0b0108e2ced302244745abfa381fa677227d5f250ed8b3db9f039e8168"
+          },
+          {
+            "fixture": "terminaltool/ownership_fixtures/live_borrow.v.txt",
+            "diagnostic_file": "build/terminal_tool/ownership/live_borrow.v",
+            "line": 7,
+            "columns": [
+              30
+            ],
+            "expected": "cannot move .*borrowed",
+            "exit_code": 1,
+            "verified": true,
+            "source_sha256": "65fce6a32f145fda713b111859f3a5bc633cbf8dc67049538ef205343eb38b23",
+            "log_sha256": "e1318e2c0c7b02ae264b19429ac6714af258800afc5b86f4991de4d337bedb91"
+          },
+          {
+            "fixture": "terminaltool/ownership_fixtures/reassign_borrow.v.txt",
+            "diagnostic_file": "build/terminal_tool/ownership/reassign_borrow.v",
+            "line": 6,
+            "columns": [
+              86
+            ],
+            "expected": "cannot assign .*borrowed",
+            "exit_code": 1,
+            "verified": true,
+            "source_sha256": "9f934f15a39476efb634d9a882d7dc4bbe74370f7b07cfa794311ca85b08309b",
+            "log_sha256": "fbef8055f7ece9d6a71973ef56cfc9bc787f7fae0eda289a2b71888e2f87cb9e"
+          }
+        ],
+        "record": "docs/terminal_tool_ownership_validation.json",
+        "record_sha256": "c91eaf5f4e6fe3852b17c248f676dc68a3ad4c14866ec72346c813e7a67a55cc",
+        "positive_control_independent_execution": {
+          "passed": true,
+          "binary": "build/terminal_tool/ownership/positive",
+          "binary_sha256": "7970e1e3c867963a61f1ff2b042759448cf9b18f57cf636d88c2ad20e07af76f",
+          "exit_code": 0,
+          "output": "terminaltool positive ownership control: seven acquisitions, seven final releases; escaped pending Task retained its callback service\n",
+          "runtime_ownership_diagnostic": false,
+          "log": "build/integration_63_65_67/terminaltool_positive_run.log",
+          "log_sha256": "7cd9fee4efc872b1142768a09d0fd08a0e64f65e346e8f7dae12bbe298b6a200"
+        }
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "binary": "build/sanitizers/terminaltool_behavior_test",
+        "binary_sha256": "99ef64e331b75391fe93b14e6633710cd0e39a0e99c8b074f448004ea4b569f0",
+        "exit_code": 0,
+        "output": "test_output_selection_and_status_precedence\ntest_worktree_paths_and_strict_write_grants\ntest_normal_and_pending_terminal_lifecycle\ntest_timeout_cancellation_and_terminal_stop\ntest_authorization_and_scope_floor_rejections\ntest_sandbox_validation_and_canonical_grants\ntest_remote_specific_hosts_and_saved_grants\ntest_escalation_denial_and_unsandboxed_notes\ntest_probe_retry_fallback_and_fail_closed_platform\ntest_wire_defaults_aliases_sequences_and_bounds\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_63_65_67/terminaltool_asan_run.log",
+        "log_sha256": "cb83c20b9f5b907c5d65adbeee2366e41145e4360933dd79ed863128fce970c7",
+        "leak_detection": false,
+        "runtime_options": "detect_leaks=0:halt_on_error=1",
+        "runner": "scripts/sanitize_ranks_63_65_67.sh terminaltool"
+      },
+      "source_file_sha256": {
+        "terminaltool/behavior_test.v": "27ba37491d12575193f931b69588cba31dc824a88ed51b4061abfeb4036b002c",
+        "terminaltool/helpers.v": "cd7a2c8f91593bc030fb4609aff2f14e9dc61f609271441a3f2f6d56584dd19a",
+        "terminaltool/ownership.v": "65e29ea5962337928cf2936ceb30d5c1a9d813b73094b52139b11b9737e144d8",
+        "terminaltool/ownership_fixtures/input_move.v.txt": "3bdc3c7a6ea34fbf058af9fe8d282611d8f4dd6b948353e0ebc023d0f163625b",
+        "terminaltool/ownership_fixtures/live_borrow.v.txt": "65fce6a32f145fda713b111859f3a5bc633cbf8dc67049538ef205343eb38b23",
+        "terminaltool/ownership_fixtures/native_move.v.txt": "657d3e4665fc2ca2f97bbd9b060504546e5859c5a8f75facf03e61cd58a7a499",
+        "terminaltool/ownership_fixtures/positive.v.txt": "aa83a2aba6dcb26079eb08ef3d5bcfead88bbde53f3b6946038560596a24faac",
+        "terminaltool/ownership_fixtures/reassign_borrow.v.txt": "9f934f15a39476efb634d9a882d7dc4bbe74370f7b07cfa794311ca85b08309b",
+        "terminaltool/ownership_fixtures/task_move.v.txt": "e56406cfee1e718b131f21b37e452c04100fc9d66aeecb752f5461e128e889f5",
+        "terminaltool/runtime.v": "c720cda4c419e948bcf557b5888be53644f849f6eab1ce6dfb12e32fd86d9b56",
+        "terminaltool/schema.v": "e8fa90fdecbcdfb7910956959aa027c961ac9ae67f87144844d9e57b8fb31a3f",
+        "terminaltool/serialization.v": "b8ae95aabee040c4b7bcdc3b2cbb2ad65c028cf819e095f1b71ea88eda9cc404",
+        "terminaltool/source_comments.v": "2eb09053087570878f56673f9a912781e3929e747c0c3d512cb73730c4d4f37c",
+        "terminaltool/types.v": "c638c5df1a6ce946acf35fdeb46a42a8f3b00c02d39bdca5c01d9f39796eeda4"
+      }
+    },
+    {
+      "rank": 65,
+      "module": "pythonlang",
+      "rust_source": "crates/languages/src/python.rs",
+      "rust_sha256": "21da33e9c5e5e07606002c6263c2513a687e50116d8f540764d79627ddded97d",
+      "rust_blob_sha": "e63983de9c295c3da15c6053d7bfad15c819ae64",
+      "production_sections": [
+        {
+          "start_line": 1,
+          "end_line": 3023
+        }
+      ],
+      "production_function_bodies": 108,
+      "interface_declarations": 0,
+      "production_comments": 77,
+      "production_macro_invocations": 137,
+      "closure_mappings": 110,
+      "derive_sites": 2,
+      "async_blocks": 13,
+      "license": "GPL-3.0-or-later",
+      "license_evidence_blob_sha": "0040b2356222ed13047df5946e6260dbe20f7b52",
+      "source_inventory": "docs/python_source_inventory.json",
+      "translation_map": "docs/python_translation_map.json",
+      "adapter_guide": "docs/python_adapters.md",
+      "module_validation_record": "docs/python_validation.json",
+      "module_validation_record_sha256": "01618c3b664529fa40bc196d4afe863cc298ccd7f0985d8cd10d4bc6deb3c77d",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/integration_63_65_67/libpythonlang.so",
+        "sha256": "ca51cd7fa1bca07d949e454046c1f9f0ff4e792c67e573831d16d885467bb2ef",
+        "mapped_v_symbols": 67,
+        "missing_mapped_symbols": [],
+        "defined_module_symbols": 125,
+        "symbol_scope": "All unique concrete V symbols recursively named by source function, macro, closure, derive and async-block mappings. Multiple Rust implementations may share a kind-dispatched V function."
+      },
+      "focused_behavior": {
+        "passed": true,
+        "binary": "build/pythonlang/behavior",
+        "binary_sha256": "453f43a9fc9f92efc983b853129f5cf9df0ebef7de2a0df6ba66e7d3729ca8c0",
+        "exit_code": 0,
+        "output": "test_completion_priorities_and_server_differences\ntest_normalization_nested_wins_and_scalar_sections_survive\ntest_workspace_configuration_precedence\ntest_ruff_schema_nested_properties_and_enum\ntest_manifest_outer_workspace_and_task_targets\ntest_environment_priority_distance_and_borrowed_api\ntest_conda_activation_never_falls_back_to_base\ntest_download_cache_digest_and_cleanup_order\ntest_npm_fallback_and_python_probe_cache\ntest_labels_keep_supported_missing_highlight_distinction\ntest_arc_context_lifetime_and_missing_adapter\ntest_unicode_trim_follows_rust_whitespace\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_63_65_67/pythonlang_behavior_run.log",
+        "log_sha256": "2415380a7ea9fa9e012ac8ab988c99df28c7e0791714f401b9792c9c9c8ea9da",
+        "runner": "scripts/test_pythonlang.sh",
+        "test_functions": 18,
+        "tests": [
+          "test_completion_priorities_and_server_differences",
+          "test_normalization_nested_wins_and_scalar_sections_survive",
+          "test_workspace_configuration_precedence",
+          "test_ruff_schema_nested_properties_and_enum",
+          "test_manifest_outer_workspace_and_task_targets",
+          "test_environment_priority_distance_and_borrowed_api",
+          "test_conda_activation_never_falls_back_to_base",
+          "test_download_cache_digest_and_cleanup_order",
+          "test_npm_fallback_and_python_probe_cache",
+          "test_labels_keep_supported_missing_highlight_distinction",
+          "test_arc_context_lifetime_and_missing_adapter",
+          "test_unicode_trim_follows_rust_whitespace",
+          "test_basedpyright_ignores_wrapper_only_activation_map",
+          "test_ruff_guard_is_consumed_before_schema_process",
+          "test_task_defaults_and_global_activation_setting",
+          "test_pylsp_failure_is_cached",
+          "test_discovery_sort_priorities_and_workspace_ancestors",
+          "test_toolchain_equality_uses_user_visible_identity"
+        ]
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_fixtures": 7,
+        "negative_cases": [
+          {
+            "fixture": "pythonlang/ownership_fixtures/guard_move.v.txt",
+            "line": 6,
+            "columns": [
+              41
+            ],
+            "expected": "use of moved value",
+            "exit_code": 1,
+            "verified": true,
+            "source_sha256": "9da58d3565e142fda14f4f9752d7ec25d344a2cd512d13c2ed38d429014764e4",
+            "log_sha256": "d0e03f26e03dce648c8c3d2c5bc9bb9ffa21e2f71b1ab60fb230947d92120f23"
+          },
+          {
+            "fixture": "pythonlang/ownership_fixtures/native_move.v.txt",
+            "line": 6,
+            "columns": [
+              28
+            ],
+            "expected": "use of moved value",
+            "exit_code": 1,
+            "verified": true,
+            "source_sha256": "af431613179a5684919557e86c0014bc7a13ddf3deb6e7a038256e9304b7355b",
+            "log_sha256": "5fd5bec089f1625753255450c4d0447c33477186c9aefb122aa0ec2c71e479a0"
+          },
+          {
+            "fixture": "pythonlang/ownership_fixtures/adapter_move.v.txt",
+            "line": 5,
+            "columns": [
+              29
+            ],
+            "expected": "use of moved value",
+            "exit_code": 1,
+            "verified": true,
+            "source_sha256": "45dfdabbb931145b3a81adc78ee72c035c9b804730fcad1b3f3ecca0643bc4f8",
+            "log_sha256": "b0377afdb8d5e4b95306967ac8b71f0c2d80135bc25b5f1d2373523e01634671"
+          },
+          {
+            "fixture": "pythonlang/ownership_fixtures/toolchain_move.v.txt",
+            "line": 5,
+            "columns": [
+              31
+            ],
+            "expected": "use of moved value",
+            "exit_code": 1,
+            "verified": true,
+            "source_sha256": "d82b4bfc61673af2953919ec7b1899a5404506e8c8a48dd68fc01617d02591fb",
+            "log_sha256": "34b667cf1db61bd650025c1c1db55aa7fedbeee1b2debd172f86bc65256b2649"
+          },
+          {
+            "fixture": "pythonlang/ownership_fixtures/native_borrow.v.txt",
+            "line": 6,
+            "columns": [
+              28
+            ],
+            "expected": "cannot move .*borrowed",
+            "exit_code": 1,
+            "verified": true,
+            "source_sha256": "c4a071cf407295aa959627579cda483b8c13b9a84ccf87c65be3ef829a5f31f4",
+            "log_sha256": "e97bac9d24e1d330167918cb0c1d2a3e3eb7bc6bfa73440bd67b59c1c5430cce"
+          },
+          {
+            "fixture": "pythonlang/ownership_fixtures/environment_move.v.txt",
+            "line": 7,
+            "columns": [
+              33
+            ],
+            "expected": "use of moved value",
+            "exit_code": 1,
+            "verified": true,
+            "source_sha256": "823193da33421acdc9e93d9a2b7775070231536c79820fc3d09f6aced8abcb6e",
+            "log_sha256": "d00e5409c6a70c655199ff8c0c41dec30389449b822fa69e2bf282c2a6a8ed73"
+          },
+          {
+            "fixture": "pythonlang/ownership_fixtures/environment_reassign.v.txt",
+            "line": 7,
+            "columns": [
+              84
+            ],
+            "expected": "cannot assign .*borrowed",
+            "exit_code": 1,
+            "verified": true,
+            "source_sha256": "2e8c7b680c4511c78c7c6af7618d848bf532ee72cfda1f3e7dae172cce5fb19e",
+            "log_sha256": "22342f349e4efbf19ff3137e9baf9fd56a0aa2ff5726efc5f0a7d3ee2b98b7c7"
+          }
+        ],
+        "record": "docs/python_ownership_validation.json",
+        "record_sha256": "30a361c5842ddec09b73aab286476512264e2aab4cac79f69700942c497a692d",
+        "positive_control_independent_execution": {
+          "passed": true,
+          "binary": "build/pythonlang/ownership/positive",
+          "binary_sha256": "48a7442d2e6bad201c065e86fd3fc2f7d4caf677844310ca93bdf4d250b47d2d",
+          "exit_code": 0,
+          "output": "pythonlang ownership positive control passed\n",
+          "runtime_ownership_diagnostic": false,
+          "log": "build/integration_63_65_67/pythonlang_positive_run.log",
+          "log_sha256": "cd0b99e3eec5297955d0ed9492590902211f234e279cf646e8126829694160fb"
+        }
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "binary": "build/sanitizers/pythonlang_behavior_test",
+        "binary_sha256": "a9f6684ba83c50f417d8fbc7611f3325186c078a9407ea97bc46c1df69407245",
+        "exit_code": 0,
+        "output": "test_completion_priorities_and_server_differences\ntest_normalization_nested_wins_and_scalar_sections_survive\ntest_workspace_configuration_precedence\ntest_ruff_schema_nested_properties_and_enum\ntest_manifest_outer_workspace_and_task_targets\ntest_environment_priority_distance_and_borrowed_api\ntest_conda_activation_never_falls_back_to_base\ntest_download_cache_digest_and_cleanup_order\ntest_npm_fallback_and_python_probe_cache\ntest_labels_keep_supported_missing_highlight_distinction\ntest_arc_context_lifetime_and_missing_adapter\ntest_unicode_trim_follows_rust_whitespace\n",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_63_65_67/pythonlang_asan_run.log",
+        "log_sha256": "2415380a7ea9fa9e012ac8ab988c99df28c7e0791714f401b9792c9c9c8ea9da",
+        "leak_detection": false,
+        "runtime_options": "detect_leaks=0:halt_on_error=1",
+        "runner": "scripts/sanitize_ranks_63_65_67.sh pythonlang"
+      },
+      "source_file_sha256": {
+        "pythonlang/behavior_test.v": "d8b129bcc4abb07afee9da673ca3b249720d9f56da63f4c875f3e5e1f107299b",
+        "pythonlang/completions.v": "4bca286be32ec1cee0fb699a0285f3f60c859008695f2d74982190dd87318d8e",
+        "pythonlang/environment_api.v": "7a99ba40afbe63227de0649316983d319963b3f3c3f62ae616c46ddb35d9dd50",
+        "pythonlang/environments.v": "a8cff077a60cc9e311177c0f2407b3f7633eef7e4284983bb0c2e616e23bc75a",
+        "pythonlang/installers.v": "6c1f61f7c0c619c9b8cdac72626046fe615773cfeae658434f78c0c1ff417cc2",
+        "pythonlang/json.v": "716c599022b46868cd30d245cdeea7c00e604d8e22cfc990f76ad5f9ae0ae6ab",
+        "pythonlang/ownership.v": "eb2dc892d583834eb51130317a7c8b57e3e8e6832e0bf585f6a3803bc0b30a12",
+        "pythonlang/ownership_fixtures/adapter_move.v.txt": "45dfdabbb931145b3a81adc78ee72c035c9b804730fcad1b3f3ecca0643bc4f8",
+        "pythonlang/ownership_fixtures/environment_move.v.txt": "823193da33421acdc9e93d9a2b7775070231536c79820fc3d09f6aced8abcb6e",
+        "pythonlang/ownership_fixtures/environment_reassign.v.txt": "2e8c7b680c4511c78c7c6af7618d848bf532ee72cfda1f3e7dae172cce5fb19e",
+        "pythonlang/ownership_fixtures/guard_move.v.txt": "9da58d3565e142fda14f4f9752d7ec25d344a2cd512d13c2ed38d429014764e4",
+        "pythonlang/ownership_fixtures/known_gap_returned_view.v.txt": "6fd4f3ff2eed93799c6c6d998b7e9c79ee7960291b0502677d8fb791cece0be3",
+        "pythonlang/ownership_fixtures/native_borrow.v.txt": "c4a071cf407295aa959627579cda483b8c13b9a84ccf87c65be3ef829a5f31f4",
+        "pythonlang/ownership_fixtures/native_move.v.txt": "af431613179a5684919557e86c0014bc7a13ddf3deb6e7a038256e9304b7355b",
+        "pythonlang/ownership_fixtures/positive.v.txt": "bc09c60f2eb7d9b33c6d14ed70370d8172b0122dd35fe1e2e5a57fc21dd107e1",
+        "pythonlang/ownership_fixtures/toolchain_move.v.txt": "d82b4bfc61673af2953919ec7b1899a5404506e8c8a48dd68fc01617d02591fb",
+        "pythonlang/paths.v": "221a45538ee01a6b3ceb5a59350d3675b156cbcab649c3c6226e5b3046a63ebe",
+        "pythonlang/pylsp.v": "f2a5ad398fd725bd86eb636b97daba9131d83fe1b52d62d32de5b2107113de99",
+        "pythonlang/source_comments.v": "4929db8016c3d33330f2f2e75d855f090feee4da090173285c2d29cff4dda66c",
+        "pythonlang/tasks.v": "a4e524061b575f346092ebc5ab13c407b663c98c983829e0914156e8791bf61e",
+        "pythonlang/types.v": "bf1fb5dd442bac2d7b3cdd1b33f6c1d9b00c83b4ad6b7432effb621e9dbf2eef"
+      }
+    },
+    {
+      "rank": 67,
+      "module": "vimobject",
+      "rust_source": "crates/vim/src/object.rs",
+      "rust_sha256": "ab0931715651345721f3a700104adee10c0eb80b58a8f15fc69819b4d3695cdb",
+      "rust_blob_sha": "400004bf75fec516cd236b4697477ef43d52c652",
+      "production_sections": [
+        {
+          "start_line": 1,
+          "end_line": 1944
+        }
+      ],
+      "production_function_bodies": 44,
+      "interface_declarations": 0,
+      "production_comments": 100,
+      "production_macro_invocations": 19,
+      "closure_mappings": 76,
+      "derive_sites": 11,
+      "async_blocks": 0,
+      "license": "GPL-3.0-or-later",
+      "license_evidence_blob_sha": "601c7c5149e937e7c435db100764cb161a53d6a3",
+      "source_inventory": "docs/vim_object_source_inventory.json",
+      "translation_map": "docs/vim_object_translation_map.json",
+      "adapter_guide": "docs/vim_object_adapters.md",
+      "module_validation_record": "docs/vim_object_validation.json",
+      "module_validation_record_sha256": "5dcf3a3f654fab6ed893e6bc1c82bdf49d18a13ad9aadec7814e37f8109230c4",
+      "full_module_native_build": {
+        "passed": true,
+        "path": "build/integration_63_65_67/libvimobject.so",
+        "sha256": "015e899e6d4b00f878f665ae703eac17bfb97e71743e741e8f678a25fba2bfd0",
+        "mapped_v_symbols": 74,
+        "missing_mapped_symbols": [],
+        "defined_module_symbols": 98,
+        "symbol_scope": "All unique concrete V symbols recursively named by source function, macro, closure, derive and async-block mappings. Multiple Rust implementations may share a kind-dispatched V function."
+      },
+      "focused_behavior": {
+        "passed": true,
+        "binary": "build/vim_object/behavior",
+        "binary_sha256": "e8d03944c3ced84e8d9981fe5cb5f5b54e97b3ccf1fb8cdf7e4140edd098caba",
+        "exit_code": 0,
+        "output": "",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_63_65_67/vimobject_behavior_run.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "runner": "scripts/test_vim_object.sh",
+        "test_functions": 20,
+        "tests": [
+          "test_word_utf8_and_punctuation_units",
+          "test_word_counts_and_whitespace_cross_lines",
+          "test_subword_unicode_case_and_separators",
+          "test_classifier_is_frozen_at_initial_cursor",
+          "test_markers_nesting_multiline_trim_and_empty_body",
+          "test_quotes_escaping_nearest_and_around_whitespace",
+          "test_any_brackets_prefers_smallest_enclosing_range",
+          "test_query_pair_expansion_forms_and_no_query_fallback",
+          "test_mini_brackets_cover_then_next_then_outer",
+          "test_sentence_fillers_spaces_and_double_newlines",
+          "test_paragraph_blank_blocks_and_eof",
+          "test_indent_blank_lines_and_include_below",
+          "test_text_object_inside_falls_back_to_outer_or_first_inner",
+          "test_html_traversal_and_selection_expansion",
+          "test_argument_cursor_siblings_and_comma_ownership",
+          "test_selection_metadata_and_modes",
+          "test_action_registration_modes_comment_and_count",
+          "test_missing_adapter_is_not_success",
+          "test_owned_clone_and_derived_contracts",
+          "test_excerpt_mapping_and_utf8_query_boundary"
+        ]
+      },
+      "ownership_gates": {
+        "passed": true,
+        "negative_fixtures": 6,
+        "negative_cases": [
+          {
+            "fixture": "vimobject/ownership_fixtures/snapshot_move.v.txt",
+            "line": 7,
+            "expected": "use of moved value",
+            "exit_code": 1,
+            "verified": true,
+            "diagnostic_sha256": "6bfded80c70857ae8b831c9c0441056774b3f71bce68d4898c4b57e068b8ee7b"
+          },
+          {
+            "fixture": "vimobject/ownership_fixtures/syntax_move.v.txt",
+            "line": 7,
+            "expected": "use of moved value",
+            "exit_code": 1,
+            "verified": true,
+            "diagnostic_sha256": "85986d9b4ad3cbd0a0a6c3e639675768f0db48179f9676e0e8da5226976514b1"
+          },
+          {
+            "fixture": "vimobject/ownership_fixtures/descriptors_move.v.txt",
+            "line": 7,
+            "expected": "use of moved value",
+            "exit_code": 1,
+            "verified": true,
+            "diagnostic_sha256": "e43a9023a59442f14bc14d3dfbf8f0c29d6390ae2ebb33cfa46a0961183c359d"
+          },
+          {
+            "fixture": "vimobject/ownership_fixtures/vim_move.v.txt",
+            "line": 7,
+            "expected": "use of moved value",
+            "exit_code": 1,
+            "verified": true,
+            "diagnostic_sha256": "9821331b57c0b707511a88fb3a890805792df6a3bf8221a2976c0bff3853fc36"
+          },
+          {
+            "fixture": "vimobject/ownership_fixtures/live_borrow.v.txt",
+            "line": 7,
+            "expected": "cannot move .*borrowed",
+            "exit_code": 1,
+            "verified": true,
+            "diagnostic_sha256": "78850f5c645ddb1b119998f379ed87fb8388b05b24cc06345ca1d3f8806d2a25"
+          },
+          {
+            "fixture": "vimobject/ownership_fixtures/reassign_borrow.v.txt",
+            "line": 6,
+            "expected": "cannot assign .*borrowed",
+            "exit_code": 1,
+            "verified": true,
+            "diagnostic_sha256": "e5b59d0dd2ed6ecc4d62c9f00d3f4a509883cb19ff47db97a9494c7a9a59e098"
+          }
+        ],
+        "record": "docs/vim_object_ownership_validation.json",
+        "record_sha256": "faea472b5b8605695d04d780fbbd98500db272a68b2acf8a4a0e84f97614f869",
+        "positive_control_independent_execution": {
+          "passed": true,
+          "binary": "build/vim_object/ownership/positive",
+          "binary_sha256": "48c97188ff0a5fad76944b989667ded5cc53799cecb65fbf652571c4438ff588",
+          "exit_code": 0,
+          "output": "vimobject ownership control: moves, borrows, clones and Copy values verified\n",
+          "runtime_ownership_diagnostic": false,
+          "log": "build/integration_63_65_67/vimobject_positive_run.log",
+          "log_sha256": "7993698cc5dfc1006d22792c47d22de4e1f1223f4c9a1319ddb2fea099c2d2b0"
+        }
+      },
+      "address_sanitizer": {
+        "passed": true,
+        "binary": "build/sanitizers/vimobject_behavior_test",
+        "binary_sha256": "9e20092f96d6d095716b5ba132c66ecb903b4e1a0a63058468fa27bd032a64e8",
+        "exit_code": 0,
+        "output": "",
+        "runtime_ownership_diagnostic": false,
+        "log": "build/integration_63_65_67/vimobject_asan_run.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "leak_detection": false,
+        "runtime_options": "detect_leaks=0:halt_on_error=1",
+        "runner": "scripts/sanitize_ranks_63_65_67.sh vimobject"
+      },
+      "source_file_sha256": {
+        "vimobject/actions.v": "cbd9a56587915d09f0f4257d13fb72564e5f88875255815bb4bb4d4057725c7b",
+        "vimobject/behavior_test.v": "6fb1d19e28db3f5142980c4193c2b15c8c7997cc0ee9023801c9db2e4df6842e",
+        "vimobject/blocks.v": "c794520ecaa27472f8338a60586f98d3925aa5c32f8a686e96677fac44adb1fc",
+        "vimobject/delimiters.v": "1fba9088df0d7f2e9002a7ceb90997cdded318212334da4f7e4480840e007428",
+        "vimobject/derived.v": "39b499d0ed78374dbd9b5be807b9c5de551fce833441c872e1f71faab1f6f0ed",
+        "vimobject/object.v": "348e6d159d95d6a381ae6c5abf4ebdb7b03a5a65e7cb7ddbe04c7af81bbafbd9",
+        "vimobject/ownership_fixtures/descriptors_move.v.txt": "90c50bba34124a728da540af5dd12fe8c997875440ccf823d6f1e980560046fc",
+        "vimobject/ownership_fixtures/live_borrow.v.txt": "d986e6359e55ec098f27b7c1468732bde4ebb499aedbb9c81484e9532c4bd0b8",
+        "vimobject/ownership_fixtures/positive.v.txt": "74293afffdecb84db7a8b7fcfdfee05dd122f2c517cc2b21741e0d650277b1ed",
+        "vimobject/ownership_fixtures/reassign_borrow.v.txt": "c054447891b2b094d189a13e0bf09d0174ecf7a844703f13135205b9e952881e",
+        "vimobject/ownership_fixtures/snapshot_move.v.txt": "5bcd2cc58c5f5f7d129d8b9e7fda0dbbae81e39b1b0e8b3bceba24601b7fb164",
+        "vimobject/ownership_fixtures/syntax_move.v.txt": "95ef621d4baaaab819eec1fe36271b1f2bb621caaf51458b74b4da7a49444649",
+        "vimobject/ownership_fixtures/vim_move.v.txt": "710a925a1550217e680464f4d52589342255457d52dcc1329e6baf8da6e0178b",
+        "vimobject/serialization.v": "8b11e205bf348d3e3a896e0592f7c8d6152c139161f87bdf783776b78c127035",
+        "vimobject/source_comments.v": "c1893c753e0ea5ff95fcddb3cdf6a1bab7e3088779d9f08bf8d6bf396d4d25bd",
+        "vimobject/syntax.v": "3961dec38891c4b846a932b0074eda84c3dacc26dc397cb2c2bdd3407e60491f",
+        "vimobject/types.v": "29bc3b3f2a42ac8713464ecb1d234c11a6fe3a7b11c1d2c1b91edae6d99272c1",
+        "vimobject/words.v": "e59f0dec970c886ded504466a23caca3549db192c20c71241c2c2d1e75676508"
+      }
+    }
+  ],
+  "integration_gates": [
+    {
+      "command": "python3 scripts/check_translation.py",
+      "log": "build/integration_63_65_67/translation_check.log",
+      "exit_code": 0,
+      "log_sha256": "b6ba69caa0d8e966aaa027bf247ccf9259bd8fe0e8f3f4ebfb2bc5c47c597fc0"
+    },
+    {
+      "command": "python3 scripts/audit_ranks_63_65_67.py /workspace/scratch/30d844687af5/upstream/zed",
+      "log": "build/integration_63_65_67/source_audit.log",
+      "exit_code": 0,
+      "log_sha256": "4f678c42f80ae7f8b8d873dc5fb0cc98c623bf258b3cd7320918289152185701"
+    },
+    {
+      "command": "V_COMPILER=/workspace/scratch/30d844687af5/v/v ./scripts/build_ranks_63_65_67.sh",
+      "log": "build/integration_63_65_67/full_build.log",
+      "exit_code": 0,
+      "log_sha256": "face4a70d9b667387b0d58601812c19632059d582b4c09f8189f5d8f414b127f"
+    },
+    {
+      "command": "python3 scripts/check_translation.py",
+      "log": "build/integration_63_65_67/post_rebase_translation_check.log",
+      "exit_code": 0,
+      "stage": "after rebase onto cfce32db54c5d2bab76008f4b216b59efe92b729",
+      "log_sha256": "b6ba69caa0d8e966aaa027bf247ccf9259bd8fe0e8f3f4ebfb2bc5c47c597fc0"
+    }
+  ],
+  "combined_example": {
+    "passed": true,
+    "binary": "build/integration_63_65_67/example",
+    "binary_sha256": "ee187db2034007397315820f8e21b6582d9d8b3caa5eee0e5610ddd5ca588a69",
+    "exit_code": 0,
+    "output": "```\nhello\n```\npythonlang: 0004answer=; 5 task templates\nvimobject: caf\u00e9 (UTF-8 bytes 6..11)\n",
+    "runtime_ownership_diagnostic": false,
+    "log": "build/integration_63_65_67/example_independent_run.log",
+    "log_sha256": "face4a70d9b667387b0d58601812c19632059d582b4c09f8189f5d8f414b127f"
+  },
+  "validation_inputs_sha256": {
+    "scripts/audit_ranks_63_65_67.py": "a2b9087c23e92ac384ab953452663fd9ed65abfd1ed9966fb05e8ce9567a8914",
+    "scripts/build_ranks_63_65_67.sh": "df4b951350e3260a10627758401cb8b8da588482f262312536f503bbc8c2caad",
+    "scripts/check_pythonlang_ownership.sh": "a4f1ad499705f64623fddf7107cd35561e3edaea786d884aac85e79f492eee5d",
+    "scripts/check_terminal_tool_ownership.sh": "e37e88e93f796e2de11c14b8e94d27babe20005beb3cafca1aab6b8bf5fb1a7c",
+    "scripts/check_vim_object_ownership.sh": "213d13b552ed91f6b69c5b362c5b9717706c17edbda0da85be6ba6bf76bcb2c3",
+    "scripts/record_python_translation.py": "45bd4798452224d30b2f41e64672b54e0d0813ab25a3056be668a4286e26d96a",
+    "scripts/record_terminal_tool_translation.py": "50c01302ac9f5343eedd88def4304f45024fd03881371d079f0261d7bbc18007",
+    "scripts/record_vim_object_translation.py": "f1d0605956076dceb4df3c8535b6caeb81bcf7fb6415d7fab4cb1f67b01b0667",
+    "scripts/sanitize_ranks_63_65_67.sh": "34650e1d619b5a7d684f8c0a17dfdedbb2b531a49611c83d9c6de5ca1c2f6318",
+    "scripts/test_pythonlang.sh": "75d524ec813f1b7676ad394d55a47ee606c3c7c867b6fdf8d28e8b1f01cc3dd3",
+    "scripts/test_terminal_tool.sh": "8d1845a5c22b4d9d70790554489c6a4f4c6695ce60c3b7ce53412795f792a351",
+    "scripts/test_vim_object.sh": "c90ebec4985d9b4047479760214ed3f793e5e2f805c32490a43620c71a6b3a35",
+    "scripts/check_translation.py": "5f9da9e4f29d1fb33bba16d1c992c76273135f028194ea9af5e157819cacd764",
+    "scripts/source_inventory.py": "6197e0c9683c6448f624bd48378a3b8b1d832e676723da8aa87f99887e872798",
+    "examples/ranks_63_65_67/main.v": "7919fa20842be67a73af1c776da1b7799f598e739c064f5429d23823222f5650",
+    "build/integration_63_65_67/collect_evidence.py": "2e134f6513bc0c8cb99ed6f6881b2729218c03ea9e9e145f7c90e853c0172541",
+    "docs/ranks_63_65_67_toolchain.json": "83c30194bc0c007fd5b9f0ad1d83894d8cd8692dd3b266e31b12f7b534505d34",
+    "docs/terminal_tool_upstream.json": "bef72a0576b4feaf1e1e5f8baa8db1caea5e5ffe0b15457ad9e00fd14486f397",
+    "docs/terminal_tool_source_inventory.json": "b201673e2b8b8c29728be42058cd730e225c3aee08b61a9b1bd8e58f6fc1ec01",
+    "docs/terminal_tool_validation.md": "88ddc8593941d6f83e50947aa5910c41c190c54a6b17741d53ac3e5237f899d4",
+    "docs/terminal_tool_translation_map.json": "57babd5ab8eed23d18d79e41d205c8bf991dd62bc0594438ec21f357957b197e",
+    "docs/terminal_tool_adapters.md": "78935e1057650e47081153c74051cfc1afddc6ffa7df12157a5b6b4c7b025d63",
+    "docs/terminal_tool_comment_preservation.json": "d230e0ccd1ac8509e146eeee37476c338223ae6dddae29c3d51111d353a22e08",
+    "docs/terminal_tool_ownership_validation.json": "c91eaf5f4e6fe3852b17c248f676dc68a3ad4c14866ec72346c813e7a67a55cc",
+    "docs/terminal_tool_validation.json": "3cba91a4bf8fcae4f78df13711e86d0a05c2c70b02d0018761f2ba4f0217a700",
+    "docs/python_validation.json": "01618c3b664529fa40bc196d4afe863cc298ccd7f0985d8cd10d4bc6deb3c77d",
+    "docs/python_translation_map.json": "d692bcba9fd3845e6f5d0cecd5d4b54a3776859a89f79d1c05d18573c7404b47",
+    "docs/python_compiler_limitations.md": "9ad2ee526b4ec0e421f002f22bfc8a3daeafae8af1bd28d13021253bbd22caff",
+    "docs/python_dependency_contracts.json": "7cb7717bf7afaf5c2b71d0f13469c878f35dca63622fbdd20c45c179f33534f7",
+    "docs/python_source_inventory.json": "8fb2ac9a23d73d53c9e2127754545c2f40cbd5721736147faf04ea8437818285",
+    "docs/python_adapters.md": "8531818c46f2d942050b24cc261343d1020096848bf1ae1da135518686d26bae",
+    "docs/python_ownership_validation.json": "30a361c5842ddec09b73aab286476512264e2aab4cac79f69700942c497a692d",
+    "docs/python_upstream.json": "4dc72f4f06202e45ac12ba4c7bb955fc23767fb12f4716b8d6d82c4f68609a30",
+    "docs/python_comment_preservation.json": "815ccdf0dc4a7b79cfa269680ec79c05f1275f3905943a172e035887bdd8ad64",
+    "docs/vim_object_validation.json": "5dcf3a3f654fab6ed893e6bc1c82bdf49d18a13ad9aadec7814e37f8109230c4",
+    "docs/vim_object_comment_preservation.json": "2eb3c262205e0dd674f3e7f8d5a0123fe16c323a42513b38091f5274af20dbb7",
+    "docs/vim_object_translation_map.json": "be2599e921d6ac78cac4cd721b03c203224db61842ca2e6a67ab34af76e0a28f",
+    "docs/vim_object_ownership_validation.json": "faea472b5b8605695d04d780fbbd98500db272a68b2acf8a4a0e84f97614f869",
+    "docs/vim_object_upstream.json": "762df7785057f4444c0054a9d8dd4633fce6486ebbbbf0199fbfe9e1ec938f01",
+    "docs/vim_object_adapters.md": "ad7b3d35693705097c51fe3edfc20f37a9ea74e9cc12af8bb6f8e9489d86552f",
+    "docs/vim_object_source_inventory.json": "4f65dcf30787016e87a3f379756373d40b3ef7911b95910116e213eede1374d3"
+  },
+  "scope": "The three requested production translations and their imported dependencies. Inline Rust test modules are excluded by repository policy. Native external services are typed placeholders with documented contracts. Source coverage and focused V regressions do not establish full-editor or upstream Rust test equivalence. ASan checks invalid accesses/frees with leak detection disabled; native release ordering is separately asserted by lifetime controls."
+}

@@ -1,0 +1,6 @@
+import pythonlang
+fn main() {
+ value := pythonlang.Toolchain{ present: true, path: '/bin/python'.to_owned() }
+ pythonlang.consume_toolchain(value)
+ pythonlang.consume_toolchain(value) // expected ownership error
+}

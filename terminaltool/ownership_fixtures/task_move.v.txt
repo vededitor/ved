@@ -1,0 +1,7 @@
+module main
+import terminaltool
+fn main() {
+	mut task := terminaltool.Task{}
+	terminaltool.consume_task(task)
+	_ = terminaltool.poll_run(mut task) // expected ownership error
+}

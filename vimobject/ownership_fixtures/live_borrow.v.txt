@@ -1,0 +1,9 @@
+module main
+import vimobject
+fn consume(snapshot vimobject.Snapshot) int { return snapshot.display.text.len }
+fn main() {
+    snapshot := vimobject.new_snapshot('owned'.to_owned(), vimobject.SnapshotOptions{})
+    view := &snapshot
+    println(consume(snapshot)) // expected ownership error
+    println(view.display.text)
+}

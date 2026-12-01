@@ -1,0 +1,71 @@
+{
+  "repository": "https://github.com/vlang/v",
+  "commit": "bcc7f9b287e07a8f2dbaaeed4b01c659445840a4",
+  "reported_version": "V 0.5.2",
+  "compiler_source_changes": [],
+  "ownership_documentation": "https://github.com/vlang/v/blob/bcc7f9b287e07a8f2dbaaeed4b01c659445840a4/doc/ownership.md",
+  "lifetime_syntax": "'a",
+  "bootstrap_vc_commit": "71feb21488003593d5a2573e01785baf86ccf327",
+  "bootstrap_tcc_commit": "60d606e37e6afe1ac5801fd88c55036a56b7caae",
+  "bootstrap_tcc_version": "tcc version 0.9.28rc 2026-07-24 HEAD@85ba3ae8 (x86_64 Linux)",
+  "bootstrap_tcc_binary_sha256": "d30e38192a33f88495f69b54bc7b395e6c3c3b087ce4cb0999e6870c12654461",
+  "regular_compiler_binary_sha256": "197bc9330fbecc9d16f067e398142cee31269f8760d9f27707fb2af4130e6972",
+  "ownership_compiler_bootstrap": "./v -no-parallel -nocache -gc none -cc tcc -d ownership -o v_ownership vlib/v/v.v",
+  "ownership_compiler_binary_sha256": "fff6f55ff3f2ce6a2741ebe0ee297431eea21d4531e699a9faa193c0e73f92be",
+  "target_flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "compiler_smoke_validation": {
+    "borrow_and_explicit_clone_compile_and_run": true,
+    "consumed_string_reuse_is_rejected": true,
+    "expected_move_diagnostic": "use of moved value: `value`",
+    "driver_command": "v -ownership -nocache -no-parallel",
+    "negative_expected_line": 10,
+    "positive_output": "ownership borrows and explicit clones passed",
+    "positive_source_sha256": "a2c206bf239fb0e69f108e6d79fe930847ff5fb0fd66cf2f09b8ad3910348753",
+    "negative_source_sha256": "0a6ed0a3988acae0ca81b95498fe2b11eb5f33c6e01889f081115969d1105ce8"
+  },
+  "scope": "The terminaltool, pythonlang and vimobject modules, their imported translated and V standard-library dependencies, and their combined example. Earlier modules retain their own validation records.",
+  "ownership_lowering_guide": "docs/ranks_44_46_48_ownership.md",
+  "module_lowering_guides": [
+    "docs/terminal_tool_adapters.md",
+    "docs/python_adapters.md",
+    "docs/vim_object_adapters.md"
+  ],
+  "batch_validation_record": "docs/ranks_63_65_67_validation.json",
+  "full_module_build_flags": [
+    "-cflags",
+    "-pipe",
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "full_module_build_scope": "Disabling unused-body skipping is required when compiling complete production modules; focused examples and tests intentionally retain normal reachability.",
+  "ownership_documentation_blob_sha": "60f71b071854eb61d23ef6d551c73da4ddbe0c99",
+  "ownership_documentation_sha256": "a4529731125578331ba9428c4a22691b96b7f1a70f6bd4c8292948a717bbf1fd",
+  "bootstrap_commands": [
+    "TMPDIR=$PWD/tmp sh cmd/tools/vc_compat.sh vc/v.c gcc -pipe -DCUSTOM_DEFINE_v1_fallback -std=c99 -w -o v1 -- -lm -lpthread",
+    "TMPDIR=$PWD/tmp ./v1 -no-parallel -nocache -gc none -cc tcc -o v cmd/v",
+    "TMPDIR=$PWD/tmp ./v -no-parallel -nocache -gc none -cc tcc -d ownership -o v_ownership vlib/v/v.v"
+  ],
+  "sanitizer_flags": [
+    "-ownership",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-g",
+    "-cflags",
+    "-pipe -fsanitize=address -fno-omit-frame-pointer -fno-pie",
+    "-ldflags",
+    "-fsanitize=address -no-pie"
+  ],
+  "sanitizer_runtime_options": "detect_leaks=0:halt_on_error=1",
+  "sanitizer_scope": "Invalid memory accesses and frees in the focused regression suites; native final release is checked with Arc counts, callbacks and acquisition-versus-release assertions. Leak detection is disabled. Non-builtin standard-library allocations and some value-only temporary arrays are not deterministically freed by this pinned ownership compiler and rely on the normal GC policy outside the sanitizer runs. This is not a whole-program allocation leak audit.",
+  "combined_build_runner": "scripts/build_ranks_63_65_67.sh"
+}
