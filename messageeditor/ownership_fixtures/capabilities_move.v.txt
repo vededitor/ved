@@ -1,0 +1,8 @@
+module main
+import messageeditor as me
+fn misuse(owner me.SessionCapabilities) {
+    moved := owner
+    println(owner.supports_images()) // expected ownership error
+    println(moved.supports_images())
+}
+fn main() {}

@@ -1,0 +1,101 @@
+{
+  "compiler_source_commit": "1d0a3348e75283bc7075de89fc8ea617294266e8",
+  "compiler_binary_sha256": "16a96036a56c366a12f31671150cad72e8a12321cf7b4b0be1af223f3be5b13b",
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/ec50d278ade2/zed.v|@vlib|@vmodules"
+  ],
+  "whole_module": {
+    "compiled": true,
+    "all_declarations": true,
+    "flags": [
+      "-no-skip-unused",
+      "-shared"
+    ]
+  },
+  "verified_ownership_rejections": [
+    {
+      "fixture": "messageeditor/ownership_fixtures/capabilities_move.v.txt",
+      "line": 5,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "exit_code": 1,
+      "source_sha256": "9644ec89eef352f09d746f3033244e30b99e49ad392ae00cf28336241f1fa017"
+    },
+    {
+      "fixture": "messageeditor/ownership_fixtures/shared_move.v.txt",
+      "line": 5,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "exit_code": 1,
+      "source_sha256": "61fe6427150fc3b105b18d65783006ce03fb12594886faffed3a450c3d25c819"
+    },
+    {
+      "fixture": "messageeditor/ownership_fixtures/handle_move.v.txt",
+      "line": 5,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "exit_code": 1,
+      "source_sha256": "bb103481cbcaf82f6b1cd0d8c2b529db33870988711c2ce74fa35fb53179f367"
+    },
+    {
+      "fixture": "messageeditor/ownership_fixtures/task_move.v.txt",
+      "line": 5,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "exit_code": 1,
+      "source_sha256": "c5b0d15696f6adc3a4d582836feda80ca40cc43c609cd9cea40fac9e8b9d89f1"
+    },
+    {
+      "fixture": "messageeditor/ownership_fixtures/host_move.v.txt",
+      "line": 5,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "exit_code": 1,
+      "source_sha256": "be610a73d4181697bcf057a371ec7a349230bc48f3004a3cb5f333a6b7549eee"
+    },
+    {
+      "fixture": "messageeditor/ownership_fixtures/catalog_snapshot_move.v.txt",
+      "line": 6,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "exit_code": 1,
+      "source_sha256": "f3c18bf6f63f42e25b7c95c57ec0c38a479326b5471d0545e0e7b113746b65c6"
+    }
+  ],
+  "compiler_reference_probe": {
+    "fixture": "messageeditor/ownership_fixtures/returned_array_borrow_gap.v.txt",
+    "status": "accepted_compiler_gap",
+    "exit_code": 0,
+    "mitigation": "Production getters return independently owned catalog snapshots and copy scalar capabilities; no returned catalog reference can outlive its source."
+  },
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "messageeditor: capability, command, content, paste, continuation and ownership checks passed\nfailed to decode image mention: invalid STANDARD base64 data\nfailed to decode image mention: invalid STANDARD base64 data\nfailed to decode image mention: invalid STANDARD base64 data\nfailed to decode image mention: invalid STANDARD base64 data",
+    "binary_sha256": "7451e080712667b345bda3d12f17daceb955a45d83acff4c83f7a6c684268abc"
+  },
+  "coverage": [
+    "ACP variant filtering and capability updates shared through Arc/RwLock",
+    "direct names, global skill scope, last-colon qualification and error lists",
+    "embedded/link context, unresolved creases, Unicode whitespace and UTF-8 mention ranges",
+    "balanced nested brackets and parentheses, strict padded base64 and decode diagnostics",
+    "partial selection and line-expanded mention serialization",
+    "constructor options, hints, newest-selection read-only input events and CRLF/lone-CR normalization",
+    "snapshot-before-await validation with snapshot-after-await message construction",
+    "first successfully decoded clipboard metadata including empty lists, bitmap deduplication, file resolution, sequential insertion and worktree lease release",
+    "Weak upgrades fail after final entity owner and an exported native resource retains its runtime after Host drops"
+  ],
+  "limitations": "Native GPUI/editor/project/MentionSet services are injected adapters. Checks establish selected-file behavior and ownership boundaries, not a running Zed UI."
+}

@@ -1,0 +1,8 @@
+module main
+import messageeditor as me
+fn misuse(owner me.SharedSessionCapabilities) {
+    moved := owner
+    println(owner.strong_count()) // expected ownership error
+    println(moved.strong_count())
+}
+fn main() {}

@@ -1,0 +1,8 @@
+module main
+import messageeditor as me
+fn misuse(owner me.BackgroundTask) {
+    moved := owner
+    println(owner.kind) // expected ownership error
+    println(moved.kind)
+}
+fn main() {}

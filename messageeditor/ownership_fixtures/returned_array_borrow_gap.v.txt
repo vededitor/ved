@@ -1,0 +1,12 @@
+// This deliberately reconstructs the rejected borrowed-array accessor design.
+// It is not a production function or a passing ownership test.
+module messageeditor
+fn old_array_borrow(owner &SessionCapabilities) &[]Command {
+    return &owner.commands
+}
+fn demonstrates_gap(owner SessionCapabilities) {
+    view := old_array_borrow(&owner)
+    moved := owner
+    println(view.len)
+    println(moved.supports_images())
+}
