@@ -9,7 +9,7 @@ on:
       - 'gpuidiv/**'
       - 'textcore/**'
       - 'scripts/build_ranks_35_37_73.sh'
-      - 'scripts/validate_ranks_35_37_73.py'
+      - 'scripts/audit_ranks_35_37_73.py'
       - 'scripts/check_terminal_core*'
       - 'scripts/check_gpuidiv*'
       - 'scripts/check_textcore*'
@@ -71,3 +71,41 @@ jobs:
           test "$(git -C .toolchain/v/vc rev-parse HEAD)" = "$VC_REVISION"
           test "$(git -C .toolchain/v/thirdparty/tcc rev-parse HEAD)" = "$TCC_REVISION"
           .toolchain/v/v -version
+
+  translations:
+    needs: ownership
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [zedterminal]
+    env:
+      V_COMPILER: ${{ github.workspace }}/.toolchain/v/v_ownership
+    steps:
+      - name: Check out the submitted commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --depth 1 origin "${GITHUB_SHA}"
+          git checkout --detach FETCH_HEAD
+      - name: Restore the verified ownership compiler
+        uses: actions/cache@v4
+        with:
+          path: .toolchain/v
+          key: v-ownership-${{ runner.os }}-${{ runner.arch }}-5b28970-3f67d2d-60d606e-1
+          fail-on-cache-miss: true
+      - name: Compile all declarations and run behavior checks
+        run: bash scripts/build_ranks_35_37_73.sh "${{ matrix.module }}"
+      - name: Retain validation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ownership-35-37-73-${{ matrix.module }}
+          path: |
+            build/ranks_35_37_73/*.json
+            build/ranks_35_37_73/*.log
+            docs/*ownership_validation.json
+          if-no-files-found: ignore
