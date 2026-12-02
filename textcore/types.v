@@ -21,7 +21,7 @@ pub fn buffer_id(id u64) !BufferId {
 }
 pub fn (id BufferId) str() string { return id.value.str() }
 pub fn (mut id BufferId) next() BufferId {
-	old := id
+	old := BufferId{value: id.value}
 	id = BufferId{value: if old.value == ~u64(0) { old.value } else { old.value + 1 }}
 	return old
 }
@@ -39,7 +39,7 @@ pub fn (a Lamport) compare(b Lamport) int {
 }
 pub fn (a Lamport) key() u64 { return (u64(a.value) << 32) | u64(a.replica_id) }
 pub fn (mut a Lamport) tick() Lamport {
-	old := a
+	old := Lamport{value: a.value, replica_id: a.replica_id}
 	a.value++
 	return old
 }

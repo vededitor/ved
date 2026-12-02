@@ -7,7 +7,11 @@ fn test_normalization_coordinates_and_borrowed_iteration() {
 	assert b.snapshot().get_line_ending()==.windows
 	assert b.snapshot().text_with_line_endings()=='a😀b\r\né\r\nc'
 	assert b.snapshot().offset_to_offset_utf16(5).value==3
-	assert b.snapshot().offset_utf16_to_offset(OffsetUtf16{2})==1
+	assert b.snapshot().offset_utf16_to_offset(OffsetUtf16{2})==2
+	assert b.snapshot().offset_to_offset_utf16(2).value==2
+	assert b.snapshot().offset_to_point(2)==Point{0,2}
+	assert b.snapshot().point_to_offset(Point{0,2})==2
+	assert b.snapshot().clip_offset_utf16(OffsetUtf16{2},.left).value==1
 	assert b.snapshot().clip_offset_utf16(OffsetUtf16{2},.right).value==3
 	assert b.snapshot().point_from_external_input(0,2)==Point{0,5}
 	assert b.snapshot().point_utf16_to_offset(PointUtf16{0,3})==5
@@ -191,21 +195,21 @@ __global (
 	test_textcore_subscription_releases int
 	test_textcore_published int
 )
-fn test_subscription_open(id u64) !u64 { assert id==77;return 123 }
-fn test_subscription_publish(id u64,patch &[]Edit) ! {
+fn fixture_subscription_open(id u64) !u64 { assert id==77;return 123 }
+fn fixture_subscription_publish(id u64,patch &[]Edit) ! {
 	assert id==77
 	test_textcore_published+=patch.len
 }
-fn test_subscription_release(host u64,id u64) {
+fn fixture_subscription_release(host u64,id u64) {
 	assert host==77 && id==123
 	test_textcore_subscription_releases++
 }
-fn test_subscription_host_release(id u64) { assert id==77;test_textcore_host_releases++ }
+fn fixture_subscription_host_release(id u64) { assert id==77;test_textcore_host_releases++ }
 fn make_subscription_with_buffer_dropped() Subscription {
 	mut buffer:=new_buffer(8,buffer_id(12) or { panic(err) },'abc')
 	buffer.set_subscription_host(subscription_host(77,SubscriptionCallbacks{
-		subscribe:test_subscription_open,publish:test_subscription_publish,
-		release_subscription:test_subscription_release,release_host:test_subscription_host_release
+		subscribe:fixture_subscription_open,publish:fixture_subscription_publish,
+		release_subscription:fixture_subscription_release,release_host:fixture_subscription_host_release
 	}))
 	sub:=buffer.subscribe() or { panic(err) }
 	buffer.edit([input_edit(0,1,'Z')])
@@ -236,4 +240,11 @@ fn test_buffer_drop_releases_snapshot_tree_owner() {
 	assert shared.tree.strong_count()==2
 	drop_owned(reference)
 	assert shared.tree.strong_count()==1
+}
+
+fn test_grapheme_point_clipping_preserves_combining_clusters() {
+	b:=new_buffer(8,buffer_id(14) or { panic(err) },'e\u0301x')
+	assert b.snapshot().clip_offset(1,.left)==1
+	assert b.snapshot().clip_point(Point{0,1},.left)==Point{0,0}
+	assert b.snapshot().clip_point(Point{0,1},.right)==Point{0,3}
 }

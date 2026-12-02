@@ -18,12 +18,16 @@ on:
       - 'docs/text_*.json'
   workflow_dispatch:
 
+concurrency:
+  group: ownership-ranks-35-37-73-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
 jobs:
   ownership:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 45
     env:
       V_REVISION: 5b28970661bfd1e0cda0d8330714f1193f1ebe47
@@ -44,7 +48,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .toolchain/v
-          key: v-ownership-${{ runner.os }}-${{ runner.arch }}-5b28970-3f67d2d-60d606e-1
+          key: v-ownership-ubuntu22.04-${{ runner.os }}-${{ runner.arch }}-5b28970-3f67d2d-60d606e-1
       - name: Build the pinned V compiler and bootstrap sources
         if: steps.compiler-cache.outputs.cache-hit != 'true'
         shell: bash
@@ -74,7 +78,7 @@ jobs:
 
   translations:
     needs: ownership
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -95,7 +99,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .toolchain/v
-          key: v-ownership-${{ runner.os }}-${{ runner.arch }}-5b28970-3f67d2d-60d606e-1
+          key: v-ownership-ubuntu22.04-${{ runner.os }}-${{ runner.arch }}-5b28970-3f67d2d-60d606e-1
           fail-on-cache-miss: true
       - name: Compile all declarations and run behavior checks
         run: bash scripts/build_ranks_35_37_73.sh "${{ matrix.module }}"

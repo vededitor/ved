@@ -1,6 +1,6 @@
 Module {
 	name: 'zed_v'
-	description: 'Ownership-checked V translations of eighty-three Zed sources, including editor, project, Git, journaling, action logs and code generation'
+	description: 'Ownership-checked V translations of eighty-six Zed sources, including terminal, GPUI elements and CRDT text buffers'
 	version: '0.98.0'
 	license: 'GPL-3.0-or-later'
 }

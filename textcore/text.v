@@ -117,6 +117,31 @@ fn utf16_to_byte(text &string, units int, bias Bias) int {
 	}
 	return offset
 }
+// The rope's raw UTF-16 offset conversion represents the middle of a
+// surrogate pair by the second byte of its four-byte UTF-8 encoding. Clipping
+// is a separate operation; raw byte/point conversions must not silently clip.
+fn byte_to_utf16(text &string,offset int) int {
+	mut units:=0
+	end:=max(0,min(offset,text.len))
+	for i in 0 .. end {
+		if (text[i]&0xc0)!=0x80 { units++ }
+		if i>0 && text[i-1]>=0xf0 { units++ }
+	}
+	return units
+}
+fn utf16_to_raw_byte(text &string,target int) int {
+	if target<=0 { return 0 }
+	mut units:=0
+	mut bytes:=0
+	for ch in text.runes() {
+		width:=if ch>0xffff { 2 } else { 1 }
+		if width==2 && target==units+1 { return bytes+1 }
+		units+=width
+		bytes+=ch.length_in_bytes()
+		if units>=target { return bytes }
+	}
+	return text.len
+}
 fn unicode_whitespace(ch rune) bool {
 	return ch == 9 || ch == 10 || ch == 11 || ch == 12 || ch == 13 || ch == 32 ||
 		ch == 0x85 || ch == 0xa0 || ch == 0x1680 || (ch >= 0x2000 && ch <= 0x200a) ||
@@ -236,29 +261,31 @@ pub fn (s &BufferSnapshot) get_version() &Global { return &s.version }
 
 pub fn (s &BufferSnapshot) clip_offset(offset int, bias Bias) int { return clip_utf8(s.visible.as_str(),offset,bias) }
 pub fn (s &BufferSnapshot) offset_to_point(offset int) Point {
-	raw := s.visible.as_str()
-	pos := s.clip_offset(offset,.left)
-	part := raw[..pos]
-	return summarize(&part).point
+	raw:=s.visible.as_str()
+	end:=max(0,min(offset,raw.len))
+	mut row:=u32(0)
+	mut start:=0
+	for i in 0 .. end { if raw[i]==10 { row++;start=i+1 } }
+	return Point{row,u32(end-start)}
 }
 pub fn (s &BufferSnapshot) offset_to_point_utf16(offset int) PointUtf16 {
-	raw := s.visible.as_str()
-	pos := s.clip_offset(offset,.left)
-	part := raw[..pos]
-	return summarize(&part).point_utf16
+	raw:=s.visible.as_str()
+	point:=s.offset_to_point(offset)
+	start:=row_start(raw,point.row)
+	part:=raw[start..]
+	return PointUtf16{point.row,u32(byte_to_utf16(&part,int(point.column)))}
 }
 pub fn (s &BufferSnapshot) offset_to_offset_utf16(offset int) OffsetUtf16 {
-	raw := s.visible.as_str()
-	pos := s.clip_offset(offset,.left)
-	part := raw[..pos]
-	return OffsetUtf16{value:summarize(&part).utf16}
+	return OffsetUtf16{byte_to_utf16(s.visible.as_str(),offset)}
 }
-pub fn (s &BufferSnapshot) offset_utf16_to_offset(offset OffsetUtf16) int { return utf16_to_byte(s.visible.as_str(),offset.value,.left) }
+pub fn (s &BufferSnapshot) offset_utf16_to_offset(offset OffsetUtf16) int {
+	return utf16_to_raw_byte(s.visible.as_str(),offset.value)
+}
 pub fn (s &BufferSnapshot) point_to_offset(point Point) int {
 	raw := s.visible.as_str()
 	start := row_start(raw,point.row)
 	end := row_end(raw,start)
-	return clip_utf8(raw,min(end,start+int(point.column)),.left)
+	return min(end,start+int(point.column))
 }
 pub fn (s &BufferSnapshot) point_utf16_to_offset(point PointUtf16) int {
 	raw := s.visible.as_str()
@@ -273,11 +300,22 @@ pub fn (s &BufferSnapshot) point_to_offset_utf16(point Point) OffsetUtf16 { retu
 pub fn (s &BufferSnapshot) point_utf16_to_offset_utf16(point PointUtf16) OffsetUtf16 { return s.offset_to_offset_utf16(s.point_utf16_to_offset(point)) }
 pub fn (s &BufferSnapshot) point_to_point_utf16(point Point) PointUtf16 { return s.offset_to_point_utf16(s.point_to_offset(point)) }
 pub fn (s &BufferSnapshot) point_utf16_to_point(point PointUtf16) Point { return s.offset_to_point(s.point_utf16_to_offset(point)) }
-pub fn (s &BufferSnapshot) clip_point(point Point, bias Bias) Point {
-	raw := s.visible.as_str()
-	start := row_start(raw,point.row)
-	end := row_end(raw,start)
-	return s.offset_to_point(clip_utf8(raw,min(end,start+int(point.column)),bias))
+pub fn (s &BufferSnapshot) clip_point(point Point,bias Bias) Point {
+	raw:=s.visible.as_str()
+	start:=row_start(raw,point.row)
+	end:=row_end(raw,start)
+	line:=raw[start..end]
+	column:=min(int(point.column),line.len)
+	mut boundary:=0
+	for cluster in line.graphemes() {
+		next:=boundary+cluster.len
+		if column==boundary { return s.offset_to_point(start+boundary) }
+		if column<next {
+			return s.offset_to_point(start+if bias==.left { boundary } else { next })
+		}
+		boundary=next
+	}
+	return s.offset_to_point(end)
 }
 pub fn (s &BufferSnapshot) clip_offset_utf16(offset OffsetUtf16,bias Bias) OffsetUtf16 {
 	return s.offset_to_offset_utf16(utf16_to_byte(s.visible.as_str(),offset.value,bias))
