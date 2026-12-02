@@ -95,7 +95,7 @@ pub fn (t &Terminal) pid() !OptionalPid {
 	if processes.len == 0 { return OptionalPid{} }
 	return OptionalPid{value: processes[0].pid}
 }
-pub fn (t &Terminal) pid_getter() []NativeHandle { return t.process_info.clone() }
+pub fn (t &Terminal) pid_getter() ?&NativeHandle { if t.process_info.len == 0 { return none }; return &t.process_info[0] }
 pub fn (t &Terminal) task() ?&TaskState {
 	if t.task_state.len == 0 { return none }
 	return &t.task_state[0]

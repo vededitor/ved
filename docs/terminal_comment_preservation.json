@@ -1,0 +1,1535 @@
+{
+  "source": "crates/terminal/src/terminal.rs",
+  "entries": [
+    {
+      "source_line": 78,
+      "text": "/// Process-wide flag set by headless hosts (e.g. the eval CLI) that have no",
+      "marker": "[terminal.rs:78]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 79,
+      "text": "/// controlling TTY. In such sandboxes PTY allocation and acquiring a",
+      "marker": "[terminal.rs:79]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 80,
+      "text": "/// controlling terminal fail with `ENOTTY`, so when this is set terminals run",
+      "marker": "[terminal.rs:80]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 81,
+      "text": "/// their command as a plain subprocess with piped output instead of through a",
+      "marker": "[terminal.rs:81]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 82,
+      "text": "/// PTY. The normal editor leaves it unset to preserve the interactive PTY",
+      "marker": "[terminal.rs:82]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 83,
+      "text": "/// experience.",
+      "marker": "[terminal.rs:83]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 488,
+      "text": "// TODO: Un-pub",
+      "marker": "[terminal.rs:488]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 613,
+      "text": "/// Clears the terminal screen.",
+      "marker": "[terminal.rs:613]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 615,
+      "text": "/// Copies selected text to the clipboard.",
+      "marker": "[terminal.rs:615]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 617,
+      "text": "/// Pastes from the clipboard.",
+      "marker": "[terminal.rs:617]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 619,
+      "text": "/// Pastes the text from the clipboard.",
+      "marker": "[terminal.rs:619]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 621,
+      "text": "/// Shows the character palette for special characters.",
+      "marker": "[terminal.rs:621]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 623,
+      "text": "/// Scrolls up by one line.",
+      "marker": "[terminal.rs:623]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 625,
+      "text": "/// Scrolls down by one line.",
+      "marker": "[terminal.rs:625]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 627,
+      "text": "/// Scrolls up by one page.",
+      "marker": "[terminal.rs:627]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 629,
+      "text": "/// Scrolls down by one page.",
+      "marker": "[terminal.rs:629]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 631,
+      "text": "/// Scrolls to the top of the terminal buffer.",
+      "marker": "[terminal.rs:631]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 633,
+      "text": "/// Scrolls to the bottom of the terminal buffer.",
+      "marker": "[terminal.rs:633]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 635,
+      "text": "/// Toggles vi mode in the terminal.",
+      "marker": "[terminal.rs:635]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 637,
+      "text": "/// Selects all text in the terminal.",
+      "marker": "[terminal.rs:637]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 647,
+      "text": "/// Inserts Zed-specific environment variables for terminal sessions.",
+      "marker": "[terminal.rs:647]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 648,
+      "text": "/// Used by both local terminals and remote terminals (via SSH).",
+      "marker": "[terminal.rs:648]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 660,
+      "text": "///Upward flowing events, for changing the title and such",
+      "marker": "[terminal.rs:660]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 677,
+      "text": "/// File system path, absolute or relative, existing or not.",
+      "marker": "[terminal.rs:677]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 678,
+      "text": "/// Might have line and column number(s) attached as `file.rs:1:23`",
+      "marker": "[terminal.rs:678]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 680,
+      "text": "/// Current working directory of the terminal",
+      "marker": "[terminal.rs:680]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 684,
+      "text": "/// A string inside terminal, potentially useful as a URI that can be opened.",
+      "marker": "[terminal.rs:684]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 687,
+      "text": "/// HTTP, git, etc. string determined by the `URL_REGEX` regex.",
+      "marker": "[terminal.rs:687]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 689,
+      "text": "/// File system path, absolute or relative, existing or not.",
+      "marker": "[terminal.rs:689]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 690,
+      "text": "/// Might have line and column number(s) attached as `file.rs:1:23`",
+      "marker": "[terminal.rs:690]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 698,
+      "text": "// FocusNextMatch,",
+      "marker": "[terminal.rs:698]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 705,
+      "text": "// Whether keep selection when copy",
+      "marker": "[terminal.rs:705]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 707,
+      "text": "// Vi mode events",
+      "marker": "[terminal.rs:707]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 775,
+      "text": "// Tolerance to prevent f32 precision from losing a row:",
+      "marker": "[terminal.rs:775]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 776,
+      "text": "// `N * line_height / line_height` can be N-epsilon, which floor()",
+      "marker": "[terminal.rs:776]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 777,
+      "text": "// would round down, pushing the first line into invisible scrollback.",
+      "marker": "[terminal.rs:777]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 883,
+      "text": "// https://github.com/alacritty/alacritty/blob/cb3a79dbf6472740daca8440d5166c1d4af5029e/extra/man/alacritty.5.scd?plain=1#L207-L213",
+      "marker": "[terminal.rs:883]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 897,
+      "text": "// Split the marker across the command so its echo can't satisfy the",
+      "marker": "[terminal.rs:897]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 898,
+      "text": "// handshake; only the command's output contains the contiguous marker.",
+      "marker": "[terminal.rs:898]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 925,
+      "text": "/// Configures whether a terminal runs an interactive shell or a tracked task.",
+      "marker": "[terminal.rs:925]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 926,
+      "text": "///",
+      "marker": "[terminal.rs:926]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 927,
+      "text": "/// Task modes must be created with [`TerminalMode::task`] so their completion",
+      "marker": "[terminal.rs:927]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 928,
+      "text": "/// sender and receiver remain paired.",
+      "marker": "[terminal.rs:928]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 947,
+      "text": "/// Creates a terminal for an interactive shell.",
+      "marker": "[terminal.rs:947]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 952,
+      "text": "/// Creates an interactive terminal that reports when its shell exits.",
+      "marker": "[terminal.rs:952]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 957,
+      "text": "/// Creates a running task terminal with an internally paired completion channel.",
+      "marker": "[terminal.rs:957]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1106,
+      "text": "// Headless hosts (e.g. the eval CLI) have no controlling TTY, so PTY",
+      "marker": "[terminal.rs:1106]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1107,
+      "text": "// allocation / acquiring a controlling terminal fails with `ENOTTY`.",
+      "marker": "[terminal.rs:1107]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1108,
+      "text": "// When set, run the command as a plain subprocess instead.",
+      "marker": "[terminal.rs:1108]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1129,
+      "text": "// Remove SHLVL so the spawned shell initializes it to 1, matching",
+      "marker": "[terminal.rs:1129]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1130,
+      "text": "// the behavior of standalone terminal emulators like iTerm2/Kitty/Alacritty.",
+      "marker": "[terminal.rs:1130]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1133,
+      "text": "// If the parent environment doesn't have a locale set",
+      "marker": "[terminal.rs:1133]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1134,
+      "text": "// (As is the case when launched from a .app on MacOS),",
+      "marker": "[terminal.rs:1134]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1135,
+      "text": "// and the Project doesn't have a locale set, then",
+      "marker": "[terminal.rs:1135]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1136,
+      "text": "// set a fallback for our child environment to use.",
+      "marker": "[terminal.rs:1136]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1197,
+      "text": "// Note: when remoting, this shell_kind will scrutinize `ssh` or",
+      "marker": "[terminal.rs:1197]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1198,
+      "text": "// `wsl.exe` as a shell and fall back to posix or powershell based on",
+      "marker": "[terminal.rs:1198]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1199,
+      "text": "// the compilation target. This is fine right now due to the restricted",
+      "marker": "[terminal.rs:1199]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1200,
+      "text": "// way we use the return value, but would become incorrect if we",
+      "marker": "[terminal.rs:1200]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1201,
+      "text": "// supported remoting into windows.",
+      "marker": "[terminal.rs:1201]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1205,
+      "text": "// Tasks like `cargo build --all` may produce a lot of output, ergo allow maximum scrolling.",
+      "marker": "[terminal.rs:1205]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1206,
+      "text": "// After the task finishes, we do not allow appending to that terminal, so small tasks output should not",
+      "marker": "[terminal.rs:1206]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1207,
+      "text": "// cause excessive memory usage over time.",
+      "marker": "[terminal.rs:1207]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1216,
+      "text": "//Spawn a task so the Alacritty EventLoop (or the subprocess reader) can communicate with us",
+      "marker": "[terminal.rs:1216]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1217,
+      "text": "//TODO: Remove with a bounded sender which can be dispatched on &self",
+      "marker": "[terminal.rs:1217]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1219,
+      "text": "//Set up the terminal...",
+      "marker": "[terminal.rs:1219]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1228,
+      "text": "// When `no_pty` is set (headless hosts), run the task as a plain",
+      "marker": "[terminal.rs:1228]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1229,
+      "text": "// subprocess and pump its piped output into the same emulator the",
+      "marker": "[terminal.rs:1229]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1230,
+      "text": "// PTY path would feed.",
+      "marker": "[terminal.rs:1230]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1271,
+      "text": "// We pass in the foreground thread's signal mask to the child process via pty_options,",
+      "marker": "[terminal.rs:1271]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1272,
+      "text": "// so terminal construction can run on a background thread without breaking Ctrl-C and other signals",
+      "marker": "[terminal.rs:1272]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1273,
+      "text": "// otherwise the terminal would inherit the background executor's signal mask which blocks",
+      "marker": "[terminal.rs:1273]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1274,
+      "text": "// some terminal signals",
+      "marker": "[terminal.rs:1274]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1281,
+      "text": "//Setup the pty...",
+      "marker": "[terminal.rs:1281]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1297,
+      "text": "//And connect them together",
+      "marker": "[terminal.rs:1297]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1322,
+      "text": "//Should never get this high.",
+      "marker": "[terminal.rs:1322]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1387,
+      "text": "// Simulate enter key press",
+      "marker": "[terminal.rs:1387]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1388,
+      "text": "// NOTE(PowerShell): using `\\r\\n` will put PowerShell in a continuation mode (infamous >> character)",
+      "marker": "[terminal.rs:1388]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1389,
+      "text": "// and generally mess up the rendering.",
+      "marker": "[terminal.rs:1389]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1392,
+      "text": "// In order to clear the screen at this point, we have two options:",
+      "marker": "[terminal.rs:1392]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1393,
+      "text": "// 1. We can send a shell-specific command such as \"clear\" or \"cls\"",
+      "marker": "[terminal.rs:1393]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1394,
+      "text": "// 2. We can \"echo\" a marker message that we will then catch when handling a Wakeup event",
+      "marker": "[terminal.rs:1394]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1395,
+      "text": "//    and clear the screen using `terminal.clear()` method",
+      "marker": "[terminal.rs:1395]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1396,
+      "text": "// We cannot issue a `terminal.clear()` command at this point as alacritty is evented",
+      "marker": "[terminal.rs:1396]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1397,
+      "text": "// and while we have sent the activation script to the pty, it will be executed asynchronously.",
+      "marker": "[terminal.rs:1397]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1398,
+      "text": "// Therefore, we somehow need to wait for the activation script to finish executing before we",
+      "marker": "[terminal.rs:1398]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1399,
+      "text": "// can proceed with clearing the screen.",
+      "marker": "[terminal.rs:1399]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1401,
+      "text": "// Simulate enter key press",
+      "marker": "[terminal.rs:1401]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1414,
+      "text": "//Event loop",
+      "marker": "[terminal.rs:1414]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1418,
+      "text": "//Process the first event immediately for lowered latency",
+      "marker": "[terminal.rs:1418]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1500,
+      "text": "/// Separates retained PTY process metadata from resources needed only while",
+      "marker": "[terminal.rs:1500]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1501,
+      "text": "/// the terminal is live.",
+      "marker": "[terminal.rs:1501]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1517,
+      "text": "/// Set for non-PTY terminals (see [`HeadlessTerminal`]); owns the spawned",
+      "marker": "[terminal.rs:1517]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1518,
+      "text": "/// subprocess and the task pumping its output into the grid.",
+      "marker": "[terminal.rs:1518]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1527,
+      "text": "/// This is only used for mouse mode cell change detection",
+      "marker": "[terminal.rs:1527]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1529,
+      "text": "/// Window-relative position of the most recent left mouse-down. Used to",
+      "marker": "[terminal.rs:1529]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1530,
+      "text": "/// apply a drag threshold before starting a selection (see #58970).",
+      "marker": "[terminal.rs:1530]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1571,
+      "text": "/// Line offset in the retained scrollback buffer.",
+      "marker": "[terminal.rs:1571]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1587,
+      "text": "/// Runtime state for a task-backed terminal.",
+      "marker": "[terminal.rs:1587]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1591,
+      "text": "/// Kept private so it can only be paired by [`TerminalMode::task`] with the",
+      "marker": "[terminal.rs:1591]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1592,
+      "text": "/// sender that reports this task's completion.",
+      "marker": "[terminal.rs:1592]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1597,
+      "text": "/// A status of the current terminal tab's task.",
+      "marker": "[terminal.rs:1597]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1600,
+      "text": "/// The task had been started, but got cancelled or somehow otherwise it did not",
+      "marker": "[terminal.rs:1600]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1601,
+      "text": "/// report its exit code before the terminal event loop was shut down.",
+      "marker": "[terminal.rs:1601]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1603,
+      "text": "/// The task is started and running currently.",
+      "marker": "[terminal.rs:1603]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1605,
+      "text": "/// After the start, the task stopped running and reported its error code back.",
+      "marker": "[terminal.rs:1605]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1626,
+      "text": "/// Minimum pointer movement before a left click begins a selection. This keeps",
+      "marker": "[terminal.rs:1626]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1627,
+      "text": "/// a click that jitters by a pixel or two (such as the window-focusing click)",
+      "marker": "[terminal.rs:1627]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1628,
+      "text": "/// from starting a selection and, with `copy_on_select` enabled, clobbering the",
+      "marker": "[terminal.rs:1628]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1629,
+      "text": "/// clipboard. Mirrors the drag threshold used by gpui's `div` element.",
+      "marker": "[terminal.rs:1629]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1646,
+      "text": "// ignore default shell program title change as windows always sends those events",
+      "marker": "[terminal.rs:1646]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1647,
+      "text": "// and it would end up showing the shell executable path in breadcrumbs",
+      "marker": "[terminal.rs:1647]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1671,
+      "text": "// The terminal only supports pasting strings, not images.",
+      "marker": "[terminal.rs:1671]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1691,
+      "text": "//NOOP, Handled in render",
+      "marker": "[terminal.rs:1691]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1702,
+      "text": "// It's important that the color request is processed here to retain relative order",
+      "marker": "[terminal.rs:1702]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1703,
+      "text": "// with other PTY writes. Otherwise applications might witness out-of-order",
+      "marker": "[terminal.rs:1703]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1704,
+      "text": "// responses to requests. For example: An application sending `OSC 11 ; ? ST`",
+      "marker": "[terminal.rs:1704]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1705,
+      "text": "// (color request) followed by `CSI c` (request device attributes) would receive",
+      "marker": "[terminal.rs:1705]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1706,
+      "text": "// the response to `CSI c` first.",
+      "marker": "[terminal.rs:1706]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1707,
+      "text": "// Instead of locking, we could store the colors in `self.last_content`. But then",
+      "marker": "[terminal.rs:1707]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1708,
+      "text": "// we might respond with out of date value if a \"set color\" sequence is immediately",
+      "marker": "[terminal.rs:1708]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1709,
+      "text": "// followed by a color request sequence.",
+      "marker": "[terminal.rs:1709]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1754,
+      "text": "// If there are matches we need to emit a wake up event to",
+      "marker": "[terminal.rs:1754]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1755,
+      "text": "// invalidate the matches and recalculate their locations",
+      "marker": "[terminal.rs:1755]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1756,
+      "text": "// in the new terminal layout",
+      "marker": "[terminal.rs:1756]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1874,
+      "text": "// history_size must be read here since process_hyperlink cannot lock term",
+      "marker": "[terminal.rs:1874]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1875,
+      "text": "// (sync() already holds the lock when dispatching events)",
+      "marker": "[terminal.rs:1875]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1981,
+      "text": "/// Normalizes line endings so text captured outside a PTY starts each line at column zero.",
+      "marker": "[terminal.rs:1981]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1982,
+      "text": "///",
+      "marker": "[terminal.rs:1982]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1983,
+      "text": "/// Safe for chunked streams: a CRLF split across calls gains a second CR, which has no effect.",
+      "marker": "[terminal.rs:1983]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 1996,
+      "text": "/// Replaces all display-only output while retaining the terminal entity and its dimensions.",
+      "marker": "[terminal.rs:1996]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2018,
+      "text": "// The new emulator already has the latest requested size; older resizes can truncate it.",
+      "marker": "[terminal.rs:2018]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2061,
+      "text": "//To test:",
+      "marker": "[terminal.rs:2061]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2062,
+      "text": "//- Activate match on terminal (scrolling and selection)",
+      "marker": "[terminal.rs:2062]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2063,
+      "text": "//- Editor search snapping behavior",
+      "marker": "[terminal.rs:2063]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2159,
+      "text": "///Resize the terminal and the PTY.",
+      "marker": "[terminal.rs:2159]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2166,
+      "text": "// Avoid spamming PTY resizes on pixel-level size changes (e.g. while dragging edges),",
+      "marker": "[terminal.rs:2166]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2167,
+      "text": "// since those can generate excessive SIGWINCH/reflows and cause visible flicker.",
+      "marker": "[terminal.rs:2167]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2183,
+      "text": "/// Write the Input payload to the PTY, if applicable.",
+      "marker": "[terminal.rs:2183]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2184,
+      "text": "/// (This is a no-op for display-only terminals.)",
+      "marker": "[terminal.rs:2184]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2211,
+      "text": "/// Sends a shell-level marker command and returns a task that completes when",
+      "marker": "[terminal.rs:2211]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2212,
+      "text": "/// the marker appears in terminal output. Already complete for non-PTY",
+      "marker": "[terminal.rs:2212]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2213,
+      "text": "/// terminals or those whose child has exited.",
+      "marker": "[terminal.rs:2213]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2214,
+      "text": "///",
+      "marker": "[terminal.rs:2214]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2215,
+      "text": "/// Call at most once per terminal: a second handshake drops the previous",
+      "marker": "[terminal.rs:2215]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2216,
+      "text": "/// `Sender`, which would write the init command twice.",
+      "marker": "[terminal.rs:2216]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2273,
+      "text": "/// Write a programmatically-generated command to the PTY as if it had been",
+      "marker": "[terminal.rs:2273]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2274,
+      "text": "/// typed, without marking the terminal as having received user keyboard",
+      "marker": "[terminal.rs:2274]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2275,
+      "text": "/// input.",
+      "marker": "[terminal.rs:2275]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2289,
+      "text": "// Ends the handshake even if the marker was never seen (timeout",
+      "marker": "[terminal.rs:2289]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2290,
+      "text": "// fallback), so detection stops scanning on every wakeup.",
+      "marker": "[terminal.rs:2290]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2453,
+      "text": "// Keep default terminal behavior",
+      "marker": "[terminal.rs:2453]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2476,
+      "text": "///Paste text into the terminal",
+      "marker": "[terminal.rs:2476]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2490,
+      "text": "//Note that the ordering of events matters for event processing",
+      "marker": "[terminal.rs:2490]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2500,
+      "text": "// Because refresh_hovered_word() may result",
+      "marker": "[terminal.rs:2500]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2501,
+      "text": "// in new events, but will not trigger a repaint",
+      "marker": "[terminal.rs:2501]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2565,
+      "text": "// A ctrl/cmd press on a link suppressed its button-press report in",
+      "marker": "[terminal.rs:2565]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2566,
+      "text": "// `mouse_down`. Since the app never saw the press, we must swallow",
+      "marker": "[terminal.rs:2566]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2567,
+      "text": "// the whole gesture rather than forward later motion/release",
+      "marker": "[terminal.rs:2567]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2568,
+      "text": "// reports, which would be a press-less (malformed) sequence.",
+      "marker": "[terminal.rs:2568]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2569,
+      "text": "// `mouse_up` resolves it: release on the same link opens it,",
+      "marker": "[terminal.rs:2569]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2570,
+      "text": "// otherwise the gesture is dropped.",
+      "marker": "[terminal.rs:2570]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2591,
+      "text": "// A drag that did not start on a link belongs to the app, so",
+      "marker": "[terminal.rs:2591]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2592,
+      "text": "// releasing over a link will not open it.",
+      "marker": "[terminal.rs:2592]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2627,
+      "text": "// Throttle hyperlink searches to avoid excessive processing",
+      "marker": "[terminal.rs:2627]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2632,
+      "text": "// Only search if mouse moved significantly or enough time passed",
+      "marker": "[terminal.rs:2632]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2697,
+      "text": "// Ignore tiny pointer movements so that a click that jitters by a",
+      "marker": "[terminal.rs:2697]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2698,
+      "text": "// pixel or two (e.g. the window-focusing click) does not begin a",
+      "marker": "[terminal.rs:2698]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2699,
+      "text": "// selection. Mirrors the drag threshold used by gpui's `div`.",
+      "marker": "[terminal.rs:2699]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2708,
+      "text": "// Alacritty has the same ordering, of first updating the selection",
+      "marker": "[terminal.rs:2708]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2709,
+      "text": "// then scrolling 15ms later",
+      "marker": "[terminal.rs:2709]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2713,
+      "text": "// Doesn't make sense to scroll the alt screen",
+      "marker": "[terminal.rs:2713]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2782,
+      "text": "//This is a release",
+      "marker": "[terminal.rs:2782]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2791,
+      "text": "// Shift+click extends the existing selection to this point.",
+      "marker": "[terminal.rs:2791]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2795,
+      "text": "// With no selection yet, Shift is the escape hatch for",
+      "marker": "[terminal.rs:2795]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2796,
+      "text": "// selecting text while an app has mouse tracking enabled,",
+      "marker": "[terminal.rs:2796]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2797,
+      "text": "// so anchor a selection here for the drag to extend.",
+      "marker": "[terminal.rs:2797]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2876,
+      "text": "//Hyperlinks",
+      "marker": "[terminal.rs:2876]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2899,
+      "text": "///Scroll the terminal",
+      "marker": "[terminal.rs:2899]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2947,
+      "text": "/* Reset scroll state on started */",
+      "marker": "[terminal.rs:2947]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2952,
+      "text": "/* Calculate the appropriate scroll lines */",
+      "marker": "[terminal.rs:2952]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2960,
+      "text": "// Whenever we hit the edges, reset our stored scroll to 0",
+      "marker": "[terminal.rs:2960]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2961,
+      "text": "// so we can respond to changes in direction quickly",
+      "marker": "[terminal.rs:2961]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2966,
+      "text": "// Cancellation does not commit a scroll, same as a plain end.",
+      "marker": "[terminal.rs:2966]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2981,
+      "text": "// We can't yet reliably detect the working directory of a shell on the",
+      "marker": "[terminal.rs:2981]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2982,
+      "text": "// SSH host. Until we can do that, it doesn't make sense to display",
+      "marker": "[terminal.rs:2982]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2983,
+      "text": "// the working directory on the client and persist that.",
+      "marker": "[terminal.rs:2983]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 2990,
+      "text": "/// Normalizes the command name of the foreground process, if one is known.",
+      "marker": "[terminal.rs:2990]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3002,
+      "text": "/// Returns the working directory of the process that's connected to the PTY.",
+      "marker": "[terminal.rs:3002]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3003,
+      "text": "/// That means it returns the working directory of the local shell or program",
+      "marker": "[terminal.rs:3003]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3004,
+      "text": "/// that's running inside the terminal.",
+      "marker": "[terminal.rs:3004]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3005,
+      "text": "///",
+      "marker": "[terminal.rs:3005]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3006,
+      "text": "/// This does *not* return the working directory of the shell that runs on the",
+      "marker": "[terminal.rs:3006]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3007,
+      "text": "/// remote host, in case Zed is connected to a remote host.",
+      "marker": "[terminal.rs:3007]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3048,
+      "text": "// Once the scrollback cap is reached, evictions move retained lines without changing",
+      "marker": "[terminal.rs:3048]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3049,
+      "text": "// `history_size`, so stored row offsets no longer identify their original lines.",
+      "marker": "[terminal.rs:3049]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3128,
+      "text": "// First kill the foreground process group (the command running in the shell)",
+      "marker": "[terminal.rs:3128]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3130,
+      "text": "// Then kill the shell itself so that the terminal exits properly",
+      "marker": "[terminal.rs:3130]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3131,
+      "text": "// and wait_for_completed_task can complete",
+      "marker": "[terminal.rs:3131]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3135,
+      "text": "// Non-PTY task terminals own their subprocess directly.",
+      "marker": "[terminal.rs:3135]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3144,
+      "text": "/// Returns whether this terminal still owns its live PTY sender.",
+      "marker": "[terminal.rs:3144]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3155,
+      "text": "/// Releases live PTY resources, including the parse buffer used by",
+      "marker": "[terminal.rs:3155]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3156,
+      "text": "/// [`Terminal::write_output`], while retaining process metadata and buffered",
+      "marker": "[terminal.rs:3156]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3157,
+      "text": "/// output.",
+      "marker": "[terminal.rs:3157]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3158,
+      "text": "///",
+      "marker": "[terminal.rs:3158]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3159,
+      "text": "/// Calling this method after the resources have already been released is a no-op.",
+      "marker": "[terminal.rs:3159]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3170,
+      "text": "// The terminal is retained past the command, so drop the parse buffer's",
+      "marker": "[terminal.rs:3170]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3171,
+      "text": "// reservation; `write_output` builds a new one if it is called again.",
+      "marker": "[terminal.rs:3171]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3231,
+      "text": "// For interactive shells (no task), we need to differentiate:",
+      "marker": "[terminal.rs:3231]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3232,
+      "text": "// 1. User-initiated exits (typed \"exit\", Ctrl+D, etc.) - always close,",
+      "marker": "[terminal.rs:3232]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3233,
+      "text": "//    even if the shell exits with a non-zero code (e.g. after `false`).",
+      "marker": "[terminal.rs:3233]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3234,
+      "text": "// 2. Shell spawn failures (bad $SHELL) - don't close, so the user sees",
+      "marker": "[terminal.rs:3234]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3235,
+      "text": "//    the error. Spawn failures never receive keyboard input.",
+      "marker": "[terminal.rs:3235]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3270,
+      "text": "// SAFETY: the invocation happens on non `TaskStatus::Running` tasks, once,",
+      "marker": "[terminal.rs:3270]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3271,
+      "text": "// after either `AlacTermEvent::Exit` or `AlacTermEvent::ChildExit` events that are spawned",
+      "marker": "[terminal.rs:3271]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3272,
+      "text": "// when Zed task finishes and no more output is made.",
+      "marker": "[terminal.rs:3272]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3273,
+      "text": "// After the task summary is output once, no more text is appended to the terminal.",
+      "marker": "[terminal.rs:3273]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3355,
+      "text": "/// Converts bare LFs into CRLFs so output captured from a pipe (rather than a",
+      "marker": "[terminal.rs:3355]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3356,
+      "text": "/// PTY) wraps correctly in Alacritty. A PTY's line discipline performs this",
+      "marker": "[terminal.rs:3356]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3357,
+      "text": "/// `ONLCR` translation for us; piped output (e.g. `ls` run outside a PTY) only",
+      "marker": "[terminal.rs:3357]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3358,
+      "text": "/// emits `\\n`, which moves Alacritty's cursor down without returning it to",
+      "marker": "[terminal.rs:3358]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3359,
+      "text": "/// column zero and makes the rendered output look misaligned. Alacritty has no",
+      "marker": "[terminal.rs:3359]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3360,
+      "text": "/// setting for this, so we insert a `\\r` before each `\\n` that lacks one.",
+      "marker": "[terminal.rs:3360]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3373,
+      "text": "/// Owns a non-PTY task subprocess and the background task pumping its output",
+      "marker": "[terminal.rs:3373]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3374,
+      "text": "/// into the terminal emulator. Used by headless hosts (e.g. the eval CLI) where",
+      "marker": "[terminal.rs:3374]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3375,
+      "text": "/// PTY allocation fails with `ENOTTY`. Dropping this kills the child.",
+      "marker": "[terminal.rs:3375]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3389,
+      "text": "/// Spawns `program`/`args` as a plain subprocess with piped stdout/stderr and",
+      "marker": "[terminal.rs:3389]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3390,
+      "text": "/// drives its output into `term`, mirroring what the Alacritty event loop does",
+      "marker": "[terminal.rs:3390]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3391,
+      "text": "/// for a PTY but without one. Used when [`HeadlessTerminal`] is enabled.",
+      "marker": "[terminal.rs:3391]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3421,
+      "text": "// stdout and stderr are pumped concurrently, each through its own",
+      "marker": "[terminal.rs:3421]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3422,
+      "text": "// parser; the shared term mutex serializes grid mutation.",
+      "marker": "[terminal.rs:3422]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3461,
+      "text": "// Both pipes are closed, so the child has exited or is about to.",
+      "marker": "[terminal.rs:3461]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3462,
+      "text": "// Poll for its status without holding the lock across an await.",
+      "marker": "[terminal.rs:3462]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3584,
+      "text": "/// Converts an 8 bit ANSI color to its GPUI equivalent.",
+      "marker": "[terminal.rs:3584]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3585,
+      "text": "/// Accepts `usize` for compatibility with the `alacritty::Colors` interface,",
+      "marker": "[terminal.rs:3585]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3586,
+      "text": "/// Other than that use case, should only be called with values in the `[0,255]` range",
+      "marker": "[terminal.rs:3586]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3591,
+      "text": "// 0-15 are the same as the named colors above",
+      "marker": "[terminal.rs:3591]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3608,
+      "text": "// 16-231 are a 6x6x6 RGB color cube, mapped to 0-255 using steps defined by XTerm.",
+      "marker": "[terminal.rs:3608]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3609,
+      "text": "// See: https://github.com/xterm-x11/xterm-snapshots/blob/master/256colres.pl",
+      "marker": "[terminal.rs:3609]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3618,
+      "text": "// 232-255 are a 24-step grayscale ramp from (8, 8, 8) to (238, 238, 238).",
+      "marker": "[terminal.rs:3618]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3620,
+      "text": "// Align index to 0..24",
+      "marker": "[terminal.rs:3620]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3624,
+      "text": "// For compatibility with the alacritty::Colors interface",
+      "marker": "[terminal.rs:3624]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3625,
+      "text": "// See: https://github.com/alacritty/alacritty/blob/master/alacritty_terminal/src/term/color.rs",
+      "marker": "[terminal.rs:3625]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3638,
+      "text": "// 'Dim Background', non-standard color",
+      "marker": "[terminal.rs:3638]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3644,
+      "text": "/// Generates the RGB channels in [0, 5] for a given index into the 6x6x6 ANSI color cube.",
+      "marker": "[terminal.rs:3644]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3645,
+      "text": "///",
+      "marker": "[terminal.rs:3645]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3646,
+      "text": "/// See: [8 bit ANSI color](https://en.wikipedia.org/wiki/ANSI_escape_code#8-bit).",
+      "marker": "[terminal.rs:3646]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3647,
+      "text": "///",
+      "marker": "[terminal.rs:3647]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3648,
+      "text": "/// Wikipedia gives a formula for calculating the index for a given color:",
+      "marker": "[terminal.rs:3648]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3649,
+      "text": "///",
+      "marker": "[terminal.rs:3649]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3650,
+      "text": "/// ```text",
+      "marker": "[terminal.rs:3650]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3651,
+      "text": "/// index = 16 + 36 × r + 6 × g + b (0 ≤ r, g, b ≤ 5)",
+      "marker": "[terminal.rs:3651]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3652,
+      "text": "/// ```",
+      "marker": "[terminal.rs:3652]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3653,
+      "text": "///",
+      "marker": "[terminal.rs:3653]",
+      "v_file": "zedterminal/source_comments.v"
+    },
+    {
+      "source_line": 3654,
+      "text": "/// This function does the reverse, calculating the `r`, `g`, and `b` components from a given index.",
+      "marker": "[terminal.rs:3654]",
+      "v_file": "zedterminal/source_comments.v"
+    }
+  ]
+}

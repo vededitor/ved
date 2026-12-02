@@ -88,7 +88,7 @@ fn (mut t Terminal) process_terminal_event(event InternalEvent, mode MouseInputM
 			t.emit(.selections_changed)!
 		}
 		.update_selection {
-			offset := t.call(.history_size)!
+			offset := t.call(.display_offset)!
 			reply := t.host.call(NativeCall{kind: .grid_point_and_side, handles: [t.term.clone()], position: event.position, bounds: t.content.terminal_bounds, count: offset.number})!
 			updated := t.host.call(NativeCall{kind: .update_selection, handles: [t.term.clone()], point: reply.point, side: reply.side})!
 			if updated.flag { t.write_primary_selection()!; t.selection_head = reply.point; t.emit(.selections_changed)! }
@@ -105,7 +105,9 @@ fn (mut t Terminal) process_terminal_event(event InternalEvent, mode MouseInputM
 		.toggle_vi_mode { t.vi_enabled = !t.vi_enabled; t.native_effect(NativeCall{kind: .toggle_vi_mode, handles: [t.term.clone()]})! }
 		.vi_motion { t.native_effect(NativeCall{kind: .vi_motion, handles: [t.term.clone()], motion: event.motion})! }
 		.find_hyperlink {
-			point := t.grid_point(event.position)!
+			offset := t.call(.display_offset)!
+			projection := t.host.call(NativeCall{kind: .grid_point_and_side, position: event.position, bounds: t.content.terminal_bounds, count: offset.number})!
+			point := projection.point
 			found := t.find_hyperlink_at_point(point)!
 			if found.len > 0 { history := t.call(.history_size)!; t.process_hyperlink(found[0].clone(), event.open, history.number)! }
 			else { t.clear_hyperlink()! }
@@ -253,11 +255,11 @@ pub fn (mut t Terminal) sync(mode MouseInputMode, window WindowState) ! {
 		if t.events.len > 0 { t.emit(.wakeup)! }
 	}
 }
-pub fn (t &Terminal) with_renderable_cells(callback fn (&[]IndexedCell)) ! {
+pub fn (t &Terminal) with_renderable_cells[R](callback fn (&[]IndexedCell) R) !R {
 	t.native_effect(NativeCall{kind: .lock_term, handles: [t.term.clone()]})!
 	defer { t.native_effect(NativeCall{kind: .unlock_term, handles: [t.term.clone()]}) or {} }
 	snapshot := t.refresh_content()!
-	callback(&snapshot.cells)
+	return callback(&snapshot.cells)
 }
 pub fn (t &Terminal) get_content() !string { reply := t.call(.content_text)!; return reply.text or { '' } }
 pub fn (t &Terminal) last_n_non_empty_lines(n int) ![]string {

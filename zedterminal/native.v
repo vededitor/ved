@@ -12,7 +12,7 @@ pub enum NativeKind {
 	open_pty process_info_from_pty spawn_event_loop create_event_channel
 	create_completion_channel send_completion receive_completion receive_ready
 	new_marker_id lock_term unlock_term snapshot total_lines screen_lines used_lines
-	history_size cursor_line cursor_blinking palette_color resize clear_saved_screen
+	history_size display_offset cursor_line cursor_blinking palette_color resize clear_saved_screen
 	scroll_display scroll_to_point set_selection update_selection selection_text
 	full_content_range shrink_to_used toggle_vi_mode vi_motion vi_goto_point
 	update_vi_cursor_for_scroll update_selection_to_vi_cursor find_hyperlink

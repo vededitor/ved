@@ -1,0 +1,195 @@
+// SPDX-License-Identifier: Apache-2.0
+// V translation of Zed GPUI div.rs at 1ee5d079e0c70319134f3579db345be210b808bb.
+module gpuidiv
+
+import math
+
+pub fn (p Point) add(q Point) Point { return Point{ x: p.x + q.x, y: p.y + q.y } }
+pub fn (p Point) sub(q Point) Point { return Point{ x: p.x - q.x, y: p.y - q.y } }
+pub fn (p Point) magnitude() f32 { return f32(math.sqrt(p.x * p.x + p.y * p.y)) }
+pub fn (b Bounds) top() f32 { return b.origin.y }
+pub fn (b Bounds) left() f32 { return b.origin.x }
+pub fn (b Bounds) bottom() f32 { return b.origin.y + b.size.height }
+pub fn (b Bounds) right() f32 { return b.origin.x + b.size.width }
+pub fn (b Bounds) contains(p Point) bool { return p.x >= b.left() && p.x < b.right() && p.y >= b.top() && p.y < b.bottom() }
+fn clamp(value f32, low f32, high f32) f32 { return f32(math.max(low, math.min(high, value))) }
+fn round_to_two_decimals(value f32) f32 { return f32(math.round(value * 100) / 100) }
+fn snap(value f32, scale f32) f32 { return f32(math.round(value * scale) / scale) }
+
+pub fn (handle &ScrollHandle) offset() Point {
+	core := handle.core.get()
+	rlock core.state { return core.state.offset }
+}
+pub fn (handle &ScrollHandle) max_offset() Point {
+	core := handle.core.get()
+	rlock core.state { return core.state.max_offset }
+}
+pub fn (handle &ScrollHandle) bounds() Bounds {
+	core := handle.core.get()
+	rlock core.state { return core.state.bounds }
+}
+pub fn (handle &ScrollHandle) bounds_for_item(index int) ?Bounds {
+	core := handle.core.get()
+	rlock core.state {
+		if index < 0 || index >= core.state.child_bounds.len { return none }
+		return core.state.child_bounds[index]
+	}
+}
+pub fn (handle &ScrollHandle) children_count() int {
+	core := handle.core.get()
+	rlock core.state { return core.state.child_bounds.len }
+}
+fn item_at_position(bounds &[]Bounds, position f32) int {
+	// Same comparator and saturating fallback as Rust binary_search_by.
+	mut low := 0
+	mut high := bounds.len
+	for low < high {
+		mid := low + (high - low) / 2
+		if position < bounds[mid].top() {
+			high = mid
+		} else if position > bounds[mid].bottom() {
+			low = mid + 1
+		} else { return mid }
+	}
+	return int(math.min(low, int(math.max(0, bounds.len - 1))))
+}
+pub fn (handle &ScrollHandle) top_item() int {
+	core := handle.core.get()
+	rlock core.state { return item_at_position(&core.state.child_bounds, core.state.bounds.top() - core.state.offset.y) }
+}
+pub fn (handle &ScrollHandle) bottom_item() int {
+	core := handle.core.get()
+	rlock core.state { return item_at_position(&core.state.child_bounds, core.state.bounds.bottom() - core.state.offset.y) }
+}
+pub fn (handle &ScrollHandle) scroll_to_item(index int) {
+	assert index >= 0
+	core := handle.core.get()
+	lock core.state { core.state.active_item = ScrollActiveItem{ index: index, strategy: .first_visible } }
+}
+pub fn (handle &ScrollHandle) scroll_to_top_of_item(index int) {
+	assert index >= 0
+	core := handle.core.get()
+	lock core.state { core.state.active_item = ScrollActiveItem{ index: index, strategy: .top } }
+}
+pub fn (handle &ScrollHandle) scroll_to_active_item() {
+	core := handle.core.get()
+	lock core.state { scroll_to_active(mut core.state) }
+}
+fn scroll_to_active(mut state ScrollData) {
+	active := state.active_item or { return }
+	if active.index >= state.child_bounds.len { return }
+	bounds := state.child_bounds[active.index]
+	if active.strategy == .top {
+		state.offset.y = state.bounds.top() - bounds.top()
+	} else if state.overflow_y == .scroll {
+		if bounds.size.height > state.bounds.size.height || bounds.top() + state.offset.y < state.bounds.top() {
+			state.offset.y = state.bounds.top() - bounds.top()
+		} else if bounds.bottom() + state.offset.y > state.bounds.bottom() {
+			state.offset.y = state.bounds.bottom() - bounds.bottom()
+		}
+	}
+	if state.overflow_x == .scroll {
+		if bounds.size.width > state.bounds.size.width || bounds.left() + state.offset.x < state.bounds.left() {
+			state.offset.x = state.bounds.left() - bounds.left()
+		} else if bounds.right() + state.offset.x > state.bounds.right() {
+			state.offset.x = state.bounds.right() - bounds.right()
+		}
+	}
+	state.active_item = none
+}
+pub fn (handle &ScrollHandle) scroll_to_bottom() {
+	core := handle.core.get()
+	lock core.state { core.state.scroll_to_bottom = true }
+}
+pub fn (handle &ScrollHandle) set_offset(position Point) {
+	core := handle.core.get()
+	lock core.state { core.state.offset = position }
+}
+pub fn (handle &ScrollHandle) set_child_bounds(bounds []Bounds) {
+	core := handle.core.get()
+	lock core.state { core.state.child_bounds = bounds }
+}
+pub fn (handle &ScrollHandle) logical_scroll_top() (int, f32) {
+	ix := handle.top_item()
+	core := handle.core.get()
+	rlock core.state {
+		if ix < core.state.child_bounds.len { return ix, core.state.child_bounds[ix].top() + core.state.offset.y - core.state.bounds.top() }
+		return ix, f32(0)
+	}
+}
+pub fn (handle &ScrollHandle) logical_scroll_bottom() (int, f32) {
+	ix := handle.bottom_item()
+	core := handle.core.get()
+	rlock core.state {
+		if ix < core.state.child_bounds.len { return ix, core.state.child_bounds[ix].bottom() + core.state.offset.y - core.state.bounds.bottom() }
+		return ix, f32(0)
+	}
+}
+pub fn (handle &ScrollHandle) clamp_scroll_position(bounds Bounds, content Size, style &Style, scale f32) Point {
+	core := handle.core.get()
+	lock core.state {
+		core.state.overflow_x = style.overflow_x
+		core.state.overflow_y = style.overflow_y
+		// Use this frame's geometry before applying a pending item request.
+		core.state.bounds = bounds
+		scroll_to_active(mut core.state)
+		// Match Taffy's snapped padding and remove subpixel-only scroll ranges.
+		padding := style.padding
+		px := snap(padding.left, scale) + snap(padding.right, scale)
+		py := snap(padding.top, scale) + snap(padding.bottom, scale)
+		maximum := Point{
+			x: f32(math.max(0, round_to_two_decimals(content.width + px - bounds.size.width)))
+			y: f32(math.max(0, round_to_two_decimals(content.height + py - bounds.size.height)))
+		}
+		core.state.max_offset = maximum
+		core.state.offset.x = clamp(core.state.offset.x, -maximum.x, 0)
+		core.state.offset.y = if core.state.scroll_to_bottom { -maximum.y } else { clamp(core.state.offset.y, -maximum.y, 0) }
+		core.state.scroll_to_bottom = false
+		return core.state.offset
+	}
+}
+pub fn (handle &ScrollHandle) apply_scroll(event &Event, overflow_x Overflow, overflow_y Overflow, concurrent bool, restrict bool, line_height f32) bool {
+	core := handle.core.get()
+	lock core.state {
+		old := core.state.offset
+		mut delta := event.delta
+		if event.delta_in_lines { delta.x *= line_height
+			delta.y *= line_height }
+		if restrict && event.precise {
+			// OngoingScroll is a sibling type. Retain gesture-axis state locally
+			// while preserving started/ended/cancelled gesture boundaries.
+			if event.touch_phase == .started { core.state.axis = 0 }
+			if core.state.axis == 0 && (delta.x != 0 || delta.y != 0) {
+				core.state.axis = if math.abs(delta.x) > math.abs(delta.y) { 1 } else { 2 }
+			}
+			if core.state.axis == 1 { delta.y = 0 }
+			if core.state.axis == 2 { delta.x = 0 }
+			if event.touch_phase in [.ended, .cancelled] { core.state.axis = 0 }
+		}
+		mut dx := f32(0)
+		mut dy := f32(0)
+		if overflow_x == .scroll {
+			if delta.x != 0 { dx = delta.x } else if !restrict && overflow_y != .scroll { dx = delta.y }
+		}
+		if overflow_y == .scroll {
+			if delta.y != 0 { dy = delta.y } else if !restrict && overflow_x != .scroll { dy = delta.x }
+		}
+		if !concurrent && dx != 0 && dy != 0 {
+			if math.abs(dx) > math.abs(dy) { dy = 0 } else { dx = 0 }
+		}
+		core.state.offset.x += dx
+		core.state.offset.y += dy
+		return core.state.offset != old
+	}
+}
+pub fn (anchor &ScrollAnchor) record_origin(bounds Bounds, element_offset Point) {
+	core := anchor.core.get()
+	lock core.state { core.state.origin = bounds.origin.sub(element_offset) }
+}
+pub fn (anchor &ScrollAnchor) scroll_to(mut window Window) {
+	window.hooks.next_frame_anchor(&window.owner, anchor.clone())
+}
+pub fn (anchor &ScrollAnchor) apply_next_frame() {
+	core := anchor.core.get()
+	rlock core.state { anchor.handle.set_offset(anchor.handle.bounds().origin.sub(core.state.origin)) }
+}

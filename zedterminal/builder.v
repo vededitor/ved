@@ -147,7 +147,8 @@ pub fn new_terminal(options BuildOptions, mode TerminalMode, host &Host) !Termin
 			terminal.write_to_pty([u8(13)])!
 		}
 		clear := host.call(NativeCall{kind: .shell_clear_command, index: int(options.template.shell.shell_kind)})!
-		if command := clear.text { terminal.write_to_pty(command.bytes())! }
+		command := clear.text or { return error('shell clear-command adapter returned no command') }
+		terminal.write_to_pty(command.bytes())!
 		terminal.write_to_pty([u8(13)])!
 	}
 	return TerminalBuilder{terminal: terminal, events_rx: channel[1].clone()}
