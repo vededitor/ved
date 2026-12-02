@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import gitrepository as gr
+fn consume(value gr.GitBinary) { println(value.is_trusted) }
+fn main() {
+ git := gr.GitBinary.new('git', '/repo', '/repo/.git', gr.new_host(0, gr.NativeApi{}), false)
+ consume(git)
+ println(git.git_binary_path) // expected ownership error
+}

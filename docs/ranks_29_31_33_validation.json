@@ -1,0 +1,153 @@
+{
+  "validation_date": "2026-12-02",
+  "selection_base_commit": "3eb6dcd63fa5c3a7d76cf598637c852fb9c6f300",
+  "integration_base_commit": "0350b240cc16d8c0413a9dce78a19d701e2c526e",
+  "selected_ranks": [
+    29,
+    31,
+    33
+  ],
+  "explicitly_skipped_ranks": [
+    69,
+    71,
+    100
+  ],
+  "selection_note": "Ranks 29, 31 and 33 were untranslated at selection. Another main commit added ranks 69, 71 and 100 while this batch was being prepared; those incoming files are preserved without edits by this batch.",
+  "upstream_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler_record": "ranks_29_31_33_toolchain.json",
+  "compiler_source_unmodified": true,
+  "ownership_checks_disabled": false,
+  "coverage": {
+    "async_blocks": 89,
+    "closures": 600,
+    "comments": 521,
+    "derives": 83,
+    "excluded_helpers": 14,
+    "interface_declarations": 66,
+    "macros": 222,
+    "production_bodies": 533
+  },
+  "modules": [
+    {
+      "rank": 29,
+      "source": "crates/editor/src/inlays/inlay_hints.rs",
+      "module": "inlayhints",
+      "production_bodies": 39,
+      "interface_declarations": 0,
+      "comments": 55,
+      "excluded_helpers": 0
+    },
+    {
+      "rank": 31,
+      "source": "crates/project/src/project.rs",
+      "module": "projectcore",
+      "production_bodies": 342,
+      "interface_declarations": 4,
+      "comments": 244,
+      "excluded_helpers": 12
+    },
+    {
+      "rank": 33,
+      "source": "crates/git/src/repository.rs",
+      "module": "gitrepository",
+      "production_bodies": 152,
+      "interface_declarations": 62,
+      "comments": 222,
+      "excluded_helpers": 2
+    }
+  ],
+  "checks": [
+    {
+      "name": "all_declarations_and_helpers",
+      "command": "V_COMPILER=/path/to/v_ownership bash scripts/build_ranks_29_31_33.sh",
+      "exit_code": 0,
+      "log_sha256": "7030e7cf0087b9936f4e46d7d9046a9a8a32104fa0daf41d319a21f1216a5dc4"
+    },
+    {
+      "name": "final_project_all_declarations",
+      "command": "v_ownership -ownership -gc none -cc gcc -cflags -pipe -enable-globals -nocache -no-parallel -path \"$PWD|@vlib|@vmodules\" -no-skip-unused -shared -o build/ranks_29_31_33/libprojectcore.so projectcore",
+      "exit_code": 0,
+      "log_sha256": "84adca356aa72e2f84e5a184a43a2c6ce52eeabb98c05971e691c8ab4f686ed0"
+    },
+    {
+      "name": "exact_source_audit",
+      "command": "python3 scripts/audit_ranks_29_31_33.py /path/to/pinned/zed",
+      "exit_code": 0,
+      "log_sha256": "3d8da357b4e010df24f8bd4e964c9e0b4232399310e2c48b6b05989076bd45ee"
+    },
+    {
+      "name": "repository_inventory",
+      "command": "python3 scripts/check_translation.py",
+      "exit_code": 0,
+      "log_sha256": "2f3dcc7075f0ee71d14e11afd1fe0a363b1a12c37145b33c3fc49de48e97f8ef"
+    },
+    {
+      "name": "inlay_hints",
+      "command": "V_COMPILER=/path/to/v_ownership python3 scripts/check_inlay_hints_ownership.py",
+      "exit_code": 0,
+      "log_sha256": "b1d6d4a702d0cd76d8b52009d5a337e7050b203a36857928c9353588f941e4a3"
+    },
+    {
+      "name": "project_core",
+      "command": "V_COMPILER=/path/to/v_ownership python3 scripts/check_project_core_ownership.py",
+      "exit_code": 0,
+      "log_sha256": "9f46b313cfd76c6cc69baf7d6a132c67ab1d588e8ab01eb077454440f6730929"
+    },
+    {
+      "name": "git_repository",
+      "command": "V_COMPILER=/path/to/v_ownership python3 scripts/check_git_repository_ownership.py",
+      "exit_code": 0,
+      "log_sha256": "99759898ef12a3269ca0fd1870ead9d0a6a7ff3cf8e10aa24ecc6ba818c09a23"
+    }
+  ],
+  "intended_ownership_rejections": {
+    "inlay_hints": 6,
+    "project_core": 5,
+    "git_repository": 9
+  },
+  "total_intended_ownership_rejections": 20,
+  "behavior_records": {
+    "inlay_hints": "inlay_hints_ownership_validation.json",
+    "project_core": "project_core_ownership_validation.json",
+    "git_repository": "git_repository_ownership_validation.json"
+  },
+  "path_helpers": {
+    "report": "project_core_paths_validation.json",
+    "cases": 307,
+    "provenance": "Pinned Rust path test tables and direct source review; these four dependency files are separate from the selected-file exact-source audit."
+  },
+  "debugger_helpers": {
+    "fixture": "examples/project_debug/main.v",
+    "passed": true,
+    "output": "Project debugger helpers: severity, hover priority, Unicode predicates, bounds, scopes and deduplication passed."
+  },
+  "measured_compiler_gaps": [
+    {
+      "area": "Returned references",
+      "accepted_compile_only_probes": 3,
+      "mitigation": "Inlay hovered-command and RepoPath getters return owned immutable snapshots or owning Arc leases. Unsupported reference-return designs are isolated probes and are not counted as passing ownership rejections."
+    },
+    {
+      "area": "Native resource cleanup",
+      "mitigation": "Consuming request adapters, explicit lexical idempotent Drop, indexed borrows and destructive field resets avoid measured omitted cleanup in generated C. Fixtures verify final native release counts on success, cancellation and failure."
+    },
+    {
+      "area": "C generation",
+      "mitigation": "Owned result channels, borrowed interface dispatch and function-scoped parsing helpers replace expressions that produced invalid C in the unmodified pinned compiler."
+    }
+  ],
+  "limits": [
+    "Production functions and comments are translated; trailing inline test modules and 14 inventoried test-only helpers are excluded from the production scope.",
+    "Missing sibling/native services are typed adapters with explicit missing-implementation errors. This is not a complete running Zed application.",
+    "The audit establishes exact source identity and coverage. Deterministic behavior and resource fixtures establish the exercised cases, not formal equivalence or complete compiler memory safety.",
+    "GitHub CI is defined separately; this file records executed local checks, not an unobserved hosted CI result."
+  ],
+  "integrated_repository": {
+    "source_files": 83,
+    "modules": 82,
+    "skipped_rank_module_trees_unchanged": true,
+    "ranking_file_unchanged": true,
+    "post_rebase_inventory_passed": true,
+    "post_rebase_exact_source_audit_passed": true
+  }
+}

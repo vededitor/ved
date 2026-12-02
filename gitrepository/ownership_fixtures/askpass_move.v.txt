@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import gitrepository as gr
+fn consume(value gr.AskPassDelegate) { println(value.id()) }
+fn main() {
+ delegate := gr.new_askpass_delegate(gr.new_host(0, gr.NativeApi{}), 3)
+ consume(delegate)
+ println(delegate.id()) // expected ownership error
+}

@@ -1,0 +1,39 @@
+{
+  "compiler_repository": "https://github.com/vlang/v",
+  "compiler_commit": "1d0a3348e75283bc7075de89fc8ea617294266e8",
+  "compiler_version": "V 0.5.2 1d0a334",
+  "compiler_source_modified": false,
+  "ownership_reference": "https://github.com/vlang/v/blob/1d0a3348e75283bc7075de89fc8ea617294266e8/doc/ownership.md",
+  "ownership_reference_sha256": "db5bcd69739efa607f66adb97216a70691cc45383ee3c4a8ff9199f3d954e190",
+  "bootstrap_vc_commit": "9e422f4bf40ac9a773f43c372117b90f5ff523be",
+  "bootstrap_tcc_commit": "60d606e37e6afe1ac5801fd88c55036a56b7caae",
+  "bootstrap_commands": [
+    "mkdir -p tmp",
+    "TMPDIR=$PWD/tmp make -j2",
+    "TMPDIR=$PWD/tmp ./v -no-parallel -gc none -d ownership -o v_ownership cmd/v"
+  ],
+  "compiler_binary_sha256": "155436f4abeed21842fd9778156f5c8b93163234b398c0e666713638484fe3bc",
+  "c_compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "program_flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel"
+  ],
+  "whole_module_flags": [
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "notes": [
+    "The direct ownership binary avoids rebuilding the optional compiler on each -nocache invocation.",
+    "No compiler source patches or disabled ownership checks are used.",
+    "A positive program verified borrowed access and Arc allocation identity; a negative program verified rejection of use after move.",
+    "TMPDIR points into the workspace because the execution environment has no /tmp directory."
+  ]
+}

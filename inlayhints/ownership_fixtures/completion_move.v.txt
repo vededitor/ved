@@ -1,0 +1,8 @@
+module inlayhints
+fn consume_completion(c Completion) { println(c.status()) }
+fn ownership_probe() {
+ sender := new_sender()
+ c := sender.completion.clone()
+ consume_completion(c)
+ println(c.status()) // expected ownership error
+}

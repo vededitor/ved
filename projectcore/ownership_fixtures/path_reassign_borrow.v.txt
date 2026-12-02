@@ -1,0 +1,8 @@
+module main
+import projectcore
+fn main() {
+ mut path := projectcore.ProjectPath{worktree_id: 1, path: 'first'.to_owned()}
+ borrowed := &path
+ path = projectcore.ProjectPath{worktree_id: 2, path: 'second'.to_owned()} // expected ownership error
+ println(borrowed.path)
+}

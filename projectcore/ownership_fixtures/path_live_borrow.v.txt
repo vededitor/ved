@@ -1,0 +1,9 @@
+module main
+import projectcore
+fn consume(value projectcore.ProjectPath) { _ = &value }
+fn main() {
+ path := projectcore.ProjectPath{worktree_id: 1, path: 'src/main.v'.to_owned()}
+ borrowed := &path
+ consume(path) // expected ownership error
+ println(borrowed.path)
+}

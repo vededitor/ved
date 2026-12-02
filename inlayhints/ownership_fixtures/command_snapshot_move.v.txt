@@ -1,0 +1,9 @@
+module main
+import inlayhints as ih
+fn consume(c ih.HoveredInlayHintCommand) { println(c.action.command.name) }
+fn main() {
+ e := ih.new_editor(1, ih.new_host(0, ih.NativeApi{}), ih.InlayHintSettings{})
+ command := e.hovered_inlay_hint_command() or { return }
+ consume(command)
+ println(command.action.command.name) // expected ownership error
+}

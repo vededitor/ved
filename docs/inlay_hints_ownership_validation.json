@@ -1,0 +1,97 @@
+{
+  "compiler_source_commit": "1d0a3348e75283bc7075de89fc8ea617294266e8",
+  "compiler_binary_sha256": "155436f4abeed21842fd9778156f5c8b93163234b398c0e666713638484fe3bc",
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/15c33ed5893e/zed.v|@vlib|@vmodules"
+  ],
+  "verified_ownership_rejections": [
+    {
+      "fixture": "inlayhints/ownership_fixtures/editor_move.v.txt",
+      "line": 7,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "source_sha256": "5ea87685ad523964d5c28e781d99624bd5ed745302c2f4836c5a377bf4dbafa9"
+    },
+    {
+      "fixture": "inlayhints/ownership_fixtures/host_move.v.txt",
+      "line": 7,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "source_sha256": "92d47035585343b2beaab61fbd30d1d3f1d4f2bbcfc6101fdd7f223eb1436955"
+    },
+    {
+      "fixture": "inlayhints/ownership_fixtures/hint_move.v.txt",
+      "line": 7,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "source_sha256": "2c13251dcdb14820092f4426b2f13dd21e6e07bc00f17905c2ca07bcee9fe5f1"
+    },
+    {
+      "fixture": "inlayhints/ownership_fixtures/command_snapshot_move.v.txt",
+      "line": 8,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "source_sha256": "c034ac3d558f6f68eaf6f780105024d2238412c98d227f9b79012ec3544f5346"
+    },
+    {
+      "fixture": "inlayhints/ownership_fixtures/completion_move.v.txt",
+      "line": 7,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "source_sha256": "adb412ce3c7ec497fb3d345ebeae527d2abd38aed92a35061d0f09a774bdf539"
+    },
+    {
+      "fixture": "inlayhints/ownership_fixtures/lease_move.v.txt",
+      "line": 7,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "source_sha256": "aca9c5f2799c780502cac95062b66301a4f15c649732315893ee67b5f9932c09"
+    }
+  ],
+  "compiler_reference_probes": [
+    {
+      "fixture": "inlayhints/ownership_fixtures/command_borrow_gap.v.txt",
+      "status": "accepted_compiler_gap",
+      "exit_code": 0,
+      "mitigation": "No optional borrowed command reference is exposed. The public accessor returns an owned immutable clone.",
+      "source_sha256": "0cb209569fa6453252ab565a5809679432735dff238211de36f1e1e8a9480296"
+    },
+    {
+      "fixture": "inlayhints/ownership_fixtures/command_escape_gap.v.txt",
+      "status": "accepted_compiler_gap",
+      "exit_code": 0,
+      "mitigation": "No optional borrowed command reference is exposed. The public accessor returns an owned immutable clone.",
+      "source_sha256": "6f83a8940e058355e1a23719e0b9fa0aad9af25c716d4be151c22e79f3d66080"
+    }
+  ],
+  "resource_cleanup_adaptation": {
+    "observed_problem": "A popped owning task in a loop was not dropped on completion when another branch moved it back into its queue; native release callbacks remained at zero.",
+    "mitigation": "Completed tasks call idempotent TaskLease.drop explicitly; completed/discarded refresh work closes its sender and child tasks. Scoped Host clones use deferred Drop. Cache clear still exercises automatic destruction.",
+    "verified": "The behavioral program checks exactly two releases and zero cancellations on success, and exactly two cancellations plus a failed shared receiver on cache clear."
+  },
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "settings: manual toggles, modifier XOR and allowed-kind splices\ncache: mixed-bias rebias, stable cross-server dedup, hidden kinds and invalidation races\nrefresh: out-of-order native completion preserves join_all order and releases both leases\ncancellation: cache clear cancels unique futures and closes shared completion receivers\ndebounce: timer gates queries; absent query tasks clear markers and close the completion receiver\nacceptance: waits for refresh, applies observed-version edit in its own transaction and removes the hint\nacceptance race: an intervening edit cancels deferred acceptance\nhover: UTF-8 byte offsets, padding, command highlighting and matching mouse-down/up targets\nshared hosts: all seven native contexts released after their final owners\ninlayhints: all behavioral and resource-lifetime checks passed",
+    "binary_sha256": "e2c53e7b07474f6bca0b76cbe3bbf247a6fb2a177daacc91ee734fd05fa51926"
+  },
+  "limitations": "Snapshot/LSP/executor/GPUI native adapters are test doubles. This verifies selected-file algorithms and ownership/resource contracts, not live Zed integration."
+}

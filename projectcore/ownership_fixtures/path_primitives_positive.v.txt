@@ -1,0 +1,405 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// The join/strip/parent/file-name cases below are copied from pinned Zed
+// crates/path/src/path.rs, commit 1ee5d079e0c70319134f3579db345be210b808bb.
+// Additional cases follow its path_component.rs/windows_prefix.rs/rel_path.rs.
+// This fixture is compiled beside a copy of the real path_primitives.v with
+// only its module declaration changed to main.
+module main
+
+enum PathStyle {
+ unix
+ windows
+}
+
+fn check_join(left string, right string, style PathStyle, expected string) {
+ actual := join_path(&left, &right, style)
+ assert actual == expected, 'join mismatch: ' + left + ' + ' + right + ' => ' + actual + ', expected ' + expected
+}
+
+fn check_strip(value string, prefix string, style PathStyle, present bool, expected string) {
+ assert path_starts_with(&value, &prefix, style) == present, 'starts_with mismatch: ' + value + ', ' + prefix
+ if actual := strip_prefix(&value, &prefix, style) {
+  assert present, 'unexpected strip success: ' + value + ', ' + prefix
+  assert actual == expected, 'strip mismatch: ' + value + ', ' + prefix + ' => ' + actual + ', expected ' + expected
+ } else {
+  assert !present, 'unexpected strip failure: ' + value + ', ' + prefix
+ }
+}
+
+fn check_parent(value string, style PathStyle, present bool, expected string) {
+ if actual := parent_path(&value, style) {
+  assert present, 'unexpected parent success: ' + value
+  assert actual == expected, 'parent mismatch: ' + value + ' => ' + actual + ', expected ' + expected
+ } else {
+  assert !present, 'unexpected parent failure: ' + value
+ }
+}
+
+fn check_file_name(value string, style PathStyle, present bool, expected string) {
+ if actual := file_name(&value, style) {
+  assert present, 'unexpected filename success: ' + value
+  assert actual == expected, 'filename mismatch: ' + value + ' => ' + actual + ', expected ' + expected
+ } else {
+  assert !present, 'unexpected filename failure: ' + value
+ }
+}
+
+fn check_relative(value string, style PathStyle, present bool, expected string) {
+ if actual := relative_path(&value, style) {
+  assert present, 'unexpected relative success: ' + value
+  assert actual == expected, 'relative mismatch: ' + value + ' => ' + actual + ', expected ' + expected
+ } else {
+  assert !present, 'unexpected relative failure: ' + value
+ }
+}
+
+fn check_unix(value string, present bool, expected string) {
+ if actual := from_unix_path(&value) {
+  assert present, 'unexpected from_unix success: ' + value
+  assert actual == expected, 'from_unix mismatch: ' + value + ' => ' + actual + ', expected ' + expected
+ } else {
+  assert !present, 'unexpected from_unix failure: ' + value
+ }
+}
+
+fn check_root(value string, style PathStyle, expected bool) {
+ assert has_root(&value, style) == expected, 'has_root mismatch: ' + value
+}
+
+fn main() {
+
+ // Pinned path.rs: unix_paths_and_joined
+ check_join('', 'foo', .unix, 'foo')
+ check_join('foo', 'bar', .unix, 'foo/bar')
+ check_join('foo/', 'bar', .unix, 'foo/bar')
+ check_join('foo//', 'bar', .unix, 'foo//bar')
+ check_join('foo/.', 'bar', .unix, 'foo/./bar')
+ check_join('foo./.', 'bar', .unix, 'foo././bar')
+ check_join('foo', '', .unix, 'foo/')
+ check_join('foo', '.', .unix, 'foo/.')
+ check_join('foo', '..', .unix, 'foo/..')
+ check_join('foo', '/', .unix, '/')
+ check_join('/foo/bar', '/', .unix, '/')
+ check_join('/foo/bar', '/baz', .unix, '/baz')
+ check_join('/foo/bar', './baz', .unix, '/foo/bar/./baz')
+
+ // Pinned path.rs: windows_paths_and_joined
+ check_join('', 'foo', .windows, 'foo')
+ check_join('foo', 'bar', .windows, 'foo\\bar')
+ check_join('foo/', 'bar', .windows, 'foo/bar')
+ check_join('foo\\', 'bar', .windows, 'foo\\bar')
+ check_join('foo//', 'bar', .windows, 'foo//bar')
+ check_join('foo\\\\', 'bar', .windows, 'foo\\\\bar')
+ check_join('foo/.', 'bar', .windows, 'foo/.\\bar')
+ check_join('foo./.', 'bar', .windows, 'foo./.\\bar')
+ check_join('foo\\.', 'bar', .windows, 'foo\\.\\bar')
+ check_join('foo.\\.', 'bar', .windows, 'foo.\\.\\bar')
+ check_join('foo', '', .windows, 'foo\\')
+ check_join('foo', '.', .windows, 'foo\\.')
+ check_join('foo', '..', .windows, 'foo\\..')
+ check_join('foo', '/', .windows, '/')
+ check_join('foo', '\\', .windows, '\\')
+ check_join('/foo/bar', '/', .windows, '/')
+ check_join('\\foo\\bar', '\\', .windows, '\\')
+ check_join('/foo/bar', '/baz', .windows, '/baz')
+ check_join('/foo/bar', '\\baz', .windows, '\\baz')
+ check_join('/foo/bar', './baz', .windows, '/foo/bar\\./baz')
+ check_join('/foo/bar', '.\\baz', .windows, '/foo/bar\\.\\baz')
+ check_join('\\foo', '\\bar', .windows, '\\bar')
+ check_join('c:\\', 'windows', .windows, 'c:\\windows')
+ check_join('c:', 'windows', .windows, 'c:windows')
+ check_join('a\\b\\c', 'd', .windows, 'a\\b\\c\\d')
+ check_join('\\a\\b\\c', 'd', .windows, '\\a\\b\\c\\d')
+ check_join('a\\b', 'c\\d', .windows, 'a\\b\\c\\d')
+ check_join('a\\b', '\\c\\d', .windows, '\\c\\d')
+ check_join('a\\b', '.', .windows, 'a\\b\\.')
+ check_join('a\\b', '..\\c', .windows, 'a\\b\\..\\c')
+ check_join('a\\b', 'C:a.txt', .windows, 'C:a.txt')
+ check_join('a\\b', 'C:\\a.txt', .windows, 'C:\\a.txt')
+ check_join('C:\\a', 'C:\\b.txt', .windows, 'C:\\b.txt')
+ check_join('C:\\a\\b\\c', 'C:d', .windows, 'C:d')
+ check_join('C:a\\b\\c', 'C:d', .windows, 'C:d')
+ check_join('C:', 'a\\b\\c', .windows, 'C:a\\b\\c')
+ check_join('C:', '..\\a', .windows, 'C:..\\a')
+ check_join('\\\\server\\share\\foo', 'bar', .windows, '\\\\server\\share\\foo\\bar')
+ check_join('\\\\server\\share\\foo', 'C:baz', .windows, 'C:baz')
+ check_join('\\\\server\\share\\foo', '\\bar', .windows, '\\\\server\\share\\bar')
+ check_join('\\\\?\\C:\\a\\b', 'C:c\\d', .windows, 'C:c\\d')
+ check_join('\\\\?\\C:a\\b', 'C:c\\d', .windows, 'C:c\\d')
+ check_join('\\\\?\\C:\\a\\b', 'C:\\c\\d', .windows, 'C:\\c\\d')
+ check_join('\\\\?\\foo\\bar', 'baz', .windows, '\\\\?\\foo\\bar\\baz')
+ check_join('\\\\?\\UNC\\server\\share\\foo', 'bar', .windows, '\\\\?\\UNC\\server\\share\\foo\\bar')
+ check_join('\\\\?\\UNC\\server\\share', 'C:\\a', .windows, 'C:\\a')
+ check_join('\\\\?\\UNC\\server\\share', 'C:a', .windows, 'C:a')
+ check_join('\\\\?\\UNC\\server', 'foo', .windows, '\\\\?\\UNC\\server\\foo')
+ check_join('C:\\a', '\\\\?\\UNC\\server\\share', .windows, '\\\\?\\UNC\\server\\share')
+ check_join('\\\\?\\C:', 'foo', .windows, '\\\\?\\C:\\foo')
+ check_join('\\\\?\\C:\\bar', '../foo', .windows, '\\\\?\\C:\\foo')
+ check_join('\\\\?\\C:\\bar', '../../foo', .windows, '\\\\?\\C:\\foo')
+ check_join('\\\\?\\C:\\', '../foo', .windows, '\\\\?\\C:\\foo')
+ check_join('\\\\?\\C:', 'D:\\foo/./', .windows, 'D:\\foo/./')
+ check_join('\\\\?\\C:', '\\\\?\\D:\\foo\\.\\', .windows, '\\\\?\\D:\\foo\\.\\')
+ check_join('\\\\?\\A:\\x\\y', '/foo', .windows, '\\\\?\\A:\\foo')
+ check_join('\\\\?\\A:', '..\\foo\\.', .windows, '\\\\?\\A:\\foo')
+ check_join('\\\\?\\A:\\x\\y', '.\\foo\\.', .windows, '\\\\?\\A:\\x\\y\\foo')
+ check_join('\\\\?\\A:\\x\\y', '', .windows, '\\\\?\\A:\\x\\y\\')
+ check_join('\\\\?\\C:\\foo', '\\bar', .windows, '\\\\?\\C:\\bar')
+ check_join('\\\\.\\foo\\bar', 'baz', .windows, '\\\\.\\foo\\bar\\baz')
+ check_join('\\\\.\\foo\\bar', 'C:a', .windows, 'C:a')
+ check_join('\\\\.\\foo', '..\\bar', .windows, '\\\\.\\foo\\..\\bar')
+ check_join('\\\\.\\device\\foo', '\\bar', .windows, '\\\\.\\device\\bar')
+
+ // Pinned path.rs: unix_paths_and_prefixes
+ check_strip('', '', .unix, true, '')
+ check_strip('foo', '', .unix, true, 'foo')
+ check_strip('', 'foo', .unix, false, '')
+ check_strip('foo', 'foo', .unix, true, '')
+ check_strip('foo/', 'foo', .unix, true, '')
+ check_strip('foo//', 'foo', .unix, true, '')
+ check_strip('foo///', 'foo', .unix, true, '')
+ check_strip('foo/.', 'foo', .unix, true, '')
+ check_strip('foo/./bar', 'foo/bar', .unix, true, '')
+ check_strip('foo/.//bar', 'foo/bar', .unix, true, '')
+ check_strip('foo//./bar', 'foo/bar', .unix, true, '')
+ check_strip('foo/bar', 'foo', .unix, true, 'bar')
+ check_strip('foo/bar', 'foobar', .unix, false, '')
+ check_strip('foo/bar/baz', 'foo/bar', .unix, true, 'baz')
+ check_strip('foo/bar', 'foo/bar/baz', .unix, false, '')
+ check_strip('./foo/bar/', '.', .unix, true, 'foo/bar')
+ check_strip('/etc/passwd', '/etc', .unix, true, 'passwd')
+ check_strip('/etc/passwd', '/etc/', .unix, true, 'passwd')
+ check_strip('/etc/passwd', '/etc/passwd', .unix, true, '')
+ check_strip('/etc/passwd', '/etc/passwd/', .unix, true, '')
+ check_strip('/etc/passwd', '/etc/passwd///', .unix, true, '')
+ check_strip('/etc/passwd', '/e', .unix, false, '')
+ check_strip('/etc/passwd', '/etc/passwd.txt', .unix, false, '')
+ check_strip('/etc/foo.rs', '/etc/foo', .unix, false, '')
+ check_strip('/foo/bar/baz', '/', .unix, true, 'foo/bar/baz')
+ check_strip('/foo/bar/baz', '', .unix, true, '/foo/bar/baz')
+ check_strip('/foo/bar//baz', '/foo/bar/', .unix, true, 'baz')
+ check_strip('/foo/barbaz', '/foo/bar', .unix, false, '')
+
+ // Pinned path.rs: windows_paths_and_prefixes
+ check_strip('C:\\src\\rust\\cargo-test\\test\\Cargo.toml', 'c:\\src\\rust\\cargo-test\\test', .windows, true, 'Cargo.toml')
+ check_strip('C:\\foo\\.\\bar.txt', 'C:\\foo\\bar.txt', .windows, true, '')
+ check_strip('C:\\foo\\.', 'C:\\foo', .windows, true, '')
+ check_strip('\\\\server\\share', '\\\\server', .windows, false, '')
+ check_strip('\\\\server\\share\\foo.txt', '\\\\server', .windows, false, '')
+ check_strip('\\\\server\\share\\foo.txt', '\\\\server\\share', .windows, true, 'foo.txt')
+ check_strip('\\\\server\\share\\foo.txt', '\\\\server\\share\\', .windows, true, 'foo.txt')
+ check_strip('\\\\server\\share\\foo.txt', '\\\\server\\share/', .windows, true, 'foo.txt')
+ check_strip('\\\\server\\share\\foo.txt', '\\\\server\\other', .windows, false, '')
+ check_strip('\\\\server\\share\\foo.txt', '\\\\SERVER\\share', .windows, false, '')
+ check_strip('\\\\?\\C:\\foo\\.\\bar.txt', '\\\\?\\C:\\foo\\bar.txt', .windows, false, '')
+ check_strip('\\\\?\\C:\\foo.txt', '\\\\?\\C:\\', .windows, true, 'foo.txt')
+ check_strip('\\\\?\\UNC\\server\\share\\foo.txt', '\\\\?\\UNC\\server\\share', .windows, true, '\\foo.txt')
+ check_strip('\\\\?\\UNC\\server\\share\\foo.txt', '\\\\?\\UNC\\server\\', .windows, false, '')
+ check_strip('\\\\?\\bar\\foo.txt', '\\\\?\\bar', .windows, true, '\\foo.txt')
+ check_strip('\\\\?\\C:\\foo/bar.txt', '\\\\?\\C:\\foo', .windows, false, '')
+ check_strip('C:\\foo\\bar.txt', 'C:\\foo', .windows, true, 'bar.txt')
+ check_strip('C:\\foo\\bar.txt', 'C:\\foo\\', .windows, true, 'bar.txt')
+ check_strip('C:\\foo\\bar.txt', 'C:\\', .windows, true, 'foo\\bar.txt')
+ check_strip('C:\\foo\\bar.txt', '', .windows, true, 'C:\\foo\\bar.txt')
+ check_strip('C:\\foo\\\\bar.txt', 'C:\\foo\\', .windows, true, 'bar.txt')
+ check_strip('C:\\foobar.txt', 'C:\\foo', .windows, false, '')
+ check_strip('C:\\foo/bar.txt', 'C:\\foo', .windows, true, 'bar.txt')
+ check_strip('C:\\foo/bar.txt', 'C:\\foo\\', .windows, true, 'bar.txt')
+ check_strip('C:\\foo/bar.txt', 'C:\\foo/', .windows, true, 'bar.txt')
+
+ // Pinned path.rs: unix_paths_and_parents
+ check_parent('', .unix, false, '')
+ check_parent('/foo/bar', .unix, true, '/foo')
+ check_parent('/foo', .unix, true, '/')
+ check_parent('/', .unix, false, '')
+ check_parent('///foo///', .unix, true, '/')
+ check_parent('///foo///bar', .unix, true, '///foo')
+ check_parent('foo/bar', .unix, true, 'foo')
+ check_parent('foo', .unix, true, '')
+ check_parent('foo/.', .unix, true, '')
+ check_parent('foo/./bar', .unix, true, 'foo')
+ check_parent('foo/../bar', .unix, true, 'foo/..')
+ check_parent('./a', .unix, true, '.')
+ check_parent('./.', .unix, true, '')
+ check_parent('/..', .unix, true, '/')
+ check_parent('.', .unix, true, '')
+ check_parent('..', .unix, true, '')
+
+ // Pinned path.rs: windows_paths_and_parents
+ check_parent('', .windows, false, '')
+ check_parent('C:\\foo\\bar', .windows, true, 'C:\\foo')
+ check_parent('C:\\foo', .windows, true, 'C:\\')
+ check_parent('C:\\', .windows, false, '')
+ check_parent('C:foo', .windows, true, 'C:')
+ check_parent('C:', .windows, false, '')
+ check_parent('\\foo', .windows, true, '\\')
+ check_parent('\\', .windows, false, '')
+ check_parent('foo\\bar', .windows, true, 'foo')
+ check_parent('foo\\\\bar', .windows, true, 'foo')
+ check_parent('foo/bar', .windows, true, 'foo')
+ check_parent('foo', .windows, true, '')
+ check_parent('foo\\.', .windows, true, '')
+ check_parent('foo\\.\\bar', .windows, true, 'foo')
+ check_parent('foo\\..\\bar', .windows, true, 'foo\\..')
+ check_parent('.\\a', .windows, true, '.')
+ check_parent('.\\.', .windows, true, '')
+ check_parent('\\\\server\\share', .windows, false, '')
+ check_parent('\\\\server\\share\\foo.txt', .windows, true, '\\\\server\\share\\')
+ check_parent('//server/share', .windows, false, '')
+ check_parent('//server/share/foo.txt', .windows, true, '//server/share/')
+ check_parent('\\\\?\\bar', .windows, false, '')
+ check_parent('\\\\?\\bar\\foo.txt', .windows, true, '\\\\?\\bar\\')
+ check_parent('\\\\?\\UNC\\server\\share\\foo.txt', .windows, true, '\\\\?\\UNC\\server\\share\\')
+ check_parent('\\\\?\\C:\\foo.txt', .windows, true, '\\\\?\\C:\\')
+ check_parent('\\\\?\\C:/foo/bar', .windows, false, '')
+ check_parent('\\\\.\\device', .windows, false, '')
+ check_parent('\\\\.\\device\\foo.txt', .windows, true, '\\\\.\\device\\')
+ check_parent('.', .windows, true, '')
+ check_parent('..', .windows, true, '')
+
+ // Pinned path.rs: unix_paths_and_filenames
+ check_file_name('', .unix, false, '')
+ check_file_name('/usr/bin/', .unix, true, 'bin')
+ check_file_name('tmp/foo.txt', .unix, true, 'foo.txt')
+ check_file_name('.', .unix, false, '')
+ check_file_name('./', .unix, false, '')
+ check_file_name('foo.txt/.', .unix, true, 'foo.txt')
+ check_file_name('foo.txt/.//', .unix, true, 'foo.txt')
+ check_file_name('foo/./bar', .unix, true, 'bar')
+ check_file_name('foo.txt/..', .unix, false, '')
+ check_file_name('/..', .unix, false, '')
+ check_file_name('/', .unix, false, '')
+
+ // Pinned path.rs: windows_paths_and_filenames
+ check_file_name('', .windows, false, '')
+ check_file_name('.', .windows, false, '')
+ check_file_name('C:\\usr\\bin\\', .windows, true, 'bin')
+ check_file_name('C:', .windows, false, '')
+ check_file_name('tmp\\foo.txt', .windows, true, 'foo.txt')
+ check_file_name('tmp/foo.txt', .windows, true, 'foo.txt')
+ check_file_name('foo.txt\\.', .windows, true, 'foo.txt')
+ check_file_name('foo.txt\\.\\', .windows, true, 'foo.txt')
+ check_file_name('foo.txt\\..', .windows, false, '')
+ check_file_name('C:\\', .windows, false, '')
+ check_file_name('\\\\server\\share', .windows, false, '')
+ check_file_name('\\\\server\\share\\foo.txt', .windows, true, 'foo.txt')
+ check_file_name('//server/share', .windows, false, '')
+ check_file_name('//server/share/foo.txt', .windows, true, 'foo.txt')
+ check_file_name('\\\\?\\bar', .windows, false, '')
+ check_file_name('\\\\?\\bar\\foo.txt', .windows, true, 'foo.txt')
+ check_file_name('\\\\?\\C:/foo/bar', .windows, false, '')
+ check_file_name('\\\\.\\device', .windows, false, '')
+ check_file_name('\\\\.\\device\\foo.txt', .windows, true, 'foo.txt')
+
+ // RelPath::new: trim boundaries, validate root, convert separators, then normalize.
+ check_relative('', .unix, true, '')
+ check_relative('./', .unix, true, '')
+ check_relative('././foo///', .unix, true, 'foo')
+ check_relative('.', .unix, true, '')
+ check_relative('foo/.', .unix, true, 'foo')
+ check_relative('foo//bar', .unix, true, 'foo/bar')
+ check_relative('foo/bar/../baz/./quux/', .unix, true, 'foo/baz/quux')
+ check_relative('foo/../bar', .unix, true, 'bar')
+ check_relative('foo/..', .unix, true, '')
+ check_relative('foo/../../bar', .unix, false, '')
+ check_relative('..', .unix, false, '')
+ check_relative('../foo', .unix, false, '')
+ check_relative('/', .unix, false, '')
+ check_relative('//', .unix, false, '')
+ check_relative('/foo/', .unix, false, '')
+ check_relative('././/foo', .unix, false, '')
+ check_relative('foo\\bar', .unix, true, 'foo\\bar')
+ check_relative('\\foo', .unix, true, '\\foo')
+ check_relative('C:/a/b', .unix, true, 'C:/a/b')
+ check_relative('über/文.txt', .unix, true, 'über/文.txt')
+ check_relative('foo\\', .windows, true, 'foo')
+ check_relative('.\\foo', .windows, true, 'foo')
+ check_relative('./.\\./foo/\\/', .windows, true, 'foo')
+ check_relative('.\\foo\\bar', .windows, true, 'foo/bar')
+ check_relative('foo\\\\bar', .windows, true, 'foo/bar')
+ check_relative('foo\\bar\\..\\.\\baz\\', .windows, true, 'foo/baz')
+ check_relative('foo\\..\\..\\bar', .windows, false, '')
+ check_relative('/foo', .windows, false, '')
+ check_relative('\\foo', .windows, false, '')
+ check_relative('C:/foo', .windows, false, '')
+ check_relative('C:\\foo', .windows, false, '')
+ check_relative('C:foo', .windows, true, 'C:foo')
+ check_relative('C:', .windows, true, 'C:')
+ check_relative('C:/', .windows, true, 'C:')
+ check_relative('C:\\', .windows, true, 'C:')
+ check_relative('C:////', .windows, true, 'C:')
+ check_relative('\\\\server\\share', .windows, false, '')
+ check_relative('\\\\?\\C:', .windows, false, '')
+ check_relative('\\\\.\\device', .windows, false, '')
+ check_relative('./C:/foo', .windows, false, '')
+ check_relative('foo\\..', .unix, true, 'foo\\..')
+ check_relative('C:/foo/..', .windows, false, '')
+
+ // RelPath::from_unix_str accepts borrowed slicing, but rejects allocating normalization.
+ check_unix('', true, '')
+ check_unix('./', true, '')
+ check_unix('././foo///', true, 'foo')
+ check_unix('foo/', true, 'foo')
+ check_unix('foo///', true, 'foo')
+ check_unix('.', false, '')
+ check_unix('foo/.', false, '')
+ check_unix('foo//bar', false, '')
+ check_unix('foo/./bar', false, '')
+ check_unix('foo/../bar', false, '')
+ check_unix('foo/..', false, '')
+ check_unix('foo/../../bar', false, '')
+ check_unix('../foo', false, '')
+ check_unix('/foo', false, '')
+ check_unix('/', false, '')
+ check_unix('././/foo', false, '')
+ check_unix('foo\\bar', true, 'foo\\bar')
+ check_unix('\\foo', true, '\\foo')
+ check_unix('C:/a/b', true, 'C:/a/b')
+ check_unix('über/文.txt', true, 'über/文.txt')
+
+ // Root status differs from drive-relative prefix presence and Windows absolute status.
+ check_root('', .unix, false)
+ check_root('/', .unix, true)
+ check_root('//', .unix, true)
+ check_root('\\', .unix, false)
+ check_root('C:/foo', .unix, false)
+ check_root('', .windows, false)
+ check_root('C:', .windows, false)
+ check_root('C:foo', .windows, false)
+ check_root('C:/', .windows, true)
+ check_root('C:\\', .windows, true)
+ check_root('/', .windows, true)
+ check_root('\\', .windows, true)
+ check_root('\\\\server\\share', .windows, true)
+ check_root('\\\\?\\C:', .windows, true)
+ check_root('\\\\?\\C:/foo/bar', .windows, true)
+ check_root('\\\\?\\UNC\\', .windows, true)
+ check_root('\\\\.\\device', .windows, true)
+
+ // Additional raw-slice and prefix-equality checks.
+ check_strip('foo//bar/.//baz//', 'foo', .unix, true, 'bar/.//baz')
+ check_strip('foo//bar/.//baz//', '', .unix, true, 'foo//bar/.//baz')
+ check_strip('./foo', 'foo', .unix, false, '')
+ check_strip('c:\\foo\\bar', 'C:/foo', .windows, true, 'bar')
+ check_strip('C:\\Foo\\bar', 'C:/foo', .windows, false, '')
+ check_strip('\\\\server\\share\\foo', '//server/share', .windows, true, 'foo')
+ check_strip('\\\\?\\C:\\foo', '\\\\?\\C:', .windows, true, '\\foo')
+ check_strip('\\\\?\\C:\\foo', 'C:', .windows, false, '')
+ check_parent('foo\\bar', .unix, true, '')
+ check_file_name('foo\\bar', .unix, true, 'foo\\bar')
+ check_join('C:\\a', '/bar', .windows, 'C:/bar')
+ check_join('C:', '', .windows, 'C:')
+ check_join('foo\\bar', 'baz', .unix, 'foo\\bar/baz')
+ // Rust Path can hold non-UTF-8 bytes, but RelPath requires Unicode. NUL is
+ // valid UTF-8 and these lexical constructors do not impose filesystem rules.
+ check_relative([u8(0xff)].bytestr(), .unix, false, '')
+ check_relative([u8(0xc0), 0xaf].bytestr(), .windows, false, '')
+ check_relative([u8(0xed), 0xa0, 0x80].bytestr(), .unix, false, '')
+ check_unix([u8(0xff)].bytestr(), false, '')
+ check_unix([u8(0xf4), 0x90, 0x80, 0x80].bytestr(), false, '')
+ nul_name := [u8(97), 0, 98].bytestr()
+ check_relative(nul_name.clone(), .unix, true, nul_name.clone())
+ check_relative(nul_name.clone(), .windows, true, nul_name.clone())
+ check_unix(nul_name.clone(), true, nul_name.clone())
+ check_file_name(nul_name.clone(), .unix, true, nul_name.clone())
+ println('project path primitives: upstream join/strip/parent/file_name and RelPath/root cases passed')
+}

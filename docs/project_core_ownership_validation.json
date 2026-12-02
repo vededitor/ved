@@ -1,0 +1,84 @@
+{
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/15c33ed5893e/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "projectcore/ownership_fixtures/native_move.v.txt",
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "3673de38a83955f1b7b278cc4de724a53147cd7e31ef43b23e98594c8ca035ae",
+      "log_sha256": "51981c4632a7970a09373ca698eb4c6640bcdb763a89b9390b3814d0fab16771"
+    },
+    {
+      "fixture": "projectcore/ownership_fixtures/guard_move.v.txt",
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "1ee2a3c3eb21e83fe1d1443a6b3eb2b0cba1d0f002e0646a874e5ca0bf2e97eb",
+      "log_sha256": "10ef81b479f307f2a8fbe379f6c6534e6b83fd8e9be20e0d28209d1f5c2ae939"
+    },
+    {
+      "fixture": "projectcore/ownership_fixtures/project_move.v.txt",
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "5711bdf471d1eebcea1eb5f0dcfa48a9ba1d576b1ddd5c951c0bc3e8682200e3",
+      "log_sha256": "39cd8e290d0c9e1a0c9e0349063e1b37fbfd66249dce6f784e3507bfb3df44b4"
+    },
+    {
+      "fixture": "projectcore/ownership_fixtures/path_live_borrow.v.txt",
+      "expected_line": 7,
+      "expected_diagnostic": "cannot move .*borrowed",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "9df622a63ab054794acce1875f1a4f138134a45f1ac98c9ef803642584582959",
+      "log_sha256": "86d0d99312189d8a073ee9451822993ddb1c13f33ecac8967a2c5c916d42561b"
+    },
+    {
+      "fixture": "projectcore/ownership_fixtures/path_reassign_borrow.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "cannot assign to .*borrowed",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "8deeba277b5dbc32136b70b5e847c84d0a704c9ad74a26a75642aaf032e3ab4c",
+      "log_sha256": "5a2d5b7f0fc75fe1984ff704e138d050bae0efa19afc3c7dfc19de8751ca7ceb"
+    }
+  ],
+  "positive_controls": [
+    {
+      "fixture": "examples/project_core",
+      "compiled": true,
+      "executed": true,
+      "exit_code": 0,
+      "output": "projectcore: ownership, all lease/Host finalizers, Project Drop, ProjectItem, paths, state transitions, prompts, shared file IDs and transfer cleanup passed"
+    },
+    {
+      "fixture": "examples/project_core/continuations",
+      "compiled": true,
+      "executed": true,
+      "exit_code": 0,
+      "output": "projectcore: owned search scheduling, private filtering, sender completion, anchors, optional code actions, ordered synchronization and continuation lease cleanup passed"
+    }
+  ],
+  "compiler_limitations": [
+    "Borrowed service iteration and worker-held arrays required indexed borrowing and explicit continuation cleanup; final Host/Native counters verify the chosen implementation.",
+    "Owned thread-result arrays trigger a clone-helper code-generation error in the pinned compiler; per-buffer workers use an owned completion channel instead.",
+    "Missing native implementations remain explicit errors; injected fixtures exercise selected-file logic without claiming that GPUI, transport or stores are ported."
+  ]
+}

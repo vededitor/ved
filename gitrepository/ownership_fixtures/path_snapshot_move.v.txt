@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import gitrepository as gr
+fn consume(value gr.RelPath) { println(value.value) }
+fn main() {
+ text := 'src/file.v'
+ path := gr.RepoPath.new(&text) or { panic(err) }
+ snapshot := path.deref()
+ consume(snapshot)
+ println(snapshot.value) // expected ownership error
+}

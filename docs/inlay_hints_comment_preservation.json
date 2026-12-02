@@ -1,0 +1,830 @@
+{
+  "source": "crates/editor/src/inlays/inlay_hints.rs",
+  "comments": [
+    {
+      "source_line": 162,
+      "text": "/// Like `clear`, but only wipes tracking state for the given buffer IDs.",
+      "marker": "inlay_hints.rs:L162:C001",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspInlayHintData.clear_for_buffers"
+      ],
+      "translated_v_file": "inlayhints/state.v",
+      "translated_marker": "inlay_hints.rs adapted L162-L164",
+      "translated_comment": "Like clear(), but remove tracking only for the supplied buffer IDs.\nOther buffers retain hints and fetched chunks, preventing refetches or duplicates on new_lines_shown."
+    },
+    {
+      "source_line": 163,
+      "text": "/// Hints belonging to other buffers are left intact so they are neither",
+      "marker": "inlay_hints.rs:L163:C002",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspInlayHintData.clear_for_buffers"
+      ],
+      "translated_v_file": "inlayhints/state.v",
+      "translated_marker": "inlay_hints.rs adapted L162-L164",
+      "translated_comment": "Like clear(), but remove tracking only for the supplied buffer IDs.\nOther buffers retain hints and fetched chunks, preventing refetches or duplicates on new_lines_shown."
+    },
+    {
+      "source_line": 164,
+      "text": "/// re-fetched nor duplicated on the next `NewLinesShown`.",
+      "marker": "inlay_hints.rs:L164:C003",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspInlayHintData.clear_for_buffers"
+      ],
+      "translated_v_file": "inlayhints/state.v",
+      "translated_marker": "inlay_hints.rs adapted L162-L164",
+      "translated_comment": "Like clear(), but remove tracking only for the supplied buffer IDs.\nOther buffers retain hints and fetched chunks, preventing refetches or duplicates on new_lines_shown."
+    },
+    {
+      "source_line": 237,
+      "text": "/// Checks inlay hint settings for enabled hint kinds and general enabled state.",
+      "marker": "inlay_hints.rs:L237:C004",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspInlayHintData.update_settings"
+      ],
+      "translated_v_file": "inlayhints/state.v",
+      "translated_marker": "inlay_hints.rs adapted L237-L239",
+      "translated_comment": "Check enabled hint kinds and the enabled setting, returning the required inlay splice.\nDisabling or changing kinds retains the external LSP cache; re-enabling allows another query."
+    },
+    {
+      "source_line": 238,
+      "text": "/// Generates corresponding inlay_map splice updates on settings changes.",
+      "marker": "inlay_hints.rs:L238:C005",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspInlayHintData.update_settings"
+      ],
+      "translated_v_file": "inlayhints/state.v",
+      "translated_marker": "inlay_hints.rs adapted L237-L239",
+      "translated_comment": "Check enabled hint kinds and the enabled setting, returning the required inlay splice.\nDisabling or changing kinds retains the external LSP cache; re-enabling allows another query."
+    },
+    {
+      "source_line": 239,
+      "text": "/// Does not update inlay hint cache state on disabling or inlay hint kinds change: only reenabling forces new LSP queries.",
+      "marker": "inlay_hints.rs:L239:C006",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspInlayHintData.update_settings"
+      ],
+      "translated_v_file": "inlayhints/state.v",
+      "translated_marker": "inlay_hints.rs adapted L237-L239",
+      "translated_comment": "Check enabled hint kinds and the enabled setting, returning the required inlay splice.\nDisabling or changing kinds retains the external LSP cache; re-enabling allows another query."
+    },
+    {
+      "source_line": 246,
+      "text": "// If the setting for inlay hints has changed, update `enabled`. This condition avoids inlay",
+      "marker": "inlay_hints.rs:L246:C007",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspInlayHintData.update_settings"
+      ],
+      "translated_v_file": "inlayhints/state.v",
+      "translated_marker": "inlay_hints.rs adapted L246-L251",
+      "translated_comment": "Only an actual change to settings.enabled replaces the manual enabled state.\nUnrelated settings such as a theme must not change hint visibility.\nPermanently preferring a remembered manual toggle would be confusing: a later enabled-setting change would then have no effect."
+    },
+    {
+      "source_line": 247,
+      "text": "// hint visibility changes when other settings change (such as theme).",
+      "marker": "inlay_hints.rs:L247:C008",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspInlayHintData.update_settings"
+      ],
+      "translated_v_file": "inlayhints/state.v",
+      "translated_marker": "inlay_hints.rs adapted L246-L251",
+      "translated_comment": "Only an actual change to settings.enabled replaces the manual enabled state.\nUnrelated settings such as a theme must not change hint visibility.\nPermanently preferring a remembered manual toggle would be confusing: a later enabled-setting change would then have no effect."
+    },
+    {
+      "source_line": 248,
+      "text": "//",
+      "marker": "inlay_hints.rs:L248:C009",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspInlayHintData.update_settings"
+      ],
+      "translated_v_file": "inlayhints/state.v",
+      "translated_marker": "inlay_hints.rs adapted L246-L251",
+      "translated_comment": "Only an actual change to settings.enabled replaces the manual enabled state.\nUnrelated settings such as a theme must not change hint visibility.\nPermanently preferring a remembered manual toggle would be confusing: a later enabled-setting change would then have no effect."
+    },
+    {
+      "source_line": 249,
+      "text": "// Another option might be to store whether the user has manually toggled inlay hint",
+      "marker": "inlay_hints.rs:L249:C010",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspInlayHintData.update_settings"
+      ],
+      "translated_v_file": "inlayhints/state.v",
+      "translated_marker": "inlay_hints.rs adapted L246-L251",
+      "translated_comment": "Only an actual change to settings.enabled replaces the manual enabled state.\nUnrelated settings such as a theme must not change hint visibility.\nPermanently preferring a remembered manual toggle would be confusing: a later enabled-setting change would then have no effect."
+    },
+    {
+      "source_line": 250,
+      "text": "// visibility, and prefer this. This could lead to confusion as it means inlay hint",
+      "marker": "inlay_hints.rs:L250:C011",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspInlayHintData.update_settings"
+      ],
+      "translated_v_file": "inlayhints/state.v",
+      "translated_marker": "inlay_hints.rs adapted L246-L251",
+      "translated_comment": "Only an actual change to settings.enabled replaces the manual enabled state.\nUnrelated settings such as a theme must not change hint visibility.\nPermanently preferring a remembered manual toggle would be confusing: a later enabled-setting change would then have no effect."
+    },
+    {
+      "source_line": 251,
+      "text": "// visibility would not change when updating the setting if they were ever toggled.",
+      "marker": "inlay_hints.rs:L251:C012",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspInlayHintData.update_settings"
+      ],
+      "translated_v_file": "inlayhints/state.v",
+      "translated_marker": "inlay_hints.rs adapted L246-L251",
+      "translated_comment": "Only an actual change to settings.enabled replaces the manual enabled state.\nUnrelated settings such as a theme must not change hint visibility.\nPermanently preferring a remembered manual toggle would be confusing: a later enabled-setting change would then have no effect."
+    },
+    {
+      "source_line": 796,
+      "text": "/// Updates inlay hints for the visible ranges of the singleton buffer(s).",
+      "marker": "inlay_hints.rs:L796:C013",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.refresh_inlay_hints"
+      ],
+      "translated_v_file": "inlayhints/refresh.v",
+      "translated_marker": "inlay_hints.rs adapted L796-L797",
+      "translated_comment": "Update inlay hints for visible ranges in the editor buffers.\nThe refresh reason selects invalidation of existing data or appending missing chunks."
+    },
+    {
+      "source_line": 797,
+      "text": "/// Based on its parameters, either invalidates the previous data, or appends to it.",
+      "marker": "inlay_hints.rs:L797:C014",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.refresh_inlay_hints"
+      ],
+      "translated_v_file": "inlayhints/refresh.v",
+      "translated_marker": "inlay_hints.rs adapted L796-L797",
+      "translated_comment": "Update inlay hints for visible ranges in the editor buffers.\nThe refresh reason selects invalidation of existing data or appending missing chunks."
+    },
+    {
+      "source_line": 1365,
+      "text": "// Keep the visible inlays themselves (not only their ids): already displayed hints",
+      "marker": "inlay_hints.rs:L1365:C015",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1365-L1366",
+      "translated_comment": "Retain complete displayed inlays, including their text and anchor bias, because they participate in normalization."
+    },
+    {
+      "source_line": 1366,
+      "text": "// take part in the bias normalization below.",
+      "marker": "inlay_hints.rs:L1366:C016",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1365-L1366",
+      "translated_comment": "Retain complete displayed inlays, including their text and anchor bias, because they participate in normalization."
+    },
+    {
+      "source_line": 1388,
+      "text": "// If we've received hints from the cache, it means `invalidate_cache` had invalidated whatever possible there,",
+      "marker": "inlay_hints.rs:L1388:C017",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1388-L1394",
+      "translated_comment": "The cache has already invalidated IDs covered by this request, so stale displayed IDs may no longer resolve on hover.\nEditing one buffer can also invalidate another buffer. Clear affected excerpts; subsequent LSP queries restore invalidated data and the cache restores unaffected data."
+    },
+    {
+      "source_line": 1389,
+      "text": "// and most probably there are no more hints with IDs from `visible_inlay_hint_ids` in the cache.",
+      "marker": "inlay_hints.rs:L1389:C018",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1388-L1394",
+      "translated_comment": "The cache has already invalidated IDs covered by this request, so stale displayed IDs may no longer resolve on hover.\nEditing one buffer can also invalidate another buffer. Clear affected excerpts; subsequent LSP queries restore invalidated data and the cache restores unaffected data."
+    },
+    {
+      "source_line": 1390,
+      "text": "// So, if we hover such hints, no resolve will happen.",
+      "marker": "inlay_hints.rs:L1390:C019",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1388-L1394",
+      "translated_comment": "The cache has already invalidated IDs covered by this request, so stale displayed IDs may no longer resolve on hover.\nEditing one buffer can also invalidate another buffer. Clear affected excerpts; subsequent LSP queries restore invalidated data and the cache restores unaffected data."
+    },
+    {
+      "source_line": 1391,
+      "text": "//",
+      "marker": "inlay_hints.rs:L1391:C020",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1388-L1394",
+      "translated_comment": "The cache has already invalidated IDs covered by this request, so stale displayed IDs may no longer resolve on hover.\nEditing one buffer can also invalidate another buffer. Clear affected excerpts; subsequent LSP queries restore invalidated data and the cache restores unaffected data."
+    },
+    {
+      "source_line": 1392,
+      "text": "// Another issue is in the fact that changing one buffer may lead to other buffers' hints changing, so more cache entries may be removed.",
+      "marker": "inlay_hints.rs:L1392:C021",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1388-L1394",
+      "translated_comment": "The cache has already invalidated IDs covered by this request, so stale displayed IDs may no longer resolve on hover.\nEditing one buffer can also invalidate another buffer. Clear affected excerpts; subsequent LSP queries restore invalidated data and the cache restores unaffected data."
+    },
+    {
+      "source_line": 1393,
+      "text": "// Hence, clear all excerpts' hints in the multi buffer: later, the invalidated ones will re-trigger the LSP query, the rest will be restored",
+      "marker": "inlay_hints.rs:L1393:C022",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1388-L1394",
+      "translated_comment": "The cache has already invalidated IDs covered by this request, so stale displayed IDs may no longer resolve on hover.\nEditing one buffer can also invalidate another buffer. Clear affected excerpts; subsequent LSP queries restore invalidated data and the cache restores unaffected data."
+    },
+    {
+      "source_line": 1394,
+      "text": "// from the cache.",
+      "marker": "inlay_hints.rs:L1394:C023",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1388-L1394",
+      "translated_comment": "The cache has already invalidated IDs covered by this request, so stale displayed IDs may no longer resolve on hover.\nEditing one buffer can also invalidate another buffer. Clear affected excerpts; subsequent LSP queries restore invalidated data and the cache restores unaffected data."
+    },
+    {
+      "source_line": 1403,
+      "text": "// When invalidating, this task removes ALL visible hints for the buffer",
+      "marker": "inlay_hints.rs:L1403:C024",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1403-L1408",
+      "translated_comment": "An invalidating task removes all visible hints in the buffer but restores only its own chunks.\nA concurrent scroll task may have completed first; its hints are removed too.\nRetain fetched markers only for ranges answered by this task so new_lines_shown can request the missing chunks again."
+    },
+    {
+      "source_line": 1404,
+      "text": "// but only adds back hints for its own chunk ranges. Chunks fetched by",
+      "marker": "inlay_hints.rs:L1404:C025",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1403-L1408",
+      "translated_comment": "An invalidating task removes all visible hints in the buffer but restores only its own chunks.\nA concurrent scroll task may have completed first; its hints are removed too.\nRetain fetched markers only for ranges answered by this task so new_lines_shown can request the missing chunks again."
+    },
+    {
+      "source_line": 1405,
+      "text": "// other concurrent tasks (e.g., a scroll task that completed before this",
+      "marker": "inlay_hints.rs:L1405:C026",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1403-L1408",
+      "translated_comment": "An invalidating task removes all visible hints in the buffer but restores only its own chunks.\nA concurrent scroll task may have completed first; its hints are removed too.\nRetain fetched markers only for ranges answered by this task so new_lines_shown can request the missing chunks again."
+    },
+    {
+      "source_line": 1406,
+      "text": "// edit task) would have their hints removed but remain marked as \"already",
+      "marker": "inlay_hints.rs:L1406:C027",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1403-L1408",
+      "translated_comment": "An invalidating task removes all visible hints in the buffer but restores only its own chunks.\nA concurrent scroll task may have completed first; its hints are removed too.\nRetain fetched markers only for ranges answered by this task so new_lines_shown can request the missing chunks again."
+    },
+    {
+      "source_line": 1407,
+      "text": "// fetched\" in hint_chunk_fetching, preventing re-fetch on the next",
+      "marker": "inlay_hints.rs:L1407:C028",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1403-L1408",
+      "translated_comment": "An invalidating task removes all visible hints in the buffer but restores only its own chunks.\nA concurrent scroll task may have completed first; its hints are removed too.\nRetain fetched markers only for ranges answered by this task so new_lines_shown can request the missing chunks again."
+    },
+    {
+      "source_line": 1408,
+      "text": "// NewLinesShown. Fix: retain only chunks that this task has results for.",
+      "marker": "inlay_hints.rs:L1408:C029",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1403-L1408",
+      "translated_comment": "An invalidating task removes all visible hints in the buffer but restores only its own chunks.\nA concurrent scroll task may have completed first; its hints are removed too.\nRetain fetched markers only for ranges answered by this task so new_lines_shown can request the missing chunks again."
+    },
+    {
+      "source_line": 1416,
+      "text": "// Already displayed hints that survive this splice: `added_hints` keeps them from",
+      "marker": "inlay_hints.rs:L1416:C030",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1416-L1417",
+      "translated_comment": "Surviving displayed hints remain in added_hints and will not be inserted again; include them explicitly in the shared-bias decision."
+    },
+    {
+      "source_line": 1417,
+      "text": "// being re-inserted, so they must take part in the shared-bias decision explicitly.",
+      "marker": "inlay_hints.rs:L1417:C031",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1416-L1417",
+      "translated_comment": "Surviving displayed hints remain in added_hints and will not be inserted again; include them explicitly in the shared-bias decision."
+    },
+    {
+      "source_line": 1434,
+      "text": "// Flatten all servers' hints of the fetched chunks. Each chunk result contains",
+      "marker": "inlay_hints.rs:L1434:C032",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1434-L1435",
+      "translated_comment": "Flatten cached hints from every server in each fetched chunk. Colocated hints always share a chunk."
+    },
+    {
+      "source_line": 1435,
+      "text": "// every server's cached hints for it, and colocated hints always share a chunk.",
+      "marker": "inlay_hints.rs:L1435:C033",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1434-L1435",
+      "translated_comment": "Flatten cached hints from every server in each fetched chunk. Colocated hints always share a chunk."
+    },
+    {
+      "source_line": 1480,
+      "text": "// `splice_inlays` drops removed ids from `added_hints`: remember the kinds to",
+      "marker": "inlay_hints.rs:L1480:C034",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1480-L1481",
+      "translated_comment": "splice_inlays removes IDs from added_hints. Save each re-biased hint kind, using the fetched copy when it was not tracked, and restore it after splicing."
+    },
+    {
+      "source_line": 1481,
+      "text": "// restore, falling back to the fetched copy's kind if the id was not tracked.",
+      "marker": "inlay_hints.rs:L1481:C035",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1480-L1481",
+      "translated_comment": "splice_inlays removes IDs from added_hints. Save each re-biased hint kind, using the fetched copy when it was not tracked, and restore it after splicing."
+    },
+    {
+      "source_line": 1500,
+      "text": "// Ids that must not be inserted from `new_hints`: re-biased inlays are re-inserted",
+      "marker": "inlay_hints.rs:L1500:C036",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1500-L1501",
+      "translated_comment": "Re-biased displayed IDs are inserted separately. Every remaining fetched ID may be inserted only once in the batch."
+    },
+    {
+      "source_line": 1501,
+      "text": "// separately, and each id is inserted at most once per batch.",
+      "marker": "inlay_hints.rs:L1501:C037",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1500-L1501",
+      "translated_comment": "Re-biased displayed IDs are inserted separately. Every remaining fetched ID may be inserted only once in the batch."
+    },
+    {
+      "source_line": 1507,
+      "text": "// Already displayed hints go first, so they claim the (offset, text) dedup slot and",
+      "marker": "inlay_hints.rs:L1507:C038",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1507-L1509",
+      "translated_comment": "Stable-partition already displayed hints first: they claim (offset, text) deduplication slots regardless of server iteration order.\nPreserve relative order within both groups."
+    },
+    {
+      "source_line": 1508,
+      "text": "// suppress identical copies from other servers, independently of the servers'",
+      "marker": "inlay_hints.rs:L1508:C039",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1507-L1509",
+      "translated_comment": "Stable-partition already displayed hints first: they claim (offset, text) deduplication slots regardless of server iteration order.\nPreserve relative order within both groups."
+    },
+    {
+      "source_line": 1509,
+      "text": "// iteration order. The sort is stable: the relative order of the rest is preserved.",
+      "marker": "inlay_hints.rs:L1509:C040",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1507-L1509",
+      "translated_comment": "Stable-partition already displayed hints first: they claim (offset, text) deduplication slots regardless of server iteration order.\nPreserve relative order within both groups."
+    },
+    {
+      "source_line": 1518,
+      "text": "// Hidden kinds must not claim a dedup slot, or they could suppress a visible",
+      "marker": "inlay_hints.rs:L1518:C041",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1518-L1519",
+      "translated_comment": "Filter hidden kinds before reserving deduplication slots, or a hidden hint could suppress another server's identical visible hint."
+    },
+    {
+      "source_line": 1519,
+      "text": "// identical hint from another server.",
+      "marker": "inlay_hints.rs:L1519:C042",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1518-L1519",
+      "translated_comment": "Filter hidden kinds before reserving deduplication slots, or a hidden hint could suppress another server's identical visible hint."
+    },
+    {
+      "source_line": 1523,
+      "text": "// Deduplicate identical hints from different servers by (offset, text),",
+      "marker": "inlay_hints.rs:L1523:C043",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1523-L1524",
+      "translated_comment": "Deduplicate equal (buffer offset, unpadded text) across different servers, independently of anchor bias.\nIdentical hints from the same server are retained."
+    },
+    {
+      "source_line": 1524,
+      "text": "// independently of the anchor bias.",
+      "marker": "inlay_hints.rs:L1524:C044",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1523-L1524",
+      "translated_comment": "Deduplicate equal (buffer offset, unpadded text) across different servers, independently of anchor bias.\nIdentical hints from the same server are retained."
+    },
+    {
+      "source_line": 1538,
+      "text": "// Skip already shown hints; `added_hints` is updated after the splice.",
+      "marker": "inlay_hints.rs:L1538:C045",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1538-L1538",
+      "translated_comment": "Skip hints already displayed after they have claimed their deduplication slot; update added_hints after the splice."
+    },
+    {
+      "source_line": 1546,
+      "text": "// Re-biased displayed hints go first: at equal positions `InlayMap::splice` places",
+      "marker": "inlay_hints.rs:L1546:C046",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1546-L1547",
+      "translated_comment": "Insert re-biased displayed hints before fetched hints. The external inlay map puts later equal-position insertions after earlier ones."
+    },
+    {
+      "source_line": 1547,
+      "text": "// later insertions after earlier ones, so they keep preceding the new hints.",
+      "marker": "inlay_hints.rs:L1547:C047",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1546-L1547",
+      "translated_comment": "Insert re-biased displayed hints before fetched hints. The external inlay map puts later equal-position insertions after earlier ones."
+    },
+    {
+      "source_line": 1579,
+      "text": "// Register insertions only after the splice, which drops every removed id from",
+      "marker": "inlay_hints.rs:L1579:C048",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1579-L1580",
+      "translated_comment": "Register fetched and re-biased IDs after splice_inlays, which removes tracking even for IDs reinserted by the same splice."
+    },
+    {
+      "source_line": 1580,
+      "text": "// `added_hints`, including re-biased hints re-inserted under the same id.",
+      "marker": "inlay_hints.rs:L1580:C049",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Editor.apply_fetched_hints"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1579-L1580",
+      "translated_comment": "Register fetched and re-biased IDs after splice_inlays, which removes tracking even for IDs reinserted by the same splice."
+    },
+    {
+      "source_line": 1590,
+      "text": "/// Makes all hints at the same buffer offset share one bias: `Right` on conflict,",
+      "marker": "inlay_hints.rs:L1590:C050",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "normalize_hint_biases"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1590-L1595",
+      "translated_comment": "At each buffer offset all hints share one bias: right on conflict, otherwise the common bias.\nModify fetched anchors in place. Return displayed inlays at offsets that switched to right in their current display order.\nRemove and reinsert those displayed inlays before fetched hints to retain their relative display order."
+    },
+    {
+      "source_line": 1591,
+      "text": "/// otherwise their common bias. Fetched hints are re-biased in place.",
+      "marker": "inlay_hints.rs:L1591:C051",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "normalize_hint_biases"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1590-L1595",
+      "translated_comment": "At each buffer offset all hints share one bias: right on conflict, otherwise the common bias.\nModify fetched anchors in place. Return displayed inlays at offsets that switched to right in their current display order.\nRemove and reinsert those displayed inlays before fetched hints to retain their relative display order."
+    },
+    {
+      "source_line": 1592,
+      "text": "///",
+      "marker": "inlay_hints.rs:L1592:C052",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "normalize_hint_biases"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1590-L1595",
+      "translated_comment": "At each buffer offset all hints share one bias: right on conflict, otherwise the common bias.\nModify fetched anchors in place. Return displayed inlays at offsets that switched to right in their current display order.\nRemove and reinsert those displayed inlays before fetched hints to retain their relative display order."
+    },
+    {
+      "source_line": 1593,
+      "text": "/// Returns the displayed inlays at offsets that switched to `Right`, already re-biased",
+      "marker": "inlay_hints.rs:L1593:C053",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "normalize_hint_biases"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1590-L1595",
+      "translated_comment": "At each buffer offset all hints share one bias: right on conflict, otherwise the common bias.\nModify fetched anchors in place. Return displayed inlays at offsets that switched to right in their current display order.\nRemove and reinsert those displayed inlays before fetched hints to retain their relative display order."
+    },
+    {
+      "source_line": 1594,
+      "text": "/// and in their current display order. They must be removed and re-inserted before",
+      "marker": "inlay_hints.rs:L1594:C054",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "normalize_hint_biases"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1590-L1595",
+      "translated_comment": "At each buffer offset all hints share one bias: right on conflict, otherwise the common bias.\nModify fetched anchors in place. Return displayed inlays at offsets that switched to right in their current display order.\nRemove and reinsert those displayed inlays before fetched hints to retain their relative display order."
+    },
+    {
+      "source_line": 1595,
+      "text": "/// the fetched hints, so they keep preceding them at equal positions.",
+      "marker": "inlay_hints.rs:L1595:C055",
+      "v_file": "inlayhints/source_comments.v",
+      "v_files": [
+        "inlayhints/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "normalize_hint_biases"
+      ],
+      "translated_v_file": "inlayhints/cache.v",
+      "translated_marker": "inlay_hints.rs adapted L1590-L1595",
+      "translated_comment": "At each buffer offset all hints share one bias: right on conflict, otherwise the common bias.\nModify fetched anchors in place. Return displayed inlays at offsets that switched to right in their current display order.\nRemove and reinsert those displayed inlays before fetched hints to retain their relative display order."
+    }
+  ]
+}

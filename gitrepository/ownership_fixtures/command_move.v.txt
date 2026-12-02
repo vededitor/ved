@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import gitrepository as gr
+fn consume(value gr.Command) { println(value.program) }
+fn main() {
+ command := gr.Command{program: 'git'.to_owned(), args: ['status'.to_owned()]}
+ consume(command)
+ println(command.args.len) // expected ownership error
+}

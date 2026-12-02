@@ -1,0 +1,304 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+
+import gitrepository as gr
+import sync.arc
+
+__global (
+	released_hosts = 0
+	released_processes = 0
+	closed_inputs = 0
+	killed_processes = 0
+	released_sessions = 0
+	released_delegates = 0
+	copy_count = 0
+	remove_count = 0
+	spawn_count = 0
+	read_count = 0
+	exact_count = 0
+	writes = 0
+	case_id = 0
+	process_polls = 0
+)
+
+fn release_host(_ u64) { released_hosts++ }
+fn release_process(_ u64, _ u64) { released_processes++ }
+fn close_input(_ u64, _ u64) { closed_inputs++ }
+fn kill_process(_ u64, _ u64) ! { killed_processes++ }
+fn release_session(_ u64, _ u64) { released_sessions++ }
+fn release_delegate(_ u64, _ u64) { released_delegates++ }
+fn metadata(_ u64, _ &string, _ bool) !gr.Metadata { return gr.Metadata{exists: true} }
+fn uuid(_ u64) !string { return 'fixture-uuid'.to_owned() }
+fn copy_file(_ u64, from &string, to &string) ! {
+	assert from.ends_with('/.git/index')
+	assert to.ends_with('/.git/index-fixture-uuid.tmp')
+	copy_count++
+}
+fn remove_file(_ u64, path &string) ! {
+	assert path.ends_with('/.git/index-fixture-uuid.tmp')
+	remove_count++
+}
+fn no_file(_ u64, _ &string) !gr.Bytes { return gr.Bytes{} }
+fn body_bytes(value string) gr.Output { return gr.Output{stdout: value.bytes()} }
+
+fn execute(_ u64, command &gr.Command) !gr.Output {
+	args := command.args
+	if case_id == 1 {
+		assert 'credential.interactive=false' in args
+		assert 'gc.auto=0' in args
+		assert command.env['GIT_TERMINAL_PROMPT'] == '0'
+		assert command.env['GIT_SSH_COMMAND'] == 'custom-ssh -p 42 -o BatchMode=yes'
+		assert 'GIT_ASKPASS' in command.remove_env
+		assert 'SSH_ASKPASS' in command.remove_env
+		assert command.executor == .main
+		return body_bytes('fetched\n')
+	}
+	if case_id == 2 {
+		if 'for-each-ref' in args { return body_bytes('refs/remotes/upstream/HEAD\trefs/remotes/upstream/trunk\nrefs/remotes/origin/HEAD\trefs/remotes/origin/main\n') }
+		return error('unexpected default-branch command')
+	}
+	if case_id == 3 || case_id == 9 {
+		if 'rev-parse' in args { return body_bytes('head-sha\n') }
+		if 'write-tree' in args {
+			return body_bytes(if 'GIT_INDEX_FILE' in command.env { 'full-tree\n' } else { 'staged-tree\n' })
+		}
+		if 'commit-tree' in args {
+			assert command.env['GIT_AUTHOR_NAME'] == 'Zed'
+			if 'staged-tree' in args { assert 'head-sha' in args; return body_bytes('staged-commit\n') }
+			assert 'full-tree' in args && 'staged-commit' in args
+			return body_bytes('unstaged-commit\n')
+		}
+		if 'add' in args {
+			assert 'GIT_INDEX_FILE' in command.env
+			if case_id == 9 { return error('fixture staging failure') }
+			return body_bytes('')
+		}
+		return error('unexpected checkpoint command')
+	}
+	if case_id == 4 {
+		if 'for-each-ref' in args { return gr.Output{status: 1, stderr: 'bad\nbranch scan\n'.bytes()} }
+		if 'symbolic-ref' in args { return body_bytes('refs/heads/unborn\n') }
+	}
+	if case_id == 6 {
+		if 'remote' in args { return body_bytes('origin\thttps://example.test/repo (fetch)\n') }
+	}
+	return error('unexpected command in fixture')
+}
+
+fn spawn_process(_ u64, command &gr.Command) !u64 {
+	spawn_count++
+	if case_id == 10 { return error('fixture spawn failure') }
+	if case_id == 5 {
+		assert 'cat-file' in command.args && '--batch' in command.args
+		assert command.stderr == .null_stream && command.kill_on_drop
+	}
+	if case_id == 7 {
+		assert command.env['GIT_ASKPASS'] == '/askpass'
+		assert command.env['SSH_ASKPASS_REQUIRE'] == 'force'
+		assert command.env['GIT_CONFIG_VALUE_0'] == '/gpg-wrapper'
+	}
+	return 99
+}
+fn write_process(_ u64, _ u64, _ &[]u8) ! { writes++ }
+fn flush_process(_ u64, _ u64) ! {}
+fn read_line(_ u64, _ u64) !string {
+	read_count++
+	if case_id == 5 {
+		return match read_count { 1 { 'oid blob 3\n'.to_owned() } 2 { 'missing-ref missing\n'.to_owned() } 3 { 'oid tree 2\n'.to_owned() } else { error('unexpected header read') } }
+	}
+	return error('unexpected line read')
+}
+fn read_exact(_ u64, _ u64, count int) ![]u8 {
+	exact_count++
+	return match exact_count { 1 { assert count == 3; 'abc'.bytes() } 2, 4 { assert count == 1; [u8(10)] } 3 { assert count == 2; 'xx'.bytes() } else { error('unexpected body read') } }
+}
+fn wait_process(_ u64, _ u64) !gr.Output { return gr.Output{} }
+fn start_askpass(_ u64, delegate &gr.AskPassDelegate) !gr.AskPassInfo {
+	assert delegate.id() == 77
+	return gr.AskPassInfo{id: 88, script_path: '/askpass', gpg_wrapper: gr.some_text('/gpg-wrapper'), socket_path: '/socket'}
+}
+fn poll_askpass(_ u64, _ u64) !gr.AskPassEventKind { return if case_id == 8 { .cancelled } else { .pending } }
+fn poll_process(_ u64, _ u64) !gr.ProcessPoll { process_polls++; return gr.ProcessPoll{kind: .complete, output: body_bytes('committed\n')} }
+
+fn api() gr.NativeApi {
+	return gr.NativeApi{release: release_host, execute: execute, metadata: metadata,
+		new_uuid: uuid, copy_file: copy_file, remove_file: remove_file, read_file: no_file,
+		spawn_process: spawn_process, write_process: write_process, flush_process: flush_process,
+		close_stdin: close_input, read_line: read_line, read_exact: read_exact,
+		wait_process: wait_process, close_process: release_process, kill_process: kill_process,
+		start_askpass: start_askpass, poll_askpass: poll_askpass, poll_process: poll_process,
+		close_askpass: release_session, release_delegate: release_delegate}
+}
+
+fn with_repository(id int) ! {
+	case_id = id
+	host := gr.new_host(1, api())
+	dotgit := '/repo/.git'
+	repo := gr.RealGitRepository.new(&dotgit, gr.Text{}, gr.some_text('git'), host)!
+	if id == 2 {
+		with_remote := repo.default_branch(true)!
+		without_remote := repo.default_branch(false)!
+		assert with_remote.value == 'upstream/trunk' && without_remote.value == 'trunk'
+	}
+	if id == 3 {
+		checkpoint := repo.create_archive_checkpoint()!
+		assert checkpoint.staged_sha == 'staged-commit'
+		assert checkpoint.unstaged_sha == 'unstaged-commit'
+		assert copy_count == 1 && remove_count == 1
+	}
+	if id == 4 {
+		result := repo.branches()!
+		assert result.error.value == 'bad branch scan'
+		assert result.branches.len == 1 && result.branches[0].ref_name == 'refs/heads/unborn'
+		assert result.branches[0].is_head
+	}
+	if id == 5 {
+		results := repo.load_revisions(['HEAD:file', 'no-such-ref', 'HEAD:directory'])!
+		assert results.len == 3 && results[0].present && results[0].value.bytestr() == 'abc'
+		assert !results[1].present && !results[2].present
+		assert writes == 6 && read_count == 3 && exact_count == 4
+	}
+	if id == 6 {
+		check_dynamic(&repo)
+	}
+	if id == 9 {
+		if _ := repo.create_archive_checkpoint() { panic('checkpoint should fail') }
+		assert copy_count == 2 && remove_count == 2
+	}
+	assert gr.host_count(&repo.host) == 1
+}
+
+fn check_askpass_errors() ! {
+	host := gr.new_host(3, api())
+	git := gr.GitBinary.new('git', '/repo', '/repo/.git', host, false)
+	for id in [8, 10] {
+		case_id = id
+		delegate := gr.new_askpass_delegate(git.host.clone(), 77)
+		if _ := git.run_remote_command(gr.with_askpass(delegate), &map[string]string{}, &['fetch'], &gr.CommandConfig{}) {
+			panic('expected cancellation or spawn failure')
+		}
+	}
+	assert process_polls == 1 // askpass cancellation wins before polling ready output
+	assert released_sessions == 3 && released_delegates == 3
+	assert released_processes == 2
+	assert gr.host_count(&git.host) == 1
+}
+
+fn detached_path_snapshot(text &string) !gr.RelPath {
+	path := gr.RepoPath.new(text)!
+	defer { drop_owned(path) }
+	return path.deref()
+}
+
+fn detached_path_arc(text &string) !arc.Arc[gr.RelPath] {
+	path := gr.RepoPath.new(text)!
+	defer { drop_owned(path) }
+	return path.as_ref()
+}
+
+fn check_dynamic(repo &gr.RealGitRepository) {
+	// Exercise a borrowed trait object and the translated generic default.
+	boxed := gr.GitRepository(repo)
+	remote_name := 'origin'
+	remote := gr.default_remote_url(&boxed, &remote_name)
+	assert remote.present && remote.value == 'https://example.test/repo'
+	assert boxed.git_binary_path().value == 'git'
+}
+
+fn check_resources() ! {
+	host := gr.new_host(2, api())
+	other := host.clone()
+	assert gr.host_count(&host) == 2
+	assert gr.hosts_share_allocation(&host, &other)
+	git := gr.GitBinary.new('git', '/repo', '/repo/.git', host.clone(), false)
+	command := git.build_command(&['diff', '--merge-base', 'docs/rewrite', '--'])
+	index := command.args.index('diff')
+	assert index >= 0 && command.args[index + 1] == '--no-ext-diff'
+	assert command.args.last() == '--'
+	assert 'core.fsmonitor=false' in command.args && 'core.hooksPath=/dev/null' in command.args
+	case_id = 1
+	output := git.run_remote_command(gr.no_askpass(), &{'GIT_SSH_COMMAND': 'custom-ssh -p 42', 'GIT_TERMINAL_PROMPT': '1', 'GIT_ASKPASS': '/bad'}, &['fetch', '--all'], &gr.CommandConfig{})!
+	assert output.stdout == 'fetched\n'
+	case_id = 7
+	delegate := gr.new_askpass_delegate(host.clone(), 77)
+	delegate_clone := delegate.clone()
+	assert delegate_clone.id() == 77
+	result := git.run_remote_command(gr.with_askpass(delegate), &map[string]string{}, &['commit', '-m', 'hello'], &gr.CommandConfig{})!
+	assert result.stdout == 'committed\n'
+	assert released_sessions == 1
+	assert released_delegates == 0 // the clone still owns the delegate
+}
+
+fn check_parsers() ! {
+	path_text := '././src/file.v///'
+	path := gr.RepoPath.new(&path_text)!
+	path_clone := path.clone()
+	assert path.as_unix_str() == 'src/file.v'
+	assert gr.path_count(&path) == 2 && gr.paths_share_allocation(&path, &path_clone)
+	path_snapshot := detached_path_snapshot(&path_text)!
+	retained := detached_path_arc(&path_text)!
+	assert path_snapshot.value == 'src/file.v'
+	assert retained.strong_count() == 1 && retained.get().value == 'src/file.v'
+	for invalid in ['a//b', 'a/./b', 'a/../b', '.', '..', '/root'] {
+		if _ := gr.RepoPath.new(&invalid) { panic('accepted invalid repository path: ${invalid}') }
+	}
+	standard := 'a/../b'
+	assert gr.RepoPath.from_std_path(&standard, .unix)!.as_unix_str() == 'b'
+	windows := 'C:folder\\file'
+	assert gr.RepoPath.from_std_path(&windows, .windows)!.as_unix_str() == 'C:folder/file'
+	nul := 'a\x00b'
+	assert gr.RepoPath.new(&nul)!.as_unix_str() == nul
+	assert gr.normalize_git_metadata_path('./a/../.git')! == './.git'
+	if _ := gr.normalize_git_metadata_path('/../x') { panic('accepted path above root') }
+	unicode_url := 'origin\u2003\u00a0https://example.test/repo (fetch) [filter]\norigin ignored (push)\n'
+	urls := gr.parse_remote_urls(&unicode_url)
+	assert urls['origin'] == 'https://example.test/repo'
+	query := '\u2003ABCDEF1\u00a0'
+	assert gr.commit_hash_search_query(&query).value == 'ABCDEF1'
+	invalid_query := 'abcxyz1'
+	assert !gr.commit_hash_search_query(&invalid_query).present
+	raw := 'worktree /main\r\nHEAD abcdef123\r\nbranch refs/heads/main\r\n\r\nworktree /wip\nHEAD 123456789\ndetached\n'
+	main_path := gr.some_text('/main')
+	trees := gr.parse_worktrees_from_str(&raw, &main_path)
+	assert trees.len == 2 && trees[0].is_main && trees[0].display_name() == 'main'
+	assert trees[1].display_name() == '1234567'
+	assert gr.main_worktree_index(&raw, &trees) or { -1 } == 0
+	dir_tree := gr.Worktree{path: 'C:\\work\\parent\\same\\.', sha: '123456789'}
+	anchor := gr.some_text('C:\\other\\same')
+	assert dir_tree.directory_name(&anchor, .windows) == 'parent'
+	branch_raw := '*\x00abcdef123\x00parent\x00refs/heads/main\x00refs/remotes/origin/main\x00[ahead 2, behind 3]\x001234\x00Ada\x00Subject\x00\n'
+	branches := gr.parse_branch_input(&branch_raw)!
+	assert branches.len == 1 && branches[0].name() == 'main'
+	upstream := branches[0].upstream or { panic('missing upstream') }
+	assert upstream.tracking.counts.ahead == 2 && upstream.tracking.counts.behind == 3
+	assert upstream.remote_name().value == 'origin' && upstream.branch_name().value == 'main'
+	sha_text := '0123456789012345678901234567890123456789'
+	sha := gr.Oid.from_str(&sha_text)!
+	commit_text := 'tree 000\nparent ${sha_text}\nauthor Ada <ada@example.test> 123 +0000\n\nSubject\n\nBody\n'
+	commit := gr.parse_cat_file_commit(sha, &commit_text)
+	assert commit.author_name == 'Ada' && commit.author_email == 'ada@example.test'
+	assert commit.commit_timestamp == 123 && commit.parents.len == 1
+	assert commit.subject == 'Subject' && commit.message == 'Subject\n\nBody'
+	graphs := gr.parse_initial_graph_output(&['${sha_text}\x00\x00HEAD -> main, tag: v1, grafted, replaced'])
+	assert graphs.len == 1
+	snapshot := graphs[0].snapshot()
+	assert snapshot.ref_names.len == 2 && snapshot.tag_names() == ['v1']
+	assert gr.delete_branch_flag(true, true) == '-Dr'
+	legacy_ssh := gr.some_text('plink')
+	ssh := gr.compose_batch_mode_ssh_command(&gr.Text{}, &gr.Text{}, &legacy_ssh)
+	assert !ssh.present
+	bytes := [u8(97), 0]
+	assert gr.is_binary_content(&bytes)
+}
+
+fn main() {
+	check_parsers() or { panic(err) }
+	check_resources() or { panic(err) }
+	assert released_hosts == 1 && released_delegates == 1 && released_sessions == 1
+	assert released_processes == 1 && closed_inputs == 1
+	check_askpass_errors() or { panic(err) }
+	for id in [2, 3, 4, 5, 6, 9] { with_repository(id) or { panic(err) } }
+	assert released_hosts == 8
+	assert released_processes == 3 && closed_inputs == 3 && killed_processes == 1
+	println('gitrepository: parsing, Unicode paths/URLs, owned snapshots, dynamic trait defaults, commands, checkpoint success/error cleanup, batched objects, askpass cancellation/spawn errors, Arc identity and exact native release counts passed')
+}

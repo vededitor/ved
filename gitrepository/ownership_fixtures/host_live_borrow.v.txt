@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import gitrepository as gr
+fn consume(value gr.Host) { _ = gr.host_count(&value) }
+fn main() {
+ host := gr.new_host(1, gr.NativeApi{})
+ borrowed := &host
+ consume(host) // expected ownership error
+ println(gr.host_count(borrowed))
+}

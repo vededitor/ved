@@ -1,0 +1,9 @@
+module main
+import projectcore
+fn consume(value projectcore.RemotelyCreatedModelGuard) { _ = &value }
+fn main() {
+ models := projectcore.new_models()
+ guard := models.retain([]projectcore.Native{}, []projectcore.Native{})
+ consume(guard)
+ consume(guard) // expected ownership error
+}

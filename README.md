@@ -1,6 +1,6 @@
 # Zed source files in V
 
-Ownership-checked V translations of the production code in **eighty Zed Rust source files: ranks 1–28, 30, 32, 34, 36, 38, 40, 42, 44–72, 74, 76, 80, 82, 84, 86, 88, 90–96, 98 and 100 by on-disk byte size**. The eighty source files are split into seventy-nine modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, `semantictokens`, `terminaltool`, `pythonlang`, `vimobject`, `openlistener`, `hyperlinks`, `contextserveroauth`, `cloudmodels`, `columnarselection`, `editorselection`, `gpuijournal`, `actionlog`, and `buffercodegen`. The sixth file, `ThreadView`, extends the existing `conversation` module.
+Ownership-checked V translations of the production code in **eighty-three Zed Rust source files: ranks 1–34, 36, 38, 40, 42, 44–72, 74, 76, 80, 82, 84, 86, 88, 90–96, 98 and 100 by on-disk byte size**. The eighty-three source files are split into eighty-two modules: `acpthread`, `conversation`, `workspace`, `lspstore`, `gitpanel`, `editorelement`, `agentpanel`, `gitstore`, `settingspage`, `outlinepanel`, `editorcore`, `gpuiwindow`, `nativeagent`, `acpv1`, `devcontainer`, `zedapp`, `agentthread`, `markdownview`, `projectsearch`, `workspacepane`, `acpv2`, `gitgraph`, `projectpanel`, `sidebar`, `multibuffer`, `worktree`, `settingsui`, `workspacepersistence`, `bedrock`, `zetaprompt`, `blockmap`, `languagebuffer`, `lspcommand`, `editorsplit`, `buffersearch`, `vimmotion`, `openaicompletion`, `vimhelix`, `macoswindow`, `threadmetadatastore`, `bufferdiff`, `contextmenu`, `gpuilist`, `displaymap`, `markdownpreview`, `hoverpopover`, `keymapeditor`, `migrator`, `collabpanel`, `zedfs`, `editprediction`, `terminalview`, `utilpaths`, `vimcommand`, `waylandclient`, `terminalpanel`, `randomizedelementtree`, `remoteservers`, `x11client`, `editfiletool`, `terminalelement`, `gpuiapp`, `collabrpc`, `gpuiplatform`, `debuggersession`, `editorgit`, `semantictokens`, `terminaltool`, `pythonlang`, `vimobject`, `openlistener`, `hyperlinks`, `contextserveroauth`, `cloudmodels`, `columnarselection`, `editorselection`, `gpuijournal`, `actionlog`, `buffercodegen`, `inlayhints`, `projectcore`, and `gitrepository`. The sixth file, `ThreadView`, extends the existing `conversation` module.
 
 [top50.txt](top50.txt) records the ranked Rust sources, including byte sizes, line counts, and the pinned source revision. The list has been extended to **100 entries** while retaining its original filename. Regenerate it with `python3 scripts/rank_rust_sources.py /path/to/zed --limit 100 > top50.txt`.
 
@@ -197,7 +197,13 @@ Ranks 69, 71 and 100 add three previously untranslated sources from the same pin
 
 Their production sections end at Rust lines **1,513**, **1,305** and **1,640** respectively. The trailing inline test modules and eight test-only helpers are excluded under the ranking policy. The function, macro, closure, derive and async mappings identify the translated implementations; original indexed comment ledgers are accompanied by adapted explanations in V. See the [journal source record](docs/journal_upstream.json), [action-log source record](docs/action_log_upstream.json), [buffer-codegen source record](docs/buffer_codegen_upstream.json), and [batch validation record](docs/ranks_69_71_100_validation.json).
 
-Run `python3 scripts/check_translation.py` to verify all eighty complete function inventories against the V declarations and check the indexed comment ledgers, including all **736 comments** from ranks 26, 28 and 30 and **696 comments** from ranks 23, 25 and 27. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. The opt-in qualified-function inventory also covers native unsafe/ABI callbacks without changing earlier source inventories. Test-only interface declarations do not contribute to production counts. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
+Rank 29 is [`crates/editor/src/inlays/inlay_hints.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/editor/src/inlays/inlay_hints.rs): **310,265 bytes and 7,424 lines**. The `inlayhints` module translates **39 production function bodies and 55 comments** through line **1,723**. It covers settings and modifier overrides, hint caching, refresh debouncing and cancellation, ordered async results, version checks, bias normalization and cross-server deduplication, hint acceptance, text edits and hover/link/command decisions. Native editor, CRDT, LSP, timers and GPUI services have typed adapters. See [provenance](docs/inlay_hints_upstream.json), [function map](docs/inlay_hints_translation_map.json), and [adapter guide](docs/inlay_hints_adapters.md).
+
+Rank 31 is [`crates/project/src/project.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/project/src/project.rs): **265,745 bytes and 7,524 lines**. The `projectcore` module translates **342 production function bodies, four interface declarations and 244 comments** through line **7,483**, excluding **12 test-support helpers**. It includes local, remote and collaborative project construction, store routing, worktree and path decisions, collaborator and buffer ordering, file transfers, completion metadata, debugger hover/inline values, and release/retention behavior. Native models use explicit owned leases with Arc/Weak sharing; mutable state uses exclusive borrows. Missing sibling stores, transport, filesystem, syntax/Unicode primitives and GPUI services have typed contracts. See [provenance](docs/project_core_upstream.json), [function map](docs/project_core_translation_map.json), and [adapter guide](docs/project_core_adapters.md).
+
+Rank 33 is [`crates/git/src/repository.rs` at the pinned revision](https://github.com/zed-industries/zed/blob/1ee5d079e0c70319134f3579db345be210b808bb/crates/git/src/repository.rs): **249,671 bytes and 7,183 lines**. The `gitrepository` module translates **152 production function bodies, 62 trait declarations and 222 comments** through line **4,275**, excluding **two test-support helpers**. It covers repository/worktree discovery, command and environment construction, trust and credential prompting rules, branch/remote/status parsing, index and checkpoint operations, graph/history streams and batched commit reads. Shared paths and host handles use Arc ownership; process, channel, task and askpass handles have explicit cleanup. Process/filesystem/executor and sibling Git primitives are injected dependencies. See [provenance](docs/git_repository_upstream.json), [function map](docs/git_repository_translation_map.json), and [adapter guide](docs/git_repository_adapters.md).
+
+Run `python3 scripts/check_translation.py` to verify all eighty-three complete function inventories against the V declarations and check the indexed comment ledgers, including all **736 comments** from ranks 26, 28 and 30 and **696 comments** from ranks 23, 25 and 27. The checker distinguishes Rust trait signatures from function bodies, including semicolons inside array return types, and excludes standalone `test-support` feature helpers and functions inside embedded test modules. The opt-in qualified-function inventory also covers native unsafe/ABI callbacks without changing earlier source inventories. Test-only interface declarations do not contribute to production counts. For the settings catalogue, `python3 scripts/check_page_data.py /path/to/zed/crates/settings_ui/src/page_data.rs .` also compares the actual V settings, dynamic field groups, headers, links, metadata, and callback mappings with the pinned Rust source. These are source coverage checks, not behavioral test suites.
 
 
 ## Build
@@ -225,6 +231,50 @@ bash scripts/sanitize_ranks_69_71_100.sh
 ```
 
 The foreground journal retains bounded event collection, poll summaries, explicit frame boundaries and shared ring ownership. The action log retains buffer tracking, review/reject/undo decisions and edit rebasing. Buffer code generation retains alternative selection, request construction, streaming completion state, edits and transactions. Native editor, scheduler, filesystem, clock and provider operations use the typed contracts in the [journal adapter guide](docs/journal_adapters.md), [action-log adapter guide](docs/action_log_adapters.md) and [buffer-codegen adapter guide](docs/buffer_codegen_adapters.md).
+
+### Ranks 29, 31 and 33
+
+These three files were the next untranslated entries in `top50.txt` at the
+start of this batch. Ranks **69, 71 and 100** were explicitly skipped by this
+batch; their independently added upstream ports are preserved. The translations use the unmodified V compiler at
+[`1d0a334`](https://github.com/vlang/v/commit/1d0a3348e75283bc7075de89fc8ea617294266e8)
+and its [ownership rules](https://github.com/vlang/v/blob/1d0a3348e75283bc7075de89fc8ea617294266e8/doc/ownership.md).
+The [toolchain record](docs/ranks_29_31_33_toolchain.json) pins the compiler,
+bootstrap sources and flags. All production declarations, including those unused
+by examples, are built with `-ownership -gc none -no-skip-unused -shared`.
+
+```sh
+export V_COMPILER=/absolute/path/to/v/v_ownership
+bash scripts/build_ranks_29_31_33.sh
+python3 scripts/audit_ranks_29_31_33.py /path/to/pinned/zed
+python3 scripts/check_translation.py
+python3 scripts/check_inlay_hints_ownership.py
+python3 scripts/check_project_core_ownership.py
+python3 scripts/check_git_repository_ownership.py
+```
+
+The exact-source audit covers **533 production function bodies, 66 interface
+declarations, 521 comment entries and 14 excluded test helpers**, as well as the
+source's macros, closures, derives and async blocks. Original comments remain in
+indexed ledgers; adapted explanations sit beside the V implementation. Source
+coverage is checked separately from behavior and ownership. The
+[validation record](docs/ranks_29_31_33_validation.json) records the commands and
+results, and the [CI workflow](.github/workflows/ownership-ranks-29-31-33.yml)
+repeats those checks with pinned sources.
+
+The modules compile independently with typed placeholders for native services
+and other untranslated modules. The validation fixtures supply deterministic
+adapters; they do not instantiate a complete native Zed application. The adapter
+guides specify ownership, scheduling, cancellation and error contracts required
+when connecting those dependencies.
+
+The path helper checks run **307 cases**, including the pinned Unix and Windows
+path tables, relative-path normalization, invalid UTF-8 and embedded NUL. The
+debugger checks cover hover selection, Unicode predicates, scope tracking and
+deduplication. Current compiler gaps are recorded separately from enforced
+ownership errors: public getters use owned snapshots where returned references
+cannot be checked reliably, and native resource boundaries use explicit,
+idempotent cleanup where automatic cleanup was observed to be missing.
 
 ### Ranks 91, 93 and 95
 

@@ -1,0 +1,8 @@
+module main
+import inlayhints as ih
+fn consume(e ih.Editor) { println(e.inlay_hints_enabled()) }
+fn main() {
+ e := ih.new_editor(1, ih.new_host(0, ih.NativeApi{}), ih.InlayHintSettings{})
+ consume(e)
+ println(e.inlay_hints_enabled()) // expected ownership error
+}

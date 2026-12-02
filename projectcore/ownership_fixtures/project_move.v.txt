@@ -1,0 +1,9 @@
+module main
+import projectcore
+fn consume(value projectcore.Project) { _ = &value }
+fn main() {
+ host := projectcore.new_host(1, projectcore.NativeApi{})
+ project := projectcore.Project.local(host, projectcore.ProjectOptions{}) or { return }
+ consume(project)
+ println(project.is_shared()) // expected ownership error
+}

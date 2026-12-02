@@ -1,0 +1,9 @@
+module main
+import projectcore
+fn consume(value projectcore.Native) { _ = &value }
+fn main() {
+ host := projectcore.new_host(1, projectcore.NativeApi{})
+ owner := host.native(2)
+ consume(owner)
+ println(owner.id) // expected ownership error
+}

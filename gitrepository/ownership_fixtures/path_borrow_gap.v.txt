@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Compile-only probe of the rejected method-return reference design. Never run.
+module main
+import sync.arc
+struct PathData { value string }
+struct PathOwner implements Drop { core arc.Arc[PathData] }
+fn (mut path PathOwner) drop() { path.core.drop() }
+fn (path &'a PathOwner) view['a]() &'a PathData { return path.core.get() }
+fn consume(path PathOwner) { _ = path.core.strong_count() }
+fn main() {
+ path := PathOwner{core: arc.new(PathData{value: 'src/file.v'.to_owned()})}
+ borrowed := path.view()
+ consume(path) // compiler gap probe: the returned borrow should prevent this move
+ println(borrowed.value)
+}

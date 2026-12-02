@@ -1,0 +1,118 @@
+{
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/15c33ed5893e/zed.v|@vlib|@vmodules"
+  ],
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "source_sha256": "13e846889925fba178cb3436f9aaf070a0493a90a71c04a1a287b87e36e10ffd",
+    "output": "gitrepository: parsing, Unicode paths/URLs, owned snapshots, dynamic trait defaults, commands, checkpoint success/error cleanup, batched objects, askpass cancellation/spawn errors, Arc identity and exact native release counts passed"
+  },
+  "negative_fixtures": [
+    {
+      "fixture": "gitrepository/ownership_fixtures/host_move.v.txt",
+      "rejected": true,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "source_sha256": "8ebee56eca05c9d9f90ccf1b6effe8fa27ca704c1d61dbef2d174771b191d28f",
+      "log_sha256": "4f7b96642dd2a7903fe425841f16ff1953a63fde9303e4031112f004c49266e7"
+    },
+    {
+      "fixture": "gitrepository/ownership_fixtures/path_move.v.txt",
+      "rejected": true,
+      "expected_line": 9,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "source_sha256": "e9a9481576982cee2da293b2a6d94284f593564ede434a2f850761e41500f481",
+      "log_sha256": "66625e0283dd68b4c96981b5bbb24fc4b08656f48650a2e64e0979664c2b8663"
+    },
+    {
+      "fixture": "gitrepository/ownership_fixtures/command_move.v.txt",
+      "rejected": true,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "source_sha256": "9902d3ea31386867c21fab3437b4ed67b3ecf61b54ddaaf4b25fc2c580b59615",
+      "log_sha256": "947dfd38caa838f57c9693f10fd6076ba691e44dae975cbabb4d996d51b04d7c"
+    },
+    {
+      "fixture": "gitrepository/ownership_fixtures/git_binary_move.v.txt",
+      "rejected": true,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "source_sha256": "ca8c2d0cab414993374f2c364a3b659894020a39b3b95979a6f7efa78b50721d",
+      "log_sha256": "08c17e9b4861a015a80d3ab71a8b15298782add02969b24278afa95f8d8bc54d"
+    },
+    {
+      "fixture": "gitrepository/ownership_fixtures/commit_request_move.v.txt",
+      "rejected": true,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "source_sha256": "30b43ee5659151a1fe47f776e86b205bd3f8f60d206e4ae07d55f3f9a1c276a6",
+      "log_sha256": "3ebb01925b23aa05493cdb38b9b134808402ab3928f810c49627891c6e11ff80"
+    },
+    {
+      "fixture": "gitrepository/ownership_fixtures/askpass_move.v.txt",
+      "rejected": true,
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "source_sha256": "c6c1fc8e8c4eff2d9dc960416ecbd3b0a8aa60e09c8af02a1c5749daaf79c26b",
+      "log_sha256": "d63a5db5b25992834a623b83cd1fab70439bf5c20bd8a1dbeeaff4cb998cd826"
+    },
+    {
+      "fixture": "gitrepository/ownership_fixtures/path_snapshot_move.v.txt",
+      "rejected": true,
+      "expected_line": 10,
+      "expected_diagnostic": "use of moved value",
+      "exit_code": 1,
+      "source_sha256": "4e2648c19a01d2336a14197f71910eb12416c71e170f228218eafb5393d0cd9b",
+      "log_sha256": "fa37c4a4fbb80fa0098cd3681444788abf23b120b63e0632bbd232dfd45f8cdc"
+    },
+    {
+      "fixture": "gitrepository/ownership_fixtures/path_cursor_borrow.v.txt",
+      "rejected": true,
+      "expected_line": 9,
+      "expected_diagnostic": "cannot move .*borrowed",
+      "exit_code": 1,
+      "source_sha256": "d962d03298c292b548d8c3f1a329a2c94a2b6c1197ed035f556bf57252fc6d5f",
+      "log_sha256": "7a4cb1e54feb46799c93792e636a966c188525e2a41d3f98559fe1f9ebabba75"
+    },
+    {
+      "fixture": "gitrepository/ownership_fixtures/host_live_borrow.v.txt",
+      "rejected": true,
+      "expected_line": 8,
+      "expected_diagnostic": "cannot move .*borrowed",
+      "exit_code": 1,
+      "source_sha256": "a0d4cba1262b15acbb5b100ab16589cc00a8f2fe0c6b02d5360f011a23834052",
+      "log_sha256": "7db4369ae0d9cf438b61bc8b652b4c7522d44280762cd34b4b402cf5912b0dae"
+    }
+  ],
+  "compiler_reference_probes": [
+    {
+      "fixture": "gitrepository/ownership_fixtures/path_borrow_gap.v.txt",
+      "status": "accepted_compiler_gap",
+      "exit_code": 0,
+      "executed": false,
+      "source_sha256": "c1332a30f8b3cc1cc8a189f794e8adad15c9d584c7437b073b9c1e66ebf49e6d",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public_api": "RepoPath.deref returns an owned immutable snapshot; as_ref returns an owning Arc clone."
+    }
+  ],
+  "scope": "Actual translated data/handles, exact Arc/native release counts, batched object reads, Unicode/relative-path parsing, dynamic GitRepository dispatch and native command decisions."
+}

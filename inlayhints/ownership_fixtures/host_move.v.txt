@@ -1,0 +1,8 @@
+module main
+import inlayhints as ih
+fn consume(h ih.Host) { println(h.strong_count()) }
+fn main() {
+ h := ih.new_host(0, ih.NativeApi{})
+ consume(h)
+ println(h.strong_count()) // expected ownership error
+}

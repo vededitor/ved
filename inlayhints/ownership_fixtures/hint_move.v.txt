@@ -1,0 +1,8 @@
+module main
+import inlayhints as ih
+fn consume(h ih.InlayHint) { println(h.text()) }
+fn main() {
+ h := ih.InlayHint{label: 'owned'.to_owned()}
+ consume(h)
+ println(h.text()) // expected ownership error
+}

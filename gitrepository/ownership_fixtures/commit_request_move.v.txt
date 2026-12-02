@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import gitrepository as gr
+fn consume(value gr.CommitDataRequest) { println(value.response_id) }
+fn main() {
+ request := gr.CommitDataRequest{response_id: 7}
+ consume(request)
+ println(request.response_id) // expected ownership error
+}

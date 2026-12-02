@@ -1,0 +1,12 @@
+module inlayhints
+fn unchecked_command_view(e &Editor) ?&HoveredInlayHintCommand {
+ if e.cache.hovered_command.len==0 { return none }
+ return &e.cache.hovered_command[0]
+}
+fn consume_editor(e Editor) { println(e.inlay_hints_enabled()) }
+fn ownership_probe() {
+ e := new_editor(1, new_host(0, NativeApi{}), InlayHintSettings{})
+ command := unchecked_command_view(&e) or { return }
+ consume_editor(e) // accepted compiler gap
+ println(command.buffer_id)
+}

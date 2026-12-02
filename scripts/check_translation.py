@@ -346,6 +346,18 @@ def check_ranked_comments_and_macros(module, prefix, source_name, comment_count,
         if item['status']!='excluded_test' and not item.get('v_symbols'):
             print(f"{module}: production function lacks a V mapping at {item['source_line']}");return False
     macros=mapping.get('macros',[])
+    # A complete source-site ledger also records macros in excluded test-only
+    # helpers. They must not be mistaken for production implementations, and
+    # an exclusion is valid only inside a source-inventoried test helper.
+    excluded_macros=[macro for macro in macros if macro.get('status')=='excluded_test']
+    for macro in excluded_macros:
+        line=macro.get('source_line',0)
+        if macro.get('v_symbols') or not any(
+            function.get('test_only') and function['source_line']<=line<=function['end_line']
+            for function in inventory['functions']
+        ):
+            print(f'{module}: invalid test-only macro exclusion at {line}');return False
+    macros=[macro for macro in macros if macro.get('status')!='excluded_test']
     found=declarations(module)
     if len(macros)<minimum_macros or any(not macro.get('v_symbols') for macro in macros):
         print(f'{module}: missing production macro mappings');return False
@@ -536,5 +548,11 @@ if __name__=='__main__':
         check_parallel_port_comments('actionlog','action_log',56,1305,1),
         check('buffercodegen','buffer_codegen_translation_map.json','buffer_codegen_source_inventory.json',expected_production_count=43),
         check_parallel_port_comments('buffercodegen','buffer_codegen',26,1640,2),
+        check('inlayhints','inlay_hints_translation_map.json','inlay_hints_source_inventory.json',expected_production_count=39),
+        check_ranked_comments_and_macros('inlayhints','inlay_hints','inlay_hints.rs',55,1723),
+        check('projectcore','project_core_translation_map.json','project_core_source_inventory.json',expected_production_count=346),
+        check_ranked_comments_and_macros('projectcore','project_core','project.rs',244,7483),
+        check('gitrepository','git_repository_translation_map.json','git_repository_source_inventory.json',expected_production_count=214),
+        check_ranked_comments_and_macros('gitrepository','git_repository','repository.rs',222,4275),
     ]
     sys.exit(0 if all(results) else 1)

@@ -1,0 +1,3665 @@
+{
+  "source": "crates/project/src/project.rs",
+  "comments": [
+    {
+      "source_line": 211,
+      "text": "/// Semantics-aware entity that is relevant to one or more [`Worktree`] with the files.",
+      "marker": "project.rs:L211:C001",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.local"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L211:C001",
+      "translated_comment": "Semantics-aware entity that is relevant to one or more Worktree with the files."
+    },
+    {
+      "source_line": 212,
+      "text": "/// `Project` is responsible for tasks, LSP and collab queries, synchronizing worktree states accordingly.",
+      "marker": "project.rs:L212:C002",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.local"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L212:C002",
+      "translated_comment": "Project is responsible for tasks, LSP and collab queries, synchronizing worktree states accordingly."
+    },
+    {
+      "source_line": 213,
+      "text": "/// Maps [`Worktree`] entries with its own logic using [`ProjectEntryId`] and [`ProjectPath`] structs.",
+      "marker": "project.rs:L213:C003",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.local"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L213:C003",
+      "translated_comment": "Maps Worktree entries with its own logic using entry ID and ProjectPath structs."
+    },
+    {
+      "source_line": 214,
+      "text": "///",
+      "marker": "project.rs:L214:C004",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.local"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L214:C004",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 215,
+      "text": "/// Can be either local (for the project opened on the same host) or remote.(for collab projects, browsed by multiple remote users).",
+      "marker": "project.rs:L215:C005",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.local"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L215:C005",
+      "translated_comment": "Can be either local (for the project opened on the same host) or remote.(for collab projects, browsed by multiple remote users)."
+    },
+    {
+      "source_line": 231,
+      "text": "// todo lw explain the client_state x remote_client matrix, its super confusing",
+      "marker": "project.rs:L231:C006",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.local"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L231:C006",
+      "translated_comment": "todo lw explain the client_state x remote_client matrix, its super confusing"
+    },
+    {
+      "source_line": 263,
+      "text": "// Set when we receive the State message",
+      "marker": "project.rs:L263:C007",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "RemotelyCreatedModelGuard.drop"
+      ],
+      "translated_v_file": "projectcore/native.v",
+      "translated_marker": "project.rs adapted L263:C007",
+      "translated_comment": "Set when we receive the State message"
+    },
+    {
+      "source_line": 299,
+      "text": "/// Message ordered with respect to buffer operations",
+      "marker": "project.rs:L299:C008",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.send_buffer_ordered_messages"
+      ],
+      "translated_v_file": "projectcore/buffers.v",
+      "translated_marker": "project.rs adapted L299:C008",
+      "translated_comment": "Message ordered with respect to buffer operations"
+    },
+    {
+      "source_line": 316,
+      "text": "/// Single-player mode.",
+      "marker": "project.rs:L316:C009",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.send_buffer_ordered_messages"
+      ],
+      "translated_v_file": "projectcore/buffers.v",
+      "translated_marker": "project.rs adapted L316:C009",
+      "translated_comment": "Single-player mode."
+    },
+    {
+      "source_line": 318,
+      "text": "/// Multi-player mode but still a local project.",
+      "marker": "project.rs:L318:C010",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.send_buffer_ordered_messages"
+      ],
+      "translated_v_file": "projectcore/buffers.v",
+      "translated_marker": "project.rs adapted L318:C010",
+      "translated_comment": "Multi-player mode but still a local project."
+    },
+    {
+      "source_line": 320,
+      "text": "/// Multi-player mode but working on a remote project.",
+      "marker": "project.rs:L320:C011",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.send_buffer_ordered_messages"
+      ],
+      "translated_v_file": "projectcore/buffers.v",
+      "translated_marker": "project.rs adapted L320:C011",
+      "translated_comment": "Multi-player mode but working on a remote project."
+    },
+    {
+      "source_line": 330,
+      "text": "/// A link to display in a toast notification, useful to point to documentation.",
+      "marker": "project.rs:L330:C012",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.send_buffer_ordered_messages"
+      ],
+      "translated_v_file": "projectcore/buffers.v",
+      "translated_marker": "project.rs adapted L330:C012",
+      "translated_comment": "A link to display in a toast notification, useful to point to documentation."
+    },
+    {
+      "source_line": 344,
+      "text": "// [`lsp::notification::DidOpenTextDocument`] was sent to this server using the buffer data.",
+      "marker": "project.rs:L344:C013",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.emit"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L344:C013",
+      "translated_comment": "[`lsp::notification::DidOpenTextDocument`] was sent to this server using the buffer data."
+    },
+    {
+      "source_line": 345,
+      "text": "// Zed's buffer-related data is updated accordingly.",
+      "marker": "project.rs:L345:C014",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.emit"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L345:C014",
+      "translated_comment": "Zed's buffer-related data is updated accordingly."
+    },
+    {
+      "source_line": 361,
+      "text": "/// Optional link to display as a button in the toast.",
+      "marker": "project.rs:L361:C015",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.emit"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L361:C015",
+      "translated_comment": "Optional link to display as a button in the toast."
+    },
+    {
+      "source_line": 441,
+      "text": "/// The remote server's `~/.agents/skills` changed.",
+      "marker": "project.rs:L441:C016",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.emit"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L441:C016",
+      "translated_comment": "The remote server's `~/.agents/skills` changed."
+    },
+    {
+      "source_line": 506,
+      "text": "// LSP",
+      "marker": "project.rs:L506:C017",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "InlayId.id"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L506:C017",
+      "translated_comment": "LSP"
+    },
+    {
+      "source_line": 541,
+      "text": "/// The user's intent behind a given completion confirmation.",
+      "marker": "project.rs:L541:C018",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "CompletionIntent.is_complete"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L541:C018",
+      "translated_comment": "The user's intent behind a given completion confirmation."
+    },
+    {
+      "source_line": 544,
+      "text": "/// The user intends to 'commit' this result, if possible.",
+      "marker": "project.rs:L544:C019",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "CompletionIntent.is_complete"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L544:C019",
+      "translated_comment": "The user intends to 'commit' this result, if possible."
+    },
+    {
+      "source_line": 545,
+      "text": "/// Completion confirmations should run side effects.",
+      "marker": "project.rs:L545:C020",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "CompletionIntent.is_complete"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L545:C020",
+      "translated_comment": "Completion confirmations should run side effects."
+    },
+    {
+      "source_line": 546,
+      "text": "///",
+      "marker": "project.rs:L546:C021",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "CompletionIntent.is_complete"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L546:C021",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 547,
+      "text": "/// For LSP completions, will respect the setting `completions.lsp_insert_mode`.",
+      "marker": "project.rs:L547:C022",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "CompletionIntent.is_complete"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L547:C022",
+      "translated_comment": "For LSP completions, will respect the setting `completions.lsp_insert_mode`."
+    },
+    {
+      "source_line": 549,
+      "text": "/// Similar to [Self::Complete], but behaves like `lsp_insert_mode` is set to `insert`.",
+      "marker": "project.rs:L549:C023",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "CompletionIntent.is_complete"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L549:C023",
+      "translated_comment": "Similar to [Complete], but behaves like `lsp_insert_mode` is set to `insert`."
+    },
+    {
+      "source_line": 551,
+      "text": "/// Similar to [Self::Complete], but behaves like `lsp_insert_mode` is set to `replace`.",
+      "marker": "project.rs:L551:C024",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "CompletionIntent.is_complete"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L551:C024",
+      "translated_comment": "Similar to [Complete], but behaves like `lsp_insert_mode` is set to `replace`."
+    },
+    {
+      "source_line": 553,
+      "text": "/// The user intends to continue 'composing' this completion.",
+      "marker": "project.rs:L553:C025",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "CompletionIntent.is_complete"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L553:C025",
+      "translated_comment": "The user intends to continue 'composing' this completion."
+    },
+    {
+      "source_line": 554,
+      "text": "/// Completion confirmations should not run side effects and",
+      "marker": "project.rs:L554:C026",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "CompletionIntent.is_complete"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L554:C026",
+      "translated_comment": "Completion confirmations should not run side effects and"
+    },
+    {
+      "source_line": 555,
+      "text": "/// let the user continue composing their action.",
+      "marker": "project.rs:L555:C027",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "CompletionIntent.is_complete"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L555:C027",
+      "translated_comment": "let the user continue composing their action."
+    },
+    {
+      "source_line": 569,
+      "text": "/// Describes a visual group for a completion item in the menu.",
+      "marker": "project.rs:L569:C028",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "CompletionSource.server_id"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L569:C028",
+      "translated_comment": "Describes a visual group for a completion item in the menu."
+    },
+    {
+      "source_line": 570,
+      "text": "/// When the group changes between consecutive completions, the menu inserts a divider.",
+      "marker": "project.rs:L570:C029",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "CompletionSource.server_id"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L570:C029",
+      "translated_comment": "When the group changes between consecutive completions, the menu inserts a divider."
+    },
+    {
+      "source_line": 571,
+      "text": "/// If a label is provided, a non-selectable header row is also rendered.",
+      "marker": "project.rs:L571:C030",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L571:C030",
+      "translated_comment": "If a label is provided, a non-selectable header row is also rendered."
+    },
+    {
+      "source_line": 574,
+      "text": "/// Identity of this group, used to detect transitions between consecutive items.",
+      "marker": "project.rs:L574:C031",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L574:C031",
+      "translated_comment": "Identity of this group, used to detect transitions between consecutive items."
+    },
+    {
+      "source_line": 576,
+      "text": "/// When set, a non-selectable header with this text is rendered below the divider.",
+      "marker": "project.rs:L576:C032",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L576:C032",
+      "translated_comment": "When set, a non-selectable header with this text is rendered below the divider."
+    },
+    {
+      "source_line": 580,
+      "text": "/// Similar to `CoreCompletion`, but with extra metadata attached.",
+      "marker": "project.rs:L580:C033",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L580:C033",
+      "translated_comment": "Similar to `CoreCompletion`, but with extra metadata attached."
+    },
+    {
+      "source_line": 583,
+      "text": "/// The range of text that will be replaced by this completion.",
+      "marker": "project.rs:L583:C034",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L583:C034",
+      "translated_comment": "The range of text that will be replaced by this completion."
+    },
+    {
+      "source_line": 585,
+      "text": "/// The new text that will be inserted.",
+      "marker": "project.rs:L585:C035",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L585:C035",
+      "translated_comment": "The new text that will be inserted."
+    },
+    {
+      "source_line": 587,
+      "text": "/// A label for this completion that is shown in the menu.",
+      "marker": "project.rs:L587:C036",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L587:C036",
+      "translated_comment": "A label for this completion that is shown in the menu."
+    },
+    {
+      "source_line": 589,
+      "text": "/// The documentation for this completion.",
+      "marker": "project.rs:L589:C037",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L589:C037",
+      "translated_comment": "The documentation for this completion."
+    },
+    {
+      "source_line": 591,
+      "text": "/// Completion data source which it was constructed from.",
+      "marker": "project.rs:L591:C038",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L591:C038",
+      "translated_comment": "Completion data source which it was constructed from."
+    },
+    {
+      "source_line": 593,
+      "text": "/// A path to an icon for this completion that is shown in the menu.",
+      "marker": "project.rs:L593:C039",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L593:C039",
+      "translated_comment": "A path to an icon for this completion that is shown in the menu."
+    },
+    {
+      "source_line": 595,
+      "text": "/// An optional color to tint this completion's icon with in the menu.",
+      "marker": "project.rs:L595:C040",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L595:C040",
+      "translated_comment": "An optional color to tint this completion's icon with in the menu."
+    },
+    {
+      "source_line": 596,
+      "text": "/// When `None`, the menu's default muted color is used.",
+      "marker": "project.rs:L596:C041",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L596:C041",
+      "translated_comment": "When an absent value, the menu's default muted color is used."
+    },
+    {
+      "source_line": 598,
+      "text": "/// Text starting here and ending at the cursor will be used as the query for filtering this completion.",
+      "marker": "project.rs:L598:C042",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L598:C042",
+      "translated_comment": "Text starting here and ending at the cursor will be used as the query for filtering this completion."
+    },
+    {
+      "source_line": 599,
+      "text": "///",
+      "marker": "project.rs:L599:C043",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L599:C043",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 600,
+      "text": "/// If None, the start of the surrounding word is used.",
+      "marker": "project.rs:L600:C044",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L600:C044",
+      "translated_comment": "If None, the start of the surrounding word is used."
+    },
+    {
+      "source_line": 602,
+      "text": "/// Key used for de-duplicating snippets. If None, always considered unique.",
+      "marker": "project.rs:L602:C045",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L602:C045",
+      "translated_comment": "Key used for de-duplicating snippets. If None, always considered unique."
+    },
+    {
+      "source_line": 604,
+      "text": "/// Whether to adjust indentation (the default) or not.",
+      "marker": "project.rs:L604:C046",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L604:C046",
+      "translated_comment": "Whether to adjust indentation (the default) or not."
+    },
+    {
+      "source_line": 606,
+      "text": "/// An optional callback to invoke when this completion is confirmed.",
+      "marker": "project.rs:L606:C047",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L606:C047",
+      "translated_comment": "An optional callback to invoke when this completion is confirmed."
+    },
+    {
+      "source_line": 607,
+      "text": "/// Returns whether new completions should be retriggered after the current one.",
+      "marker": "project.rs:L607:C048",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L607:C048",
+      "translated_comment": "Returns whether new completions should be retriggered after the current one."
+    },
+    {
+      "source_line": 608,
+      "text": "/// If `true` is returned, the editor will show a new completion menu after this completion is confirmed.",
+      "marker": "project.rs:L608:C049",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L608:C049",
+      "translated_comment": "If `true` is returned, the editor will show a new completion menu after this completion is confirmed."
+    },
+    {
+      "source_line": 609,
+      "text": "/// if no confirmation is provided or `false` is returned, the completion will be committed.",
+      "marker": "project.rs:L609:C050",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L609:C050",
+      "translated_comment": "if no confirmation is provided or `false` is returned, the completion will be committed."
+    },
+    {
+      "source_line": 611,
+      "text": "/// An optional group for this completion. When the group changes between consecutive",
+      "marker": "project.rs:L611:C051",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L611:C051",
+      "translated_comment": "An optional group for this completion. When the group changes between consecutive"
+    },
+    {
+      "source_line": 612,
+      "text": "/// items, the completion menu inserts a divider. If the group also carries a label,",
+      "marker": "project.rs:L612:C052",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L612:C052",
+      "translated_comment": "items, the completion menu inserts a divider. If the group also carries a label,"
+    },
+    {
+      "source_line": 613,
+      "text": "/// a non-selectable header row is rendered below the divider.",
+      "marker": "project.rs:L613:C053",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L613:C053",
+      "translated_comment": "a non-selectable header row is rendered below the divider."
+    },
+    {
+      "source_line": 620,
+      "text": "/// The alternate `insert` range, if provided by the LSP server.",
+      "marker": "project.rs:L620:C054",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L620:C054",
+      "translated_comment": "The alternate `insert` range, if provided by the LSP server."
+    },
+    {
+      "source_line": 622,
+      "text": "/// The id of the language server that produced this completion.",
+      "marker": "project.rs:L622:C055",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L622:C055",
+      "translated_comment": "The id of the language server that produced this completion."
+    },
+    {
+      "source_line": 624,
+      "text": "/// The raw completion provided by the language server.",
+      "marker": "project.rs:L624:C056",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L624:C056",
+      "translated_comment": "The raw completion provided by the language server."
+    },
+    {
+      "source_line": 626,
+      "text": "/// A set of defaults for this completion item.",
+      "marker": "project.rs:L626:C057",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L626:C057",
+      "translated_comment": "A set of defaults for this completion item."
+    },
+    {
+      "source_line": 628,
+      "text": "/// Whether this completion has been resolved, to ensure it happens once per completion.",
+      "marker": "project.rs:L628:C058",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L628:C058",
+      "translated_comment": "Whether this completion has been resolved, to ensure it happens once per completion."
+    },
+    {
+      "source_line": 632,
+      "text": "/// The sort text for this completion.",
+      "marker": "project.rs:L632:C059",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.fmt"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L632:C059",
+      "translated_comment": "The sort text for this completion."
+    },
+    {
+      "source_line": 748,
+      "text": "/// Response from a source of completions.",
+      "marker": "project.rs:L748:C060",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "CompletionDisplayOptions.merge"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L748:C060",
+      "translated_comment": "Response from a source of completions."
+    },
+    {
+      "source_line": 752,
+      "text": "/// When false, indicates that the list is complete and does not need to be re-queried if it",
+      "marker": "project.rs:L752:C061",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "CompletionDisplayOptions.merge"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L752:C061",
+      "translated_comment": "When false, indicates that the list is complete and does not need to be re-queried if it"
+    },
+    {
+      "source_line": 753,
+      "text": "/// can be filtered instead.",
+      "marker": "project.rs:L753:C062",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "CompletionDisplayOptions.merge"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L753:C062",
+      "translated_comment": "can be filtered instead."
+    },
+    {
+      "source_line": 768,
+      "text": "/// Response from language server completion request.",
+      "marker": "project.rs:L768:C063",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspAction.title"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L768:C063",
+      "translated_comment": "Response from language server completion request."
+    },
+    {
+      "source_line": 772,
+      "text": "/// When false, indicates that the list is complete and does not need to be re-queried if it",
+      "marker": "project.rs:L772:C064",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspAction.title"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L772:C064",
+      "translated_comment": "When false, indicates that the list is complete and does not need to be re-queried if it"
+    },
+    {
+      "source_line": 773,
+      "text": "/// can be filtered instead.",
+      "marker": "project.rs:L773:C065",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspAction.title"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L773:C065",
+      "translated_comment": "can be filtered instead."
+    },
+    {
+      "source_line": 777,
+      "text": "/// A generic completion that can come from different sources.",
+      "marker": "project.rs:L777:C066",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspAction.title"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L777:C066",
+      "translated_comment": "A generic completion that can come from different sources."
+    },
+    {
+      "source_line": 785,
+      "text": "/// A code action provided by a language server.",
+      "marker": "project.rs:L785:C067",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspAction.title"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L785:C067",
+      "translated_comment": "A code action provided by a language server."
+    },
+    {
+      "source_line": 788,
+      "text": "/// The id of the language server that produced this code action.",
+      "marker": "project.rs:L788:C068",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspAction.title"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L788:C068",
+      "translated_comment": "The id of the language server that produced this code action."
+    },
+    {
+      "source_line": 790,
+      "text": "/// The range of the buffer where this code action is applicable.",
+      "marker": "project.rs:L790:C069",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspAction.title"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L790:C069",
+      "translated_comment": "The range of the buffer where this code action is applicable."
+    },
+    {
+      "source_line": 792,
+      "text": "/// The raw code action provided by the language server.",
+      "marker": "project.rs:L792:C070",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspAction.title"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L792:C070",
+      "translated_comment": "The raw code action provided by the language server."
+    },
+    {
+      "source_line": 793,
+      "text": "/// Can be either an action or a command.",
+      "marker": "project.rs:L793:C071",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspAction.title"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L793:C071",
+      "translated_comment": "Can be either an action or a command."
+    },
+    {
+      "source_line": 795,
+      "text": "/// Whether the action needs to be resolved using the language server.",
+      "marker": "project.rs:L795:C072",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspAction.title"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L795:C072",
+      "translated_comment": "Whether the action needs to be resolved using the language server."
+    },
+    {
+      "source_line": 799,
+      "text": "/// An action sent back by a language server.",
+      "marker": "project.rs:L799:C073",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspAction.title"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L799:C073",
+      "translated_comment": "An action sent back by a language server."
+    },
+    {
+      "source_line": 802,
+      "text": "/// An action with the full data, may have a command or may not.",
+      "marker": "project.rs:L802:C074",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspAction.title"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L802:C074",
+      "translated_comment": "An action with the full data, may have a command or may not."
+    },
+    {
+      "source_line": 803,
+      "text": "/// May require resolving.",
+      "marker": "project.rs:L803:C075",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspAction.title"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L803:C075",
+      "translated_comment": "May require resolving."
+    },
+    {
+      "source_line": 805,
+      "text": "/// A command data to run as an action.",
+      "marker": "project.rs:L805:C076",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspAction.title"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L805:C076",
+      "translated_comment": "A command data to run as an action."
+    },
+    {
+      "source_line": 807,
+      "text": "/// A code lens data to run as an action.",
+      "marker": "project.rs:L807:C077",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "LspAction.title"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L807:C077",
+      "translated_comment": "A code lens data to run as an action."
+    },
+    {
+      "source_line": 1175,
+      "text": "// A local lister browses this machine's file system, even for a remote project.",
+      "marker": "project.rs:L1175:C078",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "DirectoryLister.path_style"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L1175:C078",
+      "translated_comment": "A local lister browses this machine's file system, even for a remote project."
+    },
+    {
+      "source_line": 1190,
+      "text": "/// An LSP diagnostics associated with a certain language server.",
+      "marker": "project.rs:L1190:C079",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.diagnostic_summary"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L1190:C079",
+      "translated_comment": "An LSP diagnostics associated with a certain language server."
+    },
+    {
+      "source_line": 1196,
+      "text": "/// The id of the language server that produced diagnostics.",
+      "marker": "project.rs:L1196:C080",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.diagnostic_summary"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L1196:C080",
+      "translated_comment": "The id of the language server that produced diagnostics."
+    },
+    {
+      "source_line": 1198,
+      "text": "/// URI of the resource,",
+      "marker": "project.rs:L1198:C081",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.diagnostic_summary"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L1198:C081",
+      "translated_comment": "URI of the resource,"
+    },
+    {
+      "source_line": 1200,
+      "text": "/// The ID provided by the dynamic registration that produced diagnostics.",
+      "marker": "project.rs:L1200:C082",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.diagnostic_summary"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L1200:C082",
+      "translated_comment": "The ID provided by the dynamic registration that produced diagnostics."
+    },
+    {
+      "source_line": 1202,
+      "text": "/// The diagnostics produced by this language server.",
+      "marker": "project.rs:L1202:C083",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.diagnostic_summary"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L1202:C083",
+      "translated_comment": "The diagnostics produced by this language server."
+    },
+    {
+      "source_line": 1210,
+      "text": "/// An ID the current pulled batch for this file.",
+      "marker": "project.rs:L1210:C084",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.diagnostic_summary"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L1210:C084",
+      "translated_comment": "An ID the current pulled batch for this file."
+    },
+    {
+      "source_line": 1211,
+      "text": "/// If given, can be used to query workspace diagnostics partially.",
+      "marker": "project.rs:L1211:C085",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "DisableAiSettings.from_settings"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L1211:C085",
+      "translated_comment": "If given, can be used to query workspace diagnostics partially."
+    },
+    {
+      "source_line": 1220,
+      "text": "/// Whether to disable all AI features in Zed.",
+      "marker": "project.rs:L1220:C086",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "DisableAiSettings.from_settings"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L1220:C086",
+      "translated_comment": "Whether to disable all AI features in Zed."
+    },
+    {
+      "source_line": 1221,
+      "text": "///",
+      "marker": "project.rs:L1221:C087",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "DisableAiSettings.from_settings"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L1221:C087",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 1222,
+      "text": "/// Default: false",
+      "marker": "project.rs:L1222:C088",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "DisableAiSettings.from_settings"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L1222:C088",
+      "translated_comment": "Default: false"
+    },
+    {
+      "source_line": 1237,
+      "text": "/// Returns whether AI is disabled for the given file.",
+      "marker": "project.rs:L1237:C089",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "DisableAiSettings.is_ai_disabled_for_buffer"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L1237:C089",
+      "translated_comment": "Returns whether AI is disabled for the given file."
+    },
+    {
+      "source_line": 1238,
+      "text": "///",
+      "marker": "project.rs:L1238:C090",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "DisableAiSettings.is_ai_disabled_for_buffer"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L1238:C090",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 1239,
+      "text": "/// This checks the project-level settings for the file's worktree,",
+      "marker": "project.rs:L1239:C091",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "DisableAiSettings.is_ai_disabled_for_buffer"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L1239:C091",
+      "translated_comment": "This checks the project-level settings for the file's worktree,"
+    },
+    {
+      "source_line": 1240,
+      "text": "/// allowing `disable_ai` to be configured per-project in `.zed/settings.json`.",
+      "marker": "project.rs:L1240:C092",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "DisableAiSettings.is_ai_disabled_for_buffer"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L1240:C092",
+      "translated_comment": "allowing `disable_ai` to be configured per-project in `.zed/settings.json`."
+    },
+    {
+      "source_line": 1735,
+      "text": "// remote server -> local machine handlers",
+      "marker": "project.rs:L1735:C093",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.remote"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L1735:C093",
+      "translated_comment": "remote server -> local machine handlers"
+    },
+    {
+      "source_line": 1903,
+      "text": "// In this remote case we pass None for the environment",
+      "marker": "project.rs:L1903:C094",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.from_join_project_response"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L1903:C094",
+      "translated_comment": "In this remote case we pass None for the environment"
+    },
+    {
+      "source_line": 2236,
+      "text": "/// Transitions a local test project into the `Collab` client state so that",
+      "marker": "project.rs:L2236:C095",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.dap_store"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L2236:C095",
+      "translated_comment": "Transitions a local test project into the `Collab` client state so that"
+    },
+    {
+      "source_line": 2237,
+      "text": "/// `is_via_collab()` returns `true`. Use only in tests.",
+      "marker": "project.rs:L2237:C096",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.dap_store"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L2237:C096",
+      "translated_comment": "`is_via_collab()` returns `true`. Use only in tests."
+    },
+    {
+      "source_line": 2318,
+      "text": "/// Returns a future that resolves when all visible worktrees have completed",
+      "marker": "project.rs:L2318:C097",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.wait_for_initial_scan"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L2318:C097",
+      "translated_comment": "Returns a future that resolves when all visible worktrees have completed"
+    },
+    {
+      "source_line": 2319,
+      "text": "/// their initial scan.",
+      "marker": "project.rs:L2319:C098",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.wait_for_initial_scan"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L2319:C098",
+      "translated_comment": "their initial scan."
+    },
+    {
+      "source_line": 2438,
+      "text": "/// Reveals the given path in the system file manager.",
+      "marker": "project.rs:L2438:C099",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.reveal_path"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L2438:C099",
+      "translated_comment": "Reveals the given path in the system file manager."
+    },
+    {
+      "source_line": 2439,
+      "text": "///",
+      "marker": "project.rs:L2439:C100",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.reveal_path"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L2439:C100",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 2440,
+      "text": "/// On Windows with a WSL remote connection, this converts the POSIX path",
+      "marker": "project.rs:L2440:C101",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.reveal_path"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L2440:C101",
+      "translated_comment": "On Windows with a WSL remote connection, this converts the POSIX path"
+    },
+    {
+      "source_line": 2441,
+      "text": "/// to a Windows UNC path before revealing.",
+      "marker": "project.rs:L2441:C102",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.reveal_path"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L2441:C102",
+      "translated_comment": "to a Windows UNC path before revealing."
+    },
+    {
+      "source_line": 2511,
+      "text": "/// Collect all worktrees, including ones that don't appear in the project panel",
+      "marker": "project.rs:L2511:C103",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.worktrees"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L2511:C103",
+      "translated_comment": "Collect all worktrees, including ones that don't appear in the project panel"
+    },
+    {
+      "source_line": 2520,
+      "text": "/// Collect all user-visible worktrees, the ones that appear in the project panel.",
+      "marker": "project.rs:L2520:C104",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.visible_worktrees"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L2520:C104",
+      "translated_comment": "Collect all user-visible worktrees, the ones that appear in the project panel."
+    },
+    {
+      "source_line": 2605,
+      "text": "/// Checks if the entry is the root of a worktree.",
+      "marker": "project.rs:L2605:C105",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.entry_is_worktree_root"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L2605:C105",
+      "translated_comment": "Checks if the entry is the root of a worktree."
+    },
+    {
+      "source_line": 2656,
+      "text": "// Don't exclude the worktree root itself, only actual subdirectories",
+      "marker": "project.rs:L2656:C106",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.visibility_for_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L2656:C106",
+      "translated_comment": "Don't exclude the worktree root itself, only actual subdirectories"
+    },
+    {
+      "source_line": 2658,
+      "text": "// Gitignored subtrees aren't scanned, so their contents don't",
+      "marker": "project.rs:L2658:C107",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.visibility_for_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L2658:C107",
+      "translated_comment": "Gitignored subtrees aren't scanned, so their contents don't"
+    },
+    {
+      "source_line": 2659,
+      "text": "// meaningfully belong to this project (e.g. nested checkouts",
+      "marker": "project.rs:L2659:C108",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.visibility_for_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L2659:C108",
+      "translated_comment": "meaningfully belong to this project (e.g. nested checkouts"
+    },
+    {
+      "source_line": 2660,
+      "text": "// in an ignored directory). Treat such paths as not contained",
+      "marker": "project.rs:L2660:C109",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.visibility_for_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L2660:C109",
+      "translated_comment": "in an ignored directory). Treat such paths as not contained"
+    },
+    {
+      "source_line": 2661,
+      "text": "// so opening them behaves like opening an unrelated path.",
+      "marker": "project.rs:L2661:C110",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.visibility_for_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L2661:C110",
+      "translated_comment": "so opening them behaves like opening an unrelated path."
+    },
+    {
+      "source_line": 2726,
+      "text": "/// Renames the project entry with given `entry_id`.",
+      "marker": "project.rs:L2726:C111",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.rename_entry"
+      ],
+      "translated_v_file": "projectcore/entries.v",
+      "translated_marker": "project.rs adapted L2726:C111",
+      "translated_comment": "Renames the project entry with given `entry_id`."
+    },
+    {
+      "source_line": 2727,
+      "text": "///",
+      "marker": "project.rs:L2727:C112",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.rename_entry"
+      ],
+      "translated_v_file": "projectcore/entries.v",
+      "translated_marker": "project.rs adapted L2727:C112",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 2728,
+      "text": "/// `new_path` is a relative path to worktree root.",
+      "marker": "project.rs:L2728:C113",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.rename_entry"
+      ],
+      "translated_v_file": "projectcore/entries.v",
+      "translated_marker": "project.rs adapted L2728:C113",
+      "translated_comment": "`new_path` is a relative path to worktree root."
+    },
+    {
+      "source_line": 2729,
+      "text": "/// If root entry is renamed then its new root name is used instead.",
+      "marker": "project.rs:L2729:C114",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.rename_entry"
+      ],
+      "translated_v_file": "projectcore/entries.v",
+      "translated_marker": "project.rs adapted L2729:C114",
+      "translated_comment": "If root entry is renamed then its new root name is used instead."
+    },
+    {
+      "source_line": 3164,
+      "text": "/// Whether this project is a remote server (not counting collab).",
+      "marker": "project.rs:L3164:C115",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.is_via_remote_server"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L3164:C115",
+      "translated_comment": "Whether this project is a remote server (not counting collab)."
+    },
+    {
+      "source_line": 3175,
+      "text": "/// Whether this project is from collab (not counting remote servers).",
+      "marker": "project.rs:L3175:C116",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.is_via_collab"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L3175:C116",
+      "translated_comment": "Whether this project is from collab (not counting remote servers)."
+    },
+    {
+      "source_line": 3184,
+      "text": "/// `!self.is_local()`",
+      "marker": "project.rs:L3184:C117",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.is_remote"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L3184:C117",
+      "translated_comment": "`!self.is_local()`"
+    },
+    {
+      "source_line": 3207,
+      "text": "/// Whether this project is served by a WSL distribution.",
+      "marker": "project.rs:L3207:C118",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.is_via_wsl"
+      ],
+      "translated_v_file": "projectcore/project.v",
+      "translated_marker": "project.rs adapted L3207:C118",
+      "translated_comment": "Whether this project is served by a WSL distribution."
+    },
+    {
+      "source_line": 3314,
+      "text": "// For SSH remote projects, use REMOTE_SERVER_PROJECT_ID instead of remote_id()",
+      "marker": "project.rs:L3314:C119",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.download_file"
+      ],
+      "translated_v_file": "projectcore/downloads.v",
+      "translated_marker": "project.rs adapted L3314:C119",
+      "translated_comment": "For SSH remote projects, use REMOTE_SERVER_PROJECT_ID instead of remote_id()"
+    },
+    {
+      "source_line": 3315,
+      "text": "// because SSH projects have client_state: Local but still need to communicate with remote server",
+      "marker": "project.rs:L3315:C120",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.download_file"
+      ],
+      "translated_v_file": "projectcore/downloads.v",
+      "translated_marker": "project.rs adapted L3315:C120",
+      "translated_comment": "because SSH projects have client_state: Local but still need to communicate with remote server"
+    },
+    {
+      "source_line": 3323,
+      "text": "// Register BEFORE sending request to avoid race condition",
+      "marker": "project.rs:L3323:C121",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.download_file"
+      ],
+      "translated_v_file": "projectcore/downloads.v",
+      "translated_marker": "project.rs adapted L3323:C121",
+      "translated_comment": "Register BEFORE sending request to avoid race condition"
+    },
+    {
+      "source_line": 3356,
+      "text": "// The file_id is set from the State message, we just confirm the request succeeded",
+      "marker": "project.rs:L3356:C122",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.download_file"
+      ],
+      "translated_v_file": "projectcore/downloads.v",
+      "translated_marker": "project.rs adapted L3356:C122",
+      "translated_comment": "The file_id is set from the State message, we just confirm the request succeeded"
+    },
+    {
+      "source_line": 3414,
+      "text": "/// Opens the staged (HEAD-vs-index) diff for the given buffer, along with",
+      "marker": "project.rs:L3414:C123",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.open_staged_diff"
+      ],
+      "translated_v_file": "projectcore/buffers.v",
+      "translated_marker": "project.rs adapted L3414:C123",
+      "translated_comment": "Opens the staged (HEAD-vs-index) diff for the given buffer, along with"
+    },
+    {
+      "source_line": 3415,
+      "text": "/// the index text buffer that is the diff's main buffer.",
+      "marker": "project.rs:L3415:C124",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.open_staged_diff"
+      ],
+      "translated_v_file": "projectcore/buffers.v",
+      "translated_marker": "project.rs adapted L3415:C124",
+      "translated_comment": "the index text buffer that is the diff's main buffer."
+    },
+    {
+      "source_line": 3443,
+      "text": "/// Stages the worktree changes covered by `worktree_ranges` (in the worktree",
+      "marker": "project.rs:L3443:C125",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.stage_hunks"
+      ],
+      "translated_v_file": "projectcore/buffers.v",
+      "translated_marker": "project.rs adapted L3443:C125",
+      "translated_comment": "Stages the worktree changes covered by `worktree_ranges` (in the worktree"
+    },
+    {
+      "source_line": 3444,
+      "text": "/// buffer's coordinates), acting on the given unstaged diff. Used by both the",
+      "marker": "project.rs:L3444:C126",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.stage_hunks"
+      ],
+      "translated_v_file": "projectcore/buffers.v",
+      "translated_marker": "project.rs adapted L3444:C126",
+      "translated_comment": "buffer's coordinates), acting on the given unstaged diff. Used by both the"
+    },
+    {
+      "source_line": 3445,
+      "text": "/// unstaged-changes view and the uncommitted (gutter) controls.",
+      "marker": "project.rs:L3445:C127",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.stage_hunks"
+      ],
+      "translated_v_file": "projectcore/buffers.v",
+      "translated_marker": "project.rs adapted L3445:C127",
+      "translated_comment": "unstaged-changes view and the uncommitted (gutter) controls."
+    },
+    {
+      "source_line": 3461,
+      "text": "/// Unstages the worktree changes covered by `worktree_ranges` (in the worktree",
+      "marker": "project.rs:L3461:C128",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.unstage_uncommitted_hunks"
+      ],
+      "translated_v_file": "projectcore/buffers.v",
+      "translated_marker": "project.rs adapted L3461:C128",
+      "translated_comment": "Unstages the worktree changes covered by `worktree_ranges` (in the worktree"
+    },
+    {
+      "source_line": 3462,
+      "text": "/// buffer's coordinates), acting on the given uncommitted diff. Used by the",
+      "marker": "project.rs:L3462:C129",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.unstage_uncommitted_hunks"
+      ],
+      "translated_v_file": "projectcore/buffers.v",
+      "translated_marker": "project.rs adapted L3462:C129",
+      "translated_comment": "buffer's coordinates), acting on the given uncommitted diff. Used by the"
+    },
+    {
+      "source_line": 3463,
+      "text": "/// uncommitted (gutter) controls.",
+      "marker": "project.rs:L3463:C130",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.unstage_uncommitted_hunks"
+      ],
+      "translated_v_file": "projectcore/buffers.v",
+      "translated_marker": "project.rs adapted L3463:C130",
+      "translated_comment": "uncommitted (gutter) controls."
+    },
+    {
+      "source_line": 3479,
+      "text": "/// Unstages the staged changes covered by `index_ranges` (in the index",
+      "marker": "project.rs:L3479:C131",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.unstage_staged_hunks"
+      ],
+      "translated_v_file": "projectcore/buffers.v",
+      "translated_marker": "project.rs adapted L3479:C131",
+      "translated_comment": "Unstages the staged changes covered by `index_ranges` (in the index"
+    },
+    {
+      "source_line": 3480,
+      "text": "/// buffer's coordinates), acting on the given staged diff. Used by the",
+      "marker": "project.rs:L3480:C132",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.unstage_staged_hunks"
+      ],
+      "translated_v_file": "projectcore/buffers.v",
+      "translated_marker": "project.rs adapted L3480:C132",
+      "translated_comment": "buffer's coordinates), acting on the given staged diff. Used by the"
+    },
+    {
+      "source_line": 3481,
+      "text": "/// staged-changes view.",
+      "marker": "project.rs:L3481:C133",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.unstage_staged_hunks"
+      ],
+      "translated_v_file": "projectcore/buffers.v",
+      "translated_marker": "project.rs adapted L3481:C133",
+      "translated_comment": "staged-changes view."
+    },
+    {
+      "source_line": 3595,
+      "text": "// Check if metadata already exists (e.g., for remote images)",
+      "marker": "project.rs:L3595:C134",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.open_image"
+      ],
+      "translated_v_file": "projectcore/buffers.v",
+      "translated_marker": "project.rs adapted L3595:C134",
+      "translated_comment": "Check if metadata already exists (e.g., for remote images)"
+    },
+    {
+      "source_line": 4089,
+      "text": "// Listen to the GitStore instead.",
+      "marker": "project.rs:L4089:C135",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.on_worktree_store_event"
+      ],
+      "translated_v_file": "projectcore/events.v",
+      "translated_marker": "project.rs adapted L4089:C135",
+      "translated_comment": "Listen to the GitStore instead."
+    },
+    {
+      "source_line": 4176,
+      "text": "// TODO: handle image events from remote",
+      "marker": "project.rs:L4176:C136",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.on_image_event"
+      ],
+      "translated_v_file": "projectcore/events.v",
+      "translated_marker": "project.rs adapted L4176:C136",
+      "translated_comment": "TODO: handle image events from remote"
+    },
+    {
+      "source_line": 4740,
+      "text": "// The frame's source has already been resolved to a buffer. Its reported path",
+      "marker": "project.rs:L4740:C137",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.debugger_hover"
+      ],
+      "translated_v_file": "projectcore/lsp.v",
+      "translated_marker": "project.rs adapted L4740:C137",
+      "translated_comment": "The frame's source has already been resolved to a buffer. Its reported path"
+    },
+    {
+      "source_line": 4741,
+      "text": "// may differ from the local path, for example when debugging a relocated build.",
+      "marker": "project.rs:L4741:C138",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.debugger_hover"
+      ],
+      "translated_v_file": "projectcore/lsp.v",
+      "translated_marker": "project.rs adapted L4741:C138",
+      "translated_comment": "may differ from the local path, for example when debugging a relocated build."
+    },
+    {
+      "source_line": 5025,
+      "text": "/// Move a worktree to a new position in the worktree order.",
+      "marker": "project.rs:L5025:C139",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.move_worktree"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L5025:C139",
+      "translated_comment": "Move a worktree to a new position in the worktree order."
+    },
+    {
+      "source_line": 5026,
+      "text": "///",
+      "marker": "project.rs:L5026:C140",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.move_worktree"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L5026:C140",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 5027,
+      "text": "/// The worktree will moved to the opposite side of the destination worktree.",
+      "marker": "project.rs:L5027:C141",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.move_worktree"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L5027:C141",
+      "translated_comment": "The worktree will moved to the opposite side of the destination worktree."
+    },
+    {
+      "source_line": 5028,
+      "text": "///",
+      "marker": "project.rs:L5028:C142",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.move_worktree"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L5028:C142",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 5029,
+      "text": "/// # Example",
+      "marker": "project.rs:L5029:C143",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.move_worktree"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L5029:C143",
+      "translated_comment": "# Example"
+    },
+    {
+      "source_line": 5030,
+      "text": "///",
+      "marker": "project.rs:L5030:C144",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.move_worktree"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L5030:C144",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 5031,
+      "text": "/// Given the worktree order `[11, 22, 33]` and a call to move worktree `22` to `33`,",
+      "marker": "project.rs:L5031:C145",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.move_worktree"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L5031:C145",
+      "translated_comment": "Given the worktree order `[11, 22, 33]` and a call to move worktree `22` to `33`,"
+    },
+    {
+      "source_line": 5032,
+      "text": "/// worktree_order will be updated to produce the indexes `[11, 33, 22]`.",
+      "marker": "project.rs:L5032:C146",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.move_worktree"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L5032:C146",
+      "translated_comment": "worktree_order will be updated to produce the indexes `[11, 33, 22]`."
+    },
+    {
+      "source_line": 5033,
+      "text": "///",
+      "marker": "project.rs:L5033:C147",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.move_worktree"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L5033:C147",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 5034,
+      "text": "/// Given the worktree order `[11, 22, 33]` and a call to move worktree `22` to `11`,",
+      "marker": "project.rs:L5034:C148",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.move_worktree"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L5034:C148",
+      "translated_comment": "Given the worktree order `[11, 22, 33]` and a call to move worktree `22` to `11`,"
+    },
+    {
+      "source_line": 5035,
+      "text": "/// worktree_order will be updated to produce the indexes `[22, 11, 33]`.",
+      "marker": "project.rs:L5035:C149",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.move_worktree"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L5035:C149",
+      "translated_comment": "worktree_order will be updated to produce the indexes `[22, 11, 33]`."
+    },
+    {
+      "source_line": 5036,
+      "text": "///",
+      "marker": "project.rs:L5036:C150",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.move_worktree"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L5036:C150",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 5037,
+      "text": "/// # Errors",
+      "marker": "project.rs:L5037:C151",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.move_worktree"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L5037:C151",
+      "translated_comment": "# Errors"
+    },
+    {
+      "source_line": 5038,
+      "text": "///",
+      "marker": "project.rs:L5038:C152",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.move_worktree"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L5038:C152",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 5039,
+      "text": "/// An error will be returned if the worktree or destination worktree are not found.",
+      "marker": "project.rs:L5039:C153",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.move_worktree"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L5039:C153",
+      "translated_comment": "An error will be returned if the worktree or destination worktree are not found."
+    },
+    {
+      "source_line": 5051,
+      "text": "/// Attempts to convert the input path to a WSL path if this is a wsl remote project and the input path is a host windows path.",
+      "marker": "project.rs:L5051:C154",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.try_windows_path_to_wsl"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5051:C154",
+      "translated_comment": "Attempts to convert the input path to a WSL path if this is a wsl remote project and the input path is a host windows path."
+    },
+    {
+      "source_line": 5103,
+      "text": "/// Returns the resolved version of `path`, that was found in `buffer`, if it exists.",
+      "marker": "project.rs:L5103:C155",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.resolve_path_in_buffer"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5103:C155",
+      "translated_comment": "Returns the resolved version of `path`, that was found in `buffer`, if it exists."
+    },
+    {
+      "source_line": 5281,
+      "text": "/// Like [`Self::resolve_abs_path`], but reports errors. Returns `None` for collab guests,",
+      "marker": "project.rs:L5281:C156",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.host_path_is_dir"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5281:C156",
+      "translated_comment": "Like [`resolve_abs_path`], but reports errors. Returns an absent value for collab guests,"
+    },
+    {
+      "source_line": 5282,
+      "text": "/// who can't check the host.",
+      "marker": "project.rs:L5282:C157",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.host_path_is_dir"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5282:C157",
+      "translated_comment": "who can't check the host."
+    },
+    {
+      "source_line": 5435,
+      "text": "/// Returns a task that resolves when the given worktree's `Entity` is",
+      "marker": "project.rs:L5435:C158",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.wait_for_worktree_release"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5435:C158",
+      "translated_comment": "Returns a task that resolves when the given worktree's native Entity lease is"
+    },
+    {
+      "source_line": 5436,
+      "text": "/// fully dropped (all strong references released), not merely when",
+      "marker": "project.rs:L5436:C159",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.wait_for_worktree_release"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5436:C159",
+      "translated_comment": "fully dropped (all strong references released), not merely when"
+    },
+    {
+      "source_line": 5437,
+      "text": "/// `remove_worktree` is called. `remove_worktree` drops the store's",
+      "marker": "project.rs:L5437:C160",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.wait_for_worktree_release"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5437:C160",
+      "translated_comment": "`remove_worktree` is called. `remove_worktree` drops the store's"
+    },
+    {
+      "source_line": 5438,
+      "text": "/// reference and emits `WorktreeRemoved`, but other code may still",
+      "marker": "project.rs:L5438:C161",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.wait_for_worktree_release"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5438:C161",
+      "translated_comment": "reference and emits `WorktreeRemoved`, but other code may still"
+    },
+    {
+      "source_line": 5439,
+      "text": "/// hold a strong handle — the worktree isn't safe to delete from",
+      "marker": "project.rs:L5439:C162",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.wait_for_worktree_release"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5439:C162",
+      "translated_comment": "hold a strong handle — the worktree isn't safe to delete from"
+    },
+    {
+      "source_line": 5440,
+      "text": "/// disk until every handle is gone.",
+      "marker": "project.rs:L5440:C163",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.wait_for_worktree_release"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5440:C163",
+      "translated_comment": "disk until every handle is gone."
+    },
+    {
+      "source_line": 5441,
+      "text": "///",
+      "marker": "project.rs:L5441:C164",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.wait_for_worktree_release"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5441:C164",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 5442,
+      "text": "/// We use `observe_release` on the specific entity rather than",
+      "marker": "project.rs:L5442:C165",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.wait_for_worktree_release"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5442:C165",
+      "translated_comment": "We use `observe_release` on the specific entity rather than"
+    },
+    {
+      "source_line": 5443,
+      "text": "/// listening for `WorktreeReleased` events because it's simpler at",
+      "marker": "project.rs:L5443:C166",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.wait_for_worktree_release"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5443:C166",
+      "translated_comment": "listening for `WorktreeReleased` events because it's simpler at"
+    },
+    {
+      "source_line": 5444,
+      "text": "/// the call site (one awaitable task, no subscription / channel /",
+      "marker": "project.rs:L5444:C167",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.wait_for_worktree_release"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5444:C167",
+      "translated_comment": "the call site (one awaitable task, no subscription / channel /"
+    },
+    {
+      "source_line": 5445,
+      "text": "/// ID filtering).",
+      "marker": "project.rs:L5445:C168",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.wait_for_worktree_release"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5445:C168",
+      "translated_comment": "ID filtering)."
+    },
+    {
+      "source_line": 5515,
+      "text": "/// Returns a summary of the diagnostics for the provided project path only.",
+      "marker": "project.rs:L5515:C169",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.diagnostic_summary_for_path"
+      ],
+      "translated_v_file": "projectcore/forwarders.v",
+      "translated_marker": "project.rs adapted L5515:C169",
+      "translated_comment": "Returns a summary of the diagnostics for the provided project path only."
+    },
+    {
+      "source_line": 5556,
+      "text": "/// Attempts to find a `ProjectPath` corresponding to the given path. If the path",
+      "marker": "project.rs:L5556:C170",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5556:C170",
+      "translated_comment": "Attempts to find a `ProjectPath` corresponding to the given path. If the path"
+    },
+    {
+      "source_line": 5557,
+      "text": "/// is a *full path*, meaning it starts with the root name of a worktree, we'll locate",
+      "marker": "project.rs:L5557:C171",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5557:C171",
+      "translated_comment": "is a *full path*, meaning it starts with the root name of a worktree, we'll locate"
+    },
+    {
+      "source_line": 5558,
+      "text": "/// it in that worktree. Otherwise, we'll attempt to find it as a relative path in",
+      "marker": "project.rs:L5558:C172",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5558:C172",
+      "translated_comment": "it in that worktree. Otherwise, we'll attempt to find it as a relative path in"
+    },
+    {
+      "source_line": 5559,
+      "text": "/// the first visible worktree that has an entry for that relative path.",
+      "marker": "project.rs:L5559:C173",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5559:C173",
+      "translated_comment": "the first visible worktree that has an entry for that relative path."
+    },
+    {
+      "source_line": 5560,
+      "text": "///",
+      "marker": "project.rs:L5560:C174",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5560:C174",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 5561,
+      "text": "/// We use this to resolve edit steps, when there's a chance an LLM may omit the workree",
+      "marker": "project.rs:L5561:C175",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5561:C175",
+      "translated_comment": "We use this to resolve edit steps, when there's a chance an LLM may omit the workree"
+    },
+    {
+      "source_line": 5562,
+      "text": "/// root name from paths.",
+      "marker": "project.rs:L5562:C176",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5562:C176",
+      "translated_comment": "root name from paths."
+    },
+    {
+      "source_line": 5563,
+      "text": "///",
+      "marker": "project.rs:L5563:C177",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5563:C177",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 5564,
+      "text": "/// # Arguments",
+      "marker": "project.rs:L5564:C178",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5564:C178",
+      "translated_comment": "# Arguments"
+    },
+    {
+      "source_line": 5565,
+      "text": "///",
+      "marker": "project.rs:L5565:C179",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5565:C179",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 5566,
+      "text": "/// * `path` - An absolute path, or a full path that starts with a worktree root name, or a",
+      "marker": "project.rs:L5566:C180",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5566:C180",
+      "translated_comment": "* `path` - An absolute path, or a full path that starts with a worktree root name, or a"
+    },
+    {
+      "source_line": 5567,
+      "text": "///   relative path within a visible worktree.",
+      "marker": "project.rs:L5567:C181",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5567:C181",
+      "translated_comment": "relative path within a visible worktree."
+    },
+    {
+      "source_line": 5568,
+      "text": "/// * `cx` - A reference to the `AppContext`.",
+      "marker": "project.rs:L5568:C182",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5568:C182",
+      "translated_comment": "* the host context - A reference to the `AppContext`."
+    },
+    {
+      "source_line": 5569,
+      "text": "///",
+      "marker": "project.rs:L5569:C183",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5569:C183",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 5570,
+      "text": "/// # Returns",
+      "marker": "project.rs:L5570:C184",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5570:C184",
+      "translated_comment": "# Returns"
+    },
+    {
+      "source_line": 5571,
+      "text": "///",
+      "marker": "project.rs:L5571:C185",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5571:C185",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 5572,
+      "text": "/// Returns `Some(ProjectPath)` if a matching worktree is found, otherwise `None`.",
+      "marker": "project.rs:L5572:C186",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5572:C186",
+      "translated_comment": "Returns an owning ProjectPath result if a matching worktree is found, otherwise an absent value."
+    },
+    {
+      "source_line": 5592,
+      "text": "// First pass: for each worktree, try two interpretations of the path and",
+      "marker": "project.rs:L5592:C187",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5592:C187",
+      "translated_comment": "First pass: for each worktree, try two interpretations of the path and"
+    },
+    {
+      "source_line": 5593,
+      "text": "// return whichever finds an existing entry first:",
+      "marker": "project.rs:L5593:C188",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5593:C188",
+      "translated_comment": "return whichever finds an existing entry first:"
+    },
+    {
+      "source_line": 5594,
+      "text": "//   (a) Strip the worktree root name as a prefix.",
+      "marker": "project.rs:L5594:C189",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5594:C189",
+      "translated_comment": "(a) Strip the worktree root name as a prefix."
+    },
+    {
+      "source_line": 5595,
+      "text": "//   (b) Treat the path as a literal worktree-relative path.",
+      "marker": "project.rs:L5595:C190",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5595:C190",
+      "translated_comment": "(b) Treat the path as a literal worktree-relative path."
+    },
+    {
+      "source_line": 5617,
+      "text": "// Second pass: strip the worktree root name prefix without requiring the",
+      "marker": "project.rs:L5617:C191",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5617:C191",
+      "translated_comment": "Second pass: strip the worktree root name prefix without requiring the"
+    },
+    {
+      "source_line": 5618,
+      "text": "// entry to exist, to allow resolving paths that don't exist yet.",
+      "marker": "project.rs:L5618:C192",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.find_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5618:C192",
+      "translated_comment": "entry to exist, to allow resolving paths that don't exist yet."
+    },
+    {
+      "source_line": 5635,
+      "text": "/// If there's only one visible worktree, returns the given worktree-relative path with no prefix.",
+      "marker": "project.rs:L5635:C193",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.short_full_path_for_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5635:C193",
+      "translated_comment": "If there's only one visible worktree, returns the given worktree-relative path with no prefix."
+    },
+    {
+      "source_line": 5636,
+      "text": "///",
+      "marker": "project.rs:L5636:C194",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.short_full_path_for_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5636:C194",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 5637,
+      "text": "/// Otherwise, returns the full path for the project path (obtained by prefixing the worktree-relative path with the name of the worktree).",
+      "marker": "project.rs:L5637:C195",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.short_full_path_for_project_path"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L5637:C195",
+      "translated_comment": "Otherwise, returns the full path for the project path (obtained by prefixing the worktree-relative path with the name of the worktree)."
+    },
+    {
+      "source_line": 5695,
+      "text": "// RPC message handlers",
+      "marker": "project.rs:L5695:C196",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_unshare_project"
+      ],
+      "translated_v_file": "projectcore/rpc.v",
+      "translated_marker": "project.rs adapted L5695:C196",
+      "translated_comment": "RPC message handlers"
+    },
+    {
+      "source_line": 5818,
+      "text": "// Don't handle messages that were sent before the response to us joining the project",
+      "marker": "project.rs:L5818:C197",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_update_project"
+      ],
+      "translated_v_file": "projectcore/rpc.v",
+      "translated_marker": "project.rs adapted L5818:C197",
+      "translated_comment": "Don't handle messages that were sent before the response to us joining the project"
+    },
+    {
+      "source_line": 5872,
+      "text": "// The remote connection type, OS, version, and architecture are all",
+      "marker": "project.rs:L5872:C198",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_telemetry_event"
+      ],
+      "translated_v_file": "projectcore/rpc.v",
+      "translated_marker": "project.rs adapted L5872:C198",
+      "translated_comment": "The remote connection type, OS, version, and architecture are all"
+    },
+    {
+      "source_line": 5873,
+      "text": "// already known from connection setup, so they don't need to be sent",
+      "marker": "project.rs:L5873:C199",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_telemetry_event"
+      ],
+      "translated_v_file": "projectcore/rpc.v",
+      "translated_marker": "project.rs adapted L5873:C199",
+      "translated_comment": "already known from connection setup, so they don't need to be sent"
+    },
+    {
+      "source_line": 5874,
+      "text": "// with each event.",
+      "marker": "project.rs:L5874:C200",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_telemetry_event"
+      ],
+      "translated_v_file": "projectcore/rpc.v",
+      "translated_marker": "project.rs adapted L5874:C200",
+      "translated_comment": "with each event."
+    },
+    {
+      "source_line": 5930,
+      "text": "// We drop `this` to avoid holding a reference in this future for too",
+      "marker": "project.rs:L5930:C201",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_language_server_prompt_request"
+      ],
+      "translated_v_file": "projectcore/rpc.v",
+      "translated_marker": "project.rs adapted L5930:C201",
+      "translated_comment": "We drop `this` to avoid holding a reference in this future for too"
+    },
+    {
+      "source_line": 5931,
+      "text": "// long.",
+      "marker": "project.rs:L5931:C202",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_language_server_prompt_request"
+      ],
+      "translated_v_file": "projectcore/rpc.v",
+      "translated_marker": "project.rs adapted L5931:C202",
+      "translated_comment": "long."
+    },
+    {
+      "source_line": 5932,
+      "text": "// If we keep the reference, we might not drop the `Project` early",
+      "marker": "project.rs:L5932:C203",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_language_server_prompt_request"
+      ],
+      "translated_v_file": "projectcore/rpc.v",
+      "translated_marker": "project.rs adapted L5932:C203",
+      "translated_comment": "If we keep the reference, we might not drop the Project early"
+    },
+    {
+      "source_line": 5933,
+      "text": "// enough when closing a window and it will only get releases on the",
+      "marker": "project.rs:L5933:C204",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_language_server_prompt_request"
+      ],
+      "translated_v_file": "projectcore/rpc.v",
+      "translated_marker": "project.rs adapted L5933:C204",
+      "translated_comment": "enough when closing a window and it will only get releases on the"
+    },
+    {
+      "source_line": 5934,
+      "text": "// next `flush_effects()` call.",
+      "marker": "project.rs:L5934:C205",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_language_server_prompt_request"
+      ],
+      "translated_v_file": "projectcore/rpc.v",
+      "translated_marker": "project.rs adapted L5934:C205",
+      "translated_comment": "next `flush_effects()` call."
+    },
+    {
+      "source_line": 6006,
+      "text": "// Collab sends UpdateWorktree protos as messages",
+      "marker": "project.rs:L6006:C206",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_update_worktree"
+      ],
+      "translated_v_file": "projectcore/rpc.v",
+      "translated_marker": "project.rs adapted L6006:C206",
+      "translated_comment": "Collab sends UpdateWorktree protos as messages"
+    },
+    {
+      "source_line": 6094,
+      "text": "// Goes from host to client.",
+      "marker": "project.rs:L6094:C207",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_find_search_candidates_chunk"
+      ],
+      "translated_v_file": "projectcore/rpc.v",
+      "translated_marker": "project.rs adapted L6094:C207",
+      "translated_comment": "Goes from host to client."
+    },
+    {
+      "source_line": 6104,
+      "text": "// Goes from client to host.",
+      "marker": "project.rs:L6104:C208",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_find_search_candidates_cancel"
+      ],
+      "translated_v_file": "projectcore/rpc.v",
+      "translated_marker": "project.rs adapted L6104:C208",
+      "translated_comment": "Goes from client to host."
+    },
+    {
+      "source_line": 6220,
+      "text": "// Goes from client to host.",
+      "marker": "project.rs:L6220:C209",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_search_candidate_buffers"
+      ],
+      "translated_v_file": "projectcore/rpc.v",
+      "translated_marker": "project.rs adapted L6220:C209",
+      "translated_comment": "Goes from client to host."
+    },
+    {
+      "source_line": 6407,
+      "text": "// Extract worktree_id and path from the File field",
+      "marker": "project.rs:L6407:C210",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_create_file_for_peer"
+      ],
+      "translated_v_file": "projectcore/downloads.v",
+      "translated_marker": "project.rs adapted L6407:C210",
+      "translated_comment": "Extract worktree_id and path from the File field"
+    },
+    {
+      "source_line": 6437,
+      "text": "// No chunks will arrive for an empty file; write it now.",
+      "marker": "project.rs:L6437:C211",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_create_file_for_peer"
+      ],
+      "translated_v_file": "projectcore/downloads.v",
+      "translated_marker": "project.rs adapted L6437:C211",
+      "translated_comment": "No chunks will arrive for an empty file; write it now."
+    },
+    {
+      "source_line": 6471,
+      "text": "// Extract data while holding the lock, then release it before await",
+      "marker": "project.rs:L6471:C212",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_create_file_for_peer"
+      ],
+      "translated_v_file": "projectcore/downloads.v",
+      "translated_marker": "project.rs adapted L6471:C212",
+      "translated_comment": "Extract data while holding the lock, then release it before await"
+    },
+    {
+      "source_line": 6501,
+      "text": "// MutexGuard is dropped here",
+      "marker": "project.rs:L6501:C213",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_create_file_for_peer"
+      ],
+      "translated_v_file": "projectcore/downloads.v",
+      "translated_marker": "project.rs adapted L6501:C213",
+      "translated_comment": "MutexGuard is dropped here"
+    },
+    {
+      "source_line": 6503,
+      "text": "// Perform the async write outside the lock",
+      "marker": "project.rs:L6503:C214",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_create_file_for_peer"
+      ],
+      "translated_v_file": "projectcore/downloads.v",
+      "translated_marker": "project.rs adapted L6503:C214",
+      "translated_comment": "Perform the async write outside the lock"
+    },
+    {
+      "source_line": 6522,
+      "text": "// Remove the completed entry",
+      "marker": "project.rs:L6522:C215",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.handle_create_file_for_peer"
+      ],
+      "translated_v_file": "projectcore/downloads.v",
+      "translated_marker": "project.rs adapted L6522:C215",
+      "translated_comment": "Remove the completed entry"
+    },
+    {
+      "source_line": 6606,
+      "text": "// Any incomplete buffers have open requests waiting. Request that the host sends",
+      "marker": "project.rs:L6606:C216",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.synchronize_remote_buffers"
+      ],
+      "translated_v_file": "projectcore/buffers.v",
+      "translated_marker": "project.rs adapted L6606:C216",
+      "translated_comment": "Any incomplete buffers have open requests waiting. Request that the host sends"
+    },
+    {
+      "source_line": 6607,
+      "text": "// creates these buffers for us again to unblock any waiting futures.",
+      "marker": "project.rs:L6607:C217",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.synchronize_remote_buffers"
+      ],
+      "translated_v_file": "projectcore/buffers.v",
+      "translated_marker": "project.rs adapted L6607:C217",
+      "translated_comment": "creates these buffers for us again to unblock any waiting futures."
+    },
+    {
+      "source_line": 6627,
+      "text": "/// Iterator of all open buffers that have unsaved changes",
+      "marker": "project.rs:L6627:C218",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Project.dirty_buffers"
+      ],
+      "translated_v_file": "projectcore/paths.v",
+      "translated_marker": "project.rs adapted L6627:C218",
+      "translated_comment": "Iterator of all open buffers that have unsaved changes"
+    },
+    {
+      "source_line": 6876,
+      "text": "/// Identifies a project group by a set of paths the workspaces in this group",
+      "marker": "project.rs:L6876:C219",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "ProjectGroupKey.new"
+      ],
+      "translated_v_file": "projectcore/candidates.v",
+      "translated_marker": "project.rs adapted L6876:C219",
+      "translated_comment": "Identifies a project group by a set of paths the workspaces in this group"
+    },
+    {
+      "source_line": 6877,
+      "text": "/// have.",
+      "marker": "project.rs:L6877:C220",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "ProjectGroupKey.new"
+      ],
+      "translated_v_file": "projectcore/candidates.v",
+      "translated_marker": "project.rs adapted L6877:C220",
+      "translated_comment": "have."
+    },
+    {
+      "source_line": 6878,
+      "text": "///",
+      "marker": "project.rs:L6878:C221",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "ProjectGroupKey.new"
+      ],
+      "translated_v_file": "projectcore/candidates.v",
+      "translated_marker": "project.rs adapted L6878:C221",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 6879,
+      "text": "/// Paths are mapped to their main worktree path first so we can group",
+      "marker": "project.rs:L6879:C222",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "ProjectGroupKey.new"
+      ],
+      "translated_v_file": "projectcore/candidates.v",
+      "translated_marker": "project.rs adapted L6879:C222",
+      "translated_comment": "Paths are mapped to their main worktree path first so we can group"
+    },
+    {
+      "source_line": 6880,
+      "text": "/// workspaces by main repos.",
+      "marker": "project.rs:L6880:C223",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "ProjectGroupKey.new"
+      ],
+      "translated_v_file": "projectcore/candidates.v",
+      "translated_marker": "project.rs adapted L6880:C223",
+      "translated_comment": "workspaces by main repos."
+    },
+    {
+      "source_line": 6883,
+      "text": "/// The paths of the main worktrees for this project group.",
+      "marker": "project.rs:L6883:C224",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "ProjectGroupKey.new"
+      ],
+      "translated_v_file": "projectcore/candidates.v",
+      "translated_marker": "project.rs adapted L6883:C224",
+      "translated_comment": "The paths of the main worktrees for this project group."
+    },
+    {
+      "source_line": 6889,
+      "text": "/// Creates a new `ProjectGroupKey` with the given path list.",
+      "marker": "project.rs:L6889:C225",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "ProjectGroupKey.new"
+      ],
+      "translated_v_file": "projectcore/candidates.v",
+      "translated_marker": "project.rs adapted L6889:C225",
+      "translated_comment": "Creates a new `ProjectGroupKey` with the given path list."
+    },
+    {
+      "source_line": 6890,
+      "text": "///",
+      "marker": "project.rs:L6890:C226",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "ProjectGroupKey.new"
+      ],
+      "translated_v_file": "projectcore/candidates.v",
+      "translated_marker": "project.rs adapted L6890:C226",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 6891,
+      "text": "/// The path list should point to the git main worktree paths for a project.",
+      "marker": "project.rs:L6891:C227",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "ProjectGroupKey.new"
+      ],
+      "translated_v_file": "projectcore/candidates.v",
+      "translated_marker": "project.rs adapted L6891:C227",
+      "translated_comment": "The path list should point to the git main worktree paths for a project."
+    },
+    {
+      "source_line": 6926,
+      "text": "// Strip a `.git` extension for display (bare clones like `foo.git`",
+      "marker": "project.rs:L6926:C228",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "ProjectGroupKey.display_name"
+      ],
+      "translated_v_file": "projectcore/candidates.v",
+      "translated_marker": "project.rs adapted L6926:C228",
+      "translated_comment": "Strip a `.git` extension for display (bare clones like `foo.git`"
+    },
+    {
+      "source_line": 6927,
+      "text": "// should display as `foo`, matching the titlebar).",
+      "marker": "project.rs:L6927:C229",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "ProjectGroupKey.display_name"
+      ],
+      "translated_v_file": "projectcore/candidates.v",
+      "translated_marker": "project.rs adapted L6927:C229",
+      "translated_comment": "should display as `foo`, matching the titlebar)."
+    },
+    {
+      "source_line": 6977,
+      "text": "/// Only consider directories.",
+      "marker": "project.rs:L6977:C230",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "PathMatchCandidateSet.id"
+      ],
+      "translated_v_file": "projectcore/candidates.v",
+      "translated_marker": "project.rs adapted L6977:C230",
+      "translated_comment": "Only consider directories."
+    },
+    {
+      "source_line": 6979,
+      "text": "/// Only consider files.",
+      "marker": "project.rs:L6979:C231",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "PathMatchCandidateSet.id"
+      ],
+      "translated_v_file": "projectcore/candidates.v",
+      "translated_marker": "project.rs adapted L6979:C231",
+      "translated_comment": "Only consider files."
+    },
+    {
+      "source_line": 6981,
+      "text": "/// Consider directories and files.",
+      "marker": "project.rs:L6981:C232",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "PathMatchCandidateSet.id"
+      ],
+      "translated_v_file": "projectcore/candidates.v",
+      "translated_marker": "project.rs adapted L6981:C232",
+      "translated_comment": "Consider directories and files."
+    },
+    {
+      "source_line": 7156,
+      "text": "/// ResolvedPath is a path that has been resolved to either a ProjectPath",
+      "marker": "project.rs:L7156:C233",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "ResolvedPath.abs_path"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L7156:C233",
+      "translated_comment": "ResolvedPath is a path that has been resolved to either a ProjectPath"
+    },
+    {
+      "source_line": 7157,
+      "text": "/// or an AbsPath and that *exists*.",
+      "marker": "project.rs:L7157:C234",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "ResolvedPath.abs_path"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L7157:C234",
+      "translated_comment": "or an AbsPath and that *exists*."
+    },
+    {
+      "source_line": 7234,
+      "text": "// `lsp::CompletionListItemDefaults` has no `kind` field",
+      "marker": "project.rs:L7234:C235",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.kind"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L7234:C235",
+      "translated_comment": "`lsp::CompletionListItemDefaults` has no `kind` field"
+    },
+    {
+      "source_line": 7251,
+      "text": "/// A key that can be used to sort completions when displaying",
+      "marker": "project.rs:L7251:C236",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.sort_key"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L7251:C236",
+      "translated_comment": "A key that can be used to sort completions when displaying"
+    },
+    {
+      "source_line": 7252,
+      "text": "/// them to the user.",
+      "marker": "project.rs:L7252:C237",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.sort_key"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L7252:C237",
+      "translated_comment": "them to the user."
+    },
+    {
+      "source_line": 7268,
+      "text": "/// Whether this completion is a snippet.",
+      "marker": "project.rs:L7268:C238",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.is_snippet_kind"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L7268:C238",
+      "translated_comment": "Whether this completion is a snippet."
+    },
+    {
+      "source_line": 7277,
+      "text": "/// Whether this completion is a snippet or snippet-style LSP completion.",
+      "marker": "project.rs:L7277:C239",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.is_snippet"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L7277:C239",
+      "translated_comment": "Whether this completion is a snippet or snippet-style LSP completion."
+    },
+    {
+      "source_line": 7280,
+      "text": "// `lsp::CompletionListItemDefaults` has `insert_text_format` field",
+      "marker": "project.rs:L7280:C240",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.is_snippet"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L7280:C240",
+      "translated_comment": "`lsp::CompletionListItemDefaults` has `insert_text_format` field"
+    },
+    {
+      "source_line": 7287,
+      "text": "/// Returns the corresponding color for this completion.",
+      "marker": "project.rs:L7287:C241",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.color"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L7287:C241",
+      "translated_comment": "Returns the corresponding color for this completion."
+    },
+    {
+      "source_line": 7288,
+      "text": "///",
+      "marker": "project.rs:L7288:C242",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.color"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L7288:C242",
+      "translated_comment": "Source paragraph separator."
+    },
+    {
+      "source_line": 7289,
+      "text": "/// Will return `None` if this completion's kind is not [`CompletionItemKind::COLOR`].",
+      "marker": "project.rs:L7289:C243",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.color"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L7289:C243",
+      "translated_comment": "Will return an absent value if this completion's kind is not [`CompletionItemKind::COLOR`]."
+    },
+    {
+      "source_line": 7291,
+      "text": "// `lsp::CompletionListItemDefaults` has no `kind` field",
+      "marker": "project.rs:L7291:C244",
+      "v_file": "projectcore/source_comments.v",
+      "v_files": [
+        "projectcore/source_comments.v"
+      ],
+      "implementation_symbols": [
+        "Completion.color"
+      ],
+      "translated_v_file": "projectcore/models.v",
+      "translated_marker": "project.rs adapted L7291:C244",
+      "translated_comment": "`lsp::CompletionListItemDefaults` has no `kind` field"
+    }
+  ]
+}

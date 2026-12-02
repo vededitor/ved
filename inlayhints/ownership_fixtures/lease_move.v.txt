@@ -1,0 +1,8 @@
+module inlayhints
+fn consume_lease(t TaskLease) { println(t.complete) }
+fn ownership_probe() {
+ h := new_host(0, NativeApi{})
+ t := task_lease(&h, NativeTask{})
+ consume_lease(t)
+ println(t.complete) // expected ownership error
+}
