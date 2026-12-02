@@ -1,0 +1,56 @@
+{
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/b476b3fa5a98/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "gpuijournal/ownership_fixtures/journal_move.v.txt",
+      "expected_line": 6,
+      "diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "732f5bb5ff77c5e9dd85cecc2d5c5f77bc42bd045c7b1c568b84f90d607e2a14"
+    },
+    {
+      "fixture": "gpuijournal/ownership_fixtures/collector_move.v.txt",
+      "expected_line": 7,
+      "diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "e894d6c32569ce975bb33f33a157530c4aded5e80ce327bd9ac94c74dada841a"
+    },
+    {
+      "fixture": "gpuijournal/ownership_fixtures/publisher_move.v.txt",
+      "expected_line": 6,
+      "diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "41c01dbeb3e27017f0ce85cd881035b90d544f00502b1d802f13c742fdbaa25d"
+    },
+    {
+      "fixture": "gpuijournal/ownership_fixtures/context_live_borrow.v.txt",
+      "expected_line": 7,
+      "diagnostic": "cannot move .*borrowed",
+      "rejected": true,
+      "source_sha256": "e80d32862b10ff7e91c51652595161f53e77df0f84c82d418392d78fa3ccacbd"
+    },
+    {
+      "fixture": "gpuijournal/ownership_fixtures/snapshot_move.v.txt",
+      "expected_line": 6,
+      "diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "4d1da470aa159cfaaee976eb02e86574c89291b52e6f7bd591333b97e53726b7"
+    }
+  ],
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "output": "journal ownership control passed"
+  }
+}

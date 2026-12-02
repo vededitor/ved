@@ -1,0 +1,7 @@
+import gpuijournal
+fn consume(value gpuijournal.ForegroundJournal) { assert value.owner_count() > 0 }
+fn main() {
+ journal, publisher := gpuijournal.new_foreground_journal(2, 1)
+ consume(journal)
+ consume(journal) // expected ownership error
+}

@@ -1,0 +1,38 @@
+{
+  "v_repository": "https://github.com/vlang/v",
+  "v_commit": "1d0a3348e75283bc7075de89fc8ea617294266e8",
+  "v_version": "V 0.5.2 1d0a334",
+  "ownership_documentation": "https://github.com/vlang/v/blob/1d0a3348e75283bc7075de89fc8ea617294266e8/doc/ownership.md",
+  "ownership_documentation_sha256": "db5bcd69739efa607f66adb97216a70691cc45383ee3c4a8ff9199f3d954e190",
+  "vc_commit": "9e422f4bf40ac9a773f43c372117b90f5ff523be",
+  "tcc_bundle_commit": "60d606e37e6afe1ac5801fd88c55036a56b7caae",
+  "compiler_patches": [],
+  "tracked_toolchain_changes": "",
+  "bootstrap": [
+    "make -j2 VFLAGS=\"-cc gcc -gc none\"",
+    "./v -no-parallel -nocache -gc none -cc gcc -cflags -pipe -d ownership -o v_ownership vlib/v/v.v"
+  ],
+  "environment": "TMPDIR and VMODULES point to writable workspace directories; no global system settings are changed.",
+  "ownership_binary_sha256": "2e0004cb67a708421d18fb2c36205b7866ccc0ce9dff782f977f155a94fc2330",
+  "backend": "gcc (Debian 14.2.0-19) 14.2.0",
+  "production_flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-shared"
+  ],
+  "ownership_probe": {
+    "positive_clone_compile_and_run": true,
+    "use_after_move_rejected": true,
+    "diagnostic": "use of moved value: `s`"
+  },
+  "limits": "Bootstrap and validation run on Linux x86_64. Native platform-specific operations on other operating systems require their host platform and are not exercised by Linux compilation."
+}

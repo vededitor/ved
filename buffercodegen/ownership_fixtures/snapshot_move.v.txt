@@ -1,0 +1,8 @@
+module main
+import buffercodegen
+fn consume(value buffercodegen.Snapshot) { println(value.content) }
+fn invalid(value buffercodegen.Snapshot) {
+    consume(value)
+    println(value.content) // expected ownership error
+}
+fn main() {}

@@ -1,0 +1,72 @@
+{
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-no-skip-unused",
+    "-path",
+    "/workspace/scratch/b476b3fa5a98/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "buffercodegen/ownership_fixtures/host_move.v.txt",
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "a557c7237117e5191d9b61a3e604603220a8ad76f59d3905bcd014bd77e717a4"
+    },
+    {
+      "fixture": "buffercodegen/ownership_fixtures/resource_move.v.txt",
+      "expected_line": 8,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "67f2b2927a57e903e52f8a3d3ebc087db13cb48ff63ee8541a792d884e440c8b"
+    },
+    {
+      "fixture": "buffercodegen/ownership_fixtures/alternative_move.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "6d7bfbb867809fef38cef9dac55c9d250b3c19aa6653f73a5a891916215d3616"
+    },
+    {
+      "fixture": "buffercodegen/ownership_fixtures/request_move.v.txt",
+      "expected_line": 7,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "46954ef8b97b4f2d6073007890e4242ab98fcc577851e4ab4d1b8cb0a3532d4e"
+    },
+    {
+      "fixture": "buffercodegen/ownership_fixtures/snapshot_move.v.txt",
+      "expected_line": 6,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "source_sha256": "7b642ffb3c5ab15575cb8140e8220a10bed83ba2c28d0e0081eec887aca43292"
+    },
+    {
+      "fixture": "buffercodegen/ownership_fixtures/live_borrow.v.txt",
+      "expected_line": 8,
+      "expected_diagnostic": "cannot move .*borrowed",
+      "rejected": true,
+      "source_sha256": "df60b086b35a93f820067ca2f401bb7cb5b4eb82cb6766d79934be25d344caac"
+    },
+    {
+      "fixture": "buffercodegen/ownership_fixtures/reassign_borrow.v.txt",
+      "expected_line": 7,
+      "expected_diagnostic": "cannot assign to .*borrowed",
+      "rejected": true,
+      "source_sha256": "8c5734ed80771ee9a4d1f38a08e166c7be195a03bf99fcdfdef46632f8eac7e6"
+    }
+  ],
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "buffer codegen ownership positive control passed"
+  }
+}

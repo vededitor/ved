@@ -1,0 +1,25 @@
+module main
+import buffercodegen
+fn consume(owner buffercodegen.Resource) { assert owner.id() == 42 }
+fn main() {
+    host := buffercodegen.new_host(1, buffercodegen.NativeApi{})
+    owner := buffercodegen.resource(host.clone(), .stream, 42)
+    assert host.strong_count() == 2
+    consume(owner.clone())
+    assert owner.strong_count() == 1
+    request := buffercodegen.Request{thread_id: 'session'.to_owned()}
+    copy := request.clone()
+    assert request.thread_id == copy.thread_id
+    mut filter := buffercodegen.new_strip_invalid_spans()
+    filter.push('```v\nowned<|CURSOR|>\n```')
+    filter.finish()
+    mut value := ''
+    for {
+        item := filter.poll_next()
+        if item.kind == .done { break }
+        assert item.kind == .item
+        value += item.text
+    }
+    assert value == 'owned'
+    println('buffer codegen ownership positive control passed')
+}

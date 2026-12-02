@@ -1,0 +1,7 @@
+import gpuijournal
+fn consume(value gpuijournal.FrameSnapshot) { assert value.events.len >= 0 }
+fn main() {
+ snapshot := gpuijournal.FrameSnapshot{events: []gpuijournal.ForegroundEvent{}}
+ consume(snapshot)
+ consume(snapshot) // expected ownership error
+}

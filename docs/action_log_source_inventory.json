@@ -1,0 +1,639 @@
+{
+  "file": "crates/action_log/src/action_log.rs",
+  "production_last_line": 3544,
+  "functions": [
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "new",
+      "source_line": 67,
+      "end_line": 76,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "with_linked_action_log",
+      "source_line": 78,
+      "end_line": 81,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "project",
+      "source_line": 83,
+      "end_line": 85,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "file_read_time",
+      "source_line": 87,
+      "end_line": 89,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "update_file_read_time",
+      "source_line": 91,
+      "end_line": 101,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "remove_file_read_time",
+      "source_line": 103,
+      "end_line": 111,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "track_buffer_internal",
+      "source_line": 113,
+      "end_line": 213,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "handle_buffer_event",
+      "source_line": 215,
+      "end_line": 237,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "handle_buffer_edited",
+      "source_line": 239,
+      "end_line": 244,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "handle_buffer_file_changed",
+      "source_line": 246,
+      "end_line": 279,
+      "test_only": false,
+      "body_comments": [
+        "// If the buffer had been edited by a tool, but it got",
+        "// deleted externally, we want to stop tracking it.",
+        "// If the buffer had been deleted by a tool, but it got",
+        "// resurrected externally, we want to clear the edits we",
+        "// were tracking and reset the buffer's state."
+      ]
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "maintain_diff",
+      "source_line": 281,
+      "end_line": 326,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "track_edits",
+      "source_line": 328,
+      "end_line": 374,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "keep_committed_edits",
+      "source_line": 376,
+      "end_line": 468,
+      "test_only": false,
+      "body_comments": [
+        "// If the committed edit matches the unreviewed",
+        "// edit, assume the user wants to keep it."
+      ]
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "update_diff",
+      "source_line": 470,
+      "end_line": 530,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "buffer_read",
+      "source_line": 532,
+      "end_line": 535,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "buffer_read_impl",
+      "source_line": 537,
+      "end_line": 553,
+      "test_only": false,
+      "body_comments": [
+        "// We don't want to share read times since the other agent hasn't read it necessarily"
+      ]
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "buffer_created",
+      "source_line": 555,
+      "end_line": 558,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "buffer_created_impl",
+      "source_line": 560,
+      "end_line": 576,
+      "test_only": false,
+      "body_comments": [
+        "// We don't want to share read times since the other agent hasn't read it necessarily"
+      ]
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "buffer_edited",
+      "source_line": 578,
+      "end_line": 581,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "buffer_edited_impl",
+      "source_line": 583,
+      "end_line": 606,
+      "test_only": false,
+      "body_comments": [
+        "// We don't want to share read times since the other agent hasn't read it necessarily"
+      ]
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "will_delete_buffer",
+      "source_line": 608,
+      "end_line": 638,
+      "test_only": false,
+      "body_comments": [
+        "// Ok to propagate file read time removal to linked action log"
+      ]
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "keep_edits_in_range",
+      "source_line": 640,
+      "end_line": 709,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "reject_edits_in_ranges",
+      "source_line": 711,
+      "end_line": 893,
+      "test_only": false,
+      "body_comments": [
+        "// Capture the agent's content before restoring existing file content",
+        "// For a file created by AI with no pre-existing content,",
+        "// only delete the file if we're certain it contains only AI content",
+        "// with no edits from the user.",
+        "// Not sure how to disentangle edits made by the user",
+        "// from edits made by the AI at this point.",
+        "// For now, preserve both to avoid data loss.",
+        "//",
+        "// TODO: Better solution (disable \"Reject\" after user makes some",
+        "// edit or find a way to differentiate between AI and user edits)",
+        "// Clear all tracked edits for this buffer and start over as if we just read it.",
+        "// Capture the agent's text before we revert it (for undo)"
+      ]
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "keep_all_edits",
+      "source_line": 895,
+      "end_line": 921,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "reject_all_edits",
+      "source_line": 923,
+      "end_line": 965,
+      "test_only": false,
+      "body_comments": [
+        "// Clear any previous undo state before starting a new reject operation",
+        "// Store the undo information if we have any"
+      ]
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "has_pending_undo",
+      "source_line": 967,
+      "end_line": 969,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "set_last_reject_undo",
+      "source_line": 971,
+      "end_line": 973,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "undo_last_reject",
+      "source_line": 975,
+      "end_line": 1020,
+      "test_only": false,
+      "body_comments": [
+        "// Skip if the buffer entity has been deallocated"
+      ]
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "changed_buffers",
+      "source_line": 1022,
+      "end_line": 1031,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "diff_stats",
+      "source_line": 1033,
+      "end_line": 1036,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLog",
+      "rust_name": "stale_buffers",
+      "source_line": 1038,
+      "end_line": 1051,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiffStats",
+      "rust_name": "single_file",
+      "source_line": 1061,
+      "end_line": 1067,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl DiffStats",
+      "rust_name": "all_files",
+      "source_line": 1069,
+      "end_line": 1080,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLogMetrics",
+      "rust_name": "for_buffer",
+      "source_line": 1096,
+      "end_line": 1102,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLogMetrics",
+      "rust_name": "add_edits",
+      "source_line": 1104,
+      "end_line": 1108,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ActionLogMetrics",
+      "rust_name": "add_edit",
+      "source_line": 1110,
+      "end_line": 1113,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "telemetry_report_accepted_edits",
+      "source_line": 1116,
+      "end_line": 1125,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "telemetry_report_rejected_edits",
+      "source_line": 1127,
+      "end_line": 1136,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "apply_non_conflicting_edits",
+      "source_line": 1138,
+      "end_line": 1202,
+      "test_only": false,
+      "body_comments": [
+        "// Push all the old edits that are before this new edit or that intersect with it.",
+        "// This edit doesn't intersect with any old edit, so we can apply it to the old text."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "diff_snapshots",
+      "source_line": 1204,
+      "end_line": 1226,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "point_to_row_edit",
+      "source_line": 1228,
+      "end_line": 1251,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TrackedBuffer",
+      "rust_name": "diff",
+      "source_line": 1282,
+      "end_line": 1284,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TrackedBuffer",
+      "rust_name": "has_edits",
+      "source_line": 1286,
+      "end_line": 1293,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TrackedBuffer",
+      "rust_name": "schedule_diff_update",
+      "source_line": 1295,
+      "end_line": 1299,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Stores undo information for a single buffer's rejected edits",
+      "line": 20
+    },
+    {
+      "text": "/// Tracks the buffer status for undo purposes",
+      "line": 28
+    },
+    {
+      "text": "/// Buffer was created by the agent.",
+      "line": 32
+    },
+    {
+      "text": "/// - `had_existing_content: true` - Agent overwrote an existing file. On reject, the",
+      "line": 33
+    },
+    {
+      "text": "///   original content was restored. Undo is supported: we restore the agent's content.",
+      "line": 34
+    },
+    {
+      "text": "/// - `had_existing_content: false` - Agent created a new file that didn't exist before.",
+      "line": 35
+    },
+    {
+      "text": "///   On reject, the file was deleted. Undo is NOT currently supported (would require",
+      "line": 36
+    },
+    {
+      "text": "///   recreating the file). Future TODO.",
+      "line": 37
+    },
+    {
+      "text": "/// Stores undo information for the most recent reject operation",
+      "line": 43
+    },
+    {
+      "text": "/// Per-buffer undo information",
+      "line": 46
+    },
+    {
+      "text": "/// Tracks actions performed by tools in a thread",
+      "line": 50
+    },
+    {
+      "text": "/// Buffers that we want to notify the model about when they change.",
+      "line": 52
+    },
+    {
+      "text": "/// The project this action log is associated with",
+      "line": 54
+    },
+    {
+      "text": "/// An action log to forward all public methods to",
+      "line": 56
+    },
+    {
+      "text": "/// Useful in cases like subagents, where we want to track individual diffs for this subagent,",
+      "line": 57
+    },
+    {
+      "text": "/// but also want to associate the reads/writes with a parent review experience",
+      "line": 58
+    },
+    {
+      "text": "/// Stores undo information for the most recent reject operation",
+      "line": 60
+    },
+    {
+      "text": "/// Tracks the last time files were read by the agent, to detect external modifications",
+      "line": 62
+    },
+    {
+      "text": "/// Creates a new, empty action log associated with the given project.",
+      "line": 67
+    },
+    {
+      "text": "// If the buffer had been edited by a tool, but it got",
+      "line": 258
+    },
+    {
+      "text": "// deleted externally, we want to stop tracking it.",
+      "line": 259
+    },
+    {
+      "text": "// If the buffer had been deleted by a tool, but it got",
+      "line": 270
+    },
+    {
+      "text": "// resurrected externally, we want to clear the edits we",
+      "line": 271
+    },
+    {
+      "text": "// were tracking and reset the buffer's state.",
+      "line": 272
+    },
+    {
+      "text": "// If the committed edit matches the unreviewed",
+      "line": 417
+    },
+    {
+      "text": "// edit, assume the user wants to keep it.",
+      "line": 418
+    },
+    {
+      "text": "/// Track a buffer as read by agent, so we can notify the model about user edits.",
+      "line": 532
+    },
+    {
+      "text": "// We don't want to share read times since the other agent hasn't read it necessarily",
+      "line": 544
+    },
+    {
+      "text": "/// Mark a buffer as created by agent, so we can refresh it in the context",
+      "line": 555
+    },
+    {
+      "text": "// We don't want to share read times since the other agent hasn't read it necessarily",
+      "line": 567
+    },
+    {
+      "text": "/// Mark a buffer as edited by agent, so we can refresh it in the context",
+      "line": 578
+    },
+    {
+      "text": "// We don't want to share read times since the other agent hasn't read it necessarily",
+      "line": 590
+    },
+    {
+      "text": "// Ok to propagate file read time removal to linked action log",
+      "line": 609
+    },
+    {
+      "text": "// Capture the agent's content before restoring existing file content",
+      "line": 729
+    },
+    {
+      "text": "// For a file created by AI with no pre-existing content,",
+      "line": 756
+    },
+    {
+      "text": "// only delete the file if we're certain it contains only AI content",
+      "line": 757
+    },
+    {
+      "text": "// with no edits from the user.",
+      "line": 758
+    },
+    {
+      "text": "// Not sure how to disentangle edits made by the user",
+      "line": 784
+    },
+    {
+      "text": "// from edits made by the AI at this point.",
+      "line": 785
+    },
+    {
+      "text": "// For now, preserve both to avoid data loss.",
+      "line": 786
+    },
+    {
+      "text": "//",
+      "line": 787
+    },
+    {
+      "text": "// TODO: Better solution (disable \"Reject\" after user makes some",
+      "line": 788
+    },
+    {
+      "text": "// edit or find a way to differentiate between AI and user edits)",
+      "line": 789
+    },
+    {
+      "text": "// Clear all tracked edits for this buffer and start over as if we just read it.",
+      "line": 807
+    },
+    {
+      "text": "// Capture the agent's text before we revert it (for undo)",
+      "line": 862
+    },
+    {
+      "text": "// Clear any previous undo state before starting a new reject operation",
+      "line": 928
+    },
+    {
+      "text": "// Store the undo information if we have any",
+      "line": 954
+    },
+    {
+      "text": "/// Undoes the most recent reject operation, restoring the rejected agent changes.",
+      "line": 975
+    },
+    {
+      "text": "/// This is a best-effort operation: if buffers have been closed or modified externally,",
+      "line": 976
+    },
+    {
+      "text": "/// those buffers will be skipped.",
+      "line": 977
+    },
+    {
+      "text": "// Skip if the buffer entity has been deallocated",
+      "line": 986
+    },
+    {
+      "text": "/// Returns the set of buffers that contain edits that haven't been reviewed by the user.",
+      "line": 1022
+    },
+    {
+      "text": "/// Returns the total number of lines added and removed across all unreviewed buffers.",
+      "line": 1033
+    },
+    {
+      "text": "/// Iterate over buffers changed since last read or edited by the model",
+      "line": 1038
+    },
+    {
+      "text": "// Push all the old edits that are before this new edit or that intersect with it.",
+      "line": 1153
+    },
+    {
+      "text": "// This edit doesn't intersect with any old edit, so we can apply it to the old text.",
+      "line": 1179
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1305
+    }
+  ],
+  "production_lines": 1305,
+  "production_bytes": 50296,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1306,
+      "end_line": 3544
+    }
+  ]
+}

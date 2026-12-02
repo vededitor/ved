@@ -1,0 +1,871 @@
+{
+  "source": "crates/action_log/src/action_log.rs",
+  "comments": [
+    {
+      "source_line": 20,
+      "text": "/// Stores undo information for a single buffer's rejected edits",
+      "marker": "action_log.rs:L20:C001",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/types.v"
+      ],
+      "translated_v_file": "actionlog/types.v",
+      "translated_comment": "// One rejected buffer owns its anchor/text restoration records and a native weak token;\n// undo does not keep a closed buffer alive.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges"
+      ]
+    },
+    {
+      "source_line": 28,
+      "text": "/// Tracks the buffer status for undo purposes",
+      "marker": "action_log.rs:L28:C002",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/types.v"
+      ],
+      "translated_v_file": "actionlog/types.v",
+      "translated_comment": "// Undo distinguishes modified buffers from agent-created buffers. When an existing\n// file was overwritten, reject restores its old contents and undo restores the agent\n// text. Recreating a newly deleted file is unsupported, matching the source TODO.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges",
+        "ActionLog.undo_last_reject"
+      ]
+    },
+    {
+      "source_line": 32,
+      "text": "/// Buffer was created by the agent.",
+      "marker": "action_log.rs:L32:C003",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/types.v"
+      ],
+      "translated_v_file": "actionlog/types.v",
+      "translated_comment": "// Undo distinguishes modified buffers from agent-created buffers. When an existing\n// file was overwritten, reject restores its old contents and undo restores the agent\n// text. Recreating a newly deleted file is unsupported, matching the source TODO.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges",
+        "ActionLog.undo_last_reject"
+      ]
+    },
+    {
+      "source_line": 33,
+      "text": "/// - `had_existing_content: true` - Agent overwrote an existing file. On reject, the",
+      "marker": "action_log.rs:L33:C004",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/types.v"
+      ],
+      "translated_v_file": "actionlog/types.v",
+      "translated_comment": "// Undo distinguishes modified buffers from agent-created buffers. When an existing\n// file was overwritten, reject restores its old contents and undo restores the agent\n// text. Recreating a newly deleted file is unsupported, matching the source TODO.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges",
+        "ActionLog.undo_last_reject"
+      ]
+    },
+    {
+      "source_line": 34,
+      "text": "///   original content was restored. Undo is supported: we restore the agent's content.",
+      "marker": "action_log.rs:L34:C005",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/types.v"
+      ],
+      "translated_v_file": "actionlog/types.v",
+      "translated_comment": "// Undo distinguishes modified buffers from agent-created buffers. When an existing\n// file was overwritten, reject restores its old contents and undo restores the agent\n// text. Recreating a newly deleted file is unsupported, matching the source TODO.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges",
+        "ActionLog.undo_last_reject"
+      ]
+    },
+    {
+      "source_line": 35,
+      "text": "/// - `had_existing_content: false` - Agent created a new file that didn't exist before.",
+      "marker": "action_log.rs:L35:C006",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/types.v"
+      ],
+      "translated_v_file": "actionlog/types.v",
+      "translated_comment": "// Undo distinguishes modified buffers from agent-created buffers. When an existing\n// file was overwritten, reject restores its old contents and undo restores the agent\n// text. Recreating a newly deleted file is unsupported, matching the source TODO.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges",
+        "ActionLog.undo_last_reject"
+      ]
+    },
+    {
+      "source_line": 36,
+      "text": "///   On reject, the file was deleted. Undo is NOT currently supported (would require",
+      "marker": "action_log.rs:L36:C007",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/types.v"
+      ],
+      "translated_v_file": "actionlog/types.v",
+      "translated_comment": "// Undo distinguishes modified buffers from agent-created buffers. When an existing\n// file was overwritten, reject restores its old contents and undo restores the agent\n// text. Recreating a newly deleted file is unsupported, matching the source TODO.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges",
+        "ActionLog.undo_last_reject"
+      ]
+    },
+    {
+      "source_line": 37,
+      "text": "///   recreating the file). Future TODO.",
+      "marker": "action_log.rs:L37:C008",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/types.v"
+      ],
+      "translated_v_file": "actionlog/types.v",
+      "translated_comment": "// Undo distinguishes modified buffers from agent-created buffers. When an existing\n// file was overwritten, reject restores its old contents and undo restores the agent\n// text. Recreating a newly deleted file is unsupported, matching the source TODO.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges",
+        "ActionLog.undo_last_reject"
+      ]
+    },
+    {
+      "source_line": 43,
+      "text": "/// Stores undo information for the most recent reject operation",
+      "marker": "action_log.rs:L43:C009",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/types.v"
+      ],
+      "translated_v_file": "actionlog/types.v",
+      "translated_comment": "// The most recent reject owns an ordered list of per-buffer restoration records.",
+      "implementation_symbols": [
+        "ActionLog.set_last_reject_undo",
+        "ActionLog.undo_last_reject"
+      ]
+    },
+    {
+      "source_line": 46,
+      "text": "/// Per-buffer undo information",
+      "marker": "action_log.rs:L46:C010",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/types.v"
+      ],
+      "translated_v_file": "actionlog/types.v",
+      "translated_comment": "// The most recent reject owns an ordered list of per-buffer restoration records.",
+      "implementation_symbols": [
+        "ActionLog.set_last_reject_undo",
+        "ActionLog.undo_last_reject"
+      ]
+    },
+    {
+      "source_line": 50,
+      "text": "/// Tracks actions performed by tools in a thread",
+      "marker": "action_log.rs:L50:C011",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/types.v"
+      ],
+      "translated_v_file": "actionlog/types.v",
+      "translated_comment": "// Track tool actions for one thread: retain its project and ordered buffer trackers,\n// forward reads/writes to an optional linked review log, and retain only the latest\n// reject undo. Per-agent absolute-path mtimes detect external changes; forwarding a\n// read must not imply that the linked agent itself read that file.",
+      "implementation_symbols": [
+        "new_action_log",
+        "ActionLog.buffer_read_impl",
+        "ActionLog.file_read_time"
+      ]
+    },
+    {
+      "source_line": 52,
+      "text": "/// Buffers that we want to notify the model about when they change.",
+      "marker": "action_log.rs:L52:C012",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/types.v"
+      ],
+      "translated_v_file": "actionlog/types.v",
+      "translated_comment": "// Track tool actions for one thread: retain its project and ordered buffer trackers,\n// forward reads/writes to an optional linked review log, and retain only the latest\n// reject undo. Per-agent absolute-path mtimes detect external changes; forwarding a\n// read must not imply that the linked agent itself read that file.",
+      "implementation_symbols": [
+        "new_action_log",
+        "ActionLog.buffer_read_impl",
+        "ActionLog.file_read_time"
+      ]
+    },
+    {
+      "source_line": 54,
+      "text": "/// The project this action log is associated with",
+      "marker": "action_log.rs:L54:C013",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/types.v"
+      ],
+      "translated_v_file": "actionlog/types.v",
+      "translated_comment": "// Track tool actions for one thread: retain its project and ordered buffer trackers,\n// forward reads/writes to an optional linked review log, and retain only the latest\n// reject undo. Per-agent absolute-path mtimes detect external changes; forwarding a\n// read must not imply that the linked agent itself read that file.",
+      "implementation_symbols": [
+        "new_action_log",
+        "ActionLog.buffer_read_impl",
+        "ActionLog.file_read_time"
+      ]
+    },
+    {
+      "source_line": 56,
+      "text": "/// An action log to forward all public methods to",
+      "marker": "action_log.rs:L56:C014",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/types.v"
+      ],
+      "translated_v_file": "actionlog/types.v",
+      "translated_comment": "// Track tool actions for one thread: retain its project and ordered buffer trackers,\n// forward reads/writes to an optional linked review log, and retain only the latest\n// reject undo. Per-agent absolute-path mtimes detect external changes; forwarding a\n// read must not imply that the linked agent itself read that file.",
+      "implementation_symbols": [
+        "new_action_log",
+        "ActionLog.buffer_read_impl",
+        "ActionLog.file_read_time"
+      ]
+    },
+    {
+      "source_line": 57,
+      "text": "/// Useful in cases like subagents, where we want to track individual diffs for this subagent,",
+      "marker": "action_log.rs:L57:C015",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/types.v"
+      ],
+      "translated_v_file": "actionlog/types.v",
+      "translated_comment": "// Track tool actions for one thread: retain its project and ordered buffer trackers,\n// forward reads/writes to an optional linked review log, and retain only the latest\n// reject undo. Per-agent absolute-path mtimes detect external changes; forwarding a\n// read must not imply that the linked agent itself read that file.",
+      "implementation_symbols": [
+        "new_action_log",
+        "ActionLog.buffer_read_impl",
+        "ActionLog.file_read_time"
+      ]
+    },
+    {
+      "source_line": 58,
+      "text": "/// but also want to associate the reads/writes with a parent review experience",
+      "marker": "action_log.rs:L58:C016",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/types.v"
+      ],
+      "translated_v_file": "actionlog/types.v",
+      "translated_comment": "// Track tool actions for one thread: retain its project and ordered buffer trackers,\n// forward reads/writes to an optional linked review log, and retain only the latest\n// reject undo. Per-agent absolute-path mtimes detect external changes; forwarding a\n// read must not imply that the linked agent itself read that file.",
+      "implementation_symbols": [
+        "new_action_log",
+        "ActionLog.buffer_read_impl",
+        "ActionLog.file_read_time"
+      ]
+    },
+    {
+      "source_line": 60,
+      "text": "/// Stores undo information for the most recent reject operation",
+      "marker": "action_log.rs:L60:C017",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/types.v"
+      ],
+      "translated_v_file": "actionlog/types.v",
+      "translated_comment": "// Track tool actions for one thread: retain its project and ordered buffer trackers,\n// forward reads/writes to an optional linked review log, and retain only the latest\n// reject undo. Per-agent absolute-path mtimes detect external changes; forwarding a\n// read must not imply that the linked agent itself read that file.",
+      "implementation_symbols": [
+        "new_action_log",
+        "ActionLog.buffer_read_impl",
+        "ActionLog.file_read_time"
+      ]
+    },
+    {
+      "source_line": 62,
+      "text": "/// Tracks the last time files were read by the agent, to detect external modifications",
+      "marker": "action_log.rs:L62:C018",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/types.v"
+      ],
+      "translated_v_file": "actionlog/types.v",
+      "translated_comment": "// Track tool actions for one thread: retain its project and ordered buffer trackers,\n// forward reads/writes to an optional linked review log, and retain only the latest\n// reject undo. Per-agent absolute-path mtimes detect external changes; forwarding a\n// read must not imply that the linked agent itself read that file.",
+      "implementation_symbols": [
+        "new_action_log",
+        "ActionLog.buffer_read_impl",
+        "ActionLog.file_read_time"
+      ]
+    },
+    {
+      "source_line": 67,
+      "text": "/// Creates a new, empty action log associated with the given project.",
+      "marker": "action_log.rs:L67:C019",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/log.v"
+      ],
+      "translated_v_file": "actionlog/log.v",
+      "translated_comment": "// Create an empty action log that takes ownership of its project entity lease.",
+      "implementation_symbols": [
+        "new_action_log"
+      ]
+    },
+    {
+      "source_line": 258,
+      "text": "// If the buffer had been edited by a tool, but it got",
+      "marker": "action_log.rs:L258:C020",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/log.v"
+      ],
+      "translated_v_file": "actionlog/log.v",
+      "translated_comment": "\t\t\t\t// When an external actor deletes a tool-edited buffer, remove its tracker.",
+      "implementation_symbols": [
+        "ActionLog.handle_buffer_file_changed"
+      ]
+    },
+    {
+      "source_line": 259,
+      "text": "// deleted externally, we want to stop tracking it.",
+      "marker": "action_log.rs:L259:C021",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/log.v"
+      ],
+      "translated_v_file": "actionlog/log.v",
+      "translated_comment": "\t\t\t\t// When an external actor deletes a tool-edited buffer, remove its tracker.",
+      "implementation_symbols": [
+        "ActionLog.handle_buffer_file_changed"
+      ]
+    },
+    {
+      "source_line": 270,
+      "text": "// If the buffer had been deleted by a tool, but it got",
+      "marker": "action_log.rs:L270:C022",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/log.v"
+      ],
+      "translated_v_file": "actionlog/log.v",
+      "translated_comment": "\t\t\t// When an externally resurrected buffer was tracked as deleted, discard its old\n\t\t\t// review state and register it again as an ordinary modified buffer.",
+      "implementation_symbols": [
+        "ActionLog.handle_buffer_file_changed"
+      ]
+    },
+    {
+      "source_line": 271,
+      "text": "// resurrected externally, we want to clear the edits we",
+      "marker": "action_log.rs:L271:C023",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/log.v"
+      ],
+      "translated_v_file": "actionlog/log.v",
+      "translated_comment": "\t\t\t// When an externally resurrected buffer was tracked as deleted, discard its old\n\t\t\t// review state and register it again as an ordinary modified buffer.",
+      "implementation_symbols": [
+        "ActionLog.handle_buffer_file_changed"
+      ]
+    },
+    {
+      "source_line": 272,
+      "text": "// were tracking and reset the buffer's state.",
+      "marker": "action_log.rs:L272:C024",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/log.v"
+      ],
+      "translated_v_file": "actionlog/log.v",
+      "translated_comment": "\t\t\t// When an externally resurrected buffer was tracked as deleted, discard its old\n\t\t\t// review state and register it again as an ordinary modified buffer.",
+      "implementation_symbols": [
+        "ActionLog.handle_buffer_file_changed"
+      ]
+    },
+    {
+      "source_line": 417,
+      "text": "// If the committed edit matches the unreviewed",
+      "marker": "action_log.rs:L417:C025",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/edits.v"
+      ],
+      "translated_v_file": "actionlog/edits.v",
+      "translated_comment": "\t\t\t\t// Accept a committed hunk only when its old row range and replacement text match\n\t\t\t\t// the pending agent edit; a matching range alone is insufficient.",
+      "implementation_symbols": [
+        "keep_matching_committed_edits"
+      ]
+    },
+    {
+      "source_line": 418,
+      "text": "// edit, assume the user wants to keep it.",
+      "marker": "action_log.rs:L418:C026",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/edits.v"
+      ],
+      "translated_v_file": "actionlog/edits.v",
+      "translated_comment": "\t\t\t\t// Accept a committed hunk only when its old row range and replacement text match\n\t\t\t\t// the pending agent edit; a matching range alone is insufficient.",
+      "implementation_symbols": [
+        "keep_matching_committed_edits"
+      ]
+    },
+    {
+      "source_line": 532,
+      "text": "/// Track a buffer as read by agent, so we can notify the model about user edits.",
+      "marker": "action_log.rs:L532:C027",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/log.v"
+      ],
+      "translated_v_file": "actionlog/log.v",
+      "translated_comment": "// Track this agent read so a later user edit can make the buffer stale.",
+      "implementation_symbols": [
+        "ActionLog.buffer_read"
+      ]
+    },
+    {
+      "source_line": 544,
+      "text": "// We don't want to share read times since the other agent hasn't read it necessarily",
+      "marker": "action_log.rs:L544:C028",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/log.v"
+      ],
+      "translated_v_file": "actionlog/log.v",
+      "translated_comment": "\t// Forward the read for shared review tracking while leaving the linked agent's\n\t// file-read timestamp untouched.",
+      "implementation_symbols": [
+        "ActionLog.buffer_read_impl"
+      ]
+    },
+    {
+      "source_line": 555,
+      "text": "/// Mark a buffer as created by agent, so we can refresh it in the context",
+      "marker": "action_log.rs:L555:C029",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/log.v"
+      ],
+      "translated_v_file": "actionlog/log.v",
+      "translated_comment": "// Track a file created by the agent so its context and review state can refresh.",
+      "implementation_symbols": [
+        "ActionLog.buffer_created"
+      ]
+    },
+    {
+      "source_line": 567,
+      "text": "// We don't want to share read times since the other agent hasn't read it necessarily",
+      "marker": "action_log.rs:L567:C030",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/log.v"
+      ],
+      "translated_v_file": "actionlog/log.v",
+      "translated_comment": "\t// Forward creation without recording a read timestamp for an agent that may\n\t// never have read the file.",
+      "implementation_symbols": [
+        "ActionLog.buffer_created_impl"
+      ]
+    },
+    {
+      "source_line": 578,
+      "text": "/// Mark a buffer as edited by agent, so we can refresh it in the context",
+      "marker": "action_log.rs:L578:C031",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/log.v"
+      ],
+      "translated_v_file": "actionlog/log.v",
+      "translated_comment": "// Record an agent edit and its version, then queue an agent-authored diff update.",
+      "implementation_symbols": [
+        "ActionLog.buffer_edited"
+      ]
+    },
+    {
+      "source_line": 590,
+      "text": "// We don't want to share read times since the other agent hasn't read it necessarily",
+      "marker": "action_log.rs:L590:C032",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/log.v"
+      ],
+      "translated_v_file": "actionlog/log.v",
+      "translated_comment": "\t// A forwarded edit affects shared review state, but its read mtime belongs only\n\t// to the agent that actually performed the operation.",
+      "implementation_symbols": [
+        "ActionLog.buffer_edited_impl"
+      ]
+    },
+    {
+      "source_line": 609,
+      "text": "// Ok to propagate file read time removal to linked action log",
+      "marker": "action_log.rs:L609:C033",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/log.v"
+      ],
+      "translated_v_file": "actionlog/log.v",
+      "translated_comment": "\t// Deleting a tracked file may remove its file-read timestamp from linked logs.",
+      "implementation_symbols": [
+        "ActionLog.will_delete_buffer"
+      ]
+    },
+    {
+      "source_line": 729,
+      "text": "// Capture the agent's content before restoring existing file content",
+      "marker": "action_log.rs:L729:C034",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/review.v"
+      ],
+      "translated_v_file": "actionlog/review.v",
+      "translated_comment": "\t\t\t\t// Save the agent text before replacing an overwritten file with its original\n\t\t\t\t// contents, so a later undo can restore the rejected text.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges"
+      ]
+    },
+    {
+      "source_line": 756,
+      "text": "// For a file created by AI with no pre-existing content,",
+      "marker": "action_log.rs:L756:C035",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/review.v"
+      ],
+      "translated_v_file": "actionlog/review.v",
+      "translated_comment": "\t\t\t\t// Delete an agent-created file with no previous contents only if its version and\n\t\t\t\t// text still match the tracked agent snapshot, proving no user edit was added.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges"
+      ]
+    },
+    {
+      "source_line": 757,
+      "text": "// only delete the file if we're certain it contains only AI content",
+      "marker": "action_log.rs:L757:C036",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/review.v"
+      ],
+      "translated_v_file": "actionlog/review.v",
+      "translated_comment": "\t\t\t\t// Delete an agent-created file with no previous contents only if its version and\n\t\t\t\t// text still match the tracked agent snapshot, proving no user edit was added.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges"
+      ]
+    },
+    {
+      "source_line": 758,
+      "text": "// with no edits from the user.",
+      "marker": "action_log.rs:L758:C037",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/review.v"
+      ],
+      "translated_v_file": "actionlog/review.v",
+      "translated_comment": "\t\t\t\t// Delete an agent-created file with no previous contents only if its version and\n\t\t\t\t// text still match the tracked agent snapshot, proving no user edit was added.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges"
+      ]
+    },
+    {
+      "source_line": 784,
+      "text": "// Not sure how to disentangle edits made by the user",
+      "marker": "action_log.rs:L784:C038",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/review.v"
+      ],
+      "translated_v_file": "actionlog/review.v",
+      "translated_comment": "\t\t\t\t// If user and AI edits cannot be separated, preserve both instead of risking\n\t\t\t\t// data loss. TODO: disable Reject after user editing or distinguish the authors.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges"
+      ]
+    },
+    {
+      "source_line": 785,
+      "text": "// from edits made by the AI at this point.",
+      "marker": "action_log.rs:L785:C039",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/review.v"
+      ],
+      "translated_v_file": "actionlog/review.v",
+      "translated_comment": "\t\t\t\t// If user and AI edits cannot be separated, preserve both instead of risking\n\t\t\t\t// data loss. TODO: disable Reject after user editing or distinguish the authors.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges"
+      ]
+    },
+    {
+      "source_line": 786,
+      "text": "// For now, preserve both to avoid data loss.",
+      "marker": "action_log.rs:L786:C040",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/review.v"
+      ],
+      "translated_v_file": "actionlog/review.v",
+      "translated_comment": "\t\t\t\t// If user and AI edits cannot be separated, preserve both instead of risking\n\t\t\t\t// data loss. TODO: disable Reject after user editing or distinguish the authors.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges"
+      ]
+    },
+    {
+      "source_line": 787,
+      "text": "//",
+      "marker": "action_log.rs:L787:C041",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/review.v"
+      ],
+      "translated_v_file": "actionlog/review.v",
+      "translated_comment": "\t\t\t\t// If user and AI edits cannot be separated, preserve both instead of risking\n\t\t\t\t// data loss. TODO: disable Reject after user editing or distinguish the authors.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges"
+      ]
+    },
+    {
+      "source_line": 788,
+      "text": "// TODO: Better solution (disable \"Reject\" after user makes some",
+      "marker": "action_log.rs:L788:C042",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/review.v"
+      ],
+      "translated_v_file": "actionlog/review.v",
+      "translated_comment": "\t\t\t\t// If user and AI edits cannot be separated, preserve both instead of risking\n\t\t\t\t// data loss. TODO: disable Reject after user editing or distinguish the authors.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges"
+      ]
+    },
+    {
+      "source_line": 789,
+      "text": "// edit or find a way to differentiate between AI and user edits)",
+      "marker": "action_log.rs:L789:C043",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/review.v"
+      ],
+      "translated_v_file": "actionlog/review.v",
+      "translated_comment": "\t\t\t\t// If user and AI edits cannot be separated, preserve both instead of risking\n\t\t\t\t// data loss. TODO: disable Reject after user editing or distinguish the authors.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges"
+      ]
+    },
+    {
+      "source_line": 807,
+      "text": "// Clear all tracked edits for this buffer and start over as if we just read it.",
+      "marker": "action_log.rs:L807:C044",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/review.v"
+      ],
+      "translated_v_file": "actionlog/review.v",
+      "translated_comment": "\t\t\t// After restoring a deleted buffer, discard its old review patch and track it\n\t\t\t// again as though the agent had just read it.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges"
+      ]
+    },
+    {
+      "source_line": 862,
+      "text": "// Capture the agent's text before we revert it (for undo)",
+      "marker": "action_log.rs:L862:C045",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/review.v"
+      ],
+      "translated_v_file": "actionlog/review.v",
+      "translated_comment": "\t\t\t\t\t// Before each hunk is reverted, capture the current agent text under the same\n\t\t\t\t\t// stable anchors so undo can restore it after the replacement.",
+      "implementation_symbols": [
+        "ActionLog.reject_edits_in_ranges"
+      ]
+    },
+    {
+      "source_line": 928,
+      "text": "// Clear any previous undo state before starting a new reject operation",
+      "marker": "action_log.rs:L928:C046",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/review.v"
+      ],
+      "translated_v_file": "actionlog/review.v",
+      "translated_comment": "\t// Discard the previous undo as soon as a new reject-all operation begins.",
+      "implementation_symbols": [
+        "ActionLog.reject_all_edits"
+      ]
+    },
+    {
+      "source_line": 954,
+      "text": "// Store the undo information if we have any",
+      "marker": "action_log.rs:L954:C047",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/review.v"
+      ],
+      "translated_v_file": "actionlog/review.v",
+      "translated_comment": "\t// Publish a new last-reject undo only when at least one buffer has restoration\n\t// information; all save/delete tasks still join regardless of that decision.",
+      "implementation_symbols": [
+        "ActionLog.reject_all_edits"
+      ]
+    },
+    {
+      "source_line": 975,
+      "text": "/// Undoes the most recent reject operation, restoring the rejected agent changes.",
+      "marker": "action_log.rs:L975:C048",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/review.v"
+      ],
+      "translated_v_file": "actionlog/review.v",
+      "translated_comment": "// Restore the most recent rejected agent changes on a best-effort basis. Skip\n// closed buffers and anchors belonging to another buffer; valid records retain\n// the native CRDT anchor behavior for externally changed buffers.",
+      "implementation_symbols": [
+        "ActionLog.undo_last_reject"
+      ]
+    },
+    {
+      "source_line": 976,
+      "text": "/// This is a best-effort operation: if buffers have been closed or modified externally,",
+      "marker": "action_log.rs:L976:C049",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/review.v"
+      ],
+      "translated_v_file": "actionlog/review.v",
+      "translated_comment": "// Restore the most recent rejected agent changes on a best-effort basis. Skip\n// closed buffers and anchors belonging to another buffer; valid records retain\n// the native CRDT anchor behavior for externally changed buffers.",
+      "implementation_symbols": [
+        "ActionLog.undo_last_reject"
+      ]
+    },
+    {
+      "source_line": 977,
+      "text": "/// those buffers will be skipped.",
+      "marker": "action_log.rs:L977:C050",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/review.v"
+      ],
+      "translated_v_file": "actionlog/review.v",
+      "translated_comment": "// Restore the most recent rejected agent changes on a best-effort basis. Skip\n// closed buffers and anchors belonging to another buffer; valid records retain\n// the native CRDT anchor behavior for externally changed buffers.",
+      "implementation_symbols": [
+        "ActionLog.undo_last_reject"
+      ]
+    },
+    {
+      "source_line": 986,
+      "text": "// Skip if the buffer entity has been deallocated",
+      "marker": "action_log.rs:L986:C051",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/review.v"
+      ],
+      "translated_v_file": "actionlog/review.v",
+      "translated_comment": "\t\t\t// Skip a native buffer whose generation-safe weak entity can no longer upgrade.",
+      "implementation_symbols": [
+        "ActionLog.undo_last_reject",
+        "WeakEntity.upgrade"
+      ]
+    },
+    {
+      "source_line": 1022,
+      "text": "/// Returns the set of buffers that contain edits that haven't been reviewed by the user.",
+      "marker": "action_log.rs:L1022:C052",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/log.v"
+      ],
+      "translated_v_file": "actionlog/log.v",
+      "translated_comment": "// Return buffer and diff entity leases for buffers with unreviewed diff hunks,\n// in the same ordered traversal as the source BTreeMap.",
+      "implementation_symbols": [
+        "ActionLog.changed_buffers"
+      ]
+    },
+    {
+      "source_line": 1033,
+      "text": "/// Returns the total number of lines added and removed across all unreviewed buffers.",
+      "marker": "action_log.rs:L1033:C053",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/log.v"
+      ],
+      "translated_v_file": "actionlog/log.v",
+      "translated_comment": "// Sum the added and removed row counts across all currently unreviewed buffers.",
+      "implementation_symbols": [
+        "ActionLog.diff_stats"
+      ]
+    },
+    {
+      "source_line": 1038,
+      "text": "/// Iterate over buffers changed since last read or edited by the model",
+      "marker": "action_log.rs:L1038:C054",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/log.v"
+      ],
+      "translated_v_file": "actionlog/log.v",
+      "translated_comment": "// Report nondeleted file-backed buffers whose current vector version differs\n// from the version last read or edited by this agent.",
+      "implementation_symbols": [
+        "ActionLog.stale_buffers"
+      ]
+    },
+    {
+      "source_line": 1153,
+      "text": "// Push all the old edits that are before this new edit or that intersect with it.",
+      "marker": "action_log.rs:L1153:C055",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/edits.v"
+      ],
+      "translated_v_file": "actionlog/edits.v",
+      "translated_comment": "\t\t// Advance old edits that precede or intersect the incoming user edit. Preserve\n\t\t// empty-range boundary conflicts and the original rebasing row deltas.",
+      "implementation_symbols": [
+        "apply_non_conflicting_edits"
+      ]
+    },
+    {
+      "source_line": 1179,
+      "text": "// This edit doesn't intersect with any old edit, so we can apply it to the old text.",
+      "marker": "action_log.rs:L1179:C056",
+      "v_file": "actionlog/source_comments.v",
+      "v_files": [
+        "actionlog/source_comments.v",
+        "actionlog/edits.v"
+      ],
+      "translated_v_file": "actionlog/edits.v",
+      "translated_comment": "\t\t\t// An independent user edit can be applied to the old text after adjusting its\n\t\t\t// old row range for both previously applied and rebased deltas.",
+      "implementation_symbols": [
+        "apply_non_conflicting_edits"
+      ]
+    }
+  ]
+}

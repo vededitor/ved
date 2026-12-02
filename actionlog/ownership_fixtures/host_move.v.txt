@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import actionlog
+fn retain(_ u64, _ actionlog.EntityKind, _ u64) ! {}
+fn retain_snapshot(_ u64, _ u64) ! {}
+fn consume(value actionlog.Host) { println(value) }
+fn main() {
+ host := actionlog.new_host(1, actionlog.NativeApi{})
+ consume(host)
+ consume(host) // expected ownership error
+}

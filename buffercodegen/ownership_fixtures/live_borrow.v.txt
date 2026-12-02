@@ -1,0 +1,10 @@
+module main
+import buffercodegen
+fn consume(value buffercodegen.Resource) { println(value.id()) }
+fn main() {
+    host := buffercodegen.new_host(1, buffercodegen.NativeApi{})
+    owner := buffercodegen.resource(host, .stream, 42)
+    borrowed := &owner
+    consume(owner) // expected ownership error
+    println(borrowed.id())
+}

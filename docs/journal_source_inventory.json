@@ -1,0 +1,1987 @@
+{
+  "file": "crates/gpui/src/profiler/journal.rs",
+  "production_last_line": 3544,
+  "functions": [
+    {
+      "rust_owner": "impl ForegroundEvent",
+      "rust_name": "start_time",
+      "source_line": 97,
+      "end_line": 109,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundEvent",
+      "rust_name": "end_time",
+      "source_line": 111,
+      "end_line": 122,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundEvent",
+      "rust_name": "duration",
+      "source_line": 124,
+      "end_line": 129,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PollSummary",
+      "rust_name": "add",
+      "source_line": 195,
+      "end_line": 198,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl PresentedFrame",
+      "rust_name": "dirty_to_present_duration",
+      "source_line": 222,
+      "end_line": 227,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl IntervalBoundary",
+      "rust_name": "end_time",
+      "source_line": 253,
+      "end_line": 260,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl IntervalBoundary",
+      "rust_name": "dirty_at",
+      "source_line": 262,
+      "end_line": 268,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FrameSnapshot",
+      "rust_name": "interval_end",
+      "source_line": 342,
+      "end_line": 345,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FrameSnapshot",
+      "rust_name": "small_poll_summary",
+      "source_line": 347,
+      "end_line": 355,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FrameSnapshot",
+      "rust_name": "occupancy",
+      "source_line": 357,
+      "end_line": 364,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl FrameSnapshot",
+      "rust_name": "occupancy_within",
+      "source_line": 366,
+      "end_line": 420,
+      "test_only": false,
+      "body_comments": [
+        "// A point-like flush lies either inside or outside the",
+        "// window."
+      ]
+    },
+    {
+      "rust_owner": "impl FrameSnapshot",
+      "rust_name": "busy_fraction",
+      "source_line": 422,
+      "end_line": 429,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundRunnableCounter",
+      "rust_name": "new",
+      "source_line": 436,
+      "end_line": 438,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundRunnableCounter",
+      "rust_name": "queued",
+      "source_line": 440,
+      "end_line": 442,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundRunnableCounter",
+      "rust_name": "finished",
+      "source_line": 444,
+      "end_line": 450,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundRunnableCounter",
+      "rust_name": "has_runnables",
+      "source_line": 452,
+      "end_line": 454,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl WindowFrameState",
+      "rust_name": "new",
+      "source_line": 466,
+      "end_line": 472,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "new",
+      "source_line": 489,
+      "end_line": 502,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "begin_turn",
+      "source_line": 504,
+      "end_line": 506,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "end_turn",
+      "source_line": 508,
+      "end_line": 535,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "has_unexpired_pending_frame",
+      "source_line": 537,
+      "end_line": 551,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "power_transition",
+      "source_line": 553,
+      "end_line": 564,
+      "test_only": false,
+      "body_comments": [
+        "// A suspend that was notified after it happened must not be reported",
+        "// again by the suspend clock. A notification that precedes its",
+        "// suspend (macOS posts will-sleep up to 30 s early) leaves the clock",
+        "// to fire once more after wake, which only seals an empty interval."
+      ]
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "detect_suspend",
+      "source_line": 566,
+      "end_line": 584,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "interrupt_measurements",
+      "source_line": 586,
+      "end_line": 596,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "power_interrupted_since",
+      "source_line": 598,
+      "end_line": 602,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "set_visibility",
+      "source_line": 604,
+      "end_line": 614,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "fold_small_poll",
+      "source_line": 616,
+      "end_line": 626,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "take_small_polls",
+      "source_line": 628,
+      "end_line": 630,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "record_event",
+      "source_line": 632,
+      "end_line": 635,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "record_entry",
+      "source_line": 637,
+      "end_line": 647,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "record_marker",
+      "source_line": 649,
+      "end_line": 654,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "record_frame_state",
+      "source_line": 656,
+      "end_line": 658,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "record_platform_signal",
+      "source_line": 660,
+      "end_line": 662,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "record_frame_skipped",
+      "source_line": 664,
+      "end_line": 677,
+      "test_only": false,
+      "body_comments": [
+        "// Even a no-render callback can schedule or invalidate the next frame.",
+        "// Skipping does not establish that the window's pending demand is met."
+      ]
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "record_frame_pending",
+      "source_line": 679,
+      "end_line": 698,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "record_window_closed",
+      "source_line": 700,
+      "end_line": 703,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "record_present",
+      "source_line": 705,
+      "end_line": 725,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "foreground_runnable_counter",
+      "source_line": 733,
+      "end_line": 735,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "install_foreground_journal",
+      "source_line": 737,
+      "end_line": 758,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Drop for TestForegroundJournalGuard",
+      "rust_name": "drop",
+      "source_line": 771,
+      "end_line": 775,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "install_test_foreground_journal",
+      "source_line": 783,
+      "end_line": 801,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "test_suspended_time",
+      "source_line": 809,
+      "end_line": 811,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "advance_test_suspended_time",
+      "source_line": 816,
+      "end_line": 818,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalWriter",
+      "rust_name": "with_test_suspend_clock",
+      "source_line": 822,
+      "end_line": 829,
+      "test_only": true,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "with_journal",
+      "source_line": 832,
+      "end_line": 838,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "observe_power",
+      "source_line": 840,
+      "end_line": 860,
+      "test_only": false,
+      "body_comments": [
+        "// Visibility notifications delivered during sleep may have been missed."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "system_suspended_time",
+      "source_line": 868,
+      "end_line": 874,
+      "test_only": false,
+      "body_comments": [
+        "// CLOCK_BOOTTIME is CLOCK_MONOTONIC plus time spent suspended:",
+        "// https://man7.org/linux/man-pages/man2/clock_gettime.2.html"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "system_suspended_time",
+      "source_line": 877,
+      "end_line": 909,
+      "test_only": false,
+      "body_comments": [
+        "// Declared here because libc deprecates its mach bindings, and these",
+        "// three functions don't justify a `mach2` dependency. `<mach/mach_time.h>`",
+        "// documents `mach_continuous_time` as \"like mach_absolute_time, but",
+        "// advances during sleep\", so both count the same ticks:",
+        "// https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_time.h",
+        "// SAFETY: `info` is a valid, writable mach_timebase_info.",
+        "// SAFETY: neither function has preconditions.",
+        "// SAFETY: as above."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "mach_absolute_time",
+      "source_line": 891,
+      "end_line": 891,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "mach_continuous_time",
+      "source_line": 892,
+      "end_line": 892,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "mach_timebase_info",
+      "source_line": 893,
+      "end_line": 893,
+      "test_only": false,
+      "body_comments": [],
+      "declaration_only": true
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "read_clock",
+      "source_line": 912,
+      "end_line": 925,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: `time` is a valid, writable timespec."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "system_suspended_time",
+      "source_line": 928,
+      "end_line": 945,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: `awake` is a valid, writable u64.",
+        "// SAFETY: no preconditions.",
+        "// Both count 100 ns units; unbiased interrupt time excludes sleep and",
+        "// hibernation:",
+        "// https://learn.microsoft.com/en-us/windows/win32/sysinfo/interrupt-time"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "system_suspended_time",
+      "source_line": 953,
+      "end_line": 955,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "record_power_transition",
+      "source_line": 957,
+      "end_line": 959,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "power_interrupted_since",
+      "source_line": 961,
+      "end_line": 970,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "record_window_visibility",
+      "source_line": 972,
+      "end_line": 974,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "frame_sample_is_valid",
+      "source_line": 976,
+      "end_line": 989,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Drop for ForegroundTurnGuard",
+      "rust_name": "drop",
+      "source_line": 1001,
+      "end_line": 1003,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "foreground_turn",
+      "source_line": 1006,
+      "end_line": 1009,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "begin_foreground_turn",
+      "source_line": 1011,
+      "end_line": 1018,
+      "test_only": false,
+      "body_comments": [
+        "// Observing before the turn's work takes its start time means a suspend",
+        "// detected here never invalidates the work that follows it."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "end_foreground_turn",
+      "source_line": 1020,
+      "end_line": 1022,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "record_task_poll",
+      "source_line": 1024,
+      "end_line": 1039,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "record_action",
+      "source_line": 1041,
+      "end_line": 1043,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "record_input",
+      "source_line": 1045,
+      "end_line": 1047,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "record_view",
+      "source_line": 1049,
+      "end_line": 1051,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "record_draw",
+      "source_line": 1053,
+      "end_line": 1055,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "record_present",
+      "source_line": 1057,
+      "end_line": 1059,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "record_platform_signal",
+      "source_line": 1061,
+      "end_line": 1063,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "record_reentrant_frame_skipped",
+      "source_line": 1065,
+      "end_line": 1069,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "record_frame_skipped",
+      "source_line": 1071,
+      "end_line": 1079,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "record_frame_pending",
+      "source_line": 1081,
+      "end_line": 1083,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "record_window_closed",
+      "source_line": 1085,
+      "end_line": 1088,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl JournalSlot",
+      "rust_name": "new",
+      "source_line": 1105,
+      "end_line": 1111,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl JournalSlot",
+      "rust_name": "try_publish",
+      "source_line": 1113,
+      "end_line": 1130,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: setting SLOT_WRITER from zero gives this writer exclusive",
+        "// access to the slot until the Release store below."
+      ]
+    },
+    {
+      "rust_owner": "impl JournalSlot",
+      "rust_name": "try_read",
+      "source_line": 1132,
+      "end_line": 1142,
+      "test_only": false,
+      "body_comments": [
+        "// SAFETY: a matching sequence means the slot was initialized for this",
+        "// logical entry, and `guard` prevents the writer from overwriting it",
+        "// until after the Copy."
+      ]
+    },
+    {
+      "rust_owner": "impl JournalSlot",
+      "rust_name": "try_add_reader",
+      "source_line": 1144,
+      "end_line": 1160,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl JournalSlot",
+      "rust_name": "remove_reader",
+      "source_line": 1162,
+      "end_line": 1168,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl<'a> JournalSlotReadGuard<'a>",
+      "rust_name": "try_new",
+      "source_line": 1176,
+      "end_line": 1182,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Drop for JournalSlotReadGuard<'_>",
+      "rust_name": "drop",
+      "source_line": 1186,
+      "end_line": 1188,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl JournalRing",
+      "rust_name": "new",
+      "source_line": 1198,
+      "end_line": 1205,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl JournalRing",
+      "rust_name": "capacity",
+      "source_line": 1207,
+      "end_line": 1209,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl JournalRing",
+      "rust_name": "try_publish",
+      "source_line": 1211,
+      "end_line": 1214,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl JournalRing",
+      "rust_name": "read",
+      "source_line": 1216,
+      "end_line": 1219,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl JournalPublisher",
+      "rust_name": "new",
+      "source_line": 1236,
+      "end_line": 1244,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl JournalPublisher",
+      "rust_name": "publish",
+      "source_line": 1246,
+      "end_line": 1252,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl JournalPublisher",
+      "rust_name": "publish_one",
+      "source_line": 1254,
+      "end_line": 1279,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl JournalPublisher",
+      "rust_name": "flush_pending",
+      "source_line": 1281,
+      "end_line": 1297,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournal",
+      "rust_name": "new",
+      "source_line": 1312,
+      "end_line": 1320,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournal",
+      "rust_name": "collector",
+      "source_line": 1322,
+      "end_line": 1329,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl ForegroundJournalCollector",
+      "rust_name": "collect_unseen",
+      "source_line": 1354,
+      "end_line": 1384,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl IntervalSealer",
+      "rust_name": "new",
+      "source_line": 1404,
+      "end_line": 1414,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl IntervalSealer",
+      "rust_name": "note_lost",
+      "source_line": 1416,
+      "end_line": 1421,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl IntervalSealer",
+      "rust_name": "push_entries",
+      "source_line": 1423,
+      "end_line": 1467,
+      "test_only": false,
+      "body_comments": [
+        "// Pending-frame state gates boundaries on the writer side;",
+        "// the entries remain in the stream for consumers that want",
+        "// dirty timing, but the sealer has no use for them."
+      ]
+    },
+    {
+      "rust_owner": "impl IntervalSealer",
+      "rust_name": "is_empty",
+      "source_line": 1469,
+      "end_line": 1474,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl IntervalSealer",
+      "rust_name": "push_event",
+      "source_line": 1476,
+      "end_line": 1482,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl IntervalSealer",
+      "rust_name": "push_small_polls",
+      "source_line": 1484,
+      "end_line": 1497,
+      "test_only": false,
+      "body_comments": [
+        "// Degrade gracefully at the cap: widen the last flush's span",
+        "// instead of dropping poll time, at the cost of coarser",
+        "// apportioning."
+      ]
+    },
+    {
+      "rust_owner": "impl IntervalSealer",
+      "rust_name": "seal",
+      "source_line": 1499,
+      "end_line": 1511,
+      "test_only": false,
+      "body_comments": []
+    }
+  ],
+  "comments": [
+    {
+      "text": "//! A journal of foreground work and the semantic boundaries between activity intervals.",
+      "line": 1
+    },
+    {
+      "text": "//!",
+      "line": 2
+    },
+    {
+      "text": "//! The foreground thread records task polls, action handlers, input dispatches,",
+      "line": 3
+    },
+    {
+      "text": "//! draws, and presentations as [`ForegroundEvent`]s in a bounded journal ring.",
+      "line": 4
+    },
+    {
+      "text": "//! Task polls shorter than [`TASK_POLL_FLOOR`] are folded into summaries, which",
+      "line": 5
+    },
+    {
+      "text": "//! bound the stream by the number of slow polls while preserving their exact",
+      "line": 6
+    },
+    {
+      "text": "//! count and total duration.",
+      "line": 7
+    },
+    {
+      "text": "//!",
+      "line": 8
+    },
+    {
+      "text": "//! Presentation, completed frame skips, and foreground idle are explicit",
+      "line": 9
+    },
+    {
+      "text": "//! [`IntervalBoundary`] entries in the same stream. Independent [`ForegroundJournalCollector`]s",
+      "line": 10
+    },
+    {
+      "text": "//! feed entries to [`IntervalSealer`], a pure state machine that groups all work",
+      "line": 11
+    },
+    {
+      "text": "//! preceding each boundary into a [`FrameSnapshot`]. The sealer does not infer",
+      "line": 12
+    },
+    {
+      "text": "//! boundaries from elapsed time or from incidental event kinds such as draws.",
+      "line": 13
+    },
+    {
+      "text": "/// Task polls shorter than this are folded into a [`PollSummary`] instead of",
+      "line": 36
+    },
+    {
+      "text": "/// being recorded individually. This keeps the stream bounded by the number",
+      "line": 37
+    },
+    {
+      "text": "/// of *slow* polls while preserving their exact count and total duration.",
+      "line": 38
+    },
+    {
+      "text": "/// A dirty frame that has not been presented by this deadline stops blocking",
+      "line": 41
+    },
+    {
+      "text": "/// foreground-idle boundaries, so a window that never presents (hidden or",
+      "line": 42
+    },
+    {
+      "text": "/// occluded windows receive no frame callbacks) cannot suppress boundaries",
+      "line": 43
+    },
+    {
+      "text": "/// indefinitely. Expiry only unblocks: the open interval still seals at a",
+      "line": 44
+    },
+    {
+      "text": "/// presentation, completed frame skip, or idle boundary, keeping a starving",
+      "line": 45
+    },
+    {
+      "text": "/// hang and the callback it starved in one interval.",
+      "line": 46
+    },
+    {
+      "text": "/// Growth in [`system_suspended_time`] below this is attributed to reading",
+      "line": 49
+    },
+    {
+      "text": "/// its two clocks separately (on Windows both advance only on the system",
+      "line": 50
+    },
+    {
+      "text": "/// tick, up to 15.6 ms), not to a suspend. A real suspend, including freezing",
+      "line": 51
+    },
+    {
+      "text": "/// and thawing processes around it, takes far longer.",
+      "line": 52
+    },
+    {
+      "text": "// Backstop against pathological event storms within a single interval. At the",
+      "line": 55
+    },
+    {
+      "text": "// 100us floor, a fully hung second can produce at most ~10k recordable polls,",
+      "line": 56
+    },
+    {
+      "text": "// so this bound is only reachable when something is already deeply wrong.",
+      "line": 57
+    },
+    {
+      "text": "// Allow 4MiB for the fixed ring allocation, including each slot's atomic",
+      "line": 60
+    },
+    {
+      "text": "// metadata. The poll floor and frame cadence bound the event rate to roughly",
+      "line": 61
+    },
+    {
+      "text": "// 10k per second in the worst case, so this holds several seconds of",
+      "line": 62
+    },
+    {
+      "text": "// worst-case traffic between consumer drains.",
+      "line": 63
+    },
+    {
+      "text": "// Absorbs brief collisions with a collector reading the exact slot being",
+      "line": 66
+    },
+    {
+      "text": "// wrapped. The foreground never waits for a reader; queued entries are retried",
+      "line": 67
+    },
+    {
+      "text": "// in order on the next publication.",
+      "line": 68
+    },
+    {
+      "text": "/// One entry in the foreground stream.",
+      "line": 71
+    },
+    {
+      "text": "///",
+      "line": 72
+    },
+    {
+      "text": "/// Events are recorded in completion order (ordered by their end time). An",
+      "line": 73
+    },
+    {
+      "text": "/// event that was in progress across a frame boundary (e.g. the task poll",
+      "line": 74
+    },
+    {
+      "text": "/// enclosing a draw) is recorded when it *ends*, with timestamps that may",
+      "line": 75
+    },
+    {
+      "text": "/// precede events recorded before it.",
+      "line": 76
+    },
+    {
+      "text": "/// A foreground task poll at least [`TASK_POLL_FLOOR`] long.",
+      "line": 79
+    },
+    {
+      "text": "/// A completed action handler.",
+      "line": 81
+    },
+    {
+      "text": "/// A dispatched platform input event.",
+      "line": 83
+    },
+    {
+      "text": "/// A completed window draw.",
+      "line": 85
+    },
+    {
+      "text": "/// One phase of drawing a view, recorded during the draw that contains it.",
+      "line": 87
+    },
+    {
+      "text": "/// Work spent submitting a frame to the platform.",
+      "line": 89
+    },
+    {
+      "text": "/// Aggregate of task polls below [`TASK_POLL_FLOOR`], flushed before the",
+      "line": 91
+    },
+    {
+      "text": "/// next individually retained event or interval boundary.",
+      "line": 92
+    },
+    {
+      "text": "/// When the work described by this event began. For draws this is the",
+      "line": 97
+    },
+    {
+      "text": "/// start of the draw itself, not the frame's first invalidation.",
+      "line": 98
+    },
+    {
+      "text": "/// When the work described by this event ended.",
+      "line": 111
+    },
+    {
+      "text": "/// How long the work described by this event took. For",
+      "line": 124
+    },
+    {
+      "text": "/// [`Self::SmallPolls`] this is the span the summary covers, not time",
+      "line": 125
+    },
+    {
+      "text": "/// spent polling; use the summary's `total` for occupancy.",
+      "line": 126
+    },
+    {
+      "text": "/// Timing of one platform input dispatch on a window.",
+      "line": 132
+    },
+    {
+      "text": "/// The platform input variant dispatched (see",
+      "line": 135
+    },
+    {
+      "text": "/// [`crate::PlatformInput::kind_name`]).",
+      "line": 136
+    },
+    {
+      "text": "/// When the input dispatch started.",
+      "line": 138
+    },
+    {
+      "text": "/// When the input dispatch finished.",
+      "line": 140
+    },
+    {
+      "text": "/// Whether handling the input invalidated a window.",
+      "line": 142
+    },
+    {
+      "text": "/// A frame callback entering the foreground, without implying foreground work.",
+      "line": 146
+    },
+    {
+      "text": "/// The window receiving the callback.",
+      "line": 149
+    },
+    {
+      "text": "/// When the platform requested the callback, if its clock is supported.",
+      "line": 151
+    },
+    {
+      "text": "/// When foreground handling began.",
+      "line": 153
+    },
+    {
+      "text": "/// Whether the callback came from the platform or local scheduling.",
+      "line": 155
+    },
+    {
+      "text": "/// Why a completed frame request did not draw a new frame.",
+      "line": 159
+    },
+    {
+      "text": "/// The callback completed without needing a new render.",
+      "line": 162
+    },
+    {
+      "text": "/// An inactive window deferred drawing.",
+      "line": 164
+    },
+    {
+      "text": "/// Thermal throttling deferred drawing.",
+      "line": 166
+    },
+    {
+      "text": "/// Low power mode deferred drawing.",
+      "line": 168
+    },
+    {
+      "text": "/// A scene animation's frame rate cap deferred presenting.",
+      "line": 170
+    },
+    {
+      "text": "/// A completed frame request that returned without drawing a new frame.",
+      "line": 174
+    },
+    {
+      "text": "/// The window whose callback returned.",
+      "line": 177
+    },
+    {
+      "text": "/// When the foreground completed this callback.",
+      "line": 179
+    },
+    {
+      "text": "/// Why no new frame was drawn.",
+      "line": 181
+    },
+    {
+      "text": "/// Exact count and total duration of task polls below [`TASK_POLL_FLOOR`].",
+      "line": 185
+    },
+    {
+      "text": "/// Number of polls below the floor.",
+      "line": 188
+    },
+    {
+      "text": "/// Total duration of polls below the floor.",
+      "line": 190
+    },
+    {
+      "text": "/// A flushed [`PollSummary`] and the tightest span containing its folded polls.",
+      "line": 201
+    },
+    {
+      "text": "/// The folded polls.",
+      "line": 204
+    },
+    {
+      "text": "/// When the first folded poll began.",
+      "line": 206
+    },
+    {
+      "text": "/// When the last folded poll ended.",
+      "line": 208
+    },
+    {
+      "text": "/// A newly drawn frame and the platform submission that completed its interval.",
+      "line": 212
+    },
+    {
+      "text": "/// The draw whose rendered scene was submitted.",
+      "line": 215
+    },
+    {
+      "text": "/// Work spent submitting that scene to the platform.",
+      "line": 217
+    },
+    {
+      "text": "/// Time from the frame's first invalidation through platform submission.",
+      "line": 222
+    },
+    {
+      "text": "/// The semantic event that completed a foreground activity interval.",
+      "line": 230
+    },
+    {
+      "text": "/// A newly drawn frame was submitted to the platform.",
+      "line": 233
+    },
+    {
+      "text": "/// A callback completed without drawing, excluding reentrant callbacks.",
+      "line": 235
+    },
+    {
+      "text": "/// The foreground returned to an idle platform loop with no unexpired",
+      "line": 237
+    },
+    {
+      "text": "/// frame pending.",
+      "line": 238
+    },
+    {
+      "text": "/// When the foreground went idle.",
+      "line": 240
+    },
+    {
+      "text": "/// A system suspend interrupted the measurement interval, observed either",
+      "line": 243
+    },
+    {
+      "text": "/// through a power notification or through the suspend clock.",
+      "line": 244
+    },
+    {
+      "text": "/// When the foreground noticed the suspend, through a notification or",
+      "line": 246
+    },
+    {
+      "text": "/// the suspend clock.",
+      "line": 247
+    },
+    {
+      "text": "/// When the interval ended.",
+      "line": 253
+    },
+    {
+      "text": "/// The first invalidation of the frame satisfied by this boundary, if any.",
+      "line": 262
+    },
+    {
+      "text": "/// A control-plane change to one window's pending-frame state.",
+      "line": 271
+    },
+    {
+      "text": "/// The window has a frame waiting to be presented.",
+      "line": 274
+    },
+    {
+      "text": "/// The window waiting for presentation.",
+      "line": 276
+    },
+    {
+      "text": "/// When this frame generation first became dirty.",
+      "line": 278
+    },
+    {
+      "text": "/// The window closed, so any pending frame no longer blocks idle",
+      "line": 281
+    },
+    {
+      "text": "/// boundaries.",
+      "line": 282
+    },
+    {
+      "text": "/// The window that closed.",
+      "line": 284
+    },
+    {
+      "text": "/// When the window closed.",
+      "line": 286
+    },
+    {
+      "text": "/// One item retained in the foreground journal.",
+      "line": 291
+    },
+    {
+      "text": "/// A completed piece of foreground work.",
+      "line": 294
+    },
+    {
+      "text": "/// A semantic interval boundary.",
+      "line": 296
+    },
+    {
+      "text": "/// A change to pending-frame state. This is metadata, not foreground work.",
+      "line": 298
+    },
+    {
+      "text": "/// A callback entering the foreground; not work or an interval boundary.",
+      "line": 300
+    },
+    {
+      "text": "/// A nested frame request deferred while an enclosing draw was still running.",
+      "line": 302
+    },
+    {
+      "text": "/// The window whose nested frame request was deferred.",
+      "line": 304
+    },
+    {
+      "text": "/// When the nested frame request was deferred.",
+      "line": 306
+    },
+    {
+      "text": "/// One or more logical entries were unavailable at this point in the",
+      "line": 309
+    },
+    {
+      "text": "/// stream. Consumers must not infer interval boundaries across this gap.",
+      "line": 310
+    },
+    {
+      "text": "/// Number of unavailable logical entries.",
+      "line": 312
+    },
+    {
+      "text": "/// An immutable view of one sealed foreground interval, produced by",
+      "line": 317
+    },
+    {
+      "text": "/// [`IntervalSealer`].",
+      "line": 318
+    },
+    {
+      "text": "/// When the interval started (the previous seal, or the end of the idle",
+      "line": 321
+    },
+    {
+      "text": "/// stretch preceding the interval's first event).",
+      "line": 322
+    },
+    {
+      "text": "/// The semantic event that completed the interval, including its metadata.",
+      "line": 324
+    },
+    {
+      "text": "/// Foreground work recorded during the interval, in completion order.",
+      "line": 326
+    },
+    {
+      "text": "/// [`ForegroundEvent::SmallPolls`] entries are collected into",
+      "line": 327
+    },
+    {
+      "text": "/// `small_polls` instead of appearing here.",
+      "line": 328
+    },
+    {
+      "text": "/// Span-tagged aggregates of task polls below [`TASK_POLL_FLOOR`]. Spans",
+      "line": 330
+    },
+    {
+      "text": "/// are retained so occupancy can apportion folded poll time to reporting",
+      "line": 331
+    },
+    {
+      "text": "/// windows narrower than the interval.",
+      "line": 332
+    },
+    {
+      "text": "/// Events lost to the interval's event cap, plus ring losses reported",
+      "line": 334
+    },
+    {
+      "text": "/// via [`IntervalSealer::note_lost`].",
+      "line": 335
+    },
+    {
+      "text": "/// Whether the journal had an unobserved gap during this interval.",
+      "line": 337
+    },
+    {
+      "text": "/// When the interval ended.",
+      "line": 342
+    },
+    {
+      "text": "/// The combined count and total of all folded sub-floor polls in the",
+      "line": 347
+    },
+    {
+      "text": "/// interval.",
+      "line": 348
+    },
+    {
+      "text": "/// Total foreground time occupied within the interval: the union of the",
+      "line": 357
+    },
+    {
+      "text": "/// recorded events' spans (clamped to the interval, so nested work like an",
+      "line": 358
+    },
+    {
+      "text": "/// action inside an input dispatch is not double counted) plus the folded",
+      "line": 359
+    },
+    {
+      "text": "/// small polls. Folded polls cannot be unioned with nested individually",
+      "line": 360
+    },
+    {
+      "text": "/// timed work, so this remains a close approximation.",
+      "line": 361
+    },
+    {
+      "text": "/// Like [`Self::occupancy`], but measured against an arbitrary window",
+      "line": 366
+    },
+    {
+      "text": "/// (e.g. a reporting window anchored at a frame's first invalidation).",
+      "line": 367
+    },
+    {
+      "text": "/// Event spans are clamped to the window. Folded polls carry no",
+      "line": 368
+    },
+    {
+      "text": "/// individual timestamps, so each flush's total is apportioned by how",
+      "line": 369
+    },
+    {
+      "text": "/// much of its span overlaps the window — assuming the folded time is",
+      "line": 370
+    },
+    {
+      "text": "/// spread uniformly across the span.",
+      "line": 371
+    },
+    {
+      "text": "// A point-like flush lies either inside or outside the",
+      "line": 404
+    },
+    {
+      "text": "// window.",
+      "line": 405
+    },
+    {
+      "text": "/// The fraction of the interval the foreground spent working, in `0.0..=1.0`.",
+      "line": 422
+    },
+    {
+      "text": "// Visibility and power changes clear `dirty_at`; `Window::refresh_visibility`",
+      "line": 457
+    },
+    {
+      "text": "// re-records the frame from the window's actual dirty state afterwards.",
+      "line": 458
+    },
+    {
+      "text": "// Idle boundaries require a retained event since the last boundary, not",
+      "line": 508
+    },
+    {
+      "text": "// merely folded sub-floor polls. Sporadic wake-ups (timers, file",
+      "line": 509
+    },
+    {
+      "text": "// watchers) leave the foreground idle after every tiny poll; a boundary",
+      "line": 510
+    },
+    {
+      "text": "// for each would re-admit to the ring the very polls the fold keeps out",
+      "line": 511
+    },
+    {
+      "text": "// of it, wrapping the ring within seconds. Folded-only work is discarded",
+      "line": 512
+    },
+    {
+      "text": "// at true idle so unrelated wake-ups cannot accumulate toward a later",
+      "line": 513
+    },
+    {
+      "text": "// frame budget. Polls remain folded while a frame or runnable is pending.",
+      "line": 514
+    },
+    {
+      "text": "// A suspend that was notified after it happened must not be reported",
+      "line": 558
+    },
+    {
+      "text": "// again by the suspend clock. A notification that precedes its",
+      "line": 559
+    },
+    {
+      "text": "// suspend (macOS posts will-sleep up to 30 s early) leaves the clock",
+      "line": 560
+    },
+    {
+      "text": "// to fire once more after wake, which only seals an empty interval.",
+      "line": 561
+    },
+    {
+      "text": "/// Interrupts measurements, as a power notification would, if the system",
+      "line": 566
+    },
+    {
+      "text": "/// suspended since the previous check. Measurements that end call this",
+      "line": 567
+    },
+    {
+      "text": "/// before deciding whether to keep themselves, so a suspend during them",
+      "line": 568
+    },
+    {
+      "text": "/// is detected even if its notification hasn't been handled yet.",
+      "line": 569
+    },
+    {
+      "text": "//",
+      "line": 570
+    },
+    {
+      "text": "// Power notifications arrive on the foreground thread, so work that was",
+      "line": 571
+    },
+    {
+      "text": "// running when the system suspended finishes before its notification is",
+      "line": 572
+    },
+    {
+      "text": "// handled (and on Windows the notification may never arrive).",
+      "line": 573
+    },
+    {
+      "text": "/// Seals the open interval and invalidates all measurements in progress",
+      "line": 586
+    },
+    {
+      "text": "/// at `at`, since they may span a suspend.",
+      "line": 587
+    },
+    {
+      "text": "/// Whether work that started at `start` spans a sleep or a wake, and so",
+      "line": 598
+    },
+    {
+      "text": "/// must not be measured as uninterrupted foreground work.",
+      "line": 599
+    },
+    {
+      "text": "/// Publishes a point record that is neither work nor a boundary. Folded",
+      "line": 649
+    },
+    {
+      "text": "/// polls stay folded: publishing them here would let them reach the",
+      "line": 650
+    },
+    {
+      "text": "/// sealer even when [`Self::end_turn`] later discards folded-only work.",
+      "line": 651
+    },
+    {
+      "text": "/// Seals retained work at a frame request that didn't draw. Like idle",
+      "line": 664
+    },
+    {
+      "text": "/// boundaries, skips require a retained event since the last boundary:",
+      "line": 665
+    },
+    {
+      "text": "/// platforms that request a frame every refresh would otherwise seal an",
+      "line": 666
+    },
+    {
+      "text": "/// empty interval, and flush folded polls, on every idle refresh.",
+      "line": 667
+    },
+    {
+      "text": "// Even a no-render callback can schedule or invalidate the next frame.",
+      "line": 672
+    },
+    {
+      "text": "// Skipping does not establish that the window's pending demand is met.",
+      "line": 673
+    },
+    {
+      "text": "/// Starts journaling on the calling thread. Called once by `App` construction",
+      "line": 737
+    },
+    {
+      "text": "/// on the main thread; every other thread's recording calls are no-ops.",
+      "line": 738
+    },
+    {
+      "text": "/// Idempotent so that multiple `App`s on one thread (tests) share one journal.",
+      "line": 739
+    },
+    {
+      "text": "/// Restores the previous foreground journal on drop, so a test's writer",
+      "line": 760
+    },
+    {
+      "text": "/// (turn depth, pending frames, retained-since-boundary state) never leaks",
+      "line": 761
+    },
+    {
+      "text": "/// into a later test that happens to reuse the same test-harness thread.",
+      "line": 762
+    },
+    {
+      "text": "/// Installs a fresh journal for the duration of a test, isolated from",
+      "line": 778
+    },
+    {
+      "text": "/// whatever a previous test left on this thread. Used by tests outside this",
+      "line": 779
+    },
+    {
+      "text": "/// module (e.g. `bench_context`) that need to observe journal entries",
+      "line": 780
+    },
+    {
+      "text": "/// without interference from the shared per-thread journal.",
+      "line": 781
+    },
+    {
+      "text": "/// Simulates the system spending `duration` suspended, as observed through",
+      "line": 813
+    },
+    {
+      "text": "/// the suspend clock of journals using [`ForegroundJournalWriter::with_test_suspend_clock`].",
+      "line": 814
+    },
+    {
+      "text": "/// Replaces the system suspend clock, so a real suspend during a test",
+      "line": 822
+    },
+    {
+      "text": "/// can't interrupt its measurements.",
+      "line": 823
+    },
+    {
+      "text": "// Visibility notifications delivered during sleep may have been missed.",
+      "line": 845
+    },
+    {
+      "text": "/// Total time the system has spent suspended since boot, or `None` where no",
+      "line": 862
+    },
+    {
+      "text": "/// clock provides it: the difference between a clock that counts suspended",
+      "line": 863
+    },
+    {
+      "text": "/// time and one that doesn't. The suspend-excluding clock is read first so",
+      "line": 864
+    },
+    {
+      "text": "/// read latency can't make the difference negative. Every read is served from",
+      "line": 865
+    },
+    {
+      "text": "/// memory the kernel maps into the process, without a syscall.",
+      "line": 866
+    },
+    {
+      "text": "// CLOCK_BOOTTIME is CLOCK_MONOTONIC plus time spent suspended:",
+      "line": 869
+    },
+    {
+      "text": "// https://man7.org/linux/man-pages/man2/clock_gettime.2.html",
+      "line": 870
+    },
+    {
+      "text": "// Declared here because libc deprecates its mach bindings, and these",
+      "line": 880
+    },
+    {
+      "text": "// three functions don't justify a `mach2` dependency. `<mach/mach_time.h>`",
+      "line": 881
+    },
+    {
+      "text": "// documents `mach_continuous_time` as \"like mach_absolute_time, but",
+      "line": 882
+    },
+    {
+      "text": "// advances during sleep\", so both count the same ticks:",
+      "line": 883
+    },
+    {
+      "text": "// https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_time.h",
+      "line": 884
+    },
+    {
+      "text": "// SAFETY: `info` is a valid, writable mach_timebase_info.",
+      "line": 899
+    },
+    {
+      "text": "// SAFETY: neither function has preconditions.",
+      "line": 903
+    },
+    {
+      "text": "// SAFETY: as above.",
+      "line": 905
+    },
+    {
+      "text": "// SAFETY: `time` is a valid, writable timespec.",
+      "line": 917
+    },
+    {
+      "text": "// SAFETY: `awake` is a valid, writable u64.",
+      "line": 933
+    },
+    {
+      "text": "// SAFETY: no preconditions.",
+      "line": 937
+    },
+    {
+      "text": "// Both count 100 ns units; unbiased interrupt time excludes sleep and",
+      "line": 939
+    },
+    {
+      "text": "// hibernation:",
+      "line": 940
+    },
+    {
+      "text": "// https://learn.microsoft.com/en-us/windows/win32/sysinfo/interrupt-time",
+      "line": 941
+    },
+    {
+      "text": "/// Whether work that started at `start` spans a sleep or a wake. Such work",
+      "line": 961
+    },
+    {
+      "text": "/// is dropped rather than measured.",
+      "line": 962
+    },
+    {
+      "text": "/// Whether a frame sample that started at `start` was measured while the",
+      "line": 976
+    },
+    {
+      "text": "/// window stayed visible and the system stayed awake.",
+      "line": 977
+    },
+    {
+      "text": "// TODO(gpui-profiler): the turn brackets in the dispatchers and",
+      "line": 991
+    },
+    {
+      "text": "// WindowProfiler are bare begin/end call pairs rather than uses of this",
+      "line": 992
+    },
+    {
+      "text": "// guard. A caught unwind between a pair leaves `turn_depth` (and potentially",
+      "line": 993
+    },
+    {
+      "text": "// the runnable counter) permanently unbalanced, which silently disables",
+      "line": 994
+    },
+    {
+      "text": "// idle boundaries for the rest of the process. Zed aborts on panics so",
+      "line": 995
+    },
+    {
+      "text": "// this is latent today, but gpui-as-a-library callers may catch unwinds;",
+      "line": 996
+    },
+    {
+      "text": "// route all bracketing through this guard.",
+      "line": 997
+    },
+    {
+      "text": "// Observing before the turn's work takes its start time means a suspend",
+      "line": 1012
+    },
+    {
+      "text": "// detected here never invalidates the work that follows it.",
+      "line": 1013
+    },
+    {
+      "text": "// `users` ensures the entry is only read while no writer owns the slot and is",
+      "line": 1100
+    },
+    {
+      "text": "// only written while no readers own it.",
+      "line": 1101
+    },
+    {
+      "text": "// SAFETY: setting SLOT_WRITER from zero gives this writer exclusive",
+      "line": 1122
+    },
+    {
+      "text": "// access to the slot until the Release store below.",
+      "line": 1123
+    },
+    {
+      "text": "// SAFETY: a matching sequence means the slot was initialized for this",
+      "line": 1138
+    },
+    {
+      "text": "// logical entry, and `guard` prevents the writer from overwriting it",
+      "line": 1139
+    },
+    {
+      "text": "// until after the Copy.",
+      "line": 1140
+    },
+    {
+      "text": "/// A cloneable handle to one foreground journal stream.",
+      "line": 1300
+    },
+    {
+      "text": "///",
+      "line": 1301
+    },
+    {
+      "text": "/// Each collector has an independent cursor. Collectors briefly pin one slot",
+      "line": 1302
+    },
+    {
+      "text": "/// at a time and never block recording; entries they could not observe are",
+      "line": 1303
+    },
+    {
+      "text": "/// reported as discontinuities. Apps on the same foreground thread share the",
+      "line": 1304
+    },
+    {
+      "text": "/// stream.",
+      "line": 1305
+    },
+    {
+      "text": "/// Creates an independent collector that observes entries offered after",
+      "line": 1322
+    },
+    {
+      "text": "/// this call.",
+      "line": 1323
+    },
+    {
+      "text": "/// Entries returned by one [`ForegroundJournalCollector::collect_unseen`] call.",
+      "line": 1332
+    },
+    {
+      "text": "/// Journal entries recorded since the previous drain, in recording order,",
+      "line": 1335
+    },
+    {
+      "text": "/// including synthetic [`ForegroundJournalEntry::Discontinuity`] markers at",
+      "line": 1336
+    },
+    {
+      "text": "/// unavailable logical positions.",
+      "line": 1337
+    },
+    {
+      "text": "/// Entries unavailable to this collector because they were overwritten or",
+      "line": 1339
+    },
+    {
+      "text": "/// could not be published after the fixed pending queue filled. This is the",
+      "line": 1340
+    },
+    {
+      "text": "/// aggregate of the discontinuity markers in `entries`.",
+      "line": 1341
+    },
+    {
+      "text": "/// Reads the foreground stream, tracking a cursor so each call to",
+      "line": 1345
+    },
+    {
+      "text": "/// [`Self::collect_unseen`] returns only entries recorded since the previous",
+      "line": 1346
+    },
+    {
+      "text": "/// call. Independent collectors do not affect each other.",
+      "line": 1347
+    },
+    {
+      "text": "/// Returns entries recorded since the previous call (or since the",
+      "line": 1354
+    },
+    {
+      "text": "/// collector was created), reporting how many were unavailable before this",
+      "line": 1355
+    },
+    {
+      "text": "/// drain observed them.",
+      "line": 1356
+    },
+    {
+      "text": "/// A pure state machine that groups foreground journal entries into",
+      "line": 1387
+    },
+    {
+      "text": "/// [`FrameSnapshot`]s.",
+      "line": 1388
+    },
+    {
+      "text": "///",
+      "line": 1389
+    },
+    {
+      "text": "/// Feed it drained entries in recording order. Work is carried across calls",
+      "line": 1390
+    },
+    {
+      "text": "/// until an explicit [`IntervalBoundary`] arrives. Idle time before an",
+      "line": 1391
+    },
+    {
+      "text": "/// interval's first event is excluded without relying on an elapsed-time",
+      "line": 1392
+    },
+    {
+      "text": "/// heuristic.",
+      "line": 1393
+    },
+    {
+      "text": "/// Creates a sealer whose first interval starts at `start` (typically",
+      "line": 1404
+    },
+    {
+      "text": "/// the moment the consumer's collector was created).",
+      "line": 1405
+    },
+    {
+      "text": "/// Accounts for a loss supplied outside a collector drain. Collector losses",
+      "line": 1416
+    },
+    {
+      "text": "/// are already represented by ordered discontinuity entries.",
+      "line": 1417
+    },
+    {
+      "text": "/// Processes a batch of drained entries, returning the snapshots completed",
+      "line": 1423
+    },
+    {
+      "text": "/// by explicit boundaries. Work without a following boundary is carried",
+      "line": 1424
+    },
+    {
+      "text": "/// over to subsequent calls.",
+      "line": 1425
+    },
+    {
+      "text": "// Pending-frame state gates boundaries on the writer side;",
+      "line": 1457
+    },
+    {
+      "text": "// the entries remain in the stream for consumers that want",
+      "line": 1458
+    },
+    {
+      "text": "// dirty timing, but the sealer has no use for them.",
+      "line": 1459
+    },
+    {
+      "text": "// Degrade gracefully at the cap: widen the last flush's span",
+      "line": 1488
+    },
+    {
+      "text": "// instead of dropping poll time, at the cost of coarser",
+      "line": 1489
+    },
+    {
+      "text": "// apportioning.",
+      "line": 1490
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1513
+    }
+  ],
+  "production_lines": 1513,
+  "production_bytes": 54898,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1514,
+      "end_line": 3544
+    }
+  ]
+}

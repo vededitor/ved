@@ -1,0 +1,8 @@
+module main
+import buffercodegen
+fn consume(value buffercodegen.Host) { assert value.strong_count() > 0 }
+fn main() {
+    host := buffercodegen.new_host(1, buffercodegen.NativeApi{})
+    consume(host)
+    println(host.strong_count()) // expected ownership error
+}

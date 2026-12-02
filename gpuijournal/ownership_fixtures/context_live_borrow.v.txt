@@ -1,0 +1,9 @@
+import gpuijournal
+fn consume(value gpuijournal.ThreadJournal) {}
+fn main() {
+ context := gpuijournal.new_thread_journal_with_capacity(gpuijournal.new_native_host(0, gpuijournal.NativeApi{}), 2, 1)
+ journal := gpuijournal.install_foreground_journal(&context)
+ borrow := &context
+ consume(context) // expected ownership error
+ assert !gpuijournal.power_interrupted_since(borrow, 1)
+}

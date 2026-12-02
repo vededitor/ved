@@ -1,0 +1,8 @@
+module main
+import buffercodegen
+fn consume(value buffercodegen.Request) { println(value.thread_id) }
+fn main() {
+    request := buffercodegen.Request{thread_id: 'session'.to_owned()}
+    consume(request)
+    println(request.thread_id) // expected ownership error
+}

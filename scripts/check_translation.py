@@ -530,5 +530,11 @@ if __name__=='__main__':
         check_ranked_comments_and_macros('columnarselection','columnar_selection','columnar_selection.rs',0,600),
         check('editorselection','editor_selection_translation_map.json','editor_selection_source_inventory.json',expected_production_count=67),
         check_ranked_comments_and_macros('editorselection','editor_selection','selection.rs',73,2822),
+        check('gpuijournal','journal_translation_map.json','journal_source_inventory.json',expected_production_count=93),
+        check_parallel_port_comments('gpuijournal','journal',281,1513,5),
+        check('actionlog','action_log_translation_map.json','action_log_source_inventory.json',expected_production_count=43),
+        check_parallel_port_comments('actionlog','action_log',56,1305,1),
+        check('buffercodegen','buffer_codegen_translation_map.json','buffer_codegen_source_inventory.json',expected_production_count=43),
+        check_parallel_port_comments('buffercodegen','buffer_codegen',26,1640,2),
     ]
     sys.exit(0 if all(results) else 1)

@@ -1,0 +1,4782 @@
+{
+  "source": "crates/gpui/src/profiler/journal.rs",
+  "comments": [
+    {
+      "source_line": 1,
+      "text": "//! A journal of foreground work and the semantic boundaries between activity intervals.",
+      "marker": "journal.rs:L1:C001",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L1",
+      "translated_comment": "A journal of foreground work and the semantic boundaries between activity intervals.",
+      "scope": "production"
+    },
+    {
+      "source_line": 2,
+      "text": "//!",
+      "marker": "journal.rs:L2:C002",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L2",
+      "translated_comment": "Documentation paragraph break.",
+      "scope": "production"
+    },
+    {
+      "source_line": 3,
+      "text": "//! The foreground thread records task polls, action handlers, input dispatches,",
+      "marker": "journal.rs:L3:C003",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L3",
+      "translated_comment": "The foreground thread records task polls, action handlers, input dispatches,",
+      "scope": "production"
+    },
+    {
+      "source_line": 4,
+      "text": "//! draws, and presentations as [`ForegroundEvent`]s in a bounded journal ring.",
+      "marker": "journal.rs:L4:C004",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L4",
+      "translated_comment": "draws, and presentations as `ForegroundEvent`s in a bounded journal ring.",
+      "scope": "production"
+    },
+    {
+      "source_line": 5,
+      "text": "//! Task polls shorter than [`TASK_POLL_FLOOR`] are folded into summaries, which",
+      "marker": "journal.rs:L5:C005",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L5",
+      "translated_comment": "Task polls shorter than `task_poll_floor` are folded into summaries, which",
+      "scope": "production"
+    },
+    {
+      "source_line": 6,
+      "text": "//! bound the stream by the number of slow polls while preserving their exact",
+      "marker": "journal.rs:L6:C006",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L6",
+      "translated_comment": "bound the stream by the number of slow polls while preserving their exact",
+      "scope": "production"
+    },
+    {
+      "source_line": 7,
+      "text": "//! count and total duration.",
+      "marker": "journal.rs:L7:C007",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L7",
+      "translated_comment": "count and total duration.",
+      "scope": "production"
+    },
+    {
+      "source_line": 8,
+      "text": "//!",
+      "marker": "journal.rs:L8:C008",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L8",
+      "translated_comment": "Documentation paragraph break.",
+      "scope": "production"
+    },
+    {
+      "source_line": 9,
+      "text": "//! Presentation, completed frame skips, and foreground idle are explicit",
+      "marker": "journal.rs:L9:C009",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L9",
+      "translated_comment": "Presentation, completed frame skips, and foreground idle are explicit",
+      "scope": "production"
+    },
+    {
+      "source_line": 10,
+      "text": "//! [`IntervalBoundary`] entries in the same stream. Independent [`ForegroundJournalCollector`]s",
+      "marker": "journal.rs:L10:C010",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L10",
+      "translated_comment": "`IntervalBoundary` entries in the same stream. Independent `ForegroundJournalCollector`s",
+      "scope": "production"
+    },
+    {
+      "source_line": 11,
+      "text": "//! feed entries to [`IntervalSealer`], a pure state machine that groups all work",
+      "marker": "journal.rs:L11:C011",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L11",
+      "translated_comment": "feed entries to `IntervalSealer`, a pure state machine that groups all work",
+      "scope": "production"
+    },
+    {
+      "source_line": 12,
+      "text": "//! preceding each boundary into a [`FrameSnapshot`]. The sealer does not infer",
+      "marker": "journal.rs:L12:C012",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L12",
+      "translated_comment": "preceding each boundary into a `FrameSnapshot`. The sealer does not infer",
+      "scope": "production"
+    },
+    {
+      "source_line": 13,
+      "text": "//! boundaries from elapsed time or from incidental event kinds such as draws.",
+      "marker": "journal.rs:L13:C013",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L13",
+      "translated_comment": "boundaries from elapsed time or from incidental event kinds such as draws.",
+      "scope": "production"
+    },
+    {
+      "source_line": 36,
+      "text": "/// Task polls shorter than this are folded into a [`PollSummary`] instead of",
+      "marker": "journal.rs:L36:C014",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L36",
+      "translated_comment": "Task polls shorter than this are folded into a `PollSummary` instead of",
+      "scope": "production"
+    },
+    {
+      "source_line": 37,
+      "text": "/// being recorded individually. This keeps the stream bounded by the number",
+      "marker": "journal.rs:L37:C015",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "record_task_poll"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L37",
+      "translated_comment": "being recorded individually. This keeps the stream bounded by the number",
+      "scope": "production"
+    },
+    {
+      "source_line": 38,
+      "text": "/// of *slow* polls while preserving their exact count and total duration.",
+      "marker": "journal.rs:L38:C016",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "record_task_poll"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L38",
+      "translated_comment": "of *slow* polls while preserving their exact count and total duration.",
+      "scope": "production"
+    },
+    {
+      "source_line": 41,
+      "text": "/// A dirty frame that has not been presented by this deadline stops blocking",
+      "marker": "journal.rs:L41:C017",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "record_task_poll"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L41",
+      "translated_comment": "A dirty frame that has not been presented by this deadline stops blocking",
+      "scope": "production"
+    },
+    {
+      "source_line": 42,
+      "text": "/// foreground-idle boundaries, so a window that never presents (hidden or",
+      "marker": "journal.rs:L42:C018",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.has_unexpired_pending_frame"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L42",
+      "translated_comment": "foreground-idle boundaries, so a window that never presents (hidden or",
+      "scope": "production"
+    },
+    {
+      "source_line": 43,
+      "text": "/// occluded windows receive no frame callbacks) cannot suppress boundaries",
+      "marker": "journal.rs:L43:C019",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.has_unexpired_pending_frame"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L43",
+      "translated_comment": "occluded windows receive no frame callbacks) cannot suppress boundaries",
+      "scope": "production"
+    },
+    {
+      "source_line": 44,
+      "text": "/// indefinitely. Expiry only unblocks: the open interval still seals at a",
+      "marker": "journal.rs:L44:C020",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.has_unexpired_pending_frame"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L44",
+      "translated_comment": "indefinitely. Expiry only unblocks: the open interval still seals at a",
+      "scope": "production"
+    },
+    {
+      "source_line": 45,
+      "text": "/// presentation, completed frame skip, or idle boundary, keeping a starving",
+      "marker": "journal.rs:L45:C021",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.has_unexpired_pending_frame"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L45",
+      "translated_comment": "presentation, completed frame skip, or idle boundary, keeping a starving",
+      "scope": "production"
+    },
+    {
+      "source_line": 46,
+      "text": "/// hang and the callback it starved in one interval.",
+      "marker": "journal.rs:L46:C022",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.has_unexpired_pending_frame"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L46",
+      "translated_comment": "hang and the callback it starved in one interval.",
+      "scope": "production"
+    },
+    {
+      "source_line": 49,
+      "text": "/// Growth in [`system_suspended_time`] below this is attributed to reading",
+      "marker": "journal.rs:L49:C023",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.has_unexpired_pending_frame"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L49",
+      "translated_comment": "Growth in `system_suspended_time` below this is attributed to reading",
+      "scope": "production"
+    },
+    {
+      "source_line": 50,
+      "text": "/// its two clocks separately (on Windows both advance only on the system",
+      "marker": "journal.rs:L50:C024",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.detect_suspend"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L50",
+      "translated_comment": "its two clocks separately (on Windows both advance only on the system",
+      "scope": "production"
+    },
+    {
+      "source_line": 51,
+      "text": "/// tick, up to 15.6 ms), not to a suspend. A real suspend, including freezing",
+      "marker": "journal.rs:L51:C025",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.detect_suspend"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L51",
+      "translated_comment": "tick, up to 15.6 ms), not to a suspend. A real suspend, including freezing",
+      "scope": "production"
+    },
+    {
+      "source_line": 52,
+      "text": "/// and thawing processes around it, takes far longer.",
+      "marker": "journal.rs:L52:C026",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.detect_suspend"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L52",
+      "translated_comment": "and thawing processes around it, takes far longer.",
+      "scope": "production"
+    },
+    {
+      "source_line": 55,
+      "text": "// Backstop against pathological event storms within a single interval. At the",
+      "marker": "journal.rs:L55:C027",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.detect_suspend"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L55",
+      "translated_comment": "Backstop against pathological event storms within a single interval. At the",
+      "scope": "production"
+    },
+    {
+      "source_line": 56,
+      "text": "// 100us floor, a fully hung second can produce at most ~10k recordable polls,",
+      "marker": "journal.rs:L56:C028",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "IntervalSealer.push_event"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L56",
+      "translated_comment": "100us floor, a fully hung second can produce at most ~10k recordable polls,",
+      "scope": "production"
+    },
+    {
+      "source_line": 57,
+      "text": "// so this bound is only reachable when something is already deeply wrong.",
+      "marker": "journal.rs:L57:C029",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "IntervalSealer.push_event"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L57",
+      "translated_comment": "so this bound is only reachable when something is already deeply wrong.",
+      "scope": "production"
+    },
+    {
+      "source_line": 60,
+      "text": "// Allow 4MiB for the fixed ring allocation, including each slot's atomic",
+      "marker": "journal.rs:L60:C030",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "IntervalSealer.push_event"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L60",
+      "translated_comment": "Allow 4MiB for the fixed ring allocation, including each slot's atomic",
+      "scope": "production"
+    },
+    {
+      "source_line": 61,
+      "text": "// metadata. The poll floor and frame cadence bound the event rate to roughly",
+      "marker": "journal.rs:L61:C031",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "journal_capacity_for_budget"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L61",
+      "translated_comment": "metadata. The poll floor and frame cadence bound the event rate to roughly",
+      "scope": "production"
+    },
+    {
+      "source_line": 62,
+      "text": "// 10k per second in the worst case, so this holds several seconds of",
+      "marker": "journal.rs:L62:C032",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "journal_capacity_for_budget"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L62",
+      "translated_comment": "10k per second in the worst case, so this holds several seconds of",
+      "scope": "production"
+    },
+    {
+      "source_line": 63,
+      "text": "// worst-case traffic between consumer drains.",
+      "marker": "journal.rs:L63:C033",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "journal_capacity_for_budget"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L63",
+      "translated_comment": "worst-case traffic between consumer drains.",
+      "scope": "production"
+    },
+    {
+      "source_line": 66,
+      "text": "// Absorbs brief collisions with a collector reading the exact slot being",
+      "marker": "journal.rs:L66:C034",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "journal_capacity_for_budget"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L66",
+      "translated_comment": "Absorbs brief collisions with a collector reading the exact slot being",
+      "scope": "production"
+    },
+    {
+      "source_line": 67,
+      "text": "// wrapped. The foreground never waits for a reader; queued entries are retried",
+      "marker": "journal.rs:L67:C035",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "journal_capacity_for_budget"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L67",
+      "translated_comment": "wrapped. The foreground never waits for a reader; queued entries are retried",
+      "scope": "production"
+    },
+    {
+      "source_line": 68,
+      "text": "// in order on the next publication.",
+      "marker": "journal.rs:L68:C036",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "journal_capacity_for_budget"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L68",
+      "translated_comment": "in order on the next publication.",
+      "scope": "production"
+    },
+    {
+      "source_line": 71,
+      "text": "/// One entry in the foreground stream.",
+      "marker": "journal.rs:L71:C037",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L71",
+      "translated_comment": "One entry in the foreground stream.",
+      "scope": "production"
+    },
+    {
+      "source_line": 72,
+      "text": "///",
+      "marker": "journal.rs:L72:C038",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L72",
+      "translated_comment": "Documentation paragraph break.",
+      "scope": "production"
+    },
+    {
+      "source_line": 73,
+      "text": "/// Events are recorded in completion order (ordered by their end time). An",
+      "marker": "journal.rs:L73:C039",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L73",
+      "translated_comment": "Events are recorded in completion order (ordered by their end time). An",
+      "scope": "production"
+    },
+    {
+      "source_line": 74,
+      "text": "/// event that was in progress across a frame boundary (e.g. the task poll",
+      "marker": "journal.rs:L74:C040",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L74",
+      "translated_comment": "event that was in progress across a frame boundary (e.g. the task poll",
+      "scope": "production"
+    },
+    {
+      "source_line": 75,
+      "text": "/// enclosing a draw) is recorded when it *ends*, with timestamps that may",
+      "marker": "journal.rs:L75:C041",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L75",
+      "translated_comment": "enclosing a draw) is recorded when it *ends*, with timestamps that may",
+      "scope": "production"
+    },
+    {
+      "source_line": 76,
+      "text": "/// precede events recorded before it.",
+      "marker": "journal.rs:L76:C042",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L76",
+      "translated_comment": "precede events recorded before it.",
+      "scope": "production"
+    },
+    {
+      "source_line": 79,
+      "text": "/// A foreground task poll at least [`TASK_POLL_FLOOR`] long.",
+      "marker": "journal.rs:L79:C043",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L79",
+      "translated_comment": "A foreground task poll at least `task_poll_floor` long.",
+      "scope": "production"
+    },
+    {
+      "source_line": 81,
+      "text": "/// A completed action handler.",
+      "marker": "journal.rs:L81:C044",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L81",
+      "translated_comment": "A completed action handler.",
+      "scope": "production"
+    },
+    {
+      "source_line": 83,
+      "text": "/// A dispatched platform input event.",
+      "marker": "journal.rs:L83:C045",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L83",
+      "translated_comment": "A dispatched platform input event.",
+      "scope": "production"
+    },
+    {
+      "source_line": 85,
+      "text": "/// A completed window draw.",
+      "marker": "journal.rs:L85:C046",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L85",
+      "translated_comment": "A completed window draw.",
+      "scope": "production"
+    },
+    {
+      "source_line": 87,
+      "text": "/// One phase of drawing a view, recorded during the draw that contains it.",
+      "marker": "journal.rs:L87:C047",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L87",
+      "translated_comment": "One phase of drawing a view, recorded during the draw that contains it.",
+      "scope": "production"
+    },
+    {
+      "source_line": 89,
+      "text": "/// Work spent submitting a frame to the platform.",
+      "marker": "journal.rs:L89:C048",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L89",
+      "translated_comment": "Work spent submitting a frame to the platform.",
+      "scope": "production"
+    },
+    {
+      "source_line": 91,
+      "text": "/// Aggregate of task polls below [`TASK_POLL_FLOOR`], flushed before the",
+      "marker": "journal.rs:L91:C049",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L91",
+      "translated_comment": "Aggregate of task polls below `task_poll_floor`, flushed before the",
+      "scope": "production"
+    },
+    {
+      "source_line": 92,
+      "text": "/// next individually retained event or interval boundary.",
+      "marker": "journal.rs:L92:C050",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L92",
+      "translated_comment": "next individually retained event or interval boundary.",
+      "scope": "production"
+    },
+    {
+      "source_line": 97,
+      "text": "/// When the work described by this event began. For draws this is the",
+      "marker": "journal.rs:L97:C051",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L97",
+      "translated_comment": "When the work described by this event began. For draws this is the",
+      "scope": "production"
+    },
+    {
+      "source_line": 98,
+      "text": "/// start of the draw itself, not the frame's first invalidation.",
+      "marker": "journal.rs:L98:C052",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.start_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L98",
+      "translated_comment": "start of the draw itself, not the frame's first invalidation.",
+      "scope": "production"
+    },
+    {
+      "source_line": 111,
+      "text": "/// When the work described by this event ended.",
+      "marker": "journal.rs:L111:C053",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.end_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L111",
+      "translated_comment": "When the work described by this event ended.",
+      "scope": "production"
+    },
+    {
+      "source_line": 124,
+      "text": "/// How long the work described by this event took. For",
+      "marker": "journal.rs:L124:C054",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.duration"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L124",
+      "translated_comment": "How long the work described by this event took. For",
+      "scope": "production"
+    },
+    {
+      "source_line": 125,
+      "text": "/// [`Self::SmallPolls`] this is the span the summary covers, not time",
+      "marker": "journal.rs:L125:C055",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.duration"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L125",
+      "translated_comment": "`SmallPolls` this is the span the summary covers, not time",
+      "scope": "production"
+    },
+    {
+      "source_line": 126,
+      "text": "/// spent polling; use the summary's `total` for occupancy.",
+      "marker": "journal.rs:L126:C056",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundEvent.duration"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L126",
+      "translated_comment": "spent polling; use the summary's `total` for occupancy.",
+      "scope": "production"
+    },
+    {
+      "source_line": 132,
+      "text": "/// Timing of one platform input dispatch on a window.",
+      "marker": "journal.rs:L132:C057",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_input"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L132",
+      "translated_comment": "Timing of one platform input dispatch on a window.",
+      "scope": "production"
+    },
+    {
+      "source_line": 135,
+      "text": "/// The platform input variant dispatched (see",
+      "marker": "journal.rs:L135:C058",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_input"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L135",
+      "translated_comment": "The platform input variant dispatched (see",
+      "scope": "production"
+    },
+    {
+      "source_line": 136,
+      "text": "/// [`crate::PlatformInput::kind_name`]).",
+      "marker": "journal.rs:L136:C059",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_input"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L136",
+      "translated_comment": "`crate.PlatformInput.kind_name`).",
+      "scope": "production"
+    },
+    {
+      "source_line": 138,
+      "text": "/// When the input dispatch started.",
+      "marker": "journal.rs:L138:C060",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_input"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L138",
+      "translated_comment": "When the input dispatch started.",
+      "scope": "production"
+    },
+    {
+      "source_line": 140,
+      "text": "/// When the input dispatch finished.",
+      "marker": "journal.rs:L140:C061",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_input"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L140",
+      "translated_comment": "When the input dispatch finished.",
+      "scope": "production"
+    },
+    {
+      "source_line": 142,
+      "text": "/// Whether handling the input invalidated a window.",
+      "marker": "journal.rs:L142:C062",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_input"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L142",
+      "translated_comment": "Whether handling the input invalidated a window.",
+      "scope": "production"
+    },
+    {
+      "source_line": 146,
+      "text": "/// A frame callback entering the foreground, without implying foreground work.",
+      "marker": "journal.rs:L146:C063",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_platform_signal"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L146",
+      "translated_comment": "A frame callback entering the foreground, without implying foreground work.",
+      "scope": "production"
+    },
+    {
+      "source_line": 149,
+      "text": "/// The window receiving the callback.",
+      "marker": "journal.rs:L149:C064",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_platform_signal"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L149",
+      "translated_comment": "The window receiving the callback.",
+      "scope": "production"
+    },
+    {
+      "source_line": 151,
+      "text": "/// When the platform requested the callback, if its clock is supported.",
+      "marker": "journal.rs:L151:C065",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_platform_signal"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L151",
+      "translated_comment": "When the platform requested the callback, if its clock is supported.",
+      "scope": "production"
+    },
+    {
+      "source_line": 153,
+      "text": "/// When foreground handling began.",
+      "marker": "journal.rs:L153:C066",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_platform_signal"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L153",
+      "translated_comment": "When foreground handling began.",
+      "scope": "production"
+    },
+    {
+      "source_line": 155,
+      "text": "/// Whether the callback came from the platform or local scheduling.",
+      "marker": "journal.rs:L155:C067",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_platform_signal"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L155",
+      "translated_comment": "Whether the callback came from the platform or local scheduling.",
+      "scope": "production"
+    },
+    {
+      "source_line": 159,
+      "text": "/// Why a completed frame request did not draw a new frame.",
+      "marker": "journal.rs:L159:C068",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_frame_skipped"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L159",
+      "translated_comment": "Why a completed frame request did not draw a new frame.",
+      "scope": "production"
+    },
+    {
+      "source_line": 162,
+      "text": "/// The callback completed without needing a new render.",
+      "marker": "journal.rs:L162:C069",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_frame_skipped"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L162",
+      "translated_comment": "The callback completed without needing a new render.",
+      "scope": "production"
+    },
+    {
+      "source_line": 164,
+      "text": "/// An inactive window deferred drawing.",
+      "marker": "journal.rs:L164:C070",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_frame_skipped"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L164",
+      "translated_comment": "An inactive window deferred drawing.",
+      "scope": "production"
+    },
+    {
+      "source_line": 166,
+      "text": "/// Thermal throttling deferred drawing.",
+      "marker": "journal.rs:L166:C071",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_frame_skipped"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L166",
+      "translated_comment": "Thermal throttling deferred drawing.",
+      "scope": "production"
+    },
+    {
+      "source_line": 168,
+      "text": "/// Low power mode deferred drawing.",
+      "marker": "journal.rs:L168:C072",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_frame_skipped"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L168",
+      "translated_comment": "Low power mode deferred drawing.",
+      "scope": "production"
+    },
+    {
+      "source_line": 170,
+      "text": "/// A scene animation's frame rate cap deferred presenting.",
+      "marker": "journal.rs:L170:C073",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_frame_skipped"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L170",
+      "translated_comment": "A scene animation's frame rate cap deferred presenting.",
+      "scope": "production"
+    },
+    {
+      "source_line": 174,
+      "text": "/// A completed frame request that returned without drawing a new frame.",
+      "marker": "journal.rs:L174:C074",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_frame_skipped"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L174",
+      "translated_comment": "A completed frame request that returned without drawing a new frame.",
+      "scope": "production"
+    },
+    {
+      "source_line": 177,
+      "text": "/// The window whose callback returned.",
+      "marker": "journal.rs:L177:C075",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_frame_skipped"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L177",
+      "translated_comment": "The window whose callback returned.",
+      "scope": "production"
+    },
+    {
+      "source_line": 179,
+      "text": "/// When the foreground completed this callback.",
+      "marker": "journal.rs:L179:C076",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_frame_skipped"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L179",
+      "translated_comment": "When the foreground completed this callback.",
+      "scope": "production"
+    },
+    {
+      "source_line": 181,
+      "text": "/// Why no new frame was drawn.",
+      "marker": "journal.rs:L181:C077",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "record_frame_skipped"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L181",
+      "translated_comment": "Why no new frame was drawn.",
+      "scope": "production"
+    },
+    {
+      "source_line": 185,
+      "text": "/// Exact count and total duration of task polls below [`TASK_POLL_FLOOR`].",
+      "marker": "journal.rs:L185:C078",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "PollSummary.add"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L185",
+      "translated_comment": "Exact count and total duration of task polls below `task_poll_floor`.",
+      "scope": "production"
+    },
+    {
+      "source_line": 188,
+      "text": "/// Number of polls below the floor.",
+      "marker": "journal.rs:L188:C079",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "PollSummary.add"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L188",
+      "translated_comment": "Number of polls below the floor.",
+      "scope": "production"
+    },
+    {
+      "source_line": 190,
+      "text": "/// Total duration of polls below the floor.",
+      "marker": "journal.rs:L190:C080",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "PollSummary.add"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L190",
+      "translated_comment": "Total duration of polls below the floor.",
+      "scope": "production"
+    },
+    {
+      "source_line": 201,
+      "text": "/// A flushed [`PollSummary`] and the tightest span containing its folded polls.",
+      "marker": "journal.rs:L201:C081",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.fold_small_poll"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L201",
+      "translated_comment": "A flushed `PollSummary` and the tightest span containing its folded polls.",
+      "scope": "production"
+    },
+    {
+      "source_line": 204,
+      "text": "/// The folded polls.",
+      "marker": "journal.rs:L204:C082",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.fold_small_poll"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L204",
+      "translated_comment": "The folded polls.",
+      "scope": "production"
+    },
+    {
+      "source_line": 206,
+      "text": "/// When the first folded poll began.",
+      "marker": "journal.rs:L206:C083",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.fold_small_poll"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L206",
+      "translated_comment": "When the first folded poll began.",
+      "scope": "production"
+    },
+    {
+      "source_line": 208,
+      "text": "/// When the last folded poll ended.",
+      "marker": "journal.rs:L208:C084",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.fold_small_poll"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L208",
+      "translated_comment": "When the last folded poll ended.",
+      "scope": "production"
+    },
+    {
+      "source_line": 212,
+      "text": "/// A newly drawn frame and the platform submission that completed its interval.",
+      "marker": "journal.rs:L212:C085",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "PresentedFrame.dirty_to_present_duration"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L212",
+      "translated_comment": "A newly drawn frame and the platform submission that completed its interval.",
+      "scope": "production"
+    },
+    {
+      "source_line": 215,
+      "text": "/// The draw whose rendered scene was submitted.",
+      "marker": "journal.rs:L215:C086",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "PresentedFrame.dirty_to_present_duration"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L215",
+      "translated_comment": "The draw whose rendered scene was submitted.",
+      "scope": "production"
+    },
+    {
+      "source_line": 217,
+      "text": "/// Work spent submitting that scene to the platform.",
+      "marker": "journal.rs:L217:C087",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "PresentedFrame.dirty_to_present_duration"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L217",
+      "translated_comment": "Work spent submitting that scene to the platform.",
+      "scope": "production"
+    },
+    {
+      "source_line": 222,
+      "text": "/// Time from the frame's first invalidation through platform submission.",
+      "marker": "journal.rs:L222:C088",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "PresentedFrame.dirty_to_present_duration"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L222",
+      "translated_comment": "Time from the frame's first invalidation through platform submission.",
+      "scope": "production"
+    },
+    {
+      "source_line": 230,
+      "text": "/// The semantic event that completed a foreground activity interval.",
+      "marker": "journal.rs:L230:C089",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "IntervalBoundary.end_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L230",
+      "translated_comment": "The semantic event that completed a foreground activity interval.",
+      "scope": "production"
+    },
+    {
+      "source_line": 233,
+      "text": "/// A newly drawn frame was submitted to the platform.",
+      "marker": "journal.rs:L233:C090",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "IntervalBoundary.end_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L233",
+      "translated_comment": "A newly drawn frame was submitted to the platform.",
+      "scope": "production"
+    },
+    {
+      "source_line": 235,
+      "text": "/// A callback completed without drawing, excluding reentrant callbacks.",
+      "marker": "journal.rs:L235:C091",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "IntervalBoundary.end_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L235",
+      "translated_comment": "A callback completed without drawing, excluding reentrant callbacks.",
+      "scope": "production"
+    },
+    {
+      "source_line": 237,
+      "text": "/// The foreground returned to an idle platform loop with no unexpired",
+      "marker": "journal.rs:L237:C092",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "IntervalBoundary.end_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L237",
+      "translated_comment": "The foreground returned to an idle platform loop with no unexpired",
+      "scope": "production"
+    },
+    {
+      "source_line": 238,
+      "text": "/// frame pending.",
+      "marker": "journal.rs:L238:C093",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "IntervalBoundary.end_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L238",
+      "translated_comment": "frame pending.",
+      "scope": "production"
+    },
+    {
+      "source_line": 240,
+      "text": "/// When the foreground went idle.",
+      "marker": "journal.rs:L240:C094",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "IntervalBoundary.end_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L240",
+      "translated_comment": "When the foreground went idle.",
+      "scope": "production"
+    },
+    {
+      "source_line": 243,
+      "text": "/// A system suspend interrupted the measurement interval, observed either",
+      "marker": "journal.rs:L243:C095",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "IntervalBoundary.end_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L243",
+      "translated_comment": "A system suspend interrupted the measurement interval, observed either",
+      "scope": "production"
+    },
+    {
+      "source_line": 244,
+      "text": "/// through a power notification or through the suspend clock.",
+      "marker": "journal.rs:L244:C096",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "IntervalBoundary.end_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L244",
+      "translated_comment": "through a power notification or through the suspend clock.",
+      "scope": "production"
+    },
+    {
+      "source_line": 246,
+      "text": "/// When the foreground noticed the suspend, through a notification or",
+      "marker": "journal.rs:L246:C097",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "IntervalBoundary.end_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L246",
+      "translated_comment": "When the foreground noticed the suspend, through a notification or",
+      "scope": "production"
+    },
+    {
+      "source_line": 247,
+      "text": "/// the suspend clock.",
+      "marker": "journal.rs:L247:C098",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "IntervalBoundary.end_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L247",
+      "translated_comment": "the suspend clock.",
+      "scope": "production"
+    },
+    {
+      "source_line": 253,
+      "text": "/// When the interval ended.",
+      "marker": "journal.rs:L253:C099",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "IntervalBoundary.end_time"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L253",
+      "translated_comment": "When the interval ended.",
+      "scope": "production"
+    },
+    {
+      "source_line": 262,
+      "text": "/// The first invalidation of the frame satisfied by this boundary, if any.",
+      "marker": "journal.rs:L262:C100",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "IntervalBoundary.dirty_at"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L262",
+      "translated_comment": "The first invalidation of the frame satisfied by this boundary, if any.",
+      "scope": "production"
+    },
+    {
+      "source_line": 271,
+      "text": "/// A control-plane change to one window's pending-frame state.",
+      "marker": "journal.rs:L271:C101",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.record_frame_state"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L271",
+      "translated_comment": "A control-plane change to one window's pending-frame state.",
+      "scope": "production"
+    },
+    {
+      "source_line": 274,
+      "text": "/// The window has a frame waiting to be presented.",
+      "marker": "journal.rs:L274:C102",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.record_frame_state"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L274",
+      "translated_comment": "The window has a frame waiting to be presented.",
+      "scope": "production"
+    },
+    {
+      "source_line": 276,
+      "text": "/// The window waiting for presentation.",
+      "marker": "journal.rs:L276:C103",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.record_frame_state"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L276",
+      "translated_comment": "The window waiting for presentation.",
+      "scope": "production"
+    },
+    {
+      "source_line": 278,
+      "text": "/// When this frame generation first became dirty.",
+      "marker": "journal.rs:L278:C104",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.record_frame_state"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L278",
+      "translated_comment": "When this frame generation first became dirty.",
+      "scope": "production"
+    },
+    {
+      "source_line": 281,
+      "text": "/// The window closed, so any pending frame no longer blocks idle",
+      "marker": "journal.rs:L281:C105",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.record_frame_state"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L281",
+      "translated_comment": "The window closed, so any pending frame no longer blocks idle",
+      "scope": "production"
+    },
+    {
+      "source_line": 282,
+      "text": "/// boundaries.",
+      "marker": "journal.rs:L282:C106",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.record_frame_state"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L282",
+      "translated_comment": "boundaries.",
+      "scope": "production"
+    },
+    {
+      "source_line": 284,
+      "text": "/// The window that closed.",
+      "marker": "journal.rs:L284:C107",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.record_frame_state"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L284",
+      "translated_comment": "The window that closed.",
+      "scope": "production"
+    },
+    {
+      "source_line": 286,
+      "text": "/// When the window closed.",
+      "marker": "journal.rs:L286:C108",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.record_frame_state"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L286",
+      "translated_comment": "When the window closed.",
+      "scope": "production"
+    },
+    {
+      "source_line": 291,
+      "text": "/// One item retained in the foreground journal.",
+      "marker": "journal.rs:L291:C109",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "JournalPublisher.publish"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L291",
+      "translated_comment": "One item retained in the foreground journal.",
+      "scope": "production"
+    },
+    {
+      "source_line": 294,
+      "text": "/// A completed piece of foreground work.",
+      "marker": "journal.rs:L294:C110",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "JournalPublisher.publish"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L294",
+      "translated_comment": "A completed piece of foreground work.",
+      "scope": "production"
+    },
+    {
+      "source_line": 296,
+      "text": "/// A semantic interval boundary.",
+      "marker": "journal.rs:L296:C111",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "JournalPublisher.publish"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L296",
+      "translated_comment": "A semantic interval boundary.",
+      "scope": "production"
+    },
+    {
+      "source_line": 298,
+      "text": "/// A change to pending-frame state. This is metadata, not foreground work.",
+      "marker": "journal.rs:L298:C112",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "JournalPublisher.publish"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L298",
+      "translated_comment": "A change to pending-frame state. This is metadata, not foreground work.",
+      "scope": "production"
+    },
+    {
+      "source_line": 300,
+      "text": "/// A callback entering the foreground; not work or an interval boundary.",
+      "marker": "journal.rs:L300:C113",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "JournalPublisher.publish"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L300",
+      "translated_comment": "A callback entering the foreground; not work or an interval boundary.",
+      "scope": "production"
+    },
+    {
+      "source_line": 302,
+      "text": "/// A nested frame request deferred while an enclosing draw was still running.",
+      "marker": "journal.rs:L302:C114",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "JournalPublisher.publish"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L302",
+      "translated_comment": "A nested frame request deferred while an enclosing draw was still running.",
+      "scope": "production"
+    },
+    {
+      "source_line": 304,
+      "text": "/// The window whose nested frame request was deferred.",
+      "marker": "journal.rs:L304:C115",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "JournalPublisher.publish"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L304",
+      "translated_comment": "The window whose nested frame request was deferred.",
+      "scope": "production"
+    },
+    {
+      "source_line": 306,
+      "text": "/// When the nested frame request was deferred.",
+      "marker": "journal.rs:L306:C116",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "JournalPublisher.publish"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L306",
+      "translated_comment": "When the nested frame request was deferred.",
+      "scope": "production"
+    },
+    {
+      "source_line": 309,
+      "text": "/// One or more logical entries were unavailable at this point in the",
+      "marker": "journal.rs:L309:C117",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "JournalPublisher.publish"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L309",
+      "translated_comment": "One or more logical entries were unavailable at this point in the",
+      "scope": "production"
+    },
+    {
+      "source_line": 310,
+      "text": "/// stream. Consumers must not infer interval boundaries across this gap.",
+      "marker": "journal.rs:L310:C118",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "JournalPublisher.publish"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L310",
+      "translated_comment": "stream. Consumers must not infer interval boundaries across this gap.",
+      "scope": "production"
+    },
+    {
+      "source_line": 312,
+      "text": "/// Number of unavailable logical entries.",
+      "marker": "journal.rs:L312:C119",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "JournalPublisher.publish"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L312",
+      "translated_comment": "Number of unavailable logical entries.",
+      "scope": "production"
+    },
+    {
+      "source_line": 317,
+      "text": "/// An immutable view of one sealed foreground interval, produced by",
+      "marker": "journal.rs:L317:C120",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L317",
+      "translated_comment": "An immutable view of one sealed foreground interval, produced by",
+      "scope": "production"
+    },
+    {
+      "source_line": 318,
+      "text": "/// [`IntervalSealer`].",
+      "marker": "journal.rs:L318:C121",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L318",
+      "translated_comment": "`IntervalSealer`.",
+      "scope": "production"
+    },
+    {
+      "source_line": 321,
+      "text": "/// When the interval started (the previous seal, or the end of the idle",
+      "marker": "journal.rs:L321:C122",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L321",
+      "translated_comment": "When the interval started (the previous seal, or the end of the idle",
+      "scope": "production"
+    },
+    {
+      "source_line": 322,
+      "text": "/// stretch preceding the interval's first event).",
+      "marker": "journal.rs:L322:C123",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L322",
+      "translated_comment": "stretch preceding the interval's first event).",
+      "scope": "production"
+    },
+    {
+      "source_line": 324,
+      "text": "/// The semantic event that completed the interval, including its metadata.",
+      "marker": "journal.rs:L324:C124",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L324",
+      "translated_comment": "The semantic event that completed the interval, including its metadata.",
+      "scope": "production"
+    },
+    {
+      "source_line": 326,
+      "text": "/// Foreground work recorded during the interval, in completion order.",
+      "marker": "journal.rs:L326:C125",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L326",
+      "translated_comment": "Foreground work recorded during the interval, in completion order.",
+      "scope": "production"
+    },
+    {
+      "source_line": 327,
+      "text": "/// [`ForegroundEvent::SmallPolls`] entries are collected into",
+      "marker": "journal.rs:L327:C126",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L327",
+      "translated_comment": "`ForegroundEvent.SmallPolls` entries are collected into",
+      "scope": "production"
+    },
+    {
+      "source_line": 328,
+      "text": "/// `small_polls` instead of appearing here.",
+      "marker": "journal.rs:L328:C127",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L328",
+      "translated_comment": "`small_polls` instead of appearing here.",
+      "scope": "production"
+    },
+    {
+      "source_line": 330,
+      "text": "/// Span-tagged aggregates of task polls below [`TASK_POLL_FLOOR`]. Spans",
+      "marker": "journal.rs:L330:C128",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L330",
+      "translated_comment": "Span-tagged aggregates of task polls below `task_poll_floor`. Spans",
+      "scope": "production"
+    },
+    {
+      "source_line": 331,
+      "text": "/// are retained so occupancy can apportion folded poll time to reporting",
+      "marker": "journal.rs:L331:C129",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L331",
+      "translated_comment": "are retained so occupancy can apportion folded poll time to reporting",
+      "scope": "production"
+    },
+    {
+      "source_line": 332,
+      "text": "/// windows narrower than the interval.",
+      "marker": "journal.rs:L332:C130",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L332",
+      "translated_comment": "windows narrower than the interval.",
+      "scope": "production"
+    },
+    {
+      "source_line": 334,
+      "text": "/// Events lost to the interval's event cap, plus ring losses reported",
+      "marker": "journal.rs:L334:C131",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L334",
+      "translated_comment": "Events lost to the interval's event cap, plus ring losses reported",
+      "scope": "production"
+    },
+    {
+      "source_line": 335,
+      "text": "/// via [`IntervalSealer::note_lost`].",
+      "marker": "journal.rs:L335:C132",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L335",
+      "translated_comment": "via `IntervalSealer.note_lost`.",
+      "scope": "production"
+    },
+    {
+      "source_line": 337,
+      "text": "/// Whether the journal had an unobserved gap during this interval.",
+      "marker": "journal.rs:L337:C133",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L337",
+      "translated_comment": "Whether the journal had an unobserved gap during this interval.",
+      "scope": "production"
+    },
+    {
+      "source_line": 342,
+      "text": "/// When the interval ended.",
+      "marker": "journal.rs:L342:C134",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.interval_end"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L342",
+      "translated_comment": "When the interval ended.",
+      "scope": "production"
+    },
+    {
+      "source_line": 347,
+      "text": "/// The combined count and total of all folded sub-floor polls in the",
+      "marker": "journal.rs:L347:C135",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.small_poll_summary"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L347",
+      "translated_comment": "The combined count and total of all folded sub-floor polls in the",
+      "scope": "production"
+    },
+    {
+      "source_line": 348,
+      "text": "/// interval.",
+      "marker": "journal.rs:L348:C136",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.small_poll_summary"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L348",
+      "translated_comment": "interval.",
+      "scope": "production"
+    },
+    {
+      "source_line": 357,
+      "text": "/// Total foreground time occupied within the interval: the union of the",
+      "marker": "journal.rs:L357:C137",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L357",
+      "translated_comment": "Total foreground time occupied within the interval: the union of the",
+      "scope": "production"
+    },
+    {
+      "source_line": 358,
+      "text": "/// recorded events' spans (clamped to the interval, so nested work like an",
+      "marker": "journal.rs:L358:C138",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L358",
+      "translated_comment": "recorded events' spans (clamped to the interval, so nested work like an",
+      "scope": "production"
+    },
+    {
+      "source_line": 359,
+      "text": "/// action inside an input dispatch is not double counted) plus the folded",
+      "marker": "journal.rs:L359:C139",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L359",
+      "translated_comment": "action inside an input dispatch is not double counted) plus the folded",
+      "scope": "production"
+    },
+    {
+      "source_line": 360,
+      "text": "/// small polls. Folded polls cannot be unioned with nested individually",
+      "marker": "journal.rs:L360:C140",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L360",
+      "translated_comment": "small polls. Folded polls cannot be unioned with nested individually",
+      "scope": "production"
+    },
+    {
+      "source_line": 361,
+      "text": "/// timed work, so this remains a close approximation.",
+      "marker": "journal.rs:L361:C141",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L361",
+      "translated_comment": "timed work, so this remains a close approximation.",
+      "scope": "production"
+    },
+    {
+      "source_line": 366,
+      "text": "/// Like [`Self::occupancy`], but measured against an arbitrary window",
+      "marker": "journal.rs:L366:C142",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy_within"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L366",
+      "translated_comment": "Like `occupancy`, but measured against an arbitrary window",
+      "scope": "production"
+    },
+    {
+      "source_line": 367,
+      "text": "/// (e.g. a reporting window anchored at a frame's first invalidation).",
+      "marker": "journal.rs:L367:C143",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy_within"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L367",
+      "translated_comment": "(e.g. a reporting window anchored at a frame's first invalidation).",
+      "scope": "production"
+    },
+    {
+      "source_line": 368,
+      "text": "/// Event spans are clamped to the window. Folded polls carry no",
+      "marker": "journal.rs:L368:C144",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy_within"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L368",
+      "translated_comment": "Event spans are clamped to the window. Folded polls carry no",
+      "scope": "production"
+    },
+    {
+      "source_line": 369,
+      "text": "/// individual timestamps, so each flush's total is apportioned by how",
+      "marker": "journal.rs:L369:C145",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy_within"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L369",
+      "translated_comment": "individual timestamps, so each flush's total is apportioned by how",
+      "scope": "production"
+    },
+    {
+      "source_line": 370,
+      "text": "/// much of its span overlaps the window — assuming the folded time is",
+      "marker": "journal.rs:L370:C146",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy_within"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L370",
+      "translated_comment": "much of its span overlaps the window — assuming the folded time is",
+      "scope": "production"
+    },
+    {
+      "source_line": 371,
+      "text": "/// spread uniformly across the span.",
+      "marker": "journal.rs:L371:C147",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy_within"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L371",
+      "translated_comment": "spread uniformly across the span.",
+      "scope": "production"
+    },
+    {
+      "source_line": 404,
+      "text": "// A point-like flush lies either inside or outside the",
+      "marker": "journal.rs:L404:C148",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy_within"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L404",
+      "translated_comment": "A point-like flush lies either inside or outside the",
+      "scope": "production"
+    },
+    {
+      "source_line": 405,
+      "text": "// window.",
+      "marker": "journal.rs:L405:C149",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.occupancy_within"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L405",
+      "translated_comment": "window.",
+      "scope": "production"
+    },
+    {
+      "source_line": 422,
+      "text": "/// The fraction of the interval the foreground spent working, in `0.0..=1.0`.",
+      "marker": "journal.rs:L422:C150",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "FrameSnapshot.busy_fraction"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L422",
+      "translated_comment": "The fraction of the interval the foreground spent working, in `0.0..=1.0`.",
+      "scope": "production"
+    },
+    {
+      "source_line": 457,
+      "text": "// Visibility and power changes clear `dirty_at`; `Window::refresh_visibility`",
+      "marker": "journal.rs:L457:C151",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "new_window_frame_state"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L457",
+      "translated_comment": "Visibility and power changes clear `dirty_at`; `NativeApi.refresh_visibility`",
+      "scope": "production"
+    },
+    {
+      "source_line": 458,
+      "text": "// re-records the frame from the window's actual dirty state afterwards.",
+      "marker": "journal.rs:L458:C152",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "new_window_frame_state"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L458",
+      "translated_comment": "re-records the frame from the window's actual dirty state afterwards.",
+      "scope": "production"
+    },
+    {
+      "source_line": 508,
+      "text": "// Idle boundaries require a retained event since the last boundary, not",
+      "marker": "journal.rs:L508:C153",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.end_turn"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L508",
+      "translated_comment": "Idle boundaries require a retained event since the last boundary, not",
+      "scope": "production"
+    },
+    {
+      "source_line": 509,
+      "text": "// merely folded sub-floor polls. Sporadic wake-ups (timers, file",
+      "marker": "journal.rs:L509:C154",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.end_turn"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L509",
+      "translated_comment": "merely folded sub-floor polls. Sporadic wake-ups (timers, file",
+      "scope": "production"
+    },
+    {
+      "source_line": 510,
+      "text": "// watchers) leave the foreground idle after every tiny poll; a boundary",
+      "marker": "journal.rs:L510:C155",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.end_turn"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L510",
+      "translated_comment": "watchers) leave the foreground idle after every tiny poll; a boundary",
+      "scope": "production"
+    },
+    {
+      "source_line": 511,
+      "text": "// for each would re-admit to the ring the very polls the fold keeps out",
+      "marker": "journal.rs:L511:C156",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.end_turn"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L511",
+      "translated_comment": "for each would re-admit to the ring the very polls the fold keeps out",
+      "scope": "production"
+    },
+    {
+      "source_line": 512,
+      "text": "// of it, wrapping the ring within seconds. Folded-only work is discarded",
+      "marker": "journal.rs:L512:C157",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.end_turn"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L512",
+      "translated_comment": "of it, wrapping the ring within seconds. Folded-only work is discarded",
+      "scope": "production"
+    },
+    {
+      "source_line": 513,
+      "text": "// at true idle so unrelated wake-ups cannot accumulate toward a later",
+      "marker": "journal.rs:L513:C158",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.end_turn"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L513",
+      "translated_comment": "at true idle so unrelated wake-ups cannot accumulate toward a later",
+      "scope": "production"
+    },
+    {
+      "source_line": 514,
+      "text": "// frame budget. Polls remain folded while a frame or runnable is pending.",
+      "marker": "journal.rs:L514:C159",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.end_turn"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L514",
+      "translated_comment": "frame budget. Polls remain folded while a frame or runnable is pending.",
+      "scope": "production"
+    },
+    {
+      "source_line": 558,
+      "text": "// A suspend that was notified after it happened must not be reported",
+      "marker": "journal.rs:L558:C160",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.power_transition"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L558",
+      "translated_comment": "A suspend that was notified after it happened must not be reported",
+      "scope": "production"
+    },
+    {
+      "source_line": 559,
+      "text": "// again by the suspend clock. A notification that precedes its",
+      "marker": "journal.rs:L559:C161",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.power_transition"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L559",
+      "translated_comment": "again by the suspend clock. A notification that precedes its",
+      "scope": "production"
+    },
+    {
+      "source_line": 560,
+      "text": "// suspend (macOS posts will-sleep up to 30 s early) leaves the clock",
+      "marker": "journal.rs:L560:C162",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.power_transition"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L560",
+      "translated_comment": "suspend (macOS posts will-sleep up to 30 s early) leaves the clock",
+      "scope": "production"
+    },
+    {
+      "source_line": 561,
+      "text": "// to fire once more after wake, which only seals an empty interval.",
+      "marker": "journal.rs:L561:C163",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.power_transition"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L561",
+      "translated_comment": "to fire once more after wake, which only seals an empty interval.",
+      "scope": "production"
+    },
+    {
+      "source_line": 566,
+      "text": "/// Interrupts measurements, as a power notification would, if the system",
+      "marker": "journal.rs:L566:C164",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.detect_suspend"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L566",
+      "translated_comment": "Interrupts measurements, as a power notification would, if the system",
+      "scope": "production"
+    },
+    {
+      "source_line": 567,
+      "text": "/// suspended since the previous check. Measurements that end call this",
+      "marker": "journal.rs:L567:C165",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.detect_suspend"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L567",
+      "translated_comment": "suspended since the previous check. Measurements that end call this",
+      "scope": "production"
+    },
+    {
+      "source_line": 568,
+      "text": "/// before deciding whether to keep themselves, so a suspend during them",
+      "marker": "journal.rs:L568:C166",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.detect_suspend"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L568",
+      "translated_comment": "before deciding whether to keep themselves, so a suspend during them",
+      "scope": "production"
+    },
+    {
+      "source_line": 569,
+      "text": "/// is detected even if its notification hasn't been handled yet.",
+      "marker": "journal.rs:L569:C167",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.detect_suspend"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L569",
+      "translated_comment": "is detected even if its notification hasn't been handled yet.",
+      "scope": "production"
+    },
+    {
+      "source_line": 570,
+      "text": "//",
+      "marker": "journal.rs:L570:C168",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.detect_suspend"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L570",
+      "translated_comment": "Documentation paragraph break.",
+      "scope": "production"
+    },
+    {
+      "source_line": 571,
+      "text": "// Power notifications arrive on the foreground thread, so work that was",
+      "marker": "journal.rs:L571:C169",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.detect_suspend"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L571",
+      "translated_comment": "Power notifications arrive on the foreground thread, so work that was",
+      "scope": "production"
+    },
+    {
+      "source_line": 572,
+      "text": "// running when the system suspended finishes before its notification is",
+      "marker": "journal.rs:L572:C170",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.detect_suspend"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L572",
+      "translated_comment": "running when the system suspended finishes before its notification is",
+      "scope": "production"
+    },
+    {
+      "source_line": 573,
+      "text": "// handled (and on Windows the notification may never arrive).",
+      "marker": "journal.rs:L573:C171",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.detect_suspend"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L573",
+      "translated_comment": "handled (and on Windows the notification may never arrive).",
+      "scope": "production"
+    },
+    {
+      "source_line": 586,
+      "text": "/// Seals the open interval and invalidates all measurements in progress",
+      "marker": "journal.rs:L586:C172",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.interrupt_measurements"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L586",
+      "translated_comment": "Seals the open interval and invalidates all measurements in progress",
+      "scope": "production"
+    },
+    {
+      "source_line": 587,
+      "text": "/// at `at`, since they may span a suspend.",
+      "marker": "journal.rs:L587:C173",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.interrupt_measurements"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L587",
+      "translated_comment": "at `at`, since they may span a suspend.",
+      "scope": "production"
+    },
+    {
+      "source_line": 598,
+      "text": "/// Whether work that started at `start` spans a sleep or a wake, and so",
+      "marker": "journal.rs:L598:C174",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.power_interrupted_since"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L598",
+      "translated_comment": "Whether work that started at `start` spans a sleep or a wake, and so",
+      "scope": "production"
+    },
+    {
+      "source_line": 599,
+      "text": "/// must not be measured as uninterrupted foreground work.",
+      "marker": "journal.rs:L599:C175",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.power_interrupted_since"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L599",
+      "translated_comment": "must not be measured as uninterrupted foreground work.",
+      "scope": "production"
+    },
+    {
+      "source_line": 649,
+      "text": "/// Publishes a point record that is neither work nor a boundary. Folded",
+      "marker": "journal.rs:L649:C176",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.record_marker"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L649",
+      "translated_comment": "Publishes a point record that is neither work nor a boundary. Folded",
+      "scope": "production"
+    },
+    {
+      "source_line": 650,
+      "text": "/// polls stay folded: publishing them here would let them reach the",
+      "marker": "journal.rs:L650:C177",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.record_marker"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L650",
+      "translated_comment": "polls stay folded: publishing them here would let them reach the",
+      "scope": "production"
+    },
+    {
+      "source_line": 651,
+      "text": "/// sealer even when [`Self::end_turn`] later discards folded-only work.",
+      "marker": "journal.rs:L651:C178",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.record_marker"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L651",
+      "translated_comment": "sealer even when `end_turn` later discards folded-only work.",
+      "scope": "production"
+    },
+    {
+      "source_line": 664,
+      "text": "/// Seals retained work at a frame request that didn't draw. Like idle",
+      "marker": "journal.rs:L664:C179",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.record_frame_skipped"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L664",
+      "translated_comment": "Seals retained work at a frame request that didn't draw. Like idle",
+      "scope": "production"
+    },
+    {
+      "source_line": 665,
+      "text": "/// boundaries, skips require a retained event since the last boundary:",
+      "marker": "journal.rs:L665:C180",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.record_frame_skipped"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L665",
+      "translated_comment": "boundaries, skips require a retained event since the last boundary:",
+      "scope": "production"
+    },
+    {
+      "source_line": 666,
+      "text": "/// platforms that request a frame every refresh would otherwise seal an",
+      "marker": "journal.rs:L666:C181",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.record_frame_skipped"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L666",
+      "translated_comment": "platforms that request a frame every refresh would otherwise seal an",
+      "scope": "production"
+    },
+    {
+      "source_line": 667,
+      "text": "/// empty interval, and flush folded polls, on every idle refresh.",
+      "marker": "journal.rs:L667:C182",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.record_frame_skipped"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L667",
+      "translated_comment": "empty interval, and flush folded polls, on every idle refresh.",
+      "scope": "production"
+    },
+    {
+      "source_line": 672,
+      "text": "// Even a no-render callback can schedule or invalidate the next frame.",
+      "marker": "journal.rs:L672:C183",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.record_frame_skipped"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L672",
+      "translated_comment": "Even a no-render callback can schedule or invalidate the next frame.",
+      "scope": "production"
+    },
+    {
+      "source_line": 673,
+      "text": "// Skipping does not establish that the window's pending demand is met.",
+      "marker": "journal.rs:L673:C184",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/writer.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalWriter.record_frame_skipped"
+      ],
+      "translated_v_file": "gpuijournal/writer.v",
+      "translated_marker": "journal translated L673",
+      "translated_comment": "Skipping does not establish that the window's pending demand is met.",
+      "scope": "production"
+    },
+    {
+      "source_line": 737,
+      "text": "/// Starts journaling on the calling thread. Called once by `App` construction",
+      "marker": "journal.rs:L737:C185",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "install_foreground_journal"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L737",
+      "translated_comment": "Starts journaling on the calling thread. Called once by `App` construction",
+      "scope": "production"
+    },
+    {
+      "source_line": 738,
+      "text": "/// on the main thread; every other thread's recording calls are no-ops.",
+      "marker": "journal.rs:L738:C186",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "install_foreground_journal"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L738",
+      "translated_comment": "on the main thread; every other thread's recording calls are no-ops.",
+      "scope": "production"
+    },
+    {
+      "source_line": 739,
+      "text": "/// Idempotent so that multiple `App`s on one thread (tests) share one journal.",
+      "marker": "journal.rs:L739:C187",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "install_foreground_journal"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L739",
+      "translated_comment": "Idempotent so that multiple `App`s on one thread (tests) share one journal.",
+      "scope": "production"
+    },
+    {
+      "source_line": 760,
+      "text": "/// Restores the previous foreground journal on drop, so a test's writer",
+      "marker": "journal.rs:L760:C188",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "new_thread_journal_with_capacity"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L760",
+      "translated_comment": "Test-only upstream helper (excluded from production): Restores the previous foreground journal on drop, so a test's writer",
+      "scope": "excluded_test_comment"
+    },
+    {
+      "source_line": 761,
+      "text": "/// (turn depth, pending frames, retained-since-boundary state) never leaks",
+      "marker": "journal.rs:L761:C189",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "new_thread_journal_with_capacity"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L761",
+      "translated_comment": "Test-only upstream helper (excluded from production): (turn depth, pending frames, retained-since-boundary state) never leaks",
+      "scope": "excluded_test_comment"
+    },
+    {
+      "source_line": 762,
+      "text": "/// into a later test that happens to reuse the same test-harness thread.",
+      "marker": "journal.rs:L762:C190",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "new_thread_journal_with_capacity"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L762",
+      "translated_comment": "Test-only upstream helper (excluded from production): into a later test that happens to reuse the same test-harness thread.",
+      "scope": "excluded_test_comment"
+    },
+    {
+      "source_line": 778,
+      "text": "/// Installs a fresh journal for the duration of a test, isolated from",
+      "marker": "journal.rs:L778:C191",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "new_thread_journal_with_capacity"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L778",
+      "translated_comment": "Test-only upstream helper (excluded from production): Installs a fresh journal for the duration of a test, isolated from",
+      "scope": "excluded_test_comment"
+    },
+    {
+      "source_line": 779,
+      "text": "/// whatever a previous test left on this thread. Used by tests outside this",
+      "marker": "journal.rs:L779:C192",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "new_thread_journal_with_capacity"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L779",
+      "translated_comment": "Test-only upstream helper (excluded from production): whatever a previous test left on this thread. Used by tests outside this",
+      "scope": "excluded_test_comment"
+    },
+    {
+      "source_line": 780,
+      "text": "/// module (e.g. `bench_context`) that need to observe journal entries",
+      "marker": "journal.rs:L780:C193",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "new_thread_journal_with_capacity"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L780",
+      "translated_comment": "Test-only upstream helper (excluded from production): module (e.g. `bench_context`) that need to observe journal entries",
+      "scope": "excluded_test_comment"
+    },
+    {
+      "source_line": 781,
+      "text": "/// without interference from the shared per-thread journal.",
+      "marker": "journal.rs:L781:C194",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "new_thread_journal_with_capacity"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L781",
+      "translated_comment": "Test-only upstream helper (excluded from production): without interference from the shared per-thread journal.",
+      "scope": "excluded_test_comment"
+    },
+    {
+      "source_line": 813,
+      "text": "/// Simulates the system spending `duration` suspended, as observed through",
+      "marker": "journal.rs:L813:C195",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "new_thread_journal_with_capacity"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L813",
+      "translated_comment": "Test-only upstream helper (excluded from production): Simulates the system spending `duration` suspended, as observed through",
+      "scope": "excluded_test_comment"
+    },
+    {
+      "source_line": 814,
+      "text": "/// the suspend clock of journals using [`ForegroundJournalWriter::with_test_suspend_clock`].",
+      "marker": "journal.rs:L814:C196",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "new_thread_journal_with_capacity"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L814",
+      "translated_comment": "Test-only upstream helper (excluded from production): the suspend clock of journals using `ForegroundJournalWriter.with_test_suspend_clock`.",
+      "scope": "excluded_test_comment"
+    },
+    {
+      "source_line": 822,
+      "text": "/// Replaces the system suspend clock, so a real suspend during a test",
+      "marker": "journal.rs:L822:C197",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "new_thread_journal_with_capacity"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L822",
+      "translated_comment": "Test-only upstream helper (excluded from production): Replaces the system suspend clock, so a real suspend during a test",
+      "scope": "excluded_test_comment"
+    },
+    {
+      "source_line": 823,
+      "text": "/// can't interrupt its measurements.",
+      "marker": "journal.rs:L823:C198",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "new_thread_journal_with_capacity"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L823",
+      "translated_comment": "Test-only upstream helper (excluded from production): can't interrupt its measurements.",
+      "scope": "excluded_test_comment"
+    },
+    {
+      "source_line": 845,
+      "text": "// Visibility notifications delivered during sleep may have been missed.",
+      "marker": "journal.rs:L845:C199",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "observe_power"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L845",
+      "translated_comment": "Visibility notifications delivered during sleep may have been missed.",
+      "scope": "production"
+    },
+    {
+      "source_line": 862,
+      "text": "/// Total time the system has spent suspended since boot, or `None` where no",
+      "marker": "journal.rs:L862:C200",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L862",
+      "translated_comment": "Total time the system has spent suspended since boot, or `None` where no",
+      "scope": "production"
+    },
+    {
+      "source_line": 863,
+      "text": "/// clock provides it: the difference between a clock that counts suspended",
+      "marker": "journal.rs:L863:C201",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L863",
+      "translated_comment": "clock provides it: the difference between a clock that counts suspended",
+      "scope": "production"
+    },
+    {
+      "source_line": 864,
+      "text": "/// time and one that doesn't. The suspend-excluding clock is read first so",
+      "marker": "journal.rs:L864:C202",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L864",
+      "translated_comment": "time and one that doesn't. The suspend-excluding clock is read first so",
+      "scope": "production"
+    },
+    {
+      "source_line": 865,
+      "text": "/// read latency can't make the difference negative. Every read is served from",
+      "marker": "journal.rs:L865:C203",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L865",
+      "translated_comment": "read latency can't make the difference negative. Every read is served from",
+      "scope": "production"
+    },
+    {
+      "source_line": 866,
+      "text": "/// memory the kernel maps into the process, without a syscall.",
+      "marker": "journal.rs:L866:C204",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L866",
+      "translated_comment": "memory the kernel maps into the process, without a syscall.",
+      "scope": "production"
+    },
+    {
+      "source_line": 869,
+      "text": "// CLOCK_BOOTTIME is CLOCK_MONOTONIC plus time spent suspended:",
+      "marker": "journal.rs:L869:C205",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L869",
+      "translated_comment": "CLOCK_BOOTTIME is CLOCK_MONOTONIC plus time spent suspended:",
+      "scope": "production"
+    },
+    {
+      "source_line": 870,
+      "text": "// https://man7.org/linux/man-pages/man2/clock_gettime.2.html",
+      "marker": "journal.rs:L870:C206",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L870",
+      "translated_comment": "https://man7.org/linux/man-pages/man2/clock_gettime.2.html",
+      "scope": "production"
+    },
+    {
+      "source_line": 880,
+      "text": "// Declared here because libc deprecates its mach bindings, and these",
+      "marker": "journal.rs:L880:C207",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L880",
+      "translated_comment": "Declared here because libc deprecates its mach bindings, and these",
+      "scope": "production"
+    },
+    {
+      "source_line": 881,
+      "text": "// three functions don't justify a `mach2` dependency. `<mach/mach_time.h>`",
+      "marker": "journal.rs:L881:C208",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L881",
+      "translated_comment": "three functions don't justify a `mach2` dependency. `<mach/mach_time.h>`",
+      "scope": "production"
+    },
+    {
+      "source_line": 882,
+      "text": "// documents `mach_continuous_time` as \"like mach_absolute_time, but",
+      "marker": "journal.rs:L882:C209",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L882",
+      "translated_comment": "documents `mach_continuous_time` as \"like mach_absolute_time, but",
+      "scope": "production"
+    },
+    {
+      "source_line": 883,
+      "text": "// advances during sleep\", so both count the same ticks:",
+      "marker": "journal.rs:L883:C210",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L883",
+      "translated_comment": "advances during sleep\", so both count the same ticks:",
+      "scope": "production"
+    },
+    {
+      "source_line": 884,
+      "text": "// https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_time.h",
+      "marker": "journal.rs:L884:C211",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L884",
+      "translated_comment": "https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_time.h",
+      "scope": "production"
+    },
+    {
+      "source_line": 899,
+      "text": "// SAFETY: `info` is a valid, writable mach_timebase_info.",
+      "marker": "journal.rs:L899:C212",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L899",
+      "translated_comment": "SAFETY: `info` is a valid, writable mach_timebase_info.",
+      "scope": "production"
+    },
+    {
+      "source_line": 903,
+      "text": "// SAFETY: neither function has preconditions.",
+      "marker": "journal.rs:L903:C213",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L903",
+      "translated_comment": "SAFETY: neither function has preconditions.",
+      "scope": "production"
+    },
+    {
+      "source_line": 905,
+      "text": "// SAFETY: as above.",
+      "marker": "journal.rs:L905:C214",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L905",
+      "translated_comment": "SAFETY: as above.",
+      "scope": "production"
+    },
+    {
+      "source_line": 917,
+      "text": "// SAFETY: `time` is a valid, writable timespec.",
+      "marker": "journal.rs:L917:C215",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "read_clock"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L917",
+      "translated_comment": "SAFETY: `time` is a valid, writable timespec.",
+      "scope": "production"
+    },
+    {
+      "source_line": 933,
+      "text": "// SAFETY: `awake` is a valid, writable u64.",
+      "marker": "journal.rs:L933:C216",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L933",
+      "translated_comment": "SAFETY: `awake` is a valid, writable u64.",
+      "scope": "production"
+    },
+    {
+      "source_line": 937,
+      "text": "// SAFETY: no preconditions.",
+      "marker": "journal.rs:L937:C217",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L937",
+      "translated_comment": "SAFETY: no preconditions.",
+      "scope": "production"
+    },
+    {
+      "source_line": 939,
+      "text": "// Both count 100 ns units; unbiased interrupt time excludes sleep and",
+      "marker": "journal.rs:L939:C218",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L939",
+      "translated_comment": "Both count 100 ns units; unbiased interrupt time excludes sleep and",
+      "scope": "production"
+    },
+    {
+      "source_line": 940,
+      "text": "// hibernation:",
+      "marker": "journal.rs:L940:C219",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L940",
+      "translated_comment": "hibernation:",
+      "scope": "production"
+    },
+    {
+      "source_line": 941,
+      "text": "// https://learn.microsoft.com/en-us/windows/win32/sysinfo/interrupt-time",
+      "marker": "journal.rs:L941:C220",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/native.v"
+      ],
+      "implementation_symbols": [
+        "system_suspended_time"
+      ],
+      "translated_v_file": "gpuijournal/native.v",
+      "translated_marker": "journal translated L941",
+      "translated_comment": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/interrupt-time",
+      "scope": "production"
+    },
+    {
+      "source_line": 961,
+      "text": "/// Whether work that started at `start` spans a sleep or a wake. Such work",
+      "marker": "journal.rs:L961:C221",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "power_interrupted_since"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L961",
+      "translated_comment": "Whether work that started at `start` spans a sleep or a wake. Such work",
+      "scope": "production"
+    },
+    {
+      "source_line": 962,
+      "text": "/// is dropped rather than measured.",
+      "marker": "journal.rs:L962:C222",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "power_interrupted_since"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L962",
+      "translated_comment": "is dropped rather than measured.",
+      "scope": "production"
+    },
+    {
+      "source_line": 976,
+      "text": "/// Whether a frame sample that started at `start` was measured while the",
+      "marker": "journal.rs:L976:C223",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "frame_sample_is_valid"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L976",
+      "translated_comment": "Whether a frame sample that started at `start` was measured while the",
+      "scope": "production"
+    },
+    {
+      "source_line": 977,
+      "text": "/// window stayed visible and the system stayed awake.",
+      "marker": "journal.rs:L977:C224",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "frame_sample_is_valid"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L977",
+      "translated_comment": "window stayed visible and the system stayed awake.",
+      "scope": "production"
+    },
+    {
+      "source_line": 991,
+      "text": "// TODO(gpui-profiler): the turn brackets in the dispatchers and",
+      "marker": "journal.rs:L991:C225",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "foreground_turn"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L991",
+      "translated_comment": "TODO(gpui-profiler): the turn brackets in the dispatchers and",
+      "scope": "production"
+    },
+    {
+      "source_line": 992,
+      "text": "// WindowProfiler are bare begin/end call pairs rather than uses of this",
+      "marker": "journal.rs:L992:C226",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "foreground_turn"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L992",
+      "translated_comment": "WindowProfiler are bare begin/end call pairs rather than uses of this",
+      "scope": "production"
+    },
+    {
+      "source_line": 993,
+      "text": "// guard. A caught unwind between a pair leaves `turn_depth` (and potentially",
+      "marker": "journal.rs:L993:C227",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "foreground_turn"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L993",
+      "translated_comment": "guard. A caught unwind between a pair leaves `turn_depth` (and potentially",
+      "scope": "production"
+    },
+    {
+      "source_line": 994,
+      "text": "// the runnable counter) permanently unbalanced, which silently disables",
+      "marker": "journal.rs:L994:C228",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "foreground_turn"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L994",
+      "translated_comment": "the runnable counter) permanently unbalanced, which silently disables",
+      "scope": "production"
+    },
+    {
+      "source_line": 995,
+      "text": "// idle boundaries for the rest of the process. Zed aborts on panics so",
+      "marker": "journal.rs:L995:C229",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "foreground_turn"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L995",
+      "translated_comment": "idle boundaries for the rest of the process. Zed aborts on panics so",
+      "scope": "production"
+    },
+    {
+      "source_line": 996,
+      "text": "// this is latent today, but gpui-as-a-library callers may catch unwinds;",
+      "marker": "journal.rs:L996:C230",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "foreground_turn"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L996",
+      "translated_comment": "this is latent today, but gpui-as-a-library callers may catch unwinds;",
+      "scope": "production"
+    },
+    {
+      "source_line": 997,
+      "text": "// route all bracketing through this guard.",
+      "marker": "journal.rs:L997:C231",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "foreground_turn"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L997",
+      "translated_comment": "route all bracketing through this guard.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1012,
+      "text": "// Observing before the turn's work takes its start time means a suspend",
+      "marker": "journal.rs:L1012:C232",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "begin_foreground_turn"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L1012",
+      "translated_comment": "Observing before the turn's work takes its start time means a suspend",
+      "scope": "production"
+    },
+    {
+      "source_line": 1013,
+      "text": "// detected here never invalidates the work that follows it.",
+      "marker": "journal.rs:L1013:C233",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/context.v"
+      ],
+      "implementation_symbols": [
+        "begin_foreground_turn"
+      ],
+      "translated_v_file": "gpuijournal/context.v",
+      "translated_marker": "journal translated L1013",
+      "translated_comment": "detected here never invalidates the work that follows it.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1100,
+      "text": "// `users` ensures the entry is only read while no writer owns the slot and is",
+      "marker": "journal.rs:L1100:C234",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "new_journal_slot"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1100",
+      "translated_comment": "`users` ensures the entry is only read while no writer owns the slot and is",
+      "scope": "production"
+    },
+    {
+      "source_line": 1101,
+      "text": "// only written while no readers own it.",
+      "marker": "journal.rs:L1101:C235",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "new_journal_slot"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1101",
+      "translated_comment": "only written while no readers own it.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1122,
+      "text": "// SAFETY: setting SLOT_WRITER from zero gives this writer exclusive",
+      "marker": "journal.rs:L1122:C236",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "JournalSlot.try_publish"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1122",
+      "translated_comment": "SAFETY: setting SLOT_WRITER from zero gives this writer exclusive",
+      "scope": "production"
+    },
+    {
+      "source_line": 1123,
+      "text": "// access to the slot until the Release store below.",
+      "marker": "journal.rs:L1123:C237",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "JournalSlot.try_publish"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1123",
+      "translated_comment": "access to the slot until the sequentially consistent atomic store below.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1138,
+      "text": "// SAFETY: a matching sequence means the slot was initialized for this",
+      "marker": "journal.rs:L1138:C238",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "JournalSlot.try_read"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1138",
+      "translated_comment": "SAFETY: a matching sequence means the slot was initialized for this",
+      "scope": "production"
+    },
+    {
+      "source_line": 1139,
+      "text": "// logical entry, and `guard` prevents the writer from overwriting it",
+      "marker": "journal.rs:L1139:C239",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "JournalSlot.try_read"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1139",
+      "translated_comment": "logical entry, and `guard` prevents the writer from overwriting it",
+      "scope": "production"
+    },
+    {
+      "source_line": 1140,
+      "text": "// until after the Copy.",
+      "marker": "journal.rs:L1140:C240",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "JournalSlot.try_read"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1140",
+      "translated_comment": "until after the owned snapshot copy.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1300,
+      "text": "/// A cloneable handle to one foreground journal stream.",
+      "marker": "journal.rs:L1300:C241",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "new_foreground_journal"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1300",
+      "translated_comment": "A cloneable handle to one foreground journal stream.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1301,
+      "text": "///",
+      "marker": "journal.rs:L1301:C242",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "new_foreground_journal"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1301",
+      "translated_comment": "Documentation paragraph break.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1302,
+      "text": "/// Each collector has an independent cursor. Collectors briefly pin one slot",
+      "marker": "journal.rs:L1302:C243",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "new_foreground_journal"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1302",
+      "translated_comment": "Each collector has an independent cursor. Collectors briefly pin one slot",
+      "scope": "production"
+    },
+    {
+      "source_line": 1303,
+      "text": "/// at a time and never block recording; entries they could not observe are",
+      "marker": "journal.rs:L1303:C244",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "new_foreground_journal"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1303",
+      "translated_comment": "at a time and never block recording; entries they could not observe are",
+      "scope": "production"
+    },
+    {
+      "source_line": 1304,
+      "text": "/// reported as discontinuities. Apps on the same foreground thread share the",
+      "marker": "journal.rs:L1304:C245",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "new_foreground_journal"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1304",
+      "translated_comment": "reported as discontinuities. Apps on the same foreground thread share the",
+      "scope": "production"
+    },
+    {
+      "source_line": 1305,
+      "text": "/// stream.",
+      "marker": "journal.rs:L1305:C246",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "new_foreground_journal"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1305",
+      "translated_comment": "stream.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1322,
+      "text": "/// Creates an independent collector that observes entries offered after",
+      "marker": "journal.rs:L1322:C247",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournal.collector"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1322",
+      "translated_comment": "Creates an independent collector that observes entries offered after",
+      "scope": "production"
+    },
+    {
+      "source_line": 1323,
+      "text": "/// this call.",
+      "marker": "journal.rs:L1323:C248",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournal.collector"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1323",
+      "translated_comment": "this call.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1332,
+      "text": "/// Entries returned by one [`ForegroundJournalCollector::collect_unseen`] call.",
+      "marker": "journal.rs:L1332:C249",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalCollector.collect_unseen"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L1332",
+      "translated_comment": "Entries returned by one `ForegroundJournalCollector.collect_unseen` call.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1335,
+      "text": "/// Journal entries recorded since the previous drain, in recording order,",
+      "marker": "journal.rs:L1335:C250",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalCollector.collect_unseen"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L1335",
+      "translated_comment": "Journal entries recorded since the previous drain, in recording order,",
+      "scope": "production"
+    },
+    {
+      "source_line": 1336,
+      "text": "/// including synthetic [`ForegroundJournalEntry::Discontinuity`] markers at",
+      "marker": "journal.rs:L1336:C251",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalCollector.collect_unseen"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L1336",
+      "translated_comment": "including synthetic `ForegroundJournalEntry.Discontinuity` markers at",
+      "scope": "production"
+    },
+    {
+      "source_line": 1337,
+      "text": "/// unavailable logical positions.",
+      "marker": "journal.rs:L1337:C252",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalCollector.collect_unseen"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L1337",
+      "translated_comment": "unavailable logical positions.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1339,
+      "text": "/// Entries unavailable to this collector because they were overwritten or",
+      "marker": "journal.rs:L1339:C253",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalCollector.collect_unseen"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L1339",
+      "translated_comment": "Entries unavailable to this collector because they were overwritten or",
+      "scope": "production"
+    },
+    {
+      "source_line": 1340,
+      "text": "/// could not be published after the fixed pending queue filled. This is the",
+      "marker": "journal.rs:L1340:C254",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalCollector.collect_unseen"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L1340",
+      "translated_comment": "could not be published after the fixed pending queue filled. This is the",
+      "scope": "production"
+    },
+    {
+      "source_line": 1341,
+      "text": "/// aggregate of the discontinuity markers in `entries`.",
+      "marker": "journal.rs:L1341:C255",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/types.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalCollector.collect_unseen"
+      ],
+      "translated_v_file": "gpuijournal/types.v",
+      "translated_marker": "journal translated L1341",
+      "translated_comment": "aggregate of the discontinuity markers in `entries`.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1345,
+      "text": "/// Reads the foreground stream, tracking a cursor so each call to",
+      "marker": "journal.rs:L1345:C256",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalCollector.collect_unseen"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1345",
+      "translated_comment": "Reads the foreground stream, tracking a cursor so each call to",
+      "scope": "production"
+    },
+    {
+      "source_line": 1346,
+      "text": "/// [`Self::collect_unseen`] returns only entries recorded since the previous",
+      "marker": "journal.rs:L1346:C257",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalCollector.collect_unseen"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1346",
+      "translated_comment": "`collect_unseen` returns only entries recorded since the previous",
+      "scope": "production"
+    },
+    {
+      "source_line": 1347,
+      "text": "/// call. Independent collectors do not affect each other.",
+      "marker": "journal.rs:L1347:C258",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalCollector.collect_unseen"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1347",
+      "translated_comment": "call. Independent collectors do not affect each other.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1354,
+      "text": "/// Returns entries recorded since the previous call (or since the",
+      "marker": "journal.rs:L1354:C259",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalCollector.collect_unseen"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1354",
+      "translated_comment": "Returns entries recorded since the previous call (or since the",
+      "scope": "production"
+    },
+    {
+      "source_line": 1355,
+      "text": "/// collector was created), reporting how many were unavailable before this",
+      "marker": "journal.rs:L1355:C260",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalCollector.collect_unseen"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1355",
+      "translated_comment": "collector was created), reporting how many were unavailable before this",
+      "scope": "production"
+    },
+    {
+      "source_line": 1356,
+      "text": "/// drain observed them.",
+      "marker": "journal.rs:L1356:C261",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/ring.v"
+      ],
+      "implementation_symbols": [
+        "ForegroundJournalCollector.collect_unseen"
+      ],
+      "translated_v_file": "gpuijournal/ring.v",
+      "translated_marker": "journal translated L1356",
+      "translated_comment": "drain observed them.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1387,
+      "text": "/// A pure state machine that groups foreground journal entries into",
+      "marker": "journal.rs:L1387:C262",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "new_interval_sealer"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1387",
+      "translated_comment": "A pure state machine that groups foreground journal entries into",
+      "scope": "production"
+    },
+    {
+      "source_line": 1388,
+      "text": "/// [`FrameSnapshot`]s.",
+      "marker": "journal.rs:L1388:C263",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "new_interval_sealer"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1388",
+      "translated_comment": "`FrameSnapshot`s.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1389,
+      "text": "///",
+      "marker": "journal.rs:L1389:C264",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "new_interval_sealer"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1389",
+      "translated_comment": "Documentation paragraph break.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1390,
+      "text": "/// Feed it drained entries in recording order. Work is carried across calls",
+      "marker": "journal.rs:L1390:C265",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "new_interval_sealer"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1390",
+      "translated_comment": "Feed it drained entries in recording order. Work is carried across calls",
+      "scope": "production"
+    },
+    {
+      "source_line": 1391,
+      "text": "/// until an explicit [`IntervalBoundary`] arrives. Idle time before an",
+      "marker": "journal.rs:L1391:C266",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "new_interval_sealer"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1391",
+      "translated_comment": "until an explicit `IntervalBoundary` arrives. Idle time before an",
+      "scope": "production"
+    },
+    {
+      "source_line": 1392,
+      "text": "/// interval's first event is excluded without relying on an elapsed-time",
+      "marker": "journal.rs:L1392:C267",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "new_interval_sealer"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1392",
+      "translated_comment": "interval's first event is excluded without relying on an elapsed-time",
+      "scope": "production"
+    },
+    {
+      "source_line": 1393,
+      "text": "/// heuristic.",
+      "marker": "journal.rs:L1393:C268",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "new_interval_sealer"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1393",
+      "translated_comment": "heuristic.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1404,
+      "text": "/// Creates a sealer whose first interval starts at `start` (typically",
+      "marker": "journal.rs:L1404:C269",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "new_interval_sealer"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1404",
+      "translated_comment": "Creates a sealer whose first interval starts at `start` (typically",
+      "scope": "production"
+    },
+    {
+      "source_line": 1405,
+      "text": "/// the moment the consumer's collector was created).",
+      "marker": "journal.rs:L1405:C270",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "new_interval_sealer"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1405",
+      "translated_comment": "the moment the consumer's collector was created).",
+      "scope": "production"
+    },
+    {
+      "source_line": 1416,
+      "text": "/// Accounts for a loss supplied outside a collector drain. Collector losses",
+      "marker": "journal.rs:L1416:C271",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "IntervalSealer.note_lost"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1416",
+      "translated_comment": "Accounts for a loss supplied outside a collector drain. Collector losses",
+      "scope": "production"
+    },
+    {
+      "source_line": 1417,
+      "text": "/// are already represented by ordered discontinuity entries.",
+      "marker": "journal.rs:L1417:C272",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "IntervalSealer.note_lost"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1417",
+      "translated_comment": "are already represented by ordered discontinuity entries.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1423,
+      "text": "/// Processes a batch of drained entries, returning the snapshots completed",
+      "marker": "journal.rs:L1423:C273",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "IntervalSealer.push_entries"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1423",
+      "translated_comment": "Processes a batch of drained entries, returning the snapshots completed",
+      "scope": "production"
+    },
+    {
+      "source_line": 1424,
+      "text": "/// by explicit boundaries. Work without a following boundary is carried",
+      "marker": "journal.rs:L1424:C274",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "IntervalSealer.push_entries"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1424",
+      "translated_comment": "by explicit boundaries. Work without a following boundary is carried",
+      "scope": "production"
+    },
+    {
+      "source_line": 1425,
+      "text": "/// over to subsequent calls.",
+      "marker": "journal.rs:L1425:C275",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "IntervalSealer.push_entries"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1425",
+      "translated_comment": "over to subsequent calls.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1457,
+      "text": "// Pending-frame state gates boundaries on the writer side;",
+      "marker": "journal.rs:L1457:C276",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "IntervalSealer.push_entries"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1457",
+      "translated_comment": "Pending-frame state gates boundaries on the writer side;",
+      "scope": "production"
+    },
+    {
+      "source_line": 1458,
+      "text": "// the entries remain in the stream for consumers that want",
+      "marker": "journal.rs:L1458:C277",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "IntervalSealer.push_entries"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1458",
+      "translated_comment": "the entries remain in the stream for consumers that want",
+      "scope": "production"
+    },
+    {
+      "source_line": 1459,
+      "text": "// dirty timing, but the sealer has no use for them.",
+      "marker": "journal.rs:L1459:C278",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "IntervalSealer.push_entries"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1459",
+      "translated_comment": "dirty timing, but the sealer has no use for them.",
+      "scope": "production"
+    },
+    {
+      "source_line": 1488,
+      "text": "// Degrade gracefully at the cap: widen the last flush's span",
+      "marker": "journal.rs:L1488:C279",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "IntervalSealer.push_small_polls"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1488",
+      "translated_comment": "Degrade gracefully at the cap: widen the last flush's span",
+      "scope": "production"
+    },
+    {
+      "source_line": 1489,
+      "text": "// instead of dropping poll time, at the cost of coarser",
+      "marker": "journal.rs:L1489:C280",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "IntervalSealer.push_small_polls"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1489",
+      "translated_comment": "instead of dropping poll time, at the cost of coarser",
+      "scope": "production"
+    },
+    {
+      "source_line": 1490,
+      "text": "// apportioning.",
+      "marker": "journal.rs:L1490:C281",
+      "v_file": "gpuijournal/source_comments.v",
+      "v_files": [
+        "gpuijournal/source_comments.v",
+        "gpuijournal/sealer.v"
+      ],
+      "implementation_symbols": [
+        "IntervalSealer.push_small_polls"
+      ],
+      "translated_v_file": "gpuijournal/sealer.v",
+      "translated_marker": "journal translated L1490",
+      "translated_comment": "apportioning.",
+      "scope": "production"
+    }
+  ]
+}

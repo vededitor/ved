@@ -1,0 +1,8 @@
+module main
+import buffercodegen
+fn consume(value buffercodegen.CodegenAlternative) { println(value.strong_count()) }
+fn invalid(value buffercodegen.CodegenAlternative) {
+    consume(value)
+    println(value.strong_count()) // expected ownership error
+}
+fn main() {}

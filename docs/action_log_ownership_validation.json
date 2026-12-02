@@ -1,0 +1,85 @@
+{
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/b476b3fa5a98/zed.v|@vlib|@vmodules"
+  ],
+  "negative_fixtures": [
+    {
+      "fixture": "actionlog/ownership_fixtures/host_move.v.txt",
+      "expected_line": 10,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "451899a404cce77f7c3325680cf4da2d749c5da369e1b4c95109e0f8938e0f98",
+      "log_sha256": "325c3f122f0e5e833d7111ee727d52f2d4c71f0d795b840415e39a7f71951a61"
+    },
+    {
+      "fixture": "actionlog/ownership_fixtures/entity_move.v.txt",
+      "expected_line": 10,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "2de00c4de9b7779df386cff0191b34090ffa29377df892098f94e6dfa21d9e8d",
+      "log_sha256": "3de5fb5e9ea6dce6baad6b55de22e6ab0128abc3d4434c8d59c98791112f1b21"
+    },
+    {
+      "fixture": "actionlog/ownership_fixtures/log_move.v.txt",
+      "expected_line": 11,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "0bb777c34d4e2ad3d09b94a5cbd8aa110c0fa20c853e9b0604911d0f1b102ec7",
+      "log_sha256": "f42c16cec025705859403606bba6fa5a9e47717947dac65a5ac71192867d2056"
+    },
+    {
+      "fixture": "actionlog/ownership_fixtures/project_lease_move.v.txt",
+      "expected_line": 12,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "395109ea532b0ab0edafe5d0d1579d8b2c56d8d7c0261460aca738b7af8e68c1",
+      "log_sha256": "c23f3df13b141caa4bc6b37b6a72d8b1febc494167dd7175d07d12eaeecf70b7"
+    },
+    {
+      "fixture": "actionlog/ownership_fixtures/snapshot_live_borrow.v.txt",
+      "expected_line": 10,
+      "expected_diagnostic": "cannot move .*borrowed",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "9a27ef4f7392b0b779c2abf9c22695b8031ca55b13adf5d4eacd6c89dc023496",
+      "log_sha256": "08a65d0fe60dc24315dc373eee8850423f2eca2ce462fb1bdfa309c2fd40de76"
+    },
+    {
+      "fixture": "actionlog/ownership_fixtures/snapshot_reassign_borrow.v.txt",
+      "expected_line": 10,
+      "expected_diagnostic": "cannot assign to .*borrowed",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "25b92fd9caf290d4d6bcb357a292587a5903cf5a40012e7149ff4aeb2c8df121",
+      "log_sha256": "4ec29821509ddd2b776c74db313b5c270f6757aa56b221026071f607278b7cf4"
+    },
+    {
+      "fixture": "actionlog/ownership_fixtures/snapshot_move.v.txt",
+      "expected_line": 9,
+      "expected_diagnostic": "use of moved value",
+      "rejected": true,
+      "exit_code": 1,
+      "source_sha256": "919a826ef14239734705eb5e18cd4b13caf0be643d099e0c553bab0a0165ae66",
+      "log_sha256": "ce91bbad3466c7ef385cb36c5b2533455e86346391403034fc78bb36fd638641"
+    }
+  ],
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "actionlog positive ownership control passed"
+  }
+}

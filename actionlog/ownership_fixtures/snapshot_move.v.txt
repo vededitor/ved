@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+module main
+import actionlog
+fn retain_snapshot(_ u64, _ u64) ! {}
+fn main() {
+ host := actionlog.new_host(1, actionlog.NativeApi{retain_snapshot: retain_snapshot})
+ snapshot := actionlog.new_snapshot(&host, actionlog.SnapshotData{text: 'owned'.to_owned()}) or { panic(err) }
+ moved := snapshot
+ println(snapshot.data().text) // expected ownership error
+ println(moved.data().text)
+}

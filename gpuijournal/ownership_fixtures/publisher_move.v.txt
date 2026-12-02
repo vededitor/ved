@@ -1,0 +1,7 @@
+import gpuijournal
+fn consume(value gpuijournal.JournalPublisher) {}
+fn main() {
+ journal, publisher := gpuijournal.new_foreground_journal(2, 1)
+ consume(publisher)
+ consume(publisher) // expected ownership error
+}
