@@ -1,0 +1,74 @@
+{
+  "source_repository": "https://github.com/zed-industries/zed",
+  "source_commit": "1ee5d079e0c70319134f3579db345be210b808bb",
+  "compiler_commit": "5b28970661bfd1e0cda0d8330714f1193f1ebe47",
+  "ranks": [
+    35,
+    37,
+    73
+  ],
+  "skipped_in_this_batch": [
+    39,
+    41,
+    43
+  ],
+  "compiler_execution": {
+    "status": "pending",
+    "reason": "GitHub Actions has not assigned a runner. No compiler or runtime pass is claimed.",
+    "workflow": ".github/workflows/ownership-ranks-35-37-73.yml"
+  },
+  "static_audit": {
+    "method": "Hosted JavaScript reproduction of scripts/source_inventory.py and check_translation.declarations; compared pinned Rust inventories, exact comment text and mapped V declarations.",
+    "production_bodies": 638,
+    "declarations": 7,
+    "preserved_comment_entries": 1038,
+    "missing_source_mappings": 0,
+    "missing_V_symbols": 0,
+    "missing_comment_blocks": 0
+  },
+  "modules": [
+    {
+      "rank": 35,
+      "module": "zedterminal",
+      "production_bodies": 161,
+      "declarations": 0,
+      "comments": 255,
+      "behavior_tests_prepared": 10,
+      "negative_ownership_fixtures_prepared": 5,
+      "positive_ownership_controls_prepared": 1
+    },
+    {
+      "rank": 37,
+      "module": "gpuidiv",
+      "production_bodies": 209,
+      "declarations": 1,
+      "comments": 688,
+      "behavior_tests_prepared": 13,
+      "negative_ownership_fixtures_prepared": 5,
+      "positive_ownership_controls_prepared": 1
+    },
+    {
+      "rank": 73,
+      "module": "textcore",
+      "production_bodies": 268,
+      "declarations": 6,
+      "comments": 95,
+      "behavior_tests_prepared": 15,
+      "negative_ownership_fixtures_prepared": 4,
+      "positive_ownership_controls_prepared": 1
+    }
+  ],
+  "pending_validation": [
+    "Unmodified pinned V compiler bootstrap",
+    "Every production declaration compiled with -ownership -gc none -no-skip-unused -shared",
+    "38 behavior tests executed",
+    "14 expected ownership failures restricted to the intended source/line and diagnostic",
+    "3 positive ownership controls compiled and executed",
+    "Python source audit run against independently downloaded pinned Rust blobs"
+  ],
+  "limitations": [
+    "Missing native dependencies remain typed adapter boundaries documented per module.",
+    "Source mapping coverage is not proof of behavioral equivalence.",
+    "The standalone text rope/fragment representations preserve contracts but do not reproduce tree-level performance."
+  ]
+}

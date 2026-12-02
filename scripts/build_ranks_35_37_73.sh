@@ -11,11 +11,11 @@ if [ "$#" -gt 0 ]; then
 fi
 for module in "${modules[@]}"; do
   echo "Compiling every declaration in $module with V ownership"
-  "$V_COMPILER" "${flags[@]}" -no-skip-unused -shared -o "build/ranks_35_37_73/lib${module}.so" "$module"
+  "$V_COMPILER" "${flags[@]}" -no-skip-unused -shared -o "build/ranks_35_37_73/lib${module}.so" "$module" 2>&1 | tee "build/ranks_35_37_73/${module}_compile.log"
   for source in "$module"/*_test.v; do
     [ -f "$source" ] || continue
     binary="build/ranks_35_37_73/${module}_$(basename "$source" .v)"
-    "$V_COMPILER" "${flags[@]}" -o "$binary" "$source"
+    "$V_COMPILER" "${flags[@]}" -o "$binary" "$source" 2>&1 | tee "${binary}_build.log"
     "$binary" 2>&1 | tee "$binary.log"
     if grep -Eiq 'double[ -]free|double string[.]free|AddressSanitizer|runtime error:' "$binary.log"; then
       echo "Runtime ownership diagnostic in $source" >&2

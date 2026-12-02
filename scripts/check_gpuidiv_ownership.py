@@ -15,15 +15,27 @@ flags = ['-ownership', '-gc', 'none', '-cc', 'gcc', '-enable-globals',
          '-nocache', '-no-parallel', '-path', str(root) + '|@vlib|@vmodules']
 cases = {'handle_move': r'use of moved value', 'div_move': r'use of moved value',
          'live_borrow': r'cannot move .*borrowed',
-         'escape_borrow': r'cannot return.*local storage'}
+         'escape_borrow': r'cannot return.*local storage',
+         'cell_escape': r'cannot return.*local storage'}
 results = []
 for name, diagnostic in cases.items():
     source = root / 'gpuidiv/ownership_fixtures' / (name + '.v.txt')
-    target = build / (name + '.v')
+    private_cell = name == 'cell_escape'
+    if private_cell:
+        module_dir = build / name
+        module_dir.mkdir(parents=True, exist_ok=True)
+        for module_source in (root / 'gpuidiv').glob('*.v'):
+            if not module_source.name.endswith('_test.v'):
+                (module_dir / module_source.name).write_bytes(module_source.read_bytes())
+        target = module_dir / (name + '.v')
+    else:
+        target = build / (name + '.v')
     target.write_bytes(source.read_bytes())
     line = next(i for i, text in enumerate(target.read_text().splitlines(), 1)
                 if 'expected ownership error' in text)
-    run = subprocess.run([compiler, *flags, '-check', str(target)],
+    command = [compiler, *flags, '-check']
+    command += ['-shared', str(module_dir)] if private_cell else [str(target)]
+    run = subprocess.run(command,
                          text=True, capture_output=True, cwd=root)
     output = run.stdout + run.stderr
     (build / (name + '.log')).write_text(output)

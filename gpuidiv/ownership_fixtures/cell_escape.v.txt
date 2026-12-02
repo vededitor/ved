@@ -1,0 +1,6 @@
+module gpuidiv
+
+fn escaped_cell() &StateCell {
+	owner := new_element_state()
+	return owner.cell() // expected ownership error
+}

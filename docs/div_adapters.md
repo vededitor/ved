@@ -150,7 +150,7 @@ propagation cancellation, keyboard focus-generation protection and long-press
 tooltip lifetime.
 
 `scripts/check_gpuidiv_ownership.py` requires moved-value, live-borrow and
-escaping-local-reference fixtures to fail at their marked lines, then compiles
+escaping-local-reference and private cell-lifetime fixtures to fail at their marked lines, then compiles
 and runs a positive control. The positive control checks shared handle identity
 and exactly-once resource release and rejects runtime diagnostics even when a
 process exits successfully.

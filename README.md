@@ -6,6 +6,8 @@ Ownership-checked V translations of the production code in **eighty-nine Zed Rus
 
 ## Terminal, GPUI div and text buffer (ranks 35, 37 and 73)
 
+**Execution status:** compilation, runtime tests and ownership probes are pending a GitHub runner. The static coverage audit has passed; see [the validation record](docs/ranks_35_37_73_validation.json). No compiler pass is claimed for this batch yet.
+
 These three ports use the same pinned Zed revision as `top50.txt`. This batch deliberately skips ranks **39, 41 and 43**; their separate translations are preserved. Inline tests and test-support-only helpers follow the existing production-only scope; all production sections after embedded tests are included.
 
 | Rank | Pinned Rust source | V module | Production bodies | Trait/native declarations | Preserved comments |

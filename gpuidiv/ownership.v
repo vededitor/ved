@@ -122,12 +122,12 @@ pub fn (state &ElementState) snapshot() StateSnapshot {
 	}
 }
 
-pub fn (event &DragMoveEvent) drag(app &App) &HostResource {
+pub fn (event &DragMoveEvent) drag['a](app &'a App) &'a HostResource {
 	assert app.active_drag.len > 0
 	assert app.active_drag[0].type_id == event.type_id
 	return &app.active_drag[0].value
 }
-pub fn (event &DragMoveEvent) dragged_item() &HostResource { return &event.value }
+pub fn (event &'a DragMoveEvent) dragged_item['a]() &'a HostResource { return &event.value }
 pub fn (state &ElementClickedState) is_clicked() bool { return state.element || state.group }
 
 pub fn (mode HoverListenerMode) is_hovered(hitbox Hitbox, window &Window) bool {
@@ -199,8 +199,8 @@ fn (mut core AnchorCore) drop() {
 
 // Cell references borrow their public owner. They never escape this module.
 // The only raw-memory operations are the final-owner destructors above.
-fn (handle &ScrollHandle) cell() &ScrollCell { return handle.core.get().cell }
-fn (anchor &ScrollAnchor) cell() &AnchorCell { return anchor.core.get().cell }
-fn (state &ElementState) cell() &StateCell { return state.core.get().cell }
-fn (state &PendingState) cell() &StateCell { return state.core.get().cell }
-fn (state &TooltipState) cell() &TooltipCell { return state.core.get().cell }
+fn (handle &'a ScrollHandle) cell['a]() &'a ScrollCell { return handle.core.get().cell }
+fn (anchor &'a ScrollAnchor) cell['a]() &'a AnchorCell { return anchor.core.get().cell }
+fn (state &'a ElementState) cell['a]() &'a StateCell { return state.core.get().cell }
+fn (state &'a PendingState) cell['a]() &'a StateCell { return state.core.get().cell }
+fn (state &'a TooltipState) cell['a]() &'a TooltipCell { return state.core.get().cell }
