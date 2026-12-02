@@ -1,0 +1,609 @@
+{
+  "file": "crates/editor/src/hover_links.rs",
+  "production_last_line": 4928,
+  "functions": [
+    {
+      "rust_owner": "impl PartialEq for OpenDefinitionLocations",
+      "rust_name": "eq",
+      "source_line": 41,
+      "end_line": 43,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RangeInEditor",
+      "rust_name": "as_text_range",
+      "source_line": 62,
+      "end_line": 67,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl RangeInEditor",
+      "rust_name": "point_within_range",
+      "source_line": 69,
+      "end_line": 95,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "document_link_target_to_hover_link",
+      "source_line": 109,
+      "end_line": 132,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl TriggerPoint",
+      "rust_name": "anchor",
+      "source_line": 148,
+      "end_line": 153,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "exclude_link_to_position",
+      "source_line": 156,
+      "end_line": 173,
+      "test_only": false,
+      "body_comments": [
+        "// Exclude definition links that points back to cursor position.",
+        "// (i.e., currently cursor upon definition)."
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "update_hovered_link",
+      "source_line": 176,
+      "end_line": 219,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "hide_hovered_link",
+      "source_line": 221,
+      "end_line": 224,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "handle_click_hovered_link",
+      "source_line": 226,
+      "end_line": 334,
+      "test_only": false,
+      "body_comments": [
+        "// A file link resolving to the buffer we are already in is not a navigation:",
+        "// opening it returns `Navigated::Yes`, which suppresses the go-to-definition",
+        "// fallback, so the click appears to do nothing. Same rule as",
+        "// `exclude_link_to_position` above, one level coarser — file rather than position."
+      ]
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "open_definition_locations",
+      "source_line": 336,
+      "end_line": 368,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "scroll_hover",
+      "source_line": 370,
+      "end_line": 392,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "reveal_clicked_links",
+      "source_line": 394,
+      "end_line": 440,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "impl Editor",
+      "rust_name": "open_clicked_links",
+      "source_line": 442,
+      "end_line": 474,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "show_link_definition",
+      "source_line": 477,
+      "end_line": 762,
+      "test_only": false,
+      "body_comments": [
+        "// Record the requested position so a mouse move on the same point short-circuits",
+        "// instead of re-querying, even when the server returns no `originSelectionRange`",
+        "// (which would otherwise leave `symbol_range` empty).",
+        "// LSP document links take priority: the server explicitly",
+        "// declares which ranges are clickable, so they are more",
+        "// accurate than the heuristic-based URL/file detection.",
+        "//",
+        "// Resolution is deduplicated by `LspStore`; awaiting here only",
+        "// blocks until either the cached resolved entry is returned or",
+        "// the in-flight `Shared` task completes.",
+        "// LSP-provided document link wins over heuristic URL/file",
+        "// detection at the same position: the server tells us the",
+        "// exact range and target, while `find_url`/`find_file` are",
+        "// best-effort text matches.",
+        "// Always also collect LSP definitions so that cmd-click",
+        "// reveals every applicable target (e.g. a position that",
+        "// carries both a document link and a definition).",
+        "// Clear any existing highlights",
+        "// Even if we have no click target yet (e.g. an",
+        "// unresolved document link), record the link's range",
+        "// so subsequent mouse moves on the same link",
+        "// short-circuit in `show_link_definition`.",
+        "// If no symbol range returned from language server, use the surrounding word.",
+        "// When the server reports no `originSelectionRange`, fall back",
+        "// to the highlighted word as the symbol range so that hovering",
+        "// elsewhere within the same symbol reuses this result instead",
+        "// of issuing another request.",
+        "// When no links are found, we don't want to completely",
+        "// throw away the `HoveredLinkState`, we'll want to at least",
+        "// keep the `trigger_point` around in order to avoid sending",
+        "// multiple requests for the same point."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_url",
+      "source_line": 764,
+      "end_line": 822,
+      "test_only": false,
+      "body_comments": [
+        "// Check if we didn't find the starting whitespace or if we didn't reach the start of the buffer",
+        "// Check if we didn't find the ending whitespace or if we read more or equal than LIMIT",
+        "// which at this point would happen only if we reached the end of buffer"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_url_from_range",
+      "source_line": 824,
+      "end_line": 880,
+      "test_only": false,
+      "body_comments": [
+        "// Skip leading whitespace",
+        "// Skip trailing whitespace"
+      ]
+    },
+    {
+      "rust_owner": "impl ResolvedFileTarget",
+      "rust_name": "navigate_item_to_position",
+      "source_line": 890,
+      "end_line": 916,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "find_file",
+      "source_line": 919,
+      "end_line": 1039,
+      "test_only": false,
+      "body_comments": [
+        "// Compute the highlight range for a pattern_range within the candidate string.",
+        "// For each candidate extracted by link_pattern_file_candidates, try resolving in order:",
+        "// 1. The raw candidate string",
+        "// 2. The path portion after stripping `:row:col` suffix",
+        "// 3. With language-specific file extensions appended to raw candidate",
+        "// 4. With language-specific file extensions appended to stripped path",
+        "// Try the raw candidate first.",
+        "// Parse row:col suffix once per candidate for use in fallback attempts.",
+        "// This handles patterns like `file.rs:83:1`, `file.rs:83`, and `file.rs:20:in`.",
+        "// Try resolving just the path portion (without :row:col).",
+        "// Try with language-specific suffixes.",
+        "// Try with language-specific suffixes on the stripped path."
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "check_path",
+      "source_line": 931,
+      "end_line": 943,
+      "test_only": false,
+      "body_comments": []
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "link_pattern_file_candidates",
+      "source_line": 1041,
+      "end_line": 1102,
+      "test_only": false,
+      "body_comments": [
+        "// Punctuation that commonly wraps file paths in prose/markdown",
+        "// Trim leading and trailing punctuation iteratively",
+        "// Trim leading punctuation",
+        "// Trim trailing punctuation",
+        "// Add trimmed candidate first (highest priority) if it differs from original",
+        "// Extract markdown link destination: [title](path) or ](path) -> path",
+        "// This also handles bare (path) wrapping.",
+        "// Avoid duplicate if punctuation trimming already found this",
+        "// Always include the raw candidate as fallback (lowest priority)"
+      ]
+    },
+    {
+      "rust_owner": "free",
+      "rust_name": "surrounding_filename",
+      "source_line": 1104,
+      "end_line": 1198,
+      "test_only": false,
+      "body_comments": [
+        "// Escaped whitespace",
+        "// Quote characters open a quoted region that is stripped from the",
+        "// returned filename. Backticks and parens are NOT treated this way —",
+        "// they are kept as part of the token so that downstream candidate",
+        "// generation (link_pattern_file_candidates) can trim them and produce",
+        "// a tight highlight range via make_range.",
+        "// Skip escaped whitespace",
+        "// If we're inside quotes, we stop when we come across the next quote",
+        "// Otherwise, we skip the quote"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "text": "/// Navigate to an LSP-given location whose buffer may not be loaded yet.",
+      "line": 103
+    },
+    {
+      "text": "/// Used by inlay-hint hover, code-lens references, and document-link",
+      "line": 104
+    },
+    {
+      "text": "/// targets that point inside a workspace file (e.g. `file:///foo#9,16`).",
+      "line": 105
+    },
+    {
+      "text": "/// Convert a `documentLink` target URI into a [`HoverLink`], reusing the",
+      "line": 109
+    },
+    {
+      "text": "/// existing navigation paths: `file://` URIs go through the LSP location",
+      "line": 110
+    },
+    {
+      "text": "/// pipeline (so an optional `#line[,column]` fragment is honored), while",
+      "line": 111
+    },
+    {
+      "text": "/// any other scheme is opened as a regular URL.",
+      "line": 112
+    },
+    {
+      "text": "// Exclude definition links that points back to cursor position.",
+      "line": 162
+    },
+    {
+      "text": "// (i.e., currently cursor upon definition).",
+      "line": 163
+    },
+    {
+      "text": "// A file link resolving to the buffer we are already in is not a navigation:",
+      "line": 277
+    },
+    {
+      "text": "// opening it returns `Navigated::Yes`, which suppresses the go-to-definition",
+      "line": 278
+    },
+    {
+      "text": "// fallback, so the click appears to do nothing. Same rule as",
+      "line": 279
+    },
+    {
+      "text": "// `exclude_link_to_position` above, one level coarser — file rather than position.",
+      "line": 280
+    },
+    {
+      "text": "// Record the requested position so a mouse move on the same point short-circuits",
+      "line": 541
+    },
+    {
+      "text": "// instead of re-querying, even when the server returns no `originSelectionRange`",
+      "line": 542
+    },
+    {
+      "text": "// (which would otherwise leave `symbol_range` empty).",
+      "line": 543
+    },
+    {
+      "text": "// LSP document links take priority: the server explicitly",
+      "line": 548
+    },
+    {
+      "text": "// declares which ranges are clickable, so they are more",
+      "line": 549
+    },
+    {
+      "text": "// accurate than the heuristic-based URL/file detection.",
+      "line": 550
+    },
+    {
+      "text": "//",
+      "line": 551
+    },
+    {
+      "text": "// Resolution is deduplicated by `LspStore`; awaiting here only",
+      "line": 552
+    },
+    {
+      "text": "// blocks until either the cached resolved entry is returned or",
+      "line": 553
+    },
+    {
+      "text": "// the in-flight `Shared` task completes.",
+      "line": 554
+    },
+    {
+      "text": "// LSP-provided document link wins over heuristic URL/file",
+      "line": 581
+    },
+    {
+      "text": "// detection at the same position: the server tells us the",
+      "line": 582
+    },
+    {
+      "text": "// exact range and target, while `find_url`/`find_file` are",
+      "line": 583
+    },
+    {
+      "text": "// best-effort text matches.",
+      "line": 584
+    },
+    {
+      "text": "// Always also collect LSP definitions so that cmd-click",
+      "line": 611
+    },
+    {
+      "text": "// reveals every applicable target (e.g. a position that",
+      "line": 612
+    },
+    {
+      "text": "// carries both a document link and a definition).",
+      "line": 613
+    },
+    {
+      "text": "// Clear any existing highlights",
+      "line": 651
+    },
+    {
+      "text": "// Even if we have no click target yet (e.g. an",
+      "line": 662
+    },
+    {
+      "text": "// unresolved document link), record the link's range",
+      "line": 663
+    },
+    {
+      "text": "// so subsequent mouse moves on the same link",
+      "line": 664
+    },
+    {
+      "text": "// short-circuit in `show_link_definition`.",
+      "line": 665
+    },
+    {
+      "text": "// If no symbol range returned from language server, use the surrounding word.",
+      "line": 692
+    },
+    {
+      "text": "// When the server reports no `originSelectionRange`, fall back",
+      "line": 705
+    },
+    {
+      "text": "// to the highlighted word as the symbol range so that hovering",
+      "line": 706
+    },
+    {
+      "text": "// elsewhere within the same symbol reuses this result instead",
+      "line": 707
+    },
+    {
+      "text": "// of issuing another request.",
+      "line": 708
+    },
+    {
+      "text": "// When no links are found, we don't want to completely",
+      "line": 747
+    },
+    {
+      "text": "// throw away the `HoveredLinkState`, we'll want to at least",
+      "line": 748
+    },
+    {
+      "text": "// keep the `trigger_point` around in order to avoid sending",
+      "line": 749
+    },
+    {
+      "text": "// multiple requests for the same point.",
+      "line": 750
+    },
+    {
+      "text": "// Check if we didn't find the starting whitespace or if we didn't reach the start of the buffer",
+      "line": 786
+    },
+    {
+      "text": "// Check if we didn't find the ending whitespace or if we read more or equal than LIMIT",
+      "line": 801
+    },
+    {
+      "text": "// which at this point would happen only if we reached the end of buffer",
+      "line": 802
+    },
+    {
+      "text": "// Skip leading whitespace",
+      "line": 845
+    },
+    {
+      "text": "// Skip trailing whitespace",
+      "line": 853
+    },
+    {
+      "text": "/// After opening a file, navigate the editor to the row/column position if present.",
+      "line": 890
+    },
+    {
+      "text": "// Compute the highlight range for a pattern_range within the candidate string.",
+      "line": 947
+    },
+    {
+      "text": "// For each candidate extracted by link_pattern_file_candidates, try resolving in order:",
+      "line": 955
+    },
+    {
+      "text": "// 1. The raw candidate string",
+      "line": 956
+    },
+    {
+      "text": "// 2. The path portion after stripping `:row:col` suffix",
+      "line": 957
+    },
+    {
+      "text": "// 3. With language-specific file extensions appended to raw candidate",
+      "line": 958
+    },
+    {
+      "text": "// 4. With language-specific file extensions appended to stripped path",
+      "line": 959
+    },
+    {
+      "text": "// Try the raw candidate first.",
+      "line": 961
+    },
+    {
+      "text": "// Parse row:col suffix once per candidate for use in fallback attempts.",
+      "line": 973
+    },
+    {
+      "text": "// This handles patterns like `file.rs:83:1`, `file.rs:83`, and `file.rs:20:in`.",
+      "line": 974
+    },
+    {
+      "text": "// Try resolving just the path portion (without :row:col).",
+      "line": 978
+    },
+    {
+      "text": "// Try with language-specific suffixes.",
+      "line": 992
+    },
+    {
+      "text": "// Try with language-specific suffixes on the stripped path.",
+      "line": 1014
+    },
+    {
+      "text": "// Generates candidate file paths by stripping common punctuation wrappers.",
+      "line": 1041
+    },
+    {
+      "text": "// Handles markdown patterns like [title](path), `path`, (path), as well as",
+      "line": 1042
+    },
+    {
+      "text": "// partial wrappers where punctuation only appears on one side (e.g. path) or path`).",
+      "line": 1043
+    },
+    {
+      "text": "// Returns candidates ordered from most-specific (most trimmed) to least-specific (raw).",
+      "line": 1044
+    },
+    {
+      "text": "// Punctuation that commonly wraps file paths in prose/markdown",
+      "line": 1049
+    },
+    {
+      "text": "// Trim leading and trailing punctuation iteratively",
+      "line": 1058
+    },
+    {
+      "text": "// Trim leading punctuation",
+      "line": 1062
+    },
+    {
+      "text": "// Trim trailing punctuation",
+      "line": 1071
+    },
+    {
+      "text": "// Add trimmed candidate first (highest priority) if it differs from original",
+      "line": 1080
+    },
+    {
+      "text": "// Extract markdown link destination: [title](path) or ](path) -> path",
+      "line": 1085
+    },
+    {
+      "text": "// This also handles bare (path) wrapping.",
+      "line": 1086
+    },
+    {
+      "text": "// Avoid duplicate if punctuation trimming already found this",
+      "line": 1091
+    },
+    {
+      "text": "// Always include the raw candidate as fallback (lowest priority)",
+      "line": 1098
+    },
+    {
+      "text": "// Escaped whitespace",
+      "line": 1121
+    },
+    {
+      "text": "// Quote characters open a quoted region that is stripped from the",
+      "line": 1133
+    },
+    {
+      "text": "// returned filename. Backticks and parens are NOT treated this way —",
+      "line": 1134
+    },
+    {
+      "text": "// they are kept as part of the token so that downstream candidate",
+      "line": 1135
+    },
+    {
+      "text": "// generation (link_pattern_file_candidates) can trim them and produce",
+      "line": 1136
+    },
+    {
+      "text": "// a tight highlight range via make_range.",
+      "line": 1137
+    },
+    {
+      "text": "// Skip escaped whitespace",
+      "line": 1158
+    },
+    {
+      "text": "// If we're inside quotes, we stop when we come across the next quote",
+      "line": 1172
+    },
+    {
+      "text": "// Otherwise, we skip the quote",
+      "line": 1177
+    }
+  ],
+  "includes_const_functions": true,
+  "classifies_nested_test_cfg": true,
+  "includes_qualified_functions": true,
+  "production_sections": [
+    {
+      "start_line": 1,
+      "end_line": 1199
+    }
+  ],
+  "production_lines": 1199,
+  "production_bytes": 45310,
+  "excluded_inline_test_modules": [
+    {
+      "start_line": 1200,
+      "end_line": 4928
+    }
+  ]
+}

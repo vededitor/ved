@@ -1,0 +1,8 @@
+import hoverlinks as hl
+fn consume(value hl.TaskLease) { println(value.task_id()) }
+fn main() {
+ h := hl.new_host(1, hl.NativeApi{})
+ task := h.adopt_task(hl.NativeTask{id: 1})
+ consume(task)
+ println(task.task_id()) // expected ownership error
+}

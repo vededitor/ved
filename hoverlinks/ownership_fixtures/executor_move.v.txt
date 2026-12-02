@@ -1,0 +1,8 @@
+import hoverlinks as hl
+fn consume(value hl.ForegroundExecutor) { println(value.pending_count()) }
+fn main() {
+ h := hl.new_host(1, hl.NativeApi{})
+ executor := hl.new_executor(h)
+ consume(executor)
+ println(executor.pending_count()) // expected ownership error
+}

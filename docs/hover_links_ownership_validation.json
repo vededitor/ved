@@ -1,0 +1,132 @@
+{
+  "compiler_source_commit": "1d0a3348e75283bc7075de89fc8ea617294266e8",
+  "compiler_binary_sha256": "16a96036a56c366a12f31671150cad72e8a12321cf7b4b0be1af223f3be5b13b",
+  "flags": [
+    "-ownership",
+    "-gc",
+    "none",
+    "-cc",
+    "gcc",
+    "-cflags",
+    "-pipe",
+    "-enable-globals",
+    "-nocache",
+    "-no-parallel",
+    "-path",
+    "/workspace/scratch/ec50d278ade2/zed.v|@vlib|@vmodules"
+  ],
+  "whole_module": {
+    "compiled": true,
+    "flags": [
+      "-no-skip-unused",
+      "-shared"
+    ],
+    "exit_code": 0
+  },
+  "verified_ownership_rejections": [
+    {
+      "fixture": "hoverlinks/ownership_fixtures/host_move.v.txt",
+      "line": 6,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "source_sha256": "8069505afad518eb345a9f08c1bc4de1497ed554df06de6ab1bb8dab45efeac7"
+    },
+    {
+      "fixture": "hoverlinks/ownership_fixtures/entity_move.v.txt",
+      "line": 7,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "source_sha256": "9e71130af9be9243940a398fc370b5a4678b95f2cb5696e8fbca61648b0b6f9b"
+    },
+    {
+      "fixture": "hoverlinks/ownership_fixtures/action_move.v.txt",
+      "line": 8,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "source_sha256": "b50990ae0a6b7f3d4a4b8969b58d980e921c34edfa8f44d40ae66913b8a31113"
+    },
+    {
+      "fixture": "hoverlinks/ownership_fixtures/lease_move.v.txt",
+      "line": 7,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "source_sha256": "a492d3a38d7a1f72a7e02d55ac0a8a647a792edf22e308d92d5ee381ec369e6d"
+    },
+    {
+      "fixture": "hoverlinks/ownership_fixtures/editor_move.v.txt",
+      "line": 7,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "source_sha256": "46c12395a013b60de2f16af13f712c7e55411578e6696c0719bd5f4948d6c658"
+    },
+    {
+      "fixture": "hoverlinks/ownership_fixtures/executor_move.v.txt",
+      "line": 7,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "source_sha256": "f4f77cc42024ac9d73269dce6b8d575c0243363d6a7fd337c54722dba1e42045"
+    },
+    {
+      "fixture": "hoverlinks/ownership_fixtures/link_move.v.txt",
+      "line": 6,
+      "exit_code": 1,
+      "expected_diagnostic": "use of moved value",
+      "status": "rejected_at_expected_line",
+      "source_sha256": "b469fe41e65e8ed909b8e0e790be4efbdb69ae9f081d2551956c2866e52faa5b"
+    },
+    {
+      "fixture": "hoverlinks/ownership_fixtures/live_borrow.v.txt",
+      "line": 6,
+      "exit_code": 1,
+      "expected_diagnostic": "is borrowed",
+      "status": "rejected_at_expected_line",
+      "source_sha256": "2ac83eed26e62333ff27557ebbbd3d18511a26c1e19d02ed2412bf1a12c63697"
+    },
+    {
+      "fixture": "hoverlinks/ownership_fixtures/reassign_borrow.v.txt",
+      "line": 6,
+      "exit_code": 1,
+      "expected_diagnostic": "cannot assign",
+      "status": "rejected_at_expected_line",
+      "source_sha256": "dfc1b598bcf5b514cbf5286ba4def82c528b3f516f5eca62daeed70f344ffa7a"
+    }
+  ],
+  "removed_api_probe": {
+    "fixture": "hoverlinks/ownership_fixtures/scalar_field_reference_gap.v.txt",
+    "status": "accepted_compiler_gap",
+    "exit_code": 0,
+    "mitigation": "TriggerPoint.anchor returns a scalar Copy Anchor instead of a reference to a field. The Rust selected-file caller only reads it."
+  },
+  "positive_control": {
+    "compiled": true,
+    "executed": true,
+    "exit_code": 0,
+    "output": "hoverlinks: all behavior, detachment and resource lifetime checks passed",
+    "binary_sha256": "7f95ca50462f3cb2266761a3b953369586d712cb915a29e448b7c5ab13b1add5"
+  },
+  "behavioral_coverage": [
+    "inclusive text and half-open inlay range containment",
+    "Arc action identity and weak expiration",
+    "document URI routing",
+    "candidate punctuation/Markdown ordering",
+    "UTF-8 and escaped-whitespace byte ranges",
+    "URL endpoint, trim and size limits",
+    "lazy raw-first file resolution and language suffix order",
+    "one-based file positions",
+    "document-link precedence plus definitions",
+    "word-range and no-result caching",
+    "hover task cancellation",
+    "popover/context-menu scroll precedence",
+    "detached work survives editor destruction",
+    "picker action dispatch/fallback",
+    "split navigation",
+    "same-file exclusion and references fallback"
+  ],
+  "limitations": "Native CRDT/GPUI/linkify/URI/project/executor primitives use deterministic test doubles. These checks verify the translated source algorithms and ownership contracts, not live Zed integration."
+}

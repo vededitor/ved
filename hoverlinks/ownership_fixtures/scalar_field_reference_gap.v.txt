@@ -1,0 +1,16 @@
+module hoverlinks
+
+// Isolated reproduction of the discarded reference-returning accessor.
+// Production returns an independent Copy Anchor, so this alias cannot occur.
+fn (p &'a TriggerPoint) old_anchor_view['a]() &'a Anchor {
+	return &p.text
+}
+
+fn consume_trigger_probe(value TriggerPoint) { println(value.kind) }
+
+fn scalar_field_reference_probe() {
+	trigger := TriggerPoint{location: LspLocation{uri: 'owned'.to_owned()}}
+	borrowed := trigger.old_anchor_view()
+	consume_trigger_probe(trigger)
+	println(borrowed.offset)
+}

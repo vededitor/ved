@@ -1,0 +1,8 @@
+import hoverlinks as hl
+
+fn main() {
+	mut trigger := hl.TriggerPoint{location: hl.LspLocation{uri: 'owned'.to_owned()}}
+	borrowed := &trigger
+	trigger = hl.TriggerPoint{location: hl.LspLocation{uri: 'replacement'.to_owned()}} // expected ownership error
+	println(borrowed.kind)
+}

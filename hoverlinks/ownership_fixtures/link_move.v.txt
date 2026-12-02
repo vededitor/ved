@@ -1,0 +1,7 @@
+import hoverlinks as hl
+fn consume(value hl.HoverLink) { println(value.url) }
+fn main() {
+ link := hl.HoverLink{kind: .url, url: 'owned'.to_owned()}
+ consume(link)
+ println(link.url) // expected ownership error
+}

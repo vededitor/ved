@@ -1,0 +1,8 @@
+import hoverlinks as hl
+fn consume(value hl.TriggerPoint) { println(value.kind) }
+fn main() {
+ trigger := hl.TriggerPoint{location: hl.LspLocation{uri: 'owned'.to_owned()}}
+ borrowed := &trigger
+ consume(trigger) // expected ownership error
+ println(borrowed.kind)
+}
