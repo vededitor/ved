@@ -45,7 +45,7 @@ pub fn MessageEditor.new(identity NativeHandle, workspace WeakHandle, project We
 	if registry.len > 0 {
 		host.detach(BackgroundTask{ kind: .markdown, host: host.clone(), editor: [editor.clone()], project: registry })
 	}
-	return MessageEditor{ identity: identity, editor_handle: editor, mention_set: mention_set, workspace: workspace, session_capabilities: capabilities, local_commands: locals, agent_id: agent_id, thread_store: thread_store, subscriptions: subscribed.handles, host: host }
+	return MessageEditor{ identity: identity, editor_handle: editor, mention_set: mention_set, workspace: workspace, session_capabilities: capabilities, local_commands: locals, agent_id: agent_id, thread_store: thread_store, subscriptions: take_handles(mut subscribed), host: host }
 }
 
 pub fn custom_context_menu(has_selection bool) []ContextMenuItem {
@@ -164,8 +164,9 @@ pub fn (mut e MessageEditor) send_immediately() {
 }
 
 pub fn (mut e MessageEditor) chat_with_follow() {
-	if workspace := e.workspace.upgrade() {
+	if mut workspace := e.workspace.upgrade() {
 		e.host.call(NativeRequest{ op: .follow_agent, handles: [workspace.clone()] }) or { e.host.log(err.msg()) }
+		workspace.drop()
 	}
 	e.send()
 }

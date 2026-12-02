@@ -134,7 +134,8 @@ fn (host &Host) image_format_for_mime(mime &string) ?string {
 fn normalize_segment(text &string) string { return text.replace('\r\n', '\n').replace('\r', '\n') }
 
 pub fn (mut e MessageEditor) insert_message_blocks(message []ContentBlock, append_to_existing bool) {
-	workspace := e.workspace.upgrade() or { return }
+	mut workspace := e.workspace.upgrade() or { return }
+	defer { workspace.drop() }
 	style := e.host.text_style(&workspace)
 	mut text := ''
 	mut mentions := []PendingMention{}
@@ -192,8 +193,8 @@ pub fn (mut e MessageEditor) insert_message_blocks(message []ContentBlock, appen
 		// Release the one-shot sender before inserting the ready mention.
 		mut resources := []NativeHandle{}
 		for crease.handles.len > 0 {
-			handle := crease.handles.pop_left()
-			if handle.kind != .sender { resources << handle }
+			mut handle := crease.handles.pop_left()
+			if handle.kind != .sender { resources << handle } else { handle.drop() }
 		}
 		resources << e.mention_set.clone()
 		e.host.effect(NativeRequest{ op: .insert_mention, handles: resources, number: crease.number, uri: pending.uri.clone(), mention: pending.mention.clone(), boolean: true })

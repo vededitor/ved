@@ -83,8 +83,8 @@
     "compiled": true,
     "executed": true,
     "exit_code": 0,
-    "output": "messageeditor: capability, command, content, paste, continuation and ownership checks passed\nfailed to decode image mention: invalid STANDARD base64 data\nfailed to decode image mention: invalid STANDARD base64 data\nfailed to decode image mention: invalid STANDARD base64 data\nfailed to decode image mention: invalid STANDARD base64 data",
-    "binary_sha256": "7451e080712667b345bda3d12f17daceb955a45d83acff4c83f7a6c684268abc"
+    "output": "messageeditor: temporary weak upgrades, nested requests and deferred callback lifetimes passed\nmessageeditor: capability, command, content, paste, continuation and ownership checks passed\nfailed to decode image mention: invalid STANDARD base64 data\nfailed to decode image mention: invalid STANDARD base64 data\nfailed to decode image mention: invalid STANDARD base64 data\nfailed to decode image mention: invalid STANDARD base64 data",
+    "binary_sha256": "9045d09629b24cb3940ed1edaf74d8ef75e520472d3aa2e5685ba3039226eb07"
   },
   "coverage": [
     "ACP variant filtering and capability updates shared through Arc/RwLock",
@@ -95,7 +95,11 @@
     "constructor options, hints, newest-selection read-only input events and CRLF/lone-CR normalization",
     "snapshot-before-await validation with snapshot-after-await message construction",
     "first successfully decoded clipboard metadata including empty lists, bitmap deduplication, file resolution, sequential insertion and worktree lease release",
-    "Weak upgrades fail after final entity owner and an exported native resource retains its runtime after Host drops"
+    "Weak upgrades fail after final entity owner and an exported native resource retains its runtime after Host drops",
+    "repeated completion callbacks preserve strong counts, deferred callback clones retain their target until consumed",
+    "temporary weak upgrades release across successful insertion, empty/missing metadata, missing repository and native error returns",
+    "NativeRequest consumes nested owners on success and errors; native-handle loops release language, image, tracked-buffer and mention owners; readiness sender drops before branch confirmation"
   ],
+  "cleanup_adaptations": "Verified generated-C omissions are covered by explicit request consumption, idempotent temporary-owner drop/defer, indexed borrowing of native handles, destructive subscription transfer, explicit readiness-sender release, and lifecycle resource-count assertions. The free optional-return project-path helper already emitted correct cleanup and is regression-tested unchanged.",
   "limitations": "Native GPUI/editor/project/MentionSet services are injected adapters. Checks establish selected-file behavior and ownership boundaries, not a running Zed UI."
 }

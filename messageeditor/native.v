@@ -175,6 +175,9 @@ pub fn (mut r Runtime) drop() { r.core.drop() }
 fn (mut r RuntimeCore) drop() { r.release(r.id) }
 
 pub fn (h &Host) call(request NativeRequest) !NativeReply {
+	// The pinned compiler omits this owning parameter's cleanup when returning
+	// an indirect callback result. Native callbacks only borrow the request.
+	defer { drop_owned(request) }
 	c := h.core.get()
 	return c.call(c.id, &request)
 }
@@ -185,7 +188,8 @@ pub fn (h &Host) detach(task BackgroundTask) {
 }
 
 fn (h &Host) effect(request NativeRequest) {
-	h.call(request) or { panic(err) }
+	reply := h.call(request) or { panic(err) }
+	drop_owned(reply)
 }
 
 fn (h &Host) log(text string) {
@@ -257,6 +261,12 @@ fn take_handle(mut reply NativeReply) NativeHandle {
 	return reply.handles.pop_left()
 }
 
+fn take_handles(mut reply NativeReply) []NativeHandle {
+	mut handles := []NativeHandle{}
+	for reply.handles.len > 0 { handles << reply.handles.pop_left() }
+	return handles
+}
+
 fn take_anchor(mut reply NativeReply) ?Anchor {
 	if reply.anchors.len == 0 { return none }
 	return reply.anchors.pop_left()
@@ -281,7 +291,9 @@ fn (h &Host) workspace_project(workspace &NativeHandle) NativeHandle {
 
 fn (h &Host) text_style(workspace &NativeHandle) PathStyle {
 	reply := h.call(NativeRequest{ op: .workspace_project, handles: [workspace.clone()] }) or { panic(err) }
-	return reply.path_style
+	style := reply.path_style
+	drop_owned(reply)
+	return style
 }
 
 fn task_ready(h &Host, task &NativeHandle) !bool {

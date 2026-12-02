@@ -50,7 +50,8 @@ pub fn insert_project_path_as_context(path ProjectPath, editor &NativeHandle, me
 
 pub fn (mut e MessageEditor) insert_thread_summary(session_id string, title ?string) {
 	if e.thread_store.len == 0 { return }
-	workspace := e.workspace.upgrade() or { return }
+	mut workspace := e.workspace.upgrade() or { return }
+	defer { workspace.drop() }
 	mut name := 'New Agent Thread'.to_owned()
 	if given := title {
 		if given.len > 0 { name = given.clone() }
@@ -78,7 +79,8 @@ pub fn (mut e MessageEditor) insert_thread_summary(session_id string, title ?str
 }
 
 pub fn (mut e MessageEditor) insert_skill_crease(skill &AvailableSkill) {
-	workspace := e.workspace.upgrade() or { return }
+	mut workspace := e.workspace.upgrade() or { return }
+	defer { workspace.drop() }
 	mut reply := e.host.call(NativeRequest{ op: .make_uri, uri_kind: .skill, text: skill.name.clone(), secondary: skill.source.clone(), path: ProjectPath{ path: skill.skill_file_path.clone() } }) or { panic(err) }
 	if reply.uris.len == 0 { return }
 	uri := reply.uris.pop()
@@ -131,18 +133,23 @@ pub fn (mut e MessageEditor) add_images_from_picker() {
 }
 
 pub fn (mut e MessageEditor) insert_branch_diff_crease() {
-	workspace := e.workspace.upgrade() or { return }
-	project := e.host.workspace_project(&workspace)
+	mut workspace := e.workspace.upgrade() or { return }
+	defer { workspace.drop() }
+	mut project := e.host.workspace_project(&workspace)
+	defer { project.drop() }
 	mut reply := e.host.call(NativeRequest{ op: .active_repository, handles: [project.clone()] }) or { return }
 	if reply.handles.len == 0 { return }
-	repo := take_handle(mut reply)
+	mut repo := take_handle(mut reply)
+	defer { repo.drop() }
 	mut request := e.host.call(NativeRequest{ op: .default_branch, handles: [repo.clone()], boolean: false }) or { panic(err) }
 	e.host.detach(BackgroundTask{ kind: .branch_diff, host: e.host.clone(), editor: [e.editor_handle.clone()], mention_set: [e.mention_set.clone()], workspace: [e.workspace.clone()], task_handles: request.handles })
 }
 
 pub fn (mut e MessageEditor) insert_dragged_files(paths []ProjectPath, added_worktrees []NativeHandle) {
-	workspace := e.workspace.upgrade() or { return }
-	project := e.host.workspace_project(&workspace)
+	mut workspace := e.workspace.upgrade() or { return }
+	defer { workspace.drop() }
+	mut project := e.host.workspace_project(&workspace)
+	defer { project.drop() }
 	supports := e.session_capabilities.snapshot().supports_images()
 	mut tasks := []NativeHandle{}
 	for path in paths {

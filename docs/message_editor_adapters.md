@@ -38,6 +38,24 @@ design is reproduced in `ownership_fixtures/returned_array_borrow_gap.v.txt`;
 it is a documented compiler probe, not a passing ownership check. The actual
 snapshot's use after move is rejected by the ownership checker.
 
+Generated-C and resource-count checks also found missing automatic cleanup for
+temporary weak upgrades in several methods, an owned request returned through
+an indirect native callback, and cloned foreach handles in native-owner loops.
+Those paths now explicitly release their temporary owners and use indexed
+borrows when cloning an existing lease. Filtered readiness senders are dropped
+at the source's specified point. Constructor subscriptions move through a
+destructive pop helper because the pinned compiler otherwise frees the moved
+reply array before returning the editor. The example checks that subscriptions
+stay alive until editor destruction and release exactly once.
+`Host.call` consumes the complete `NativeRequest` with `drop_owned`, including
+nested delegate, capability, image, event and handle fields, on success and
+error. Native-handle `drop()` is idempotent through its Arc. The optional-return
+`insert_project_path_as_context` helper already emitted the required cleanup
+and retains its original implementation. The lifecycle example covers repeated
+completion callbacks, early-return and successful insertion paths, nested
+request owners, readiness sender ordering, and weak expiration after
+editor/workspace destruction.
+
 `BackgroundTask` and `ContentTask` are unique owning continuation records. The
 native foreground executor takes ownership of detached tasks through the host
 scheduler callback and repeatedly calls `poll()` after relevant wakeups. It
@@ -60,7 +78,9 @@ after pending mention resolution completes, as the Rust implementation does.
 `NativeRequest`, `NativeOp` and `NativeReply` are typed boundaries for missing
 sibling modules. `Host.call` borrows each request only during the call. An adapter
 that retains data asynchronously must clone owning data and native leases
-before returning. The default `missing_host()` returns explicit errors for
+before returning; request cleanup does not release a clone the adapter owns.
+The lifecycle example queues such a clone and verifies that it remains alive
+until the deferred callback is consumed. The default `missing_host()` returns explicit errors for
 operational calls and rejects task scheduling.
 
 The request tags are primitives from Editor/MultiBuffer, MentionSet,

@@ -30,13 +30,29 @@ mut:
 	last_mime                 string
 	selection_crease_attempts int
 	ordinary_pastes           int
+	project_local             bool = true
+	singleton                 bool = true
+	project_entry_ready       bool = true
+	omit_uri                  bool
+	fail_repository           bool
+	repository_available      bool
+	retain_deferred           bool
+	provide_registry          bool
+	last_subscription         u64
+	crease_resources          bool
+	last_crease_sender        u64
+	last_crease               u64
+	created_handles           map[u64]me.NativeKind
+	released_handles          map[u64]int
 }
 
 __global message_harness = Harness{}
 __global runtimes []me.Runtime
+__global deferred_callbacks []me.NativeHandle
 
-fn release_native(kind me.NativeKind, _ u64) {
+fn release_native(kind me.NativeKind, id u64) {
 	message_harness.released++
+	message_harness.released_handles[id]++
 	if kind == .worktree { message_harness.worktree_released++ }
 }
 
@@ -44,6 +60,7 @@ fn release_host(_ u64) { message_harness.host_released++ }
 
 fn handle(kind me.NativeKind) me.NativeHandle {
 	message_harness.next_id++
+	message_harness.created_handles[message_harness.next_id] = kind
 	return me.new_native_handle(message_harness.next_id, kind, release_native, runtimes[0].clone())
 }
 
@@ -56,7 +73,12 @@ fn task(kind int, path string) me.NativeReply {
 
 fn scheduler(_ u64, work me.BackgroundTask) {
 	mut pending := work
-	for _ in 0 .. 1000 { if pending.poll() or { panic(err) } { return } }
+	for _ in 0 .. 1000 {
+		if pending.poll() or { panic(err) } {
+			drop_owned(pending)
+			return
+		}
+	}
 	panic('continuation did not terminate')
 }
 
@@ -70,15 +92,26 @@ fn fake(_ u64, r &me.NativeRequest) !me.NativeReply {
 			return me.NativeReply{ handles: [handle(.editor)] }
 		}
 		.new_mention_set { return me.NativeReply{ handles: [handle(.mention_set)] } }
-		.project_language_registry { return me.NativeReply{} }
-		.subscribe_editor { return me.NativeReply{ handles: [handle(.subscription)] } }
+		.project_language_registry {
+			if message_harness.provide_registry {
+				return me.NativeReply{ handles: [handle(.language_registry)] }
+			}
+			return me.NativeReply{}
+		}
+		.language_for_name { return task(8, '') }
+		.prompt_for_images { return task(7, '') }
+		.subscribe_editor {
+			subscription := handle(.subscription)
+			message_harness.last_subscription = subscription.id
+			return me.NativeReply{ handles: [subscription] }
+		}
 		.snapshot {
-			return me.NativeReply{ snapshots: [me.Snapshot{ text: message_harness.text.clone(), creases: message_harness.creases.clone(), selections: message_harness.selections.clone(), newest_selection: message_harness.newest_selection, read_only: message_harness.read_only, mode: message_harness.mode, completions_visible: message_harness.menu }] }
+			return me.NativeReply{ snapshots: [me.Snapshot{ text: message_harness.text.clone(), creases: message_harness.creases.clone(), selections: message_harness.selections.clone(), newest_selection: message_harness.newest_selection, read_only: message_harness.read_only, singleton: message_harness.singleton, mode: message_harness.mode, completions_visible: message_harness.menu }] }
 		}
 		.workspace_project {
 			return me.NativeReply{ handles: [handle(.project)], path_style: .posix }
 		}
-		.project_is_local { return me.NativeReply{ boolean: true } }
+		.project_is_local { return me.NativeReply{ boolean: message_harness.project_local } }
 		.parse_slash_command {
 			index := r.text.index('/') or { return me.NativeReply{} }
 			word := r.text[index..].split(' ')[0]
@@ -89,6 +122,7 @@ fn fake(_ u64, r &me.NativeRequest) !me.NativeReply {
 			return me.NativeReply{ uris: [me.Uri{ kind: .file, uri: r.text.clone(), name: 'file', link: '[@file](${r.text})' }] }
 		}
 		.make_uri {
+			if message_harness.omit_uri { return me.NativeReply{} }
 			uri := if r.uri_kind == .pasted_image {
 				'image://${r.text}'
 			} else {
@@ -104,6 +138,9 @@ fn fake(_ u64, r &me.NativeRequest) !me.NativeReply {
 		.emit {
 			message_harness.event = r.event.kind
 			message_harness.event_cursor = r.event.cursor_offset
+		}
+		.defer_emit {
+			if message_harness.retain_deferred { deferred_callbacks << r.handles[0].clone() }
 		}
 		.stop_propagation { message_harness.stopped++ }
 		.notify { message_harness.notified++ }
@@ -128,10 +165,23 @@ fn fake(_ u64, r &me.NativeRequest) !me.NativeReply {
 			return task(4, '')
 		}
 		.project_entry {
-			return me.NativeReply{ ready: true, text: 'file', secondary: r.path.path.clone() }
+			return me.NativeReply{ ready: message_harness.project_entry_ready, text: 'file', secondary: r.path.path.clone() }
 		}
+		.active_repository {
+			if message_harness.fail_repository { return error('repository unavailable') }
+			if message_harness.repository_available {
+				return me.NativeReply{ handles: [handle(.project)] }
+			}
+		}
+		.default_branch { return task(6, '') }
 		.confirm_mention_completion {
 			message_harness.confirmed_paths++
+			return task(4, '')
+		}
+		.confirm_mention_git_diff {
+			if message_harness.crease_resources {
+				assert message_harness.released_handles[message_harness.last_crease_sender] == 1
+			}
 			return task(4, '')
 		}
 		.image_mime {
@@ -145,6 +195,13 @@ fn fake(_ u64, r &me.NativeRequest) !me.NativeReply {
 			}
 		}
 		.insert_crease {
+			if message_harness.crease_resources {
+				sender := handle(.sender)
+				crease := handle(.crease)
+				message_harness.last_crease_sender = sender.id
+				message_harness.last_crease = crease.id
+				return me.NativeReply{ boolean: true, number: 1, handles: [sender, crease] }
+			}
 			if r.uri.kind == .selection {
 				message_harness.selection_crease_attempts++
 				return me.NativeReply{}
@@ -163,6 +220,9 @@ fn fake(_ u64, r &me.NativeRequest) !me.NativeReply {
 					return me.NativeReply{ ready: true, paths: [me.ProjectPath{ path: message_harness.pending_path[id].clone() }], handles: [handle(.worktree)] }
 				}
 				5 { return error('nested receiver failed') }
+				6 { return me.NativeReply{ ready: true, boolean: true, text: 'main' } }
+				7 { return me.NativeReply{ ready: true, boolean: true, strings: ['image.png'] } }
+				8 { return me.NativeReply{ ready: true, handles: [handle(.language)] } }
 				else { return me.NativeReply{ ready: true } }
 			}
 		}
@@ -301,15 +361,19 @@ fn check_editor(host &me.Host, workspace &me.NativeHandle, project &me.NativeHan
 	multiline := me.ClipboardEntry{ kind: .text, text: 'second', has_selection_metadata: true, selections: [me.ClipboardSelection{ file_path: '/project/file.rs', has_path: true, start_line: 1, end_line: 2, has_lines: true }] }
 	before_pastes := message_harness.ordinary_pastes
 	before_creases := message_harness.selection_crease_attempts
-	editor.paste_item(&me.ClipboardItem{ entries: [
-		me.ClipboardEntry{ kind: .text, text: 'first', has_selection_metadata: true },
-		multiline.clone(),
-	] })
+	editor.paste_item(&me.ClipboardItem{
+		entries: [
+			me.ClipboardEntry{ kind: .text, text: 'first', has_selection_metadata: true },
+			multiline.clone(),
+		]
+	})
 	assert message_harness.ordinary_pastes == before_pastes + 1 && message_harness.selection_crease_attempts == before_creases
-	editor.paste_item(&me.ClipboardItem{ entries: [
-		me.ClipboardEntry{ kind: .text, text: 'first' },
-		multiline.clone(),
-	] })
+	editor.paste_item(&me.ClipboardItem{
+		entries: [
+			me.ClipboardEntry{ kind: .text, text: 'first' },
+			multiline.clone(),
+		]
+	})
 	assert message_harness.ordinary_pastes == before_pastes + 1 && message_harness.selection_crease_attempts == before_creases + 1
 	clipboard := me.ClipboardItem{
 		entries: [
@@ -370,7 +434,7 @@ fn main() {
 	check_editor(&host, &workspace, &project)
 	check_weak()
 	mut failed_future := task(5, '')
-	mut branch_task := me.BackgroundTask{ kind: .branch_diff, host: host.clone(), task_handles: failed_future.handles }
+	mut branch_task := me.BackgroundTask{ kind: .branch_diff, host: host.clone(), task_handles: [failed_future.handles.pop_left()] }
 	mut branch_failed := false
 	branch_task.poll() or {
 		branch_failed = true
@@ -378,5 +442,6 @@ fn main() {
 	}
 	assert branch_failed
 	check_exported_runtime()
+	check_temporary_weak_upgrades(&host)
 	println('messageeditor: capability, command, content, paste, continuation and ownership checks passed')
 }

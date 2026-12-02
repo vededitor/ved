@@ -16,8 +16,10 @@ pub fn (mut e MessageEditor) paste() {
 }
 
 pub fn (mut e MessageEditor) paste_item(clipboard &ClipboardItem) {
-	workspace := e.workspace.upgrade() or { return }
-	project := e.host.workspace_project(&workspace)
+	mut workspace := e.workspace.upgrade() or { return }
+	defer { workspace.drop() }
+	mut project := e.host.workspace_project(&workspace)
+	defer { project.drop() }
 	mut selections := []ClipboardSelection{}
 	for entry in clipboard.entries {
 		if entry.kind == .text && entry.has_selection_metadata {
@@ -54,8 +56,8 @@ pub fn (mut e MessageEditor) paste_item(clipboard &ClipboardItem) {
 			mut crease_entities := []NativeHandle{}
 			// Dropping the sender marks the crease ready before mention resolution.
 			for crease.handles.len > 0 {
-				handle := crease.handles.pop_left()
-				if handle.kind != .sender { crease_entities << handle }
+				mut handle := crease.handles.pop_left()
+				if handle.kind != .sender { crease_entities << handle } else { handle.drop() }
 			}
 			mut promise := e.host.call(NativeRequest{ op: .new_mention_task }) or { panic(err) }
 			mut sender := []NativeHandle{}
@@ -132,15 +134,19 @@ pub fn (mut e MessageEditor) paste_item(clipboard &ClipboardItem) {
 					boolean: supports
 				}) or { panic(err) }
 				mut resources := [e.mention_set.clone()]
-				for handle in crease.handles {
-					if handle.kind != .sender { resources << handle.clone() }
+				for i in 0 .. crease.handles.len {
+					if crease.handles[i].kind != .sender { resources << crease.handles[i].clone() }
 				}
-				for handle in confirmation.handles { resources << handle.clone() }
+				for i in 0 .. confirmation.handles.len {
+					resources << confirmation.handles[i].clone()
+				}
 				// message_editor.rs adapted L1364-L1364
 				// Keep the crease readiness sender alive through mention insertion, then drop it to signal that the crease is ready.
 				// end message_editor.rs adapted
 				e.host.effect(NativeRequest{ op: .insert_mention, handles: resources, number: crease.number, uri: parsed.uri.clone(), boolean: false })
 				// The crease sender is dropped after insertion, signaling readiness.
+				drop_owned(confirmation)
+				drop_owned(crease)
 			}
 			return
 		}
@@ -151,12 +157,16 @@ pub fn (mut e MessageEditor) paste_item(clipboard &ClipboardItem) {
 
 pub fn (mut e MessageEditor) handle_pasted_context(clipboard &ClipboardItem) bool {
 	if clipboard.entries.len == 0 || clipboard.entries[0].kind == .text { return false }
-	workspace := e.workspace.upgrade() or { return false }
-	project := e.host.workspace_project(&workspace)
+	mut workspace := e.workspace.upgrade() or { return false }
+	defer { workspace.drop() }
+	mut project := e.host.workspace_project(&workspace)
 	reply := e.host.call(NativeRequest{ op: .project_is_local, handles: [project.clone()] }) or { panic(err) }
 	local := reply.boolean
 	supports := e.session_capabilities.snapshot().supports_images()
-	if !local && !supports { return false }
+	if !local && !supports {
+		project.drop()
+		return false
+	}
 	e.host.detach(resolve_pasted_context_items(project, local, supports, clipboard.entries.clone(), e.editor_handle.clone(), e.mention_set.clone(), e.workspace.clone(), e.host.clone()))
 	return true
 }

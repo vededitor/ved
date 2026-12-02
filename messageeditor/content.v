@@ -125,7 +125,9 @@ pub fn mention_to_content_block(uri &Uri, mentions &[]Mention, supports_embedded
 	if mentions.len > 0 {
 		match mentions[0].kind {
 			.text {
-				for handle in mentions[0].tracked_buffers { tracked << handle.clone() }
+				for i in 0 .. mentions[0].tracked_buffers.len {
+					tracked << mentions[0].tracked_buffers[i].clone()
+				}
 				if supports_embedded_context {
 					return ContentBlock{ kind: .resource, text: mentions[0].content.clone(), uri: uri.uri.clone() }
 				}

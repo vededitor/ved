@@ -60,10 +60,11 @@ fn (mut task BackgroundTask) poll_markdown() ! {
 	}
 	if task.task_handles.len != 1 { return error('language_for_name must return one future') }
 	reply := task.host.call(NativeRequest{ op: .poll_task, handles: [task.task_handles[0].clone()] })!
+	defer { drop_owned(reply) }
 	if !reply.ready { return }
 	if task.host.snapshot(&task.editor[0]).singleton {
 		mut handles := task.editor.clone()
-		for language in reply.handles { handles << language.clone() }
+		for i in 0 .. reply.handles.len { handles << reply.handles[i].clone() }
 		task.host.effect(NativeRequest{ op: .set_buffer_language, handles: handles })
 	}
 	task.task_handles.clear()
@@ -87,12 +88,15 @@ fn (mut task BackgroundTask) poll_branch_diff() ! {
 	}
 	mut handles := []NativeHandle{}
 	for crease.handles.len > 0 {
-		handle := crease.handles.pop_left()
-		if handle.kind != .sender { handles << handle }
+		mut handle := crease.handles.pop_left()
+		if handle.kind != .sender { handles << handle } else { handle.drop() }
 	}
-	confirmation := task.host.call(NativeRequest{ op: .confirm_mention_git_diff, handles: task.mention_set.clone(), text: base_ref })!
-	for handle in confirmation.handles { handles << handle.clone() }
-	for handle in task.mention_set { handles << handle.clone() }
+	mut confirmation := task.host.call(NativeRequest{ op: .confirm_mention_git_diff, handles: task.mention_set.clone(), text: base_ref })!
+	for confirmation.handles.len > 0 { handles << confirmation.handles.pop_left() }
+	drop_owned(confirmation)
+	// Indexed access borrows each retained owner. The pinned compiler omits
+	// cleanup of an implicitly cloned foreach element in this continuation.
+	for i in 0 .. task.mention_set.len { handles << task.mention_set[i].clone() }
 	task.host.effect(NativeRequest{ op: .insert_mention, handles: handles, number: crease.number, uri: uri, boolean: false })
 	task.task_handles.clear()
 	task.done = true
@@ -125,7 +129,7 @@ fn (mut task BackgroundTask) poll_image_picker() ! {
 			mut images := []Image{}
 			for item in task.items { images << item.image.clone() }
 			mut handles := task.editor.clone()
-			for handle in task.mention_set { handles << handle.clone() }
+			for i in 0 .. task.mention_set.len { handles << task.mention_set[i].clone() }
 			mut reply := task.host.call(NativeRequest{ op: .insert_images, handles: handles, weak_handles: task.workspace.clone(), images: images })!
 			task.joined_tasks = reply.handles
 			task.kind = .join
@@ -253,7 +257,7 @@ fn (mut task BackgroundTask) poll_insert_context() ! {
 	item := &task.items[task.item_index]
 	if item.is_image {
 		mut handles := task.editor.clone()
-		for handle in task.mention_set { handles << handle.clone() }
+		for i in 0 .. task.mention_set.len { handles << task.mention_set[i].clone() }
 		mut reply := task.host.call(NativeRequest{ op: .insert_images, handles: handles, weak_handles: task.workspace.clone(), images: [item.image.clone()] })!
 		task.task_handles = reply.handles
 		task.stage = 1

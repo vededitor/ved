@@ -174,8 +174,9 @@ pub fn (d &MessageEditorCompletionDelegate) available_local_commands() []LocalCo
 // Confirming a local slash command emits LocalCommandInvoked with its owned command. ThreadView handles scrolling, exporting, feedback and the corresponding action in handle_message_editor_event.
 // end message_editor.rs adapted
 pub fn (d &MessageEditorCompletionDelegate) run_local_command(command LocalCommand) {
-	if editor := d.message_editor.upgrade() {
+	if mut editor := d.message_editor.upgrade() {
 		d.host.emit(&editor, Event{ kind: .local_command_invoked, local_command: command })
+		editor.drop()
 	}
 }
 
@@ -188,14 +189,16 @@ pub fn (d &MessageEditorCompletionDelegate) run_local_command(command LocalComma
 pub fn (d &MessageEditorCompletionDelegate) slash_autocomplete_invoked() {
 	// A paste can invoke this callback synchronously inside an editor update.
 	// Defer the event, retaining the upgraded entity, to avoid reentrant updates.
-	if editor := d.message_editor.upgrade() {
+	if mut editor := d.message_editor.upgrade() {
 		d.host.effect(NativeRequest{ op: .defer_emit, handles: [editor.clone()], event: Event{ kind: .slash_autocomplete_opened } })
+		editor.drop()
 	}
 }
 
 pub fn (d &MessageEditorCompletionDelegate) confirm_command() {
-	if editor := d.message_editor.upgrade() {
+	if mut editor := d.message_editor.upgrade() {
 		d.host.effect(NativeRequest{ op: .send_message, handles: [editor.clone()] })
+		editor.drop()
 	}
 }
 
